@@ -1,0 +1,12 @@
+// 루트 집계 태스크: ./gradlew -p examples verifyAll
+tasks.register("verifyAll") {
+    group = "verification"
+    description = "예제 테스트(모든 타깃)와 컴파일 실패 기대·바이트코드 스냅숏·실행 기록 검사를 한 번에 실행한다"
+    dependsOn(
+        ":core:allTests",
+        ":concurrency:allTests",
+        ":verifier:verifyCompileErrors",
+        ":verifier:verifyBytecodeSnapshots",
+        ":concurrency:verifyTraces",
+    )
+}

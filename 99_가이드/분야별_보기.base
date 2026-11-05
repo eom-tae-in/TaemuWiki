@@ -113,3 +113,13 @@ views:
       - file.name
       - file.folder
       - file.tags
+  - type: table
+    name: 코틀린
+    filters:
+      or:
+        - file.inFolder("02_지식/코틀린")
+        - file.hasTag("kotlin")
+    order:
+      - file.name
+      - file.folder
+      - file.tags

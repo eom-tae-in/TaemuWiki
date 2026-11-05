@@ -1,0 +1,21 @@
+id: conc-state-machine
+code: V17
+title: 중단과 재개 — 상태 머신 따라가기
+kind: T
+learning_goal: >
+  중단 함수가 멈추면 continuation에 다음 위치와 필요한 지역 변수를 저장하고 호출한 쪽으로 돌아가며,
+  재개되면 resume을 부른 쪽 안에서 저장된 상태부터 이어 실행된다는 것을 설명할 수 있어요.
+misconceptions:
+  - "중단 함수는 다른 스레드에서 실행된다"
+  - "중단되면 스레드가 기다린다"
+  - "중단되면 지역 변수가 사라진다"
+docs: ["28-02", "28-03"]
+data: trace
+model: observed
+model_note: >
+  _examples/concurrency의 예제를 실제로 실행하며 기록한 결과(trace.json)로 움직여요. "JVM" 층의 필드 값은
+  코루틴이 멈춰 있는 순간 continuation 객체를 리플렉션으로 읽은 값이며, Kotlin/JVM 컴파일러의 구현 세부예요.
+layers: [language, jvm]
+sources: [kotlin-spec:coroutines#coroutine-state-machine, repo:trace#conc-state-machine, repo:snapshot#state-machine.txt]
+verified_with: { kotlin: "2.0.21", jdk: "21" }
+priority: P1

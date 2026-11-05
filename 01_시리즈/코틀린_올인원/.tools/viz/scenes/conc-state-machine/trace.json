@@ -1,0 +1,128 @@
+{
+  "scene": "conc-state-machine",
+  "source": "_examples/concurrency/src/commonMain/kotlin/conc/internals/StateMachineDemo.kt",
+  "generator": "_examples/concurrency/src/jvmMain/kotlin/conc/trace/TraceMain.kt",
+  "verified_with": {
+    "kotlin": "2.0.21",
+    "jvm": "21"
+  },
+  "events": [
+    {
+      "type": "log",
+      "actor": "outside",
+      "text": "바깥: 코루틴 시작",
+      "line": 53,
+      "driverLine": 53,
+      "callback": false,
+      "thread": "main"
+    },
+    {
+      "type": "log",
+      "actor": "coroutine",
+      "text": "코루틴: 물 400ml를 끓이기 시작",
+      "line": 33,
+      "driverLine": 54,
+      "callback": false,
+      "thread": "main"
+    },
+    {
+      "type": "suspend",
+      "point": 1,
+      "line": 34,
+      "jvm": {
+        "continuationClass": "conc.internals.StateMachineDemoKt$makeTea$1",
+        "fields": {
+          "I$0": 2,
+          "I$1": 400,
+          "L$0": "Pauser 객체",
+          "L$1": "로그 목록(2줄)",
+          "label": 1,
+          "result": null
+        },
+        "chain": ["kotlin.coroutines.SafeContinuation", "conc.internals.StateMachineDemoKt$makeTea$1", "conc.internals.StateMachineDemoKt$runTeaDemo$tea$1", "conc.internals.StateMachineDemoKt$runTeaDemo$$inlined$Continuation$1"]
+      }
+    },
+    {
+      "type": "log",
+      "actor": "outside",
+      "text": "바깥: 코루틴이 멈춤 → 다른 일을 함",
+      "line": 57,
+      "driverLine": 57,
+      "callback": false,
+      "thread": "main"
+    },
+    {
+      "type": "resume",
+      "point": 1
+    },
+    {
+      "type": "log",
+      "actor": "coroutine",
+      "text": "코루틴: 찻잎 2스푼을 넣음",
+      "line": 35,
+      "driverLine": 58,
+      "callback": false,
+      "thread": "main"
+    },
+    {
+      "type": "suspend",
+      "point": 2,
+      "line": 36,
+      "jvm": {
+        "continuationClass": "conc.internals.StateMachineDemoKt$makeTea$1",
+        "fields": {
+          "I$0": 2,
+          "I$1": 400,
+          "L$0": "로그 목록(4줄)",
+          "L$1": null,
+          "label": 2,
+          "result": "Unit"
+        },
+        "chain": ["kotlin.coroutines.SafeContinuation", "conc.internals.StateMachineDemoKt$makeTea$1", "conc.internals.StateMachineDemoKt$runTeaDemo$tea$1", "conc.internals.StateMachineDemoKt$runTeaDemo$$inlined$Continuation$1"]
+      }
+    },
+    {
+      "type": "log",
+      "actor": "outside",
+      "text": "바깥: 다시 멈춤 → 또 다른 일을 함",
+      "line": 59,
+      "driverLine": 59,
+      "callback": false,
+      "thread": "main"
+    },
+    {
+      "type": "resume",
+      "point": 2
+    },
+    {
+      "type": "log",
+      "actor": "coroutine",
+      "text": "코루틴: 차 2잔 완성 (물 400ml)",
+      "line": 37,
+      "driverLine": 60,
+      "callback": false,
+      "thread": "main"
+    },
+    {
+      "type": "complete"
+    },
+    {
+      "type": "log",
+      "actor": "outside",
+      "text": "바깥: 코루틴 종료 (성공=true)",
+      "line": 55,
+      "driverLine": 60,
+      "callback": true,
+      "thread": "main"
+    },
+    {
+      "type": "log",
+      "actor": "outside",
+      "text": "바깥: 데모 끝",
+      "line": 61,
+      "driverLine": 61,
+      "callback": false,
+      "thread": "main"
+    }
+  ]
+}

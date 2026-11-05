@@ -1,0 +1,30 @@
+// 예제 복합 빌드 — 노트 코드의 원본이자 검증 대상 (코틀린_설계_01_구조와_규약 §9, ADR-0007)
+// 실행: ./gradlew -p examples check verifyCompileErrors verifyBytecodeSnapshots verifyTraces
+
+pluginManagement {
+    includeBuild("build-logic")
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+plugins {
+    // JDK 툴체인 자동 내려받기 (Kotlin 공식 Gradle 문서 권장)
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+}
+
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+    }
+}
+
+rootProject.name = "kai-examples"
+
+include(
+    "core",          // 언어 핵심 예제 (멀티플랫폼: JVM·JS·Wasm·Native)
+    "concurrency",   // 코루틴·동시성 예제 + 시각화 실행 기록 생성기
+    "platform-jvm",  // JVM 전용 비교 컴파일(예: -Xlambdas=class)과 바이트코드 스냅숏
+    "verifier",      // 컴파일 실패 기대·바이트코드 스냅숏 검사 도구
+)

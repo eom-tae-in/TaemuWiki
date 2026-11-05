@@ -1,0 +1,75 @@
+# 용어 표준 — 본문에서 쓰는 한국어 용어와 금지 번역어
+# term: 본문에서 쓰는 표기 / en: 영어 원어 / avoid: 쓰지 않는 표기(검사 도구가 오류로 처리)
+# 첫 등장 시 "term(en)" 형식으로 병기합니다. (writing-guide §2)
+# 공식 한국어 문서가 없으므로 이 표가 이 프로젝트의 기준입니다. 바꿀 때는 결정 기록을 남깁니다.
+
+version: 1
+terms:
+  # 언어 일반
+  - { term: 타입, en: type, avoid: [자료형] }
+  - { term: 타입 추론, en: type inference, avoid: [형식 유추, 타입 유추] }
+  - { term: 스마트 캐스트, en: smart cast, avoid: [스마트캐스트, 똑똑한 캐스트, 스마트 형변환] }
+  - { term: 흐름 기반 타입 지정, en: flow-sensitive typing }
+  - { term: 데이터 흐름 분석, en: data-flow analysis }
+  - { term: 널이 될 수 있는 타입, en: nullable type, avoid: [널러블 타입, 널 허용형] }
+  - { term: 널이 될 수 없는 타입, en: non-null type }
+  - { term: 플랫폼 타입, en: platform type }
+  - { term: 프로퍼티, en: property, avoid: [속성] }
+  - { term: backing field, en: backing field, avoid: [뒷받침하는 필드, 백킹 필드] }
+  - { term: 수신 객체, en: receiver, avoid: [리시버 객체] }
+  - { term: 확장 함수, en: extension function }
+  - { term: 고차 함수, en: higher-order function }
+  - { term: 함수 타입, en: function type }
+  - { term: 람다, en: lambda, avoid: [람다식 함수] }
+  - { term: 익명 함수, en: anonymous function }
+  - { term: 지역 함수, en: local function, avoid: [로컬 함수] }
+  - { term: 지역 변수, en: local variable, avoid: [로컬 변수] }
+  - { term: 클로저, en: closure }
+  - { term: 캡처, en: capture, avoid: [포획] }
+  - { term: 객체 식, en: object expression }
+  - { term: 인라인 함수, en: inline function }
+  - { term: 비지역 반환, en: non-local return }
+  - { term: 레이블, en: label, avoid: [라벨] }
+  - { term: 스코프, en: scope, avoid: [유효 범위] }
+  - { term: 범위, en: range }
+  - { term: 불변, en: immutable }
+  - { term: 읽기 전용, en: read-only }
+  - { term: 가변, en: mutable }
+  - { term: 동등성, en: equality }
+  - { term: 변성, en: variance }
+  - { term: 타입 소거, en: type erasure }
+  - { term: 제네릭, en: generics, avoid: [제너릭] }
+  - { term: 모듈, en: module }
+  - { term: 가시성 변경자, en: visibility modifier, avoid: [접근 제한자] }
+  - { term: 컴파일 타임, en: compile time }
+  - { term: 런타임, en: runtime }
+  - { term: 진단, en: diagnostic }
+  - { term: 명세, en: specification }
+  # 메모리·실행
+  - { term: 스택, en: stack }
+  - { term: 힙, en: heap }
+  - { term: 호출 스택, en: call stack }
+  - { term: 스택 프레임, en: stack frame }
+  - { term: 바이트코드, en: bytecode }
+  - { term: 가비지 컬렉션, en: garbage collection, avoid: [쓰레기 수집] }
+  # 동시성·코루틴
+  - { term: 코루틴, en: coroutine }
+  - { term: 중단 함수, en: suspend function, avoid: [서스펜드 함수, 서스펜딩 함수] }
+  - { term: 중단 지점, en: suspension point, avoid: [서스펜션 포인트] }
+  - { term: 중단, en: suspension }
+  - { term: 재개, en: resume, avoid: [리줌] }
+  - { term: 컨티뉴에이션, en: continuation, avoid: [연속체, 계속체] }
+  - { term: 컨티뉴에이션 전달 방식, en: continuation-passing style (CPS) }
+  - { term: 상태 머신, en: state machine, avoid: [상태 기계] }
+  - { term: 인터셉터, en: interceptor }
+  - { term: 디스패처, en: dispatcher }
+  - { term: 구조적 동시성, en: structured concurrency }
+  - { term: 동시성, en: concurrency }
+  - { term: 병렬성, en: parallelism }
+  - { term: 블로킹, en: blocking }
+  - { term: 스레드, en: thread, avoid: [쓰레드] }
+  - { term: 경쟁 조건, en: race condition, avoid: [레이스 컨디션] }
+  # 도구
+  - { term: 컴파일러 플러그인, en: compiler plugin }
+  - { term: 소스셋, en: source set, avoid: [소스 세트] }
+  - { term: 타깃, en: target, avoid: [타겟] }

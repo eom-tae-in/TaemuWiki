@@ -1,0 +1,57 @@
+# 코틀린 올인원 사이트를 GitHub Pages로 배포 (ADR-0007)
+# 주소: https://eom-tae-in.github.io/TaemuWiki/kotlin/
+# 처음 한 번: 저장소 Settings → Pages → Build and deployment → Source를 "GitHub Actions"로 바꿔요.
+name: Kotlin Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["01_시리즈/코틀린_올인원/**", ".github/workflows/kotlin-pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: kotlin-pages
+  cancel-in-progress: false
+
+env:
+  SERIES: 01_시리즈/코틀린_올인원
+  SITE_BASE: /TaemuWiki/kotlin
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.SERIES }}/.tools
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ env.SERIES }}/.tools/package-lock.json
+      - run: npm ci
+      - run: npm run viz:build && npm run site:build
+      # 사이트는 /TaemuWiki/kotlin/ 아래에서 열리므로, 산출물을 kotlin/ 폴더에 담아 올린다
+      - name: 배포용 폴더 만들기
+        run: |
+          mkdir -p "$RUNNER_TEMP/pages" && cp -r site/dist "$RUNNER_TEMP/pages/kotlin"
+          echo '<meta charset="utf-8"><meta http-equiv="refresh" content="0; url=kotlin/"><a href="kotlin/">코틀린 올인원</a>' > "$RUNNER_TEMP/pages/index.html"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/pages
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}kotlin/
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,382 @@
+# 시각화 계획 레지스트리 — 설계 문서 04 §7의 40개 장면 (원본)
+# 장면을 만들면 viz/scenes/<id>/scene.yml을 추가합니다. scene.yml이 있으면 그쪽이 우선합니다.
+# 최초 생성: tools/migrate/design-to-viz-plan.mjs (2026-10-23)
+version: 1
+scenes:
+  - code: V01
+    id: found-references
+    title: 변수와 객체 참조의 연결
+    kind: T
+    docs:
+      - "02-01"
+      - "02-02"
+      - "09-02"
+    goal: '`val`은 참조를 고정할 뿐 객체 변경은 막지 않음을, 두 변수가 같은 객체를 가리킬 때 일어나는 일을 설명'
+    data: hand
+    priority: P1
+  - code: V02
+    id: core-smart-cast
+    title: null 검사와 스마트 캐스트
+    kind: T+M
+    docs:
+      - "11-04"
+    goal: 흐름에 따라 같은 변수의 타입이 `String?`→`String`으로 좁혀지는 지점과, `var`·커스텀 getter·다른 모듈 등에서 좁혀지지 않는 이유
+    data: compile
+    priority: P1
+  - code: V03
+    id: core-equality
+    title: '`==`와 `===`'
+    kind: D
+    docs:
+      - "10-06"
+    goal: 구조적 동등성과 참조 동등성의 차이, 박싱이 결과에 끼치는 영향(플랫폼 층 표시)
+    data: compile+hand
+    priority: P2
+  - code: V04
+    id: core-closure-capture
+    title: 람다가 외부 변수를 캡처하는 과정
+    kind: T, 층 전환
+    docs:
+      - "12-06"
+      - "12-10"
+    goal: '언어 모델: 람다가 변수 자체를 공유함 / JVM 층: `val`은 값 복사, `var`는 `Ref` 객체로 감싸짐'
+    data: hand + bytecode
+    priority: P1
+  - code: V05
+    id: core-hof-call-order
+    title: 고차 함수에서 람다가 실행되는 시점
+    kind: T
+    docs:
+      - "12-08"
+    goal: 람다를 "넘기는 것"과 "호출하는 것"의 차이를 호출 스택으로 설명
+    data: trace
+    priority: P2
+  - code: V06
+    id: core-inline-expansion
+    title: inline 전개와 비지역 return
+    kind: T
+    docs:
+      - "17-02"
+      - "17-03"
+    goal: 호출 지점에 본문이 펼쳐지는 모습, `return`이 어디로 빠져나가는지
+    data: bytecode
+    priority: P2
+  - code: V07
+    id: core-extension-dispatch
+    title: 확장 함수의 정적 해석
+    kind: M(예측)
+    docs:
+      - "16-01"
+    goal: 선언 타입과 실제 객체 타입을 바꿔 가며 멤버/확장 중 무엇이 호출되는지 예측
+    data: compile+trace
+    priority: P2
+  - code: V08
+    id: core-init-order
+    title: 클래스 초기화 순서
+    kind: T
+    docs:
+      - "13-02"
+    goal: 프로퍼티 초기화·`init` 블록·상위 클래스 생성자의 실행 순서, `open` 멤버 호출 시 미초기화 값 노출
+    data: trace
+    priority: P2
+  - code: V09
+    id: core-property-delegation
+    title: 프로퍼티 위임 호출 흐름
+    kind: T
+    docs:
+      - "14-07"
+    goal: 접근 시 `getValue` 호출, `lazy`의 최초 계산과 이후 재사용
+    data: trace
+    priority: P3
+  - code: V10
+    id: core-variance
+    title: 변성 할당 검사기
+    kind: M
+    docs:
+      - "15-03"
+    goal: '`List<Cat>`→`List<Animal>`은 되고 `MutableList`는 안 되는 이유를 생산자/소비자로 설명'
+    data: compile
+    priority: P2
+  - code: V11
+    id: core-type-hierarchy
+    title: 타입 계층 (Any·Nothing·nullable)
+    kind: D
+    docs:
+      - "10-02"
+    goal: 서브타입 관계를 클릭으로 따라가며 `Nothing`이 모든 타입의 하위 타입인 의미
+    data: hand
+    priority: P2
+  - code: V12
+    id: core-sequence-vs-collection
+    title: 컬렉션 vs 시퀀스 처리 순서
+    kind: T+M
+    docs:
+      - "18-09"
+      - "18-10"
+    goal: 단계별(컬렉션) vs 원소별(시퀀스) 처리, `take(n)` 변경에 따른 연산 횟수 변화
+    data: trace
+    priority: P1
+  - code: V13
+    id: core-collection-hierarchy
+    title: 컬렉션 인터페이스 계층
+    kind: S
+    docs:
+      - "18-01"
+    goal: 읽기 전용과 가변 인터페이스의 관계
+    data: hand
+    priority: P3
+  - code: V14
+    id: core-exception-unwinding
+    title: 예외와 호출 스택 풀림
+    kind: T
+    docs:
+      - "19-01"
+    goal: '`throw`에서 가장 가까운 `catch`까지 스택이 풀리고 `finally`가 실행되는 순서'
+    data: trace
+    priority: P3
+  - code: V15
+    id: conc-threads-and-coroutines
+    title: 프로세스·스레드·코루틴의 관계
+    kind: D+T
+    docs:
+      - "04-01"
+      - "24-02"
+    goal: 코루틴은 스레드 위에서 실행되다 내려오고 다시 올라타는 작업 단위임을 설명 (비유의 한계 포함)
+    data: hand
+    priority: P1
+  - code: V16
+    id: conc-blocking-vs-suspending
+    title: 블로킹 vs 중단
+    kind: M
+    docs:
+      - "25-01"
+    goal: '`Thread.sleep`과 `delay`가 같은 스레드의 다른 코루틴에 미치는 차이'
+    data: trace
+    priority: P1
+  - code: V17
+    id: conc-state-machine
+    title: 중단과 재개 — 상태 머신
+    kind: T, 층 전환
+    docs:
+      - "28-02"
+      - "28-03"
+    goal: 중단 지점마다 label과 지역 변수가 continuation에 저장되고 재개 시 이어지는 과정
+    data: bytecode + trace
+    priority: P1
+  - code: V18
+    id: conc-dispatchers
+    title: Dispatcher와 `withContext`
+    kind: T
+    docs:
+      - "26-02"
+    goal: 각 줄이 어느 스레드(풀)에서 실행되는지, 전환 지점이 어디인지
+    data: trace
+    priority: P1
+  - code: V19
+    id: conc-job-tree
+    title: Job 트리와 취소 전파
+    kind: T+M
+    docs:
+      - "25-04"
+      - "26-04"
+    goal: 부모가 자식 완료를 기다리고, 취소가 위에서 아래로 전파되는 순서
+    data: trace
+    priority: P1
+  - code: V20
+    id: conc-supervisor
+    title: 일반 Job vs SupervisorJob 예외 처리
+    kind: M, 나란히 비교
+    docs:
+      - "27-04"
+      - "27-05"
+    goal: 실패할 자식을 골라 두 구조의 결과(형제 취소 여부, 부모 상태)를 비교
+    data: trace
+    priority: P1
+  - code: V21
+    id: conc-cooperative-cancellation
+    title: 협력적 취소
+    kind: M
+    docs:
+      - "27-01"
+    goal: 중단 지점·`ensureActive` 유무에 따라 취소가 반영되는지
+    data: trace
+    priority: P2
+  - code: V22
+    id: conc-cold-flow
+    title: Flow 수집(콜드 스트림)
+    kind: T
+    docs:
+      - "29-02"
+    goal: '`collect`할 때마다 생산 코드가 새로 실행되고 연산자를 원소별로 통과함'
+    data: trace
+    priority: P1
+  - code: V23
+    id: conc-flow-buffering
+    title: Flow 버퍼링 전략 비교
+    kind: M, 속도 조절
+    docs:
+      - "29-05"
+    goal: '`buffer`·`conflate`·`collectLatest`가 느린 수집자 앞에서 값을 처리·생략·취소하는 방식'
+    data: trace
+    priority: P1
+  - code: V24
+    id: conc-flow-cancellation
+    title: Flow 취소와 완료
+    kind: T
+    docs:
+      - "29-07"
+      - "29-06"
+    goal: '`take(2)`가 업스트림을 취소하는 시점, `onCompletion` 실행 순서'
+    data: trace
+    priority: P2
+  - code: V25
+    id: conc-state-shared-flow
+    title: StateFlow와 SharedFlow
+    kind: M
+    docs:
+      - "30-02"
+      - "30-03"
+    goal: 늦게 온 구독자가 받는 값, 같은 값의 병합, `replay`의 효과
+    data: trace
+    priority: P1
+  - code: V26
+    id: conc-channel
+    title: Channel을 통한 데이터 전달
+    kind: M
+    docs:
+      - "31-01"
+      - "31-02"
+    goal: 용량 유형별로 `send`/`receive`가 중단되는 시점
+    data: trace
+    priority: P1
+  - code: V27
+    id: conc-race-and-mutex
+    title: 경쟁 조건과 Mutex
+    kind: M(학습자가 스케줄러)
+    docs:
+      - "04-05"
+      - conc.shared-state.*
+    goal: 읽기-수정-쓰기 사이 인터리빙을 직접 골라 갱신 손실을 재현하고, `Mutex`로 막히는 모습 확인
+    data: hand (+ 실제 스트레스 테스트로 현상 재현)
+    priority: P1
+  - code: V35
+    id: conc-cost-comparison
+    title: 코루틴과 스레드의 생성 비용
+    kind: S(실측 차트)
+    docs:
+      - "24-04"
+    goal: 동시 작업 수에 따른 메모리·시간 비교 (측정 환경 명시)
+    data: measure
+    priority: P2
+  - code: V36
+    id: conc-context-composition
+    title: CoroutineContext 합성
+    kind: D+T
+    docs:
+      - "26-01"
+    goal: '`+` 합성과 자식의 컨텍스트 상속·덮어쓰기'
+    data: trace
+    priority: P2
+  - code: V37
+    id: conc-cold-vs-hot
+    title: 콜드 vs 핫
+    kind: T
+    docs:
+      - "30-01"
+    goal: 구독자 유무에 따른 생산 시작 여부
+    data: trace
+    priority: P2
+  - code: V38
+    id: conc-select
+    title: select
+    kind: T
+    docs:
+      - "31-04"
+    goal: 여러 채널 중 먼저 준비된 쪽이 선택되는 과정
+    data: trace
+    priority: P3
+  - code: V28
+    id: plat-compilation-pipeline
+    title: 플랫폼별 컴파일·실행 과정
+    kind: T
+    docs:
+      - "07-06"
+      - "39-01"
+      - "47-01"
+    goal: 같은 소스가 공통 프런트엔드·IR을 거쳐 JVM 바이트코드·JS·Wasm·네이티브 바이너리가 되고 각각 어떤 런타임에서 실행되는지
+    data: hand (공식 문서 근거) + 실제 빌드 산출물 목록
+    priority: P1
+  - code: V29
+    id: kmp-source-sets
+    title: KMP 소스셋 계층
+    kind: D
+    docs:
+      - "44-02"
+    goal: 타깃을 고르면 어떤 소스셋이 그 컴파일에 포함되는지 강조
+    data: hand (계층 템플릿 근거) + Gradle 출력
+    priority: P1
+  - code: V30
+    id: kmp-expect-actual
+    title: expect/actual 연결
+    kind: D
+    docs:
+      - "44-03"
+    goal: 공통 선언과 플랫폼 구현이 컴파일 시 짝지어지는 방식
+    data: hand
+    priority: P2
+  - code: V31
+    id: tool-gradle-lifecycle
+    title: Gradle 생명주기와 태스크 그래프
+    kind: T
+    docs:
+      - "46-01"
+    goal: 초기화·구성·실행 단계와 태스크 의존 관계
+    data: trace (Gradle 출력)
+    priority: P2
+  - code: V32
+    id: tool-api-vs-implementation
+    title: '`api` vs `implementation`과 재컴파일 범위'
+    kind: M
+    docs:
+      - "46-03"
+    goal: 의존성 구성에 따라 변경이 전파되는 모듈 범위
+    data: hand
+    priority: P3
+  - code: V33
+    id: found-gc-reachability
+    title: GC 도달 가능성과 메모리 누수
+    kind: T
+    docs:
+      - "02-03"
+      - "40-07"
+    goal: 루트에서 도달 가능한 객체만 남는 과정, 람다·리스너 캡처로 인한 누수
+    data: hand (개념 모델)
+    priority: P2
+  - code: V34
+    id: track-compose-recomposition
+    title: Compose 재구성 범위
+    kind: T
+    docs:
+      - "59-06"
+    goal: 상태 변경이 어떤 컴포저블을 다시 실행시키는지
+    data: trace (재구성 횟수 기록)
+    priority: P2
+  - code: V39
+    id: plat-kotlin-from-java
+    title: 코틀린 선언이 자바에서 보이는 모습
+    kind: D
+    docs:
+      - "40-05"
+      - "40-03"
+    goal: 최상위 함수·프로퍼티·companion·기본 인자·`@Jvm*` 어노테이션의 효과
+    data: bytecode
+    priority: P2
+  - code: V40
+    id: core-sealed-when
+    title: sealed 계층과 `when` 완전성
+    kind: S
+    docs:
+      - "13-08"
+    goal: 닫힌 계층이 완전성 검사를 가능하게 하는 이유
+    data: hand
+    priority: P3

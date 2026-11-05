@@ -1,0 +1,19 @@
+{
+  "name": "@kai/viz",
+  "private": true,
+  "type": "module",
+  "description": "단계 실행형·실험형 학습 시각화 엔진(웹 컴포넌트 <kt-viz>)과 장면들",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "npm run typecheck && node --import tsx scripts/build.ts",
+    "test": "node --import tsx --test tests/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2",
+    "js-yaml": "^4.1.0",
+    "@types/js-yaml": "^4.0.9",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

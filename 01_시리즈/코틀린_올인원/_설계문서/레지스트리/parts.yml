@@ -1,0 +1,66 @@
+# 파트 번호 ↔ 원래 설계(02 상세 목차)의 장 폴더
+# name: 파트 폴더 이름(NN_ 뒤), area: 영역(홈에서 묶어 보여 줄 단위)
+- {nn: "00", name: 가이드, area: 시작, from: [index.md, roadmaps]}
+- {nn: "01", name: 컴퓨터가_프로그램을_실행하는_방식, area: 선수_지식, from: [10-foundations/01-how-computers-run-programs], desc: "컴퓨터가 프로그램을 실행하는 방식"}
+- {nn: "02", name: 메모리와_값, area: 선수_지식, from: [10-foundations/02-memory-and-values], desc: "메모리와 값"}
+- {nn: "03", name: 프로그래밍_공통_개념, area: 선수_지식, from: [10-foundations/03-programming-concepts], desc: "프로그래밍 공통 개념"}
+- {nn: "04", name: 동시성_기초, area: 선수_지식, from: [10-foundations/04-concurrency-foundations], desc: "동시성 기초 (코루틴의 선수 지식)"}
+- {nn: "05", name: 도구_기초, area: 선수_지식, from: [10-foundations/05-tools-foundations], desc: "도구 기초"}
+- {nn: "06", name: 네트워크와_웹_기초, area: 선수_지식, from: [10-foundations/06-network-and-web-basics], desc: "웹 기초 (트랙 선수 지식, 핵심 경로 아님)"}
+- {nn: "07", name: 코틀린_소개, area: 소개와_환경, from: [20-intro/01-what-is-kotlin]}
+- {nn: "08", name: 개발_환경, area: 소개와_환경, from: [20-intro/02-dev-environment]}
+- {nn: "09", name: 기본_문법과_제어_흐름, area: 언어_핵심, from: [30-core/01-basics], desc: "기본 문법과 제어 흐름"}
+- {nn: "10", name: 타입_시스템, area: 언어_핵심, from: [30-core/02-types], desc: "타입 시스템과 타입 추론"}
+- {nn: "11", name: null_안전성, area: 언어_핵심, from: [30-core/03-null-safety], desc: "null 안전성"}
+- {nn: "12", name: 함수와_람다, area: 언어_핵심, from: [30-core/04-functions], desc: "함수, 람다, 고차 함수, 클로저"}
+- {nn: "13", name: 클래스와_객체, area: 언어_핵심, from: [30-core/05-classes-and-objects], desc: "클래스, 인터페이스, 상속, 특별한 클래스"}
+- {nn: "14", name: 프로퍼티·규약·위임, area: 언어_핵심, from: [30-core/06-conventions-and-delegation], desc: "프로퍼티, 연산자 규약, 위임"}
+- {nn: "15", name: 제네릭, area: 언어_핵심, from: [30-core/07-generics], desc: "제네릭, 변성, 타입 소거, reified"}
+- {nn: "16", name: 확장과_수신_객체, area: 언어_핵심, from: [30-core/08-extensions-and-receivers], desc: "확장 함수·확장 프로퍼티·수신 객체"}
+- {nn: "17", name: inline_함수, area: 언어_핵심, from: [30-core/09-inline], desc: "inline, noinline, crossinline"}
+- {nn: "18", name: 컬렉션과_데이터_처리, area: 언어_핵심, from: [30-core/10-collections-and-data], desc: "컬렉션, 시퀀스, 배열과 데이터 처리"}
+- {nn: "19", name: 예외와_오류_모델링, area: 언어_핵심, from: [30-core/11-errors-and-exceptions], desc: "예외 처리와 오류 모델링"}
+- {nn: "20", name: 객체지향과_함수형, area: 언어_핵심, from: [30-core/12-paradigms], desc: "객체지향과 함수형 프로그래밍"}
+- {nn: "21", name: DSL과_타입_안전_빌더, area: 언어_핵심, from: [30-core/13-dsl], desc: "DSL과 타입 안전한 빌더"}
+- {nn: "22", name: 애노테이션·리플렉션·메타프로그래밍, area: 언어_핵심, from: [30-core/14-annotations-reflection-metaprogramming]}
+- {nn: "23", name: 실험적_언어_기능, area: 언어_핵심, from: [30-core/15-language-previews], desc: "실험적·예고 언어 기능 격리 구역"}
+- {nn: "24", name: 코루틴이_필요한_이유, area: 동시성과_코루틴, from: [40-concurrency/01-why-coroutines]}
+- {nn: "25", name: 코루틴_기초, area: 동시성과_코루틴, from: [40-concurrency/02-coroutine-basics]}
+- {nn: "26", name: 컨텍스트·디스패처·Job, area: 동시성과_코루틴, from: [40-concurrency/03-context-dispatchers-jobs]}
+- {nn: "27", name: 취소와_예외, area: 동시성과_코루틴, from: [40-concurrency/04-cancellation-and-exceptions]}
+- {nn: "28", name: 코루틴_내부_동작, area: 동시성과_코루틴, from: [40-concurrency/05-coroutines-internals], desc: "suspend 함수, continuation, 상태 머신"}
+- {nn: "29", name: Flow, area: 동시성과_코루틴, from: [40-concurrency/06-flow]}
+- {nn: "30", name: 핫_스트림, area: 동시성과_코루틴, from: [40-concurrency/07-hot-streams], desc: "StateFlow, SharedFlow"}
+- {nn: "31", name: 채널과_select, area: 동시성과_코루틴, from: [40-concurrency/08-channels-and-select]}
+- {nn: "32", name: 공유_상태와_동기화, area: 동시성과_코루틴, from: [40-concurrency/09-shared-state], desc: "공유 상태와 동기화"}
+- {nn: "33", name: 코루틴_테스트와_디버깅, area: 동시성과_코루틴, from: [40-concurrency/10-testing-and-debugging]}
+- {nn: "34", name: 코루틴_실전, area: 동시성과_코루틴, from: [40-concurrency/11-coroutines-in-practice]}
+- {nn: "35", name: 표준_라이브러리_둘러보기, area: 라이브러리, from: [50-libraries/01-stdlib-tour]}
+- {nn: "36", name: 직렬화, area: 라이브러리, from: [50-libraries/02-serialization], desc: "직렬화와 kotlinx.serialization"}
+- {nn: "37", name: 날짜와_시간, area: 라이브러리, from: [50-libraries/03-datetime], desc: "날짜·시간"}
+- {nn: "38", name: 그_밖의_공식_라이브러리, area: 라이브러리, from: [50-libraries/04-other-official-libraries]}
+- {nn: "39", name: 플랫폼_개요, area: 플랫폼, from: [60-platforms/01-overview]}
+- {nn: "40", name: Kotlin_JVM과_자바_상호운용, area: 플랫폼, from: [60-platforms/02-jvm], desc: "Kotlin/JVM과 자바 상호운용"}
+- {nn: "41", name: Kotlin_JS, area: 플랫폼, from: [60-platforms/03-js], desc: "Kotlin/JS"}
+- {nn: "42", name: Kotlin_Wasm, area: 플랫폼, from: [60-platforms/04-wasm], desc: "Kotlin/Wasm"}
+- {nn: "43", name: Kotlin_Native, area: 플랫폼, from: [60-platforms/05-native], desc: "Kotlin/Native"}
+- {nn: "44", name: 멀티플랫폼_개념, area: 멀티플랫폼, from: [70-multiplatform/01-concepts]}
+- {nn: "45", name: 멀티플랫폼_실전, area: 멀티플랫폼, from: [70-multiplatform/02-in-practice]}
+- {nn: "46", name: Gradle과_빌드, area: 도구, from: [80-tooling/01-gradle], desc: "Gradle과 Kotlin DSL, 의존성·빌드 관리"}
+- {nn: "47", name: 컴파일러, area: 도구, from: [80-tooling/02-compiler], desc: "컴파일러와 컴파일 과정"}
+- {nn: "48", name: 코드_생성, area: 도구, from: [80-tooling/03-code-generation], desc: "KSP, KAPT, 컴파일러 플러그인"}
+- {nn: "49", name: 테스트, area: 도구, from: [80-tooling/04-testing], desc: "단위·통합 테스트"}
+- {nn: "50", name: 디버깅과_로깅, area: 도구, from: [80-tooling/05-debugging-logging]}
+- {nn: "51", name: 코드_품질, area: 도구, from: [80-tooling/06-quality], desc: "정적 분석과 코드 품질"}
+- {nn: "52", name: IDE, area: 도구, from: [80-tooling/07-ide]}
+- {nn: "53", name: API와_모듈_설계, area: 엔지니어링, from: [90-engineering/01-api-and-module-design], desc: "API 설계와 모듈 설계"}
+- {nn: "54", name: 호환성, area: 엔지니어링, from: [90-engineering/02-compatibility]}
+- {nn: "55", name: 라이브러리_개발, area: 엔지니어링, from: [90-engineering/03-library-development]}
+- {nn: "56", name: 리팩터링과_관용구, area: 엔지니어링, from: [90-engineering/04-refactoring-and-idioms]}
+- {nn: "57", name: 운영과_문제_해결, area: 엔지니어링, from: [90-engineering/05-operations], desc: "운영과 문제 해결"}
+- {nn: "58", name: 트랙_서버, area: 트랙, from: [tracks/server], desc: "서버 개발"}
+- {nn: "59", name: 트랙_안드로이드, area: 트랙, from: [tracks/android], desc: "안드로이드와 Compose"}
+- {nn: "60", name: 트랙_Compose_Multiplatform, area: 트랙, from: [tracks/compose-multiplatform]}
+- {nn: "61", name: 트랙_데이터와_스크립팅, area: 트랙, from: [tracks/data-and-scripting]}
+- {nn: "62", name: 실전_사례, area: 사례와_레퍼런스, from: [cases], desc: "실전 사례와 트러블슈팅"}
+- {nn: "99", name: 레퍼런스, area: 사례와_레퍼런스, from: [reference], desc: "레퍼런스"}

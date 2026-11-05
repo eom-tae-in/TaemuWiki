@@ -1,0 +1,57 @@
+# 공식 출처 목록 — 본문의 근거 속성(src="키" 또는 "키#앵커")과 front matter sources가 가리키는 대상.
+# kind: docs(공식 문서) | spec(언어 명세) | keep(설계 제안) | api(API 레퍼런스) | repo(공식 저장소) | blog(공식 블로그)
+# checked: 마지막으로 내용을 직접 확인한 날짜. 확인 기록은 meta/source-checks/에 남깁니다.
+
+version: 1
+sources:
+  # --- 언어 문서 ---
+  kotlin-docs:typecasts:            { url: "https://kotlinlang.org/docs/typecasts.html", kind: docs, checked: 2026-10-23 }
+  kotlin-docs:null-safety:          { url: "https://kotlinlang.org/docs/null-safety.html", kind: docs, checked: 2026-10-23 }
+  kotlin-docs:lambdas:              { url: "https://kotlinlang.org/docs/lambdas.html", kind: docs, checked: 2026-10-23 }
+  kotlin-docs:inline-functions:     { url: "https://kotlinlang.org/docs/inline-functions.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:visibility-modifiers: { url: "https://kotlinlang.org/docs/visibility-modifiers.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:delegated-properties: { url: "https://kotlinlang.org/docs/delegated-properties.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:inline-classes:       { url: "https://kotlinlang.org/docs/inline-classes.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:coroutines-overview:  { url: "https://kotlinlang.org/docs/coroutines-overview.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:debug-coroutines-with-idea: { url: "https://kotlinlang.org/docs/debug-coroutines-with-idea.html", kind: docs, checked: 2026-10-23 }
+  kotlin-docs:coroutines-debugging: { url: "https://kotlinlang.org/docs/coroutines-debugging.html", kind: docs, checked: 2026-10-23 }
+  kotlin-docs:select-expression:    { url: "https://kotlinlang.org/docs/select-expression.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:java-interop:         { url: "https://kotlinlang.org/docs/java-interop.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:compiler-reference:   { url: "https://kotlinlang.org/docs/compiler-reference.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:k2-migration:         { url: "https://kotlinlang.org/docs/k2-compiler-migration-guide.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:components-stability: { url: "https://kotlinlang.org/docs/components-stability.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:releases:             { url: "https://kotlinlang.org/docs/releases.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:unused-return-value-checker: { url: "https://kotlinlang.org/docs/unused-return-value-checker.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:native-swift-export:  { url: "https://kotlinlang.org/docs/native-swift-export.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:kotlin-lsp:           { url: "https://kotlinlang.org/docs/kotlin-lsp.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:whatsnew20:           { url: "https://kotlinlang.org/docs/whatsnew20.html", kind: docs, checked: 2026-10-23 }
+  kotlin-docs:whatsnew22:           { url: "https://kotlinlang.org/docs/whatsnew22.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:whatsnew23:           { url: "https://kotlinlang.org/docs/whatsnew23.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:whatsnew2320:         { url: "https://kotlinlang.org/docs/whatsnew2320.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:whatsnew24:           { url: "https://kotlinlang.org/docs/whatsnew24.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:whatsnew-eap:         { url: "https://kotlinlang.org/docs/whatsnew-eap.html", kind: docs, checked: 2026-10-22 }
+  kmp-docs:expect-actual:           { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-expect-actual.html", kind: docs, checked: 2026-10-22 }
+  kmp-docs:supported-platforms:     { url: "https://kotlinlang.org/docs/multiplatform/supported-platforms.html", kind: docs, checked: 2026-10-22 }
+  kmp-docs:kotlin-toolchain:        { url: "https://kotlinlang.org/docs/multiplatform/kotlin-toolchain.html", kind: docs, checked: 2026-10-22 }
+
+  # --- 명세·설계 ---
+  kotlin-spec:type-inference:       { url: "https://kotlinlang.org/spec/type-inference.html", kind: spec, checked: 2026-10-23, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:coroutines:           { url: "https://kotlinlang.org/spec/asynchronous-programming-with-coroutines.html", kind: spec, checked: 2026-10-23, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:declarations:         { url: "https://kotlinlang.org/spec/declarations.html", kind: spec, checked: 2026-10-22 }
+  keep:coroutines:                  { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0164-coroutines.md", kind: keep, checked: 2026-10-23 }
+  keep:rich-errors:                 { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0441-rich-errors-motivation.md", kind: keep, checked: 2026-10-22 }
+
+  # --- API ---
+  kotlin-api:kotlin.coroutines:     { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/", kind: api, checked: 2026-10-22 }
+  kotlin-api:kotlin.coroutines.intrinsics: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines.intrinsics/", kind: api, checked: 2026-10-22 }
+  kotlin-api:kotlin.concurrent.atomics: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.concurrent.atomics/", kind: api, checked: 2026-10-22 }
+
+  # --- 라이브러리 저장소 ---
+  kotlinx-coroutines:annotations:   { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/common/src/Annotations.kt", kind: repo, checked: 2026-10-22 }
+  kotlinx-coroutines:changes:       { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/master/CHANGES.md", kind: repo, checked: 2026-10-22 }
+
+  # --- 이 저장소의 검증 산출물 (근거로 인용 가능) ---
+  repo:snapshot:                    { url: "examples/platform-jvm/bytecode-snapshots/", kind: repo, note: "javap 스냅숏. 키 뒤에 #파일명" }
+  repo:test:                        { url: "examples/", kind: repo, note: "테스트 이름. 키 뒤에 #클래스.함수" }
+  repo:compile-error:               { url: "examples/core/src/compileErrors/", kind: repo, note: "컴파일 실패 기대 파일. 키 뒤에 #파일명" }
+  repo:trace:                       { url: "viz/scenes/", kind: repo, note: "실행 기록. 키 뒤에 #장면 id" }

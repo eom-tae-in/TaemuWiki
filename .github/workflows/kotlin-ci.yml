@@ -1,0 +1,91 @@
+# 코틀린 올인원 검증 (01_시리즈/코틀린_올인원/_설계문서/코틀린_검증_기준.md)
+# - 시리즈 폴더가 바뀐 PR·main 푸시: 노트 검사·시각화·사이트 빌드 + Linux에서 예제(JVM·JS·Wasm·linuxX64)·실습
+# - 매일 밤(또는 수동): macOS에서 Apple 타깃 예제
+name: Kotlin CI
+
+on:
+  pull_request:
+    paths: ["01_시리즈/코틀린_올인원/**", ".github/workflows/kotlin-*.yml"]
+  push:
+    branches: [main]
+    paths: ["01_시리즈/코틀린_올인원/**", ".github/workflows/kotlin-*.yml"]
+  schedule:
+    - cron: "17 18 * * *"   # 매일 03:17 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kotlin-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SERIES: 01_시리즈/코틀린_올인원
+  LC_ALL: C.UTF-8
+
+jobs:
+  notes:
+    name: 노트 검사·시각화·사이트
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.SERIES }}/.tools
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ env.SERIES }}/.tools/package-lock.json
+      - run: npm ci
+      - name: 시각화 테스트·빌드
+        run: npm run viz:test && npm run viz:build
+      - name: 노트 검사 (front matter·번호·링크·근거·문체·스니펫·시각화·지도·버전, 위키 전체 파일 이름 중복)
+        run: npm run check
+      - name: 사이트 빌드
+        run: npm run site:build
+      - name: 진행 현황
+        run: npm run -s plan:report >> "$GITHUB_STEP_SUMMARY"
+
+  examples-linux:
+    name: 예제·실습 (JVM·JS·Wasm·linuxX64)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.SERIES }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v5   # 래퍼 JAR 검증 포함
+      - uses: actions/cache@v4
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ hashFiles('01_시리즈/코틀린_올인원/_examples/gradle/libs.versions.toml') }}
+      - name: 예제 테스트 + 컴파일 실패 기대 + 바이트코드 스냅숏 + 실행 기록
+        run: _examples/gradlew -p _examples verifyAll
+      - name: 실습 (스텁 컴파일 + 정답 테스트)
+        run: _examples/gradlew -p _실습 verifyExercises
+
+  examples-macos:
+    name: 예제 (Apple 타깃, 매일 밤)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: ${{ env.SERIES }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v5
+      - uses: actions/cache@v4
+        with:
+          path: ~/.konan
+          key: konan-${{ runner.os }}-${{ hashFiles('01_시리즈/코틀린_올인원/_examples/gradle/libs.versions.toml') }}
+      - run: _examples/gradlew -p _examples :core:macosArm64Test :concurrency:macosArm64Test

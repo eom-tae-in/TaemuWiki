@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "코틀린 올인원 노트 front matter",
+  "description": "파트 폴더(NN_이름/)의 NN-MM_제목.md 노트 속성. 규칙: 코틀린_작성_규칙 §2",
+  "type": "object",
+  "required": ["id", "title", "part", "type", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^\\d\\d-\\d\\d[a-z]?$" },
+    "title": { "type": "string", "minLength": 1 },
+    "part": { "type": "string", "pattern": "^\\[\\[(\\d\\d-00_[^\\]]+_지도|00-00_코틀린_올인원_홈)\\]\\]$" },
+    "description": { "type": "string" },
+    "type": { "enum": ["concept", "practice", "deep-dive", "guide", "case", "reference", "roadmap", "review"] },
+    "level": { "enum": [1, 2, 3] },
+    "scope": { "enum": ["language", "platform", "implementation"] },
+    "platforms": { "type": "array", "items": { "enum": ["common", "jvm", "js", "wasm", "native", "android", "apple"] }, "uniqueItems": true },
+    "stability": { "enum": ["stable", "beta", "alpha", "experimental", "preview", "design", "deprecated", "removed"] },
+    "since": { "type": "string" },
+    "prereq": { "type": "array", "items": { "type": "string", "pattern": "^\\[\\[[^\\]]+\\]\\]$" }, "uniqueItems": true },
+    "related": { "type": "array", "items": { "type": "string", "pattern": "^\\[\\[[^\\]]+\\]\\]$" }, "uniqueItems": true },
+    "aliases": { "type": "array", "items": { "type": "string" } },
+    "examples": { "type": "array", "items": { "type": "string" } },
+    "viz": { "type": "array", "items": { "type": "string" } },
+    "exercises": { "type": "array", "items": { "type": "string" } },
+    "sources": { "type": "array", "items": { "type": "string" } },
+    "checked_kotlin": { "type": "string" },
+    "check_note": { "type": "string" },
+    "checked_on": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "status": { "enum": ["draft", "review", "verified", "outdated"] },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "by", "on"],
+        "properties": {
+          "kind": { "enum": ["technical", "reader", "visualization", "ai-assisted"] },
+          "by": { "type": "string" },
+          "on": { "type": "string" },
+          "note": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "tags": { "type": "array", "items": { "type": "string" } }
+  }
+}

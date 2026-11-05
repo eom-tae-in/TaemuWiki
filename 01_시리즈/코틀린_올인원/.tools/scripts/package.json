@@ -1,0 +1,23 @@
+{
+  "name": "@kai/scripts",
+  "private": true,
+  "type": "module",
+  "description": "노트 검사·생성 도구 (front matter, 번호·계획, 위키 링크, 콜아웃 근거, 문체, 스니펫, 시각화, 홈·파트 지도)",
+  "scripts": {
+    "check": "node checks/run-all.mjs",
+    "snippets:sync": "node checks/snippets.mjs --write",
+    "viz:sync": "node checks/viz-sync.mjs --write",
+    "maps": "node checks/maps.mjs --write",
+    "plan:report": "node checks/progress.mjs --write"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "js-yaml": "^4.1.0",
+    "mdast-util-to-string": "^4.0.0",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "unified": "^11.0.5",
+    "unist-util-visit": "^5.0.0"
+  }
+}

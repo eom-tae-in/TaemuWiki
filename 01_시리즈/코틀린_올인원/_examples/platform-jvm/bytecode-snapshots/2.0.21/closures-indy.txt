@@ -1,0 +1,397 @@
+# 바이트코드 스냅숏: closures-indy
+# Kotlin 2.0.21 · JDK 21 · javap -c -p · 클래스패스 집합: default
+# 생성: _examples/verifier (BytecodeSnapshots.kt). 손으로 고치지 마세요. 상수 풀 번호는 #_로 정규화했습니다.
+
+Compiled from "Closures.kt"
+// region ClosuresKt.header
+public final class core.functions.ClosuresKt {
+// endregion
+// region ClosuresKt.makeCounter
+  public static final kotlin.jvm.functions.Function0<java.lang.Integer> makeCounter();
+    Code:
+       0: new           #_ // class kotlin/jvm/internal/Ref$IntRef
+       3: dup
+       4: invokespecial #_ // Method kotlin/jvm/internal/Ref$IntRef."<init>":()V
+       7: astore_0
+       8: aload_0
+       9: invokedynamic #_ // InvokeDynamic #_:invoke:(Lkotlin/jvm/internal/Ref$IntRef;)Lkotlin/jvm/functions/Function0;
+      14: areturn
+
+// endregion
+// region ClosuresKt.counterDemo
+  public static final java.util.List<java.lang.Integer> counterDemo();
+    Code:
+       0: invokestatic  #_ // Method makeCounter:()Lkotlin/jvm/functions/Function0;
+       3: astore_0
+       4: invokestatic  #_ // Method makeCounter:()Lkotlin/jvm/functions/Function0;
+       7: astore_1
+       8: iconst_3
+       9: anewarray     #_ // class java/lang/Integer
+      12: astore_2
+      13: aload_2
+      14: iconst_0
+      15: aload_0
+      16: invokeinterface #_ // InterfaceMethod kotlin/jvm/functions/Function0.invoke:()Ljava/lang/Object;
+      21: aastore
+      22: aload_2
+      23: iconst_1
+      24: aload_0
+      25: invokeinterface #_ // InterfaceMethod kotlin/jvm/functions/Function0.invoke:()Ljava/lang/Object;
+      30: aastore
+      31: aload_2
+      32: iconst_2
+      33: aload_1
+      34: invokeinterface #_ // InterfaceMethod kotlin/jvm/functions/Function0.invoke:()Ljava/lang/Object;
+      39: aastore
+      40: aload_2
+      41: invokestatic  #_ // Method kotlin/collections/CollectionsKt.listOf:([Ljava/lang/Object;)Ljava/util/List;
+      44: areturn
+
+// endregion
+// region ClosuresKt.captureSeesLaterChanges
+  public static final java.util.List<java.lang.String> captureSeesLaterChanges();
+    Code:
+       0: new           #_ // class java/util/ArrayList
+       3: dup
+       4: invokespecial #_ // Method java/util/ArrayList."<init>":()V
+       7: checkcast     #_ // class java/util/List
+      10: astore_0
+      11: new           #_ // class kotlin/jvm/internal/Ref$ObjectRef
+      14: dup
+      15: invokespecial #_ // Method kotlin/jvm/internal/Ref$ObjectRef."<init>":()V
+      18: astore_1
+      19: aload_1
+      20: ldc           #_ // String 코틀린
+      22: putfield      #_ // Field kotlin/jvm/internal/Ref$ObjectRef.element:Ljava/lang/Object;
+      25: aload_0
+      26: aload_1
+      27: invokedynamic #_ // InvokeDynamic #_:invoke:(Ljava/util/List;Lkotlin/jvm/internal/Ref$ObjectRef;)Lkotlin/jvm/functions/Function0;
+      32: astore_2
+      33: aload_2
+      34: invokeinterface #_ // InterfaceMethod kotlin/jvm/functions/Function0.invoke:()Ljava/lang/Object;
+      39: pop
+      40: aload_1
+      41: ldc           #_ // String 자바
+      43: putfield      #_ // Field kotlin/jvm/internal/Ref$ObjectRef.element:Ljava/lang/Object;
+      46: aload_2
+      47: invokeinterface #_ // InterfaceMethod kotlin/jvm/functions/Function0.invoke:()Ljava/lang/Object;
+      52: pop
+      53: aload_0
+      54: areturn
+
+// endregion
+// region ClosuresKt.sumOfPositives
+  public static final int sumOfPositives(java.util.List<java.lang.Integer>);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String numbers
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: iconst_0
+       7: istore_1
+       8: aload_0
+       9: checkcast     #_ // class java/lang/Iterable
+      12: astore_2
+      13: iconst_0
+      14: istore_3
+      15: aload_2
+      16: astore        4
+      18: new           #_ // class java/util/ArrayList
+      21: dup
+      22: invokespecial #_ // Method java/util/ArrayList."<init>":()V
+      25: checkcast     #_ // class java/util/Collection
+      28: astore        5
+      30: iconst_0
+      31: istore        6
+      33: aload         4
+      35: invokeinterface #_ // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+      40: astore        7
+      42: aload         7
+      44: invokeinterface #_ // InterfaceMethod java/util/Iterator.hasNext:()Z
+      49: ifeq          100
+      52: aload         7
+      54: invokeinterface #_ // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      59: astore        8
+      61: aload         8
+      63: checkcast     #_ // class java/lang/Number
+      66: invokevirtual #_ // Method java/lang/Number.intValue:()I
+      69: istore        9
+      71: iconst_0
+      72: istore        10
+      74: iload         9
+      76: ifle          83
+      79: iconst_1
+      80: goto          84
+      83: iconst_0
+      84: ifeq          42
+      87: aload         5
+      89: aload         8
+      91: invokeinterface #_ // InterfaceMethod java/util/Collection.add:(Ljava/lang/Object;)Z
+      96: pop
+      97: goto          42
+     100: aload         5
+     102: checkcast     #_ // class java/util/List
+     105: nop
+     106: checkcast     #_ // class java/lang/Iterable
+     109: astore_2
+     110: nop
+     111: iconst_0
+     112: istore_3
+     113: aload_2
+     114: invokeinterface #_ // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+     119: astore        4
+     121: aload         4
+     123: invokeinterface #_ // InterfaceMethod java/util/Iterator.hasNext:()Z
+     128: ifeq          162
+     131: aload         4
+     133: invokeinterface #_ // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     138: astore        5
+     140: aload         5
+     142: checkcast     #_ // class java/lang/Number
+     145: invokevirtual #_ // Method java/lang/Number.intValue:()I
+     148: istore        6
+     150: iconst_0
+     151: istore        7
+     153: iload_1
+     154: iload         6
+     156: iadd
+     157: istore_1
+     158: nop
+     159: goto          121
+     162: nop
+     163: iload_1
+     164: ireturn
+
+// endregion
+// region ClosuresKt.forLoopCaptures
+  public static final java.util.List<java.lang.Integer> forLoopCaptures();
+    Code:
+       0: new           #_ // class java/util/ArrayList
+       3: dup
+       4: invokespecial #_ // Method java/util/ArrayList."<init>":()V
+       7: checkcast     #_ // class java/util/List
+      10: astore_0
+      11: iconst_0
+      12: istore_1
+      13: iload_1
+      14: iconst_3
+      15: if_icmpge     40
+      18: aload_0
+      19: checkcast     #_ // class java/util/Collection
+      22: iload_1
+      23: invokedynamic #_ // InvokeDynamic #_:invoke:(I)Lkotlin/jvm/functions/Function0;
+      28: invokeinterface #_ // InterfaceMethod java/util/Collection.add:(Ljava/lang/Object;)Z
+      33: pop
+      34: iinc          1, 1
+      37: goto          13
+      40: aload_0
+      41: checkcast     #_ // class java/lang/Iterable
+      44: astore_1
+      45: iconst_0
+      46: istore_2
+      47: aload_1
+      48: astore_3
+      49: new           #_ // class java/util/ArrayList
+      52: dup
+      53: aload_1
+      54: bipush        10
+      56: invokestatic  #_ // Method kotlin/collections/CollectionsKt.collectionSizeOrDefault:(Ljava/lang/Iterable;I)I
+      59: invokespecial #_ // Method java/util/ArrayList."<init>":(I)V
+      62: checkcast     #_ // class java/util/Collection
+      65: astore        4
+      67: iconst_0
+      68: istore        5
+      70: aload_3
+      71: invokeinterface #_ // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+      76: astore        6
+      78: aload         6
+      80: invokeinterface #_ // InterfaceMethod java/util/Iterator.hasNext:()Z
+      85: ifeq          139
+      88: aload         6
+      90: invokeinterface #_ // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      95: astore        7
+      97: aload         4
+      99: aload         7
+     101: checkcast     #_ // class kotlin/jvm/functions/Function0
+     104: astore        8
+     106: astore        10
+     108: iconst_0
+     109: istore        9
+     111: aload         8
+     113: invokeinterface #_ // InterfaceMethod kotlin/jvm/functions/Function0.invoke:()Ljava/lang/Object;
+     118: checkcast     #_ // class java/lang/Number
+     121: invokevirtual #_ // Method java/lang/Number.intValue:()I
+     124: invokestatic  #_ // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     127: aload         10
+     129: swap
+     130: invokeinterface #_ // InterfaceMethod java/util/Collection.add:(Ljava/lang/Object;)Z
+     135: pop
+     136: goto          78
+     139: aload         4
+     141: checkcast     #_ // class java/util/List
+     144: nop
+     145: areturn
+
+// endregion
+// region ClosuresKt.whileLoopCaptures
+  public static final java.util.List<java.lang.Integer> whileLoopCaptures();
+    Code:
+       0: new           #_ // class java/util/ArrayList
+       3: dup
+       4: invokespecial #_ // Method java/util/ArrayList."<init>":()V
+       7: checkcast     #_ // class java/util/List
+      10: astore_0
+      11: new           #_ // class kotlin/jvm/internal/Ref$IntRef
+      14: dup
+      15: invokespecial #_ // Method kotlin/jvm/internal/Ref$IntRef."<init>":()V
+      18: astore_1
+      19: aload_1
+      20: getfield      #_ // Field kotlin/jvm/internal/Ref$IntRef.element:I
+      23: iconst_2
+      24: if_icmpgt     58
+      27: aload_0
+      28: checkcast     #_ // class java/util/Collection
+      31: aload_1
+      32: invokedynamic #_ // InvokeDynamic #_:invoke:(Lkotlin/jvm/internal/Ref$IntRef;)Lkotlin/jvm/functions/Function0;
+      37: invokeinterface #_ // InterfaceMethod java/util/Collection.add:(Ljava/lang/Object;)Z
+      42: pop
+      43: aload_1
+      44: getfield      #_ // Field kotlin/jvm/internal/Ref$IntRef.element:I
+      47: istore_2
+      48: aload_1
+      49: iload_2
+      50: iconst_1
+      51: iadd
+      52: putfield      #_ // Field kotlin/jvm/internal/Ref$IntRef.element:I
+      55: goto          19
+      58: aload_0
+      59: checkcast     #_ // class java/lang/Iterable
+      62: astore_2
+      63: iconst_0
+      64: istore_3
+      65: aload_2
+      66: astore        4
+      68: new           #_ // class java/util/ArrayList
+      71: dup
+      72: aload_2
+      73: bipush        10
+      75: invokestatic  #_ // Method kotlin/collections/CollectionsKt.collectionSizeOrDefault:(Ljava/lang/Iterable;I)I
+      78: invokespecial #_ // Method java/util/ArrayList."<init>":(I)V
+      81: checkcast     #_ // class java/util/Collection
+      84: astore        5
+      86: iconst_0
+      87: istore        6
+      89: aload         4
+      91: invokeinterface #_ // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+      96: astore        7
+      98: aload         7
+     100: invokeinterface #_ // InterfaceMethod java/util/Iterator.hasNext:()Z
+     105: ifeq          159
+     108: aload         7
+     110: invokeinterface #_ // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     115: astore        8
+     117: aload         5
+     119: aload         8
+     121: checkcast     #_ // class kotlin/jvm/functions/Function0
+     124: astore        9
+     126: astore        11
+     128: iconst_0
+     129: istore        10
+     131: aload         9
+     133: invokeinterface #_ // InterfaceMethod kotlin/jvm/functions/Function0.invoke:()Ljava/lang/Object;
+     138: checkcast     #_ // class java/lang/Number
+     141: invokevirtual #_ // Method java/lang/Number.intValue:()I
+     144: invokestatic  #_ // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     147: aload         11
+     149: swap
+     150: invokeinterface #_ // InterfaceMethod java/util/Collection.add:(Ljava/lang/Object;)Z
+     155: pop
+     156: goto          98
+     159: aload         5
+     161: checkcast     #_ // class java/util/List
+     164: nop
+     165: areturn
+
+// endregion
+// region ClosuresKt.makeGreeter
+  public static final kotlin.jvm.functions.Function1<java.lang.String, java.lang.String> makeGreeter(java.lang.String);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String greeting
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: invokedynamic #_ // InvokeDynamic #_:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      12: astore_1
+      13: aload_1
+      14: invokedynamic #_ // InvokeDynamic #_:invoke:(Ljava/lang/String;)Lkotlin/jvm/functions/Function1;
+      19: areturn
+
+// endregion
+// region ClosuresKt.makeAnswer
+  public static final kotlin.jvm.functions.Function0<java.lang.Integer> makeAnswer();
+    Code:
+       0: invokedynamic #_ // InvokeDynamic #_:invoke:()Lkotlin/jvm/functions/Function0;
+       5: areturn
+
+// endregion
+// region ClosuresKt.makeCounter$lambda$0
+  private static final int makeCounter$lambda$0(kotlin.jvm.internal.Ref$IntRef);
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #_ // Field kotlin/jvm/internal/Ref$IntRef.element:I
+       5: iconst_1
+       6: iadd
+       7: putfield      #_ // Field kotlin/jvm/internal/Ref$IntRef.element:I
+      10: aload_0
+      11: getfield      #_ // Field kotlin/jvm/internal/Ref$IntRef.element:I
+      14: ireturn
+
+// endregion
+// region ClosuresKt.captureSeesLaterChanges$lambda$1
+  private static final kotlin.Unit captureSeesLaterChanges$lambda$1(java.util.List, kotlin.jvm.internal.Ref$ObjectRef);
+    Code:
+       0: aload_0
+       1: checkcast     #_ // class java/util/Collection
+       4: aload_1
+       5: getfield      #_ // Field kotlin/jvm/internal/Ref$ObjectRef.element:Ljava/lang/Object;
+       8: invokedynamic #_ // InvokeDynamic #_:makeConcatWithConstants:(Ljava/lang/Object;)Ljava/lang/String;
+      13: invokeinterface #_ // InterfaceMethod java/util/Collection.add:(Ljava/lang/Object;)Z
+      18: pop
+      19: getstatic     #_ // Field kotlin/Unit.INSTANCE:Lkotlin/Unit;
+      22: areturn
+
+// endregion
+// region ClosuresKt.forLoopCaptures$lambda$4
+  private static final int forLoopCaptures$lambda$4(int);
+    Code:
+       0: iload_0
+       1: ireturn
+
+// endregion
+// region ClosuresKt.whileLoopCaptures$lambda$6
+  private static final int whileLoopCaptures$lambda$6(kotlin.jvm.internal.Ref$IntRef);
+    Code:
+       0: aload_0
+       1: getfield      #_ // Field kotlin/jvm/internal/Ref$IntRef.element:I
+       4: ireturn
+
+// endregion
+// region ClosuresKt.makeGreeter$lambda$8
+  private static final java.lang.String makeGreeter$lambda$8(java.lang.String, java.lang.String);
+    Code:
+       0: aload_1
+       1: ldc           #_ // String name
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: aload_1
+       8: invokedynamic #_ // InvokeDynamic #_:makeConcatWithConstants:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      13: areturn
+
+// endregion
+// region ClosuresKt.makeAnswer$lambda$9
+  private static final int makeAnswer$lambda$9();
+    Code:
+       0: bipush        42
+       2: ireturn
+// endregion
+}

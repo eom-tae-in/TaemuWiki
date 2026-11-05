@@ -1,0 +1,8 @@
+# 생성물 (원본에서 다시 만들 수 있음)
+node_modules/
+build/
+viz/dist/
+viz/scenes/*/fallback/
+site/dist/
+site/.astro/
+site/public/viz/

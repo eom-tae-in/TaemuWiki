@@ -1,0 +1,3681 @@
+# 계획 레지스트리 — 앞으로 만들 모든 노트의 목록 (원본)
+# - 노트 파일이 아직 없으면 "계획됨" 상태입니다. 파일이 생기면 그 노트의 front matter가 상태의 원본이 됩니다.
+# - id는 NN-MM(파트-순서), file은 확장자를 뺀 파일 이름(위키 전체에서 하나뿐), key는 설계 단계의 영구 키입니다.
+# - 파트 이름·순서는 parts.yml, 설계 단계 원본(영문 경로)은 plan-design.yml에 있습니다.
+# - 번호를 바꾸지 말고, 사이에 끼워 넣을 때는 NN-MMa처럼 알파벳을 붙입니다.
+# 생성: .tools/scripts/migrate/to-taemuwiki.mjs (2026-11-05, ADR-0007)
+version: 2
+site:
+  pages_url: https://eom-tae-in.github.io/TaemuWiki/kotlin
+docs:
+  - id: 00-01
+    file: 00-01_코틀린_올인원_시작하기
+    title: 코틀린 올인원 시작하기
+    key: home
+    type: guide
+    phase: 0
+    summary: "시작 페이지: 프로젝트 소개, 자가 진단(나는 어떤 경로?), 문서 유형 안내, 표시 읽는 법"
+  - id: 00-02
+    file: 00-02_학습_경로_선택_가이드
+    title: 학습 경로 선택 가이드
+    key: roadmap
+    type: roadmap
+    phase: 9
+    summary: "경로 선택 가이드: 5개 질문(프로그래밍 경험, 자바 경험, 목표 분야, 학습 깊이, 시간)으로 경로 추천"
+  - id: 00-03
+    file: 00-03_회독_레벨과_문서_유형
+    title: 회독 레벨과 문서 유형
+    key: roadmap.levels
+    type: roadmap
+    phase: 9
+    summary: 회독 레벨(L1/L2/L3)과 문서 유형(개념·심화·가이드·사례·레퍼런스) 설명
+  - id: 00-04
+    file: 00-04_프로그래밍_입문_경로
+    title: 프로그래밍 입문 경로
+    key: roadmap.r1-beginner
+    type: roadmap
+    phase: 2
+    summary: 프로그래밍 입문 경로
+  - id: 00-05
+    file: 00-05_자바_개발자_전환_경로
+    title: 자바 개발자 전환 경로
+    key: roadmap.r2-java-to-kotlin
+    type: roadmap
+    phase: 3
+    summary: 자바 개발자 전환 경로
+  - id: 00-06
+    file: 00-06_코틀린_핵심_심화_경로
+    title: 코틀린 핵심 심화 경로
+    key: roadmap.r3-core-deep
+    type: roadmap
+    phase: 4
+    summary: 코틀린 핵심 심화 경로
+  - id: 00-07
+    file: 00-07_코루틴·동시성_집중_경로
+    title: 코루틴·동시성 집중 경로
+    key: roadmap.r4-coroutines
+    type: roadmap
+    phase: 3
+    summary: 코루틴·동시성 집중 경로
+  - id: 00-08
+    file: 00-08_JVM_백엔드_경로
+    title: JVM 백엔드 경로
+    key: roadmap.r5-jvm-backend
+    type: roadmap
+    phase: 6
+    summary: JVM 백엔드 경로
+  - id: 00-09
+    file: 00-09_안드로이드·Compose_경로
+    title: 안드로이드·Compose 경로
+    key: roadmap.r6-android-compose
+    type: roadmap
+    phase: 6
+    summary: 안드로이드·Compose 경로
+  - id: 00-10
+    file: 00-10_멀티플랫폼_경로
+    title: 멀티플랫폼 경로
+    key: roadmap.r7-multiplatform
+    type: roadmap
+    phase: 7
+    summary: 멀티플랫폼 경로
+  - id: 00-11
+    file: 00-11_라이브러리·컴파일러_심화_경로
+    title: 라이브러리·컴파일러 심화 경로
+    key: roadmap.r8-library-compiler
+    type: roadmap
+    phase: 8
+    summary: 라이브러리·컴파일러 심화 경로
+  - id: 01-01
+    file: 01-01_CPU·메모리·저장장치
+    title: CPU·메모리·저장장치
+    key: found.computer.cpu-memory-storage
+    type: concept
+    phase: 2
+    summary: CPU·메모리·저장장치의 역할, 명령어 실행, 주소 개념
+  - id: 01-02
+    file: 01-02_비트·바이트와_숫자_표현
+    title: 비트·바이트와 숫자 표현
+    key: found.computer.bits-bytes-numbers
+    type: concept
+    phase: 2
+    summary: 2진수, 정수 표현(2의 보수), 오버플로, 부동소수점(IEEE 754)과 오차 → `30-core/02-types/50`으로 연결
+  - id: 01-03
+    file: 01-03_문자와_인코딩
+    title: 문자와 인코딩
+    key: found.computer.text-and-encoding
+    type: concept
+    phase: 2
+    summary: 문자·유니코드·코드 포인트·코드 유닛, UTF-8/UTF-16 → `Char`/`String` 이해의 기반
+  - id: 01-04
+    file: 01-04_소스_코드에서_실행까지
+    title: 소스 코드에서 실행까지
+    key: found.computer.source-to-execution
+    type: concept
+    phase: 2
+    summary: 소스 코드, 컴파일러, 인터프리터, 가상 머신, 바이트코드, 네이티브 코드, JIT vs AOT
+    canonical: true
+  - id: 02-01
+    file: 02-01_변수와_메모리
+    title: 변수와 메모리
+    key: found.memory.variables-and-memory
+    type: concept
+    phase: 2
+    summary: 이름과 저장 공간, 호출 스택과 힙(개념 모델이며 플랫폼 구현과 구분)
+    viz:
+      - V01
+  - id: 02-02
+    file: 02-02_값과_참조
+    title: 값과 참조
+    key: found.memory.values-vs-references
+    type: practice
+    phase: 2
+    summary: 값과 참조, 별칭(aliasing), 가변/불변, 동일성 vs 동등성
+    canonical: true
+    viz:
+      - V01
+  - id: 02-03
+    file: 02-03_객체_수명과_가비지_컬렉션
+    title: 객체 수명과 가비지 컬렉션
+    key: found.memory.object-lifetime-gc
+    type: concept
+    phase: 2
+    summary: 객체 수명, 도달 가능성, 가비지 컬렉션 개념, 메모리 누수의 정의
+    canonical: true
+    viz:
+      - V33
+  - id: 03-01
+    file: 03-01_식과_문
+    title: 식과 문
+    key: found.programming.expressions-statements
+    type: concept
+    phase: 2
+    summary: 식과 문, 평가 순서, 부수 효과
+  - id: 03-02
+    file: 03-02_타입_기초
+    title: 타입 기초
+    key: found.programming.types-basics
+    type: concept
+    phase: 2
+    summary: 타입이란, 정적/동적 타입, 타입 검사 시점, 서브타입 개념
+    canonical: true
+  - id: 03-03
+    file: 03-03_함수와_스코프
+    title: 함수와 스코프
+    key: found.programming.functions-and-scope
+    type: concept
+    phase: 2
+    summary: 함수, 매개변수, 호출 스택, 스코프, 재귀
+  - id: 03-04
+    file: 03-04_자료구조와_시간_복잡도
+    title: 자료구조와 시간 복잡도
+    key: found.programming.data-structures
+    type: concept
+    phase: 2
+    summary: 배열, 연결 리스트, 해시 테이블, 트리, 시간 복잡도(Big-O) 기초
+  - id: 03-05
+    file: 03-05_프로그래밍_패러다임_개요
+    title: 프로그래밍 패러다임 개요
+    key: found.programming.paradigms
+    type: concept
+    phase: 2
+    summary: 절차적·객체지향·함수형 개요, 상태와 불변성
+  - id: 03-06
+    file: 03-06_상태_머신_기초
+    title: 상태 머신 기초
+    key: found.programming.state-machines
+    type: concept
+    phase: 2
+    summary: 상태 머신 개념 (코루틴 내부·UI 상태의 선수 지식)
+    canonical: true
+  - id: 03-07
+    file: 03-07_오류의_종류와_방어적_프로그래밍
+    title: 오류의 종류와 방어적 프로그래밍
+    key: found.programming.errors-basics
+    type: concept
+    phase: 2
+    summary: 컴파일 오류·런타임 오류·논리 오류, 예외 개념, 방어적 프로그래밍
+  - id: 04-01
+    file: 04-01_프로세스와_스레드
+    title: 프로세스와 스레드
+    key: found.concurrency.process-and-thread
+    type: concept
+    phase: 3
+    summary: 프로세스, 스레드, 컨텍스트 스위칭, 스레드 생성 비용
+    canonical: true
+    viz:
+      - V15
+  - id: 04-02
+    file: 04-02_동시성과_병렬성
+    title: 동시성과 병렬성
+    key: found.concurrency.concurrency-vs-parallelism
+    type: practice
+    phase: 3
+    summary: 동시성과 병렬성, 멀티코어
+    canonical: true
+  - id: 04-03
+    file: 04-03_블로킹·논블로킹과_동기·비동기
+    title: 블로킹·논블로킹과 동기·비동기
+    key: found.concurrency.blocking-nonblocking-sync-async
+    type: concept
+    phase: 3
+    summary: 블로킹/논블로킹, 동기/비동기의 조합, I/O 바운드 vs CPU 바운드
+    canonical: true
+  - id: 04-04
+    file: 04-04_콜백·퓨처·이벤트_루프
+    title: 콜백·퓨처·이벤트 루프
+    key: found.concurrency.callbacks-futures-event-loop
+    type: concept
+    phase: 3
+    summary: 콜백, 퓨처/프로미스, 이벤트 루프(JS 실행 모델의 기초)
+    canonical: true
+  - id: 04-05
+    file: 04-05_공유_상태와_경쟁_조건
+    title: 공유 상태와 경쟁 조건
+    key: found.concurrency.shared-state-and-races
+    type: concept
+    phase: 3
+    summary: 공유 가변 상태, 경쟁 조건, 원자성, 가시성, 임계 구역, 락, 교착 상태
+    canonical: true
+    viz:
+      - V27
+  - id: 04-06
+    file: 04-06_스레드_풀과_스케줄링
+    title: 스레드 풀과 스케줄링
+    key: found.concurrency.thread-pools-and-scheduling
+    type: concept
+    phase: 3
+    summary: 스레드 풀, 작업 큐, 스케줄링 (Dispatcher의 선수 지식)
+  - id: 04-07
+    file: 04-07_선점형과_협력형_멀티태스킹
+    title: 선점형과 협력형 멀티태스킹
+    key: found.concurrency.cooperative-vs-preemptive
+    type: practice
+    phase: 3
+    summary: 선점형 vs 협력형 멀티태스킹 (취소·중단의 선수 지식)
+  - id: 05-01
+    file: 05-01_터미널·경로·환경_변수
+    title: 터미널·경로·환경 변수
+    key: found.tools.terminal-and-files
+    type: concept
+    phase: 2
+    summary: 터미널, 경로, 환경 변수
+  - id: 05-02
+    file: 05-02_Git_기초
+    title: Git 기초
+    key: found.tools.git-basics
+    type: concept
+    phase: 2
+    summary: 예제 저장소를 쓰기 위한 최소 Git
+  - id: 05-03
+    file: 05-03_빌드와_의존성_기초
+    title: 빌드와 의존성 기초
+    key: found.tools.build-and-dependencies
+    type: concept
+    phase: 2
+    summary: 빌드, 라이브러리, 의존성, 저장소(Maven Central), 시맨틱 버전
+    canonical: true
+  - id: 05-04
+    file: 05-04_오류_메시지와_API_문서_읽기
+    title: 오류 메시지와 API 문서 읽기
+    key: found.tools.reading-errors-and-docs
+    type: concept
+    phase: 2
+    summary: 컴파일 오류·스택 트레이스 읽기, API 문서 읽는 법
+  - id: 06-01
+    file: 06-01_HTTP_기초
+    title: HTTP 기초
+    key: found.web.http-basics
+    type: concept
+    phase: 5
+    summary: 요청/응답, 메서드, 상태 코드, 헤더
+  - id: 06-02
+    file: 06-02_데이터_형식과_JSON
+    title: 데이터 형식과 JSON
+    key: found.web.data-formats
+    type: concept
+    phase: 5
+    summary: JSON 등 데이터 형식 (직렬화 장의 선수 지식)
+  - id: 06-03
+    file: 06-03_클라이언트·서버와_API
+    title: 클라이언트·서버와 API
+    key: found.web.client-server-model
+    type: concept
+    phase: 5
+    summary: 클라이언트·서버·API
+  - id: 06-04
+    file: 06-04_브라우저_실행_환경
+    title: 브라우저 실행 환경
+    key: found.web.browser-runtime
+    type: concept
+    phase: 5
+    summary: 브라우저, DOM, JS 엔진 (Kotlin/JS·Wasm 선수 지식)
+  - id: 07-01
+    file: 07-01_한눈에_보는_코틀린
+    title: 한눈에 보는 코틀린
+    key: intro.kotlin.kotlin-at-a-glance
+    type: concept
+    phase: 2
+    summary: 코틀린은 어떤 언어인가, 어디에 쓰이는가(서버·안드로이드·멀티플랫폼·데이터 등), 첫 코드
+  - id: 07-02
+    file: 07-02_코틀린의_역사
+    title: 코틀린의 역사
+    key: intro.kotlin.history
+    type: concept
+    phase: 2
+    summary: 탄생 배경(JetBrains, 자바 생태계의 한계), 주요 연표(공개·1.0·안드로이드 공식 지원·Kotlin-first·K2·현재) (상태)
+    status_sensitive: true
+  - id: 07-03
+    file: 07-03_코틀린의_설계_철학
+    title: 코틀린의 설계 철학
+    key: intro.kotlin.design-philosophy
+    type: practice
+    phase: 2
+    summary: 실용성, 간결성, 안전성, 자바 상호운용성, 도구 지원; 의도적으로 넣지 않은 것(검사 예외, 암시적 숫자 변환, `static`)과 그 이유
+    canonical: true
+  - id: 07-04
+    file: 07-04_코틀린이_진화하는_방식
+    title: 코틀린이 진화하는 방식
+    key: intro.kotlin.how-kotlin-evolves
+    type: concept
+    phase: 2
+    summary: KEEP, Kotlin Foundation, 언어 진화 원칙, 사용 중단(deprecation) 주기, 릴리스 종류(언어·툴링·버그픽스) (상태)
+    canonical: true
+    status_sensitive: true
+  - id: 07-05
+    file: 07-05_안정성_단계와_opt-in
+    title: 안정성 단계와 opt-in
+    key: intro.kotlin.stability-and-opt-in
+    type: concept
+    phase: 2
+    summary: 안정성 단계(Experimental/Alpha/Beta/Stable), `@RequiresOptIn`/`@OptIn`, `-language-version`; 이 프로젝트의 라벨 체계 소개 (상태)
+    canonical: true
+    status_sensitive: true
+  - id: 07-06
+    file: 07-06_코틀린_플랫폼_개요
+    title: 코틀린 플랫폼 개요
+    key: intro.kotlin.platforms-overview
+    type: concept
+    phase: 2
+    summary: JVM·JS·Wasm·Native·Multiplatform 개요, "언어 보장 / 플랫폼 동작 / 구현 세부" 3층 구분 원칙
+    canonical: true
+    viz:
+      - V28
+  - id: 08-01
+    file: 08-01_Kotlin_Playground로_시작하기
+    title: Kotlin Playground로 시작하기
+    key: intro.env.playground-first
+    type: concept
+    phase: 2
+    summary: 설치 없이 Kotlin Playground로 시작하기
+  - id: 08-02
+    file: 08-02_JDK와_IDE_준비
+    title: JDK와 IDE 준비
+    key: intro.env.jdk-and-ide
+    type: concept
+    phase: 2
+    summary: JDK가 왜 필요한가, IntelliJ IDEA(K2 모드), Android Studio, VS Code 지원 현황 (상태)
+    status_sensitive: true
+  - id: 08-03
+    file: 08-03_첫_Gradle_프로젝트
+    title: 첫 Gradle 프로젝트
+    key: intro.env.first-project
+    type: concept
+    phase: 2
+    summary: Gradle 기반 첫 프로젝트 생성·실행, 생성된 파일 읽기
+  - id: 08-04
+    file: 08-04_명령줄_컴파일과_실행
+    title: 명령줄 컴파일과 실행
+    key: intro.env.command-line
+    type: concept
+    phase: 2
+    summary: "`kotlinc`, 실행 가능한 JAR 만들기, 컴파일과 실행 분리해서 보기 (상태: 2.4.20에서 실행 명령 `kotlinr`가 도입됨 — Kotlin Toolchain의 `kotlin` CLI와 이름이 겹치기 때문. 기존 `kotlin` 명령의 향후 처리는 집필 시 확인)"
+    status_sensitive: true
+  - id: 08-05
+    file: 08-05_스크립트와_REPL
+    title: 스크립트와 REPL
+    key: intro.env.scripts-and-repl
+    type: concept
+    phase: 2
+    summary: "`.main.kts` 스크립트(스크립팅 문법은 Alpha), 대화형 실행 환경의 현황(Kotlin Notebook은 IntelliJ IDEA 2026.2부터 번들·지원 종료) (상태)"
+    status_sensitive: true
+  - id: 08-06
+    file: 08-06_예제_저장소와_실습_활용법
+    title: 예제 저장소와 실습 활용법
+    key: intro.env.using-this-project
+    type: concept
+    phase: 2
+    summary: 예제 저장소 실행·테스트, 실습 푸는 법, 시각화 조작법
+  - id: 08-07
+    file: 08-07_공식_문서_찾아_읽기
+    title: 공식 문서 찾아 읽기
+    key: intro.env.reading-official-docs
+    type: concept
+    phase: 2
+    summary: 공식 문서·API 레퍼런스·언어 명세·KEEP 찾고 읽는 법
+  - id: 09-01
+    file: 09-01_프로그램의_기본_구조
+    title: 프로그램의 기본 구조
+    key: core.basics.program-structure
+    type: concept
+    phase: 2
+    summary: "`main`, 패키지와 import, 최상위 선언, 주석·KDoc 기초, 세미콜론"
+  - id: 09-02
+    file: 09-02_val과_var
+    title: val과 var
+    key: core.basics.val-var
+    type: concept
+    phase: 2
+    summary: "`val`/`var`, \"불변 참조 ≠ 불변 객체\", 초기화 규칙"
+    viz:
+      - V01
+  - id: 09-03
+    file: 09-03_기본_타입
+    title: 기본 타입
+    key: core.basics.basic-types
+    type: concept
+    phase: 2
+    summary: 정수·실수·`Boolean`·`Char`, 리터럴, 명시적 변환, unsigned 입문
+  - id: 09-04
+    file: 09-04_문자열_기초
+    title: 문자열 기초
+    key: core.basics.strings
+    type: concept
+    phase: 2
+    summary: 문자열 불변성, 템플릿, raw string, `trimIndent`, 다중 달러 보간(2.2.0 안정)
+  - id: 09-05
+    file: 09-05_기본_연산자
+    title: 기본 연산자
+    key: core.basics.operators
+    type: concept
+    phase: 2
+    summary: 산술·비교·논리·비트 연산(중위 함수), 우선순위, `==` vs `===` 입문
+  - id: 09-06
+    file: 09-06_if와_when
+    title: if와 when
+    key: core.basics.if-when
+    type: concept
+    phase: 2
+    summary: "`if`/`when`은 식(expression), `when`의 주제·범위·타입 검사, 가드 조건(2.2.0 안정), 완전성 검사와 데이터 흐름 기반 완전성(2.3.0 안정)"
+  - id: 09-07
+    file: 09-07_반복문과_범위
+    title: 반복문과 범위
+    key: core.basics.loops-ranges
+    type: concept
+    phase: 2
+    summary: "`for`/`while`, 범위(`..`, `..<`, `downTo`, `step`), 진행(progression)"
+  - id: 09-08
+    file: 09-08_return·break·continue와_라벨
+    title: return·break·continue와 라벨
+    key: core.basics.jumps-labels
+    type: concept
+    phase: 2
+    summary: "`break`/`continue`/`return`, 라벨, 인라인 람다 안의 비지역 `break`/`continue`(2.2.0 안정; 자세한 의미는 `09-inline/30`)"
+  - id: 09-99
+    file: 09-99_기본_문법과_제어_흐름_복습
+    title: 기본 문법과 제어 흐름 복습
+    key: core.basics.review
+    type: review
+    phase: 2
+  - id: 10-01
+    file: 10-01_타입이_하는_일
+    title: 타입이 하는 일
+    key: core.types.what-types-do
+    type: concept
+    phase: 2
+    summary: 타입이 해결하는 문제, 정적 타입 검사, 코틀린 타입 시스템 지도
+  - id: 10-02
+    file: 10-02_타입_계층(Any,_Unit,_Nothing)
+    title: 타입 계층 (Any, Unit, Nothing)
+    key: core.types.type-hierarchy
+    type: concept
+    phase: 2
+    summary: "`Any`, `Unit`, `Nothing`, nullable 포함 타입 격자, 서브타입 ≠ 서브클래스"
+    canonical: true
+    viz:
+      - V11
+  - id: 10-03
+    file: 10-03_타입_추론
+    title: 타입 추론
+    key: core.types.type-inference
+    type: concept
+    phase: 2
+    summary: 지역·반환·제네릭·빌더 추론, 추론의 한계, 공개 API에서 명시해야 하는 이유
+    canonical: true
+  - id: 10-04
+    file: 10-04_타입_검사와_캐스트
+    title: 타입 검사와 캐스트
+    key: core.types.type-checks-and-casts
+    type: concept
+    phase: 2
+    summary: "`is`/`as`/`as?`, 스마트 캐스트 입문(대표는 `03-null-safety/40`), 안전하지 않은 캐스트"
+  - id: 10-05
+    file: 10-05_숫자_타입_자세히_보기
+    title: 숫자 타입 자세히 보기
+    key: core.types.numbers-in-depth
+    type: concept
+    phase: 2
+    summary: 크기·범위, 변환 규칙, 오버플로, 부동소수점 비교, unsigned, 플랫폼별 숫자 표현 차이(JS의 `Long` 등) (상태)
+    status_sensitive: true
+  - id: 10-06
+    file: 10-06_동등성과_equals·hashCode
+    title: 동등성과 equals·hashCode
+    key: core.types.equality
+    type: concept
+    phase: 2
+    summary: 구조적/참조 동등성, `equals`/`hashCode` 계약, 부동소수 동등성 규칙, 박싱과 `===`의 함정
+    canonical: true
+    viz:
+      - V03
+  - id: 10-07
+    file: 10-07_타입_별칭(typealias)
+    title: 타입 별칭 (typealias)
+    key: core.types.type-aliases
+    type: concept
+    phase: 2
+    summary: "`typealias`, 중첩 타입 별칭(2.3.0 안정; 지역 타입 별칭은 실험적), value class와의 비교"
+  - id: 10-08
+    file: 10-08_명세로_보는_타입_시스템(심화)
+    title: 명세로 보는 타입 시스템 (심화)
+    key: core.types.deep-type-system-spec
+    type: deep-dive
+    phase: 4
+    summary: "[L3] 명세 관점: flexible type, intersection type, definitely non-nullable(`T & Any`), 정수 리터럴 타입"
+    level: L3
+  - id: 10-99
+    file: 10-99_타입_시스템_복습
+    title: 타입 시스템 복습
+    key: core.types.review
+    type: review
+    phase: 2
+  - id: 11-01
+    file: 11-01_null이_문제인_이유
+    title: null이 문제인 이유
+    key: core.null-safety.the-billion-dollar-mistake
+    type: concept
+    phase: 2
+    summary: NPE 문제, nullable/non-null 타입을 도입한 이유
+  - id: 11-02
+    file: 11-02_nullable_타입
+    title: nullable 타입
+    key: core.null-safety.nullable-types
+    type: concept
+    phase: 2
+    summary: "`T?`, `T`와 `T?`의 서브타입 관계, null 검사"
+  - id: 11-03
+    file: 11-03_안전한_호출과_엘비스_연산자
+    title: 안전한 호출과 엘비스 연산자
+    key: core.null-safety.safe-call-elvis-notnull
+    type: concept
+    phase: 2
+    summary: "`?.`, `?:`, `!!`, 체인과 조합"
+  - id: 11-04
+    file: 11-04_스마트_캐스트
+    title: 스마트 캐스트
+    key: core.null-safety.smart-casts
+    type: concept
+    phase: 1
+    summary: 흐름 기반 타입 좁히기, 안정성 조건(`val`/`var`, `open`, 커스텀 getter, 다른 모듈, 캡처된 `var`), K2에서의 개선
+    canonical: true
+    viz:
+      - V02
+  - id: 11-05
+    file: 11-05_lateinit과_지연_초기화
+    title: lateinit과 지연 초기화
+    key: core.null-safety.late-initialization
+    type: concept
+    phase: 2
+    summary: "`lateinit`, `lazy`(대표는 `06-conventions-and-delegation/80`), 지연 초기화 판단"
+  - id: 11-06
+    file: 11-06_제네릭과_nullability
+    title: 제네릭과 nullability
+    key: core.null-safety.nullability-and-generics
+    type: concept
+    phase: 2
+    summary: 타입 매개변수와 nullability, `T & Any`, 컬렉션의 null
+  - id: 11-07
+    file: 11-07_플랫폼_타입_미리보기
+    title: 플랫폼 타입 미리보기
+    key: core.null-safety.platform-types-preview
+    type: concept
+    phase: 2
+    summary: 플랫폼 타입 요약 (대표 설명은 `60-platforms/02-jvm/40`)
+  - id: 11-08
+    file: 11-08_null_설계_판단_기준
+    title: null 설계 판단 기준
+    key: core.null-safety.null-design-decisions
+    type: practice
+    phase: 2
+    summary: "null vs 빈 값 vs 예외 vs sealed 결과: 판단 기준, `!!` 남용 안티패턴"
+  - id: 11-09
+    file: 11-09_null_검사의_JVM_컴파일(심화)
+    title: null 검사의 JVM 컴파일 (심화)
+    key: core.null-safety.deep-null-checks-compiled
+    type: deep-dive
+    phase: 4
+    summary: "[L3][JVM] 매개변수 null 검사 생성 코드, 비용, 관련 컴파일러 옵션"
+    platforms:
+      - jvm
+    level: L3
+  - id: 11-99
+    file: 11-99_null_안전성_복습
+    title: null 안전성 복습
+    key: core.null-safety.review
+    type: review
+    phase: 2
+  - id: 12-01
+    file: 12-01_함수_선언_기초
+    title: 함수 선언 기초
+    key: core.functions.function-basics
+    type: concept
+    phase: 2
+    summary: 선언, 반환 타입, 단일 식 함수, `Unit`
+  - id: 12-02
+    file: 12-02_기본_인자와_이름_있는_인자
+    title: 기본 인자와 이름 있는 인자
+    key: core.functions.parameters
+    type: concept
+    phase: 2
+    summary: 기본값, 이름 있는 인자, `vararg`와 spread, 오버로딩과의 선택
+  - id: 12-03
+    file: 12-03_지역_함수·infix·tailrec
+    title: 지역 함수·infix·tailrec
+    key: core.functions.local-infix-tailrec
+    type: concept
+    phase: 2
+    summary: 지역 함수, `infix`, `tailrec` (연산자 함수는 `06-conventions-and-delegation/40`)
+  - id: 12-04
+    file: 12-04_함수_타입
+    title: 함수 타입
+    key: core.functions.function-types
+    type: concept
+    phase: 2
+    summary: 함수 타입, nullable 함수 타입, 함수 타입의 값
+    canonical: true
+  - id: 12-05
+    file: 12-05_람다_표현식
+    title: 람다 표현식
+    key: core.functions.lambdas
+    type: concept
+    phase: 2
+    summary: 람다 문법, `it`, 후행 람다, 익명 함수, 라벨 return
+    canonical: true
+  - id: 12-06
+    file: 12-06_클로저
+    title: 클로저
+    key: core.functions.closures
+    type: concept
+    phase: 1
+    summary: 외부 변수 캡처, `var` 캡처 시 공유 의미, 수명과 누수
+    canonical: true
+    viz:
+      - V04
+  - id: 12-07
+    file: 12-07_함수_참조
+    title: 함수 참조
+    key: core.functions.function-references
+    type: concept
+    phase: 2
+    summary: "`::함수`, 바운드 참조, 생성자·프로퍼티 참조"
+  - id: 12-08
+    file: 12-08_고차_함수
+    title: 고차 함수
+    key: core.functions.higher-order-functions
+    type: concept
+    phase: 2
+    summary: 함수를 받고 돌려주기, 합성, 호출 시점 이해
+    canonical: true
+    viz:
+      - V05
+  - id: 12-09
+    file: 12-09_fun_interface와_SAM_변환
+    title: fun interface와 SAM 변환
+    key: core.functions.sam-and-fun-interfaces
+    type: concept
+    phase: 2
+    summary: "`fun interface`, SAM 변환(자바 인터페이스 포함), 함수 타입과의 선택"
+  - id: 12-10
+    file: 12-10_람다와_클로저의_JVM_컴파일(심화)
+    title: 람다와 클로저의 JVM 컴파일 (심화)
+    key: core.functions.deep-lambda-compilation
+    type: deep-dive
+    phase: 1
+    summary: "[L3] JVM: 람다 컴파일 방식(invokedynamic 등), `var` 캡처의 Ref 래퍼, 비캡처 람다 재사용; JS·Native는 개요만 (상태)"
+    viz:
+      - V04
+    status_sensitive: true
+    level: L3
+  - id: 12-99
+    file: 12-99_함수와_람다_복습
+    title: 함수와 람다 복습
+    key: core.functions.review
+    type: review
+    phase: 2
+  - id: 13-01
+    file: 13-01_클래스와_생성자
+    title: 클래스와 생성자
+    key: core.classes.classes-and-constructors
+    type: concept
+    phase: 2
+    summary: 클래스, 주/부 생성자, `init`, 생성자 프로퍼티
+  - id: 13-02
+    file: 13-02_객체_초기화_순서
+    title: 객체 초기화 순서
+    key: core.classes.initialization-order
+    type: concept
+    phase: 2
+    summary: 초기화 순서, 생성자에서 `this` 누수, 생성자 안 `open` 멤버 호출 위험
+    viz:
+      - V08
+  - id: 13-03
+    file: 13-03_가시성_변경자와_모듈
+    title: 가시성 변경자와 모듈
+    key: core.classes.visibility-and-modules
+    type: concept
+    phase: 2
+    summary: "`public`/`internal`/`protected`/`private`, \"모듈\"의 정의"
+    canonical: true
+  - id: 13-04
+    file: 13-04_상속과_오버라이드
+    title: 상속과 오버라이드
+    key: core.classes.inheritance
+    type: concept
+    phase: 2
+    summary: 기본 `final`의 이유, `open`/`override`, 추상 클래스, 다중 상속 충돌 해결
+  - id: 13-05
+    file: 13-05_인터페이스와_기본_구현
+    title: 인터페이스와 기본 구현
+    key: core.classes.interfaces
+    type: concept
+    phase: 2
+    summary: 기본 구현, 인터페이스 프로퍼티, 상태를 못 갖는 이유
+  - id: 13-06
+    file: 13-06_data_class
+    title: data class
+    key: core.classes.data-classes
+    type: concept
+    phase: 2
+    summary: 생성 멤버, `copy`, `componentN`(구조 분해는 `06/50`), 설계 주의(가변 프로퍼티, 불변식과 `copy` 가시성 — 2.0.20부터 이행 시작) (상태)
+    status_sensitive: true
+  - id: 13-07
+    file: 13-07_enum_class
+    title: enum class
+    key: core.classes.enums
+    type: concept
+    phase: 2
+    summary: "`enum class`, `entries`, `when` 완전성, enum vs sealed"
+  - id: 13-08
+    file: 13-08_sealed_클래스와_닫힌_계층
+    title: sealed 클래스와 닫힌 계층
+    key: core.classes.sealed-hierarchies
+    type: concept
+    phase: 2
+    summary: sealed class/interface, 완전한 `when`, 닫힌 계층 설계
+    canonical: true
+    viz:
+      - V40
+  - id: 13-09
+    file: 13-09_object와_companion_object
+    title: object와 companion object
+    key: core.classes.objects
+    type: concept
+    phase: 2
+    summary: "`object` 선언(싱글턴), `companion object`, 객체 식, `data object`"
+    canonical: true
+  - id: 13-10
+    file: 13-10_중첩_클래스와_inner_클래스
+    title: 중첩 클래스와 inner 클래스
+    key: core.classes.nested-inner-classes
+    type: concept
+    phase: 2
+    summary: 중첩 vs `inner`, 외부 참조와 누수
+  - id: 13-11
+    file: 13-11_value_class
+    title: value class
+    key: core.classes.value-classes
+    type: concept
+    phase: 2
+    summary: 단일 필드 value class(1.5.0 안정), 박싱이 일어나는 경우, 이름 맹글링, 타입 안전 래퍼; 다중 필드 value class와 표기 이행 계획은 `15-language-previews/30`으로 (상태, 플랫폼 차이)
+    status_sensitive: true
+  - id: 13-12
+    file: 13-12_클래스와_객체의_JVM_컴파일(심화)
+    title: 클래스와 객체의 JVM 컴파일 (심화)
+    key: core.classes.deep-classes-compiled
+    type: deep-dive
+    phase: 4
+    summary: "[L3][JVM] data class 생성 메서드, `companion` → static, `object`의 INSTANCE, 기본 인자 `$default`, `internal` 맹글링"
+    platforms:
+      - jvm
+    level: L3
+  - id: 13-99
+    file: 13-99_클래스와_객체_복습
+    title: 클래스와 객체 복습
+    key: core.classes.review
+    type: review
+    phase: 2
+  - id: 14-01
+    file: 14-01_프로퍼티와_접근자
+    title: 프로퍼티와 접근자
+    key: core.delegation.properties
+    type: concept
+    phase: 2
+    summary: 프로퍼티 = 접근자(+backing field), `field`, 커스텀 getter/setter, 계산 프로퍼티 vs 함수
+    canonical: true
+  - id: 14-02
+    file: 14-02_const와_최상위_프로퍼티
+    title: const와 최상위 프로퍼티
+    key: core.delegation.const-and-top-level
+    type: concept
+    phase: 2
+    summary: "`const val`, 최상위 프로퍼티, 컴파일 타임 상수"
+  - id: 14-03
+    file: 14-03_명시적_backing_field
+    title: 명시적 backing field
+    key: core.delegation.explicit-backing-fields
+    type: concept
+    phase: 2
+    summary: "명시적 backing field(2.3.0 실험적 → 2.4.0 안정): 공개 타입과 내부 타입을 분리하는 문제(예: 읽기 전용으로 노출되는 가변 상태)를 어떻게 푸는가"
+  - id: 14-04
+    file: 14-04_연산자_오버로딩_규약
+    title: 연산자 오버로딩 규약
+    key: core.delegation.operator-conventions
+    type: concept
+    phase: 2
+    summary: 연산자 오버로딩 규약 전체 표(`plus`, `get`/`set`, `invoke`, `contains`, `rangeTo`, `compareTo`, `iterator`, `componentN`, `getValue`/`setValue`, `provideDelegate` 등)
+    canonical: true
+  - id: 14-05
+    file: 14-05_구조_분해_선언
+    title: 구조 분해 선언
+    key: core.delegation.destructuring
+    type: concept
+    phase: 2
+    summary: 위치 기반 구조 분해(`componentN`), 람다 매개변수 구조 분해 (이름 기반 구조 분해는 실험 기능이므로 `15-language-previews/40`)
+    canonical: true
+  - id: 14-06
+    file: 14-06_클래스_위임
+    title: 클래스 위임
+    key: core.delegation.class-delegation
+    type: concept
+    phase: 2
+    summary: "`by`를 통한 인터페이스 위임, 데코레이터, 상속 대신 합성"
+    canonical: true
+  - id: 14-07
+    file: 14-07_위임_프로퍼티
+    title: 위임 프로퍼티
+    key: core.delegation.delegated-properties
+    type: concept
+    phase: 2
+    summary: 프로퍼티 위임 문법, `getValue`/`setValue` 규약, `ReadOnlyProperty`/`ReadWriteProperty`
+    canonical: true
+    viz:
+      - V09
+  - id: 14-08
+    file: 14-08_lazy와_표준_위임
+    title: lazy와 표준 위임
+    key: core.delegation.standard-delegates
+    type: concept
+    phase: 2
+    summary: "`lazy`(동기화 모드), `observable`, `vetoable`, `notNull`, 맵 위임, 다른 프로퍼티로 위임"
+    canonical: true
+  - id: 14-09
+    file: 14-09_provideDelegate로_위임_생성_제어
+    title: provideDelegate로 위임 생성 제어
+    key: core.delegation.provide-delegate
+    type: concept
+    phase: 2
+    summary: "`provideDelegate`, 위임 생성 시점 제어"
+  - id: 14-10
+    file: 14-10_위임_프로퍼티의_JVM_컴파일(심화)
+    title: 위임 프로퍼티의 JVM 컴파일 (심화)
+    key: core.delegation.deep-delegation-compiled
+    type: deep-dive
+    phase: 4
+    summary: "[L3][JVM] `$delegate` 필드, `KProperty` 메타데이터, `lazy`의 동기화 구현"
+    platforms:
+      - jvm
+    level: L3
+  - id: 14-99
+    file: 14-99_프로퍼티·규약·위임_복습
+    title: 프로퍼티·규약·위임 복습
+    key: core.delegation.review
+    type: review
+    phase: 2
+  - id: 15-01
+    file: 15-01_제네릭이_필요한_이유
+    title: 제네릭이 필요한 이유
+    key: core.generics.why-generics
+    type: concept
+    phase: 2
+    summary: 타입 안전한 재사용이라는 문제
+  - id: 15-02
+    file: 15-02_제네릭_클래스와_함수
+    title: 제네릭 클래스와 함수
+    key: core.generics.generic-classes-functions
+    type: concept
+    phase: 2
+    summary: 타입 매개변수, 추론, 상한 제약과 `where`, 언더스코어 타입 인자
+  - id: 15-03
+    file: 15-03_변성(out과_in)
+    title: 변성 (out과 in)
+    key: core.generics.variance
+    type: concept
+    phase: 2
+    summary: 공변·반공변·무공변 직관, 생산자/소비자, 선언 지점 변성(`out`/`in`)
+    canonical: true
+    viz:
+      - V10
+  - id: 15-04
+    file: 15-04_사용_지점_변성과_스타_프로젝션
+    title: 사용 지점 변성과 스타 프로젝션
+    key: core.generics.use-site-variance-star
+    type: concept
+    phase: 2
+    summary: 사용 지점 변성, 스타 프로젝션, 자바 와일드카드 대응
+  - id: 15-05
+    file: 15-05_타입_소거
+    title: 타입 소거
+    key: core.generics.type-erasure
+    type: concept
+    phase: 2
+    summary: "런타임 타입 정보 소거: JVM 기준 설명 + JS·Native·Wasm의 차이를 별도 표기"
+    canonical: true
+  - id: 15-06
+    file: 15-06_reified_타입_매개변수
+    title: reified 타입 매개변수
+    key: core.generics.reified
+    type: concept
+    phase: 2
+    summary: "`inline` + `reified`, 쓰임새, 제약"
+    canonical: true
+  - id: 15-07
+    file: 15-07_제네릭_API_설계
+    title: 제네릭 API 설계
+    key: core.generics.generics-design
+    type: practice
+    phase: 2
+    summary: "API 설계 관점: 변성 선택, 제약 vs 오버로드, 흔한 컴파일 오류 해석"
+  - id: 15-08
+    file: 15-08_변성_규칙과_JVM_시그니처(심화)
+    title: 변성 규칙과 JVM 시그니처 (심화)
+    key: core.generics.deep-variance-and-erasure
+    type: deep-dive
+    phase: 4
+    summary: "[L3] 명세의 서브타이핑 규칙, JVM 시그니처의 와일드카드 생성(`@JvmSuppressWildcards`), 브리지 메서드"
+    level: L3
+  - id: 15-99
+    file: 15-99_제네릭_복습
+    title: 제네릭 복습
+    key: core.generics.review
+    type: review
+    phase: 2
+  - id: 16-01
+    file: 16-01_확장_함수
+    title: 확장 함수
+    key: core.extensions.extension-functions
+    type: concept
+    phase: 2
+    summary: 유틸 클래스 문제, 선언, 정적 해석(가상 디스패치 아님), 멤버 우선 규칙
+    canonical: true
+    viz:
+      - V07
+  - id: 16-02
+    file: 16-02_확장_프로퍼티
+    title: 확장 프로퍼티
+    key: core.extensions.extension-properties
+    type: concept
+    phase: 2
+    summary: backing field가 없는 이유, 쓰임새
+  - id: 16-03
+    file: 16-03_수신_객체와_this_해석
+    title: 수신 객체와 this 해석
+    key: core.extensions.receivers
+    type: concept
+    phase: 2
+    summary: 디스패치 수신 객체 vs 확장 수신 객체, 암시적 수신 객체, `this` 해석 규칙
+    canonical: true
+  - id: 16-04
+    file: 16-04_nullable_수신_객체와_제네릭_확장
+    title: nullable 수신 객체와 제네릭 확장
+    key: core.extensions.nullable-and-generic-receivers
+    type: concept
+    phase: 2
+    summary: nullable 수신 객체, 제네릭 확장, companion 확장
+  - id: 16-05
+    file: 16-05_수신_객체_지정_람다
+    title: 수신 객체 지정 람다
+    key: core.extensions.lambdas-with-receiver
+    type: concept
+    phase: 2
+    summary: 수신 객체 지정 람다와 함수 타입 (DSL의 핵심 선수 지식)
+    canonical: true
+  - id: 16-06
+    file: 16-06_스코프_함수
+    title: 스코프 함수
+    key: core.extensions.scope-functions
+    type: concept
+    phase: 2
+    summary: "`let`/`run`/`with`/`apply`/`also`/`takeIf`/`takeUnless` 선택 기준 표, 남용 안티패턴"
+    canonical: true
+  - id: 16-07
+    file: 16-07_컨텍스트_매개변수
+    title: 컨텍스트 매개변수
+    key: core.extensions.context-parameters
+    type: concept
+    phase: 2
+    summary: 컨텍스트 매개변수(2.2.0 미리보기 → 2.4.0 안정; 명시적 컨텍스트 인자·호출 가능 참조는 제외), 해결하는 문제(암묵적으로 전달되는 의존성), 확장 수신 객체와의 차이 (상태)
+    canonical: true
+    status_sensitive: true
+  - id: 16-08
+    file: 16-08_context_receivers_폐기와_이행
+    title: context receivers 폐기와 이행
+    key: core.extensions.context-receivers-history
+    type: concept
+    phase: 2
+    summary: context receivers가 실험 후 폐기된 경위(2.3.20부터 미지원)와 기존 코드 이행 방법 — 역사 상자 형식
+  - id: 16-09
+    file: 16-09_확장_함수_API_설계
+    title: 확장 함수 API 설계
+    key: core.extensions.extensions-api-design
+    type: practice
+    phase: 2
+    summary: 확장 vs 멤버, 발견성, import 범위
+  - id: 16-10
+    file: 16-10_확장_함수의_JVM_컴파일(심화)
+    title: 확장 함수의 JVM 컴파일 (심화)
+    key: core.extensions.deep-extensions-compiled
+    type: deep-dive
+    phase: 4
+    summary: "[L3][JVM] 정적 메서드 컴파일, 수신 객체 매개변수, `@file:JvmName`"
+    platforms:
+      - jvm
+    level: L3
+  - id: 16-99
+    file: 16-99_확장과_수신_객체_복습
+    title: 확장과 수신 객체 복습
+    key: core.extensions.review
+    type: review
+    phase: 2
+  - id: 17-01
+    file: 17-01_람다의_런타임_비용
+    title: 람다의 런타임 비용
+    key: core.inline.cost-of-lambdas
+    type: concept
+    phase: 2
+    summary: 람다 객체 할당과 간접 호출 비용이라는 문제 (플랫폼마다 비용이 다름을 명시)
+  - id: 17-02
+    file: 17-02_inline_함수
+    title: inline 함수
+    key: core.inline.inline-functions
+    type: concept
+    phase: 2
+    summary: 인라인 전개의 의미, 장단점(코드 크기)
+    canonical: true
+    viz:
+      - V06
+  - id: 17-03
+    file: 17-03_비지역_반환
+    title: 비지역 반환
+    key: core.inline.non-local-returns
+    type: concept
+    phase: 2
+    summary: 인라인 람다의 `return`·`break`·`continue`, 라벨 return과 비교
+    canonical: true
+    viz:
+      - V06
+  - id: 17-04
+    file: 17-04_noinline과_crossinline
+    title: noinline과 crossinline
+    key: core.inline.noinline-crossinline
+    type: concept
+    phase: 2
+    summary: 필요한 조건과 컴파일 오류로 이해하기
+  - id: 17-05
+    file: 17-05_inline_프로퍼티와_@PublishedApi
+    title: inline 프로퍼티와 @PublishedApi
+    key: core.inline.inline-properties-and-published-api
+    type: concept
+    phase: 2
+    summary: inline 프로퍼티, `@PublishedApi`, 공개 inline 함수의 바이너리 호환성 위험
+  - id: 17-06
+    file: 17-06_inline_사용_판단_기준
+    title: inline 사용 판단 기준
+    key: core.inline.when-to-inline
+    type: practice
+    phase: 2
+    summary: 판단 기준, 관련 컴파일러 경고의 의미
+  - id: 17-07
+    file: 17-07_inline_함수의_JVM_바이트코드(심화)
+    title: inline 함수의 JVM 바이트코드 (심화)
+    key: core.inline.deep-inline-bytecode
+    type: deep-dive
+    phase: 4
+    summary: "[L3][JVM] 전/후 바이트코드, 디버깅 시 스택 프레임 (구현 세부)"
+    platforms:
+      - jvm
+    level: L3
+  - id: 17-99
+    file: 17-99_inline_함수_복습
+    title: inline 함수 복습
+    key: core.inline.review
+    type: review
+    phase: 2
+  - id: 18-01
+    file: 18-01_컬렉션_계층과_읽기_전용
+    title: 컬렉션 계층과 읽기 전용
+    key: core.collections.collections-overview
+    type: concept
+    phase: 2
+    summary: 계층(Iterable/Collection/List/Set/Map), 읽기 전용 vs 가변, "읽기 전용 ≠ 불변"과 진짜 불변이 필요할 때의 선택지(영속 컬렉션은 `50-libraries/04/30`)
+    canonical: true
+    viz:
+      - V13
+  - id: 18-02
+    file: 18-02_컬렉션_만들기
+    title: 컬렉션 만들기
+    key: core.collections.creating-collections
+    type: concept
+    phase: 2
+    summary: 생성 함수, `buildList` 등 빌더, 빈 컬렉션
+  - id: 18-03
+    file: 18-03_Iterator와_for_루프의_동작
+    title: Iterator와 for 루프의 동작
+    key: core.collections.iterators
+    type: concept
+    phase: 2
+    summary: "`Iterator` 프로토콜, `for`가 동작하는 방식"
+  - id: 18-04
+    file: 18-04_컬렉션_변환_연산
+    title: 컬렉션 변환 연산
+    key: core.collections.transformations
+    type: concept
+    phase: 2
+    summary: "`map`/`flatMap`/`zip`/`associate`/`flatten`"
+  - id: 18-05
+    file: 18-05_컬렉션_필터링
+    title: 컬렉션 필터링
+    key: core.collections.filtering
+    type: concept
+    phase: 2
+    summary: "`filter`, `partition`, `any`/`all`/`none`"
+  - id: 18-06
+    file: 18-06_그룹화와_집계
+    title: 그룹화와 집계
+    key: core.collections.grouping-and-aggregation
+    type: concept
+    phase: 2
+    summary: "`groupBy`, `groupingBy`, `fold`/`reduce`, `chunked`/`windowed`"
+  - id: 18-07
+    file: 18-07_정렬과_원소_조회
+    title: 정렬과 원소 조회
+    key: core.collections.ordering-and-retrieval
+    type: concept
+    phase: 2
+    summary: 정렬과 `Comparator` 조합, 원소 조회, `take`/`drop`, 이진 탐색
+  - id: 18-08
+    file: 18-08_맵과_집합
+    title: 맵과 집합
+    key: core.collections.maps-and-sets
+    type: concept
+    phase: 2
+    summary: 맵·집합 연산, `getOrPut`, 해시와 `equals`/`hashCode`의 연결
+  - id: 18-09
+    file: 18-09_시퀀스와_지연_평가
+    title: 시퀀스와 지연 평가
+    key: core.collections.sequences
+    type: concept
+    phase: 2
+    summary: 지연 평가, 원소 단위 처리, 무한 시퀀스, `sequence {}` 빌더
+    canonical: true
+    viz:
+      - V12
+  - id: 18-10
+    file: 18-10_시퀀스와_컬렉션_선택_기준
+    title: 시퀀스와 컬렉션 선택 기준
+    key: core.collections.sequence-vs-collection
+    type: practice
+    phase: 2
+    summary: 처리 순서 비교, 선택 기준, 컬렉션 연산의 비용(중간 컬렉션 할당, 박싱, 플랫폼별 구현), "시퀀스가 항상 빠르다"는 오해
+    viz:
+      - V12
+  - id: 18-11
+    file: 18-11_배열과_원시_타입_배열
+    title: 배열과 원시 타입 배열
+    key: core.collections.arrays
+    type: concept
+    phase: 2
+    summary: "`Array<T>` vs `IntArray` 등 원시 배열, 플랫폼 표현 차이, `vararg`와 관계"
+    canonical: true
+  - id: 18-12
+    file: 18-12_문자열_처리와_정규식
+    title: 문자열 처리와 정규식
+    key: core.collections.strings-and-text
+    type: concept
+    phase: 2
+    summary: 문자열 처리 API, `Regex`(플랫폼별 엔진 차이), `buildString`
+  - id: 18-13
+    file: 18-13_컬렉션_인터페이스의_JVM_매핑(심화)
+    title: 컬렉션 인터페이스의 JVM 매핑 (심화)
+    key: core.collections.deep-collections-jvm-mapping
+    type: deep-dive
+    phase: 4
+    summary: "[L3][JVM] 코틀린 컬렉션 인터페이스 ↔ `java.util` 매핑, 자바 쪽에서 읽기 전용 리스트가 수정되는 경우"
+    platforms:
+      - jvm
+    level: L3
+  - id: 18-99
+    file: 18-99_컬렉션과_데이터_처리_복습
+    title: 컬렉션과 데이터 처리 복습
+    key: core.collections.review
+    type: review
+    phase: 2
+  - id: 19-01
+    file: 19-01_예외_처리_기초
+    title: 예외 처리 기초
+    key: core.errors.exceptions-basics
+    type: concept
+    phase: 2
+    summary: "`throw`/`try`/`catch`/`finally`, `try`는 식, 예외 계층(플랫폼별 차이 표기)"
+    viz:
+      - V14
+  - id: 19-02
+    file: 19-02_검사_예외가_없는_이유
+    title: 검사 예외가 없는 이유
+    key: core.errors.no-checked-exceptions
+    type: concept
+    phase: 2
+    summary: 검사 예외가 없는 이유, 자바 상호운용과 `@Throws`
+  - id: 19-03
+    file: 19-03_Nothing과_사전_조건_검사
+    title: Nothing과 사전 조건 검사
+    key: core.errors.nothing-and-preconditions
+    type: concept
+    phase: 2
+    summary: "`Nothing`, `TODO()`, `error`/`require`/`check`"
+  - id: 19-04
+    file: 19-04_자원_관리와_use
+    title: 자원 관리와 use
+    key: core.errors.resource-management
+    type: concept
+    phase: 2
+    summary: "`use`와 `AutoCloseable`, 다중 자원 정리 (상태: 공통 API 범위 확인)"
+    status_sensitive: true
+  - id: 19-05
+    file: 19-05_Result와_runCatching
+    title: Result와 runCatching
+    key: core.errors.result-and-runcatching
+    type: concept
+    phase: 2
+    summary: "`Result`, `runCatching`, 함정(취소 예외·`Error`까지 잡음)"
+    canonical: true
+  - id: 19-06
+    file: 19-06_오류_모델링_선택_기준
+    title: 오류 모델링 선택 기준
+    key: core.errors.modeling-errors
+    type: concept
+    phase: 2
+    summary: sealed 결과 타입·nullable·예외의 선택 기준 표, 경계에서의 변환
+    canonical: true
+  - id: 19-07
+    file: 19-07_예외_처리_안티패턴
+    title: 예외 처리 안티패턴
+    key: core.errors.exception-anti-patterns
+    type: practice
+    phase: 2
+    summary: 삼키기, 광범위 catch, 흐름 제어용 예외
+  - id: 19-99
+    file: 19-99_예외와_오류_모델링_복습
+    title: 예외와 오류 모델링 복습
+    key: core.errors.review
+    type: review
+    phase: 2
+  - id: 20-01
+    file: 20-01_코틀린의_객체지향
+    title: 코틀린의 객체지향
+    key: core.paradigms.oop-in-kotlin
+    type: concept
+    phase: 2
+    summary: 캡슐화·다형성, 상속 vs 합성, 기본 `final`의 설계 의도
+  - id: 20-02
+    file: 20-02_코틀린의_함수형_프로그래밍
+    title: 코틀린의 함수형 프로그래밍
+    key: core.paradigms.fp-in-kotlin
+    type: concept
+    phase: 2
+    summary: 순수 함수, 불변 데이터, 고차 함수, 표현식 지향
+  - id: 20-03
+    file: 20-03_대수적_데이터_타입
+    title: 대수적 데이터 타입
+    key: core.paradigms.algebraic-data-types
+    type: concept
+    phase: 2
+    summary: sealed + data로 합·곱 타입, `when`으로 분해, 상태 모델링
+    canonical: true
+  - id: 20-04
+    file: 20-04_불변성_전략
+    title: 불변성 전략
+    key: core.paradigms.immutability-strategies
+    type: concept
+    phase: 2
+    summary: "`val`, 읽기 전용 컬렉션, `copy`, 영속 컬렉션, 방어적 복사"
+  - id: 20-05
+    file: 20-05_패러다임_선택과_혼용
+    title: 패러다임 선택과 혼용
+    key: core.paradigms.mixing-paradigms
+    type: concept
+    phase: 2
+    summary: 스타일 선택 기준, 팀 컨벤션 (서드파티 FP 라이브러리는 위치만 소개)
+  - id: 20-99
+    file: 20-99_객체지향과_함수형_복습
+    title: 객체지향과 함수형 복습
+    key: core.paradigms.review
+    type: review
+    phase: 2
+  - id: 21-01
+    file: 21-01_DSL이란_무엇인가
+    title: DSL이란 무엇인가
+    key: core.dsl.what-is-a-dsl
+    type: concept
+    phase: 4
+    summary: 내부 DSL, 코틀린 문법 요소(후행 람다·수신 객체 람다·`infix`·`invoke`)가 DSL을 가능하게 하는 방식
+  - id: 21-02
+    file: 21-02_타입_안전한_빌더
+    title: 타입 안전한 빌더
+    key: core.dsl.type-safe-builders
+    type: concept
+    phase: 4
+    summary: HTML 빌더를 단계적으로 만들기
+    canonical: true
+  - id: 21-03
+    file: 21-03_@DslMarker로_수신_객체_제한
+    title: "@DslMarker로 수신 객체 제한"
+    key: core.dsl.dsl-marker
+    type: concept
+    phase: 4
+    summary: "`@DslMarker`로 바깥 수신 객체 누수 막기"
+  - id: 21-04
+    file: 21-04_DSL_설계와_실제_사례
+    title: DSL 설계와 실제 사례
+    key: core.dsl.dsl-design
+    type: practice
+    phase: 4
+    summary: 가독성·발견성·오류 메시지, 실제 사례(Gradle Kotlin DSL, Ktor 라우팅, kotlinx.html)
+  - id: 21-05
+    file: 21-05_암시적_수신_객체와_이름_해석(심화)
+    title: 암시적 수신 객체와 이름 해석 (심화)
+    key: core.dsl.deep-dsl-resolution
+    type: deep-dive
+    phase: 4
+    summary: "[L3] 암시적 수신 객체 스택과 이름 해석 순서"
+    level: L3
+  - id: 21-99
+    file: 21-99_DSL과_타입_안전_빌더_복습
+    title: DSL과 타입 안전 빌더 복습
+    key: core.dsl.review
+    type: review
+    phase: 4
+  - id: 22-01
+    file: 22-01_어노테이션_기초
+    title: 어노테이션 기초
+    key: core.meta.annotations
+    type: concept
+    phase: 4
+    summary: 선언·매개변수, 사용 지점 대상(use-site target)과 새 기본 대상 규칙·`@all`(2.4.0 안정), 보존 정책, 반복 가능
+  - id: 22-02
+    file: 22-02_표준_어노테이션
+    title: 표준 어노테이션
+    key: core.meta.standard-annotations
+    type: concept
+    phase: 4
+    summary: "`@Deprecated`(ReplaceWith·level), `@Suppress`, `@OptIn`, `@Jvm*` 개요(대표는 JVM 상호운용), `@Throws`"
+  - id: 22-03
+    file: 22-03_리플렉션_기초
+    title: 리플렉션 기초
+    key: core.meta.reflection-basics
+    type: concept
+    phase: 4
+    summary: "`KClass`, 호출 가능 참조, `KProperty`/`KFunction`, `::class` vs `::class.java`"
+  - id: 22-04
+    file: 22-04_kotlin-reflect와_전체_리플렉션
+    title: kotlin-reflect와 전체 리플렉션
+    key: core.meta.full-reflection
+    type: concept
+    phase: 4
+    summary: "[JVM] `kotlin-reflect`, 멤버 열거·호출, 성능·보안 주의; 다른 플랫폼의 리플렉션 범위 표"
+    platforms:
+      - jvm
+  - id: 22-05
+    file: 22-05_계약(contracts)
+    title: 계약 (contracts)
+    key: core.meta.contracts
+    type: concept
+    phase: 4
+    summary: "`kotlin.contracts`(사용자 정의 계약은 opt-in 필요), 스마트 캐스트와 초기화 보장, 2.x에서 추가된 계약 형태 (상태)"
+    status_sensitive: true
+  - id: 22-06
+    file: 22-06_메타프로그래밍_지도
+    title: 메타프로그래밍 지도
+    key: core.meta.metaprogramming-map
+    type: concept
+    phase: 4
+    summary: 리플렉션 → 어노테이션 처리(KSP) → 컴파일러 플러그인 스펙트럼과 선택 기준
+    canonical: true
+  - id: 22-07
+    file: 22-07_코틀린_메타데이터(심화)
+    title: 코틀린 메타데이터 (심화)
+    key: core.meta.deep-kotlin-metadata
+    type: deep-dive
+    phase: 4
+    summary: "[L3][JVM] `@Metadata`, `kotlin-metadata-jvm`(2.0.0부터 안정), 자바 리플렉션과의 차이"
+    platforms:
+      - jvm
+    level: L3
+  - id: 22-99
+    file: 22-99_애노테이션·리플렉션·메타프로그래밍_복습
+    title: 애노테이션·리플렉션·메타프로그래밍 복습
+    key: core.meta.review
+    type: review
+    phase: 4
+  - id: 23-01
+    file: 23-01_컬렉션_리터럴
+    title: 컬렉션 리터럴
+    key: core.previews.collection-literals
+    type: concept
+    phase: 4
+    summary: 컬렉션 리터럴 (2.4.0 실험적)
+  - id: 23-02
+    file: 23-02_companion_블록과_확장
+    title: companion 블록과 확장
+    key: core.previews.companion-blocks
+    type: concept
+    phase: 4
+    summary: companion 블록·확장 (2.5.0-Beta2 기준 실험적)
+  - id: 23-03
+    file: 23-03_다중_필드_value_class
+    title: 다중 필드 value class
+    key: core.previews.full-value-classes
+    type: concept
+    phase: 4
+    summary: 다중 필드 value class와 단일 필드 표기 이행 계획 (2.5.0-Beta2 기준 실험적, KEEP 논의 중)
+  - id: 23-04
+    file: 23-04_이름_기반_구조_분해
+    title: 이름 기반 구조 분해
+    key: core.previews.name-based-destructuring
+    type: concept
+    phase: 4
+    summary: 이름 기반 구조 분해 (2.3.20 실험적 → 2.5.0-Beta2에서 구문 모드 안정 예고)
+  - id: 23-05
+    file: 23-05_미사용_반환값_검사기
+    title: 미사용 반환값 검사기
+    key: core.previews.unused-return-value-checker
+    type: concept
+    phase: 4
+    summary: 반환값을 버리는 버그와 미사용 반환값 검사기, `@MustUseReturnValues`/`@IgnorableReturnValue` (2.3.0 실험적 → 2.5.0-Beta2에서 안정·기본 활성화 예고)
+  - id: 23-06
+    file: 23-06_문맥_기반_이름_해석
+    title: 문맥 기반 이름 해석
+    key: core.previews.context-sensitive-resolution
+    type: concept
+    phase: 4
+    summary: 문맥 기반 이름 해석 (2.2.0부터 실험적)
+  - id: 23-07
+    file: 23-07_명시적_컨텍스트_인자
+    title: 명시적 컨텍스트 인자
+    key: core.previews.explicit-context-arguments
+    type: concept
+    phase: 4
+    summary: 명시적 컨텍스트 인자 (2.4.0 실험적)
+  - id: 23-08
+    file: 23-08_오류_합집합_타입_제안(Rich_Errors)
+    title: 오류 합집합 타입 제안 (Rich Errors)
+    key: core.previews.rich-errors
+    type: concept
+    phase: 4
+    summary: 오류 합집합 타입 제안 (설계 단계, 구현 없음 — 동기와 방향만)
+  - id: 23-09
+    file: 23-09_그_밖의_실험_기능
+    title: 그 밖의 실험 기능
+    key: core.previews.other-experiments
+    type: concept
+    phase: 4
+    summary: >-
+      그 밖의 실험 기능 한 줄 요약표: 지역 타입 별칭, 개선된 컴파일 타임 상수(2.4.0 실험적 → 2.5.0-Beta2 안정 예고), `@IntroducedAt`(2.4.0 실험적 → 2.5.0-Beta2 안정 예고), `returnsResultOf()` 계약(2.4.0 실험적), `@JvmExposeBoxed`(2.2.0 실험적, JVM),
+      `catch`의 reified 타입(opt-in) 등
+  - id: 24-01
+    file: 24-01_비동기_프로그래밍의_어려움
+    title: 비동기 프로그래밍의 어려움
+    key: conc.why.the-async-problem
+    type: concept
+    phase: 3
+    summary: 콜백 중첩, 스레드 비용, 비동기 코드를 순차적으로 쓰고 싶은 요구 (기초 문서 링크)
+  - id: 24-02
+    file: 24-02_코루틴의_멘탈_모델
+    title: 코루틴의 멘탈 모델
+    key: conc.why.coroutines-mental-model
+    type: concept
+    phase: 3
+    summary: "\"중단 가능한 계산\"이라는 모델, 비유와 그 한계"
+    viz:
+      - V15
+  - id: 24-03
+    file: 24-03_코루틴의_언어_지원과_라이브러리
+    title: 코루틴의 언어 지원과 라이브러리
+    key: conc.why.language-vs-library
+    type: practice
+    phase: 3
+    summary: 언어(`suspend`, `kotlin.coroutines`)와 라이브러리(`kotlinx.coroutines`)의 경계
+    canonical: true
+  - id: 24-04
+    file: 24-04_코루틴과_다른_비동기_방식_비교
+    title: 코루틴과 다른 비동기 방식 비교
+    key: conc.why.coroutines-vs-alternatives
+    type: practice
+    phase: 3
+    summary: 스레드, Future, 리액티브 스트림, JVM 가상 스레드, 다른 언어의 async/await 비교
+    viz:
+      - V35
+  - id: 25-01
+    file: 25-01_중단_함수(suspend)
+    title: 중단 함수 (suspend)
+    key: conc.basics.suspend-functions
+    type: concept
+    phase: 3
+    summary: "`suspend`의 의미, 호출 규칙, \"중단 ≠ 블로킹\""
+    canonical: true
+    viz:
+      - V16
+  - id: 25-02
+    file: 25-02_코루틴_빌더
+    title: 코루틴 빌더
+    key: conc.basics.builders
+    type: concept
+    phase: 3
+    summary: "`launch`, `async`/`await`, `runBlocking`의 용도 제한, `coroutineScope`"
+  - id: 25-03
+    file: 25-03_CoroutineScope와_수명
+    title: CoroutineScope와 수명
+    key: conc.basics.coroutine-scope
+    type: concept
+    phase: 3
+    summary: "`CoroutineScope`, 수명과의 연결, `GlobalScope`가 위험한 이유"
+  - id: 25-04
+    file: 25-04_구조화된_동시성
+    title: 구조화된 동시성
+    key: conc.basics.structured-concurrency
+    type: concept
+    phase: 3
+    summary: 부모·자식 관계, 자식 완료 대기, 누수 방지
+    canonical: true
+    viz:
+      - V19
+  - id: 25-05
+    file: 25-05_중단_함수_조합
+    title: 중단 함수 조합
+    key: conc.basics.composing-suspend-functions
+    type: concept
+    phase: 3
+    summary: 순차·동시 실행, 지연 시작 `async`, 동시 분해
+  - id: 25-99
+    file: 25-99_코루틴_기초_복습
+    title: 코루틴 기초 복습
+    key: conc.basics.review
+    type: review
+    phase: 3
+  - id: 26-01
+    file: 26-01_코루틴_컨텍스트
+    title: 코루틴 컨텍스트
+    key: conc.context.coroutine-context
+    type: concept
+    phase: 3
+    summary: 컨텍스트 요소, `+` 합성, 상속·덮어쓰기 규칙
+    canonical: true
+    viz:
+      - V36
+  - id: 26-02
+    file: 26-02_디스패처와_withContext
+    title: 디스패처와 withContext
+    key: conc.context.dispatchers
+    type: concept
+    phase: 3
+    summary: "`Default`/`IO`/`Main`/`Unconfined`, `limitedParallelism`, `withContext`, **플랫폼별 차이 표**"
+    canonical: true
+    viz:
+      - V18
+  - id: 26-03
+    file: 26-03_Job_수명_주기
+    title: Job 수명 주기
+    key: conc.context.job-lifecycle
+    type: concept
+    phase: 3
+    summary: "`Job` 상태 전이, `join`, `Deferred`"
+    canonical: true
+  - id: 26-04
+    file: 26-04_Job_계층과_취소_전파
+    title: Job 계층과 취소 전파
+    key: conc.context.job-hierarchy
+    type: concept
+    phase: 3
+    summary: Job 트리, 완료 대기와 취소 전파
+    viz:
+      - V19
+  - id: 26-05
+    file: 26-05_CoroutineName과_디버그_모드
+    title: CoroutineName과 디버그 모드
+    key: conc.context.coroutine-name-and-debug
+    type: concept
+    phase: 3
+    summary: "`CoroutineName`, 디버그 모드에서 이름 보기"
+  - id: 26-06
+    file: 26-06_스레드_로컬과_MDC_전달
+    title: 스레드 로컬과 MDC 전달
+    key: conc.context.context-elements-jvm
+    type: concept
+    phase: 3
+    summary: "[JVM] 스레드 로컬 연동, 로깅 MDC 전달"
+    platforms:
+      - jvm
+  - id: 26-99
+    file: 26-99_컨텍스트·디스패처·Job_복습
+    title: 컨텍스트·디스패처·Job 복습
+    key: conc.context.review
+    type: review
+    phase: 3
+  - id: 27-01
+    file: 27-01_협력적_취소
+    title: 협력적 취소
+    key: conc.cancellation.cooperative-cancellation
+    type: concept
+    phase: 3
+    summary: 협력적 취소, `isActive`/`ensureActive`/`yield`, 중단 지점
+    canonical: true
+    viz:
+      - V21
+  - id: 27-02
+    file: 27-02_CancellationException_다루기
+    title: CancellationException 다루기
+    key: conc.cancellation.cancellation-exception
+    type: concept
+    phase: 3
+    summary: "`CancellationException`의 특별 취급, 잡아먹지 않기"
+  - id: 27-03
+    file: 27-03_타임아웃과_자원_정리
+    title: 타임아웃과 자원 정리
+    key: conc.cancellation.timeouts-and-cleanup
+    type: concept
+    phase: 3
+    summary: "`withTimeout`/`withTimeoutOrNull`, 자원 정리, `NonCancellable`"
+  - id: 27-04
+    file: 27-04_코루틴_예외_전파
+    title: 코루틴 예외 전파
+    key: conc.cancellation.exception-propagation
+    type: concept
+    phase: 3
+    summary: "`launch` vs `async`의 예외 전파, 부모·형제 취소"
+    canonical: true
+    viz:
+      - V20
+  - id: 27-05
+    file: 27-05_SupervisorJob과_supervisorScope
+    title: SupervisorJob과 supervisorScope
+    key: conc.cancellation.supervision
+    type: concept
+    phase: 3
+    summary: "`SupervisorJob`, `supervisorScope`, 사용 기준"
+    canonical: true
+    viz:
+      - V20
+  - id: 27-06
+    file: 27-06_CoroutineExceptionHandler_동작_조건
+    title: CoroutineExceptionHandler 동작 조건
+    key: conc.cancellation.exception-handler
+    type: concept
+    phase: 3
+    summary: "`CoroutineExceptionHandler`가 동작하는 조건"
+  - id: 27-07
+    file: 27-07_코루틴_취소의_함정
+    title: 코루틴 취소의 함정
+    key: conc.cancellation.cancellation-pitfalls
+    type: practice
+    phase: 3
+    summary: 블로킹 코드는 취소 불가, `runCatching` 함정, `finally`에서 중단 함수
+  - id: 27-99
+    file: 27-99_취소와_예외_복습
+    title: 취소와 예외 복습
+    key: conc.cancellation.review
+    type: review
+    phase: 3
+  - id: 28-01
+    file: 28-01_연속_전달_스타일(CPS)
+    title: 연속 전달 스타일 (CPS)
+    key: conc.internals.continuation-passing-style
+    type: concept
+    phase: 3
+    summary: CPS 변환, `Continuation` 인터페이스
+    canonical: true
+  - id: 28-02
+    file: 28-02_중단_함수의_상태_머신
+    title: 중단 함수의 상태 머신
+    key: conc.internals.state-machine
+    type: concept
+    phase: 1
+    summary: 중단 함수가 상태 머신으로 컴파일되는 과정, label과 지역 변수 저장 (구현 세부 라벨)
+    canonical: true
+    viz:
+      - V17
+  - id: 28-03
+    file: 28-03_중단과_재개의_동작_원리
+    title: 중단과 재개의 동작 원리
+    key: conc.internals.suspend-resume-mechanics
+    type: concept
+    phase: 3
+    summary: 중단 표식 값, 재개 경로, 스택 없는(stackless) 코루틴의 의미
+    viz:
+      - V17
+  - id: 28-04
+    file: 28-04_kotlin.coroutines_저수준_API
+    title: kotlin.coroutines 저수준 API
+    key: conc.internals.low-level-api
+    type: concept
+    phase: 3
+    summary: "`kotlin.coroutines`의 저수준 API(`createCoroutine`, `suspendCoroutine`, intrinsics)"
+  - id: 28-05
+    file: 28-05_콜백을_중단_함수로_감싸기
+    title: 콜백을 중단 함수로 감싸기
+    key: conc.internals.bridging-callbacks
+    type: concept
+    phase: 3
+    summary: "`suspendCancellableCoroutine`으로 콜백·Future·Promise 감싸기"
+  - id: 28-06
+    file: 28-06_디스패처_내부_동작
+    title: 디스패처 내부 동작
+    key: conc.internals.dispatch-internals
+    type: concept
+    phase: 3
+    summary: 디스패처가 continuation을 실행하는 방식, 기본 스케줄러 개요 [JVM 구현]
+  - id: 28-07
+    file: 28-07_코루틴으로_본_sequence_빌더
+    title: 코루틴으로 본 sequence 빌더
+    key: conc.internals.sequence-builder-as-coroutine
+    type: concept
+    phase: 3
+    summary: "`sequence {}`: 라이브러리 없는 코루틴, `@RestrictsSuspension`"
+  - id: 28-99
+    file: 28-99_코루틴_내부_동작_복습
+    title: 코루틴 내부 동작 복습
+    key: conc.internals.review
+    type: review
+    phase: 3
+  - id: 29-01
+    file: 29-01_Flow가_필요한_이유
+    title: Flow가 필요한 이유
+    key: conc.flow.why-flow
+    type: concept
+    phase: 3
+    summary: "여러 값을 비동기로: 시퀀스·콜백·채널과 비교, 콜드 스트림"
+    canonical: true
+  - id: 29-02
+    file: 29-02_Flow_기초
+    title: Flow 기초
+    key: conc.flow.flow-basics
+    type: concept
+    phase: 3
+    summary: "`flow {}`, `collect`, 중간 연산자는 지연, 종단 연산자"
+    viz:
+      - V22
+  - id: 29-03
+    file: 29-03_Flow_연산자
+    title: Flow 연산자
+    key: conc.flow.flow-operators
+    type: concept
+    phase: 3
+    summary: "변환·결합(`zip`/`combine`)·평탄화(`flatMapConcat`/`Merge`/`Latest`) (상태: 일부 미리보기 API)"
+    status_sensitive: true
+  - id: 29-04
+    file: 29-04_Flow_컨텍스트와_flowOn
+    title: Flow 컨텍스트와 flowOn
+    key: conc.flow.flow-context
+    type: concept
+    phase: 3
+    summary: 컨텍스트 보존 원칙, `flowOn`, `emit` 위치 제약
+  - id: 29-05
+    file: 29-05_Flow_버퍼링과_배압
+    title: Flow 버퍼링과 배압
+    key: conc.flow.buffering-and-backpressure
+    type: concept
+    phase: 3
+    summary: "`buffer`, `conflate`, `collectLatest`, 느린 수집자"
+    canonical: true
+    viz:
+      - V23
+  - id: 29-06
+    file: 29-06_Flow_예외_처리와_완료
+    title: Flow 예외 처리와 완료
+    key: conc.flow.flow-exceptions-completion
+    type: concept
+    phase: 3
+    summary: 예외 투명성, `catch`, `onCompletion`, `retry`
+    viz:
+      - V24
+  - id: 29-07
+    file: 29-07_Flow_취소
+    title: Flow 취소
+    key: conc.flow.flow-cancellation
+    type: concept
+    phase: 3
+    summary: 취소 검사, `cancellable()`, 업스트림 취소
+    viz:
+      - V24
+  - id: 29-08
+    file: 29-08_callbackFlow와_channelFlow
+    title: callbackFlow와 channelFlow
+    key: conc.flow.callback-and-channel-flow
+    type: concept
+    phase: 3
+    summary: "`callbackFlow`, `channelFlow`, `awaitClose`"
+  - id: 29-99
+    file: 29-99_Flow_복습
+    title: Flow 복습
+    key: conc.flow.review
+    type: review
+    phase: 3
+  - id: 30-01
+    file: 30-01_콜드_스트림과_핫_스트림
+    title: 콜드 스트림과 핫 스트림
+    key: conc.hot.cold-vs-hot
+    type: practice
+    phase: 3
+    summary: 콜드/핫의 차이
+    canonical: true
+    viz:
+      - V37
+  - id: 30-02
+    file: 30-02_StateFlow
+    title: StateFlow
+    key: conc.hot.stateflow
+    type: concept
+    phase: 3
+    summary: 상태 보유, 동등성 기반 병합, `value`
+    canonical: true
+    viz:
+      - V25
+  - id: 30-03
+    file: 30-03_SharedFlow
+    title: SharedFlow
+    key: conc.hot.sharedflow
+    type: concept
+    phase: 3
+    summary: "`replay`, 버퍼, 오버플로 정책, 이벤트 전달 설계"
+    canonical: true
+    viz:
+      - V25
+  - id: 30-04
+    file: 30-04_stateIn과_shareIn
+    title: stateIn과 shareIn
+    key: conc.hot.statein-sharein
+    type: concept
+    phase: 3
+    summary: 콜드 → 핫 변환, `SharingStarted` 전략, 스코프와 수명
+  - id: 30-05
+    file: 30-05_상태와_일회성_이벤트_설계
+    title: 상태와 일회성 이벤트 설계
+    key: conc.hot.state-vs-event-design
+    type: practice
+    phase: 3
+    summary: 상태와 일회성 이벤트 설계 판단 기준
+  - id: 30-99
+    file: 30-99_핫_스트림_복습
+    title: 핫 스트림 복습
+    key: conc.hot.review
+    type: review
+    phase: 3
+  - id: 31-01
+    file: 31-01_채널_기초
+    title: 채널 기초
+    key: conc.channels.channel-basics
+    type: concept
+    phase: 3
+    summary: "`send`/`receive`, 중단, `close`, 반복"
+    canonical: true
+    viz:
+      - V26
+  - id: 31-02
+    file: 31-02_채널_용량과_오버플로_정책
+    title: 채널 용량과 오버플로 정책
+    key: conc.channels.channel-capacity
+    type: concept
+    phase: 3
+    summary: 랑데부·버퍼·conflated·무제한, 오버플로 정책
+    viz:
+      - V26
+  - id: 31-03
+    file: 31-03_produce와_파이프라인
+    title: produce와 파이프라인
+    key: conc.channels.producers-and-pipelines
+    type: concept
+    phase: 3
+    summary: "`produce`, 파이프라인, 팬아웃/팬인 (상태)"
+    status_sensitive: true
+  - id: 31-04
+    file: 31-04_select_식
+    title: select 식
+    key: conc.channels.select
+    type: concept
+    phase: 3
+    summary: "`select` 식 (상태)"
+    viz:
+      - V38
+    status_sensitive: true
+  - id: 31-05
+    file: 31-05_채널과_Flow_선택_기준
+    title: 채널과 Flow 선택 기준
+    key: conc.channels.channel-vs-flow
+    type: practice
+    phase: 3
+    summary: 선택 기준
+  - id: 31-99
+    file: 31-99_채널과_select_복습
+    title: 채널과 select 복습
+    key: conc.channels.review
+    type: review
+    phase: 3
+  - id: 32-01
+    file: 32-01_코루틴의_경쟁_조건
+    title: 코루틴의 경쟁 조건
+    key: conc.shared-state.races-in-coroutines
+    type: concept
+    phase: 3
+    summary: 다중 스레드 디스패처에서의 공유 상태 문제
+    viz:
+      - V27
+  - id: 32-02
+    file: 32-02_원자적_연산_API와_선택_기준
+    title: 원자적 연산 API와 선택 기준
+    key: conc.shared-state.atomics
+    type: concept
+    phase: 3
+    summary: 표준 라이브러리 `kotlin.concurrent.atomics`(2.1.20부터 실험적, opt-in 필요), atomicfu(Beta), JVM `java.util.concurrent.atomic` — 셋의 관계와 선택 (상태)
+    status_sensitive: true
+  - id: 32-03
+    file: 32-03_Mutex와_Semaphore
+    title: Mutex와 Semaphore
+    key: conc.shared-state.mutex-and-semaphore
+    type: concept
+    phase: 3
+    summary: "`Mutex`(재진입 불가), `Semaphore`, `withLock`"
+    viz:
+      - V27
+  - id: 32-04
+    file: 32-04_스레드_가두기와_액터_패턴
+    title: 스레드 가두기와 액터 패턴
+    key: conc.shared-state.confinement
+    type: concept
+    phase: 3
+    summary: 스레드·코루틴 가두기, `limitedParallelism(1)`, 액터 패턴
+  - id: 32-05
+    file: 32-05_플랫폼별_메모리_모델
+    title: 플랫폼별 메모리 모델
+    key: conc.shared-state.memory-models
+    type: concept
+    phase: 3
+    summary: "플랫폼별 보장 구분: JVM 메모리 모델(happens-before), Native 메모리 관리자, JS 단일 스레드"
+    canonical: true
+  - id: 32-99
+    file: 32-99_공유_상태와_동기화_복습
+    title: 공유 상태와 동기화 복습
+    key: conc.shared-state.review
+    type: review
+    phase: 3
+  - id: 33-01
+    file: 33-01_runTest와_가상_시간
+    title: runTest와 가상 시간
+    key: conc.testing.runtest-and-virtual-time
+    type: concept
+    phase: 3
+    summary: "`kotlinx-coroutines-test`, `runTest`, 가상 시간"
+    canonical: true
+  - id: 33-02
+    file: 33-02_테스트_디스패처
+    title: 테스트 디스패처
+    key: conc.testing.test-dispatchers
+    type: concept
+    phase: 3
+    summary: 테스트 디스패처 종류, `Dispatchers.setMain`, 디스패처 주입 설계
+  - id: 33-03
+    file: 33-03_Flow_테스트
+    title: Flow 테스트
+    key: conc.testing.testing-flows
+    type: concept
+    phase: 3
+    summary: Flow 수집 테스트 패턴 (서드파티 도구는 표기만)
+  - id: 33-04
+    file: 33-04_코루틴_디버깅
+    title: 코루틴 디버깅
+    key: conc.testing.debugging-coroutines
+    type: concept
+    phase: 3
+    summary: 디버그 모드, 스택 트레이스 복구, IDE 코루틴 디버거, 디버그 프로브(Android 미지원)
+  - id: 33-05
+    file: 33-05_Lincheck로_동시성_검증
+    title: Lincheck로 동시성 검증
+    key: conc.testing.lincheck
+    type: concept
+    phase: 3
+    summary: "[JVM] 동시성 자료구조의 정확성 검사 도구 Lincheck"
+    platforms:
+      - jvm
+  - id: 33-99
+    file: 33-99_코루틴_테스트와_디버깅_복습
+    title: 코루틴 테스트와 디버깅 복습
+    key: conc.testing.review
+    type: review
+    phase: 3
+  - id: 34-01
+    file: 34-01_플랫폼별_코루틴_연동
+    title: 플랫폼별 코루틴 연동
+    key: conc.practice.platform-integration
+    type: concept
+    phase: 3
+    summary: 안드로이드·서버·JS·iOS에서 코루틴이 연결되는 지점 (각 트랙 링크)
+  - id: 34-02
+    file: 34-02_리액티브_라이브러리_연동
+    title: 리액티브 라이브러리 연동
+    key: conc.practice.reactive-interop
+    type: concept
+    phase: 3
+    summary: "[JVM] 리액티브 스트림·Reactor·Rx 변환"
+    platforms:
+      - jvm
+  - id: 34-03
+    file: 34-03_블로킹_코드와_입출력_다루기
+    title: 블로킹 코드와 입출력 다루기
+    key: conc.practice.blocking-code-and-io
+    type: concept
+    phase: 3
+    summary: 블로킹 API 감싸기, `Dispatchers.IO`, 가상 스레드와의 조합 [JVM]
+    platforms:
+      - jvm
+  - id: 34-04
+    file: 34-04_코루틴_안티패턴
+    title: 코루틴 안티패턴
+    key: conc.practice.coroutine-anti-patterns
+    type: practice
+    phase: 3
+    summary: "`GlobalScope`, `Job()`을 인자로 넘기기, `async` 남용, `runBlocking` 중첩, 예외 삼키기"
+  - id: 34-99
+    file: 34-99_코루틴_실전_복습
+    title: 코루틴 실전 복습
+    key: conc.practice.review
+    type: review
+    phase: 3
+  - id: 35-01
+    file: 35-01_표준_라이브러리_패키지_지도
+    title: 표준 라이브러리 패키지 지도
+    key: lib.stdlib.stdlib-map
+    type: concept
+    phase: 5
+    summary: 패키지 지도(공통 vs 플랫폼 전용), API 문서의 플랫폼·버전 표기 읽기
+    canonical: true
+  - id: 35-02
+    file: 35-02_kotlin.time과_Duration
+    title: kotlin.time과 Duration
+    key: lib.stdlib.time-and-duration
+    type: concept
+    phase: 5
+    summary: "`kotlin.time`: `Duration`, `TimeSource`, `measureTime`, `Instant`/`Clock`의 표준 라이브러리 편입 경위 (상태)"
+    canonical: true
+    status_sensitive: true
+  - id: 35-03
+    file: 35-03_난수·UUID·수학·인코딩
+    title: 난수·UUID·수학·인코딩
+    key: lib.stdlib.random-uuid-math-encoding
+    type: concept
+    phase: 5
+    summary: "`Random`, `Uuid`(2.4.0 안정, V4/V7 생성은 실험적), `kotlin.math`, `Base64`·`HexFormat`(2.2.0 안정)"
+  - id: 35-04
+    file: 35-04_표준_라이브러리의_입출력
+    title: 표준 라이브러리의 입출력
+    key: lib.stdlib.io-in-stdlib
+    type: concept
+    phase: 5
+    summary: "`kotlin.io`(JVM 확장 중심)와 `kotlinx-io`의 관계"
+  - id: 35-05
+    file: 35-05_API_레퍼런스의_버전·플랫폼_표기
+    title: API 레퍼런스의 버전·플랫폼 표기
+    key: lib.stdlib.reading-api-reference
+    type: concept
+    phase: 5
+    summary: "`@SinceKotlin`, 실험적 표시, 플랫폼 필터 읽는 법"
+  - id: 36-01
+    file: 36-01_직렬화_개념
+    title: 직렬화 개념
+    key: lib.serialization.serialization-concepts
+    type: concept
+    phase: 5
+    summary: 직렬화란, 리플렉션 기반 vs 컴파일 타임 생성
+    canonical: true
+  - id: 36-02
+    file: 36-02_kotlinx.serialization_기초
+    title: kotlinx.serialization 기초
+    key: lib.serialization.basics
+    type: concept
+    phase: 5
+    summary: 플러그인 설정, `@Serializable`, JSON 인코딩·디코딩
+  - id: 36-03
+    file: 36-03_직렬화_세부_설정
+    title: 직렬화 세부 설정
+    key: lib.serialization.customizing
+    type: concept
+    phase: 5
+    summary: "`@SerialName`, 기본값·선택 필드, 이름 전략, `Json` 설정"
+  - id: 36-04
+    file: 36-04_다형성_직렬화
+    title: 다형성 직렬화
+    key: lib.serialization.polymorphism
+    type: concept
+    phase: 5
+    summary: sealed/열린 다형성, 클래스 판별자
+  - id: 36-05
+    file: 36-05_KSerializer로_직렬화기_만들기
+    title: KSerializer로 직렬화기 만들기
+    key: lib.serialization.custom-serializers
+    type: concept
+    phase: 5
+    summary: "`KSerializer`, descriptor, 대리 직렬화기"
+  - id: 36-06
+    file: 36-06_JSON_외_직렬화_형식
+    title: JSON 외 직렬화 형식
+    key: lib.serialization.formats
+    type: concept
+    phase: 5
+    summary: JSON 외 형식의 안정성 표 (상태)
+    status_sensitive: true
+  - id: 36-07
+    file: 36-07_직렬화_플러그인의_생성_코드(심화)
+    title: 직렬화 플러그인의 생성 코드 (심화)
+    key: lib.serialization.deep-plugin-output
+    type: deep-dive
+    phase: 5
+    summary: "[L3] 플러그인이 생성하는 코드, 성능, 신뢰할 수 없는 입력 처리"
+    level: L3
+  - id: 36-99
+    file: 36-99_직렬화_복습
+    title: 직렬화 복습
+    key: lib.serialization.review
+    type: review
+    phase: 5
+  - id: 37-01
+    file: 37-01_시각·날짜·시간대_개념
+    title: 시각·날짜·시간대 개념
+    key: lib.datetime.time-concepts
+    type: concept
+    phase: 5
+    summary: 시각 vs 지역 날짜·시간 vs 시간대, 시계, 기간
+    canonical: true
+  - id: 37-02
+    file: 37-02_kotlinx-datetime_기초
+    title: kotlinx-datetime 기초
+    key: lib.datetime.kotlinx-datetime
+    type: concept
+    phase: 5
+    summary: 주요 타입, 연산, 포맷팅·파싱 (상태)
+    status_sensitive: true
+  - id: 37-03
+    file: 37-03_Instant·Clock_이전에_따른_변경
+    title: Instant·Clock 이전에 따른 변경
+    key: lib.datetime.instant-migration
+    type: concept
+    phase: 5
+    summary: "`Instant`/`Clock` 이전에 따른 코드 변경 (상태)"
+    status_sensitive: true
+  - id: 37-04
+    file: 37-04_시간_의존_코드_테스트
+    title: 시간 의존 코드 테스트
+    key: lib.datetime.testing-time
+    type: concept
+    phase: 5
+    summary: 시계 주입, 고정 시계
+  - id: 38-01
+    file: 38-01_kotlinx-io_멀티플랫폼_입출력
+    title: kotlinx-io 멀티플랫폼 입출력
+    key: lib.others.kotlinx-io
+    type: concept
+    phase: 5
+    summary: 멀티플랫폼 I/O
+  - id: 38-02
+    file: 38-02_atomicfu_라이브러리
+    title: atomicfu 라이브러리
+    key: lib.others.atomicfu
+    type: concept
+    phase: 5
+    summary: 멀티플랫폼 원자 연산, 표준 라이브러리 원자 타입과의 관계 (상태)
+    status_sensitive: true
+  - id: 38-03
+    file: 38-03_영속_컬렉션_라이브러리
+    title: 영속 컬렉션 라이브러리
+    key: lib.others.immutable-collections
+    type: concept
+    phase: 5
+    summary: 영속 컬렉션 (상태)
+    canonical: true
+    status_sensitive: true
+  - id: 38-04
+    file: 38-04_kotlinx.html로_HTML_만들기
+    title: kotlinx.html로 HTML 만들기
+    key: lib.others.kotlinx-html
+    type: concept
+    phase: 5
+    summary: HTML DSL (DSL 장 실습 연결)
+  - id: 38-05
+    file: 38-05_kotlinx-benchmark_사용법
+    title: kotlinx-benchmark 사용법
+    key: lib.others.kotlinx-benchmark
+    type: concept
+    phase: 5
+    summary: 멀티플랫폼 벤치마크 (대표 사용법; 성능 분석 문서에서 링크)
+  - id: 38-06
+    file: 38-06_그_밖의_공식_라이브러리
+    title: 그 밖의 공식 라이브러리
+    key: lib.others.other-libraries
+    type: concept
+    phase: 5
+    summary: 그 밖의 JetBrains 공식 라이브러리 개요(kotlinx.rpc 실험적, DataFrame, Kandy 등), 유지보수가 중단된 라이브러리(kotlinx-cli) 안내 (상태)
+    status_sensitive: true
+  - id: 38-07
+    file: 38-07_공식_라이브러리_목록과_안정성
+    title: 공식 라이브러리 목록과 안정성
+    key: lib.others.library-landscape
+    type: concept
+    phase: 5
+    summary: 공식 라이브러리 목록·안정성 표, 서드파티와의 구분 기준
+  - id: 39-01
+    file: 39-01_플랫폼별_컴파일_파이프라인
+    title: 플랫폼별 컴파일 파이프라인
+    key: plat.overview.compilation-pipeline
+    type: concept
+    phase: 3
+    summary: 공통 프런트엔드 → IR → 플랫폼 백엔드, 산출물 비교
+    canonical: true
+    viz:
+      - V28
+  - id: 39-02
+    file: 39-02_언어_보장과_플랫폼_차이
+    title: 언어 보장과 플랫폼 차이
+    key: plat.overview.language-vs-platform
+    type: practice
+    phase: 3
+    summary: 언어 보장 vs 플랫폼 차이 표(숫자, 문자열, 예외, 리플렉션, 스레드, 메모리, 시작 시간)
+    canonical: true
+  - id: 39-03
+    file: 39-03_목표별_플랫폼_선택
+    title: 목표별 플랫폼 선택
+    key: plat.overview.choosing-a-target
+    type: practice
+    phase: 3
+    summary: 목표별 플랫폼 선택 기준
+  - id: 40-01
+    file: 40-01_JVM_기초
+    title: JVM 기초
+    key: plat.jvm.jvm-basics
+    type: concept
+    phase: 3
+    summary: 클래스 로딩, 바이트코드, 인터프리터와 JIT, 스택·힙, GC 개요
+    canonical: true
+  - id: 40-02
+    file: 40-02_JVM_바이트코드_읽기
+    title: JVM 바이트코드 읽기
+    key: plat.jvm.reading-bytecode
+    type: concept
+    phase: 3
+    summary: "`javap`, IDE의 바이트코드 보기·디컴파일, 읽는 요령"
+    canonical: true
+  - id: 40-03
+    file: 40-03_코틀린_구성_요소와_JVM_표현
+    title: 코틀린 구성 요소와 JVM 표현
+    key: plat.jvm.kotlin-to-jvm-map
+    type: concept
+    phase: 3
+    summary: 코틀린 구성 요소 → JVM 표현 대응표 (각 장 90번대와 양방향 링크)
+    canonical: true
+    viz:
+      - V39
+  - id: 40-04
+    file: 40-04_코틀린에서_자바_호출하기
+    title: 코틀린에서 자바 호출하기
+    key: plat.jvm.calling-java-from-kotlin
+    type: concept
+    phase: 3
+    summary: 게터/세터→프로퍼티, **플랫폼 타입(`T!`)**, nullability 어노테이션(JSpecify는 2.1.0부터 기본 엄격 모드, 그 밖의 계열), SAM, 자바 컬렉션, 키워드 충돌
+    canonical: true
+  - id: 40-05
+    file: 40-05_자바에서_코틀린_호출하기
+    title: 자바에서 코틀린 호출하기
+    key: plat.jvm.calling-kotlin-from-java
+    type: concept
+    phase: 3
+    summary: >-
+      `@JvmStatic`/`@JvmOverloads`/`@JvmField`/`@JvmName`/`@JvmRecord`/`@Throws`, 인터페이스 기본 메서드 컴파일 모드(`-jvm-default`, 2.2.0 안정), value class 노출(`@JvmName` 활용; 실험적인 `@JvmExposeBoxed`는 `30-core/15/85`)
+      (상태)
+    canonical: true
+    viz:
+      - V39
+    status_sensitive: true
+  - id: 40-06
+    file: 40-06_자바_프로젝트의_코틀린_전환
+    title: 자바 프로젝트의 코틀린 전환
+    key: plat.jvm.java-to-kotlin-migration
+    type: concept
+    phase: 3
+    summary: J2K 변환기, 점진적 전환 전략, 혼합 프로젝트 빌드
+  - id: 40-07
+    file: 40-07_JVM_메모리와_GC
+    title: JVM 메모리와 GC
+    key: plat.jvm.jvm-memory-and-gc
+    type: concept
+    phase: 4
+    summary: 힙 구조, 주요 GC 개요, 코틀린 코드에서 할당이 생기는 지점(박싱·람다·중간 컬렉션)
+    viz:
+      - V33
+  - id: 40-08
+    file: 40-08_JVM_성능_분석과_벤치마크
+    title: JVM 성능 분석과 벤치마크
+    key: plat.jvm.jvm-performance-analysis
+    type: concept
+    phase: 4
+    summary: 벤치마크(JMH/kotlinx-benchmark), JFR, 프로파일러, 힙 덤프, 마이크로벤치마크 함정
+  - id: 40-09
+    file: 40-09_jvmTarget과_툴체인
+    title: jvmTarget과 툴체인
+    key: plat.jvm.jvm-targets-and-toolchains
+    type: concept
+    phase: 4
+    summary: "`jvmTarget`, 툴체인, 자바 버전별 기능(레코드·sealed·가상 스레드)과 코틀린 (상태)"
+    status_sensitive: true
+  - id: 40-10
+    file: 40-10_JVM_백엔드_코드_생성(심화)
+    title: JVM 백엔드 코드 생성 (심화)
+    key: plat.jvm.deep-jvm-internals
+    type: deep-dive
+    phase: 4
+    summary: "[L3] invokedynamic 활용(람다 2.0.0 기본, JVM 21+의 `when` 2.4.20 기본), 문자열 연결, 클래스 초기화와 companion, 메타데이터 (상태)"
+    status_sensitive: true
+    level: L3
+  - id: 40-99
+    file: 40-99_Kotlin_JVM과_자바_상호운용_복습
+    title: Kotlin JVM과 자바 상호운용 복습
+    key: plat.jvm.review
+    type: review
+    phase: 4
+  - id: 41-01
+    file: 41-01_JS_실행_모델
+    title: JS 실행 모델
+    key: plat.js.js-runtime-model
+    type: concept
+    phase: 7
+    summary: JS 엔진·이벤트 루프·단일 스레드 (기초 문서 링크)
+  - id: 41-02
+    file: 41-02_JS_타깃_설정과_모듈
+    title: JS 타깃 설정과 모듈
+    key: plat.js.setup-and-modules
+    type: concept
+    phase: 7
+    summary: Gradle 설정, 브라우저/Node 타깃, 모듈 형식, npm 의존성 (상태)
+    status_sensitive: true
+  - id: 41-03
+    file: 41-03_JS_상호운용
+    title: JS 상호운용
+    key: plat.js.js-interop
+    type: concept
+    phase: 7
+    summary: "`external` 선언, `dynamic`, `@JsExport`, `@JsName`, TypeScript 선언 생성 (상태)"
+    status_sensitive: true
+  - id: 41-04
+    file: 41-04_JS에서_달라지는_동작
+    title: JS에서 달라지는 동작
+    key: plat.js.js-semantics-differences
+    type: concept
+    phase: 7
+    summary: "숫자(`Long`의 표현은 ECMAScript 타깃에 따라 다름: `es2020`에서 `BigInt`)·문자열·예외·리플렉션 차이 (상태)"
+    status_sensitive: true
+  - id: 41-05
+    file: 41-05_JS에서의_코루틴
+    title: JS에서의 코루틴
+    key: plat.js.coroutines-on-js
+    type: concept
+    phase: 7
+    summary: Promise 연동, JS의 디스패처
+  - id: 41-06
+    file: 41-06_생성된_JS_코드_분석(심화)
+    title: 생성된 JS 코드 분석 (심화)
+    key: plat.js.deep-js-output
+    type: deep-dive
+    phase: 7
+    summary: "[L3] 생성된 JS 읽기, 불필요 코드 제거, 크기 최적화"
+    level: L3
+  - id: 41-99
+    file: 41-99_Kotlin_JS_복습
+    title: Kotlin JS 복습
+    key: plat.js.review
+    type: review
+    phase: 7
+  - id: 42-01
+    file: 42-01_WebAssembly_기초
+    title: WebAssembly 기초
+    key: plat.wasm.webassembly-basics
+    type: concept
+    phase: 7
+    summary: WebAssembly, GC 제안(WasmGC), 브라우저 요구 사항 (상태)
+    status_sensitive: true
+  - id: 42-02
+    file: 42-02_wasmJs와_wasmWasi_타깃
+    title: wasmJs와 wasmWasi 타깃
+    key: plat.wasm.wasm-targets
+    type: concept
+    phase: 7
+    summary: "`wasmJs` vs `wasmWasi`, 각각의 안정성 (상태)"
+    status_sensitive: true
+  - id: 42-03
+    file: 42-03_Wasm의_JS_상호운용
+    title: Wasm의 JS 상호운용
+    key: plat.wasm.wasm-js-interop
+    type: concept
+    phase: 7
+    summary: JS 상호운용 타입과 제약 (상태)
+    status_sensitive: true
+  - id: 42-04
+    file: 42-04_Wasm과_JS_선택_기준
+    title: Wasm과 JS 선택 기준
+    key: plat.wasm.wasm-vs-js
+    type: practice
+    phase: 7
+    summary: "선택 기준: 성능·크기·호환성·UI 프레임워크"
+  - id: 42-05
+    file: 42-05_Wasm_디버깅
+    title: Wasm 디버깅
+    key: plat.wasm.debugging-wasm
+    type: concept
+    phase: 7
+    summary: 브라우저 디버깅, 소스 맵 (상태)
+    status_sensitive: true
+  - id: 42-99
+    file: 42-99_Kotlin_Wasm_복습
+    title: Kotlin Wasm 복습
+    key: plat.wasm.review
+    type: review
+    phase: 7
+  - id: 43-01
+    file: 43-01_Native_실행_모델
+    title: Native 실행 모델
+    key: plat.native.native-execution-model
+    type: concept
+    phase: 7
+    summary: LLVM 기반 AOT, VM 없는 런타임 구성
+    canonical: true
+  - id: 43-02
+    file: 43-02_Native_타깃과_지원_등급
+    title: Native 타깃과 지원 등급
+    key: plat.native.targets-and-tiers
+    type: concept
+    phase: 7
+    summary: 타깃 목록과 지원 등급, 호스트 제약(Apple 타깃은 macOS 필요) (상태)
+    status_sensitive: true
+  - id: 43-03
+    file: 43-03_Native_메모리_관리
+    title: Native 메모리 관리
+    key: plat.native.memory-management
+    type: concept
+    phase: 7
+    summary: 현재 메모리 관리자(1.7.20 기본, 구 관리자는 1.9.20 제거), 추적형 GC(2.4.0부터 동시 마크·스윕 기본), Swift/ObjC ARC와의 공존, 조정 옵션 (상태)
+    canonical: true
+    status_sensitive: true
+  - id: 43-04
+    file: 43-04_Native의_동시성
+    title: Native의 동시성
+    key: plat.native.concurrency-on-native
+    type: concept
+    phase: 7
+    summary: 스레드와 코루틴, 과거 모델(freeze 등)은 역사 상자로만 (상태)
+    status_sensitive: true
+  - id: 43-05
+    file: 43-05_C_상호운용(cinterop)
+    title: C 상호운용 (cinterop)
+    key: plat.native.c-interop
+    type: concept
+    phase: 7
+    summary: cinterop, `.def` 파일, 포인터와 메모리 고정
+  - id: 43-06
+    file: 43-06_Objective-C·Swift_상호운용
+    title: Objective-C·Swift 상호운용
+    key: plat.native.objc-swift-interop
+    type: concept
+    phase: 7
+    summary: Objective-C 경유 상호운용(Beta), Swift에서 보이는 모습, Swift export(2.4.0 Alpha → 2.5.0-Beta에서 Beta 예고), Swift 패키지 가져오기 (상태)
+    status_sensitive: true
+  - id: 43-07
+    file: 43-07_Native_최종_바이너리
+    title: Native 최종 바이너리
+    key: plat.native.final-binaries
+    type: concept
+    phase: 7
+    summary: 실행 파일, 프레임워크, 정적·동적 라이브러리
+  - id: 43-08
+    file: 43-08_Native_디버깅과_프로파일링
+    title: Native 디버깅과 프로파일링
+    key: plat.native.debugging-and-profiling
+    type: concept
+    phase: 7
+    summary: 네이티브 디버깅·프로파일링 도구
+  - id: 43-99
+    file: 43-99_Kotlin_Native_복습
+    title: Kotlin Native 복습
+    key: plat.native.review
+    type: review
+    phase: 7
+  - id: 44-01
+    file: 44-01_멀티플랫폼을_쓰는_이유
+    title: 멀티플랫폼을 쓰는 이유
+    key: kmp.concepts.why-multiplatform
+    type: concept
+    phase: 7
+    summary: 공유 범위 스펙트럼(로직만 ~ UI까지), 장단점
+  - id: 44-02
+    file: 44-02_타깃과_소스셋
+    title: 타깃과 소스셋
+    key: kmp.concepts.targets-and-source-sets
+    type: concept
+    phase: 7
+    summary: 타깃, 소스셋, 기본 계층 템플릿, JS+Wasm 공유 `webMain`(2.2.20), K2의 공통/플랫폼 코드 엄격 분리(2.0.0)
+    canonical: true
+    viz:
+      - V29
+  - id: 44-03
+    file: 44-03_expect와_actual
+    title: expect와 actual
+    key: kmp.concepts.expect-actual
+    type: concept
+    phase: 7
+    summary: expect/actual 함수·프로퍼티·인터페이스 등(안정), expect/actual **클래스는 Beta**, 인터페이스+주입 대안
+    canonical: true
+    viz:
+      - V30
+  - id: 44-04
+    file: 44-04_멀티플랫폼_의존성
+    title: 멀티플랫폼 의존성
+    key: kmp.concepts.dependencies
+    type: concept
+    phase: 7
+    summary: 공통·플랫폼 의존성, 멀티플랫폼 라이브러리 찾기
+  - id: 44-05
+    file: 44-05_멀티플랫폼_컴파일과_산출물
+    title: 멀티플랫폼 컴파일과 산출물
+    key: kmp.concepts.compilation-and-artifacts
+    type: concept
+    phase: 7
+    summary: klib, 메타데이터 컴파일, 플랫폼별 산출물
+  - id: 44-99
+    file: 44-99_멀티플랫폼_개념_복습
+    title: 멀티플랫폼 개념 복습
+    key: kmp.concepts.review
+    type: review
+    phase: 7
+  - id: 45-01
+    file: 45-01_멀티플랫폼_프로젝트_구성
+    title: 멀티플랫폼 프로젝트 구성
+    key: kmp.practice.project-setup
+    type: concept
+    phase: 7
+    summary: 템플릿·마법사, Gradle DSL, AGP 9 이후 구조(앱 진입점 모듈 분리, `com.android.kotlin.multiplatform.library`), 안드로이드 소스셋 레이아웃 (상태)
+    status_sensitive: true
+  - id: 45-02
+    file: 45-02_코드_공유_전략
+    title: 코드 공유 전략
+    key: kmp.practice.sharing-strategies
+    type: concept
+    phase: 7
+    summary: 네트워킹·저장소·직렬화·날짜·의존성 주입을 공유하는 방법
+  - id: 45-03
+    file: 45-03_iOS_앱_연동
+    title: iOS 앱 연동
+    key: kmp.practice.ios-integration
+    type: concept
+    phase: 7
+    summary: 프레임워크 배포, Swift에서의 사용성, 코루틴·Flow 노출 (상태)
+    status_sensitive: true
+  - id: 45-04
+    file: 45-04_멀티플랫폼_테스트
+    title: 멀티플랫폼 테스트
+    key: kmp.practice.testing-kmp
+    type: concept
+    phase: 7
+    summary: "`commonTest`, 플랫폼별 테스트 실행"
+  - id: 45-05
+    file: 45-05_멀티플랫폼_라이브러리_게시
+    title: 멀티플랫폼 라이브러리 게시
+    key: kmp.practice.publishing-kmp-libraries
+    type: concept
+    phase: 7
+    summary: 게시, 메타데이터, 호환성 (대표는 `90-engineering/03`과 분담)
+  - id: 45-06
+    file: 45-06_멀티플랫폼의_흔한_함정
+    title: 멀티플랫폼의 흔한 함정
+    key: kmp.practice.kmp-pitfalls
+    type: practice
+    phase: 7
+    summary: 흔한 문제(플랫폼 API 누수, 과도한 expect/actual 등)
+  - id: 45-99
+    file: 45-99_멀티플랫폼_실전_복습
+    title: 멀티플랫폼 실전 복습
+    key: kmp.practice.review
+    type: review
+    phase: 7
+  - id: 46-01
+    file: 46-01_Gradle_핵심_개념과_빌드_단계
+    title: Gradle 핵심 개념과 빌드 단계
+    key: tool.gradle.gradle-mental-model
+    type: concept
+    phase: 5
+    summary: 프로젝트·태스크·플러그인, 초기화·구성·실행 단계
+    canonical: true
+    viz:
+      - V31
+  - id: 46-02
+    file: 46-02_Gradle_Kotlin_DSL
+    title: Gradle Kotlin DSL
+    key: tool.gradle.kotlin-dsl
+    type: concept
+    phase: 3
+    summary: "`build.gradle.kts`, 타입 안전 접근자, Groovy DSL과의 차이"
+  - id: 46-03
+    file: 46-03_Gradle_의존성_관리
+    title: Gradle 의존성 관리
+    key: tool.gradle.dependencies
+    type: concept
+    phase: 3
+    summary: 구성(`implementation`/`api`/`compileOnly`/`runtimeOnly`), 전이 의존성, 충돌 해결, 버전 카탈로그, BOM
+    canonical: true
+    viz:
+      - V32
+  - id: 46-04
+    file: 46-04_Kotlin_Gradle_플러그인(KGP)
+    title: Kotlin Gradle 플러그인 (KGP)
+    key: tool.gradle.kotlin-gradle-plugin
+    type: concept
+    phase: 3
+    summary: "`compilerOptions`, 툴체인, 소스셋 (상태)"
+    canonical: true
+    status_sensitive: true
+  - id: 46-05
+    file: 46-05_멀티_모듈과_컨벤션_플러그인
+    title: 멀티 모듈과 컨벤션 플러그인
+    key: tool.gradle.multi-module-and-build-logic
+    type: concept
+    phase: 5
+    summary: 멀티 모듈, 컨벤션 플러그인, 모듈 경계
+  - id: 46-06
+    file: 46-06_Gradle_빌드_성능
+    title: Gradle 빌드 성능
+    key: tool.gradle.build-performance
+    type: concept
+    phase: 5
+    summary: 증분 컴파일, 빌드 캐시, 구성 캐시, 데몬, 빌드 리포트
+  - id: 46-07
+    file: 46-07_그_밖의_빌드_도구
+    title: 그 밖의 빌드 도구
+    key: tool.gradle.other-build-tools
+    type: concept
+    phase: 5
+    summary: Maven(안정, 2.3.20의 기본값 자동 구성), Kotlin Toolchain(구 Amper, `module.yaml` 선언형, Alpha), Build Tools API(JVM Beta), `kotlinc` 직접 사용 (상태)
+    status_sensitive: true
+  - id: 46-08
+    file: 46-08_재현_가능한_빌드
+    title: 재현 가능한 빌드
+    key: tool.gradle.reproducible-builds
+    type: concept
+    phase: 5
+    summary: 의존성 잠금, 검증 메타데이터, Wrapper
+  - id: 46-99
+    file: 46-99_Gradle과_빌드_복습
+    title: Gradle과 빌드 복습
+    key: tool.gradle.review
+    type: review
+    phase: 5
+  - id: 47-01
+    file: 47-01_컴파일러_단계_개요
+    title: 컴파일러 단계 개요
+    key: tool.compiler.compiler-overview
+    type: concept
+    phase: 4
+    summary: "단계 지도: 파싱 → 프런트엔드(이름 해석·타입 추론·검사) → IR → 로어링 → 백엔드"
+    canonical: true
+    viz:
+      - V28
+  - id: 47-02
+    file: 47-02_K2_컴파일러와_마이그레이션
+    title: K2 컴파일러와 마이그레이션
+    key: tool.compiler.k2
+    type: concept
+    phase: 4
+    summary: K2에서 바뀐 점, 마이그레이션 체크리스트 (상태)
+    status_sensitive: true
+  - id: 47-03
+    file: 47-03_컴파일러_옵션과_진단_메시지
+    title: 컴파일러 옵션과 진단 메시지
+    key: tool.compiler.options-and-diagnostics
+    type: concept
+    phase: 4
+    summary: 주요 옵션, 경고·오류 수준 제어, 진단 메시지 읽기 (상태)
+    status_sensitive: true
+  - id: 47-04
+    file: 47-04_증분_컴파일과_ABI
+    title: 증분 컴파일과 ABI
+    key: tool.compiler.incremental-compilation-and-abi
+    type: concept
+    phase: 4
+    summary: 증분 컴파일의 원리, ABI 변화와 재컴파일 범위
+  - id: 47-05
+    file: 47-05_언어_명세_읽기
+    title: 언어 명세 읽기
+    key: tool.compiler.reading-the-spec
+    type: concept
+    phase: 4
+    summary: 언어 명세의 구조(20개 장)와 읽는 법; **현재 공개 명세는 언어 버전 1.9 기준**이므로 이후 기능은 KEEP·공식 문서로 확인해야 한다는 점, 명세와 구현이 다를 때
+  - id: 47-06
+    file: 47-06_FIR과_IR_들여다보기(심화)
+    title: FIR과 IR 들여다보기 (심화)
+    key: tool.compiler.deep-fir-and-ir
+    type: deep-dive
+    phase: 4
+    summary: "[L3] 중간 표현 덤프 보기, 로어링 예 (구현 세부)"
+    level: L3
+  - id: 47-99
+    file: 47-99_컴파일러_복습
+    title: 컴파일러 복습
+    key: tool.compiler.review
+    type: review
+    phase: 4
+  - id: 48-01
+    file: 48-01_코드_생성_방식_비교
+    title: 코드 생성 방식 비교
+    key: tool.codegen.codegen-landscape
+    type: concept
+    phase: 5
+    summary: 런타임 리플렉션 vs 어노테이션 처리 vs 컴파일러 플러그인 비교
+    canonical: true
+  - id: 48-02
+    file: 48-02_KSP와_프로세서_작성
+    title: KSP와 프로세서 작성
+    key: tool.codegen.ksp
+    type: concept
+    phase: 5
+    summary: KSP 개념, 프로세서 작성, 증분 처리; KSP2만 지원(KSP1 제거), 2.3.0부터 KSP 버전이 코틀린 버전과 분리 (상태)
+    canonical: true
+    status_sensitive: true
+  - id: 48-03
+    file: 48-03_kapt의_동작과_한계
+    title: kapt의 동작과 한계
+    key: tool.codegen.kapt
+    type: concept
+    phase: 5
+    summary: kapt의 동작(자바 스텁 생성), 공식 권고(KSP 전환), AGP 9 내장 코틀린과의 비호환 (상태)
+    status_sensitive: true
+  - id: 48-04
+    file: 48-04_공식_컴파일러_플러그인
+    title: 공식 컴파일러 플러그인
+    key: tool.codegen.official-compiler-plugins
+    type: concept
+    phase: 5
+    summary: >-
+      코틀린 팀 플러그인(all-open/spring, no-arg/jpa, SAM-with-receiver, serialization, power-assert(실험적), Lombok(Alpha), js-plain-objects, AtomicFU, DataFrame, jvm-abi-gen)과 구글 플러그인(Compose, Parcelize) — 각각
+      무엇을 왜 바꾸나 (상태)
+    canonical: true
+    status_sensitive: true
+  - id: 48-05
+    file: 48-05_컴파일러_플러그인_만들기
+    title: 컴파일러 플러그인 만들기
+    key: tool.codegen.writing-compiler-plugins
+    type: concept
+    phase: 5
+    summary: 플러그인 구조(FIR 확장점·IR 생성 확장점), **API가 매 릴리스마다 깨질 수 있다는 공식 경고**, 버전 고정 최소 예제 (상태)
+    status_sensitive: true
+  - id: 48-99
+    file: 48-99_코드_생성_복습
+    title: 코드 생성 복습
+    key: tool.codegen.review
+    type: review
+    phase: 5
+  - id: 49-01
+    file: 49-01_테스트_기초
+    title: 테스트 기초
+    key: tool.testing.testing-foundations
+    type: concept
+    phase: 2
+    summary: 테스트 종류, 테스트 더블, 테스트 가능한 설계
+    canonical: true
+  - id: 49-02
+    file: 49-02_kotlin.test와_어설션
+    title: kotlin.test와 어설션
+    key: tool.testing.kotlin-test
+    type: concept
+    phase: 2
+    summary: "`kotlin.test`, 멀티플랫폼 테스트, 어설션"
+  - id: 49-03
+    file: 49-03_JVM에서_JUnit_사용하기
+    title: JVM에서 JUnit 사용하기
+    key: tool.testing.junit-on-jvm
+    type: concept
+    phase: 5
+    summary: JVM에서 JUnit 연동(공식 튜토리얼은 JUnit 6 기준, `suspend` 테스트 메서드), `kotlin-test`의 프레임워크 추론 (상태)
+    status_sensitive: true
+  - id: 49-04
+    file: 49-04_power-assert_플러그인
+    title: power-assert 플러그인
+    key: tool.testing.power-assert
+    type: concept
+    phase: 5
+    summary: power-assert 플러그인(실험적), 기본 대상 함수와 설정 (상태)
+    status_sensitive: true
+  - id: 49-05
+    file: 49-05_테스트_더블(페이크와_목)
+    title: 테스트 더블 (페이크와 목)
+    key: tool.testing.test-doubles
+    type: concept
+    phase: 5
+    summary: 페이크 우선 원칙, 목 라이브러리 사용 시 주의 (서드파티 표기)
+  - id: 49-06
+    file: 49-06_통합_테스트
+    title: 통합 테스트
+    key: tool.testing.integration-tests
+    type: concept
+    phase: 5
+    summary: 소스셋 분리, 컨테이너 기반 테스트(서드파티), 픽스처
+  - id: 49-07
+    file: 49-07_속성_기반_테스트와_스냅숏_테스트
+    title: 속성 기반 테스트와 스냅숏 테스트
+    key: tool.testing.property-based-and-snapshot
+    type: concept
+    phase: 5
+    summary: 속성 기반·스냅숏 테스트 개요 (서드파티)
+  - id: 49-08
+    file: 49-08_테스트_커버리지
+    title: 테스트 커버리지
+    key: tool.testing.coverage
+    type: concept
+    phase: 5
+    summary: 커버리지 측정 (Kover 등, 상태)
+  - id: 49-99
+    file: 49-99_테스트_복습
+    title: 테스트 복습
+    key: tool.testing.review
+    type: review
+    phase: 5
+  - id: 50-01
+    file: 50-01_디버거_기초
+    title: 디버거 기초
+    key: tool.debugging.debugger-basics
+    type: concept
+    phase: 5
+    summary: 중단점, 단계 실행, 식 평가, 인라인 함수 디버깅 특성
+  - id: 50-02
+    file: 50-02_코틀린_스택_트레이스_읽기
+    title: 코틀린 스택 트레이스 읽기
+    key: tool.debugging.reading-stack-traces
+    type: concept
+    phase: 5
+    summary: 코틀린 스택 트레이스, 람다·인라인·코루틴 프레임
+  - id: 50-03
+    file: 50-03_로깅_라이브러리와_구조적_로깅
+    title: 로깅 라이브러리와 구조적 로깅
+    key: tool.debugging.logging
+    type: concept
+    phase: 5
+    summary: JVM 로깅 구조, 멀티플랫폼 로깅 선택지, 구조적 로깅
+  - id: 50-04
+    file: 50-04_빌드_문제_진단
+    title: 빌드 문제 진단
+    key: tool.debugging.diagnosing-builds
+    type: concept
+    phase: 5
+    summary: 빌드 리포트, 의존성 트리 분석
+  - id: 51-01
+    file: 51-01_코딩_컨벤션
+    title: 코딩 컨벤션
+    key: tool.quality.coding-conventions
+    type: concept
+    phase: 5
+    summary: 공식 코딩 컨벤션 해설
+    canonical: true
+  - id: 51-02
+    file: 51-02_정적_분석과_린터
+    title: 정적 분석과 린터
+    key: tool.quality.static-analysis
+    type: concept
+    phase: 5
+    summary: "컴파일러 경고 제어(`-Werror`, `-Wextra`, 경고 수준 지정), IDE 검사, 외부 린터(detekt·ktlint: K2 기반 2.x는 아직 알파) (상태)"
+    status_sensitive: true
+  - id: 51-03
+    file: 51-03_코드_포매팅
+    title: 코드 포매팅
+    key: tool.quality.formatting
+    type: concept
+    phase: 5
+    summary: 포매터 선택(공식 표준화 진행 중인 ktfmt 포함), `.editorconfig` (상태)
+    status_sensitive: true
+  - id: 51-04
+    file: 51-04_KDoc과_Dokka
+    title: KDoc과 Dokka
+    key: tool.quality.kdoc-and-dokka
+    type: concept
+    phase: 5
+    summary: KDoc 문법, Dokka 2(K2 분석 기본, Gradle 플러그인 v2 기본) (상태)
+    status_sensitive: true
+  - id: 51-05
+    file: 51-05_CI_파이프라인_구성
+    title: CI 파이프라인 구성
+    key: tool.quality.ci-pipeline
+    type: concept
+    phase: 5
+    summary: "CI 구성 예: 빌드·테스트·린트·문서·ABI 검사"
+  - id: 52-01
+    file: 52-01_IntelliJ_IDEA_활용
+    title: IntelliJ IDEA 활용
+    key: tool.ide.intellij-for-kotlin
+    type: concept
+    phase: 5
+    summary: K2 모드(2025.1부터 기본, K1 모드는 2025.3에서 사용 중단 — 제거 버전 미정), 리팩터링, 검사, 바이트코드 보기 (상태)
+    status_sensitive: true
+  - id: 52-02
+    file: 52-02_Android_Studio와_VS_Code
+    title: Android Studio와 VS Code
+    key: tool.ide.other-editors
+    type: concept
+    phase: 5
+    summary: Android Studio, VS Code용 Kotlin LSP(Alpha, JVM 프로젝트만) (상태)
+    status_sensitive: true
+  - id: 52-03
+    file: 52-03_IDE의_스크립팅과_노트북_지원
+    title: IDE의 스크립팅과 노트북 지원
+    key: tool.ide.scripting-and-interactive
+    type: concept
+    phase: 5
+    summary: 스크립팅 지원 현황, 노트북 환경의 변화 (상태)
+    status_sensitive: true
+  - id: 53-01
+    file: 53-01_라이브러리_API_가이드라인
+    title: 라이브러리 API 가이드라인
+    key: eng.api.api-guidelines
+    type: concept
+    phase: 8
+    summary: 공식 라이브러리 저자 가이드라인 해설
+    canonical: true
+  - id: 53-02
+    file: 53-02_명시적_API_모드
+    title: 명시적 API 모드
+    key: eng.api.explicit-api-mode
+    type: concept
+    phase: 8
+    summary: 명시적 API 모드
+  - id: 53-03
+    file: 53-03_코틀린·자바_겸용_API_설계
+    title: 코틀린·자바 겸용 API 설계
+    key: eng.api.kotlin-and-java-callers
+    type: concept
+    phase: 8
+    summary: 코틀린·자바 양쪽 호출자를 위한 설계
+  - id: 53-04
+    file: 53-04_공개_API에_opt-in_요구하기
+    title: 공개 API에 opt-in 요구하기
+    key: eng.api.opt-in-for-your-api
+    type: concept
+    phase: 8
+    summary: 자기 API에 opt-in 요구 적용
+  - id: 53-05
+    file: 53-05_API_단계적_폐기
+    title: API 단계적 폐기
+    key: eng.api.deprecation-lifecycle
+    type: concept
+    phase: 8
+    summary: 단계적 폐기, `ReplaceWith`
+    canonical: true
+  - id: 53-06
+    file: 53-06_모듈_경계_설계
+    title: 모듈 경계 설계
+    key: eng.api.module-boundaries
+    type: concept
+    phase: 6
+    summary: 모듈 분리 기준, 의존성 방향, `internal` 활용
+  - id: 53-07
+    file: 53-07_코틀린으로_표현하는_아키텍처
+    title: 코틀린으로 표현하는 아키텍처
+    key: eng.api.architecture-in-kotlin
+    type: concept
+    phase: 6
+    summary: 계층형·헥사고날 등 구조를 코틀린 기능(sealed, value class, 인터페이스)으로 표현
+  - id: 54-01
+    file: 54-01_소스·바이너리·동작_호환성
+    title: 소스·바이너리·동작 호환성
+    key: eng.compat.source-binary-behavioral
+    type: concept
+    phase: 8
+    summary: 소스·바이너리·동작 호환성 정의
+    canonical: true
+  - id: 54-02
+    file: 54-02_바이너리_호환성을_깨는_변경
+    title: 바이너리 호환성을 깨는 변경
+    key: eng.compat.what-breaks-binary-compat
+    type: concept
+    phase: 8
+    summary: 기본 인자 추가, inline 변경, data class 변경 등 사례
+  - id: 54-03
+    file: 54-03_ABI_검증
+    title: ABI 검증
+    key: eng.compat.abi-validation
+    type: concept
+    phase: 8
+    summary: "공개 ABI 덤프와 검증: KGP 내장 ABI 검증(2.2.0부터 실험적, `checkKotlinAbi`/`updateKotlinAbi`), 독립 BCV 플러그인은 유지보수 모드 (상태)"
+    status_sensitive: true
+  - id: 54-04
+    file: 54-04_코틀린_버전_호환성
+    title: 코틀린 버전 호환성
+    key: eng.compat.kotlin-version-compatibility
+    type: concept
+    phase: 8
+    summary: 언어·API 버전 옵션, 라이브러리의 최소 코틀린 버전 정책, API 도입 버전 표기(`@IntroducedAt`은 실험 기능 → `30-core/15/85`) (상태)
+    status_sensitive: true
+  - id: 55-01
+    file: 55-01_라이브러리_프로젝트_구성
+    title: 라이브러리 프로젝트 구성
+    key: eng.library.library-project-setup
+    type: concept
+    phase: 8
+    summary: 라이브러리 프로젝트 구성
+  - id: 55-02
+    file: 55-02_Maven_Central_게시
+    title: Maven Central 게시
+    key: eng.library.publishing
+    type: concept
+    phase: 8
+    summary: Maven Central 게시(Central Portal), PGP 서명과 KGP 보조 태스크, 멀티플랫폼 게시 (상태)
+    status_sensitive: true
+  - id: 55-03
+    file: 55-03_라이브러리_문서와_샘플
+    title: 라이브러리 문서와 샘플
+    key: eng.library.docs-and-samples
+    type: concept
+    phase: 8
+    summary: 문서·샘플 관리
+  - id: 55-04
+    file: 55-04_버전_정책과_변경_기록
+    title: 버전 정책과 변경 기록
+    key: eng.library.versioning-and-changelog
+    type: concept
+    phase: 8
+    summary: 버전 정책과 변경 기록
+  - id: 56-01
+    file: 56-01_코틀린_관용구
+    title: 코틀린 관용구
+    key: eng.idioms.kotlin-idioms
+    type: concept
+    phase: 4
+    summary: 공식 관용구 해설과 판단 기준
+  - id: 56-02
+    file: 56-02_자바식_코드를_코틀린답게
+    title: 자바식 코드를 코틀린답게
+    key: eng.idioms.refactoring-java-style-code
+    type: concept
+    phase: 4
+    summary: 자바식 코틀린을 코틀린답게
+  - id: 56-03
+    file: 56-03_안티패턴_색인
+    title: 안티패턴 색인
+    key: eng.idioms.anti-patterns
+    type: practice
+    phase: 4
+    summary: 전 영역 안티패턴 색인 (각 장 링크)
+  - id: 57-01
+    file: 57-01_성능_문제_해결
+    title: 성능 문제 해결
+    key: eng.ops.performance-troubleshooting
+    type: concept
+    phase: 6
+    summary: 측정 우선, 프로파일링 절차
+  - id: 57-02
+    file: 57-02_운영_환경_진단
+    title: 운영 환경 진단
+    key: eng.ops.production-diagnostics
+    type: concept
+    phase: 6
+    summary: 로그·메트릭·덤프·코루틴 덤프
+  - id: 57-03
+    file: 57-03_코틀린_버전_업그레이드
+    title: 코틀린 버전 업그레이드
+    key: eng.ops.upgrading-kotlin
+    type: concept
+    phase: 6
+    summary: 버전 업그레이드 절차, 호환성 가이드 읽기 (상태)
+    status_sensitive: true
+  - id: 58-01
+    file: 58-01_서버_요청_처리_모델
+    title: 서버 요청 처리 모델
+    key: track.server.foundations.server-model
+    group: 서버 기초
+    type: concept
+    phase: 6
+    summary: 요청 처리 모델, 스레드 풀·이벤트 루프·코루틴
+  - id: 58-02
+    file: 58-02_JVM_서버_런타임과_가상_스레드
+    title: JVM 서버 런타임과 가상 스레드
+    key: track.server.foundations.jvm-server-runtime
+    group: 서버 기초
+    type: concept
+    phase: 6
+    summary: JVM 서버 런타임, 가상 스레드와 코루틴의 조합 (상태)
+    status_sensitive: true
+  - id: 58-03
+    file: 58-03_Ktor_개요
+    title: Ktor 개요
+    key: track.server.ktor.overview
+    group: Ktor
+    type: concept
+    phase: 6
+    summary: Ktor 3.x 구조, 서버·클라이언트 엔진, 플러그인, 멀티플랫폼 범위 (상태)
+    status_sensitive: true
+  - id: 58-04
+    file: 58-04_Ktor_라우팅과_플러그인
+    title: Ktor 라우팅과 플러그인
+    key: track.server.ktor.routing-and-plugins
+    group: Ktor
+    type: concept
+    phase: 6
+    summary: 라우팅 DSL, 플러그인 작성
+  - id: 58-05
+    file: 58-05_Ktor_콘텐츠_협상과_직렬화
+    title: Ktor 콘텐츠 협상과 직렬화
+    key: track.server.ktor.content-negotiation
+    group: Ktor
+    type: concept
+    phase: 6
+    summary: 직렬화 연동
+  - id: 58-06
+    file: 58-06_Ktor_클라이언트
+    title: Ktor 클라이언트
+    key: track.server.ktor.ktor-client
+    group: Ktor
+    type: concept
+    phase: 6
+    summary: 멀티플랫폼 HTTP 클라이언트
+  - id: 58-07
+    file: 58-07_Ktor_테스트
+    title: Ktor 테스트
+    key: track.server.ktor.testing
+    group: Ktor
+    type: concept
+    phase: 6
+    summary: 테스트 호스트
+  - id: 58-08
+    file: 58-08_Ktor_패키징과_배포
+    title: Ktor 패키징과 배포
+    key: track.server.ktor.deployment
+    group: Ktor
+    type: concept
+    phase: 6
+    summary: 패키징과 배포
+  - id: 58-09
+    file: 58-09_Ktor_요청_파이프라인_내부(심화)
+    title: Ktor 요청 파이프라인 내부 (심화)
+    key: track.server.ktor.deep-pipeline
+    group: Ktor
+    type: deep-dive
+    phase: 6
+    summary: "[L3] 요청 파이프라인 내부"
+    level: L3
+  - id: 58-10
+    file: 58-10_스프링_프로젝트_설정과_플러그인
+    title: 스프링 프로젝트 설정과 플러그인
+    key: track.server.spring.why-and-setup
+    group: 스프링과 코틀린
+    type: concept
+    phase: 6
+    summary: Spring Framework 7 / Boot 4의 코틀린 기준(2.2 이상), 필요한 플러그인(kotlin-spring·kotlin-jpa)이 하는 일 (상태)
+    status_sensitive: true
+  - id: 58-11
+    file: 58-11_스프링의_null_안전성
+    title: 스프링의 null 안전성
+    key: track.server.spring.null-safety
+    group: 스프링과 코틀린
+    type: concept
+    phase: 6
+    summary: JSpecify 기반 null 안전성과 코틀린의 엄격 처리, 플랫폼 타입이 사라진 API (상태)
+    status_sensitive: true
+  - id: 58-12
+    file: 58-12_스프링의_코루틴_지원
+    title: 스프링의 코루틴 지원
+    key: track.server.spring.coroutines
+    group: 스프링과 코틀린
+    type: concept
+    phase: 6
+    summary: 스프링의 코루틴 지원 (상태)
+    status_sensitive: true
+  - id: 58-13
+    file: 58-13_스프링의_코틀린_DSL
+    title: 스프링의 코틀린 DSL
+    key: track.server.spring.kotlin-dsls
+    group: 스프링과 코틀린
+    type: concept
+    phase: 6
+    summary: 스프링의 코틀린 DSL
+  - id: 58-14
+    file: 58-14_JPA_엔티티_설계_함정
+    title: JPA 엔티티 설계 함정
+    key: track.server.spring.data-access-pitfalls
+    group: 스프링과 코틀린
+    type: practice
+    phase: 6
+    summary: JPA 엔티티와 data class·final 클래스 문제
+  - id: 58-15
+    file: 58-15_스프링_테스트_구성
+    title: 스프링 테스트 구성
+    key: track.server.spring.testing
+    group: 스프링과 코틀린
+    type: concept
+    phase: 6
+    summary: 테스트 구성
+  - id: 58-16
+    file: 58-16_Exposed로_데이터베이스_접근
+    title: Exposed로 데이터베이스 접근
+    key: track.server.data.exposed
+    group: 데이터 접근
+    type: concept
+    phase: 6
+    summary: Exposed(1.0부터 안정 API, R2DBC 지원) (상태)
+    status_sensitive: true
+  - id: 58-17
+    file: 58-17_JDBC·R2DBC와_코루틴
+    title: JDBC·R2DBC와 코루틴
+    key: track.server.data.jdbc-and-r2dbc
+    group: 데이터 접근
+    type: concept
+    phase: 6
+    summary: 저수준 접근과 코루틴
+  - id: 58-18
+    file: 58-18_그_밖의_서버_프레임워크
+    title: 그 밖의 서버 프레임워크
+    key: track.server.others.overview
+    group: 그 밖의 프레임워크
+    type: concept
+    phase: 6
+    summary: Micronaut·Quarkus 등 개요 (상태)
+    status_sensitive: true
+  - id: 58-19
+    file: 58-19_서버_관측_가능성
+    title: 서버 관측 가능성
+    key: track.server.production.observability
+    group: 운영
+    type: concept
+    phase: 6
+    summary: 로깅·메트릭·추적과 코루틴 컨텍스트
+  - id: 58-20
+    file: 58-20_AOT_네이티브_이미지
+    title: AOT 네이티브 이미지
+    key: track.server.production.native-image
+    group: 운영
+    type: concept
+    phase: 6
+    summary: AOT 네이티브 이미지와 코틀린 (상태)
+    status_sensitive: true
+  - id: 59-01
+    file: 59-01_안드로이드_앱_모델과_수명_주기
+    title: 안드로이드 앱 모델과 수명 주기
+    key: track.android.foundations.android-app-model
+    group: 안드로이드 기초
+    type: concept
+    phase: 6
+    summary: 앱 구성 요소, 수명 주기, 프로세스 모델
+  - id: 59-02
+    file: 59-02_안드로이드의_코틀린_지원
+    title: 안드로이드의 코틀린 지원
+    key: track.android.foundations.kotlin-on-android
+    group: 안드로이드 기초
+    type: concept
+    phase: 6
+    summary: Kotlin-first(2019), AGP 9의 내장 코틀린 지원과 kapt 비호환 (상태)
+    status_sensitive: true
+  - id: 59-03
+    file: 59-03_수명_주기_연동_스코프
+    title: 수명 주기 연동 스코프
+    key: track.android.coroutines.lifecycle-scopes
+    group: 안드로이드와 코루틴
+    type: concept
+    phase: 6
+    summary: 수명 주기 연동 스코프
+  - id: 59-04
+    file: 59-04_수명_주기를_고려한_Flow_수집
+    title: 수명 주기를 고려한 Flow 수집
+    key: track.android.coroutines.flows-and-lifecycle
+    group: 안드로이드와 코루틴
+    type: concept
+    phase: 6
+    summary: 수명 주기를 고려한 수집
+  - id: 59-05
+    file: 59-05_선언형_UI
+    title: 선언형 UI
+    key: track.android.compose.declarative-ui
+    group: Jetpack Compose
+    type: concept
+    phase: 6
+    summary: 선언형 UI 사고방식
+  - id: 59-06
+    file: 59-06_컴포지션과_재구성
+    title: 컴포지션과 재구성
+    key: track.android.compose.composition-and-recomposition
+    group: Jetpack Compose
+    type: concept
+    phase: 6
+    summary: 컴포지션·재구성
+    canonical: true
+    viz:
+      - V34
+  - id: 59-07
+    file: 59-07_Compose_상태와_끌어올리기
+    title: Compose 상태와 끌어올리기
+    key: track.android.compose.state
+    group: Jetpack Compose
+    type: concept
+    phase: 6
+    summary: 상태 보관과 끌어올리기
+  - id: 59-08
+    file: 59-08_Compose_부수_효과
+    title: Compose 부수 효과
+    key: track.android.compose.side-effects
+    group: Jetpack Compose
+    type: concept
+    phase: 6
+    summary: 부수 효과 API와 코루틴
+  - id: 59-09
+    file: 59-09_Compose_컴파일러
+    title: Compose 컴파일러
+    key: track.android.compose.compose-compiler
+    group: Jetpack Compose
+    type: concept
+    phase: 6
+    summary: 컴파일러 플러그인이 하는 일, 안정성 추론 (상태)
+    status_sensitive: true
+  - id: 59-10
+    file: 59-10_Compose_재구성_최적화
+    title: Compose 재구성 최적화
+    key: track.android.compose.performance
+    group: Jetpack Compose
+    type: concept
+    phase: 6
+    summary: 재구성 최적화
+  - id: 59-11
+    file: 59-11_단방향_데이터_흐름과_ViewModel
+    title: 단방향 데이터 흐름과 ViewModel
+    key: track.android.architecture.udf-and-viewmodel
+    group: 아키텍처
+    type: concept
+    phase: 6
+    summary: 단방향 데이터 흐름
+  - id: 59-12
+    file: 59-12_데이터_계층과_로컬_DB
+    title: 데이터 계층과 로컬 DB
+    key: track.android.architecture.data-layer
+    group: 아키텍처
+    type: concept
+    phase: 6
+    summary: 로컬 DB(KSP 기반)·저장소 (상태)
+    status_sensitive: true
+  - id: 59-13
+    file: 59-13_AGP와_코틀린
+    title: AGP와 코틀린
+    key: track.android.build.agp-and-kotlin
+    group: 빌드와 도구
+    type: concept
+    phase: 6
+    summary: 안드로이드 빌드와 코틀린 (상태)
+    status_sensitive: true
+  - id: 59-14
+    file: 59-14_Parcelize_플러그인
+    title: Parcelize 플러그인
+    key: track.android.build.parcelize
+    group: 빌드와 도구
+    type: concept
+    phase: 6
+  - id: 59-15
+    file: 59-15_안드로이드_테스트
+    title: 안드로이드 테스트
+    key: track.android.build.testing
+    group: 빌드와 도구
+    type: concept
+    phase: 6
+  - id: 60-01
+    file: 60-01_Compose_Multiplatform_개요와_안정성
+    title: Compose Multiplatform 개요와 안정성
+    key: track.cmp.overview-and-stability
+    type: concept
+    phase: 7
+    summary: 플랫폼별 안정성(Android·iOS·데스크톱 안정, 웹은 Beta), Jetpack Compose와의 관계 (상태)
+    canonical: true
+    status_sensitive: true
+  - id: 60-02
+    file: 60-02_공유_UI_프로젝트_구성
+    title: 공유 UI 프로젝트 구성
+    key: track.cmp.shared-ui-project
+    type: concept
+    phase: 7
+    summary: 공유 UI 프로젝트 구성
+  - id: 60-03
+    file: 60-03_Compose_리소스_관리
+    title: Compose 리소스 관리
+    key: track.cmp.resources
+    type: concept
+    phase: 7
+    summary: 리소스 관리
+  - id: 60-04
+    file: 60-04_Compose_내비게이션과_수명_주기
+    title: Compose 내비게이션과 수명 주기
+    key: track.cmp.navigation-and-lifecycle
+    type: concept
+    phase: 7
+    summary: 내비게이션·수명 주기 (상태)
+    status_sensitive: true
+  - id: 60-05
+    file: 60-05_플랫폼_UI_상호운용
+    title: 플랫폼 UI 상호운용
+    key: track.cmp.platform-interop
+    type: concept
+    phase: 7
+    summary: UIKit/SwiftUI·데스크톱·웹 상호운용
+  - id: 60-06
+    file: 60-06_Compose_웹_타깃
+    title: Compose 웹 타깃
+    key: track.cmp.web
+    type: concept
+    phase: 7
+    summary: 웹 타깃 (상태)
+    status_sensitive: true
+  - id: 60-07
+    file: 60-07_Compose_데스크톱_배포
+    title: Compose 데스크톱 배포
+    key: track.cmp.desktop
+    type: concept
+    phase: 7
+    summary: 데스크톱 배포
+  - id: 60-08
+    file: 60-08_Compose_미리보기와_Hot_Reload
+    title: Compose 미리보기와 Hot Reload
+    key: track.cmp.tooling
+    type: concept
+    phase: 7
+    summary: 미리보기, Compose Hot Reload(데스크톱 타깃 전용) (상태)
+    status_sensitive: true
+  - id: 61-01
+    file: 61-01_대화형·노트북_환경
+    title: 대화형·노트북 환경
+    key: track.data.interactive-environments
+    type: concept
+    phase: 9
+    summary: 대화형·노트북 환경 현황 (Kotlin Notebook 지원 종료 이후의 선택지는 추가 조사 후 작성) (상태)
+    status_sensitive: true
+  - id: 61-02
+    file: 61-02_DataFrame과_Kandy
+    title: DataFrame과 Kandy
+    key: track.data.dataframe-and-plotting
+    type: concept
+    phase: 9
+    summary: Kotlin DataFrame(1.0 RC 단계), Kandy(실험적) (상태)
+    status_sensitive: true
+  - id: 61-03
+    file: 61-03_코틀린_스크립트_활용
+    title: 코틀린 스크립트 활용
+    key: track.data.scripting
+    type: concept
+    phase: 9
+    summary: 스크립팅 (상태)
+    status_sensitive: true
+  - id: 61-04
+    file: 61-04_명령줄_도구_만들기
+    title: 명령줄 도구 만들기
+    key: track.data.cli-tools
+    type: concept
+    phase: 9
+    summary: 명령줄 도구 만들기
+  - id: 62-01
+    file: 62-01_kapt에서_KSP로_이전하기
+    title: kapt에서 KSP로 이전하기
+    key: case.build.kapt-to-ksp-migration
+    group: 빌드 사례
+    type: case
+    phase: 9
+  - id: 62-02
+    file: 62-02_느린_Gradle_구성_단계
+    title: 느린 Gradle 구성 단계
+    key: case.build.slow-configuration-phase
+    group: 빌드 사례
+    type: case
+    phase: 9
+  - id: 62-03
+    file: 62-03_공개_inline_함수_변경의_호환성_문제
+    title: 공개 inline 함수 변경의 호환성 문제
+    key: case.compat.public-inline-function-change
+    group: 호환성 사례
+    type: case
+    phase: 9
+  - id: 62-04
+    file: 62-04_Default_디스패처에서의_블로킹_호출
+    title: Default 디스패처에서의 블로킹 호출
+    key: case.concurrency.blocking-call-on-default-dispatcher
+    group: 동시성 사례
+    type: case
+    phase: 3
+  - id: 62-05
+    file: 62-05_GlobalScope로_인한_코루틴_누수
+    title: GlobalScope로 인한 코루틴 누수
+    key: case.concurrency.globalscope-leak
+    group: 동시성 사례
+    type: case
+    phase: 3
+  - id: 62-06
+    file: 62-06_runCatching이_취소를_삼키는_문제
+    title: runCatching이 취소를 삼키는 문제
+    key: case.concurrency.runcatching-swallows-cancellation
+    group: 동시성 사례
+    type: case
+    phase: 3
+  - id: 62-07
+    file: 62-07_StateFlow가_반복_이벤트를_버리는_문제
+    title: StateFlow가 반복 이벤트를 버리는 문제
+    key: case.concurrency.stateflow-drops-repeated-events
+    group: 동시성 사례
+    type: case
+    phase: 3
+  - id: 62-08
+    file: 62-08_SupervisorJob을_인자로_넘기는_실수
+    title: SupervisorJob을 인자로 넘기는 실수
+    key: case.concurrency.supervisor-job-passed-as-argument
+    group: 동시성 사례
+    type: case
+    phase: 3
+  - id: 62-09
+    file: 62-09_JPA_엔티티를_data_class로_만든_문제
+    title: JPA 엔티티를 data class로 만든 문제
+    key: case.interop.jpa-entity-as-data-class
+    group: 상호운용 사례
+    type: case
+    phase: 9
+  - id: 62-10
+    file: 62-10_플랫폼_타입으로_인한_NPE
+    title: 플랫폼 타입으로 인한 NPE
+    key: case.interop.platform-type-npe
+    group: 상호운용 사례
+    type: case
+    phase: 9
+  - id: 62-11
+    file: 62-11_초기화_순서와_open_멤버의_null
+    title: 초기화 순서와 open 멤버의 null
+    key: case.language.init-order-null-in-open-member
+    group: 언어 사례
+    type: case
+    phase: 9
+  - id: 62-12
+    file: 62-12_스마트_캐스트_불가_오류
+    title: 스마트 캐스트 불가 오류
+    key: case.language.smart-cast-impossible
+    group: 언어 사례
+    type: case
+    phase: 9
+  - id: 62-13
+    file: 62-13_리스트보다_느린_시퀀스
+    title: 리스트보다 느린 시퀀스
+    key: case.performance.sequence-slower-than-list
+    group: 성능 사례
+    type: case
+    phase: 9
+  - id: 62-14
+    file: 62-14_예상치_못한_박싱
+    title: 예상치 못한 박싱
+    key: case.performance.unexpected-boxing
+    group: 성능 사례
+    type: case
+    phase: 9
+  - id: 62-15
+    file: 62-15_JS에서_Long_정밀도_손실
+    title: JS에서 Long 정밀도 손실
+    key: case.platform.js-long-precision
+    group: 플랫폼 사례
+    type: case
+    phase: 9
+  - id: 62-16
+    file: 62-16_직렬화_플러그인_누락_런타임_오류
+    title: 직렬화 플러그인 누락 런타임 오류
+    key: case.serialization.missing-plugin-runtime-error
+    group: 직렬화 사례
+    type: case
+    phase: 9
+  - id: 99-01
+    file: 99-01_개념_색인
+    title: 개념 색인
+    key: ref.concept-index
+    type: reference
+    phase: 9
+    summary: 개념 ID → 문서, 선수 지식, 관련 시각화 (자동 생성)
+  - id: 99-02
+    file: 99-02_용어_사전
+    title: 용어 사전
+    key: ref.glossary
+    type: reference
+    phase: 9
+    summary: "용어 사전: 한국어·영어, 한 줄 정의, 대표 문서 링크 (front matter에서 자동 생성 + 수기 보완)"
+  - id: 99-03
+    file: 99-03_자바-코틀린_대응표
+    title: 자바-코틀린 대응표
+    key: ref.java-to-kotlin-cheatsheet
+    type: reference
+    phase: 3
+    summary: 자바 → 코틀린 대응표
+  - id: 99-04
+    file: 99-04_코틀린_키워드
+    title: 코틀린 키워드
+    key: ref.keywords
+    type: reference
+    phase: 9
+    summary: 하드·소프트·수식어 키워드
+  - id: 99-05
+    file: 99-05_공식_자료_목록
+    title: 공식 자료 목록
+    key: ref.official-sources
+    type: reference
+    phase: 9
+    summary: 공식 자료 목록 (`meta/sources.yml`에서 렌더링)
+  - id: 99-06
+    file: 99-06_연산자_규약_치트시트
+    title: 연산자 규약 치트시트
+    key: ref.operator-conventions-cheatsheet
+    type: reference
+    phase: 9
+    summary: 연산자 규약 요약 (대표는 `30-core/06/40`)
+  - id: 99-07
+    file: 99-07_선수_지식_그래프
+    title: 선수 지식 그래프
+    key: ref.prerequisite-graph
+    type: reference
+    phase: 9
+    summary: 선수 지식 그래프 (자동 생성)
+  - id: 99-08
+    file: 99-08_언어_명세_대응표
+    title: 언어 명세 대응표
+    key: ref.spec-cross-reference
+    type: reference
+    phase: 9
+    summary: 본문 문서 ↔ 언어 명세 절 대응표
+  - id: 99-09
+    file: 99-09_기능_안정성_표
+    title: 기능 안정성 표
+    key: ref.stability-matrix
+    type: reference
+    phase: 9
+    summary: 기능·컴포넌트 안정성 표 (`meta/stability-matrix.yml`에서 렌더링)
+    canonical: true
+  - id: 99-10
+    file: 99-10_검증_버전_조합
+    title: 검증 버전 조합
+    key: ref.version-baseline
+    type: reference
+    phase: 9
+    summary: 이 프로젝트가 검증한 버전 조합
