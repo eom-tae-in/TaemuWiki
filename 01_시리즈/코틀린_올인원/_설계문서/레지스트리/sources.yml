@@ -6,6 +6,7 @@ version: 1
 sources:
   # --- 언어 문서 ---
   kotlin-docs:typecasts:            { url: "https://kotlinlang.org/docs/typecasts.html", kind: docs, checked: 2026-10-23 }
+  kotlin-docs:numbers:              { url: "https://kotlinlang.org/docs/numbers.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:null-safety:          { url: "https://kotlinlang.org/docs/null-safety.html", kind: docs, checked: 2026-10-23 }
   kotlin-docs:lambdas:              { url: "https://kotlinlang.org/docs/lambdas.html", kind: docs, checked: 2026-10-23 }
   kotlin-docs:inline-functions:     { url: "https://kotlinlang.org/docs/inline-functions.html", kind: docs, checked: 2026-10-22 }
