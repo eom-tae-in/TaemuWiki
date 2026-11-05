@@ -1,0 +1,21 @@
+id: found-gc-reachability
+code: V33
+title: GC 도달 가능성과 메모리 누수
+kind: T
+learning_goal: >
+  가비지 컬렉션은 루트(실행 중인 함수의 지역 변수, 전역 변수 등)에서 참조를 따라 닿는 객체만 남기고 나머지를 정리하며,
+  서로만 가리키는 순환도 루트에서 닿지 않으면 정리되고, 반대로 쓰지 않는 객체라도 리스너 목록처럼 오래 사는 객체가 가리키면 남는다(누수)는 것을 설명할 수 있어요.
+misconceptions:
+  - "변수가 사라지면 객체도 바로 사라진다"
+  - "서로를 가리키는 객체는 영원히 정리되지 않는다"
+  - "GC가 있으면 메모리 누수가 생기지 않는다"
+docs: ["02-03", "40-07"]
+data: hand
+model: concept
+model_note: >
+  객체와 참조만 남긴 그래프로 그린 개념 모델이에요. 표시·정리 순서는 Reachability.kt의 markReachable·garbage가 실제로 계산한 결과이고
+  ReachabilityTest가 확인해요. 실제 GC가 언제, 어떤 알고리즘으로 정리하는지는 플랫폼과 구현마다 달라요.
+layers: [language]
+sources: [kotlin-docs:native-memory-manager, repo:test#ReachabilityTest]
+verified_with: { kotlin: "2.4.21" }
+priority: P2
