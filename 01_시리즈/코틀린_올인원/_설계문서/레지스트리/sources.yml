@@ -12,6 +12,7 @@ sources:
   kotlin-docs:strings:              { url: "https://kotlinlang.org/docs/strings.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:equality:             { url: "https://kotlinlang.org/docs/equality.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:data-classes:         { url: "https://kotlinlang.org/docs/data-classes.html", kind: docs, checked: 2026-11-05 }
+  kotlin-docs:control-flow:         { url: "https://kotlinlang.org/docs/control-flow.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:null-safety:          { url: "https://kotlinlang.org/docs/null-safety.html", kind: docs, checked: 2026-10-23 }
   kotlin-docs:lambdas:              { url: "https://kotlinlang.org/docs/lambdas.html", kind: docs, checked: 2026-10-23 }
   kotlin-docs:inline-functions:     { url: "https://kotlinlang.org/docs/inline-functions.html", kind: docs, checked: 2026-10-22 }
@@ -51,6 +52,8 @@ sources:
   # --- 명세·설계 ---
   kotlin-spec:type-inference:       { url: "https://kotlinlang.org/spec/type-inference.html", kind: spec, checked: 2026-10-23, note: "명세는 언어 버전 1.9 기준" }
   kotlin-spec:coroutines:           { url: "https://kotlinlang.org/spec/asynchronous-programming-with-coroutines.html", kind: spec, checked: 2026-10-23, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:expressions:          { url: "https://kotlinlang.org/spec/expressions.html", kind: spec, checked: 2026-11-05, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:statements:           { url: "https://kotlinlang.org/spec/statements.html", kind: spec, checked: 2026-11-05, note: "명세는 언어 버전 1.9 기준" }
   kotlin-spec:declarations:         { url: "https://kotlinlang.org/spec/declarations.html", kind: spec, checked: 2026-10-22 }
   keep:coroutines:                  { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0164-coroutines.md", kind: keep, checked: 2026-10-23 }
   keep:rich-errors:                 { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0441-rich-errors-motivation.md", kind: keep, checked: 2026-10-22 }
