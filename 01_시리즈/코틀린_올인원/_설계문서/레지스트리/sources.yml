@@ -7,6 +7,8 @@ sources:
   # --- 언어 문서 ---
   kotlin-docs:typecasts:            { url: "https://kotlinlang.org/docs/typecasts.html", kind: docs, checked: 2026-10-23 }
   kotlin-docs:numbers:              { url: "https://kotlinlang.org/docs/numbers.html", kind: docs, checked: 2026-11-05 }
+  kotlin-docs:characters:           { url: "https://kotlinlang.org/docs/characters.html", kind: docs, checked: 2026-11-05 }
+  kotlin-docs:strings:              { url: "https://kotlinlang.org/docs/strings.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:null-safety:          { url: "https://kotlinlang.org/docs/null-safety.html", kind: docs, checked: 2026-10-23 }
   kotlin-docs:lambdas:              { url: "https://kotlinlang.org/docs/lambdas.html", kind: docs, checked: 2026-10-23 }
   kotlin-docs:inline-functions:     { url: "https://kotlinlang.org/docs/inline-functions.html", kind: docs, checked: 2026-10-22 }
@@ -43,6 +45,7 @@ sources:
   keep:rich-errors:                 { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0441-rich-errors-motivation.md", kind: keep, checked: 2026-10-22 }
 
   # --- API ---
+  kotlin-api:kotlin.text:           { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/", kind: api, checked: 2026-11-05 }
   kotlin-api:kotlin.coroutines:     { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/", kind: api, checked: 2026-10-22 }
   kotlin-api:kotlin.coroutines.intrinsics: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines.intrinsics/", kind: api, checked: 2026-10-22 }
   kotlin-api:kotlin.concurrent.atomics: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.concurrent.atomics/", kind: api, checked: 2026-10-22 }
