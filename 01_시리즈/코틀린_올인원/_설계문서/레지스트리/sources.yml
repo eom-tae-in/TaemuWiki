@@ -33,6 +33,11 @@ sources:
   kotlin-docs:whatsnew2320:         { url: "https://kotlinlang.org/docs/whatsnew2320.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:whatsnew24:           { url: "https://kotlinlang.org/docs/whatsnew24.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:whatsnew-eap:         { url: "https://kotlinlang.org/docs/whatsnew-eap.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:faq:                  { url: "https://kotlinlang.org/docs/faq.html", kind: docs, checked: 2026-11-05 }
+  kotlin-docs:command-line:         { url: "https://kotlinlang.org/docs/command-line.html", kind: docs, checked: 2026-11-05 }
+  kotlin-docs:native-overview:      { url: "https://kotlinlang.org/docs/native-overview.html", kind: docs, checked: 2026-11-05 }
+  kotlin-docs:js-overview:          { url: "https://kotlinlang.org/docs/js-overview.html", kind: docs, checked: 2026-11-05 }
+  kotlin-docs:wasm-overview:        { url: "https://kotlinlang.org/docs/wasm-overview.html", kind: docs, checked: 2026-11-05 }
   kmp-docs:expect-actual:           { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-expect-actual.html", kind: docs, checked: 2026-10-22 }
   kmp-docs:supported-platforms:     { url: "https://kotlinlang.org/docs/multiplatform/supported-platforms.html", kind: docs, checked: 2026-10-22 }
   kmp-docs:kotlin-toolchain:        { url: "https://kotlinlang.org/docs/multiplatform/kotlin-toolchain.html", kind: docs, checked: 2026-10-22 }

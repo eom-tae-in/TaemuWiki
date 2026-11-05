@@ -3,6 +3,7 @@
   "diagnostics": [
     { "file": "_examples/concurrency/src/compileErrors/kotlin/conc/internals/SuspensionPointErrors.kt", "line": 16, "name": "NON_LOCAL_SUSPENSION_POINT", "message": "Suspension functions can only be called within coroutine body." },
     { "file": "_examples/concurrency/src/compileErrors/kotlin/conc/internals/SuspensionPointErrors.kt", "line": 27, "name": "SUSPENSION_POINT_INSIDE_CRITICAL_SECTION", "message": "The 'pause' suspension point is inside a critical section." },
+    { "file": "_examples/core/src/compileErrors/kotlin/core/foundations/ByteRange.kt", "line": 7, "name": "INITIALIZER_TYPE_MISMATCH", "message": "Initializer type mismatch: expected 'kotlin.Byte', actual 'kotlin.Int'." },
     { "file": "_examples/core/src/compileErrors/kotlin/core/nullsafety/CapturedVarNoSmartCast.kt", "line": 10, "name": "SMARTCAST_IMPOSSIBLE", "message": "Smart cast to 'kotlin.String' is impossible, because 'message' is a local variable that is mutated in a capturing closure." },
     { "file": "_examples/core/src/compileErrors/kotlin/core/nullsafety/CustomGetterNoSmartCast.kt", "line": 12, "name": "SMARTCAST_IMPOSSIBLE", "message": "Smart cast to 'kotlin.Int' is impossible, because 'face' is a property that has an open or custom getter." },
     { "file": "_examples/core/src/compileErrors/kotlin/core/nullsafety/CustomGetterNoSmartCast.kt", "line": 25, "name": "SMARTCAST_IMPOSSIBLE", "message": "Smart cast to 'kotlin.String' is impossible, because 'label' is a property that has an open or custom getter." },
