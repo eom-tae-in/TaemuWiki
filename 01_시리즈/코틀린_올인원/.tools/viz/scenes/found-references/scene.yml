@@ -1,0 +1,21 @@
+id: found-references
+code: V01
+title: 변수와 객체 참조의 연결
+kind: T
+learning_goal: >
+  함수를 부를 때마다 지역 변수를 담는 프레임이 생겼다 사라지고, 객체는 그것을 가리키는 참조가 있는 동안 남으며,
+  두 변수가 같은 객체를 가리키면 한쪽의 변경이 다른 쪽에서도 보이고, val은 참조를 고정할 뿐 객체 변경은 막지 않는다는 것을 설명할 수 있어요.
+misconceptions:
+  - "변수에 객체를 넣으면 객체가 통째로 복사된다"
+  - "함수가 끝나면 그 함수에서 만든 객체도 함께 사라진다"
+  - "val로 선언한 객체는 내용을 바꿀 수 없다"
+docs: ["02-01", "02-02", "09-02"]
+data: hand
+model: concept
+model_note: >
+  호출 스택(프레임)과 힙(객체)으로 나눠 그린 개념 모델이에요. 언어가 보장하는 것은 변수·참조·객체 사이의 관계이고,
+  실제로 메모리의 어디에 어떻게 놓이는지는 플랫폼과 컴파일러가 정해요. 각 단계의 값은 VariablesAndMemoryTest가 확인해요.
+layers: [language]
+sources: [repo:test#VariablesAndMemoryTest, repo:compile-error#ValReassignment.kt]
+verified_with: { kotlin: "2.4.21" }
+priority: P1
