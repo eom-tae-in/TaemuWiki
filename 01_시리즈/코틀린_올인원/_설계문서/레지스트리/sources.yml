@@ -10,6 +10,8 @@ sources:
   kotlin-docs:numbers:              { url: "https://kotlinlang.org/docs/numbers.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:characters:           { url: "https://kotlinlang.org/docs/characters.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:strings:              { url: "https://kotlinlang.org/docs/strings.html", kind: docs, checked: 2026-11-05 }
+  kotlin-docs:equality:             { url: "https://kotlinlang.org/docs/equality.html", kind: docs, checked: 2026-11-05 }
+  kotlin-docs:data-classes:         { url: "https://kotlinlang.org/docs/data-classes.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:null-safety:          { url: "https://kotlinlang.org/docs/null-safety.html", kind: docs, checked: 2026-10-23 }
   kotlin-docs:lambdas:              { url: "https://kotlinlang.org/docs/lambdas.html", kind: docs, checked: 2026-10-23 }
   kotlin-docs:inline-functions:     { url: "https://kotlinlang.org/docs/inline-functions.html", kind: docs, checked: 2026-10-22 }
