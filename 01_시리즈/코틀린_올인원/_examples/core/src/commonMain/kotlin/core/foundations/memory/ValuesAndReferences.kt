@@ -65,11 +65,11 @@ fun equalityExamples(): List<Boolean> {
 // region mutable-key
 data class Tag(var name: String)
 
-/** 집합에 넣은 뒤 내용을 바꾸면, 집합은 그 원소를 더 이상 찾지 못한다. */
-fun lostInSet(): Boolean {
+/** 집합에 넣은 뒤 내용을 바꾸면, 집합이 그 원소를 찾을지 못 찾을지 정해져 있지 않다. */
+fun lookUpAfterMutation(): Boolean {
     val tag = Tag("코틀린")
     val tags = hashSetOf(tag)
     tag.name = "자바"                   // 같은 객체지만 equals·hashCode가 쓰는 내용이 바뀌었다
-    return tag in tags                  // false
+    return tag in tags                  // Kotlin/JVM에서는 false. 다른 플랫폼에서는 true가 나오기도 한다
 }
 // endregion
