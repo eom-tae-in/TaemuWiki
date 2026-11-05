@@ -1,0 +1,8 @@
+#!/usr/bin/env -S java --source 25
+// 02-07 실습 — 셸 스크립트처럼 실행하는 자바 (맥·리눅스, JDK 25)
+//   chmod +x greet && ./greet 이름
+//   (파일 이름이 자바 이름 규칙에 맞아야 해요: hello-script처럼 - 가 들어가면 오류)
+void main(String[] args) {
+    String who = args.length > 0 ? args[0] : "세상";
+    IO.println("안녕, " + who + "! (스크립트로 실행한 자바)");
+}

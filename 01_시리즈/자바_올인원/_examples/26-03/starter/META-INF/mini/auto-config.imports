@@ -1,0 +1,3 @@
+# 이 스타터가 제공하는 자동 설정(한 줄에 하나)
+mini.autoconfig.DataSourceAutoConfiguration
+mini.autoconfig.CacheAutoConfiguration

@@ -1,0 +1,18 @@
+import java.security.MessageDigest   // 빌드 스크립트 안의 'java'는 java { } 확장이라 java.security…로 못 씀
+
+// ── 미니 SBOM: 실행 클래스 경로의 라이브러리마다 좌표·purl·SHA-256 (CycloneDX 플러그인이 하는 일의 뼈대)
+tasks.register("miniSbom") {
+    val rc = configurations.runtimeClasspath
+    val out = layout.buildDirectory.file("mini-sbom.json")
+    doLast {
+        val comps = rc.get().incoming.artifacts.artifacts.map { a ->
+            val id = a.id.componentIdentifier as org.gradle.api.artifacts.component.ModuleComponentIdentifier
+            val sha = MessageDigest.getInstance("SHA-256").digest(a.file.readBytes()).joinToString("") { "%02x".format(it) }
+            """    { "type": "library", "group": "${id.group}", "name": "${id.module}", "version": "${id.version}",
+      "purl": "pkg:maven/${id.group}/${id.module}@${id.version}", "hashes": [ { "alg": "SHA-256", "content": "$sha" } ] }"""
+        }
+        val f = out.get().asFile
+        f.parentFile.mkdirs()
+        f.writeText("{\n  \"bomFormat\": \"CycloneDX\", \"specVersion\": \"1.6\",\n  \"components\": [\n" + comps.joinToString(",\n") + "\n  ]\n}\n")
+    }
+}
