@@ -13,9 +13,9 @@ docs: ["12-06", "12-10"]
 data: hand
 model: mixed
 model_note: >
-  "언어" 층은 언어가 보장하는 동작을 그린 개념 모델이에요(변수를 상자로 그렸어요). "JVM" 층은 Kotlin 2.0.21이
+  "언어" 층은 언어가 보장하는 동작을 그린 개념 모델이에요(변수를 상자로 그렸어요). "JVM" 층은 Kotlin 2.4.21이
   실제로 만드는 객체(Ref 상자, invokedynamic 람다)이며, 바이트코드 스냅숏과 ClosuresJvmImplTest가 근거예요.
 layers: [language, jvm]
 sources: [kotlin-docs:lambdas#closures, repo:snapshot#closures-indy.txt, repo:test#ClosuresJvmImplTest]
-verified_with: { kotlin: "2.0.21", jdk: "21" }
+verified_with: { kotlin: "2.4.21", jdk: "21" }
 priority: P1

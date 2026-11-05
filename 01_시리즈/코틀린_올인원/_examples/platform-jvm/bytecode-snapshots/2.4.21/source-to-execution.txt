@@ -1,0 +1,19 @@
+# 바이트코드 스냅숏: source-to-execution
+# Kotlin 2.4.21 · JDK 21 · javap -c -p · 클래스패스 집합: default
+# 생성: _examples/verifier (BytecodeSnapshots.kt). 손으로 고치지 마세요. 상수 풀 번호는 #_로 정규화했습니다.
+
+Compiled from "ScoreFormula.kt"
+// region ScoreFormulaKt.header
+public final class core.foundations.computer.ScoreFormulaKt {
+// endregion
+// region ScoreFormulaKt.scoreOf
+  public static final int scoreOf(int, int);
+    Code:
+       0: iload_0
+       1: iload_1
+       2: iconst_3
+       3: imul
+       4: iadd
+       5: ireturn
+// endregion
+}

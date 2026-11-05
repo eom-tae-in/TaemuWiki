@@ -124,7 +124,7 @@ export function build(): SceneData {
       push(
         {
           caption: `중단 지점 ${POINT[e.point!]}: pause()가 continuation을 보관하고 COROUTINE_SUSPENDED를 돌려줘요. makeTea도 그 값을 그대로 반환하고, 제어가 ${isFirst ? 'startCoroutine(…)' : 'resumeOnce()'}를 부른 바깥 코드로 돌아가요.`,
-          captions: { jvm: `중단 직전에 label = ${e.jvm!.fields.label}로 바꾸고 필요한 지역 변수를 I$·L$ 필드에 저장했어요(${e.point === 2 ? 'L$0에는 이제 log를 넣어 pauser를 덮어쓰고, 더 쓰지 않는 L$1은 null로 비움' : 'L$0=pauser, L$1=log, I$0=cups, I$1=water'}).` },
+          captions: { jvm: `중단 직전에 label = ${e.jvm!.fields.label}로 바꾸고 필요한 지역 변수를 I$·L$ 필드에 저장했어요(${e.point === 2 ? 'log·cups·water는 같은 자리에 다시 넣고, 더 쓰지 않는 pauser의 자리 L$0은 비움' : 'L$0=pauser, L$1=log, I$0=cups, I$1=water'}).` },
           highlights: [...at(e.line, 'suspended'), ...at(returnLine, 'active')],
           predict: isFirst ? { question: 'pause()가 continuation을 보관만 하고 돌아오면, startCoroutine(…) 호출은?', options: ['코루틴이 끝날 때까지 기다린다', '곧바로 반환해 바깥 코드가 다음 줄을 실행한다'], answer: 1, explain: '중단은 "호출한 쪽으로 돌아가는 것"이에요. 스레드는 기다리지 않아요.' } : undefined,
         },
@@ -132,7 +132,7 @@ export function build(): SceneData {
           { id: 'outside', label: '바깥 코드', state: 'running', note: `${isFirst ? 'startCoroutine(…)' : 'resumeOnce()'}이 반환됨 → 다음 줄로` },
           { id: 'coroutine', label: '코루틴', state: 'suspended', note: `중단 지점 ${POINT[e.point!]}에서 멈춤` },
         ],
-        e.point === 2 ? '중단 지점 ② 다음 코드는 pauser를 쓰지 않으므로 저장하지 않았어요.' : undefined,
+        e.point === 2 ? '중단 지점 ② 다음 코드는 pauser를 쓰지 않으므로 저장하지 않고 그 자리를 비웠어요.' : undefined,
       );
     } else if (e.type === 'resume') {
       const next = events.slice(i + 1).find((x) => x.type === 'log');

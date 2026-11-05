@@ -1,0 +1,722 @@
+# 바이트코드 스냅숏: state-machine
+# Kotlin 2.4.21 · JDK 21 · javap -c -p · 클래스패스 집합: default
+# 생성: _examples/verifier (BytecodeSnapshots.kt). 손으로 고치지 마세요. 상수 풀 번호는 #_로 정규화했습니다.
+
+Compiled from "StateMachineDemo.kt"
+// region StateMachineDemoKt.header
+public final class conc.internals.StateMachineDemoKt {
+// endregion
+// region StateMachineDemoKt.makeTea
+  public static final java.lang.Object makeTea(int, conc.internals.Pauser, java.util.List<java.lang.String>, kotlin.coroutines.Continuation<? super kotlin.Unit>);
+    Code:
+       0: aload_3
+       1: instanceof    #_ // class conc/internals/StateMachineDemoKt$makeTea$1
+       4: ifeq          39
+       7: aload_3
+       8: checkcast     #_ // class conc/internals/StateMachineDemoKt$makeTea$1
+      11: astore        6
+      13: aload         6
+      15: getfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.label:I
+      18: ldc           #_ // int -2147483648
+      20: iand
+      21: ifeq          39
+      24: aload         6
+      26: dup
+      27: getfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.label:I
+      30: ldc           #_ // int -2147483648
+      32: isub
+      33: putfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.label:I
+      36: goto          49
+      39: new           #_ // class conc/internals/StateMachineDemoKt$makeTea$1
+      42: dup
+      43: aload_3
+      44: invokespecial #_ // Method conc/internals/StateMachineDemoKt$makeTea$1."<init>":(Lkotlin/coroutines/Continuation;)V
+      47: astore        6
+      49: aload         6
+      51: getfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.result:Ljava/lang/Object;
+      54: astore        5
+      56: invokestatic  #_ // Method kotlin/coroutines/intrinsics/IntrinsicsKt.getCOROUTINE_SUSPENDED:()Ljava/lang/Object;
+      59: astore        7
+      61: aload         6
+      63: getfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.label:I
+      66: tableswitch   { // 0 to 2
+                     0: 92
+                     1: 167
+                     2: 271
+               default: 332
+          }
+      92: aload         5
+      94: invokestatic  #_ // Method kotlin/ResultKt.throwOnFailure:(Ljava/lang/Object;)V
+      97: iload_0
+      98: sipush        200
+     101: imul
+     102: istore        4
+     104: aload_2
+     105: checkcast     #_ // class java/util/Collection
+     108: iload         4
+     110: invokedynamic #_ // InvokeDynamic #_:makeConcatWithConstants:(I)Ljava/lang/String;
+     115: invokeinterface #_ // InterfaceMethod java/util/Collection.add:(Ljava/lang/Object;)Z
+     120: pop
+     121: aload_1
+     122: aload         6
+     124: aload         6
+     126: aload_1
+     127: putfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.L$0:Ljava/lang/Object;
+     130: aload         6
+     132: aload_2
+     133: putfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.L$1:Ljava/lang/Object;
+     136: aload         6
+     138: iload_0
+     139: putfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.I$0:I
+     142: aload         6
+     144: iload         4
+     146: putfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.I$1:I
+     149: aload         6
+     151: iconst_1
+     152: putfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.label:I
+     155: invokevirtual #_ // Method conc/internals/Pauser.pause:(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+     158: dup
+     159: aload         7
+     161: if_acmpne     205
+     164: aload         7
+     166: areturn
+     167: aload         6
+     169: getfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.I$1:I
+     172: istore        4
+     174: aload         6
+     176: getfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.I$0:I
+     179: istore_0
+     180: aload         6
+     182: getfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.L$1:Ljava/lang/Object;
+     185: checkcast     #_ // class java/util/List
+     188: astore_2
+     189: aload         6
+     191: getfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.L$0:Ljava/lang/Object;
+     194: checkcast     #_ // class conc/internals/Pauser
+     197: astore_1
+     198: aload         5
+     200: invokestatic  #_ // Method kotlin/ResultKt.throwOnFailure:(Ljava/lang/Object;)V
+     203: aload         5
+     205: pop
+     206: aload_2
+     207: checkcast     #_ // class java/util/Collection
+     210: iload_0
+     211: invokedynamic #_ // InvokeDynamic #_:makeConcatWithConstants:(I)Ljava/lang/String;
+     216: invokeinterface #_ // InterfaceMethod java/util/Collection.add:(Ljava/lang/Object;)Z
+     221: pop
+     222: aload_1
+     223: aload         6
+     225: aload         6
+     227: aload_1
+     228: invokestatic  #_ // Method kotlin/coroutines/jvm/internal/SpillingKt.nullOutSpilledVariable:(Ljava/lang/Object;)Ljava/lang/Object;
+     231: putfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.L$0:Ljava/lang/Object;
+     234: aload         6
+     236: aload_2
+     237: putfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.L$1:Ljava/lang/Object;
+     240: aload         6
+     242: iload_0
+     243: putfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.I$0:I
+     246: aload         6
+     248: iload         4
+     250: putfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.I$1:I
+     253: aload         6
+     255: iconst_2
+     256: putfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.label:I
+     259: invokevirtual #_ // Method conc/internals/Pauser.pause:(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+     262: dup
+     263: aload         7
+     265: if_acmpne     309
+     268: aload         7
+     270: areturn
+     271: aload         6
+     273: getfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.I$1:I
+     276: istore        4
+     278: aload         6
+     280: getfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.I$0:I
+     283: istore_0
+     284: aload         6
+     286: getfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.L$1:Ljava/lang/Object;
+     289: checkcast     #_ // class java/util/List
+     292: astore_2
+     293: aload         6
+     295: getfield      #_ // Field conc/internals/StateMachineDemoKt$makeTea$1.L$0:Ljava/lang/Object;
+     298: checkcast     #_ // class conc/internals/Pauser
+     301: astore_1
+     302: aload         5
+     304: invokestatic  #_ // Method kotlin/ResultKt.throwOnFailure:(Ljava/lang/Object;)V
+     307: aload         5
+     309: pop
+     310: aload_2
+     311: checkcast     #_ // class java/util/Collection
+     314: iload_0
+     315: iload         4
+     317: invokedynamic #_ // InvokeDynamic #_:makeConcatWithConstants:(II)Ljava/lang/String;
+     322: invokeinterface #_ // InterfaceMethod java/util/Collection.add:(Ljava/lang/Object;)Z
+     327: pop
+     328: getstatic     #_ // Field kotlin/Unit.INSTANCE:Lkotlin/Unit;
+     331: areturn
+     332: new           #_ // class java/lang/IllegalStateException
+     335: dup
+     336: ldc           #_ // String call to \'resume\' before \'invoke\' with coroutine
+     338: invokespecial #_ // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+     341: athrow
+
+// endregion
+// region StateMachineDemoKt.pauseForEach
+  public static final java.lang.Object pauseForEach(java.util.List<java.lang.String>, conc.internals.Pauser, java.util.List<java.lang.String>, kotlin.coroutines.Continuation<? super kotlin.Unit>);
+    Code:
+       0: aload_3
+       1: instanceof    #_ // class conc/internals/StateMachineDemoKt$pauseForEach$1
+       4: ifeq          39
+       7: aload_3
+       8: checkcast     #_ // class conc/internals/StateMachineDemoKt$pauseForEach$1
+      11: astore        11
+      13: aload         11
+      15: getfield      #_ // Field conc/internals/StateMachineDemoKt$pauseForEach$1.label:I
+      18: ldc           #_ // int -2147483648
+      20: iand
+      21: ifeq          39
+      24: aload         11
+      26: dup
+      27: getfield      #_ // Field conc/internals/StateMachineDemoKt$pauseForEach$1.label:I
+      30: ldc           #_ // int -2147483648
+      32: isub
+      33: putfield      #_ // Field conc/internals/StateMachineDemoKt$pauseForEach$1.label:I
+      36: goto          49
+      39: new           #_ // class conc/internals/StateMachineDemoKt$pauseForEach$1
+      42: dup
+      43: aload_3
+      44: invokespecial #_ // Method conc/internals/StateMachineDemoKt$pauseForEach$1."<init>":(Lkotlin/coroutines/Continuation;)V
+      47: astore        11
+      49: aload         11
+      51: getfield      #_ // Field conc/internals/StateMachineDemoKt$pauseForEach$1.result:Ljava/lang/Object;
+      54: astore        10
+      56: invokestatic  #_ // Method kotlin/coroutines/intrinsics/IntrinsicsKt.getCOROUTINE_SUSPENDED:()Ljava/lang/Object;
+      59: astore        12
+      61: aload         11
+      63: getfield      #_ // Field conc/internals/StateMachineDemoKt$pauseForEach$1.label:I
+      66: tableswitch   { // 0 to 1
+                     0: 88
+                     1: 236
+               default: 322
+          }
+      88: aload         10
+      90: invokestatic  #_ // Method kotlin/ResultKt.throwOnFailure:(Ljava/lang/Object;)V
+      93: aload_0
+      94: checkcast     #_ // class java/lang/Iterable
+      97: astore        4
+      99: iconst_0
+     100: istore        5
+     102: aload         4
+     104: invokeinterface #_ // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+     109: astore        6
+     111: aload         6
+     113: invokeinterface #_ // InterfaceMethod java/util/Iterator.hasNext:()Z
+     118: ifeq          317
+     121: aload         6
+     123: invokeinterface #_ // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     128: astore        7
+     130: aload         7
+     132: checkcast     #_ // class java/lang/String
+     135: astore        8
+     137: iconst_0
+     138: istore        9
+     140: aload_2
+     141: checkcast     #_ // class java/util/Collection
+     144: aload         8
+     146: invokedynamic #_ // InvokeDynamic #_:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+     151: invokeinterface #_ // InterfaceMethod java/util/Collection.add:(Ljava/lang/Object;)Z
+     156: pop
+     157: aload_1
+     158: aload         11
+     160: aload         11
+     162: aload_0
+     163: invokestatic  #_ // Method kotlin/coroutines/jvm/internal/SpillingKt.nullOutSpilledVariable:(Ljava/lang/Object;)Ljava/lang/Object;
+     166: putfield      #_ // Field conc/internals/StateMachineDemoKt$pauseForEach$1.L$0:Ljava/lang/Object;
+     169: aload         11
+     171: aload_1
+     172: putfield      #_ // Field conc/internals/StateMachineDemoKt$pauseForEach$1.L$1:Ljava/lang/Object;
+     175: aload         11
+     177: aload_2
+     178: putfield      #_ // Field conc/internals/StateMachineDemoKt$pauseForEach$1.L$2:Ljava/lang/Object;
+     181: aload         11
+     183: aload         4
+     185: invokestatic  #_ // Method kotlin/coroutines/jvm/internal/SpillingKt.nullOutSpilledVariable:(Ljava/lang/Object;)Ljava/lang/Object;
+     188: putfield      #_ // Field conc/internals/StateMachineDemoKt$pauseForEach$1.L$3:Ljava/lang/Object;
+     191: aload         11
+     193: aload         6
+     195: putfield      #_ // Field conc/internals/StateMachineDemoKt$pauseForEach$1.L$4:Ljava/lang/Object;
+     198: aload         11
+     200: aload         7
+     202: invokestatic  #_ // Method kotlin/coroutines/jvm/internal/SpillingKt.nullOutSpilledVariable:(Ljava/lang/Object;)Ljava/lang/Object;
+     205: putfield      #_ // Field conc/internals/StateMachineDemoKt$pauseForEach$1.L$5:Ljava/lang/Object;
+     208: aload         11
+     210: aload         8
+     212: invokestatic  #_ // Method kotlin/coroutines/jvm/internal/SpillingKt.nullOutSpilledVariable:(Ljava/lang/Object;)Ljava/lang/Object;
+     215: putfield      #_ // Field conc/internals/StateMachineDemoKt$pauseForEach$1.L$6:Ljava/lang/Object;
+     218: aload         11
+     220: iconst_1
+     221: putfield      #_ // Field conc/internals/StateMachineDemoKt$pauseForEach$1.label:I
+     224: invokevirtual #_ // Method conc/internals/Pauser.pause:(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+     227: dup
+     228: aload         12
+     230: if_acmpne     313
+     233: aload         12
+     235: areturn
+     236: iconst_0
+     237: istore        5
+     239: iconst_0
+     240: istore        9
+     242: aload         11
+     244: getfield      #_ // Field conc/internals/StateMachineDemoKt$pauseForEach$1.L$6:Ljava/lang/Object;
+     247: checkcast     #_ // class java/lang/String
+     250: astore        8
+     252: aload         11
+     254: getfield      #_ // Field conc/internals/StateMachineDemoKt$pauseForEach$1.L$5:Ljava/lang/Object;
+     257: astore        7
+     259: aload         11
+     261: getfield      #_ // Field conc/internals/StateMachineDemoKt$pauseForEach$1.L$4:Ljava/lang/Object;
+     264: checkcast     #_ // class java/util/Iterator
+     267: astore        6
+     269: aload         11
+     271: getfield      #_ // Field conc/internals/StateMachineDemoKt$pauseForEach$1.L$3:Ljava/lang/Object;
+     274: checkcast     #_ // class java/lang/Iterable
+     277: astore        4
+     279: aload         11
+     281: getfield      #_ // Field conc/internals/StateMachineDemoKt$pauseForEach$1.L$2:Ljava/lang/Object;
+     284: checkcast     #_ // class java/util/List
+     287: astore_2
+     288: aload         11
+     290: getfield      #_ // Field conc/internals/StateMachineDemoKt$pauseForEach$1.L$1:Ljava/lang/Object;
+     293: checkcast     #_ // class conc/internals/Pauser
+     296: astore_1
+     297: aload         11
+     299: getfield      #_ // Field conc/internals/StateMachineDemoKt$pauseForEach$1.L$0:Ljava/lang/Object;
+     302: checkcast     #_ // class java/util/List
+     305: astore_0
+     306: aload         10
+     308: invokestatic  #_ // Method kotlin/ResultKt.throwOnFailure:(Ljava/lang/Object;)V
+     311: aload         10
+     313: pop
+     314: goto          111
+     317: nop
+     318: getstatic     #_ // Field kotlin/Unit.INSTANCE:Lkotlin/Unit;
+     321: areturn
+     322: new           #_ // class java/lang/IllegalStateException
+     325: dup
+     326: ldc           #_ // String call to \'resume\' before \'invoke\' with coroutine
+     328: invokespecial #_ // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+     331: athrow
+
+// endregion
+// region StateMachineDemoKt.runTeaDemo
+  public static final java.util.List<java.lang.String> runTeaDemo(java.util.List<java.lang.String>, conc.internals.Pauser);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String log
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_1
+       7: ldc           #_ // String pauser
+       9: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      12: new           #_ // class conc/internals/StateMachineDemoKt$runTeaDemo$tea$1
+      15: dup
+      16: aload_1
+      17: aload_0
+      18: aconst_null
+      19: invokespecial #_ // Method conc/internals/StateMachineDemoKt$runTeaDemo$tea$1."<init>":(Lconc/internals/Pauser;Ljava/util/List;Lkotlin/coroutines/Continuation;)V
+      22: checkcast     #_ // class kotlin/jvm/functions/Function1
+      25: astore_2
+      26: aload_0
+      27: checkcast     #_ // class java/util/Collection
+      30: ldc           #_ // String 바깥: 코루틴 시작
+      32: invokeinterface #_ // InterfaceMethod java/util/Collection.add:(Ljava/lang/Object;)Z
+      37: pop
+      38: aload_2
+      39: getstatic     #_ // Field kotlin/coroutines/EmptyCoroutineContext.INSTANCE:Lkotlin/coroutines/EmptyCoroutineContext;
+      42: checkcast     #_ // class kotlin/coroutines/CoroutineContext
+      45: astore_3
+      46: new           #_ // class conc/internals/StateMachineDemoKt$runTeaDemo$$inlined$Continuation$1
+      49: dup
+      50: aload_3
+      51: aload_0
+      52: invokespecial #_ // Method conc/internals/StateMachineDemoKt$runTeaDemo$$inlined$Continuation$1."<init>":(Lkotlin/coroutines/CoroutineContext;Ljava/util/List;)V
+      55: checkcast     #_ // class kotlin/coroutines/Continuation
+      58: invokestatic  #_ // Method kotlin/coroutines/ContinuationKt.startCoroutine:(Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)V
+      61: aload_0
+      62: checkcast     #_ // class java/util/Collection
+      65: ldc           #_ // String 바깥: 코루틴이 멈춤 → 다른 일을 함
+      67: invokeinterface #_ // InterfaceMethod java/util/Collection.add:(Ljava/lang/Object;)Z
+      72: pop
+      73: aload_1
+      74: invokevirtual #_ // Method conc/internals/Pauser.resumeOnce:()Z
+      77: pop
+      78: aload_0
+      79: checkcast     #_ // class java/util/Collection
+      82: ldc           #_ // String 바깥: 다시 멈춤 → 또 다른 일을 함
+      84: invokeinterface #_ // InterfaceMethod java/util/Collection.add:(Ljava/lang/Object;)Z
+      89: pop
+      90: aload_1
+      91: invokevirtual #_ // Method conc/internals/Pauser.resumeOnce:()Z
+      94: pop
+      95: aload_0
+      96: checkcast     #_ // class java/util/Collection
+      99: ldc           #_ // String 바깥: 데모 끝
+     101: invokeinterface #_ // InterfaceMethod java/util/Collection.add:(Ljava/lang/Object;)Z
+     106: pop
+     107: aload_0
+     108: areturn
+
+// endregion
+// region StateMachineDemoKt.runTeaDemo$default
+  public static java.util.List runTeaDemo$default(java.util.List, conc.internals.Pauser, int, java.lang.Object);
+    Code:
+       0: iload_2
+       1: iconst_1
+       2: iand
+       3: ifeq          17
+       6: new           #_ // class java/util/ArrayList
+       9: dup
+      10: invokespecial #_ // Method java/util/ArrayList."<init>":()V
+      13: checkcast     #_ // class java/util/List
+      16: astore_0
+      17: iload_2
+      18: iconst_2
+      19: iand
+      20: ifeq          31
+      23: new           #_ // class conc/internals/Pauser
+      26: dup
+      27: invokespecial #_ // Method conc/internals/Pauser."<init>":()V
+      30: astore_1
+      31: aload_0
+      32: aload_1
+      33: invokestatic  #_ // Method runTeaDemo:(Ljava/util/List;Lconc/internals/Pauser;)Ljava/util/List;
+      36: areturn
+// endregion
+}
+Compiled from "StateMachineDemo.kt"
+// region StateMachineDemoKt$makeTea$1.header
+final class conc.internals.StateMachineDemoKt$makeTea$1 extends kotlin.coroutines.jvm.internal.ContinuationImpl {
+  int I$0;
+
+  int I$1;
+
+  java.lang.Object L$0;
+
+  java.lang.Object L$1;
+
+  java.lang.Object result;
+
+  int label;
+
+// endregion
+// region StateMachineDemoKt$makeTea$1.<init>
+  conc.internals.StateMachineDemoKt$makeTea$1(kotlin.coroutines.Continuation<? super conc.internals.StateMachineDemoKt$makeTea$1>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #_ // Method kotlin/coroutines/jvm/internal/ContinuationImpl."<init>":(Lkotlin/coroutines/Continuation;)V
+       5: return
+
+// endregion
+// region StateMachineDemoKt$makeTea$1.invokeSuspend
+  public final java.lang.Object invokeSuspend(java.lang.Object);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #_ // Field result:Ljava/lang/Object;
+       5: aload_0
+       6: aload_0
+       7: getfield      #_ // Field label:I
+      10: ldc           #_ // int -2147483648
+      12: ior
+      13: putfield      #_ // Field label:I
+      16: iconst_0
+      17: aconst_null
+      18: aconst_null
+      19: aload_0
+      20: checkcast     #_ // class kotlin/coroutines/Continuation
+      23: invokestatic  #_ // Method conc/internals/StateMachineDemoKt.makeTea:(ILconc/internals/Pauser;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+      26: areturn
+// endregion
+}
+Compiled from "StateMachineDemo.kt"
+// region StateMachineDemoKt$pauseForEach$1.header
+final class conc.internals.StateMachineDemoKt$pauseForEach$1 extends kotlin.coroutines.jvm.internal.ContinuationImpl {
+  java.lang.Object L$0;
+
+  java.lang.Object L$1;
+
+  java.lang.Object L$2;
+
+  java.lang.Object L$3;
+
+  java.lang.Object L$4;
+
+  java.lang.Object L$5;
+
+  java.lang.Object L$6;
+
+  java.lang.Object result;
+
+  int label;
+
+// endregion
+// region StateMachineDemoKt$pauseForEach$1.<init>
+  conc.internals.StateMachineDemoKt$pauseForEach$1(kotlin.coroutines.Continuation<? super conc.internals.StateMachineDemoKt$pauseForEach$1>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #_ // Method kotlin/coroutines/jvm/internal/ContinuationImpl."<init>":(Lkotlin/coroutines/Continuation;)V
+       5: return
+
+// endregion
+// region StateMachineDemoKt$pauseForEach$1.invokeSuspend
+  public final java.lang.Object invokeSuspend(java.lang.Object);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #_ // Field result:Ljava/lang/Object;
+       5: aload_0
+       6: aload_0
+       7: getfield      #_ // Field label:I
+      10: ldc           #_ // int -2147483648
+      12: ior
+      13: putfield      #_ // Field label:I
+      16: aconst_null
+      17: aconst_null
+      18: aconst_null
+      19: aload_0
+      20: checkcast     #_ // class kotlin/coroutines/Continuation
+      23: invokestatic  #_ // Method conc/internals/StateMachineDemoKt.pauseForEach:(Ljava/util/List;Lconc/internals/Pauser;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+      26: areturn
+// endregion
+}
+Compiled from "Continuation.kt"
+// region StateMachineDemoKt$runTeaDemo$$inlined$Continuation$1.header
+public final class conc.internals.StateMachineDemoKt$runTeaDemo$$inlined$Continuation$1 implements kotlin.coroutines.Continuation<kotlin.Unit> {
+  final kotlin.coroutines.CoroutineContext $context;
+
+  final java.util.List $log$inlined;
+
+// endregion
+// region StateMachineDemoKt$runTeaDemo$$inlined$Continuation$1.<init>
+  public conc.internals.StateMachineDemoKt$runTeaDemo$$inlined$Continuation$1(kotlin.coroutines.CoroutineContext, java.util.List);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #_ // Field $context:Lkotlin/coroutines/CoroutineContext;
+       5: aload_0
+       6: aload_2
+       7: putfield      #_ // Field $log$inlined:Ljava/util/List;
+      10: aload_0
+      11: invokespecial #_ // Method java/lang/Object."<init>":()V
+      14: return
+
+// endregion
+// region StateMachineDemoKt$runTeaDemo$$inlined$Continuation$1.getContext
+  public kotlin.coroutines.CoroutineContext getContext();
+    Code:
+       0: aload_0
+       1: getfield      #_ // Field $context:Lkotlin/coroutines/CoroutineContext;
+       4: areturn
+
+// endregion
+// region StateMachineDemoKt$runTeaDemo$$inlined$Continuation$1.resumeWith
+  public void resumeWith(java.lang.Object);
+    Code:
+       0: aload_1
+       1: astore_2
+       2: iconst_0
+       3: istore_3
+       4: aload_0
+       5: getfield      #_ // Field $log$inlined:Ljava/util/List;
+       8: checkcast     #_ // class java/util/Collection
+      11: aload_2
+      12: invokestatic  #_ // Method kotlin/Result."isSuccess-impl":(Ljava/lang/Object;)Z
+      15: invokedynamic #_ // InvokeDynamic #_:makeConcatWithConstants:(Z)Ljava/lang/String;
+      20: invokeinterface #_ // InterfaceMethod java/util/Collection.add:(Ljava/lang/Object;)Z
+      25: pop
+      26: nop
+      27: return
+// endregion
+}
+Compiled from "StateMachineDemo.kt"
+// region StateMachineDemoKt$runTeaDemo$tea$1.header
+final class conc.internals.StateMachineDemoKt$runTeaDemo$tea$1 extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function1<kotlin.coroutines.Continuation<? super kotlin.Unit>, java.lang.Object> {
+  int label;
+
+  final conc.internals.Pauser $pauser;
+
+  final java.util.List<java.lang.String> $log;
+
+// endregion
+// region StateMachineDemoKt$runTeaDemo$tea$1.<init>
+  conc.internals.StateMachineDemoKt$runTeaDemo$tea$1(conc.internals.Pauser, java.util.List<java.lang.String>, kotlin.coroutines.Continuation<? super conc.internals.StateMachineDemoKt$runTeaDemo$tea$1>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #_ // Field $pauser:Lconc/internals/Pauser;
+       5: aload_0
+       6: aload_2
+       7: putfield      #_ // Field $log:Ljava/util/List;
+      10: aload_0
+      11: iconst_1
+      12: aload_3
+      13: invokespecial #_ // Method kotlin/coroutines/jvm/internal/SuspendLambda."<init>":(ILkotlin/coroutines/Continuation;)V
+      16: return
+
+// endregion
+// region StateMachineDemoKt$runTeaDemo$tea$1.invokeSuspend
+  public final java.lang.Object invokeSuspend(java.lang.Object);
+    Code:
+       0: invokestatic  #_ // Method kotlin/coroutines/intrinsics/IntrinsicsKt.getCOROUTINE_SUSPENDED:()Ljava/lang/Object;
+       3: astore_2
+       4: aload_0
+       5: getfield      #_ // Field label:I
+       8: tableswitch   { // 0 to 1
+                     0: 32
+                     1: 64
+               default: 74
+          }
+      32: aload_1
+      33: invokestatic  #_ // Method kotlin/ResultKt.throwOnFailure:(Ljava/lang/Object;)V
+      36: iconst_2
+      37: aload_0
+      38: getfield      #_ // Field $pauser:Lconc/internals/Pauser;
+      41: aload_0
+      42: getfield      #_ // Field $log:Ljava/util/List;
+      45: aload_0
+      46: checkcast     #_ // class kotlin/coroutines/Continuation
+      49: aload_0
+      50: iconst_1
+      51: putfield      #_ // Field label:I
+      54: invokestatic  #_ // Method conc/internals/StateMachineDemoKt.makeTea:(ILconc/internals/Pauser;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+      57: dup
+      58: aload_2
+      59: if_acmpne     69
+      62: aload_2
+      63: areturn
+      64: aload_1
+      65: invokestatic  #_ // Method kotlin/ResultKt.throwOnFailure:(Ljava/lang/Object;)V
+      68: aload_1
+      69: pop
+      70: getstatic     #_ // Field kotlin/Unit.INSTANCE:Lkotlin/Unit;
+      73: areturn
+      74: new           #_ // class java/lang/IllegalStateException
+      77: dup
+      78: ldc           #_ // String call to \'resume\' before \'invoke\' with coroutine
+      80: invokespecial #_ // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+      83: athrow
+
+// endregion
+// region StateMachineDemoKt$runTeaDemo$tea$1.create
+  public final kotlin.coroutines.Continuation<kotlin.Unit> create(kotlin.coroutines.Continuation<?>);
+    Code:
+       0: new           #_ // class conc/internals/StateMachineDemoKt$runTeaDemo$tea$1
+       3: dup
+       4: aload_0
+       5: getfield      #_ // Field $pauser:Lconc/internals/Pauser;
+       8: aload_0
+       9: getfield      #_ // Field $log:Ljava/util/List;
+      12: aload_1
+      13: invokespecial #_ // Method "<init>":(Lconc/internals/Pauser;Ljava/util/List;Lkotlin/coroutines/Continuation;)V
+      16: checkcast     #_ // class kotlin/coroutines/Continuation
+      19: areturn
+
+// endregion
+// region StateMachineDemoKt$runTeaDemo$tea$1.invoke
+  public final java.lang.Object invoke(kotlin.coroutines.Continuation<? super kotlin.Unit>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #_ // Method create:(Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
+       5: checkcast     #_ // class conc/internals/StateMachineDemoKt$runTeaDemo$tea$1
+       8: getstatic     #_ // Field kotlin/Unit.INSTANCE:Lkotlin/Unit;
+      11: invokevirtual #_ // Method invokeSuspend:(Ljava/lang/Object;)Ljava/lang/Object;
+      14: areturn
+
+// endregion
+// region StateMachineDemoKt$runTeaDemo$tea$1.invoke~2
+  public java.lang.Object invoke(java.lang.Object);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #_ // class kotlin/coroutines/Continuation
+       5: invokevirtual #_ // Method invoke:(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+       8: areturn
+// endregion
+}
+Compiled from "StateMachineDemo.kt"
+// region Pauser.header
+public final class conc.internals.Pauser {
+  private kotlin.coroutines.Continuation<? super kotlin.Unit> saved;
+
+// endregion
+// region Pauser.<init>
+  public conc.internals.Pauser();
+    Code:
+       0: aload_0
+       1: invokespecial #_ // Method java/lang/Object."<init>":()V
+       4: return
+
+// endregion
+// region Pauser.pause
+  public final java.lang.Object pause(kotlin.coroutines.Continuation<? super kotlin.Unit>);
+    Code:
+       0: aload_1
+       1: astore_2
+       2: new           #_ // class kotlin/coroutines/SafeContinuation
+       5: dup
+       6: aload_2
+       7: invokestatic  #_ // Method kotlin/coroutines/intrinsics/IntrinsicsKt.intercepted:(Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
+      10: invokespecial #_ // Method kotlin/coroutines/SafeContinuation."<init>":(Lkotlin/coroutines/Continuation;)V
+      13: astore_3
+      14: aload_3
+      15: checkcast     #_ // class kotlin/coroutines/Continuation
+      18: astore        4
+      20: iconst_0
+      21: istore        5
+      23: aload_0
+      24: aload         4
+      26: putfield      #_ // Field saved:Lkotlin/coroutines/Continuation;
+      29: nop
+      30: aload_3
+      31: invokevirtual #_ // Method kotlin/coroutines/SafeContinuation.getOrThrow:()Ljava/lang/Object;
+      34: dup
+      35: invokestatic  #_ // Method kotlin/coroutines/intrinsics/IntrinsicsKt.getCOROUTINE_SUSPENDED:()Ljava/lang/Object;
+      38: if_acmpne     45
+      41: aload_1
+      42: invokestatic  #_ // Method kotlin/coroutines/jvm/internal/DebugProbesKt.probeCoroutineSuspended:(Lkotlin/coroutines/Continuation;)V
+      45: dup
+      46: invokestatic  #_ // Method kotlin/coroutines/intrinsics/IntrinsicsKt.getCOROUTINE_SUSPENDED:()Ljava/lang/Object;
+      49: if_acmpne     53
+      52: areturn
+      53: pop
+      54: getstatic     #_ // Field kotlin/Unit.INSTANCE:Lkotlin/Unit;
+      57: areturn
+
+// endregion
+// region Pauser.resumeOnce
+  public final boolean resumeOnce();
+    Code:
+       0: aload_0
+       1: getfield      #_ // Field saved:Lkotlin/coroutines/Continuation;
+       4: dup
+       5: ifnonnull     11
+       8: pop
+       9: iconst_0
+      10: ireturn
+      11: astore_1
+      12: aload_0
+      13: aconst_null
+      14: putfield      #_ // Field saved:Lkotlin/coroutines/Continuation;
+      17: aload_1
+      18: getstatic     #_ // Field kotlin/Result.Companion:Lkotlin/Result$Companion;
+      21: pop
+      22: getstatic     #_ // Field kotlin/Unit.INSTANCE:Lkotlin/Unit;
+      25: invokestatic  #_ // Method kotlin/Result."constructor-impl":(Ljava/lang/Object;)Ljava/lang/Object;
+      28: invokeinterface #_ // InterfaceMethod kotlin/coroutines/Continuation.resumeWith:(Ljava/lang/Object;)V
+      33: iconst_1
+      34: ireturn
+// endregion
+}
