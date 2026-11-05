@@ -3,7 +3,7 @@ package core.foundations.memory
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNotSame
 import kotlin.test.assertSame
 
@@ -39,8 +39,13 @@ class ValuesAndReferencesTest {
     }
 
     @Test
-    fun mutatingAKeyLosesIt() {
-        assertFalse(lostInSet())
+    fun mutatingAKeyChangesItsHash() {
+        // 집합에서 찾을지는 플랫폼 구현마다 다르므로(02-02 §9) 공통 테스트에서는 원인만 확인한다
+        val tag = Tag("코틀린")
+        val before = tag.hashCode()
+        tag.name = "자바"
+        assertNotEquals(before, tag.hashCode())
+        lookUpAfterMutation()   // 어느 플랫폼에서나 예외 없이 끝난다 (결과는 정해져 있지 않다)
     }
 
     @Test
