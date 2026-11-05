@@ -1,0 +1,21 @@
+id: core-smart-cast
+code: V02
+title: null 검사와 스마트 캐스트
+kind: T+M
+learning_goal: >
+  같은 변수의 타입이 실행 흐름에 따라 String?에서 String으로 좁혀지는 지점과,
+  var 프로퍼티·커스텀 getter·람다가 바꾸는 지역 var에서는 좁혀지지 않는 이유를 설명할 수 있어요.
+misconceptions:
+  - "스마트 캐스트는 실행 중에 객체의 타입을 바꾼다"
+  - "null 검사만 하면 어떤 값이든 스마트 캐스트된다"
+  - "!!를 붙이면 문제가 해결된다"
+docs: ["11-04"]
+data: compile
+model: mixed
+model_note: >
+  타입 표는 컴파일러가 각 줄에서 아는 타입을 설명하는 개념 모델이에요. 실패 시나리오의 오류 이름과 메시지는
+  _examples/core/src/compileErrors의 파일을 실제로 컴파일한 결과(_examples/golden/compile-errors.json)예요.
+layers: [language]
+sources: [kotlin-docs:typecasts#smart-casts, repo:compile-error]
+verified_with: { kotlin: "2.0.21" }
+priority: P1

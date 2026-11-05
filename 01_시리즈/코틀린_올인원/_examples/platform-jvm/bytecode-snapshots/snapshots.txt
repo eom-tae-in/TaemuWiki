@@ -1,0 +1,8 @@
+# 바이트코드 스냅숏 목록 — examples/verifier가 읽는다.
+# 형식: 이름 | 클래스(공백으로 구분, 끝의 *는 접두사 일치) | 클래스패스 집합(default: :core·:concurrency, legacy: :platform-jvm)
+# 결과: <Kotlin 버전>/<이름>.txt  (본문은 snippet="examples/platform-jvm/bytecode-snapshots/<버전>/<이름>.txt#클래스.메서드")
+
+closures-indy   | core.functions.ClosuresKt                      | default
+closures-legacy | core.functions.ClosuresKt*                     | legacy
+state-machine   | conc.internals.StateMachineDemoKt* conc.internals.Pauser | default
+smart-casts     | core.nullsafety.SmartCastsKt                   | default

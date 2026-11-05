@@ -1,0 +1,3040 @@
+# 계획 레지스트리 — 앞으로 만들 모든 문서의 목록 (원본)
+# - 문서 파일이 아직 없으면 "계획됨(planned)" 상태로 간주합니다.
+# - 문서 파일이 생기면 그 문서의 front matter가 상태(status)의 원본이 됩니다.
+# - id는 영구 식별자, path는 현재 위치입니다. 경로를 옮기면 meta/redirects.yml에 기록합니다.
+# - phase는 집필 단계(meta/design/05 §3-1), viz는 시각화 코드(viz/plan.yml).
+# 최초 생성: tools/migrate/design-to-plan.mjs (설계 문서 02 기준, 2026-10-23)
+version: 1
+docs:
+  - id: home
+    path: docs/index.md
+    type: guide
+    phase: 0
+    summary: '시작 페이지: 프로젝트 소개, 자가 진단(나는 어떤 경로?), 문서 유형 안내, 표시 읽는 법'
+  - id: roadmap
+    path: docs/roadmaps/index.md
+    type: roadmap
+    phase: 9
+    summary: '경로 선택 가이드: 5개 질문(프로그래밍 경험, 자바 경험, 목표 분야, 학습 깊이, 시간)으로 경로 추천'
+  - id: roadmap.levels
+    path: docs/roadmaps/levels.md
+    type: roadmap
+    phase: 9
+    summary: 회독 레벨(L1/L2/L3)과 문서 유형(개념·심화·가이드·사례·레퍼런스) 설명
+  - id: roadmap.r1-beginner
+    path: docs/roadmaps/r1-beginner.md
+    type: roadmap
+    phase: 2
+    summary: 프로그래밍 입문 경로
+  - id: roadmap.r2-java-to-kotlin
+    path: docs/roadmaps/r2-java-to-kotlin.md
+    type: roadmap
+    phase: 3
+    summary: 자바 개발자 전환 경로
+  - id: roadmap.r3-core-deep
+    path: docs/roadmaps/r3-core-deep.md
+    type: roadmap
+    phase: 4
+    summary: 코틀린 핵심 심화 경로
+  - id: roadmap.r4-coroutines
+    path: docs/roadmaps/r4-coroutines.md
+    type: roadmap
+    phase: 3
+    summary: 코루틴·동시성 집중 경로
+  - id: roadmap.r5-jvm-backend
+    path: docs/roadmaps/r5-jvm-backend.md
+    type: roadmap
+    phase: 6
+    summary: JVM 백엔드 경로
+  - id: roadmap.r6-android-compose
+    path: docs/roadmaps/r6-android-compose.md
+    type: roadmap
+    phase: 6
+    summary: 안드로이드·Compose 경로
+  - id: roadmap.r7-multiplatform
+    path: docs/roadmaps/r7-multiplatform.md
+    type: roadmap
+    phase: 7
+    summary: 멀티플랫폼 경로
+  - id: roadmap.r8-library-compiler
+    path: docs/roadmaps/r8-library-compiler.md
+    type: roadmap
+    phase: 8
+    summary: 라이브러리·컴파일러 심화 경로
+  - id: found.computer
+    path: docs/10-foundations/01-how-computers-run-programs/index.md
+    type: chapter
+    phase: 2
+    summary: 장 개요
+  - id: found.computer.cpu-memory-storage
+    path: docs/10-foundations/01-how-computers-run-programs/10-cpu-memory-storage.md
+    type: concept
+    phase: 2
+    summary: CPU·메모리·저장장치의 역할, 명령어 실행, 주소 개념
+  - id: found.computer.bits-bytes-numbers
+    path: docs/10-foundations/01-how-computers-run-programs/20-bits-bytes-numbers.md
+    type: concept
+    phase: 2
+    summary: 2진수, 정수 표현(2의 보수), 오버플로, 부동소수점(IEEE 754)과 오차 → `30-core/02-types/50`으로 연결
+  - id: found.computer.text-and-encoding
+    path: docs/10-foundations/01-how-computers-run-programs/30-text-and-encoding.md
+    type: concept
+    phase: 2
+    summary: 문자·유니코드·코드 포인트·코드 유닛, UTF-8/UTF-16 → `Char`/`String` 이해의 기반
+  - id: found.computer.source-to-execution
+    path: docs/10-foundations/01-how-computers-run-programs/40-source-to-execution.md
+    type: concept
+    phase: 2
+    summary: 소스 코드, 컴파일러, 인터프리터, 가상 머신, 바이트코드, 네이티브 코드, JIT vs AOT
+    canonical: true
+  - id: found.memory
+    path: docs/10-foundations/02-memory-and-values/index.md
+    type: chapter
+    phase: 2
+    summary: 장 개요
+  - id: found.memory.variables-and-memory
+    path: docs/10-foundations/02-memory-and-values/10-variables-and-memory.md
+    type: concept
+    phase: 2
+    summary: 이름과 저장 공간, 호출 스택과 힙(개념 모델이며 플랫폼 구현과 구분)
+    viz:
+      - V01
+  - id: found.memory.values-vs-references
+    path: docs/10-foundations/02-memory-and-values/20-values-vs-references.md
+    type: practice
+    phase: 2
+    summary: 값과 참조, 별칭(aliasing), 가변/불변, 동일성 vs 동등성
+    canonical: true
+    viz:
+      - V01
+  - id: found.memory.object-lifetime-gc
+    path: docs/10-foundations/02-memory-and-values/30-object-lifetime-gc.md
+    type: concept
+    phase: 2
+    summary: 객체 수명, 도달 가능성, 가비지 컬렉션 개념, 메모리 누수의 정의
+    canonical: true
+    viz:
+      - V33
+  - id: found.programming
+    path: docs/10-foundations/03-programming-concepts/index.md
+    type: chapter
+    phase: 2
+    summary: 장 개요
+  - id: found.programming.expressions-statements
+    path: docs/10-foundations/03-programming-concepts/10-expressions-statements.md
+    type: concept
+    phase: 2
+    summary: 식과 문, 평가 순서, 부수 효과
+  - id: found.programming.types-basics
+    path: docs/10-foundations/03-programming-concepts/20-types-basics.md
+    type: concept
+    phase: 2
+    summary: 타입이란, 정적/동적 타입, 타입 검사 시점, 서브타입 개념
+    canonical: true
+  - id: found.programming.functions-and-scope
+    path: docs/10-foundations/03-programming-concepts/30-functions-and-scope.md
+    type: concept
+    phase: 2
+    summary: 함수, 매개변수, 호출 스택, 스코프, 재귀
+  - id: found.programming.data-structures
+    path: docs/10-foundations/03-programming-concepts/40-data-structures.md
+    type: concept
+    phase: 2
+    summary: 배열, 연결 리스트, 해시 테이블, 트리, 시간 복잡도(Big-O) 기초
+  - id: found.programming.paradigms
+    path: docs/10-foundations/03-programming-concepts/50-paradigms.md
+    type: concept
+    phase: 2
+    summary: 절차적·객체지향·함수형 개요, 상태와 불변성
+  - id: found.programming.state-machines
+    path: docs/10-foundations/03-programming-concepts/60-state-machines.md
+    type: concept
+    phase: 2
+    summary: 상태 머신 개념 (코루틴 내부·UI 상태의 선수 지식)
+    canonical: true
+  - id: found.programming.errors-basics
+    path: docs/10-foundations/03-programming-concepts/70-errors-basics.md
+    type: concept
+    phase: 2
+    summary: 컴파일 오류·런타임 오류·논리 오류, 예외 개념, 방어적 프로그래밍
+  - id: found.concurrency
+    path: docs/10-foundations/04-concurrency-foundations/index.md
+    type: chapter
+    phase: 3
+    summary: 장 개요
+  - id: found.concurrency.process-and-thread
+    path: docs/10-foundations/04-concurrency-foundations/10-process-and-thread.md
+    type: concept
+    phase: 3
+    summary: 프로세스, 스레드, 컨텍스트 스위칭, 스레드 생성 비용
+    canonical: true
+    viz:
+      - V15
+  - id: found.concurrency.concurrency-vs-parallelism
+    path: docs/10-foundations/04-concurrency-foundations/20-concurrency-vs-parallelism.md
+    type: practice
+    phase: 3
+    summary: 동시성과 병렬성, 멀티코어
+    canonical: true
+  - id: found.concurrency.blocking-nonblocking-sync-async
+    path: docs/10-foundations/04-concurrency-foundations/30-blocking-nonblocking-sync-async.md
+    type: concept
+    phase: 3
+    summary: 블로킹/논블로킹, 동기/비동기의 조합, I/O 바운드 vs CPU 바운드
+    canonical: true
+  - id: found.concurrency.callbacks-futures-event-loop
+    path: docs/10-foundations/04-concurrency-foundations/40-callbacks-futures-event-loop.md
+    type: concept
+    phase: 3
+    summary: 콜백, 퓨처/프로미스, 이벤트 루프(JS 실행 모델의 기초)
+    canonical: true
+  - id: found.concurrency.shared-state-and-races
+    path: docs/10-foundations/04-concurrency-foundations/50-shared-state-and-races.md
+    type: concept
+    phase: 3
+    summary: 공유 가변 상태, 경쟁 조건, 원자성, 가시성, 임계 구역, 락, 교착 상태
+    canonical: true
+    viz:
+      - V27
+  - id: found.concurrency.thread-pools-and-scheduling
+    path: docs/10-foundations/04-concurrency-foundations/60-thread-pools-and-scheduling.md
+    type: concept
+    phase: 3
+    summary: 스레드 풀, 작업 큐, 스케줄링 (Dispatcher의 선수 지식)
+  - id: found.concurrency.cooperative-vs-preemptive
+    path: docs/10-foundations/04-concurrency-foundations/70-cooperative-vs-preemptive.md
+    type: practice
+    phase: 3
+    summary: 선점형 vs 협력형 멀티태스킹 (취소·중단의 선수 지식)
+  - id: found.tools
+    path: docs/10-foundations/05-tools-foundations/index.md
+    type: chapter
+    phase: 2
+    summary: 장 개요
+  - id: found.tools.terminal-and-files
+    path: docs/10-foundations/05-tools-foundations/10-terminal-and-files.md
+    type: concept
+    phase: 2
+    summary: 터미널, 경로, 환경 변수
+  - id: found.tools.git-basics
+    path: docs/10-foundations/05-tools-foundations/20-git-basics.md
+    type: concept
+    phase: 2
+    summary: 예제 저장소를 쓰기 위한 최소 Git
+  - id: found.tools.build-and-dependencies
+    path: docs/10-foundations/05-tools-foundations/30-build-and-dependencies.md
+    type: concept
+    phase: 2
+    summary: 빌드, 라이브러리, 의존성, 저장소(Maven Central), 시맨틱 버전
+    canonical: true
+  - id: found.tools.reading-errors-and-docs
+    path: docs/10-foundations/05-tools-foundations/40-reading-errors-and-docs.md
+    type: concept
+    phase: 2
+    summary: 컴파일 오류·스택 트레이스 읽기, API 문서 읽는 법
+  - id: found.web
+    path: docs/10-foundations/06-network-and-web-basics/index.md
+    type: chapter
+    phase: 5
+    summary: 장 개요
+  - id: found.web.http-basics
+    path: docs/10-foundations/06-network-and-web-basics/10-http-basics.md
+    type: concept
+    phase: 5
+    summary: 요청/응답, 메서드, 상태 코드, 헤더
+  - id: found.web.data-formats
+    path: docs/10-foundations/06-network-and-web-basics/20-data-formats.md
+    type: concept
+    phase: 5
+    summary: JSON 등 데이터 형식 (직렬화 장의 선수 지식)
+  - id: found.web.client-server-model
+    path: docs/10-foundations/06-network-and-web-basics/30-client-server-model.md
+    type: concept
+    phase: 5
+    summary: 클라이언트·서버·API
+  - id: found.web.browser-runtime
+    path: docs/10-foundations/06-network-and-web-basics/40-browser-runtime.md
+    type: concept
+    phase: 5
+    summary: 브라우저, DOM, JS 엔진 (Kotlin/JS·Wasm 선수 지식)
+  - id: intro.kotlin
+    path: docs/20-intro/01-what-is-kotlin/index.md
+    type: chapter
+    phase: 2
+    summary: 장 개요
+  - id: intro.kotlin.kotlin-at-a-glance
+    path: docs/20-intro/01-what-is-kotlin/10-kotlin-at-a-glance.md
+    type: concept
+    phase: 2
+    summary: 코틀린은 어떤 언어인가, 어디에 쓰이는가(서버·안드로이드·멀티플랫폼·데이터 등), 첫 코드
+  - id: intro.kotlin.history
+    path: docs/20-intro/01-what-is-kotlin/20-history.md
+    type: concept
+    phase: 2
+    summary: 탄생 배경(JetBrains, 자바 생태계의 한계), 주요 연표(공개·1.0·안드로이드 공식 지원·Kotlin-first·K2·현재) (상태)
+    status_sensitive: true
+  - id: intro.kotlin.design-philosophy
+    path: docs/20-intro/01-what-is-kotlin/30-design-philosophy.md
+    type: practice
+    phase: 2
+    summary: 실용성, 간결성, 안전성, 자바 상호운용성, 도구 지원; 의도적으로 넣지 않은 것(검사 예외, 암시적 숫자 변환, `static`)과 그 이유
+    canonical: true
+  - id: intro.kotlin.how-kotlin-evolves
+    path: docs/20-intro/01-what-is-kotlin/40-how-kotlin-evolves.md
+    type: concept
+    phase: 2
+    summary: KEEP, Kotlin Foundation, 언어 진화 원칙, 사용 중단(deprecation) 주기, 릴리스 종류(언어·툴링·버그픽스) (상태)
+    canonical: true
+    status_sensitive: true
+  - id: intro.kotlin.stability-and-opt-in
+    path: docs/20-intro/01-what-is-kotlin/50-stability-and-opt-in.md
+    type: concept
+    phase: 2
+    summary: 안정성 단계(Experimental/Alpha/Beta/Stable), `@RequiresOptIn`/`@OptIn`, `-language-version`; 이 프로젝트의 라벨 체계 소개 (상태)
+    canonical: true
+    status_sensitive: true
+  - id: intro.kotlin.platforms-overview
+    path: docs/20-intro/01-what-is-kotlin/60-platforms-overview.md
+    type: concept
+    phase: 2
+    summary: JVM·JS·Wasm·Native·Multiplatform 개요, "언어 보장 / 플랫폼 동작 / 구현 세부" 3층 구분 원칙
+    canonical: true
+    viz:
+      - V28
+  - id: intro.env
+    path: docs/20-intro/02-dev-environment/index.md
+    type: chapter
+    phase: 2
+    summary: 장 개요
+  - id: intro.env.playground-first
+    path: docs/20-intro/02-dev-environment/10-playground-first.md
+    type: concept
+    phase: 2
+    summary: 설치 없이 Kotlin Playground로 시작하기
+  - id: intro.env.jdk-and-ide
+    path: docs/20-intro/02-dev-environment/20-jdk-and-ide.md
+    type: concept
+    phase: 2
+    summary: JDK가 왜 필요한가, IntelliJ IDEA(K2 모드), Android Studio, VS Code 지원 현황 (상태)
+    status_sensitive: true
+  - id: intro.env.first-project
+    path: docs/20-intro/02-dev-environment/30-first-project.md
+    type: concept
+    phase: 2
+    summary: Gradle 기반 첫 프로젝트 생성·실행, 생성된 파일 읽기
+  - id: intro.env.command-line
+    path: docs/20-intro/02-dev-environment/40-command-line.md
+    type: concept
+    phase: 2
+    summary: >-
+      `kotlinc`, 실행 가능한 JAR 만들기, 컴파일과 실행 분리해서 보기 (상태: 2.4.20에서 실행 명령 `kotlinr`가 도입됨 — Kotlin Toolchain의 `kotlin` CLI와 이름이 겹치기 때문. 기존 `kotlin` 명령의 향후 처리는 집필 시
+      확인)
+    status_sensitive: true
+  - id: intro.env.scripts-and-repl
+    path: docs/20-intro/02-dev-environment/50-scripts-and-repl.md
+    type: concept
+    phase: 2
+    summary: '`.main.kts` 스크립트(스크립팅 문법은 Alpha), 대화형 실행 환경의 현황(Kotlin Notebook은 IntelliJ IDEA 2026.2부터 번들·지원 종료) (상태)'
+    status_sensitive: true
+  - id: intro.env.using-this-project
+    path: docs/20-intro/02-dev-environment/60-using-this-project.md
+    type: concept
+    phase: 2
+    summary: 예제 저장소 실행·테스트, 실습 푸는 법, 시각화 조작법
+  - id: intro.env.reading-official-docs
+    path: docs/20-intro/02-dev-environment/70-reading-official-docs.md
+    type: concept
+    phase: 2
+    summary: 공식 문서·API 레퍼런스·언어 명세·KEEP 찾고 읽는 법
+  - id: core.basics
+    path: docs/30-core/01-basics/index.md
+    type: chapter
+    phase: 2
+    summary: 장 개요
+  - id: core.basics.program-structure
+    path: docs/30-core/01-basics/10-program-structure.md
+    type: concept
+    phase: 2
+    summary: '`main`, 패키지와 import, 최상위 선언, 주석·KDoc 기초, 세미콜론'
+  - id: core.basics.val-var
+    path: docs/30-core/01-basics/20-val-var.md
+    type: concept
+    phase: 2
+    summary: '`val`/`var`, "불변 참조 ≠ 불변 객체", 초기화 규칙'
+    viz:
+      - V01
+  - id: core.basics.basic-types
+    path: docs/30-core/01-basics/30-basic-types.md
+    type: concept
+    phase: 2
+    summary: 정수·실수·`Boolean`·`Char`, 리터럴, 명시적 변환, unsigned 입문
+  - id: core.basics.strings
+    path: docs/30-core/01-basics/40-strings.md
+    type: concept
+    phase: 2
+    summary: 문자열 불변성, 템플릿, raw string, `trimIndent`, 다중 달러 보간(2.2.0 안정)
+  - id: core.basics.operators
+    path: docs/30-core/01-basics/50-operators.md
+    type: concept
+    phase: 2
+    summary: 산술·비교·논리·비트 연산(중위 함수), 우선순위, `==` vs `===` 입문
+  - id: core.basics.if-when
+    path: docs/30-core/01-basics/60-if-when.md
+    type: concept
+    phase: 2
+    summary: '`if`/`when`은 식(expression), `when`의 주제·범위·타입 검사, 가드 조건(2.2.0 안정), 완전성 검사와 데이터 흐름 기반 완전성(2.3.0 안정)'
+  - id: core.basics.loops-ranges
+    path: docs/30-core/01-basics/70-loops-ranges.md
+    type: concept
+    phase: 2
+    summary: '`for`/`while`, 범위(`..`, `..<`, `downTo`, `step`), 진행(progression)'
+  - id: core.basics.jumps-labels
+    path: docs/30-core/01-basics/80-jumps-labels.md
+    type: concept
+    phase: 2
+    summary: '`break`/`continue`/`return`, 라벨, 인라인 람다 안의 비지역 `break`/`continue`(2.2.0 안정; 자세한 의미는 `09-inline/30`)'
+  - id: core.basics.review
+    path: docs/30-core/01-basics/99-review.md
+    type: review
+    phase: 2
+  - id: core.types
+    path: docs/30-core/02-types/index.md
+    type: chapter
+    phase: 2
+    summary: 장 개요
+  - id: core.types.what-types-do
+    path: docs/30-core/02-types/10-what-types-do.md
+    type: concept
+    phase: 2
+    summary: 타입이 해결하는 문제, 정적 타입 검사, 코틀린 타입 시스템 지도
+  - id: core.types.type-hierarchy
+    path: docs/30-core/02-types/20-type-hierarchy.md
+    type: concept
+    phase: 2
+    summary: '`Any`, `Unit`, `Nothing`, nullable 포함 타입 격자, 서브타입 ≠ 서브클래스'
+    canonical: true
+    viz:
+      - V11
+  - id: core.types.type-inference
+    path: docs/30-core/02-types/30-type-inference.md
+    type: concept
+    phase: 2
+    summary: 지역·반환·제네릭·빌더 추론, 추론의 한계, 공개 API에서 명시해야 하는 이유
+    canonical: true
+  - id: core.types.type-checks-and-casts
+    path: docs/30-core/02-types/40-type-checks-and-casts.md
+    type: concept
+    phase: 2
+    summary: '`is`/`as`/`as?`, 스마트 캐스트 입문(대표는 `03-null-safety/40`), 안전하지 않은 캐스트'
+  - id: core.types.numbers-in-depth
+    path: docs/30-core/02-types/50-numbers-in-depth.md
+    type: concept
+    phase: 2
+    summary: 크기·범위, 변환 규칙, 오버플로, 부동소수점 비교, unsigned, 플랫폼별 숫자 표현 차이(JS의 `Long` 등) (상태)
+    status_sensitive: true
+  - id: core.types.equality
+    path: docs/30-core/02-types/60-equality.md
+    type: concept
+    phase: 2
+    summary: 구조적/참조 동등성, `equals`/`hashCode` 계약, 부동소수 동등성 규칙, 박싱과 `===`의 함정
+    canonical: true
+    viz:
+      - V03
+  - id: core.types.type-aliases
+    path: docs/30-core/02-types/70-type-aliases.md
+    type: concept
+    phase: 2
+    summary: '`typealias`, 중첩 타입 별칭(2.3.0 안정; 지역 타입 별칭은 실험적), value class와의 비교'
+  - id: core.types.deep-type-system-spec
+    path: docs/30-core/02-types/90-deep-type-system-spec.md
+    type: deep-dive
+    phase: 4
+    summary: '[L3] 명세 관점: flexible type, intersection type, definitely non-nullable(`T & Any`), 정수 리터럴 타입'
+    level: L3
+  - id: core.types.review
+    path: docs/30-core/02-types/99-review.md
+    type: review
+    phase: 2
+  - id: core.null-safety
+    path: docs/30-core/03-null-safety/index.md
+    type: chapter
+    phase: 2
+    summary: 장 개요
+  - id: core.null-safety.the-billion-dollar-mistake
+    path: docs/30-core/03-null-safety/10-the-billion-dollar-mistake.md
+    type: concept
+    phase: 2
+    summary: NPE 문제, nullable/non-null 타입을 도입한 이유
+  - id: core.null-safety.nullable-types
+    path: docs/30-core/03-null-safety/20-nullable-types.md
+    type: concept
+    phase: 2
+    summary: '`T?`, `T`와 `T?`의 서브타입 관계, null 검사'
+  - id: core.null-safety.safe-call-elvis-notnull
+    path: docs/30-core/03-null-safety/30-safe-call-elvis-notnull.md
+    type: concept
+    phase: 2
+    summary: '`?.`, `?:`, `!!`, 체인과 조합'
+  - id: core.null-safety.smart-casts
+    path: docs/30-core/03-null-safety/40-smart-casts.md
+    type: concept
+    phase: 1
+    summary: 흐름 기반 타입 좁히기, 안정성 조건(`val`/`var`, `open`, 커스텀 getter, 다른 모듈, 캡처된 `var`), K2에서의 개선
+    canonical: true
+    viz:
+      - V02
+  - id: core.null-safety.late-initialization
+    path: docs/30-core/03-null-safety/50-late-initialization.md
+    type: concept
+    phase: 2
+    summary: '`lateinit`, `lazy`(대표는 `06-conventions-and-delegation/80`), 지연 초기화 판단'
+  - id: core.null-safety.nullability-and-generics
+    path: docs/30-core/03-null-safety/60-nullability-and-generics.md
+    type: concept
+    phase: 2
+    summary: 타입 매개변수와 nullability, `T & Any`, 컬렉션의 null
+  - id: core.null-safety.platform-types-preview
+    path: docs/30-core/03-null-safety/70-platform-types-preview.md
+    type: concept
+    phase: 2
+    summary: 플랫폼 타입 요약 (대표 설명은 `60-platforms/02-jvm/40`)
+  - id: core.null-safety.null-design-decisions
+    path: docs/30-core/03-null-safety/80-null-design-decisions.md
+    type: practice
+    phase: 2
+    summary: 'null vs 빈 값 vs 예외 vs sealed 결과: 판단 기준, `!!` 남용 안티패턴'
+  - id: core.null-safety.deep-null-checks-compiled
+    path: docs/30-core/03-null-safety/90-deep-null-checks-compiled.md
+    type: deep-dive
+    phase: 4
+    summary: '[L3][JVM] 매개변수 null 검사 생성 코드, 비용, 관련 컴파일러 옵션'
+    platforms:
+      - jvm
+    level: L3
+  - id: core.null-safety.review
+    path: docs/30-core/03-null-safety/99-review.md
+    type: review
+    phase: 2
+  - id: core.functions
+    path: docs/30-core/04-functions/index.md
+    type: chapter
+    phase: 2
+    summary: 장 개요
+  - id: core.functions.function-basics
+    path: docs/30-core/04-functions/10-function-basics.md
+    type: concept
+    phase: 2
+    summary: 선언, 반환 타입, 단일 식 함수, `Unit`
+  - id: core.functions.parameters
+    path: docs/30-core/04-functions/20-parameters.md
+    type: concept
+    phase: 2
+    summary: 기본값, 이름 있는 인자, `vararg`와 spread, 오버로딩과의 선택
+  - id: core.functions.local-infix-tailrec
+    path: docs/30-core/04-functions/30-local-infix-tailrec.md
+    type: concept
+    phase: 2
+    summary: 지역 함수, `infix`, `tailrec` (연산자 함수는 `06-conventions-and-delegation/40`)
+  - id: core.functions.function-types
+    path: docs/30-core/04-functions/40-function-types.md
+    type: concept
+    phase: 2
+    summary: 함수 타입, nullable 함수 타입, 함수 타입의 값
+    canonical: true
+  - id: core.functions.lambdas
+    path: docs/30-core/04-functions/50-lambdas.md
+    type: concept
+    phase: 2
+    summary: 람다 문법, `it`, 후행 람다, 익명 함수, 라벨 return
+    canonical: true
+  - id: core.functions.closures
+    path: docs/30-core/04-functions/60-closures.md
+    type: concept
+    phase: 1
+    summary: 외부 변수 캡처, `var` 캡처 시 공유 의미, 수명과 누수
+    canonical: true
+    viz:
+      - V04
+  - id: core.functions.function-references
+    path: docs/30-core/04-functions/70-function-references.md
+    type: concept
+    phase: 2
+    summary: '`::함수`, 바운드 참조, 생성자·프로퍼티 참조'
+  - id: core.functions.higher-order-functions
+    path: docs/30-core/04-functions/75-higher-order-functions.md
+    type: concept
+    phase: 2
+    summary: 함수를 받고 돌려주기, 합성, 호출 시점 이해
+    canonical: true
+    viz:
+      - V05
+  - id: core.functions.sam-and-fun-interfaces
+    path: docs/30-core/04-functions/80-sam-and-fun-interfaces.md
+    type: concept
+    phase: 2
+    summary: '`fun interface`, SAM 변환(자바 인터페이스 포함), 함수 타입과의 선택'
+  - id: core.functions.deep-lambda-compilation
+    path: docs/30-core/04-functions/90-deep-lambda-compilation.md
+    type: deep-dive
+    phase: 1
+    summary: '[L3] JVM: 람다 컴파일 방식(invokedynamic 등), `var` 캡처의 Ref 래퍼, 비캡처 람다 재사용; JS·Native는 개요만 (상태)'
+    viz:
+      - V04
+    status_sensitive: true
+    level: L3
+  - id: core.functions.review
+    path: docs/30-core/04-functions/99-review.md
+    type: review
+    phase: 2
+  - id: core.classes
+    path: docs/30-core/05-classes-and-objects/index.md
+    type: chapter
+    phase: 2
+    summary: 장 개요
+  - id: core.classes.classes-and-constructors
+    path: docs/30-core/05-classes-and-objects/10-classes-and-constructors.md
+    type: concept
+    phase: 2
+    summary: 클래스, 주/부 생성자, `init`, 생성자 프로퍼티
+  - id: core.classes.initialization-order
+    path: docs/30-core/05-classes-and-objects/20-initialization-order.md
+    type: concept
+    phase: 2
+    summary: 초기화 순서, 생성자에서 `this` 누수, 생성자 안 `open` 멤버 호출 위험
+    viz:
+      - V08
+  - id: core.classes.visibility-and-modules
+    path: docs/30-core/05-classes-and-objects/30-visibility-and-modules.md
+    type: concept
+    phase: 2
+    summary: '`public`/`internal`/`protected`/`private`, "모듈"의 정의'
+    canonical: true
+  - id: core.classes.inheritance
+    path: docs/30-core/05-classes-and-objects/40-inheritance.md
+    type: concept
+    phase: 2
+    summary: 기본 `final`의 이유, `open`/`override`, 추상 클래스, 다중 상속 충돌 해결
+  - id: core.classes.interfaces
+    path: docs/30-core/05-classes-and-objects/50-interfaces.md
+    type: concept
+    phase: 2
+    summary: 기본 구현, 인터페이스 프로퍼티, 상태를 못 갖는 이유
+  - id: core.classes.data-classes
+    path: docs/30-core/05-classes-and-objects/60-data-classes.md
+    type: concept
+    phase: 2
+    summary: 생성 멤버, `copy`, `componentN`(구조 분해는 `06/50`), 설계 주의(가변 프로퍼티, 불변식과 `copy` 가시성 — 2.0.20부터 이행 시작) (상태)
+    status_sensitive: true
+  - id: core.classes.enums
+    path: docs/30-core/05-classes-and-objects/70-enums.md
+    type: concept
+    phase: 2
+    summary: '`enum class`, `entries`, `when` 완전성, enum vs sealed'
+  - id: core.classes.sealed-hierarchies
+    path: docs/30-core/05-classes-and-objects/72-sealed-hierarchies.md
+    type: concept
+    phase: 2
+    summary: sealed class/interface, 완전한 `when`, 닫힌 계층 설계
+    canonical: true
+    viz:
+      - V40
+  - id: core.classes.objects
+    path: docs/30-core/05-classes-and-objects/74-objects.md
+    type: concept
+    phase: 2
+    summary: '`object` 선언(싱글턴), `companion object`, 객체 식, `data object`'
+    canonical: true
+  - id: core.classes.nested-inner-classes
+    path: docs/30-core/05-classes-and-objects/76-nested-inner-classes.md
+    type: concept
+    phase: 2
+    summary: 중첩 vs `inner`, 외부 참조와 누수
+  - id: core.classes.value-classes
+    path: docs/30-core/05-classes-and-objects/78-value-classes.md
+    type: concept
+    phase: 2
+    summary: 단일 필드 value class(1.5.0 안정), 박싱이 일어나는 경우, 이름 맹글링, 타입 안전 래퍼; 다중 필드 value class와 표기 이행 계획은 `15-language-previews/30`으로 (상태, 플랫폼 차이)
+    status_sensitive: true
+  - id: core.classes.deep-classes-compiled
+    path: docs/30-core/05-classes-and-objects/90-deep-classes-compiled.md
+    type: deep-dive
+    phase: 4
+    summary: '[L3][JVM] data class 생성 메서드, `companion` → static, `object`의 INSTANCE, 기본 인자 `$default`, `internal` 맹글링'
+    platforms:
+      - jvm
+    level: L3
+  - id: core.classes.review
+    path: docs/30-core/05-classes-and-objects/99-review.md
+    type: review
+    phase: 2
+  - id: core.delegation
+    path: docs/30-core/06-conventions-and-delegation/index.md
+    type: chapter
+    phase: 2
+    summary: 장 개요
+  - id: core.delegation.properties
+    path: docs/30-core/06-conventions-and-delegation/10-properties.md
+    type: concept
+    phase: 2
+    summary: 프로퍼티 = 접근자(+backing field), `field`, 커스텀 getter/setter, 계산 프로퍼티 vs 함수
+    canonical: true
+  - id: core.delegation.const-and-top-level
+    path: docs/30-core/06-conventions-and-delegation/20-const-and-top-level.md
+    type: concept
+    phase: 2
+    summary: '`const val`, 최상위 프로퍼티, 컴파일 타임 상수'
+  - id: core.delegation.explicit-backing-fields
+    path: docs/30-core/06-conventions-and-delegation/30-explicit-backing-fields.md
+    type: concept
+    phase: 2
+    summary: '명시적 backing field(2.3.0 실험적 → 2.4.0 안정): 공개 타입과 내부 타입을 분리하는 문제(예: 읽기 전용으로 노출되는 가변 상태)를 어떻게 푸는가'
+  - id: core.delegation.operator-conventions
+    path: docs/30-core/06-conventions-and-delegation/40-operator-conventions.md
+    type: concept
+    phase: 2
+    summary: 연산자 오버로딩 규약 전체 표(`plus`, `get`/`set`, `invoke`, `contains`, `rangeTo`, `compareTo`, `iterator`, `componentN`, `getValue`/`setValue`, `provideDelegate` 등)
+    canonical: true
+  - id: core.delegation.destructuring
+    path: docs/30-core/06-conventions-and-delegation/50-destructuring.md
+    type: concept
+    phase: 2
+    summary: 위치 기반 구조 분해(`componentN`), 람다 매개변수 구조 분해 (이름 기반 구조 분해는 실험 기능이므로 `15-language-previews/40`)
+    canonical: true
+  - id: core.delegation.class-delegation
+    path: docs/30-core/06-conventions-and-delegation/60-class-delegation.md
+    type: concept
+    phase: 2
+    summary: '`by`를 통한 인터페이스 위임, 데코레이터, 상속 대신 합성'
+    canonical: true
+  - id: core.delegation.delegated-properties
+    path: docs/30-core/06-conventions-and-delegation/70-delegated-properties.md
+    type: concept
+    phase: 2
+    summary: 프로퍼티 위임 문법, `getValue`/`setValue` 규약, `ReadOnlyProperty`/`ReadWriteProperty`
+    canonical: true
+    viz:
+      - V09
+  - id: core.delegation.standard-delegates
+    path: docs/30-core/06-conventions-and-delegation/80-standard-delegates.md
+    type: concept
+    phase: 2
+    summary: '`lazy`(동기화 모드), `observable`, `vetoable`, `notNull`, 맵 위임, 다른 프로퍼티로 위임'
+    canonical: true
+  - id: core.delegation.provide-delegate
+    path: docs/30-core/06-conventions-and-delegation/85-provide-delegate.md
+    type: concept
+    phase: 2
+    summary: '`provideDelegate`, 위임 생성 시점 제어'
+  - id: core.delegation.deep-delegation-compiled
+    path: docs/30-core/06-conventions-and-delegation/90-deep-delegation-compiled.md
+    type: deep-dive
+    phase: 4
+    summary: '[L3][JVM] `$delegate` 필드, `KProperty` 메타데이터, `lazy`의 동기화 구현'
+    platforms:
+      - jvm
+    level: L3
+  - id: core.delegation.review
+    path: docs/30-core/06-conventions-and-delegation/99-review.md
+    type: review
+    phase: 2
+  - id: core.generics
+    path: docs/30-core/07-generics/index.md
+    type: chapter
+    phase: 2
+    summary: 장 개요
+  - id: core.generics.why-generics
+    path: docs/30-core/07-generics/10-why-generics.md
+    type: concept
+    phase: 2
+    summary: 타입 안전한 재사용이라는 문제
+  - id: core.generics.generic-classes-functions
+    path: docs/30-core/07-generics/20-generic-classes-functions.md
+    type: concept
+    phase: 2
+    summary: 타입 매개변수, 추론, 상한 제약과 `where`, 언더스코어 타입 인자
+  - id: core.generics.variance
+    path: docs/30-core/07-generics/30-variance.md
+    type: concept
+    phase: 2
+    summary: 공변·반공변·무공변 직관, 생산자/소비자, 선언 지점 변성(`out`/`in`)
+    canonical: true
+    viz:
+      - V10
+  - id: core.generics.use-site-variance-star
+    path: docs/30-core/07-generics/40-use-site-variance-star.md
+    type: concept
+    phase: 2
+    summary: 사용 지점 변성, 스타 프로젝션, 자바 와일드카드 대응
+  - id: core.generics.type-erasure
+    path: docs/30-core/07-generics/50-type-erasure.md
+    type: concept
+    phase: 2
+    summary: '런타임 타입 정보 소거: JVM 기준 설명 + JS·Native·Wasm의 차이를 별도 표기'
+    canonical: true
+  - id: core.generics.reified
+    path: docs/30-core/07-generics/60-reified.md
+    type: concept
+    phase: 2
+    summary: '`inline` + `reified`, 쓰임새, 제약'
+    canonical: true
+  - id: core.generics.generics-design
+    path: docs/30-core/07-generics/70-generics-design.md
+    type: practice
+    phase: 2
+    summary: 'API 설계 관점: 변성 선택, 제약 vs 오버로드, 흔한 컴파일 오류 해석'
+  - id: core.generics.deep-variance-and-erasure
+    path: docs/30-core/07-generics/90-deep-variance-and-erasure.md
+    type: deep-dive
+    phase: 4
+    summary: '[L3] 명세의 서브타이핑 규칙, JVM 시그니처의 와일드카드 생성(`@JvmSuppressWildcards`), 브리지 메서드'
+    level: L3
+  - id: core.generics.review
+    path: docs/30-core/07-generics/99-review.md
+    type: review
+    phase: 2
+  - id: core.extensions
+    path: docs/30-core/08-extensions-and-receivers/index.md
+    type: chapter
+    phase: 2
+    summary: 장 개요
+  - id: core.extensions.extension-functions
+    path: docs/30-core/08-extensions-and-receivers/10-extension-functions.md
+    type: concept
+    phase: 2
+    summary: 유틸 클래스 문제, 선언, 정적 해석(가상 디스패치 아님), 멤버 우선 규칙
+    canonical: true
+    viz:
+      - V07
+  - id: core.extensions.extension-properties
+    path: docs/30-core/08-extensions-and-receivers/20-extension-properties.md
+    type: concept
+    phase: 2
+    summary: backing field가 없는 이유, 쓰임새
+  - id: core.extensions.receivers
+    path: docs/30-core/08-extensions-and-receivers/30-receivers.md
+    type: concept
+    phase: 2
+    summary: 디스패치 수신 객체 vs 확장 수신 객체, 암시적 수신 객체, `this` 해석 규칙
+    canonical: true
+  - id: core.extensions.nullable-and-generic-receivers
+    path: docs/30-core/08-extensions-and-receivers/40-nullable-and-generic-receivers.md
+    type: concept
+    phase: 2
+    summary: nullable 수신 객체, 제네릭 확장, companion 확장
+  - id: core.extensions.lambdas-with-receiver
+    path: docs/30-core/08-extensions-and-receivers/50-lambdas-with-receiver.md
+    type: concept
+    phase: 2
+    summary: 수신 객체 지정 람다와 함수 타입 (DSL의 핵심 선수 지식)
+    canonical: true
+  - id: core.extensions.scope-functions
+    path: docs/30-core/08-extensions-and-receivers/60-scope-functions.md
+    type: concept
+    phase: 2
+    summary: '`let`/`run`/`with`/`apply`/`also`/`takeIf`/`takeUnless` 선택 기준 표, 남용 안티패턴'
+    canonical: true
+  - id: core.extensions.context-parameters
+    path: docs/30-core/08-extensions-and-receivers/70-context-parameters.md
+    type: concept
+    phase: 2
+    summary: 컨텍스트 매개변수(2.2.0 미리보기 → 2.4.0 안정; 명시적 컨텍스트 인자·호출 가능 참조는 제외), 해결하는 문제(암묵적으로 전달되는 의존성), 확장 수신 객체와의 차이 (상태)
+    canonical: true
+    status_sensitive: true
+  - id: core.extensions.context-receivers-history
+    path: docs/30-core/08-extensions-and-receivers/72-context-receivers-history.md
+    type: concept
+    phase: 2
+    summary: context receivers가 실험 후 폐기된 경위(2.3.20부터 미지원)와 기존 코드 이행 방법 — 역사 상자 형식
+  - id: core.extensions.extensions-api-design
+    path: docs/30-core/08-extensions-and-receivers/80-extensions-api-design.md
+    type: practice
+    phase: 2
+    summary: 확장 vs 멤버, 발견성, import 범위
+  - id: core.extensions.deep-extensions-compiled
+    path: docs/30-core/08-extensions-and-receivers/90-deep-extensions-compiled.md
+    type: deep-dive
+    phase: 4
+    summary: '[L3][JVM] 정적 메서드 컴파일, 수신 객체 매개변수, `@file:JvmName`'
+    platforms:
+      - jvm
+    level: L3
+  - id: core.extensions.review
+    path: docs/30-core/08-extensions-and-receivers/99-review.md
+    type: review
+    phase: 2
+  - id: core.inline
+    path: docs/30-core/09-inline/index.md
+    type: chapter
+    phase: 2
+    summary: 장 개요
+  - id: core.inline.cost-of-lambdas
+    path: docs/30-core/09-inline/10-cost-of-lambdas.md
+    type: concept
+    phase: 2
+    summary: 람다 객체 할당과 간접 호출 비용이라는 문제 (플랫폼마다 비용이 다름을 명시)
+  - id: core.inline.inline-functions
+    path: docs/30-core/09-inline/20-inline-functions.md
+    type: concept
+    phase: 2
+    summary: 인라인 전개의 의미, 장단점(코드 크기)
+    canonical: true
+    viz:
+      - V06
+  - id: core.inline.non-local-returns
+    path: docs/30-core/09-inline/30-non-local-returns.md
+    type: concept
+    phase: 2
+    summary: 인라인 람다의 `return`·`break`·`continue`, 라벨 return과 비교
+    canonical: true
+    viz:
+      - V06
+  - id: core.inline.noinline-crossinline
+    path: docs/30-core/09-inline/40-noinline-crossinline.md
+    type: concept
+    phase: 2
+    summary: 필요한 조건과 컴파일 오류로 이해하기
+  - id: core.inline.inline-properties-and-published-api
+    path: docs/30-core/09-inline/50-inline-properties-and-published-api.md
+    type: concept
+    phase: 2
+    summary: inline 프로퍼티, `@PublishedApi`, 공개 inline 함수의 바이너리 호환성 위험
+  - id: core.inline.when-to-inline
+    path: docs/30-core/09-inline/60-when-to-inline.md
+    type: practice
+    phase: 2
+    summary: 판단 기준, 관련 컴파일러 경고의 의미
+  - id: core.inline.deep-inline-bytecode
+    path: docs/30-core/09-inline/90-deep-inline-bytecode.md
+    type: deep-dive
+    phase: 4
+    summary: '[L3][JVM] 전/후 바이트코드, 디버깅 시 스택 프레임 (구현 세부)'
+    platforms:
+      - jvm
+    level: L3
+  - id: core.inline.review
+    path: docs/30-core/09-inline/99-review.md
+    type: review
+    phase: 2
+  - id: core.collections
+    path: docs/30-core/10-collections-and-data/index.md
+    type: chapter
+    phase: 2
+    summary: 장 개요
+  - id: core.collections.collections-overview
+    path: docs/30-core/10-collections-and-data/10-collections-overview.md
+    type: concept
+    phase: 2
+    summary: 계층(Iterable/Collection/List/Set/Map), 읽기 전용 vs 가변, "읽기 전용 ≠ 불변"과 진짜 불변이 필요할 때의 선택지(영속 컬렉션은 `50-libraries/04/30`)
+    canonical: true
+    viz:
+      - V13
+  - id: core.collections.creating-collections
+    path: docs/30-core/10-collections-and-data/20-creating-collections.md
+    type: concept
+    phase: 2
+    summary: 생성 함수, `buildList` 등 빌더, 빈 컬렉션
+  - id: core.collections.iterators
+    path: docs/30-core/10-collections-and-data/30-iterators.md
+    type: concept
+    phase: 2
+    summary: '`Iterator` 프로토콜, `for`가 동작하는 방식'
+  - id: core.collections.transformations
+    path: docs/30-core/10-collections-and-data/40-transformations.md
+    type: concept
+    phase: 2
+    summary: '`map`/`flatMap`/`zip`/`associate`/`flatten`'
+  - id: core.collections.filtering
+    path: docs/30-core/10-collections-and-data/45-filtering.md
+    type: concept
+    phase: 2
+    summary: '`filter`, `partition`, `any`/`all`/`none`'
+  - id: core.collections.grouping-and-aggregation
+    path: docs/30-core/10-collections-and-data/50-grouping-and-aggregation.md
+    type: concept
+    phase: 2
+    summary: '`groupBy`, `groupingBy`, `fold`/`reduce`, `chunked`/`windowed`'
+  - id: core.collections.ordering-and-retrieval
+    path: docs/30-core/10-collections-and-data/55-ordering-and-retrieval.md
+    type: concept
+    phase: 2
+    summary: 정렬과 `Comparator` 조합, 원소 조회, `take`/`drop`, 이진 탐색
+  - id: core.collections.maps-and-sets
+    path: docs/30-core/10-collections-and-data/60-maps-and-sets.md
+    type: concept
+    phase: 2
+    summary: 맵·집합 연산, `getOrPut`, 해시와 `equals`/`hashCode`의 연결
+  - id: core.collections.sequences
+    path: docs/30-core/10-collections-and-data/65-sequences.md
+    type: concept
+    phase: 2
+    summary: 지연 평가, 원소 단위 처리, 무한 시퀀스, `sequence {}` 빌더
+    canonical: true
+    viz:
+      - V12
+  - id: core.collections.sequence-vs-collection
+    path: docs/30-core/10-collections-and-data/70-sequence-vs-collection.md
+    type: practice
+    phase: 2
+    summary: 처리 순서 비교, 선택 기준, 컬렉션 연산의 비용(중간 컬렉션 할당, 박싱, 플랫폼별 구현), "시퀀스가 항상 빠르다"는 오해
+    viz:
+      - V12
+  - id: core.collections.arrays
+    path: docs/30-core/10-collections-and-data/75-arrays.md
+    type: concept
+    phase: 2
+    summary: '`Array<T>` vs `IntArray` 등 원시 배열, 플랫폼 표현 차이, `vararg`와 관계'
+    canonical: true
+  - id: core.collections.strings-and-text
+    path: docs/30-core/10-collections-and-data/80-strings-and-text.md
+    type: concept
+    phase: 2
+    summary: 문자열 처리 API, `Regex`(플랫폼별 엔진 차이), `buildString`
+  - id: core.collections.deep-collections-jvm-mapping
+    path: docs/30-core/10-collections-and-data/90-deep-collections-jvm-mapping.md
+    type: deep-dive
+    phase: 4
+    summary: '[L3][JVM] 코틀린 컬렉션 인터페이스 ↔ `java.util` 매핑, 자바 쪽에서 읽기 전용 리스트가 수정되는 경우'
+    platforms:
+      - jvm
+    level: L3
+  - id: core.collections.review
+    path: docs/30-core/10-collections-and-data/99-review.md
+    type: review
+    phase: 2
+  - id: core.errors
+    path: docs/30-core/11-errors-and-exceptions/index.md
+    type: chapter
+    phase: 2
+    summary: 장 개요
+  - id: core.errors.exceptions-basics
+    path: docs/30-core/11-errors-and-exceptions/10-exceptions-basics.md
+    type: concept
+    phase: 2
+    summary: '`throw`/`try`/`catch`/`finally`, `try`는 식, 예외 계층(플랫폼별 차이 표기)'
+    viz:
+      - V14
+  - id: core.errors.no-checked-exceptions
+    path: docs/30-core/11-errors-and-exceptions/20-no-checked-exceptions.md
+    type: concept
+    phase: 2
+    summary: 검사 예외가 없는 이유, 자바 상호운용과 `@Throws`
+  - id: core.errors.nothing-and-preconditions
+    path: docs/30-core/11-errors-and-exceptions/30-nothing-and-preconditions.md
+    type: concept
+    phase: 2
+    summary: '`Nothing`, `TODO()`, `error`/`require`/`check`'
+  - id: core.errors.resource-management
+    path: docs/30-core/11-errors-and-exceptions/40-resource-management.md
+    type: concept
+    phase: 2
+    summary: '`use`와 `AutoCloseable`, 다중 자원 정리 (상태: 공통 API 범위 확인)'
+    status_sensitive: true
+  - id: core.errors.result-and-runcatching
+    path: docs/30-core/11-errors-and-exceptions/50-result-and-runcatching.md
+    type: concept
+    phase: 2
+    summary: '`Result`, `runCatching`, 함정(취소 예외·`Error`까지 잡음)'
+    canonical: true
+  - id: core.errors.modeling-errors
+    path: docs/30-core/11-errors-and-exceptions/60-modeling-errors.md
+    type: concept
+    phase: 2
+    summary: sealed 결과 타입·nullable·예외의 선택 기준 표, 경계에서의 변환
+    canonical: true
+  - id: core.errors.exception-anti-patterns
+    path: docs/30-core/11-errors-and-exceptions/80-exception-anti-patterns.md
+    type: practice
+    phase: 2
+    summary: 삼키기, 광범위 catch, 흐름 제어용 예외
+  - id: core.errors.review
+    path: docs/30-core/11-errors-and-exceptions/99-review.md
+    type: review
+    phase: 2
+  - id: core.paradigms
+    path: docs/30-core/12-paradigms/index.md
+    type: chapter
+    phase: 2
+    summary: 장 개요
+  - id: core.paradigms.oop-in-kotlin
+    path: docs/30-core/12-paradigms/10-oop-in-kotlin.md
+    type: concept
+    phase: 2
+    summary: 캡슐화·다형성, 상속 vs 합성, 기본 `final`의 설계 의도
+  - id: core.paradigms.fp-in-kotlin
+    path: docs/30-core/12-paradigms/20-fp-in-kotlin.md
+    type: concept
+    phase: 2
+    summary: 순수 함수, 불변 데이터, 고차 함수, 표현식 지향
+  - id: core.paradigms.algebraic-data-types
+    path: docs/30-core/12-paradigms/30-algebraic-data-types.md
+    type: concept
+    phase: 2
+    summary: sealed + data로 합·곱 타입, `when`으로 분해, 상태 모델링
+    canonical: true
+  - id: core.paradigms.immutability-strategies
+    path: docs/30-core/12-paradigms/40-immutability-strategies.md
+    type: concept
+    phase: 2
+    summary: '`val`, 읽기 전용 컬렉션, `copy`, 영속 컬렉션, 방어적 복사'
+  - id: core.paradigms.mixing-paradigms
+    path: docs/30-core/12-paradigms/50-mixing-paradigms.md
+    type: concept
+    phase: 2
+    summary: 스타일 선택 기준, 팀 컨벤션 (서드파티 FP 라이브러리는 위치만 소개)
+  - id: core.paradigms.review
+    path: docs/30-core/12-paradigms/99-review.md
+    type: review
+    phase: 2
+  - id: core.dsl
+    path: docs/30-core/13-dsl/index.md
+    type: chapter
+    phase: 4
+    summary: 장 개요
+  - id: core.dsl.what-is-a-dsl
+    path: docs/30-core/13-dsl/10-what-is-a-dsl.md
+    type: concept
+    phase: 4
+    summary: 내부 DSL, 코틀린 문법 요소(후행 람다·수신 객체 람다·`infix`·`invoke`)가 DSL을 가능하게 하는 방식
+  - id: core.dsl.type-safe-builders
+    path: docs/30-core/13-dsl/20-type-safe-builders.md
+    type: concept
+    phase: 4
+    summary: HTML 빌더를 단계적으로 만들기
+    canonical: true
+  - id: core.dsl.dsl-marker
+    path: docs/30-core/13-dsl/30-dsl-marker.md
+    type: concept
+    phase: 4
+    summary: '`@DslMarker`로 바깥 수신 객체 누수 막기'
+  - id: core.dsl.dsl-design
+    path: docs/30-core/13-dsl/40-dsl-design.md
+    type: practice
+    phase: 4
+    summary: 가독성·발견성·오류 메시지, 실제 사례(Gradle Kotlin DSL, Ktor 라우팅, kotlinx.html)
+  - id: core.dsl.deep-dsl-resolution
+    path: docs/30-core/13-dsl/90-deep-dsl-resolution.md
+    type: deep-dive
+    phase: 4
+    summary: '[L3] 암시적 수신 객체 스택과 이름 해석 순서'
+    level: L3
+  - id: core.dsl.review
+    path: docs/30-core/13-dsl/99-review.md
+    type: review
+    phase: 4
+  - id: core.meta
+    path: docs/30-core/14-annotations-reflection-metaprogramming/index.md
+    type: chapter
+    phase: 4
+    summary: 장 개요
+  - id: core.meta.annotations
+    path: docs/30-core/14-annotations-reflection-metaprogramming/10-annotations.md
+    type: concept
+    phase: 4
+    summary: 선언·매개변수, 사용 지점 대상(use-site target)과 새 기본 대상 규칙·`@all`(2.4.0 안정), 보존 정책, 반복 가능
+  - id: core.meta.standard-annotations
+    path: docs/30-core/14-annotations-reflection-metaprogramming/20-standard-annotations.md
+    type: concept
+    phase: 4
+    summary: '`@Deprecated`(ReplaceWith·level), `@Suppress`, `@OptIn`, `@Jvm*` 개요(대표는 JVM 상호운용), `@Throws`'
+  - id: core.meta.reflection-basics
+    path: docs/30-core/14-annotations-reflection-metaprogramming/30-reflection-basics.md
+    type: concept
+    phase: 4
+    summary: '`KClass`, 호출 가능 참조, `KProperty`/`KFunction`, `::class` vs `::class.java`'
+  - id: core.meta.full-reflection
+    path: docs/30-core/14-annotations-reflection-metaprogramming/40-full-reflection.md
+    type: concept
+    phase: 4
+    summary: '[JVM] `kotlin-reflect`, 멤버 열거·호출, 성능·보안 주의; 다른 플랫폼의 리플렉션 범위 표'
+    platforms:
+      - jvm
+  - id: core.meta.contracts
+    path: docs/30-core/14-annotations-reflection-metaprogramming/50-contracts.md
+    type: concept
+    phase: 4
+    summary: '`kotlin.contracts`(사용자 정의 계약은 opt-in 필요), 스마트 캐스트와 초기화 보장, 2.x에서 추가된 계약 형태 (상태)'
+    status_sensitive: true
+  - id: core.meta.metaprogramming-map
+    path: docs/30-core/14-annotations-reflection-metaprogramming/60-metaprogramming-map.md
+    type: concept
+    phase: 4
+    summary: 리플렉션 → 어노테이션 처리(KSP) → 컴파일러 플러그인 스펙트럼과 선택 기준
+    canonical: true
+  - id: core.meta.deep-kotlin-metadata
+    path: docs/30-core/14-annotations-reflection-metaprogramming/90-deep-kotlin-metadata.md
+    type: deep-dive
+    phase: 4
+    summary: '[L3][JVM] `@Metadata`, `kotlin-metadata-jvm`(2.0.0부터 안정), 자바 리플렉션과의 차이'
+    platforms:
+      - jvm
+    level: L3
+  - id: core.meta.review
+    path: docs/30-core/14-annotations-reflection-metaprogramming/99-review.md
+    type: review
+    phase: 4
+  - id: core.previews
+    path: docs/30-core/15-language-previews/index.md
+    type: chapter
+    phase: 4
+    summary: 이 장의 규칙, 현재 목록과 각 기능의 상태 표(`reference/stability-matrix` 연동), opt-in·컴파일러 플래그 사용법
+  - id: core.previews.collection-literals
+    path: docs/30-core/15-language-previews/10-collection-literals.md
+    type: concept
+    phase: 4
+    summary: 컬렉션 리터럴 (2.4.0 실험적)
+  - id: core.previews.companion-blocks
+    path: docs/30-core/15-language-previews/20-companion-blocks.md
+    type: concept
+    phase: 4
+    summary: companion 블록·확장 (2.5.0-Beta2 기준 실험적)
+  - id: core.previews.full-value-classes
+    path: docs/30-core/15-language-previews/30-full-value-classes.md
+    type: concept
+    phase: 4
+    summary: 다중 필드 value class와 단일 필드 표기 이행 계획 (2.5.0-Beta2 기준 실험적, KEEP 논의 중)
+  - id: core.previews.name-based-destructuring
+    path: docs/30-core/15-language-previews/40-name-based-destructuring.md
+    type: concept
+    phase: 4
+    summary: 이름 기반 구조 분해 (2.3.20 실험적 → 2.5.0-Beta2에서 구문 모드 안정 예고)
+  - id: core.previews.unused-return-value-checker
+    path: docs/30-core/15-language-previews/50-unused-return-value-checker.md
+    type: concept
+    phase: 4
+    summary: 반환값을 버리는 버그와 미사용 반환값 검사기, `@MustUseReturnValues`/`@IgnorableReturnValue` (2.3.0 실험적 → 2.5.0-Beta2에서 안정·기본 활성화 예고)
+  - id: core.previews.context-sensitive-resolution
+    path: docs/30-core/15-language-previews/60-context-sensitive-resolution.md
+    type: concept
+    phase: 4
+    summary: 문맥 기반 이름 해석 (2.2.0부터 실험적)
+  - id: core.previews.explicit-context-arguments
+    path: docs/30-core/15-language-previews/70-explicit-context-arguments.md
+    type: concept
+    phase: 4
+    summary: 명시적 컨텍스트 인자 (2.4.0 실험적)
+  - id: core.previews.rich-errors
+    path: docs/30-core/15-language-previews/80-rich-errors.md
+    type: concept
+    phase: 4
+    summary: 오류 합집합 타입 제안 (설계 단계, 구현 없음 — 동기와 방향만)
+  - id: core.previews.other-experiments
+    path: docs/30-core/15-language-previews/85-other-experiments.md
+    type: concept
+    phase: 4
+    summary: >-
+      그 밖의 실험 기능 한 줄 요약표: 지역 타입 별칭, 개선된 컴파일 타임 상수(2.4.0 실험적 → 2.5.0-Beta2 안정 예고), `@IntroducedAt`(2.4.0 실험적 → 2.5.0-Beta2 안정 예고), `returnsResultOf()` 계약(2.4.0
+      실험적), `@JvmExposeBoxed`(2.2.0 실험적, JVM), `catch`의 reified 타입(opt-in) 등
+  - id: conc.why
+    path: docs/40-concurrency/01-why-coroutines/index.md
+    type: chapter
+    phase: 3
+    summary: 장 개요
+  - id: conc.why.the-async-problem
+    path: docs/40-concurrency/01-why-coroutines/10-the-async-problem.md
+    type: concept
+    phase: 3
+    summary: 콜백 중첩, 스레드 비용, 비동기 코드를 순차적으로 쓰고 싶은 요구 (기초 문서 링크)
+  - id: conc.why.coroutines-mental-model
+    path: docs/40-concurrency/01-why-coroutines/20-coroutines-mental-model.md
+    type: concept
+    phase: 3
+    summary: '"중단 가능한 계산"이라는 모델, 비유와 그 한계'
+    viz:
+      - V15
+  - id: conc.why.language-vs-library
+    path: docs/40-concurrency/01-why-coroutines/30-language-vs-library.md
+    type: practice
+    phase: 3
+    summary: 언어(`suspend`, `kotlin.coroutines`)와 라이브러리(`kotlinx.coroutines`)의 경계
+    canonical: true
+  - id: conc.why.coroutines-vs-alternatives
+    path: docs/40-concurrency/01-why-coroutines/40-coroutines-vs-alternatives.md
+    type: practice
+    phase: 3
+    summary: 스레드, Future, 리액티브 스트림, JVM 가상 스레드, 다른 언어의 async/await 비교
+    viz:
+      - V35
+  - id: conc.basics
+    path: docs/40-concurrency/02-coroutine-basics/index.md
+    type: chapter
+    phase: 3
+    summary: 장 개요
+  - id: conc.basics.suspend-functions
+    path: docs/40-concurrency/02-coroutine-basics/10-suspend-functions.md
+    type: concept
+    phase: 3
+    summary: '`suspend`의 의미, 호출 규칙, "중단 ≠ 블로킹"'
+    canonical: true
+    viz:
+      - V16
+  - id: conc.basics.builders
+    path: docs/40-concurrency/02-coroutine-basics/20-builders.md
+    type: concept
+    phase: 3
+    summary: '`launch`, `async`/`await`, `runBlocking`의 용도 제한, `coroutineScope`'
+  - id: conc.basics.coroutine-scope
+    path: docs/40-concurrency/02-coroutine-basics/30-coroutine-scope.md
+    type: concept
+    phase: 3
+    summary: '`CoroutineScope`, 수명과의 연결, `GlobalScope`가 위험한 이유'
+  - id: conc.basics.structured-concurrency
+    path: docs/40-concurrency/02-coroutine-basics/40-structured-concurrency.md
+    type: concept
+    phase: 3
+    summary: 부모·자식 관계, 자식 완료 대기, 누수 방지
+    canonical: true
+    viz:
+      - V19
+  - id: conc.basics.composing-suspend-functions
+    path: docs/40-concurrency/02-coroutine-basics/50-composing-suspend-functions.md
+    type: concept
+    phase: 3
+    summary: 순차·동시 실행, 지연 시작 `async`, 동시 분해
+  - id: conc.basics.review
+    path: docs/40-concurrency/02-coroutine-basics/99-review.md
+    type: review
+    phase: 3
+  - id: conc.context
+    path: docs/40-concurrency/03-context-dispatchers-jobs/index.md
+    type: chapter
+    phase: 3
+    summary: 장 개요
+  - id: conc.context.coroutine-context
+    path: docs/40-concurrency/03-context-dispatchers-jobs/10-coroutine-context.md
+    type: concept
+    phase: 3
+    summary: 컨텍스트 요소, `+` 합성, 상속·덮어쓰기 규칙
+    canonical: true
+    viz:
+      - V36
+  - id: conc.context.dispatchers
+    path: docs/40-concurrency/03-context-dispatchers-jobs/20-dispatchers.md
+    type: concept
+    phase: 3
+    summary: '`Default`/`IO`/`Main`/`Unconfined`, `limitedParallelism`, `withContext`, **플랫폼별 차이 표**'
+    canonical: true
+    viz:
+      - V18
+  - id: conc.context.job-lifecycle
+    path: docs/40-concurrency/03-context-dispatchers-jobs/30-job-lifecycle.md
+    type: concept
+    phase: 3
+    summary: '`Job` 상태 전이, `join`, `Deferred`'
+    canonical: true
+  - id: conc.context.job-hierarchy
+    path: docs/40-concurrency/03-context-dispatchers-jobs/40-job-hierarchy.md
+    type: concept
+    phase: 3
+    summary: Job 트리, 완료 대기와 취소 전파
+    viz:
+      - V19
+  - id: conc.context.coroutine-name-and-debug
+    path: docs/40-concurrency/03-context-dispatchers-jobs/50-coroutine-name-and-debug.md
+    type: concept
+    phase: 3
+    summary: '`CoroutineName`, 디버그 모드에서 이름 보기'
+  - id: conc.context.context-elements-jvm
+    path: docs/40-concurrency/03-context-dispatchers-jobs/60-context-elements-jvm.md
+    type: concept
+    phase: 3
+    summary: '[JVM] 스레드 로컬 연동, 로깅 MDC 전달'
+    platforms:
+      - jvm
+  - id: conc.context.review
+    path: docs/40-concurrency/03-context-dispatchers-jobs/99-review.md
+    type: review
+    phase: 3
+  - id: conc.cancellation
+    path: docs/40-concurrency/04-cancellation-and-exceptions/index.md
+    type: chapter
+    phase: 3
+    summary: 장 개요
+  - id: conc.cancellation.cooperative-cancellation
+    path: docs/40-concurrency/04-cancellation-and-exceptions/10-cooperative-cancellation.md
+    type: concept
+    phase: 3
+    summary: 협력적 취소, `isActive`/`ensureActive`/`yield`, 중단 지점
+    canonical: true
+    viz:
+      - V21
+  - id: conc.cancellation.cancellation-exception
+    path: docs/40-concurrency/04-cancellation-and-exceptions/20-cancellation-exception.md
+    type: concept
+    phase: 3
+    summary: '`CancellationException`의 특별 취급, 잡아먹지 않기'
+  - id: conc.cancellation.timeouts-and-cleanup
+    path: docs/40-concurrency/04-cancellation-and-exceptions/30-timeouts-and-cleanup.md
+    type: concept
+    phase: 3
+    summary: '`withTimeout`/`withTimeoutOrNull`, 자원 정리, `NonCancellable`'
+  - id: conc.cancellation.exception-propagation
+    path: docs/40-concurrency/04-cancellation-and-exceptions/40-exception-propagation.md
+    type: concept
+    phase: 3
+    summary: '`launch` vs `async`의 예외 전파, 부모·형제 취소'
+    canonical: true
+    viz:
+      - V20
+  - id: conc.cancellation.supervision
+    path: docs/40-concurrency/04-cancellation-and-exceptions/50-supervision.md
+    type: concept
+    phase: 3
+    summary: '`SupervisorJob`, `supervisorScope`, 사용 기준'
+    canonical: true
+    viz:
+      - V20
+  - id: conc.cancellation.exception-handler
+    path: docs/40-concurrency/04-cancellation-and-exceptions/60-exception-handler.md
+    type: concept
+    phase: 3
+    summary: '`CoroutineExceptionHandler`가 동작하는 조건'
+  - id: conc.cancellation.cancellation-pitfalls
+    path: docs/40-concurrency/04-cancellation-and-exceptions/80-cancellation-pitfalls.md
+    type: practice
+    phase: 3
+    summary: 블로킹 코드는 취소 불가, `runCatching` 함정, `finally`에서 중단 함수
+  - id: conc.cancellation.review
+    path: docs/40-concurrency/04-cancellation-and-exceptions/99-review.md
+    type: review
+    phase: 3
+  - id: conc.internals
+    path: docs/40-concurrency/05-coroutines-internals/index.md
+    type: chapter
+    phase: 3
+    summary: 장 개요
+  - id: conc.internals.continuation-passing-style
+    path: docs/40-concurrency/05-coroutines-internals/10-continuation-passing-style.md
+    type: concept
+    phase: 3
+    summary: CPS 변환, `Continuation` 인터페이스
+    canonical: true
+  - id: conc.internals.state-machine
+    path: docs/40-concurrency/05-coroutines-internals/20-state-machine.md
+    type: concept
+    phase: 1
+    summary: 중단 함수가 상태 머신으로 컴파일되는 과정, label과 지역 변수 저장 (구현 세부 라벨)
+    canonical: true
+    viz:
+      - V17
+  - id: conc.internals.suspend-resume-mechanics
+    path: docs/40-concurrency/05-coroutines-internals/30-suspend-resume-mechanics.md
+    type: concept
+    phase: 3
+    summary: 중단 표식 값, 재개 경로, 스택 없는(stackless) 코루틴의 의미
+    viz:
+      - V17
+  - id: conc.internals.low-level-api
+    path: docs/40-concurrency/05-coroutines-internals/40-low-level-api.md
+    type: concept
+    phase: 3
+    summary: '`kotlin.coroutines`의 저수준 API(`createCoroutine`, `suspendCoroutine`, intrinsics)'
+  - id: conc.internals.bridging-callbacks
+    path: docs/40-concurrency/05-coroutines-internals/50-bridging-callbacks.md
+    type: concept
+    phase: 3
+    summary: '`suspendCancellableCoroutine`으로 콜백·Future·Promise 감싸기'
+  - id: conc.internals.dispatch-internals
+    path: docs/40-concurrency/05-coroutines-internals/60-dispatch-internals.md
+    type: concept
+    phase: 3
+    summary: 디스패처가 continuation을 실행하는 방식, 기본 스케줄러 개요 [JVM 구현]
+  - id: conc.internals.sequence-builder-as-coroutine
+    path: docs/40-concurrency/05-coroutines-internals/70-sequence-builder-as-coroutine.md
+    type: concept
+    phase: 3
+    summary: '`sequence {}`: 라이브러리 없는 코루틴, `@RestrictsSuspension`'
+  - id: conc.internals.review
+    path: docs/40-concurrency/05-coroutines-internals/99-review.md
+    type: review
+    phase: 3
+  - id: conc.flow
+    path: docs/40-concurrency/06-flow/index.md
+    type: chapter
+    phase: 3
+    summary: 장 개요
+  - id: conc.flow.why-flow
+    path: docs/40-concurrency/06-flow/10-why-flow.md
+    type: concept
+    phase: 3
+    summary: '여러 값을 비동기로: 시퀀스·콜백·채널과 비교, 콜드 스트림'
+    canonical: true
+  - id: conc.flow.flow-basics
+    path: docs/40-concurrency/06-flow/20-flow-basics.md
+    type: concept
+    phase: 3
+    summary: '`flow {}`, `collect`, 중간 연산자는 지연, 종단 연산자'
+    viz:
+      - V22
+  - id: conc.flow.flow-operators
+    path: docs/40-concurrency/06-flow/30-flow-operators.md
+    type: concept
+    phase: 3
+    summary: '변환·결합(`zip`/`combine`)·평탄화(`flatMapConcat`/`Merge`/`Latest`) (상태: 일부 미리보기 API)'
+    status_sensitive: true
+  - id: conc.flow.flow-context
+    path: docs/40-concurrency/06-flow/40-flow-context.md
+    type: concept
+    phase: 3
+    summary: 컨텍스트 보존 원칙, `flowOn`, `emit` 위치 제약
+  - id: conc.flow.buffering-and-backpressure
+    path: docs/40-concurrency/06-flow/50-buffering-and-backpressure.md
+    type: concept
+    phase: 3
+    summary: '`buffer`, `conflate`, `collectLatest`, 느린 수집자'
+    canonical: true
+    viz:
+      - V23
+  - id: conc.flow.flow-exceptions-completion
+    path: docs/40-concurrency/06-flow/60-flow-exceptions-completion.md
+    type: concept
+    phase: 3
+    summary: 예외 투명성, `catch`, `onCompletion`, `retry`
+    viz:
+      - V24
+  - id: conc.flow.flow-cancellation
+    path: docs/40-concurrency/06-flow/70-flow-cancellation.md
+    type: concept
+    phase: 3
+    summary: 취소 검사, `cancellable()`, 업스트림 취소
+    viz:
+      - V24
+  - id: conc.flow.callback-and-channel-flow
+    path: docs/40-concurrency/06-flow/80-callback-and-channel-flow.md
+    type: concept
+    phase: 3
+    summary: '`callbackFlow`, `channelFlow`, `awaitClose`'
+  - id: conc.flow.review
+    path: docs/40-concurrency/06-flow/99-review.md
+    type: review
+    phase: 3
+  - id: conc.hot
+    path: docs/40-concurrency/07-hot-streams/index.md
+    type: chapter
+    phase: 3
+    summary: 장 개요
+  - id: conc.hot.cold-vs-hot
+    path: docs/40-concurrency/07-hot-streams/10-cold-vs-hot.md
+    type: practice
+    phase: 3
+    summary: 콜드/핫의 차이
+    canonical: true
+    viz:
+      - V37
+  - id: conc.hot.stateflow
+    path: docs/40-concurrency/07-hot-streams/20-stateflow.md
+    type: concept
+    phase: 3
+    summary: 상태 보유, 동등성 기반 병합, `value`
+    canonical: true
+    viz:
+      - V25
+  - id: conc.hot.sharedflow
+    path: docs/40-concurrency/07-hot-streams/30-sharedflow.md
+    type: concept
+    phase: 3
+    summary: '`replay`, 버퍼, 오버플로 정책, 이벤트 전달 설계'
+    canonical: true
+    viz:
+      - V25
+  - id: conc.hot.statein-sharein
+    path: docs/40-concurrency/07-hot-streams/40-statein-sharein.md
+    type: concept
+    phase: 3
+    summary: 콜드 → 핫 변환, `SharingStarted` 전략, 스코프와 수명
+  - id: conc.hot.state-vs-event-design
+    path: docs/40-concurrency/07-hot-streams/80-state-vs-event-design.md
+    type: practice
+    phase: 3
+    summary: 상태와 일회성 이벤트 설계 판단 기준
+  - id: conc.hot.review
+    path: docs/40-concurrency/07-hot-streams/99-review.md
+    type: review
+    phase: 3
+  - id: conc.channels
+    path: docs/40-concurrency/08-channels-and-select/index.md
+    type: chapter
+    phase: 3
+    summary: 장 개요
+  - id: conc.channels.channel-basics
+    path: docs/40-concurrency/08-channels-and-select/10-channel-basics.md
+    type: concept
+    phase: 3
+    summary: '`send`/`receive`, 중단, `close`, 반복'
+    canonical: true
+    viz:
+      - V26
+  - id: conc.channels.channel-capacity
+    path: docs/40-concurrency/08-channels-and-select/20-channel-capacity.md
+    type: concept
+    phase: 3
+    summary: 랑데부·버퍼·conflated·무제한, 오버플로 정책
+    viz:
+      - V26
+  - id: conc.channels.producers-and-pipelines
+    path: docs/40-concurrency/08-channels-and-select/30-producers-and-pipelines.md
+    type: concept
+    phase: 3
+    summary: '`produce`, 파이프라인, 팬아웃/팬인 (상태)'
+    status_sensitive: true
+  - id: conc.channels.select
+    path: docs/40-concurrency/08-channels-and-select/40-select.md
+    type: concept
+    phase: 3
+    summary: '`select` 식 (상태)'
+    viz:
+      - V38
+    status_sensitive: true
+  - id: conc.channels.channel-vs-flow
+    path: docs/40-concurrency/08-channels-and-select/50-channel-vs-flow.md
+    type: practice
+    phase: 3
+    summary: 선택 기준
+  - id: conc.channels.review
+    path: docs/40-concurrency/08-channels-and-select/99-review.md
+    type: review
+    phase: 3
+  - id: conc.shared-state
+    path: docs/40-concurrency/09-shared-state/index.md
+    type: chapter
+    phase: 3
+    summary: 장 개요
+  - id: conc.shared-state.races-in-coroutines
+    path: docs/40-concurrency/09-shared-state/10-races-in-coroutines.md
+    type: concept
+    phase: 3
+    summary: 다중 스레드 디스패처에서의 공유 상태 문제
+    viz:
+      - V27
+  - id: conc.shared-state.atomics
+    path: docs/40-concurrency/09-shared-state/20-atomics.md
+    type: concept
+    phase: 3
+    summary: 표준 라이브러리 `kotlin.concurrent.atomics`(2.1.20부터 실험적, opt-in 필요), atomicfu(Beta), JVM `java.util.concurrent.atomic` — 셋의 관계와 선택 (상태)
+    status_sensitive: true
+  - id: conc.shared-state.mutex-and-semaphore
+    path: docs/40-concurrency/09-shared-state/30-mutex-and-semaphore.md
+    type: concept
+    phase: 3
+    summary: '`Mutex`(재진입 불가), `Semaphore`, `withLock`'
+    viz:
+      - V27
+  - id: conc.shared-state.confinement
+    path: docs/40-concurrency/09-shared-state/40-confinement.md
+    type: concept
+    phase: 3
+    summary: 스레드·코루틴 가두기, `limitedParallelism(1)`, 액터 패턴
+  - id: conc.shared-state.memory-models
+    path: docs/40-concurrency/09-shared-state/50-memory-models.md
+    type: concept
+    phase: 3
+    summary: '플랫폼별 보장 구분: JVM 메모리 모델(happens-before), Native 메모리 관리자, JS 단일 스레드'
+    canonical: true
+  - id: conc.shared-state.review
+    path: docs/40-concurrency/09-shared-state/99-review.md
+    type: review
+    phase: 3
+  - id: conc.testing
+    path: docs/40-concurrency/10-testing-and-debugging/index.md
+    type: chapter
+    phase: 3
+    summary: 장 개요
+  - id: conc.testing.runtest-and-virtual-time
+    path: docs/40-concurrency/10-testing-and-debugging/10-runtest-and-virtual-time.md
+    type: concept
+    phase: 3
+    summary: '`kotlinx-coroutines-test`, `runTest`, 가상 시간'
+    canonical: true
+  - id: conc.testing.test-dispatchers
+    path: docs/40-concurrency/10-testing-and-debugging/20-test-dispatchers.md
+    type: concept
+    phase: 3
+    summary: 테스트 디스패처 종류, `Dispatchers.setMain`, 디스패처 주입 설계
+  - id: conc.testing.testing-flows
+    path: docs/40-concurrency/10-testing-and-debugging/30-testing-flows.md
+    type: concept
+    phase: 3
+    summary: Flow 수집 테스트 패턴 (서드파티 도구는 표기만)
+  - id: conc.testing.debugging-coroutines
+    path: docs/40-concurrency/10-testing-and-debugging/40-debugging-coroutines.md
+    type: concept
+    phase: 3
+    summary: 디버그 모드, 스택 트레이스 복구, IDE 코루틴 디버거, 디버그 프로브(Android 미지원)
+  - id: conc.testing.lincheck
+    path: docs/40-concurrency/10-testing-and-debugging/50-lincheck.md
+    type: concept
+    phase: 3
+    summary: '[JVM] 동시성 자료구조의 정확성 검사 도구 Lincheck'
+    platforms:
+      - jvm
+  - id: conc.testing.review
+    path: docs/40-concurrency/10-testing-and-debugging/99-review.md
+    type: review
+    phase: 3
+  - id: conc.practice
+    path: docs/40-concurrency/11-coroutines-in-practice/index.md
+    type: chapter
+    phase: 3
+    summary: 장 개요
+  - id: conc.practice.platform-integration
+    path: docs/40-concurrency/11-coroutines-in-practice/10-platform-integration.md
+    type: concept
+    phase: 3
+    summary: 안드로이드·서버·JS·iOS에서 코루틴이 연결되는 지점 (각 트랙 링크)
+  - id: conc.practice.reactive-interop
+    path: docs/40-concurrency/11-coroutines-in-practice/20-reactive-interop.md
+    type: concept
+    phase: 3
+    summary: '[JVM] 리액티브 스트림·Reactor·Rx 변환'
+    platforms:
+      - jvm
+  - id: conc.practice.blocking-code-and-io
+    path: docs/40-concurrency/11-coroutines-in-practice/30-blocking-code-and-io.md
+    type: concept
+    phase: 3
+    summary: 블로킹 API 감싸기, `Dispatchers.IO`, 가상 스레드와의 조합 [JVM]
+    platforms:
+      - jvm
+  - id: conc.practice.coroutine-anti-patterns
+    path: docs/40-concurrency/11-coroutines-in-practice/40-coroutine-anti-patterns.md
+    type: practice
+    phase: 3
+    summary: '`GlobalScope`, `Job()`을 인자로 넘기기, `async` 남용, `runBlocking` 중첩, 예외 삼키기'
+  - id: conc.practice.review
+    path: docs/40-concurrency/11-coroutines-in-practice/99-review.md
+    type: review
+    phase: 3
+  - id: lib.stdlib
+    path: docs/50-libraries/01-stdlib-tour/index.md
+    type: chapter
+    phase: 5
+    summary: 장 개요
+  - id: lib.stdlib.stdlib-map
+    path: docs/50-libraries/01-stdlib-tour/10-stdlib-map.md
+    type: concept
+    phase: 5
+    summary: 패키지 지도(공통 vs 플랫폼 전용), API 문서의 플랫폼·버전 표기 읽기
+    canonical: true
+  - id: lib.stdlib.time-and-duration
+    path: docs/50-libraries/01-stdlib-tour/20-time-and-duration.md
+    type: concept
+    phase: 5
+    summary: '`kotlin.time`: `Duration`, `TimeSource`, `measureTime`, `Instant`/`Clock`의 표준 라이브러리 편입 경위 (상태)'
+    canonical: true
+    status_sensitive: true
+  - id: lib.stdlib.random-uuid-math-encoding
+    path: docs/50-libraries/01-stdlib-tour/30-random-uuid-math-encoding.md
+    type: concept
+    phase: 5
+    summary: '`Random`, `Uuid`(2.4.0 안정, V4/V7 생성은 실험적), `kotlin.math`, `Base64`·`HexFormat`(2.2.0 안정)'
+  - id: lib.stdlib.io-in-stdlib
+    path: docs/50-libraries/01-stdlib-tour/40-io-in-stdlib.md
+    type: concept
+    phase: 5
+    summary: '`kotlin.io`(JVM 확장 중심)와 `kotlinx-io`의 관계'
+  - id: lib.stdlib.reading-api-reference
+    path: docs/50-libraries/01-stdlib-tour/50-reading-api-reference.md
+    type: concept
+    phase: 5
+    summary: '`@SinceKotlin`, 실험적 표시, 플랫폼 필터 읽는 법'
+  - id: lib.serialization
+    path: docs/50-libraries/02-serialization/index.md
+    type: chapter
+    phase: 5
+    summary: 장 개요
+  - id: lib.serialization.serialization-concepts
+    path: docs/50-libraries/02-serialization/10-serialization-concepts.md
+    type: concept
+    phase: 5
+    summary: 직렬화란, 리플렉션 기반 vs 컴파일 타임 생성
+    canonical: true
+  - id: lib.serialization.basics
+    path: docs/50-libraries/02-serialization/20-basics.md
+    type: concept
+    phase: 5
+    summary: 플러그인 설정, `@Serializable`, JSON 인코딩·디코딩
+  - id: lib.serialization.customizing
+    path: docs/50-libraries/02-serialization/30-customizing.md
+    type: concept
+    phase: 5
+    summary: '`@SerialName`, 기본값·선택 필드, 이름 전략, `Json` 설정'
+  - id: lib.serialization.polymorphism
+    path: docs/50-libraries/02-serialization/40-polymorphism.md
+    type: concept
+    phase: 5
+    summary: sealed/열린 다형성, 클래스 판별자
+  - id: lib.serialization.custom-serializers
+    path: docs/50-libraries/02-serialization/50-custom-serializers.md
+    type: concept
+    phase: 5
+    summary: '`KSerializer`, descriptor, 대리 직렬화기'
+  - id: lib.serialization.formats
+    path: docs/50-libraries/02-serialization/60-formats.md
+    type: concept
+    phase: 5
+    summary: JSON 외 형식의 안정성 표 (상태)
+    status_sensitive: true
+  - id: lib.serialization.deep-plugin-output
+    path: docs/50-libraries/02-serialization/90-deep-plugin-output.md
+    type: deep-dive
+    phase: 5
+    summary: '[L3] 플러그인이 생성하는 코드, 성능, 신뢰할 수 없는 입력 처리'
+    level: L3
+  - id: lib.serialization.review
+    path: docs/50-libraries/02-serialization/99-review.md
+    type: review
+    phase: 5
+  - id: lib.datetime
+    path: docs/50-libraries/03-datetime/index.md
+    type: chapter
+    phase: 5
+    summary: 장 개요
+  - id: lib.datetime.time-concepts
+    path: docs/50-libraries/03-datetime/10-time-concepts.md
+    type: concept
+    phase: 5
+    summary: 시각 vs 지역 날짜·시간 vs 시간대, 시계, 기간
+    canonical: true
+  - id: lib.datetime.kotlinx-datetime
+    path: docs/50-libraries/03-datetime/20-kotlinx-datetime.md
+    type: concept
+    phase: 5
+    summary: 주요 타입, 연산, 포맷팅·파싱 (상태)
+    status_sensitive: true
+  - id: lib.datetime.instant-migration
+    path: docs/50-libraries/03-datetime/30-instant-migration.md
+    type: concept
+    phase: 5
+    summary: '`Instant`/`Clock` 이전에 따른 코드 변경 (상태)'
+    status_sensitive: true
+  - id: lib.datetime.testing-time
+    path: docs/50-libraries/03-datetime/40-testing-time.md
+    type: concept
+    phase: 5
+    summary: 시계 주입, 고정 시계
+  - id: lib.others
+    path: docs/50-libraries/04-other-official-libraries/index.md
+    type: chapter
+    phase: 5
+    summary: 장 개요
+  - id: lib.others.kotlinx-io
+    path: docs/50-libraries/04-other-official-libraries/10-kotlinx-io.md
+    type: concept
+    phase: 5
+    summary: 멀티플랫폼 I/O
+  - id: lib.others.atomicfu
+    path: docs/50-libraries/04-other-official-libraries/20-atomicfu.md
+    type: concept
+    phase: 5
+    summary: 멀티플랫폼 원자 연산, 표준 라이브러리 원자 타입과의 관계 (상태)
+    status_sensitive: true
+  - id: lib.others.immutable-collections
+    path: docs/50-libraries/04-other-official-libraries/30-immutable-collections.md
+    type: concept
+    phase: 5
+    summary: 영속 컬렉션 (상태)
+    canonical: true
+    status_sensitive: true
+  - id: lib.others.kotlinx-html
+    path: docs/50-libraries/04-other-official-libraries/40-kotlinx-html.md
+    type: concept
+    phase: 5
+    summary: HTML DSL (DSL 장 실습 연결)
+  - id: lib.others.kotlinx-benchmark
+    path: docs/50-libraries/04-other-official-libraries/50-kotlinx-benchmark.md
+    type: concept
+    phase: 5
+    summary: 멀티플랫폼 벤치마크 (대표 사용법; 성능 분석 문서에서 링크)
+  - id: lib.others.other-libraries
+    path: docs/50-libraries/04-other-official-libraries/60-other-libraries.md
+    type: concept
+    phase: 5
+    summary: 그 밖의 JetBrains 공식 라이브러리 개요(kotlinx.rpc 실험적, DataFrame, Kandy 등), 유지보수가 중단된 라이브러리(kotlinx-cli) 안내 (상태)
+    status_sensitive: true
+  - id: lib.others.library-landscape
+    path: docs/50-libraries/04-other-official-libraries/70-library-landscape.md
+    type: concept
+    phase: 5
+    summary: 공식 라이브러리 목록·안정성 표, 서드파티와의 구분 기준
+  - id: plat.overview
+    path: docs/60-platforms/01-overview/index.md
+    type: chapter
+    phase: 3
+    summary: 장 개요
+  - id: plat.overview.compilation-pipeline
+    path: docs/60-platforms/01-overview/10-compilation-pipeline.md
+    type: concept
+    phase: 3
+    summary: 공통 프런트엔드 → IR → 플랫폼 백엔드, 산출물 비교
+    canonical: true
+    viz:
+      - V28
+  - id: plat.overview.language-vs-platform
+    path: docs/60-platforms/01-overview/20-language-vs-platform.md
+    type: practice
+    phase: 3
+    summary: 언어 보장 vs 플랫폼 차이 표(숫자, 문자열, 예외, 리플렉션, 스레드, 메모리, 시작 시간)
+    canonical: true
+  - id: plat.overview.choosing-a-target
+    path: docs/60-platforms/01-overview/30-choosing-a-target.md
+    type: practice
+    phase: 3
+    summary: 목표별 플랫폼 선택 기준
+  - id: plat.jvm
+    path: docs/60-platforms/02-jvm/index.md
+    type: chapter
+    phase: 3
+    summary: 장 개요
+  - id: plat.jvm.jvm-basics
+    path: docs/60-platforms/02-jvm/10-jvm-basics.md
+    type: concept
+    phase: 3
+    summary: 클래스 로딩, 바이트코드, 인터프리터와 JIT, 스택·힙, GC 개요
+    canonical: true
+  - id: plat.jvm.reading-bytecode
+    path: docs/60-platforms/02-jvm/20-reading-bytecode.md
+    type: concept
+    phase: 3
+    summary: '`javap`, IDE의 바이트코드 보기·디컴파일, 읽는 요령'
+    canonical: true
+  - id: plat.jvm.kotlin-to-jvm-map
+    path: docs/60-platforms/02-jvm/30-kotlin-to-jvm-map.md
+    type: concept
+    phase: 3
+    summary: 코틀린 구성 요소 → JVM 표현 대응표 (각 장 90번대와 양방향 링크)
+    canonical: true
+    viz:
+      - V39
+  - id: plat.jvm.calling-java-from-kotlin
+    path: docs/60-platforms/02-jvm/40-calling-java-from-kotlin.md
+    type: concept
+    phase: 3
+    summary: 게터/세터→프로퍼티, **플랫폼 타입(`T!`)**, nullability 어노테이션(JSpecify는 2.1.0부터 기본 엄격 모드, 그 밖의 계열), SAM, 자바 컬렉션, 키워드 충돌
+    canonical: true
+  - id: plat.jvm.calling-kotlin-from-java
+    path: docs/60-platforms/02-jvm/50-calling-kotlin-from-java.md
+    type: concept
+    phase: 3
+    summary: >-
+      `@JvmStatic`/`@JvmOverloads`/`@JvmField`/`@JvmName`/`@JvmRecord`/`@Throws`, 인터페이스 기본 메서드 컴파일 모드(`-jvm-default`, 2.2.0 안정), value class 노출(`@JvmName` 활용;
+      실험적인 `@JvmExposeBoxed`는 `30-core/15/85`) (상태)
+    canonical: true
+    viz:
+      - V39
+    status_sensitive: true
+  - id: plat.jvm.java-to-kotlin-migration
+    path: docs/60-platforms/02-jvm/60-java-to-kotlin-migration.md
+    type: concept
+    phase: 3
+    summary: J2K 변환기, 점진적 전환 전략, 혼합 프로젝트 빌드
+  - id: plat.jvm.jvm-memory-and-gc
+    path: docs/60-platforms/02-jvm/70-jvm-memory-and-gc.md
+    type: concept
+    phase: 4
+    summary: 힙 구조, 주요 GC 개요, 코틀린 코드에서 할당이 생기는 지점(박싱·람다·중간 컬렉션)
+    viz:
+      - V33
+  - id: plat.jvm.jvm-performance-analysis
+    path: docs/60-platforms/02-jvm/80-jvm-performance-analysis.md
+    type: concept
+    phase: 4
+    summary: 벤치마크(JMH/kotlinx-benchmark), JFR, 프로파일러, 힙 덤프, 마이크로벤치마크 함정
+  - id: plat.jvm.jvm-targets-and-toolchains
+    path: docs/60-platforms/02-jvm/85-jvm-targets-and-toolchains.md
+    type: concept
+    phase: 4
+    summary: '`jvmTarget`, 툴체인, 자바 버전별 기능(레코드·sealed·가상 스레드)과 코틀린 (상태)'
+    status_sensitive: true
+  - id: plat.jvm.deep-jvm-internals
+    path: docs/60-platforms/02-jvm/90-deep-jvm-internals.md
+    type: deep-dive
+    phase: 4
+    summary: '[L3] invokedynamic 활용(람다 2.0.0 기본, JVM 21+의 `when` 2.4.20 기본), 문자열 연결, 클래스 초기화와 companion, 메타데이터 (상태)'
+    status_sensitive: true
+    level: L3
+  - id: plat.jvm.review
+    path: docs/60-platforms/02-jvm/99-review.md
+    type: review
+    phase: 4
+  - id: plat.js
+    path: docs/60-platforms/03-js/index.md
+    type: chapter
+    phase: 7
+    summary: 장 개요
+  - id: plat.js.js-runtime-model
+    path: docs/60-platforms/03-js/10-js-runtime-model.md
+    type: concept
+    phase: 7
+    summary: JS 엔진·이벤트 루프·단일 스레드 (기초 문서 링크)
+  - id: plat.js.setup-and-modules
+    path: docs/60-platforms/03-js/20-setup-and-modules.md
+    type: concept
+    phase: 7
+    summary: Gradle 설정, 브라우저/Node 타깃, 모듈 형식, npm 의존성 (상태)
+    status_sensitive: true
+  - id: plat.js.js-interop
+    path: docs/60-platforms/03-js/30-js-interop.md
+    type: concept
+    phase: 7
+    summary: '`external` 선언, `dynamic`, `@JsExport`, `@JsName`, TypeScript 선언 생성 (상태)'
+    status_sensitive: true
+  - id: plat.js.js-semantics-differences
+    path: docs/60-platforms/03-js/40-js-semantics-differences.md
+    type: concept
+    phase: 7
+    summary: '숫자(`Long`의 표현은 ECMAScript 타깃에 따라 다름: `es2020`에서 `BigInt`)·문자열·예외·리플렉션 차이 (상태)'
+    status_sensitive: true
+  - id: plat.js.coroutines-on-js
+    path: docs/60-platforms/03-js/50-coroutines-on-js.md
+    type: concept
+    phase: 7
+    summary: Promise 연동, JS의 디스패처
+  - id: plat.js.deep-js-output
+    path: docs/60-platforms/03-js/90-deep-js-output.md
+    type: deep-dive
+    phase: 7
+    summary: '[L3] 생성된 JS 읽기, 불필요 코드 제거, 크기 최적화'
+    level: L3
+  - id: plat.js.review
+    path: docs/60-platforms/03-js/99-review.md
+    type: review
+    phase: 7
+  - id: plat.wasm
+    path: docs/60-platforms/04-wasm/index.md
+    type: chapter
+    phase: 7
+    summary: 장 개요
+  - id: plat.wasm.webassembly-basics
+    path: docs/60-platforms/04-wasm/10-webassembly-basics.md
+    type: concept
+    phase: 7
+    summary: WebAssembly, GC 제안(WasmGC), 브라우저 요구 사항 (상태)
+    status_sensitive: true
+  - id: plat.wasm.wasm-targets
+    path: docs/60-platforms/04-wasm/20-wasm-targets.md
+    type: concept
+    phase: 7
+    summary: '`wasmJs` vs `wasmWasi`, 각각의 안정성 (상태)'
+    status_sensitive: true
+  - id: plat.wasm.wasm-js-interop
+    path: docs/60-platforms/04-wasm/30-wasm-js-interop.md
+    type: concept
+    phase: 7
+    summary: JS 상호운용 타입과 제약 (상태)
+    status_sensitive: true
+  - id: plat.wasm.wasm-vs-js
+    path: docs/60-platforms/04-wasm/40-wasm-vs-js.md
+    type: practice
+    phase: 7
+    summary: '선택 기준: 성능·크기·호환성·UI 프레임워크'
+  - id: plat.wasm.debugging-wasm
+    path: docs/60-platforms/04-wasm/50-debugging-wasm.md
+    type: concept
+    phase: 7
+    summary: 브라우저 디버깅, 소스 맵 (상태)
+    status_sensitive: true
+  - id: plat.wasm.review
+    path: docs/60-platforms/04-wasm/99-review.md
+    type: review
+    phase: 7
+  - id: plat.native
+    path: docs/60-platforms/05-native/index.md
+    type: chapter
+    phase: 7
+    summary: 장 개요
+  - id: plat.native.native-execution-model
+    path: docs/60-platforms/05-native/10-native-execution-model.md
+    type: concept
+    phase: 7
+    summary: LLVM 기반 AOT, VM 없는 런타임 구성
+    canonical: true
+  - id: plat.native.targets-and-tiers
+    path: docs/60-platforms/05-native/20-targets-and-tiers.md
+    type: concept
+    phase: 7
+    summary: 타깃 목록과 지원 등급, 호스트 제약(Apple 타깃은 macOS 필요) (상태)
+    status_sensitive: true
+  - id: plat.native.memory-management
+    path: docs/60-platforms/05-native/30-memory-management.md
+    type: concept
+    phase: 7
+    summary: 현재 메모리 관리자(1.7.20 기본, 구 관리자는 1.9.20 제거), 추적형 GC(2.4.0부터 동시 마크·스윕 기본), Swift/ObjC ARC와의 공존, 조정 옵션 (상태)
+    canonical: true
+    status_sensitive: true
+  - id: plat.native.concurrency-on-native
+    path: docs/60-platforms/05-native/40-concurrency-on-native.md
+    type: concept
+    phase: 7
+    summary: 스레드와 코루틴, 과거 모델(freeze 등)은 역사 상자로만 (상태)
+    status_sensitive: true
+  - id: plat.native.c-interop
+    path: docs/60-platforms/05-native/50-c-interop.md
+    type: concept
+    phase: 7
+    summary: cinterop, `.def` 파일, 포인터와 메모리 고정
+  - id: plat.native.objc-swift-interop
+    path: docs/60-platforms/05-native/60-objc-swift-interop.md
+    type: concept
+    phase: 7
+    summary: Objective-C 경유 상호운용(Beta), Swift에서 보이는 모습, Swift export(2.4.0 Alpha → 2.5.0-Beta에서 Beta 예고), Swift 패키지 가져오기 (상태)
+    status_sensitive: true
+  - id: plat.native.final-binaries
+    path: docs/60-platforms/05-native/70-final-binaries.md
+    type: concept
+    phase: 7
+    summary: 실행 파일, 프레임워크, 정적·동적 라이브러리
+  - id: plat.native.debugging-and-profiling
+    path: docs/60-platforms/05-native/80-debugging-and-profiling.md
+    type: concept
+    phase: 7
+    summary: 네이티브 디버깅·프로파일링 도구
+  - id: plat.native.review
+    path: docs/60-platforms/05-native/99-review.md
+    type: review
+    phase: 7
+  - id: kmp.concepts
+    path: docs/70-multiplatform/01-concepts/index.md
+    type: chapter
+    phase: 7
+    summary: 장 개요
+  - id: kmp.concepts.why-multiplatform
+    path: docs/70-multiplatform/01-concepts/10-why-multiplatform.md
+    type: concept
+    phase: 7
+    summary: 공유 범위 스펙트럼(로직만 ~ UI까지), 장단점
+  - id: kmp.concepts.targets-and-source-sets
+    path: docs/70-multiplatform/01-concepts/20-targets-and-source-sets.md
+    type: concept
+    phase: 7
+    summary: 타깃, 소스셋, 기본 계층 템플릿, JS+Wasm 공유 `webMain`(2.2.20), K2의 공통/플랫폼 코드 엄격 분리(2.0.0)
+    canonical: true
+    viz:
+      - V29
+  - id: kmp.concepts.expect-actual
+    path: docs/70-multiplatform/01-concepts/30-expect-actual.md
+    type: concept
+    phase: 7
+    summary: expect/actual 함수·프로퍼티·인터페이스 등(안정), expect/actual **클래스는 Beta**, 인터페이스+주입 대안
+    canonical: true
+    viz:
+      - V30
+  - id: kmp.concepts.dependencies
+    path: docs/70-multiplatform/01-concepts/40-dependencies.md
+    type: concept
+    phase: 7
+    summary: 공통·플랫폼 의존성, 멀티플랫폼 라이브러리 찾기
+  - id: kmp.concepts.compilation-and-artifacts
+    path: docs/70-multiplatform/01-concepts/50-compilation-and-artifacts.md
+    type: concept
+    phase: 7
+    summary: klib, 메타데이터 컴파일, 플랫폼별 산출물
+  - id: kmp.concepts.review
+    path: docs/70-multiplatform/01-concepts/99-review.md
+    type: review
+    phase: 7
+  - id: kmp.practice
+    path: docs/70-multiplatform/02-in-practice/index.md
+    type: chapter
+    phase: 7
+    summary: 장 개요
+  - id: kmp.practice.project-setup
+    path: docs/70-multiplatform/02-in-practice/10-project-setup.md
+    type: concept
+    phase: 7
+    summary: 템플릿·마법사, Gradle DSL, AGP 9 이후 구조(앱 진입점 모듈 분리, `com.android.kotlin.multiplatform.library`), 안드로이드 소스셋 레이아웃 (상태)
+    status_sensitive: true
+  - id: kmp.practice.sharing-strategies
+    path: docs/70-multiplatform/02-in-practice/20-sharing-strategies.md
+    type: concept
+    phase: 7
+    summary: 네트워킹·저장소·직렬화·날짜·의존성 주입을 공유하는 방법
+  - id: kmp.practice.ios-integration
+    path: docs/70-multiplatform/02-in-practice/30-ios-integration.md
+    type: concept
+    phase: 7
+    summary: 프레임워크 배포, Swift에서의 사용성, 코루틴·Flow 노출 (상태)
+    status_sensitive: true
+  - id: kmp.practice.testing-kmp
+    path: docs/70-multiplatform/02-in-practice/40-testing-kmp.md
+    type: concept
+    phase: 7
+    summary: '`commonTest`, 플랫폼별 테스트 실행'
+  - id: kmp.practice.publishing-kmp-libraries
+    path: docs/70-multiplatform/02-in-practice/50-publishing-kmp-libraries.md
+    type: concept
+    phase: 7
+    summary: 게시, 메타데이터, 호환성 (대표는 `90-engineering/03`과 분담)
+  - id: kmp.practice.kmp-pitfalls
+    path: docs/70-multiplatform/02-in-practice/80-kmp-pitfalls.md
+    type: practice
+    phase: 7
+    summary: 흔한 문제(플랫폼 API 누수, 과도한 expect/actual 등)
+  - id: kmp.practice.review
+    path: docs/70-multiplatform/02-in-practice/99-review.md
+    type: review
+    phase: 7
+  - id: tool.gradle
+    path: docs/80-tooling/01-gradle/index.md
+    type: chapter
+    phase: 3
+    summary: 장 개요
+  - id: tool.gradle.gradle-mental-model
+    path: docs/80-tooling/01-gradle/10-gradle-mental-model.md
+    type: concept
+    phase: 5
+    summary: 프로젝트·태스크·플러그인, 초기화·구성·실행 단계
+    canonical: true
+    viz:
+      - V31
+  - id: tool.gradle.kotlin-dsl
+    path: docs/80-tooling/01-gradle/20-kotlin-dsl.md
+    type: concept
+    phase: 3
+    summary: '`build.gradle.kts`, 타입 안전 접근자, Groovy DSL과의 차이'
+  - id: tool.gradle.dependencies
+    path: docs/80-tooling/01-gradle/30-dependencies.md
+    type: concept
+    phase: 3
+    summary: 구성(`implementation`/`api`/`compileOnly`/`runtimeOnly`), 전이 의존성, 충돌 해결, 버전 카탈로그, BOM
+    canonical: true
+    viz:
+      - V32
+  - id: tool.gradle.kotlin-gradle-plugin
+    path: docs/80-tooling/01-gradle/40-kotlin-gradle-plugin.md
+    type: concept
+    phase: 3
+    summary: '`compilerOptions`, 툴체인, 소스셋 (상태)'
+    canonical: true
+    status_sensitive: true
+  - id: tool.gradle.multi-module-and-build-logic
+    path: docs/80-tooling/01-gradle/50-multi-module-and-build-logic.md
+    type: concept
+    phase: 5
+    summary: 멀티 모듈, 컨벤션 플러그인, 모듈 경계
+  - id: tool.gradle.build-performance
+    path: docs/80-tooling/01-gradle/60-build-performance.md
+    type: concept
+    phase: 5
+    summary: 증분 컴파일, 빌드 캐시, 구성 캐시, 데몬, 빌드 리포트
+  - id: tool.gradle.other-build-tools
+    path: docs/80-tooling/01-gradle/70-other-build-tools.md
+    type: concept
+    phase: 5
+    summary: Maven(안정, 2.3.20의 기본값 자동 구성), Kotlin Toolchain(구 Amper, `module.yaml` 선언형, Alpha), Build Tools API(JVM Beta), `kotlinc` 직접 사용 (상태)
+    status_sensitive: true
+  - id: tool.gradle.reproducible-builds
+    path: docs/80-tooling/01-gradle/80-reproducible-builds.md
+    type: concept
+    phase: 5
+    summary: 의존성 잠금, 검증 메타데이터, Wrapper
+  - id: tool.gradle.review
+    path: docs/80-tooling/01-gradle/99-review.md
+    type: review
+    phase: 5
+  - id: tool.compiler
+    path: docs/80-tooling/02-compiler/index.md
+    type: chapter
+    phase: 4
+    summary: 장 개요
+  - id: tool.compiler.compiler-overview
+    path: docs/80-tooling/02-compiler/10-compiler-overview.md
+    type: concept
+    phase: 4
+    summary: '단계 지도: 파싱 → 프런트엔드(이름 해석·타입 추론·검사) → IR → 로어링 → 백엔드'
+    canonical: true
+    viz:
+      - V28
+  - id: tool.compiler.k2
+    path: docs/80-tooling/02-compiler/20-k2.md
+    type: concept
+    phase: 4
+    summary: K2에서 바뀐 점, 마이그레이션 체크리스트 (상태)
+    status_sensitive: true
+  - id: tool.compiler.options-and-diagnostics
+    path: docs/80-tooling/02-compiler/30-options-and-diagnostics.md
+    type: concept
+    phase: 4
+    summary: 주요 옵션, 경고·오류 수준 제어, 진단 메시지 읽기 (상태)
+    status_sensitive: true
+  - id: tool.compiler.incremental-compilation-and-abi
+    path: docs/80-tooling/02-compiler/40-incremental-compilation-and-abi.md
+    type: concept
+    phase: 4
+    summary: 증분 컴파일의 원리, ABI 변화와 재컴파일 범위
+  - id: tool.compiler.reading-the-spec
+    path: docs/80-tooling/02-compiler/50-reading-the-spec.md
+    type: concept
+    phase: 4
+    summary: 언어 명세의 구조(20개 장)와 읽는 법; **현재 공개 명세는 언어 버전 1.9 기준**이므로 이후 기능은 KEEP·공식 문서로 확인해야 한다는 점, 명세와 구현이 다를 때
+  - id: tool.compiler.deep-fir-and-ir
+    path: docs/80-tooling/02-compiler/90-deep-fir-and-ir.md
+    type: deep-dive
+    phase: 4
+    summary: '[L3] 중간 표현 덤프 보기, 로어링 예 (구현 세부)'
+    level: L3
+  - id: tool.compiler.review
+    path: docs/80-tooling/02-compiler/99-review.md
+    type: review
+    phase: 4
+  - id: tool.codegen
+    path: docs/80-tooling/03-code-generation/index.md
+    type: chapter
+    phase: 5
+    summary: 장 개요
+  - id: tool.codegen.codegen-landscape
+    path: docs/80-tooling/03-code-generation/10-codegen-landscape.md
+    type: concept
+    phase: 5
+    summary: 런타임 리플렉션 vs 어노테이션 처리 vs 컴파일러 플러그인 비교
+    canonical: true
+  - id: tool.codegen.ksp
+    path: docs/80-tooling/03-code-generation/20-ksp.md
+    type: concept
+    phase: 5
+    summary: KSP 개념, 프로세서 작성, 증분 처리; KSP2만 지원(KSP1 제거), 2.3.0부터 KSP 버전이 코틀린 버전과 분리 (상태)
+    canonical: true
+    status_sensitive: true
+  - id: tool.codegen.kapt
+    path: docs/80-tooling/03-code-generation/30-kapt.md
+    type: concept
+    phase: 5
+    summary: kapt의 동작(자바 스텁 생성), 공식 권고(KSP 전환), AGP 9 내장 코틀린과의 비호환 (상태)
+    status_sensitive: true
+  - id: tool.codegen.official-compiler-plugins
+    path: docs/80-tooling/03-code-generation/40-official-compiler-plugins.md
+    type: concept
+    phase: 5
+    summary: >-
+      코틀린 팀 플러그인(all-open/spring, no-arg/jpa, SAM-with-receiver, serialization, power-assert(실험적), Lombok(Alpha), js-plain-objects, AtomicFU, DataFrame,
+      jvm-abi-gen)과 구글 플러그인(Compose, Parcelize) — 각각 무엇을 왜 바꾸나 (상태)
+    canonical: true
+    status_sensitive: true
+  - id: tool.codegen.writing-compiler-plugins
+    path: docs/80-tooling/03-code-generation/50-writing-compiler-plugins.md
+    type: concept
+    phase: 5
+    summary: 플러그인 구조(FIR 확장점·IR 생성 확장점), **API가 매 릴리스마다 깨질 수 있다는 공식 경고**, 버전 고정 최소 예제 (상태)
+    status_sensitive: true
+  - id: tool.codegen.review
+    path: docs/80-tooling/03-code-generation/99-review.md
+    type: review
+    phase: 5
+  - id: tool.testing
+    path: docs/80-tooling/04-testing/index.md
+    type: chapter
+    phase: 2
+    summary: 장 개요
+  - id: tool.testing.testing-foundations
+    path: docs/80-tooling/04-testing/10-testing-foundations.md
+    type: concept
+    phase: 2
+    summary: 테스트 종류, 테스트 더블, 테스트 가능한 설계
+    canonical: true
+  - id: tool.testing.kotlin-test
+    path: docs/80-tooling/04-testing/20-kotlin-test.md
+    type: concept
+    phase: 2
+    summary: '`kotlin.test`, 멀티플랫폼 테스트, 어설션'
+  - id: tool.testing.junit-on-jvm
+    path: docs/80-tooling/04-testing/30-junit-on-jvm.md
+    type: concept
+    phase: 5
+    summary: JVM에서 JUnit 연동(공식 튜토리얼은 JUnit 6 기준, `suspend` 테스트 메서드), `kotlin-test`의 프레임워크 추론 (상태)
+    status_sensitive: true
+  - id: tool.testing.power-assert
+    path: docs/80-tooling/04-testing/40-power-assert.md
+    type: concept
+    phase: 5
+    summary: power-assert 플러그인(실험적), 기본 대상 함수와 설정 (상태)
+    status_sensitive: true
+  - id: tool.testing.test-doubles
+    path: docs/80-tooling/04-testing/50-test-doubles.md
+    type: concept
+    phase: 5
+    summary: 페이크 우선 원칙, 목 라이브러리 사용 시 주의 (서드파티 표기)
+  - id: tool.testing.integration-tests
+    path: docs/80-tooling/04-testing/60-integration-tests.md
+    type: concept
+    phase: 5
+    summary: 소스셋 분리, 컨테이너 기반 테스트(서드파티), 픽스처
+  - id: tool.testing.property-based-and-snapshot
+    path: docs/80-tooling/04-testing/70-property-based-and-snapshot.md
+    type: concept
+    phase: 5
+    summary: 속성 기반·스냅숏 테스트 개요 (서드파티)
+  - id: tool.testing.coverage
+    path: docs/80-tooling/04-testing/80-coverage.md
+    type: concept
+    phase: 5
+    summary: 커버리지 측정 (Kover 등, 상태)
+  - id: tool.testing.review
+    path: docs/80-tooling/04-testing/99-review.md
+    type: review
+    phase: 5
+  - id: tool.debugging
+    path: docs/80-tooling/05-debugging-logging/index.md
+    type: chapter
+    phase: 5
+    summary: 장 개요
+  - id: tool.debugging.debugger-basics
+    path: docs/80-tooling/05-debugging-logging/10-debugger-basics.md
+    type: concept
+    phase: 5
+    summary: 중단점, 단계 실행, 식 평가, 인라인 함수 디버깅 특성
+  - id: tool.debugging.reading-stack-traces
+    path: docs/80-tooling/05-debugging-logging/20-reading-stack-traces.md
+    type: concept
+    phase: 5
+    summary: 코틀린 스택 트레이스, 람다·인라인·코루틴 프레임
+  - id: tool.debugging.logging
+    path: docs/80-tooling/05-debugging-logging/30-logging.md
+    type: concept
+    phase: 5
+    summary: JVM 로깅 구조, 멀티플랫폼 로깅 선택지, 구조적 로깅
+  - id: tool.debugging.diagnosing-builds
+    path: docs/80-tooling/05-debugging-logging/40-diagnosing-builds.md
+    type: concept
+    phase: 5
+    summary: 빌드 리포트, 의존성 트리 분석
+  - id: tool.quality
+    path: docs/80-tooling/06-quality/index.md
+    type: chapter
+    phase: 5
+    summary: 장 개요
+  - id: tool.quality.coding-conventions
+    path: docs/80-tooling/06-quality/10-coding-conventions.md
+    type: concept
+    phase: 5
+    summary: 공식 코딩 컨벤션 해설
+    canonical: true
+  - id: tool.quality.static-analysis
+    path: docs/80-tooling/06-quality/20-static-analysis.md
+    type: concept
+    phase: 5
+    summary: '컴파일러 경고 제어(`-Werror`, `-Wextra`, 경고 수준 지정), IDE 검사, 외부 린터(detekt·ktlint: K2 기반 2.x는 아직 알파) (상태)'
+    status_sensitive: true
+  - id: tool.quality.formatting
+    path: docs/80-tooling/06-quality/30-formatting.md
+    type: concept
+    phase: 5
+    summary: 포매터 선택(공식 표준화 진행 중인 ktfmt 포함), `.editorconfig` (상태)
+    status_sensitive: true
+  - id: tool.quality.kdoc-and-dokka
+    path: docs/80-tooling/06-quality/40-kdoc-and-dokka.md
+    type: concept
+    phase: 5
+    summary: KDoc 문법, Dokka 2(K2 분석 기본, Gradle 플러그인 v2 기본) (상태)
+    status_sensitive: true
+  - id: tool.quality.ci-pipeline
+    path: docs/80-tooling/06-quality/50-ci-pipeline.md
+    type: concept
+    phase: 5
+    summary: 'CI 구성 예: 빌드·테스트·린트·문서·ABI 검사'
+  - id: tool.ide
+    path: docs/80-tooling/07-ide/index.md
+    type: chapter
+    phase: 5
+    summary: 장 개요
+  - id: tool.ide.intellij-for-kotlin
+    path: docs/80-tooling/07-ide/10-intellij-for-kotlin.md
+    type: concept
+    phase: 5
+    summary: K2 모드(2025.1부터 기본, K1 모드는 2025.3에서 사용 중단 — 제거 버전 미정), 리팩터링, 검사, 바이트코드 보기 (상태)
+    status_sensitive: true
+  - id: tool.ide.other-editors
+    path: docs/80-tooling/07-ide/20-other-editors.md
+    type: concept
+    phase: 5
+    summary: Android Studio, VS Code용 Kotlin LSP(Alpha, JVM 프로젝트만) (상태)
+    status_sensitive: true
+  - id: tool.ide.scripting-and-interactive
+    path: docs/80-tooling/07-ide/30-scripting-and-interactive.md
+    type: concept
+    phase: 5
+    summary: 스크립팅 지원 현황, 노트북 환경의 변화 (상태)
+    status_sensitive: true
+  - id: eng.api
+    path: docs/90-engineering/01-api-and-module-design/index.md
+    type: chapter
+    phase: 6
+    summary: 장 개요
+  - id: eng.api.api-guidelines
+    path: docs/90-engineering/01-api-and-module-design/10-api-guidelines.md
+    type: concept
+    phase: 8
+    summary: 공식 라이브러리 저자 가이드라인 해설
+    canonical: true
+  - id: eng.api.explicit-api-mode
+    path: docs/90-engineering/01-api-and-module-design/20-explicit-api-mode.md
+    type: concept
+    phase: 8
+    summary: 명시적 API 모드
+  - id: eng.api.kotlin-and-java-callers
+    path: docs/90-engineering/01-api-and-module-design/30-kotlin-and-java-callers.md
+    type: concept
+    phase: 8
+    summary: 코틀린·자바 양쪽 호출자를 위한 설계
+  - id: eng.api.opt-in-for-your-api
+    path: docs/90-engineering/01-api-and-module-design/40-opt-in-for-your-api.md
+    type: concept
+    phase: 8
+    summary: 자기 API에 opt-in 요구 적용
+  - id: eng.api.deprecation-lifecycle
+    path: docs/90-engineering/01-api-and-module-design/50-deprecation-lifecycle.md
+    type: concept
+    phase: 8
+    summary: 단계적 폐기, `ReplaceWith`
+    canonical: true
+  - id: eng.api.module-boundaries
+    path: docs/90-engineering/01-api-and-module-design/60-module-boundaries.md
+    type: concept
+    phase: 6
+    summary: 모듈 분리 기준, 의존성 방향, `internal` 활용
+  - id: eng.api.architecture-in-kotlin
+    path: docs/90-engineering/01-api-and-module-design/70-architecture-in-kotlin.md
+    type: concept
+    phase: 6
+    summary: 계층형·헥사고날 등 구조를 코틀린 기능(sealed, value class, 인터페이스)으로 표현
+  - id: eng.compat
+    path: docs/90-engineering/02-compatibility/index.md
+    type: chapter
+    phase: 8
+    summary: 장 개요
+  - id: eng.compat.source-binary-behavioral
+    path: docs/90-engineering/02-compatibility/10-source-binary-behavioral.md
+    type: concept
+    phase: 8
+    summary: 소스·바이너리·동작 호환성 정의
+    canonical: true
+  - id: eng.compat.what-breaks-binary-compat
+    path: docs/90-engineering/02-compatibility/20-what-breaks-binary-compat.md
+    type: concept
+    phase: 8
+    summary: 기본 인자 추가, inline 변경, data class 변경 등 사례
+  - id: eng.compat.abi-validation
+    path: docs/90-engineering/02-compatibility/30-abi-validation.md
+    type: concept
+    phase: 8
+    summary: '공개 ABI 덤프와 검증: KGP 내장 ABI 검증(2.2.0부터 실험적, `checkKotlinAbi`/`updateKotlinAbi`), 독립 BCV 플러그인은 유지보수 모드 (상태)'
+    status_sensitive: true
+  - id: eng.compat.kotlin-version-compatibility
+    path: docs/90-engineering/02-compatibility/40-kotlin-version-compatibility.md
+    type: concept
+    phase: 8
+    summary: 언어·API 버전 옵션, 라이브러리의 최소 코틀린 버전 정책, API 도입 버전 표기(`@IntroducedAt`은 실험 기능 → `30-core/15/85`) (상태)
+    status_sensitive: true
+  - id: eng.library
+    path: docs/90-engineering/03-library-development/index.md
+    type: chapter
+    phase: 8
+    summary: 장 개요
+  - id: eng.library.library-project-setup
+    path: docs/90-engineering/03-library-development/10-library-project-setup.md
+    type: concept
+    phase: 8
+    summary: 라이브러리 프로젝트 구성
+  - id: eng.library.publishing
+    path: docs/90-engineering/03-library-development/20-publishing.md
+    type: concept
+    phase: 8
+    summary: Maven Central 게시(Central Portal), PGP 서명과 KGP 보조 태스크, 멀티플랫폼 게시 (상태)
+    status_sensitive: true
+  - id: eng.library.docs-and-samples
+    path: docs/90-engineering/03-library-development/30-docs-and-samples.md
+    type: concept
+    phase: 8
+    summary: 문서·샘플 관리
+  - id: eng.library.versioning-and-changelog
+    path: docs/90-engineering/03-library-development/40-versioning-and-changelog.md
+    type: concept
+    phase: 8
+    summary: 버전 정책과 변경 기록
+  - id: eng.idioms
+    path: docs/90-engineering/04-refactoring-and-idioms/index.md
+    type: chapter
+    phase: 4
+    summary: 장 개요
+  - id: eng.idioms.kotlin-idioms
+    path: docs/90-engineering/04-refactoring-and-idioms/10-kotlin-idioms.md
+    type: concept
+    phase: 4
+    summary: 공식 관용구 해설과 판단 기준
+  - id: eng.idioms.refactoring-java-style-code
+    path: docs/90-engineering/04-refactoring-and-idioms/20-refactoring-java-style-code.md
+    type: concept
+    phase: 4
+    summary: 자바식 코틀린을 코틀린답게
+  - id: eng.idioms.anti-patterns
+    path: docs/90-engineering/04-refactoring-and-idioms/30-anti-patterns.md
+    type: practice
+    phase: 4
+    summary: 전 영역 안티패턴 색인 (각 장 링크)
+  - id: eng.ops
+    path: docs/90-engineering/05-operations/index.md
+    type: chapter
+    phase: 6
+    summary: 장 개요
+  - id: eng.ops.performance-troubleshooting
+    path: docs/90-engineering/05-operations/10-performance-troubleshooting.md
+    type: concept
+    phase: 6
+    summary: 측정 우선, 프로파일링 절차
+  - id: eng.ops.production-diagnostics
+    path: docs/90-engineering/05-operations/20-production-diagnostics.md
+    type: concept
+    phase: 6
+    summary: 로그·메트릭·덤프·코루틴 덤프
+  - id: eng.ops.upgrading-kotlin
+    path: docs/90-engineering/05-operations/30-upgrading-kotlin.md
+    type: concept
+    phase: 6
+    summary: 버전 업그레이드 절차, 호환성 가이드 읽기 (상태)
+    status_sensitive: true
+  - id: track.server
+    path: docs/tracks/server/index.md
+    type: chapter
+    phase: 6
+    summary: 트랙 소개, 필요한 핵심 문서 목록
+  - id: track.server.foundations
+    path: docs/tracks/server/01-foundations/index.md
+    type: chapter
+    phase: 6
+    summary: 장 개요
+  - id: track.server.foundations.server-model
+    path: docs/tracks/server/01-foundations/10-server-model.md
+    type: concept
+    phase: 6
+    summary: 요청 처리 모델, 스레드 풀·이벤트 루프·코루틴
+  - id: track.server.foundations.jvm-server-runtime
+    path: docs/tracks/server/01-foundations/20-jvm-server-runtime.md
+    type: concept
+    phase: 6
+    summary: JVM 서버 런타임, 가상 스레드와 코루틴의 조합 (상태)
+    status_sensitive: true
+  - id: track.server.ktor
+    path: docs/tracks/server/02-ktor/index.md
+    type: chapter
+    phase: 6
+    summary: 장 개요
+  - id: track.server.ktor.overview
+    path: docs/tracks/server/02-ktor/10-overview.md
+    type: concept
+    phase: 6
+    summary: Ktor 3.x 구조, 서버·클라이언트 엔진, 플러그인, 멀티플랫폼 범위 (상태)
+    status_sensitive: true
+  - id: track.server.ktor.routing-and-plugins
+    path: docs/tracks/server/02-ktor/20-routing-and-plugins.md
+    type: concept
+    phase: 6
+    summary: 라우팅 DSL, 플러그인 작성
+  - id: track.server.ktor.content-negotiation
+    path: docs/tracks/server/02-ktor/30-content-negotiation.md
+    type: concept
+    phase: 6
+    summary: 직렬화 연동
+  - id: track.server.ktor.ktor-client
+    path: docs/tracks/server/02-ktor/40-ktor-client.md
+    type: concept
+    phase: 6
+    summary: 멀티플랫폼 HTTP 클라이언트
+  - id: track.server.ktor.testing
+    path: docs/tracks/server/02-ktor/50-testing.md
+    type: concept
+    phase: 6
+    summary: 테스트 호스트
+  - id: track.server.ktor.deployment
+    path: docs/tracks/server/02-ktor/60-deployment.md
+    type: concept
+    phase: 6
+    summary: 패키징과 배포
+  - id: track.server.ktor.deep-pipeline
+    path: docs/tracks/server/02-ktor/90-deep-pipeline.md
+    type: deep-dive
+    phase: 6
+    summary: '[L3] 요청 파이프라인 내부'
+    level: L3
+  - id: track.server.spring
+    path: docs/tracks/server/03-spring/index.md
+    type: chapter
+    phase: 6
+    summary: 장 개요
+  - id: track.server.spring.why-and-setup
+    path: docs/tracks/server/03-spring/10-why-and-setup.md
+    type: concept
+    phase: 6
+    summary: Spring Framework 7 / Boot 4의 코틀린 기준(2.2 이상), 필요한 플러그인(kotlin-spring·kotlin-jpa)이 하는 일 (상태)
+    status_sensitive: true
+  - id: track.server.spring.null-safety
+    path: docs/tracks/server/03-spring/20-null-safety.md
+    type: concept
+    phase: 6
+    summary: JSpecify 기반 null 안전성과 코틀린의 엄격 처리, 플랫폼 타입이 사라진 API (상태)
+    status_sensitive: true
+  - id: track.server.spring.coroutines
+    path: docs/tracks/server/03-spring/30-coroutines.md
+    type: concept
+    phase: 6
+    summary: 스프링의 코루틴 지원 (상태)
+    status_sensitive: true
+  - id: track.server.spring.kotlin-dsls
+    path: docs/tracks/server/03-spring/40-kotlin-dsls.md
+    type: concept
+    phase: 6
+    summary: 스프링의 코틀린 DSL
+  - id: track.server.spring.data-access-pitfalls
+    path: docs/tracks/server/03-spring/50-data-access-pitfalls.md
+    type: practice
+    phase: 6
+    summary: JPA 엔티티와 data class·final 클래스 문제
+  - id: track.server.spring.testing
+    path: docs/tracks/server/03-spring/60-testing.md
+    type: concept
+    phase: 6
+    summary: 테스트 구성
+  - id: track.server.data
+    path: docs/tracks/server/04-data-access/index.md
+    type: chapter
+    phase: 6
+    summary: 장 개요
+  - id: track.server.data.exposed
+    path: docs/tracks/server/04-data-access/10-exposed.md
+    type: concept
+    phase: 6
+    summary: Exposed(1.0부터 안정 API, R2DBC 지원) (상태)
+    status_sensitive: true
+  - id: track.server.data.jdbc-and-r2dbc
+    path: docs/tracks/server/04-data-access/20-jdbc-and-r2dbc.md
+    type: concept
+    phase: 6
+    summary: 저수준 접근과 코루틴
+  - id: track.server.others
+    path: docs/tracks/server/05-other-frameworks/index.md
+    type: chapter
+    phase: 6
+    summary: 장 개요
+  - id: track.server.others.overview
+    path: docs/tracks/server/05-other-frameworks/10-overview.md
+    type: concept
+    phase: 6
+    summary: Micronaut·Quarkus 등 개요 (상태)
+    status_sensitive: true
+  - id: track.server.production
+    path: docs/tracks/server/06-production/index.md
+    type: chapter
+    phase: 6
+    summary: 장 개요
+  - id: track.server.production.observability
+    path: docs/tracks/server/06-production/10-observability.md
+    type: concept
+    phase: 6
+    summary: 로깅·메트릭·추적과 코루틴 컨텍스트
+  - id: track.server.production.native-image
+    path: docs/tracks/server/06-production/20-native-image.md
+    type: concept
+    phase: 6
+    summary: AOT 네이티브 이미지와 코틀린 (상태)
+    status_sensitive: true
+  - id: track.android
+    path: docs/tracks/android/index.md
+    type: chapter
+    phase: 6
+  - id: track.android.foundations
+    path: docs/tracks/android/01-foundations/index.md
+    type: chapter
+    phase: 6
+    summary: 장 개요
+  - id: track.android.foundations.android-app-model
+    path: docs/tracks/android/01-foundations/10-android-app-model.md
+    type: concept
+    phase: 6
+    summary: 앱 구성 요소, 수명 주기, 프로세스 모델
+  - id: track.android.foundations.kotlin-on-android
+    path: docs/tracks/android/01-foundations/20-kotlin-on-android.md
+    type: concept
+    phase: 6
+    summary: Kotlin-first(2019), AGP 9의 내장 코틀린 지원과 kapt 비호환 (상태)
+    status_sensitive: true
+  - id: track.android.coroutines
+    path: docs/tracks/android/02-coroutines/index.md
+    type: chapter
+    phase: 6
+    summary: 장 개요
+  - id: track.android.coroutines.lifecycle-scopes
+    path: docs/tracks/android/02-coroutines/10-lifecycle-scopes.md
+    type: concept
+    phase: 6
+    summary: 수명 주기 연동 스코프
+  - id: track.android.coroutines.flows-and-lifecycle
+    path: docs/tracks/android/02-coroutines/20-flows-and-lifecycle.md
+    type: concept
+    phase: 6
+    summary: 수명 주기를 고려한 수집
+  - id: track.android.compose
+    path: docs/tracks/android/03-compose/index.md
+    type: chapter
+    phase: 6
+    summary: 장 개요
+  - id: track.android.compose.declarative-ui
+    path: docs/tracks/android/03-compose/10-declarative-ui.md
+    type: concept
+    phase: 6
+    summary: 선언형 UI 사고방식
+  - id: track.android.compose.composition-and-recomposition
+    path: docs/tracks/android/03-compose/20-composition-and-recomposition.md
+    type: concept
+    phase: 6
+    summary: 컴포지션·재구성
+    canonical: true
+    viz:
+      - V34
+  - id: track.android.compose.state
+    path: docs/tracks/android/03-compose/30-state.md
+    type: concept
+    phase: 6
+    summary: 상태 보관과 끌어올리기
+  - id: track.android.compose.side-effects
+    path: docs/tracks/android/03-compose/40-side-effects.md
+    type: concept
+    phase: 6
+    summary: 부수 효과 API와 코루틴
+  - id: track.android.compose.compose-compiler
+    path: docs/tracks/android/03-compose/50-compose-compiler.md
+    type: concept
+    phase: 6
+    summary: 컴파일러 플러그인이 하는 일, 안정성 추론 (상태)
+    status_sensitive: true
+  - id: track.android.compose.performance
+    path: docs/tracks/android/03-compose/60-performance.md
+    type: concept
+    phase: 6
+    summary: 재구성 최적화
+  - id: track.android.architecture
+    path: docs/tracks/android/04-architecture/index.md
+    type: chapter
+    phase: 6
+    summary: 장 개요
+  - id: track.android.architecture.udf-and-viewmodel
+    path: docs/tracks/android/04-architecture/10-udf-and-viewmodel.md
+    type: concept
+    phase: 6
+    summary: 단방향 데이터 흐름
+  - id: track.android.architecture.data-layer
+    path: docs/tracks/android/04-architecture/20-data-layer.md
+    type: concept
+    phase: 6
+    summary: 로컬 DB(KSP 기반)·저장소 (상태)
+    status_sensitive: true
+  - id: track.android.build
+    path: docs/tracks/android/05-build-and-tools/index.md
+    type: chapter
+    phase: 6
+    summary: 장 개요
+  - id: track.android.build.agp-and-kotlin
+    path: docs/tracks/android/05-build-and-tools/10-agp-and-kotlin.md
+    type: concept
+    phase: 6
+    summary: 안드로이드 빌드와 코틀린 (상태)
+    status_sensitive: true
+  - id: track.android.build.parcelize
+    path: docs/tracks/android/05-build-and-tools/20-parcelize.md
+    type: concept
+    phase: 6
+  - id: track.android.build.testing
+    path: docs/tracks/android/05-build-and-tools/30-testing.md
+    type: concept
+    phase: 6
+  - id: track.cmp
+    path: docs/tracks/compose-multiplatform/index.md
+    type: chapter
+    phase: 7
+  - id: track.cmp.overview-and-stability
+    path: docs/tracks/compose-multiplatform/10-overview-and-stability.md
+    type: concept
+    phase: 7
+    summary: 플랫폼별 안정성(Android·iOS·데스크톱 안정, 웹은 Beta), Jetpack Compose와의 관계 (상태)
+    canonical: true
+    status_sensitive: true
+  - id: track.cmp.shared-ui-project
+    path: docs/tracks/compose-multiplatform/20-shared-ui-project.md
+    type: concept
+    phase: 7
+    summary: 공유 UI 프로젝트 구성
+  - id: track.cmp.resources
+    path: docs/tracks/compose-multiplatform/30-resources.md
+    type: concept
+    phase: 7
+    summary: 리소스 관리
+  - id: track.cmp.navigation-and-lifecycle
+    path: docs/tracks/compose-multiplatform/40-navigation-and-lifecycle.md
+    type: concept
+    phase: 7
+    summary: 내비게이션·수명 주기 (상태)
+    status_sensitive: true
+  - id: track.cmp.platform-interop
+    path: docs/tracks/compose-multiplatform/50-platform-interop.md
+    type: concept
+    phase: 7
+    summary: UIKit/SwiftUI·데스크톱·웹 상호운용
+  - id: track.cmp.web
+    path: docs/tracks/compose-multiplatform/60-web.md
+    type: concept
+    phase: 7
+    summary: 웹 타깃 (상태)
+    status_sensitive: true
+  - id: track.cmp.desktop
+    path: docs/tracks/compose-multiplatform/70-desktop.md
+    type: concept
+    phase: 7
+    summary: 데스크톱 배포
+  - id: track.cmp.tooling
+    path: docs/tracks/compose-multiplatform/80-tooling.md
+    type: concept
+    phase: 7
+    summary: 미리보기, Compose Hot Reload(데스크톱 타깃 전용) (상태)
+    status_sensitive: true
+  - id: track.data
+    path: docs/tracks/data-and-scripting/index.md
+    type: chapter
+    phase: 9
+  - id: track.data.interactive-environments
+    path: docs/tracks/data-and-scripting/10-interactive-environments.md
+    type: concept
+    phase: 9
+    summary: 대화형·노트북 환경 현황 (Kotlin Notebook 지원 종료 이후의 선택지는 추가 조사 후 작성) (상태)
+    status_sensitive: true
+  - id: track.data.dataframe-and-plotting
+    path: docs/tracks/data-and-scripting/20-dataframe-and-plotting.md
+    type: concept
+    phase: 9
+    summary: Kotlin DataFrame(1.0 RC 단계), Kandy(실험적) (상태)
+    status_sensitive: true
+  - id: track.data.scripting
+    path: docs/tracks/data-and-scripting/30-scripting.md
+    type: concept
+    phase: 9
+    summary: 스크립팅 (상태)
+    status_sensitive: true
+  - id: track.data.cli-tools
+    path: docs/tracks/data-and-scripting/40-cli-tools.md
+    type: concept
+    phase: 9
+    summary: 명령줄 도구 만들기
+  - id: case
+    path: docs/cases/index.md
+    type: chapter
+    phase: 9
+    summary: 분류(동시성, 성능, 메모리, 상호운용, 빌드, 직렬화, 플랫폼, 마이그레이션)와 증상별 찾기
+  - id: case.concurrency.globalscope-leak
+    path: docs/cases/concurrency/globalscope-leak.md
+    type: case
+    phase: 3
+  - id: case.concurrency.runcatching-swallows-cancellation
+    path: docs/cases/concurrency/runcatching-swallows-cancellation.md
+    type: case
+    phase: 3
+  - id: case.concurrency.blocking-call-on-default-dispatcher
+    path: docs/cases/concurrency/blocking-call-on-default-dispatcher.md
+    type: case
+    phase: 3
+  - id: case.concurrency.stateflow-drops-repeated-events
+    path: docs/cases/concurrency/stateflow-drops-repeated-events.md
+    type: case
+    phase: 3
+  - id: case.concurrency.supervisor-job-passed-as-argument
+    path: docs/cases/concurrency/supervisor-job-passed-as-argument.md
+    type: case
+    phase: 3
+  - id: case.interop.platform-type-npe
+    path: docs/cases/interop/platform-type-npe.md
+    type: case
+    phase: 9
+  - id: case.interop.jpa-entity-as-data-class
+    path: docs/cases/interop/jpa-entity-as-data-class.md
+    type: case
+    phase: 9
+  - id: case.performance.sequence-slower-than-list
+    path: docs/cases/performance/sequence-slower-than-list.md
+    type: case
+    phase: 9
+  - id: case.performance.unexpected-boxing
+    path: docs/cases/performance/unexpected-boxing.md
+    type: case
+    phase: 9
+  - id: case.compat.public-inline-function-change
+    path: docs/cases/compat/public-inline-function-change.md
+    type: case
+    phase: 9
+  - id: case.build.kapt-to-ksp-migration
+    path: docs/cases/build/kapt-to-ksp-migration.md
+    type: case
+    phase: 9
+  - id: case.build.slow-configuration-phase
+    path: docs/cases/build/slow-configuration-phase.md
+    type: case
+    phase: 9
+  - id: case.serialization.missing-plugin-runtime-error
+    path: docs/cases/serialization/missing-plugin-runtime-error.md
+    type: case
+    phase: 9
+  - id: case.platform.js-long-precision
+    path: docs/cases/platform/js-long-precision.md
+    type: case
+    phase: 9
+  - id: case.language.smart-cast-impossible
+    path: docs/cases/language/smart-cast-impossible.md
+    type: case
+    phase: 9
+  - id: case.language.init-order-null-in-open-member
+    path: docs/cases/language/init-order-null-in-open-member.md
+    type: case
+    phase: 9
+  - id: ref.glossary
+    path: docs/reference/glossary.md
+    type: reference
+    phase: 9
+    summary: '용어 사전: 한국어·영어, 한 줄 정의, 대표 문서 링크 (front matter에서 자동 생성 + 수기 보완)'
+  - id: ref.concept-index
+    path: docs/reference/concept-index.md
+    type: reference
+    phase: 9
+    summary: 개념 ID → 문서, 선수 지식, 관련 시각화 (자동 생성)
+  - id: ref.prerequisite-graph
+    path: docs/reference/prerequisite-graph.md
+    type: reference
+    phase: 9
+    summary: 선수 지식 그래프 (자동 생성)
+  - id: ref.stability-matrix
+    path: docs/reference/stability-matrix.md
+    type: reference
+    phase: 9
+    summary: 기능·컴포넌트 안정성 표 (`meta/stability-matrix.yml`에서 렌더링)
+    canonical: true
+  - id: ref.version-baseline
+    path: docs/reference/version-baseline.md
+    type: reference
+    phase: 9
+    summary: 이 프로젝트가 검증한 버전 조합
+  - id: ref.keywords
+    path: docs/reference/keywords.md
+    type: reference
+    phase: 9
+    summary: 하드·소프트·수식어 키워드
+  - id: ref.operator-conventions-cheatsheet
+    path: docs/reference/operator-conventions-cheatsheet.md
+    type: reference
+    phase: 9
+    summary: 연산자 규약 요약 (대표는 `30-core/06/40`)
+  - id: ref.java-to-kotlin-cheatsheet
+    path: docs/reference/java-to-kotlin-cheatsheet.md
+    type: reference
+    phase: 3
+    summary: 자바 → 코틀린 대응표
+  - id: ref.spec-cross-reference
+    path: docs/reference/spec-cross-reference.md
+    type: reference
+    phase: 9
+    summary: 본문 문서 ↔ 언어 명세 절 대응표
+  - id: ref.official-sources
+    path: docs/reference/official-sources.md
+    type: reference
+    phase: 9
+    summary: 공식 자료 목록 (`meta/sources.yml`에서 렌더링)

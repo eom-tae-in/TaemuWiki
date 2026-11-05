@@ -1,0 +1,19 @@
+# .tools/viz/scenes/<id>/scene.yml 템플릿
+id: <영역>-<slug>             # 예: core-smart-cast
+code: V00                     # 레지스트리 viz-plan.yml의 코드
+title: <제목>
+kind: T                       # S | D | T | M (코틀린_설계_04_시각화 §2)
+learning_goal: >
+  이 장면을 본 학습자가 말로 설명할 수 있어야 하는 것 한 문장.
+misconceptions:
+  - "겨냥하는 오해"
+docs: []                      # 이 장면을 넣는 노트 id(NN-MM). 노트 front matter의 viz와 짝
+data: hand                    # trace | bytecode | compile | hand | measure
+model: concept                # concept(개념 모델) | observed(실제 실행·컴파일 결과). 실행으로 관찰할 수 있으면 observed + data: trace (ADR-0006)
+model_note: >                 # 무엇을 관찰했고, 어디까지가 구현 세부인지 한두 문장
+  …
+layers: [language]            # language | jvm | js | native. 구현 세부(필드 이름, 생성 클래스)가 섞이면 language와 플랫폼 층을 나눈다
+sources: []                   # meta/sources.yml 키
+verified_with: { kotlin: "<버전>" }
+priority: P2
+# 정적 대체본: 빌드가 단계별 텍스트 기록(transcript.md)을 만든다. 공간 배치가 의미인 장면(S·D형)만 단계별 SVG를 추가한다 (ADR-0006)

@@ -1,0 +1,29 @@
+---
+// 시각화 단독 페이지: Obsidian 노트의 "웹에서 조작하며 보기" 링크가 여기로 온다.
+import fs from 'node:fs';
+import path from 'node:path';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { notes, BASE, ROOT } from '../../../plugins/notes.mjs';
+
+export function getStaticPaths() {
+  const { vizByCode, plan } = notes();
+  const dist = path.join(ROOT, '.tools/viz/dist/scenes');
+  const built = fs.existsSync(dist) ? new Set(fs.readdirSync(dist).map((f) => f.replace(/\.json$/, ''))) : new Set();
+  return [...vizByCode.values()].filter((s) => built.has(s.id)).map((s) => ({
+    params: { id: s.id },
+    props: { scene: s, docs: (s.docs ?? []).map((id) => plan.docs.find((d) => d.id === id)).filter(Boolean) },
+  }));
+}
+const { scene, docs } = Astro.props;
+const { hrefByName } = notes();
+---
+<StarlightPage frontmatter={{ title: `${scene.code} · ${scene.title}`, description: scene.goal }}>
+  <p>{scene.goal}</p>
+  <figure class="kai-viz"><kt-viz scene={scene.id}></kt-viz></figure>
+  <p>이 시각화가 들어 있는 노트:
+    {docs.map((d, i) => (
+      <>{i > 0 && ' · '}{hrefByName.has(d.file) ? <a href={hrefByName.get(d.file)}>{d.id}. {d.title}</a> : <span class="kai-wikilink--planned">{d.id}. {d.title} (준비 중)</span>}</>
+    ))}
+  </p>
+  <p><a href={`${BASE}/`}>코틀린 올인원 홈</a></p>
+</StarlightPage>

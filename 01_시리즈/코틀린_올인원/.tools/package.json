@@ -1,0 +1,27 @@
+{
+  "name": "kotlin-all-in-one-tools",
+  "private": true,
+  "type": "module",
+  "description": "코틀린 올인원(TaemuWiki 시리즈)의 검사·생성 도구, 시각화, 학습 사이트. Obsidian이 색인하지 않도록 숨김 폴더에 둡니다.",
+  "workspaces": [
+    "scripts",
+    "viz",
+    "site"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "npm run check -w scripts",
+    "snippets:sync": "npm run snippets:sync -w scripts",
+    "viz:sync": "npm run viz:sync -w scripts",
+    "maps": "npm run maps -w scripts",
+    "plan:report": "npm run plan:report -w scripts",
+    "viz:test": "npm run test -w viz",
+    "viz:build": "npm run build -w viz",
+    "site:dev": "npm run dev -w site",
+    "site:build": "npm run build -w site",
+    "sync": "npm run viz:build && npm run snippets:sync && npm run viz:sync && npm run maps",
+    "verify": "npm run viz:test && npm run viz:build && npm run check && npm run site:build"
+  }
+}

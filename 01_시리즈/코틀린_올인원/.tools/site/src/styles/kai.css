@@ -1,0 +1,13 @@
+/* Obsidian 콜아웃·위키 링크를 사이트에서 보이는 모양 (ADR-0007). 색만으로 구분하지 않도록 제목의 이모지와 글자를 그대로 둔다. */
+.kai-callout { margin: 1.25rem 0; }
+.kai-callout__title { font-weight: 600; margin: 0 0 0.4rem !important; }
+details.kai-callout > summary.kai-callout__title { cursor: pointer; margin: 0 !important; }
+details.kai-callout[open] > summary.kai-callout__title { margin-bottom: 0.5rem !important; }
+.kai-callout--quote { border-inline-start-color: #2b8a3e; }
+.kai-callout--example .starlight-aside__content, .kai-callout--todo .starlight-aside__content { font-size: var(--sl-text-sm); }
+.starlight-aside__content > blockquote { border: 0; padding: 0; margin: 0; }
+.kai-wikilink--planned { color: var(--sl-color-gray-3); text-decoration: underline dotted; cursor: help; }
+.kai-wikilink--planned::after { content: ' (준비 중)'; font-size: 0.8em; }
+.kai-wikilink--external { color: var(--sl-color-gray-2); }
+.kai-viz { margin: 1.5rem 0; }
+.kai-viz figcaption { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
