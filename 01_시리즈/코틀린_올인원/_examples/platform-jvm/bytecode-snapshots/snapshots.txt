@@ -7,3 +7,4 @@ closures-legacy | core.functions.ClosuresKt*                     | legacy
 state-machine   | conc.internals.StateMachineDemoKt* conc.internals.Pauser | default
 smart-casts     | core.nullsafety.SmartCastsKt                   | default
 source-to-execution | core.foundations.computer.ScoreFormulaKt     | default
+variables-and-memory | core.foundations.memory.VariablesAndMemoryKt | default

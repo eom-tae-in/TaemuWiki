@@ -6,6 +6,7 @@ version: 1
 sources:
   # --- 언어 문서 ---
   kotlin-docs:typecasts:            { url: "https://kotlinlang.org/docs/typecasts.html", kind: docs, checked: 2026-10-23 }
+  kotlin-docs:basic-syntax:         { url: "https://kotlinlang.org/docs/basic-syntax.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:numbers:              { url: "https://kotlinlang.org/docs/numbers.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:characters:           { url: "https://kotlinlang.org/docs/characters.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:strings:              { url: "https://kotlinlang.org/docs/strings.html", kind: docs, checked: 2026-11-05 }
@@ -29,9 +30,11 @@ sources:
   kotlin-docs:kotlin-lsp:           { url: "https://kotlinlang.org/docs/kotlin-lsp.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:whatsnew20:           { url: "https://kotlinlang.org/docs/whatsnew20.html", kind: docs, checked: 2026-10-23 }
   kotlin-docs:whatsnew22:           { url: "https://kotlinlang.org/docs/whatsnew22.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:whatsnew2220:         { url: "https://kotlinlang.org/docs/whatsnew2220.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:whatsnew23:           { url: "https://kotlinlang.org/docs/whatsnew23.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:whatsnew2320:         { url: "https://kotlinlang.org/docs/whatsnew2320.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:whatsnew24:           { url: "https://kotlinlang.org/docs/whatsnew24.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:whatsnew2420:         { url: "https://kotlinlang.org/docs/whatsnew2420.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:whatsnew-eap:         { url: "https://kotlinlang.org/docs/whatsnew-eap.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:faq:                  { url: "https://kotlinlang.org/docs/faq.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:command-line:         { url: "https://kotlinlang.org/docs/command-line.html", kind: docs, checked: 2026-11-05 }

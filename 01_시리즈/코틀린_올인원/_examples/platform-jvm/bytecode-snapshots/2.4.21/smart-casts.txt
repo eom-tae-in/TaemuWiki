@@ -1,0 +1,232 @@
+# 바이트코드 스냅숏: smart-casts
+# Kotlin 2.4.21 · JDK 21 · javap -c -p · 클래스패스 집합: default
+# 생성: _examples/verifier (BytecodeSnapshots.kt). 손으로 고치지 마세요. 상수 풀 번호는 #_로 정규화했습니다.
+
+Compiled from "SmartCasts.kt"
+// region SmartCastsKt.header
+public final class core.nullsafety.SmartCastsKt {
+// endregion
+// region SmartCastsKt.lengthOrZero
+  public static final int lengthOrZero(java.lang.String);
+    Code:
+       0: aload_0
+       1: ifnull        9
+       4: aload_0
+       5: invokevirtual #_ // Method java/lang/String.length:()I
+       8: ireturn
+       9: iconst_0
+      10: ireturn
+
+// endregion
+// region SmartCastsKt.shout
+  public static final java.lang.String shout(java.lang.String);
+    Code:
+       0: aload_0
+       1: ifnonnull     7
+       4: ldc           #_ // String (없음)
+       6: areturn
+       7: aload_0
+       8: getstatic     #_ // Field java/util/Locale.ROOT:Ljava/util/Locale;
+      11: invokevirtual #_ // Method java/lang/String.toUpperCase:(Ljava/util/Locale;)Ljava/lang/String;
+      14: dup
+      15: ldc           #_ // String toUpperCase(...)
+      17: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      20: areturn
+
+// endregion
+// region SmartCastsKt.describe
+  public static final java.lang.String describe(java.lang.Object);
+    Code:
+       0: aload_0
+       1: iconst_0
+       2: invokedynamic #_ // InvokeDynamic #_:typeSwitch:(Ljava/lang/Object;I)I
+       7: tableswitch   { // -1 to 1
+                    -1: 32
+                     0: 37
+                     1: 52
+               default: 69
+          }
+      32: ldc           #_ // String 값 없음
+      34: goto          75
+      37: aload_0
+      38: checkcast     #_ // class java/lang/String
+      41: invokevirtual #_ // Method java/lang/String.length:()I
+      44: invokedynamic #_ // InvokeDynamic #_:makeConcatWithConstants:(I)Ljava/lang/String;
+      49: goto          75
+      52: aload_0
+      53: checkcast     #_ // class java/lang/Number
+      56: invokevirtual #_ // Method java/lang/Number.intValue:()I
+      59: iconst_2
+      60: imul
+      61: invokedynamic #_ // InvokeDynamic #_:makeConcatWithConstants:(I)Ljava/lang/String;
+      66: goto          75
+      69: aload_0
+      70: invokedynamic #_ // InvokeDynamic #_:makeConcatWithConstants:(Ljava/lang/Object;)Ljava/lang/String;
+      75: areturn
+
+// endregion
+// region SmartCastsKt.isLongWord
+  public static final boolean isLongWord(java.lang.Object);
+    Code:
+       0: aload_0
+       1: instanceof    #_ // class java/lang/String
+       4: ifeq          22
+       7: aload_0
+       8: checkcast     #_ // class java/lang/String
+      11: invokevirtual #_ // Method java/lang/String.length:()I
+      14: iconst_5
+      15: if_icmple     22
+      18: iconst_1
+      19: goto          23
+      22: iconst_0
+      23: ireturn
+
+// endregion
+// region SmartCastsKt.lengthIfText
+  public static final int lengthIfText(java.lang.Object);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String value
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: instanceof    #_ // class java/lang/String
+      10: istore_1
+      11: iload_1
+      12: ifeq          23
+      15: aload_0
+      16: checkcast     #_ // class java/lang/String
+      19: invokevirtual #_ // Method java/lang/String.length:()I
+      22: ireturn
+      23: iconst_m1
+      24: ireturn
+
+// endregion
+// region SmartCastsKt.greeting
+  public static final java.lang.String greeting(core.nullsafety.Profile);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String profile
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: invokevirtual #_ // Method core/nullsafety/Profile.getNickname:()Ljava/lang/String;
+      10: astore_1
+      11: aload_1
+      12: ifnull        36
+      15: aload_1
+      16: getstatic     #_ // Field java/util/Locale.ROOT:Ljava/util/Locale;
+      19: invokevirtual #_ // Method java/lang/String.toUpperCase:(Ljava/util/Locale;)Ljava/lang/String;
+      22: dup
+      23: ldc           #_ // String toUpperCase(...)
+      25: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      28: invokedynamic #_ // InvokeDynamic #_:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      33: goto          38
+      36: ldc           #_ // String 안녕하세요
+      38: areturn
+
+// endregion
+// region SmartCastsKt.greetingOrNull
+  public static final java.lang.String greetingOrNull(core.nullsafety.Profile);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String profile
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: invokevirtual #_ // Method core/nullsafety/Profile.getNickname:()Ljava/lang/String;
+      10: dup
+      11: ifnonnull     17
+      14: pop
+      15: aconst_null
+      16: areturn
+      17: astore_1
+      18: aload_1
+      19: invokedynamic #_ // InvokeDynamic #_:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      24: areturn
+
+// endregion
+// region SmartCastsKt.firstCharOrBlank
+  public static final char firstCharOrBlank(java.lang.String);
+    Code:
+       0: aload_0
+       1: checkcast     #_ // class java/lang/CharSequence
+       4: astore_1
+       5: aload_1
+       6: ifnull        18
+       9: aload_1
+      10: invokeinterface #_ // InterfaceMethod java/lang/CharSequence.length:()I
+      15: ifne          22
+      18: iconst_1
+      19: goto          23
+      22: iconst_0
+      23: ifeq          29
+      26: bipush        32
+      28: ireturn
+      29: aload_0
+      30: iconst_0
+      31: invokevirtual #_ // Method java/lang/String.charAt:(I)C
+      34: ireturn
+
+// endregion
+// region SmartCastsKt.requireName
+  public static final java.lang.String requireName(java.lang.String);
+    Code:
+       0: aload_0
+       1: ifnull        8
+       4: iconst_1
+       5: goto          9
+       8: iconst_0
+       9: ifne          29
+      12: iconst_0
+      13: istore_1
+      14: ldc           #_ // String 이름이 필요합니다
+      16: astore_1
+      17: new           #_ // class java/lang/IllegalArgumentException
+      20: dup
+      21: aload_1
+      22: invokevirtual #_ // Method java/lang/Object.toString:()Ljava/lang/String;
+      25: invokespecial #_ // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+      28: athrow
+      29: aload_0
+      30: checkcast     #_ // class java/lang/CharSequence
+      33: invokestatic  #_ // Method kotlin/text/StringsKt.trim:(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+      36: invokevirtual #_ // Method java/lang/Object.toString:()Ljava/lang/String;
+      39: areturn
+
+// endregion
+// region SmartCastsKt.lengthViaAlias
+  public static final int lengthViaAlias(java.lang.Object);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String value
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: astore_1
+       8: aload_0
+       9: instanceof    #_ // class java/lang/String
+      12: ifeq          23
+      15: aload_1
+      16: checkcast     #_ // class java/lang/String
+      19: invokevirtual #_ // Method java/lang/String.length:()I
+      22: ireturn
+      23: iconst_0
+      24: ireturn
+
+// endregion
+// region SmartCastsKt.lengthAfterTrim
+  public static final int lengthAfterTrim(java.lang.String);
+    Code:
+       0: aload_0
+       1: astore_1
+       2: aload_1
+       3: ifnull        22
+       6: aload_1
+       7: checkcast     #_ // class java/lang/CharSequence
+      10: invokestatic  #_ // Method kotlin/text/StringsKt.trim:(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+      13: invokevirtual #_ // Method java/lang/Object.toString:()Ljava/lang/String;
+      16: astore_1
+      17: aload_1
+      18: invokevirtual #_ // Method java/lang/String.length:()I
+      21: ireturn
+      22: iconst_0
+      23: ireturn
+// endregion
+}
