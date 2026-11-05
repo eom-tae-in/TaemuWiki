@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Obsidian: 기기마다 다른 화면 상태
+.obsidian/workspace*.json
+.obsidian/cache
+.trash/
+
+# 예제·도구 실행 산출물
+*.class
+out/
+__pycache__/

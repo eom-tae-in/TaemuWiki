@@ -1,0 +1,70 @@
+filters:
+  and:
+    - file.inFolder("01_시리즈/스프링_올인원")
+    - 'note.type == "chapter"'
+    - not:
+        - file.inFolder("01_시리즈/스프링_올인원/_templates")
+formulas:
+  state: 'if(note.status == "완료", "✅", if(note.status == "초안", "✏️", "⬜"))'
+properties:
+  formula.state:
+    displayName: 상태
+  note.id:
+    displayName: 장
+  file.name:
+    displayName: 파일
+  note.level:
+    displayName: 난이도
+  note.status:
+    displayName: 진행
+  note.animation:
+    displayName: 애니메이션
+  note.star:
+    displayName: 핵심
+views:
+  - type: table
+    name: 전체 진도
+    groupBy:
+      property: note.part
+      direction: ASC
+    order:
+      - formula.state
+      - file.name
+      - note.level
+      - note.status
+      - note.animation
+      - note.star
+  - type: table
+    name: ⭐ 핵심 장
+    filters:
+      and:
+        - 'note.star == true'
+    groupBy:
+      property: note.part
+      direction: ASC
+    order:
+      - formula.state
+      - file.name
+      - note.level
+      - note.status
+  - type: table
+    name: 🎬 애니메이션 계획
+    filters:
+      and:
+        - 'note.animation != "없음"'
+    groupBy:
+      property: note.part
+      direction: ASC
+    order:
+      - formula.state
+      - file.name
+      - note.animation
+  - type: table
+    name: ✏️ 작성 중·완료
+    filters:
+      and:
+        - 'note.status != "예정"'
+    order:
+      - formula.state
+      - file.name
+      - note.status

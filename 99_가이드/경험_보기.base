@@ -1,0 +1,52 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+properties:
+  file.name:
+    displayName: 노트
+  file.tags:
+    displayName: 태그
+  note.status:
+    displayName: 상태
+  note.company:
+    displayName: 회사
+  note.stage:
+    displayName: 전형
+  note.result:
+    displayName: 결과
+  note.period:
+    displayName: 기간
+  note.role:
+    displayName: 역할
+  note.stack:
+    displayName: 기술
+views:
+  - type: table
+    name: 트러블슈팅
+    filters:
+      and:
+        - file.inFolder("03_경험/트러블슈팅")
+    order:
+      - file.name
+      - note.status
+      - file.tags
+  - type: table
+    name: 면접
+    filters:
+      and:
+        - file.inFolder("03_경험/면접")
+    order:
+      - file.name
+      - note.company
+      - note.stage
+      - note.result
+  - type: table
+    name: 프로젝트
+    filters:
+      and:
+        - file.inFolder("03_경험/프로젝트")
+    order:
+      - file.name
+      - note.period
+      - note.role
+      - note.stack

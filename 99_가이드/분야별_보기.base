@@ -1,0 +1,115 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - not:
+        - file.inFolder("01_시리즈")
+    - not:
+        - file.inFolder("99_가이드")
+properties:
+  file.name:
+    displayName: 노트
+  file.folder:
+    displayName: 위치
+  file.tags:
+    displayName: 태그
+views:
+  - type: table
+    name: CS
+    filters:
+      or:
+        - file.inFolder("02_지식/CS")
+        - file.hasTag("cs")
+    order:
+      - file.name
+      - file.folder
+      - file.tags
+  - type: table
+    name: 알고리즘
+    filters:
+      or:
+        - file.inFolder("02_지식/알고리즘")
+        - file.hasTag("algorithm")
+    order:
+      - file.name
+      - file.folder
+      - file.tags
+  - type: table
+    name: 웹
+    filters:
+      or:
+        - file.inFolder("02_지식/웹")
+        - file.hasTag("web")
+    order:
+      - file.name
+      - file.folder
+      - file.tags
+  - type: table
+    name: 자바
+    filters:
+      or:
+        - file.inFolder("02_지식/자바")
+        - file.hasTag("java")
+    order:
+      - file.name
+      - file.folder
+      - file.tags
+  - type: table
+    name: 스프링
+    filters:
+      or:
+        - file.inFolder("02_지식/스프링")
+        - file.hasTag("spring")
+    order:
+      - file.name
+      - file.folder
+      - file.tags
+  - type: table
+    name: 데이터베이스
+    filters:
+      or:
+        - file.inFolder("02_지식/데이터베이스")
+        - file.hasTag("database")
+    order:
+      - file.name
+      - file.folder
+      - file.tags
+  - type: table
+    name: 프론트엔드
+    filters:
+      or:
+        - file.inFolder("02_지식/프론트엔드")
+        - file.hasTag("frontend")
+    order:
+      - file.name
+      - file.folder
+      - file.tags
+  - type: table
+    name: 인프라
+    filters:
+      or:
+        - file.inFolder("02_지식/인프라")
+        - file.hasTag("infra")
+    order:
+      - file.name
+      - file.folder
+      - file.tags
+  - type: table
+    name: 개발 도구
+    filters:
+      or:
+        - file.inFolder("02_지식/개발_도구")
+        - file.hasTag("tools")
+    order:
+      - file.name
+      - file.folder
+      - file.tags
+  - type: table
+    name: AI
+    filters:
+      or:
+        - file.inFolder("02_지식/AI")
+        - file.hasTag("ai")
+    order:
+      - file.name
+      - file.folder
+      - file.tags
