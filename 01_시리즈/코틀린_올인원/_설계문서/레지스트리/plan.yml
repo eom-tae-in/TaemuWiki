@@ -464,12 +464,12 @@ docs:
     phase: 2
     summary: "`for`/`while`, 범위(`..`, `..<`, `downTo`, `step`), 진행(progression)"
   - id: 09-08
-    file: 09-08_return·break·continue와_라벨
-    title: return·break·continue와 라벨
+    file: 09-08_return·break·continue와_레이블
+    title: return·break·continue와 레이블
     key: core.basics.jumps-labels
     type: concept
     phase: 2
-    summary: "`break`/`continue`/`return`, 라벨, 인라인 람다 안의 비지역 `break`/`continue`(2.2.0 안정; 자세한 의미는 `09-inline/30`)"
+    summary: "`break`/`continue`/`return`, 레이블, 인라인 람다 안의 비지역 `break`/`continue`(2.2.0 안정; 자세한 의미는 `09-inline/30`)"
   - id: 09-99
     file: 09-99_기본_문법과_제어_흐름_복습
     title: 기본 문법과 제어 흐름 복습
@@ -657,7 +657,7 @@ docs:
     key: core.functions.lambdas
     type: concept
     phase: 2
-    summary: 람다 문법, `it`, 후행 람다, 익명 함수, 라벨 return
+    summary: 람다 문법, `it`, 후행 람다, 익명 함수, 레이블 return
     canonical: true
   - id: 12-06
     file: 12-06_클로저
@@ -1077,7 +1077,7 @@ docs:
     key: core.inline.non-local-returns
     type: concept
     phase: 2
-    summary: 인라인 람다의 `return`·`break`·`continue`, 라벨 return과 비교
+    summary: 인라인 람다의 `return`·`break`·`continue`, 레이블 return과 비교
     canonical: true
     viz:
       - V06
