@@ -5,6 +5,7 @@
     { "file": "_examples/concurrency/src/compileErrors/kotlin/conc/internals/SuspensionPointErrors.kt", "line": 27, "name": "SUSPENSION_POINT_INSIDE_CRITICAL_SECTION", "message": "The 'pause' suspension point is inside a critical section." },
     { "file": "_examples/core/src/compileErrors/kotlin/core/foundations/AssignmentIsNotExpression.kt", "line": 8, "name": "ASSIGNMENT_IN_EXPRESSION_CONTEXT", "message": "Only expressions are allowed in this context." },
     { "file": "_examples/core/src/compileErrors/kotlin/core/foundations/ByteRange.kt", "line": 7, "name": "INITIALIZER_TYPE_MISMATCH", "message": "Initializer type mismatch: expected 'Byte', actual 'Int'." },
+    { "file": "_examples/core/src/compileErrors/kotlin/core/foundations/NonExhaustiveWhen.kt", "line": 8, "name": "NO_ELSE_IN_WHEN", "message": "'when' expression must be exhaustive. Add the 'YELLOW' branch or an 'else' branch." },
     { "file": "_examples/core/src/compileErrors/kotlin/core/foundations/OutOfScope.kt", "line": 10, "name": "UNRESOLVED_REFERENCE", "message": "Unresolved reference 'result'." },
     { "file": "_examples/core/src/compileErrors/kotlin/core/foundations/TypeMismatch.kt", "line": 7, "name": "INITIALIZER_TYPE_MISMATCH", "message": "Initializer type mismatch: expected 'String', actual 'Int'." },
     { "file": "_examples/core/src/compileErrors/kotlin/core/foundations/TypeMismatch.kt", "line": 8, "name": "NONE_APPLICABLE", "message": "None of the following candidates is applicable:" },
