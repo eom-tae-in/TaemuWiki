@@ -10,7 +10,8 @@ import { parseCallout, findWikilinks, unwrapWikilink } from '../lib/obsidian.mjs
 const ajv = new Ajv({ allErrors: true });
 const validateFm = ajv.compile(JSON.parse(fs.readFileSync(abs(`${REG}/schemas/frontmatter.schema.json`), 'utf8')));
 
-const ABSOLUTE = /(항상|절대|모든|반드시)/;
+// "절대 경로"·"절대값"은 단정이 아니라 용어이므로 제외한다
+const ABSOLUTE = /(항상|절대(?! ?(경로|값))|모든|반드시)/;
 // 해요체 규칙: 문장 끝의 합니다체 (인용·코드 제외)
 const FORMAL = /(합니다|습니다|입니다|됩니다|십시오|습니까|합니까)(?=[.!?)」"'”]|\s*$)/;
 
