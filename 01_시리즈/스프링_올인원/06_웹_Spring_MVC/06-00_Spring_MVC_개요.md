@@ -107,7 +107,7 @@ flowchart LR
 | ⬜ | [[06-05_ArgumentResolver와_ReturnValueHandler\|06-05 ArgumentResolver와 ReturnValueHandler]] | 컨트롤러 파라미터에 무엇을 선언해도 값이 들어오는 원리는? | 🔴 |  | 🎬 |
 | ⬜ | [[06-06_HttpMessageConverter\|06-06 HttpMessageConverter와 콘텐츠 협상]] | 객체가 JSON으로, JSON이 객체로 바뀌는 지점은 정확히 어디일까? | 🟡 |  |  |
 | ⬜ | [[06-07_JSON과_Jackson_3\|06-07 JSON 다루기]] | 날짜 포맷·null 처리·다형 타입은 어떻게 제어할까? | 🟡 |  |  |
-| ⬜ | [[06-08_응답_만들기와_ProblemDetail\|06-08 응답 만들기]] | 일관된 성공·실패 응답을 어떻게 설계할까? | 🟡 |  |  |
+| ✅ | [[06-08_응답_만들기와_ProblemDetail\|06-08 응답 만들기]] | 일관된 성공·실패 응답을 어떻게 설계할까? | 🟡 |  |  |
 
 ## 검증 · 예외 · 공통 처리
 
