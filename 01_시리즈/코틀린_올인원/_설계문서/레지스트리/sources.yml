@@ -16,6 +16,7 @@ sources:
   kotlin-docs:collections-overview: { url: "https://kotlinlang.org/docs/collections-overview.html", kind: docs, checked: 2026-11-11 }
   kotlin-docs:list-operations:      { url: "https://kotlinlang.org/docs/list-operations.html", kind: docs, checked: 2026-11-11 }
   kotlin-docs:map-operations:       { url: "https://kotlinlang.org/docs/map-operations.html", kind: docs, checked: 2026-11-11 }
+  kotlin-docs:exceptions:           { url: "https://kotlinlang.org/docs/exceptions.html", kind: docs, checked: 2026-11-11 }
   kotlin-docs:null-safety:          { url: "https://kotlinlang.org/docs/null-safety.html", kind: docs, checked: 2026-10-23 }
   kotlin-docs:functions:            { url: "https://kotlinlang.org/docs/functions.html", kind: docs, checked: 2026-11-11 }
   kotlin-docs:lambdas:              { url: "https://kotlinlang.org/docs/lambdas.html", kind: docs, checked: 2026-10-23 }
