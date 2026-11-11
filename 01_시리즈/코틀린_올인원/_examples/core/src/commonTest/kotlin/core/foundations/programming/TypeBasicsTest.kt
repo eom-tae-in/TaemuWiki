@@ -31,4 +31,12 @@ class TypeBasicsTest {
         assertEquals(5, forceToInt(5))
         assertFailsWith<ClassCastException> { forceToInt("5") }
     }
+
+    @Test
+    fun quizAnswers() {
+        assertEquals("123", "1" + 2 + 3)            // 1번: ("1" + 2) + 3
+        val x: Any = 3.5
+        assertEquals(3, if (x is Double) x.toInt() else 0)   // 2번: is로 확인한 뒤에 쓸 수 있다
+        assertEquals(6.0, half(12))                  // 3번: Int → Number 자리
+    }
 }
