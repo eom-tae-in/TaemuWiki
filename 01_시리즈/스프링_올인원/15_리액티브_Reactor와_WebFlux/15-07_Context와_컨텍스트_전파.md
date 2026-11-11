@@ -146,7 +146,7 @@ Micrometer Tracing을 쓰면 추적 정보(Observation)가 Context에 들어가�
 
 ### 4.5 코루틴 — `PropagationContextElement` (Spring Framework 7.0)
 
-Kotlin 코루틴도 재개될 때 스레드가 바뀌어요. Spring Framework 7.0의 `org.springframework.core.PropagationContextElement`는 코루틴의 `ThreadContextElement`로, **생성 시점의 ThreadLocal 스냅숏을 캡처해 코루틴이 재개될 때마다 복원**해요. `kotlinx-coroutines-reactor`가 있으면 Reactor Context도 지원해요.
+Kotlin 코루틴도 재개될 때 스레드가 바뀌어요. Spring Framework 7.0의 `org.springframework.core.PropagationContextElement`는 코루틴의 `ThreadContextElement`로, **생성 시점의 ThreadLocal 스냅숏을 캡처해 코루틴이 재개될 때마다 복원**해요. `kotlinx-coroutines-reactor`가 있으면 코루틴 안의 Reactor Context에서 값을 꺼내 복원해요. Reactor 자동 전파가 켜져 있으면 Spring이 suspend 핸들러에 이 요소를 **자동으로** 붙여요([[15-15_Kotlin_코루틴과_스프링|15-15]] 5.3에서 실행 확인).
 
 ```kotlin
 runBlocking(Dispatchers.IO + PropagationContextElement()) {
@@ -415,7 +415,8 @@ W2 spring.reactor.context-propagation=auto          = Context=req-42 / map 안 M
 - [Micrometer Context Propagation](https://docs.micrometer.io/context-propagation/reference/) · [Spring Boot — Logging · Correlation IDs](https://docs.spring.io/spring-boot/reference/actuator/tracing.html)
 - 소스 대조: `reactor-core` 3.8.7 `Context` · `FluxContextWrite` · `Hooks`, spring-security-core 7.1.1 `ReactiveSecurityContextHolder`(키 `SecurityContext.class`, `deferContextual`), reactor-core 3.0.7 · 3.1.0 · 3.3.0 · 3.4.0 · 3.5.0 · 3.5.3 jar의 `subscriberContext` · `contextWrite` · `contextCapture` · `enableAutomaticContextPropagation` 존재 여부, `spring-boot-reactor` 4.1.1 `ReactorAutoConfiguration`(바이트코드), Boot 3.2.0 autoconfigure jar의 `ReactorProperties$ContextPropagationMode`, `spring-core` 7.0.9 `PropagationContextElement`
 - 실행 확인: 연습 문제 1 (a)~(c), ThreadLocal 사라짐·누수(TL1·TL2), Context 규칙(CX1~CX7), context-propagation(CP0~CP4, MDC1·MDC2), WebFlux 필터 → 컨트롤러 MDC(W1 기본 / W2 `auto`) — JDK 21
-- 실행하지 않은 것: Kotlin 코루틴 `PropagationContextElement`(이 환경에 Kotlin 컴파일러 없음, 소스로만 확인), Micrometer Tracing 연동
+- 코루틴 `PropagationContextElement`는 [[15-15_Kotlin_코루틴과_스프링|15-15]]에서 Kotlin 2.3.21로 실행 확인(없으면 `null`, 있으면 `t-main`, `spring.reactor.context-propagation=auto`면 suspend 컨트롤러에서도 복원)
+- 실행하지 않은 것: Micrometer Tracing 연동
 
 ---
 
