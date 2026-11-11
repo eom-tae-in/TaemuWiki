@@ -154,7 +154,7 @@ Boot 4.1.1 + `jackson-dataformat-xml` 앱에서 실제 목록을 찍은 결과�
 |:-:|---|---|---|
 | 0 | `ByteArrayHttpMessageConverter` | `application/octet-stream`, `*/*` | `byte[]` |
 | 1 | `StringHttpMessageConverter` | `text/plain`, `*/*` | `String` (Boot는 UTF-8) |
-| 2 | `ResourceHttpMessageConverter` | `*/*` | `Resource` (확장자로 형식 추정) |
+| 2 | `ResourceHttpMessageConverter` | `*/*` | `Resource` (협상 결과가 와일드카드일 때만 확장자로 형식 추정. JSON 컨버터가 있으면 `Accept: */*`에 `application/json`이 붙을 수 있어 [[06-13_파일_업로드와_다운로드\|06-13]]처럼 `contentType`을 직접 정해요) |
 | 3 | `ResourceRegionHttpMessageConverter` | `*/*` | `Range` 요청의 부분 응답(206) |
 | 4 | `AllEncompassingFormHttpMessageConverter` | 폼, `multipart/*` | `MultiValueMap` |
 | 5 | `JacksonJsonHttpMessageConverter` | `application/json`, `application/*+json` | 거의 모든 객체 |
