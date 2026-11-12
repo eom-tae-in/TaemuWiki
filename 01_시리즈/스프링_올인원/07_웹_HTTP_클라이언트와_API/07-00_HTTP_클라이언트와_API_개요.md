@@ -68,7 +68,7 @@ flowchart LR
 |:-:|---|---|:-:|:-:|:-:|
 | ✅ | [[07-05_Spring_for_GraphQL\|07-05 Spring for GraphQL]] | 클라이언트가 원하는 필드만 골라 받게 하려면? | 🟡 |  |  |
 | ⬜ | [[07-06_Spring_gRPC\|07-06 Spring gRPC]] | 서비스 간 고성능 통신에 gRPC를 쓰려면? | 🟡 |  |  |
-| ⬜ | [[07-07_Spring_Web_Services_SOAP\|07-07 Spring Web Services (SOAP)와 레거시 연동]] | 아직 남아 있는 SOAP 시스템과는 어떻게 통신할까? | 🟢 |  |  |
+| ✅ | [[07-07_Spring_Web_Services_SOAP\|07-07 Spring Web Services (SOAP)와 레거시 연동]] | 아직 남아 있는 SOAP 시스템과는 어떻게 통신할까? | 🟢 |  |  |
 
 ## 관련 스프링 프로젝트 · 기술
 
