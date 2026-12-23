@@ -45,6 +45,7 @@ sources:
   kotlin-docs:whatsnew2420:         { url: "https://kotlinlang.org/docs/whatsnew2420.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:whatsnew-eap:         { url: "https://kotlinlang.org/docs/whatsnew-eap.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:faq:                  { url: "https://kotlinlang.org/docs/faq.html", kind: docs, checked: 2026-11-05 }
+  kotlin-docs:gradle-configure-project: { url: "https://kotlinlang.org/docs/gradle-configure-project.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:command-line:         { url: "https://kotlinlang.org/docs/command-line.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:native-overview:      { url: "https://kotlinlang.org/docs/native-overview.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:native-memory-manager: { url: "https://kotlinlang.org/docs/native-memory-manager.html", kind: docs, checked: 2026-11-05 }
@@ -65,6 +66,8 @@ sources:
 
   # --- API ---
   kotlin-api:kotlin.text:           { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/", kind: api, checked: 2026-11-05 }
+  kotlin-api:kotlin.text.toInt:     { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/to-int.html", kind: api, checked: 2026-12-23 }
+  kotlin-api:kotlin.collections.first: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/first.html", kind: api, checked: 2026-12-23 }
   kotlin-api:kotlin.coroutines:     { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/", kind: api, checked: 2026-10-22 }
   kotlin-api:kotlin.coroutines.intrinsics: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines.intrinsics/", kind: api, checked: 2026-10-22 }
   kotlin-api:kotlin.concurrent.atomics: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.concurrent.atomics/", kind: api, checked: 2026-10-22 }
@@ -76,6 +79,12 @@ sources:
   # --- 개발 도구 공식 문서 (코틀린 밖) ---
   git-docs:what-is-git:             { url: "https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F", kind: docs, checked: 2026-12-23 }
   git-docs:git-status:              { url: "https://git-scm.com/docs/git-status", kind: docs, checked: 2026-12-23 }
+  gradle-docs:gradle-basics:        { url: "https://docs.gradle.org/current/userguide/gradle_basics.html", kind: docs, checked: 2026-12-23, note: "확인 당시 문서 버전 9.9.4" }
+  gradle-docs:wrapper-basics:       { url: "https://docs.gradle.org/current/userguide/gradle_wrapper_basics.html", kind: docs, checked: 2026-12-23 }
+  gradle-docs:graph-resolution:     { url: "https://docs.gradle.org/current/userguide/graph_resolution.html", kind: docs, checked: 2026-12-23 }
+  gradle-docs:incremental-build:    { url: "https://docs.gradle.org/current/userguide/incremental_build.html", kind: docs, checked: 2026-12-23 }
+  semver:spec:                      { url: "https://semver.org/", kind: docs, checked: 2026-12-23, note: "2.0.0" }
+  maven-central:consume:            { url: "https://central.sonatype.org/consume/", kind: docs, checked: 2026-12-23 }
 
   # --- 이 저장소의 검증 산출물 (근거로 인용 가능) ---
   repo:snapshot:                    { url: "examples/platform-jvm/bytecode-snapshots/", kind: repo, note: "javap 스냅숏. 키 뒤에 #파일명" }
