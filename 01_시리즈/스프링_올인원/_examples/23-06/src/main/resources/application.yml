@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: spring-cafe
+  datasource:
+    url: jdbc:postgresql://localhost:5432/cafe
+    username: cafe
+    password: cafe
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate                  # 표는 Flyway가 만들고, Hibernate는 맞는지만 봐요
+    properties:
+      hibernate.default_batch_fetch_size: 100
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      properties:
+        max.block.ms: 5000              # 카프카가 없을 때 배달부가 오래 붙잡히지 않게
+        request.timeout.ms: 5000
+        delivery.timeout.ms: 10000
+    consumer:
+      auto-offset-reset: earliest
+  batch:
+    job:
+      enabled: false                    # 켤 때 저절로 돌지 않게. 시각은 스케줄러가 정해요
+    jdbc:
+      initialize-schema: never          # 표는 Flyway가 만들어요
+  task:
+    scheduling:
+      pool:
+        size: 3                         # 정산이 길어져도 배달은 계속돼요
+
+cafe:
+  discount:
+    policy: fixed          # fixed(1,000원) 또는 rate(퍼센트)
+  jwt:
+    secret: ${CAFE_JWT_SECRET}      # 없으면 켜지지 않아요
+    ttl: 10m
+  outbox:
+    interval: 500ms
+  settlement:
+    cron: "0 */10 0-5 * * *"     # 새벽 동안 10분마다. 끝난 날은 건너뛰어요
+
+server:
+  servlet:
+    session:
+      timeout: 12h
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: true               # HTTPS에서만
+
+springdoc:
+  api-docs:
+    enabled: false                # 설명서는 local에서만
+  default-produces-media-type: application/json
+
+logging:
+  level:
+    cafe: debug
