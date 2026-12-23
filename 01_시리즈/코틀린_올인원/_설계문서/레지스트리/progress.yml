@@ -2,9 +2,9 @@
 generated_on: '2026-12-23'
 total: 476
 byStatus:
-  planned: 234
+  planned: 232
   draft: 1
-  review: 241
+  review: 243
   verified: 0
   outdated: 0
 byPhase:
@@ -31,9 +31,9 @@ byPhase:
     outdated: 0
   '3':
     total: 97
-    planned: 2
+    planned: 0
     draft: 0
-    review: 95
+    review: 97
     verified: 0
     outdated: 0
   '4':
@@ -89,6 +89,16 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-23'
+  - id: 00-05
+    file: 00-05_자바_개발자_전환_경로
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 00-07
+    file: 00-07_코루틴·동시성_집중_경로
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
   - id: 01-01
     file: 01-01_CPU·메모리·저장장치
     status: review
