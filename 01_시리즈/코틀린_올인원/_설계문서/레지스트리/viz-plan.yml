@@ -59,7 +59,7 @@ scenes:
       - "17-02"
       - "17-03"
     goal: 호출 지점에 본문이 펼쳐지는 모습, `return`이 어디로 빠져나가는지
-    data: bytecode
+    data: hand
     priority: P2
   - code: V07
     id: core-extension-dispatch
