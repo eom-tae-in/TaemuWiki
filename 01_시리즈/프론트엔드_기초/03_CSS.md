@@ -46,7 +46,7 @@
 
 ## 3. 우선순위 — 어떤 스타일이 이길까 ⭐
 
-같은 요소에 스타일이 여러 개 걸리면 CSS(**C**ascading Style Sheets)는 규칙대로 하나를 고릅니다.
+같은 요소에 스타일이 여러 개 걸리면 CSS(**C**ascading Style Sheets)는 규칙대로 하나를 골라요.
 
 ```mermaid
 flowchart TD

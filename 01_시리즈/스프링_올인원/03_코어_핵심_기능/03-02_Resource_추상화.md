@@ -82,7 +82,7 @@ InputStream notice = URI.create("https://hq.example.com/notice.txt")
 >
 > JAR 안의 리소스는 **본사에서 밀봉해 보낸 박스 속 재료**예요. 꺼내 쓸 수는 있지만 "이 재료가 매장 선반 몇 번째 칸에 있죠?"(`getFile()`)라고 물으면 대답할 수 없어요. 선반에 올라간 적이 없으니까요.
 >
-> **비유와 실제가 다른 점**: 꾸러미는 받는 순간 재료가 채워진 게 아니라 **주소만 적힌 껍데기(핸들)**예요. 존재하지 않는 재료라도 꾸러미는 만들어지고(`exists()`가 `false`), **열어 볼 때** 비로소 `FileNotFoundException`이 나요. 그리고 머리말이 **없는** 쪽지를 어디서 찾을지는 매니저의 종류(컨텍스트 구현체)마다 달라요(4.3).
+> **비유와 실제가 다른 점**: 꾸러미는 받는 순간 재료가 채워진 게 아니라 **주소만 적힌 껍데기(핸들)예요**. 존재하지 않는 재료라도 꾸러미는 만들어지고(`exists()`가 `false`), **열어 볼 때** 비로소 `FileNotFoundException`이 나요. 그리고 머리말이 **없는** 쪽지를 어디서 찾을지는 매니저의 종류(컨텍스트 구현체)마다 달라요(4.3).
 
 ---
 
@@ -114,7 +114,7 @@ flowchart TD
 
 ### 4.1 `Resource` — 무엇을 감추나
 
-`Resource`는 `InputStreamSource`(메서드 `getInputStream()` 하나)를 상속한 인터페이스예요. 핵심은 **"어디에 있든 스트림으로는 읽을 수 있다"**는 약속이에요. 나머지는 구현체에 따라 될 수도, 안 될 수도 있어요.
+`Resource`는 `InputStreamSource`(메서드 `getInputStream()` 하나)를 상속한 인터페이스예요. 핵심은 **"어디에 있든 스트림으로는 읽을 수 있다"는** 약속이에요. 나머지는 구현체에 따라 될 수도, 안 될 수도 있어요.
 
 | 메서드 | 하는 일 | 항상 되나? |
 |---|---|---|
@@ -338,7 +338,7 @@ cafe.menu.seed=file:/opt/cafe/menus.csv
 ① 스프링이 `@Value` 문자열을 `Resource`로 바꿔 줘요. 기본값은 JAR 안의 `classpath:` 파일이고, 운영에서는 설정 한 줄로 `file:` 위치로 바뀌어요. **코드는 그대로**예요.
 ② 핸들이라 위치가 틀려도 주입은 성공해요. 시작할 때 `exists()`로 확인하면 "주문 때 처음 터지는" 일을 막아요.
 ③ `getContentAsString()`은 `getInputStream()`을 써서 폴더·JAR·원격 어디서나 동작해요.
-④ `ResourcePatternResolver`(또는 `ResourceLoader`)로 주입받으면 **현재 `ApplicationContext`**가 들어와요. 컨텍스트가 `prepareBeanFactory()`에서 `ResourceLoader`를 주입 가능한 의존성으로 등록해 두기 때문이에요([[02-16_refresh_완전_해부|02-16]]).
+④ `ResourcePatternResolver`(또는 `ResourceLoader`)로 주입받으면 **현재 `ApplicationContext`가** 들어와요. 컨텍스트가 `prepareBeanFactory()`에서 `ResourceLoader`를 주입 가능한 의존성으로 등록해 두기 때문이에요([[02-16_refresh_완전_해부|02-16]]).
 ⑤ 커피·디저트·시즌 모듈 JAR의 `coffee-menu.properties`, `dessert-menu.properties`…가 **전부** 모여요. 패턴 앞에 루트 폴더(`META-INF/cafe/`)가 있어 JAR 안에서도 안전해요.
 ⑥ `getInputStream()`은 호출할 때마다 **새 스트림**을 열어요. 연 사람이 닫아야 하니 `try-with-resources`로 감싸요.
 
@@ -346,7 +346,7 @@ cafe.menu.seed=file:/opt/cafe/menus.csv
 
 > [!example] 🧪 직접 해보기
 > 1. Boot 프로젝트에 `src/main/resources/menu/menus.csv`를 만들고 5.3의 `MenuSeedLoader`를 넣어 실행해 보세요. 첫 줄(헤더)을 뺀 메뉴가 찍혀요.
-> 2. `run()`에 `System.out.println(seed.getURL());`을 넣고 **IDE 실행**과 **`bootJar` 후 `java -jar`**를 비교해 보세요. IDE는 `file:…/build/resources/main/menu/menus.csv`, 실행 JAR는 `jar:nested:…!/BOOT-INF/classes/!/menu/menus.csv` 꼴이에요. `seed.getFile()`도 찍어 보면 실행 JAR에서만 실패해요(7장 함정 1).
+> 2. `run()`에 `System.out.println(seed.getURL());`을 넣고 **IDE 실행**과 **`bootJar` 후 `java -jar`를** 비교해 보세요. IDE는 `file:…/build/resources/main/menu/menus.csv`, 실행 JAR는 `jar:nested:…!/BOOT-INF/classes/!/menu/menus.csv` 꼴이에요. `seed.getFile()`도 찍어 보면 실행 JAR에서만 실패해요(7장 함정 1).
 
 ---
 
@@ -354,7 +354,7 @@ cafe.menu.seed=file:/opt/cafe/menus.csv
 
 > [!failure] ❌ 오해 1: "`classpath*:`의 `*`는 와일드카드다"
 > **왜 그렇게 생각하기 쉬울까?** `*`는 어디서나 "아무거나"라는 뜻으로 쓰니까요.
-> ✅ **사실**: `classpath*:`의 `*`는 **"모든 클래스패스 위치에서"**라는 뜻이에요. 패턴이 하나도 없는 `classpath*:META-INF/cafe-menu.properties`도 의미가 있어요(같은 이름 파일 **전부**). 내부적으로 `ClassLoader#getResources`를 불러요(5.1의 ⑤). 패턴 기호 `*`·`**`는 경로 부분에 별도로 쓰는 것이고, 접두사와 조합할 수 있을 뿐이에요.
+> ✅ **사실**: `classpath*:`의 `*`는 **"모든 클래스패스 위치에서"라는** 뜻이에요. 패턴이 하나도 없는 `classpath*:META-INF/cafe-menu.properties`도 의미가 있어요(같은 이름 파일 **전부**). 내부적으로 `ClassLoader#getResources`를 불러요(5.1의 ⑤). 패턴 기호 `*`·`**`는 경로 부분에 별도로 쓰는 것이고, 접두사와 조합할 수 있을 뿐이에요.
 
 > [!failure] ❌ 오해 2: "`Resource`를 주입받았으니 파일이 있는 것이다"
 > **왜 그렇게 생각하기 쉬울까?** `File` 객체처럼 "그 파일 자체"를 들고 있다고 느껴서요.
@@ -362,7 +362,7 @@ cafe.menu.seed=file:/opt/cafe/menus.csv
 
 > [!failure] ❌ 오해 3: "`/`로 시작하는 경로는 항상 절대 경로다"
 > **왜 그렇게 생각하기 쉬울까?** 리눅스에서 `/`는 파일 시스템 루트니까요.
-> ✅ **사실**: 접두사가 없으면 **컨텍스트의 `getResourceByPath()`**가 정해요(4.3 표). `FileSystemXmlApplicationContext`는 앞의 `/`를 떼고 **작업 폴더 기준 상대 경로**로 봐요 — 레퍼런스 문서의 'FileSystemResource Caveats'가 바로 이 경고예요. 파일 시스템 절대 경로를 원하면 `file:/opt/cafe/banner.txt`처럼 `file:`을 붙이세요.
+> ✅ **사실**: 접두사가 없으면 **컨텍스트의 `getResourceByPath()`가** 정해요(4.3 표). `FileSystemXmlApplicationContext`는 앞의 `/`를 떼고 **작업 폴더 기준 상대 경로**로 봐요 — 레퍼런스 문서의 'FileSystemResource Caveats'가 바로 이 경고예요. 파일 시스템 절대 경로를 원하면 `file:/opt/cafe/banner.txt`처럼 `file:`을 붙이세요.
 
 ---
 
@@ -430,8 +430,8 @@ cafe.menu.seed=file:/opt/cafe/menus.csv
 
 > [!info]- 🔬 소스 코드로 확인 3 — `@Value("classpath:…") Resource`가 변환되는 길 (펼치기)
 > 1. `DefaultListableBeanFactory#doResolveDependency()`가 `@Value` 문자열의 `${…}`·`#{…}`를 풀고 `TypeConverter#convertIfNecessary()`로 `Resource`에 맞춰요.
-> 2. 변환기는 컨텍스트가 `prepareBeanFactory()`에서 등록한 **`ResourceEditorRegistrar`**의 `PropertyEditor`예요. `Resource`·`File`·`Path`·`InputStream`·`URL`에는 `ResourceEditor` 계열, 컨텍스트가 `ResourcePatternResolver`면 `Resource[]`에 `ResourceArrayPropertyEditor`를 둬요.
-> 3. `ResourceEditor#setAsText()`가 `resourceLoader.getResource(location)`을 불러요. 이 로더가 **바로 그 `ApplicationContext`**라서 4.3의 "컨텍스트마다 다른 해석"이 여기도 적용돼요.
+> 2. 변환기는 컨텍스트가 `prepareBeanFactory()`에서 등록한 **`ResourceEditorRegistrar`의** `PropertyEditor`예요. `Resource`·`File`·`Path`·`InputStream`·`URL`에는 `ResourceEditor` 계열, 컨텍스트가 `ResourcePatternResolver`면 `Resource[]`에 `ResourceArrayPropertyEditor`를 둬요.
+> 3. `ResourceEditor#setAsText()`가 `resourceLoader.getResource(location)`을 불러요. 이 로더가 **바로 그 `ApplicationContext`라서** 4.3의 "컨텍스트마다 다른 해석"이 여기도 적용돼요.
 >
 > 등록은 `overrideDefaultEditor()`라 '기본 편집기' 취급이에요. 그래서 `ConversionService`가 같은 변환을 지원하면 그쪽이 먼저예요 — 이 우선순위는 [[03-04_타입_변환|03-04]]에서 이어서 봐요.
 >

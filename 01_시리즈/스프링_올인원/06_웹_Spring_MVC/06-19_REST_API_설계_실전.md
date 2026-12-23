@@ -113,7 +113,7 @@ POST /recalcSettlement     ← 30초 동안 응답 없음
 
 ### 4.2 메서드 의미 — "다시 보내도 되나?"
 
-안전·멱등의 정의는 [[REST]] 3-2에 있어요. 설계자의 질문은 **"응답을 못 받은 클라이언트가 같은 요청을 다시 보내도 되나?"**예요.
+안전·멱등의 정의는 [[REST]] 3-2에 있어요. 설계자의 질문은 **"응답을 못 받은 클라이언트가 같은 요청을 다시 보내도 되나?"예요**.
 
 | 메서드 | 멱등 | 다시 보내면 | 이 장의 장치 |
 |---|:-:|---|---|
@@ -278,7 +278,7 @@ PATCH  If-Match: "2"  {"status":"PAID"}            → 400 "…/problems/read-on
 OPTIONS /orders/101 → 200 Allow: GET,HEAD,PATCH,OPTIONS  Accept-Patch: application/merge-patch+json
 ```
 
-① 일반 JSON에는 415와 **`Accept-Patch`**가 가고, `OPTIONS`에도 같은 값이 나와요(🔬 3).
+① 일반 JSON에는 415와 **`Accept-Patch`가** 가고, `OPTIONS`에도 같은 값이 나와요(🔬 3).
 ② 스프링엔 Merge Patch 전용 지원이 없어요. Jackson 컨버터가 `application/*+json`을 읽으니 `JsonNode`로 받아 직접 적용해요.
 ③④ 없으면 428, 있으면 `ETag`(6.2+)로 파싱해 강한 비교를 해요. `*`는 "자원이 있기만 하면"이에요.
 ⑤ 상태 전이는 5.3의 행위 자원이 맡아요.
@@ -501,7 +501,7 @@ GET /hal/orders/7 → 200 Content-Type: application/hal+json
 
 > [!info]- 🔬 소스 코드로 확인 3 — PATCH 미디어 타입: 415 · OPTIONS · `Accept-Patch` (펼치기)
 > - `JacksonJsonHttpMessageConverter`의 기본 타입이 `application/json`·`application/*+json`이라 Merge Patch 본문도 읽어요. 7.0.9 `spring-web`·`spring-webmvc`에 `merge-patch` 전용 코드는 없어요.
-> - `consumes`가 안 맞으면 `RequestMappingInfoHandlerMapping#handleNoMatch()`가 `HttpMediaTypeNotSupportedException(contentType, mediaTypes, HttpMethod)`을 던지고, 그 `getHeaders()`가 `Accept`와 함께 **PATCH일 때만 `Accept-Patch`**를 넣어요.
+> - `consumes`가 안 맞으면 `RequestMappingInfoHandlerMapping#handleNoMatch()`가 `HttpMediaTypeNotSupportedException(contentType, mediaTypes, HttpMethod)`을 던지고, 그 `getHeaders()`가 `Accept`와 함께 **PATCH일 때만 `Accept-Patch`를** 넣어요.
 > - 같은 메서드에서 요청이 `OPTIONS`면 `HttpOptionsHandler(methods, helper.getConsumablePatchMediaTypes())`가 `Allow`와 `Accept-Patch`를 돌려줘요(RFC 5789 3.1).
 >
 > - 설계 의도: 경쟁하는 형식(Merge Patch·JSON Patch·HAL)은 코어 밖에 두고, 앱만 아는 정책(판본·멱등 키)에는 `ETag`·`checkNotModified()` 같은 부품만 줘요.

@@ -313,7 +313,7 @@ import org.jspecify.annotations.NullMarked;
 
 ### ⚠️ 흔한 오해
 
-> [!bug] 🙅 흔한 오해: "import는 C의 #include처럼 코드를 가져온다"
+> [!bug] 🙅 흔한 오해: "import는 C의 \#include처럼 코드를 가져온다"
 > **사실**: `#include`는 파일 내용을 그 자리에 붙여 넣지만, 자바의 `import`는 **이름만** 연결해요. 클래스 파일에 아무 흔적도 남지 않아요. 그래서 import를 지워도 전체 이름으로 쓰면 결과는 바이트 단위까지 같아요.
 
 > [!bug] 🙅 흔한 오해: "와일드카드 import는 느리고 메모리를 더 쓴다"

@@ -19,7 +19,7 @@ tags: [spring, spring/reactive, spring/web]
 > 🎯 **이 장이 답하는 질문**: 요청 하나가 WebFlux 안에서 어떤 길을 지나 응답이 될까? MVC와 무엇이 같고 무엇이 다를까?
 >
 > 이 장을 마치면,
-> - **`HttpHandler` → `WebHandler`(예외 처리 · `WebFilter`) → `DispatcherHandler`**로 이어지는 계층을 그릴 수 있어요
+> - **`HttpHandler` → `WebHandler`(예외 처리 · `WebFilter`) → `DispatcherHandler`로** 이어지는 계층을 그릴 수 있어요
 > - `DispatcherHandler`의 **HandlerMapping · HandlerAdapter · HandlerResultHandler** 흐름을 MVC `DispatcherServlet`과 1:1로 비교할 수 있어요
 > - 같은 앱이 **Netty와 Tomcat** 위에서 모두 도는 이유(서버 어댑터)를 설명할 수 있어요
 > - Netty 이벤트 루프가 **연결을 스레드에 고정**해 나눠 맡는 모습을 실행 결과로 보여줄 수 있어요
@@ -27,7 +27,7 @@ tags: [spring, spring/reactive, spring/web]
 >
 > ⏱ 45분 · 난이도 🔴 심화 · 선수 지식: [[15-01_왜_리액티브인가|15-01 이벤트 루프]], [[15-05_스케줄러와_스레드|15-05 스레드]] · MVC는 [[06-02_DispatcherServlet_흐름|06-02 DispatcherServlet]] · 📌 기준 Spring Framework 7.0 · Boot 4.1 (확인 2026-11-11)
 
-> **한 줄 요약**: WebFlux는 서버(Netty·Tomcat·Jetty)를 **`HttpHandler`**라는 아주 얇은 계약 뒤에 숨기고, 그 위에 **`WebHandler` 체인**(예외 처리 → `WebFilter` → `DispatcherHandler`)을 쌓아요. `DispatcherHandler`는 MVC의 `DispatcherServlet`과 같은 역할로 **매핑 → 어댑터 → 결과 처리**를 하지만, 전부 **`Mono`로 이어진 논블로킹 파이프라인**이에요. Netty에선 **연결 하나가 이벤트 루프 스레드 하나에 고정**되고, 요청·응답 본문은 메시지 컨버터 대신 **코덱**이 스트림으로 읽고 써요.
+> **한 줄 요약**: WebFlux는 서버(Netty·Tomcat·Jetty)를 **`HttpHandler`라는** 아주 얇은 계약 뒤에 숨기고, 그 위에 **`WebHandler` 체인**(예외 처리 → `WebFilter` → `DispatcherHandler`)을 쌓아요. `DispatcherHandler`는 MVC의 `DispatcherServlet`과 같은 역할로 **매핑 → 어댑터 → 결과 처리**를 하지만, 전부 **`Mono`로 이어진 논블로킹 파이프라인**이에요. Netty에선 **연결 하나가 이벤트 루프 스레드 하나에 고정**되고, 요청·응답 본문은 메시지 컨버터 대신 **코덱**이 스트림으로 읽고 써요.
 
 🗺 **지금 어디쯤?** `리액티브` › `15 리액티브` › **WebFlux 아키텍처** — Reactor(15-01~15-08)를 다 봤으니 이제 그 위의 웹 프레임워크예요. 다음 장 [[15-10_WebFlux_컨트롤러와_함수형|15-10]]에서 이 구조 위에 컨트롤러와 라우터를 써요.
 
@@ -65,11 +65,11 @@ WebFlux는 **서버를 `HttpHandler` 뒤로 숨기고**, MVC와 **같은 모양�
 ## 3. 🟢 비유로 이해하기
 
 > [!tip] ☕ 카페로 치면
-> - **서버(Netty/Tomcat)** = **건물과 출입문**. 어떤 건물이든 출입문에 **표준 주문 창구(`HttpHandler`)**만 달면 카페가 영업할 수 있어요.
+> - **서버(Netty/Tomcat)** = **건물과 출입문**. 어떤 건물이든 출입문에 **표준 주문 창구(`HttpHandler`)만** 달면 카페가 영업할 수 있어요.
 > - **`WebHandler` 체인** = 창구 뒤의 **줄**: 사고 처리 담당(`WebExceptionHandler`) → 검문대들(`WebFilter`) → **주문 배분 매니저(`DispatcherHandler`)**.
 > - **매니저의 세 단계** = ① 이 주문은 **누가 맡나**(HandlerMapping) ② 그 사람과 **어떻게 일하나**(HandlerAdapter) ③ 나온 결과를 **어떻게 포장하나**(HandlerResultHandler).
 > - **이벤트 루프** = 홀 담당 직원 4명이 **테이블을 나눠 맡는** 방식. 한 테이블(연결)은 끝까지 같은 직원이 맡아요.
-> - **코덱** = 주문서·영수증 **번역기**. 한 번에 다 읽지 않고 흘러오는 대로 번역할 수 있지만, 한 장으로 모아야 할 땐 **최대 크기(256KB)**가 있어요.
+> - **코덱** = 주문서·영수증 **번역기**. 한 번에 다 읽지 않고 흘러오는 대로 번역할 수 있지만, 한 장으로 모아야 할 땐 **최대 크기(256KB)가** 있어요.
 >
 > **비유와 실제가 다른 점**: 매니저는 일을 "기다렸다 받는" 게 아니라 **`Mono` 파이프라인을 조립해 돌려주고** 바로 다음 이벤트로 가요. 실제 실행은 그 `Mono`가 구독될 때 일어나요.
 
@@ -120,7 +120,7 @@ return Flux.fromIterable(this.handlerMappings)
 | 매핑 → 실행 | HandlerMapping → HandlerAdapter → (반환값 처리기) | HandlerMapping → HandlerAdapter → **HandlerResultHandler** |
 | 본문 변환 | `HttpMessageConverter`(블로킹 `InputStream`) | **코덱**(`Decoder`/`Encoder`, `Flux<DataBuffer>`) |
 | 예외 처리 | `HandlerExceptionResolver` | `WebExceptionHandler`, `@ExceptionHandler` |
-| 요청 범위 저장 | `RequestContextHolder`(ThreadLocal) | exchange 속성, Reactor Context([[15-07_Context와_컨텍스트_전파|15-07]]) |
+| 요청 범위 저장 | `RequestContextHolder`(ThreadLocal) | exchange 속성, Reactor Context([[15-07_Context와_컨텍스트_전파\|15-07]]) |
 | 서버 | 서블릿 컨테이너 | Netty, Tomcat·Jetty(서블릿/네이티브 어댑터) |
 
 5.2의 요청 흐름: `① WebFilter(first) → ② WebFilter(second) → ③ @GetMapping 메서드 → ④ 반환값 → ⑥ WebFilter(first) 끝 onComplete`. 함수형 라우트(`/fn/menu`)도 **같은 필터 체인**을 지나요. 없는 경로는 `SimpleUrlHandlerMapping`의 정적 리소스 핸들러(`ResourceWebHandler`)가 받았다가 **404**로 끝나요.
@@ -142,7 +142,7 @@ return Flux.fromIterable(this.handlerMappings)
 
 ### 4.5 코덱과 메모리 한도
 
-- 본문은 `Flux<DataBuffer>`로 흘러오고, **`HttpMessageReader`/`Writer`**가 코덱을 감싸 객체로 바꿔요. Boot 기본 읽기 코덱 13개: `ByteArray` · `ByteBuffer` · `DataBuffer` · `NettyByteBuf` · `Resource` · `String` · 폼 · 멀티파트 3종 · **`JacksonJsonDecoder`**(Jackson 3) · `Jaxb2XmlDecoder` · `String`(전체 텍스트)(5.1 C1).
+- 본문은 `Flux<DataBuffer>`로 흘러오고, **`HttpMessageReader`/`Writer`가** 코덱을 감싸 객체로 바꿔요. Boot 기본 읽기 코덱 13개: `ByteArray` · `ByteBuffer` · `DataBuffer` · `NettyByteBuf` · `Resource` · `String` · 폼 · 멀티파트 3종 · **`JacksonJsonDecoder`**(Jackson 3) · `Jaxb2XmlDecoder` · `String`(전체 텍스트)(5.1 C1).
 - `Flux<T>`로 받으면 **스트리밍**으로 디코딩하지만, `String`·단일 객체(`Mono<T>`)로 받으려면 본문을 **메모리에 모아야** 해요. 그 한도가 **256KB**(`AbstractDataBufferDecoder.maxInMemorySize = 256 * 1024`).
 - 넘으면 `DataBufferLimitException` → **413 Content Too Large**(5.1 C3, `ContentTooLargeException`, 7.0 신설).
 - 한도 변경: **Boot 4는 `spring.http.codecs.max-in-memory-size`**(C5: 1MB로 바꾸자 200). Boot 3의 **`spring.codec.max-in-memory-size`는 Boot 4에서 인식되지 않아요**(C4: 여전히 413). 코드로는 `WebFluxConfigurer#configureHttpMessageCodecs`에서 `configurer.defaultCodecs().maxInMemorySize(…)`.
@@ -272,11 +272,11 @@ class CafeWebConfig implements WebFluxConfigurer {
 
 > [!failure] ❌ 오해 2: "WebFlux에도 `HandlerInterceptor`가 있다"
 > **왜 그렇게 생각하기 쉬울까?** MVC와 구조가 거의 같으니까요.
-> ✅ **사실**: WebFlux는 인터셉터가 없고 **`WebFilter`**로 해요. 매칭된 핸들러가 필요하면 필터의 `doFinally`/이후 단계에서 exchange 속성(`BEST_MATCHING_HANDLER_ATTRIBUTE`)을 읽어요(5.2).
+> ✅ **사실**: WebFlux는 인터셉터가 없고 **`WebFilter`로** 해요. 매칭된 핸들러가 필요하면 필터의 `doFinally`/이후 단계에서 exchange 속성(`BEST_MATCHING_HANDLER_ATTRIBUTE`)을 읽어요(5.2).
 
 > [!failure] ❌ 오해 3: "Boot 3에서 쓰던 `spring.codec.max-in-memory-size`를 그대로 쓰면 된다"
 > **왜 그렇게 생각하기 쉬울까?** 오류 없이 시작되니까요.
-> ✅ **사실**: Boot 4에선 **`spring.http.codecs.max-in-memory-size`**예요. 옛 이름은 조용히 무시돼 여전히 413이에요(C4·C5).
+> ✅ **사실**: Boot 4에선 **`spring.http.codecs.max-in-memory-size`예요**. 옛 이름은 조용히 무시돼 여전히 413이에요(C4·C5).
 
 ---
 

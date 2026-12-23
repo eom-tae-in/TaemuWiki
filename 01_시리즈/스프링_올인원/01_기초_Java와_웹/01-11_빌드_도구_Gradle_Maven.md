@@ -108,7 +108,7 @@ flowchart LR
 
 ### 4.2 의존성 구성 — "언제 필요한가?"로 고르기
 
-의존성을 적을 때 고르는 `implementation`, `runtimeOnly` 같은 단어를 **구성(configuration)**이라고 해요. 고르는 기준은 세 질문이에요. **컴파일할 때 필요한가? 실행할 때 필요한가? 테스트에서만 필요한가?**
+의존성을 적을 때 고르는 `implementation`, `runtimeOnly` 같은 단어를 **구성(configuration)이라고** 해요. 고르는 기준은 세 질문이에요. **컴파일할 때 필요한가? 실행할 때 필요한가? 테스트에서만 필요한가?**
 
 | Gradle 구성 | 컴파일 | 실행 | Spring Café 예 | Maven에서는 |
 |---|:-:|:-:|---|---|
@@ -545,7 +545,7 @@ dependencies {
 ```
 
 > [!success]- 정답과 해설
-> **`annotationProcessor 'org.projectlombok:lombok'`**이 빠졌어요. `compileOnly`는 애노테이션 **타입**만 컴파일 클래스패스에 올리고, getter를 **생성하는** 프로세서는 `annotationProcessor` 경로에 있어야 javac가 실행해요.
+> **`annotationProcessor 'org.projectlombok:lombok'`이** 빠졌어요. `compileOnly`는 애노테이션 **타입**만 컴파일 클래스패스에 올리고, getter를 **생성하는** 프로세서는 `annotationProcessor` 경로에 있어야 javac가 실행해요.
 
 ---
 

@@ -27,7 +27,7 @@ tags: [spring, spring/boot]
 >
 > ⏱ 35분 · 난이도 🟡 실무 · 선수 지식: [[02-06_컴포넌트_스캔|02-06 컴포넌트 스캔]], [[02-13_Import와_Enable_원리|02-13 @Import와 @Enable*]] · 📌 기준 Spring Framework 7.0 · Boot 4.1 (확인 2026-11-05)
 
-> **한 줄 요약**: `@SpringBootApplication`은 **`@SpringBootConfiguration`(설정 클래스 표시) + `@EnableAutoConfiguration`(자동 구성 켜기) + `@ComponentScan`(제외 필터 두 개를 단 스캔)**을 묶은 합성 애노테이션이고, 셋 모두 **메인 클래스의 패키지**를 기준점으로 삼아요.
+> **한 줄 요약**: `@SpringBootApplication`은 **`@SpringBootConfiguration`(설정 클래스 표시) + `@EnableAutoConfiguration`(자동 구성 켜기) + `@ComponentScan`(제외 필터 두 개를 단 스캔)을** 묶은 합성 애노테이션이고, 셋 모두 **메인 클래스의 패키지**를 기준점으로 삼아요.
 
 🗺 **지금 어디쯤?** `스프링 부트` › `05 Spring Boot 핵심` › **@SpringBootApplication 해부** — 앞 장에서 스타터가 클래스패스에 무엇을 넣는지 봤어요. 이 장에서는 그 클래스패스로 앱을 조립하라고 지시하는 **메인 클래스의 애노테이션**을 열어 봐요. 다음 장에서는 그 지시로 켜진 자동 구성이 후보를 어떻게 고르는지 봐요.
 

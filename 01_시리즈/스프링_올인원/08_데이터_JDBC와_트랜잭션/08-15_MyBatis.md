@@ -27,7 +27,7 @@ tags: [spring, spring/data]
 >
 > ⏱ 35분 · 난이도 🟡 실무 · 선수 지식: [[08-02_JdbcTemplate과_JdbcClient|08-02 JdbcTemplate]], [[08-05_스프링_트랜잭션_추상화|08-05 트랜잭션 동기화]] · 📌 기준 Spring Framework 7.0 · Boot 4.1 · MyBatis 3.5 (확인 2026-11-11)
 
-> **한 줄 요약**: MyBatis는 **SQL은 개발자가 직접 쓰고**, 그 SQL의 파라미터 바인딩과 결과→객체 매핑을 대신해 주는 **SQL 매퍼**예요. 스프링과는 `SqlSessionTemplate`이 08-05의 트랜잭션 보관함을 써서 이어지기 때문에, `@Transactional`·`JdbcClient`·JPA와 **같은 트랜잭션**에서 함께 쓸 수 있어요. 단, `${}`는 SQL을 그대로 이어 붙이니 **값에는 반드시 `#{}`**예요.
+> **한 줄 요약**: MyBatis는 **SQL은 개발자가 직접 쓰고**, 그 SQL의 파라미터 바인딩과 결과→객체 매핑을 대신해 주는 **SQL 매퍼**예요. 스프링과는 `SqlSessionTemplate`이 08-05의 트랜잭션 보관함을 써서 이어지기 때문에, `@Transactional`·`JdbcClient`·JPA와 **같은 트랜잭션**에서 함께 쓸 수 있어요. 단, `${}`는 SQL을 그대로 이어 붙이니 **값에는 반드시 `#{}`예요**.
 
 🗺 **지금 어디쯤?** `데이터` › `08 JDBC와 트랜잭션` › **MyBatis** — 앞 장에서 스키마를 관리하는 법을 봤어요. 이 장에서는 JDBC 위에서 SQL을 다루는 또 하나의 대표 도구 MyBatis를 보고, 다음 장에서는 JDBC · MyBatis · JPA · jOOQ · Spring Data JDBC 중 **무엇을 고를지** 정리해요.
 
@@ -109,7 +109,7 @@ JPA는 SQL을 직접 쓰지 않는 쪽이라, "SQL을 사람이 통제하고 싶
 
 `org.mybatis.spring.boot:mybatis-spring-boot-starter`를 넣으면 `MybatisAutoConfiguration`이 이렇게 준비해요(`DataSource`가 하나일 때, `@ConditionalOnSingleCandidate(DataSource.class)`).
 
-1. **`SqlSessionFactory`** — `SqlSessionFactoryBean`으로 만들어요. `mybatis.mapper-locations`의 XML과 `mybatis.configuration.*` 설정을 읽어요. 트랜잭션은 **`SpringManagedTransactionFactory`**로 스프링에 맡겨요.
+1. **`SqlSessionFactory`** — `SqlSessionFactoryBean`으로 만들어요. `mybatis.mapper-locations`의 XML과 `mybatis.configuration.*` 설정을 읽어요. 트랜잭션은 **`SpringManagedTransactionFactory`로** 스프링에 맡겨요.
 2. **`SqlSessionTemplate`** — 스레드 안전한 `SqlSession` 구현이에요. 호출마다 보관함에서 현재 트랜잭션의 세션을 찾아 써요(4.4).
 3. **Mapper 스캔** — `@SpringBootApplication`이 있는 패키지(자동 구성 패키지)에서 **`@Mapper`가 붙은 인터페이스**를 찾아 `MapperFactoryBean`으로 등록해요. 다른 패키지의 매퍼나 `@Mapper` 없는 인터페이스는 `@MapperScan("cafe.mapper")`으로 지정해요.
 4. **Mapper 빈** — `MapperFactoryBean#getObject()`가 `sqlSessionTemplate.getMapper(인터페이스)`를 불러 **JDK 동적 프록시**를 만들어요(5.2 출력의 `$Proxy59`). 메서드를 부르면 프록시가 "인터페이스 이름 + 메서드 이름"으로 SQL을 찾아 실행해요.
@@ -142,7 +142,7 @@ JPA는 SQL을 직접 쓰지 않는 쪽이라, "SQL을 사람이 통제하고 싶
 
 1. `@Transactional` 메서드가 시작되면 트랜잭션 매니저가 커넥션을 보관함에 넣어요(08-05).
 2. 매퍼 메서드 호출 → 매퍼 프록시 → `SqlSessionTemplate`. 템플릿은 `SqlSessionUtils.getSqlSession()`으로 보관함을 확인해요. **같은 트랜잭션에서 처음이면** 새 `SqlSession`을 만들고 `SqlSessionFactory`를 키로 보관함에 **함께 넣어요**. 다음 호출부터는 같은 세션을 써요.
-3. 그 `SqlSession`이 커넥션이 필요할 때 `SpringManagedTransaction`이 **`DataSourceUtils.getConnection()`**을 불러요. 08-05의 바로 그 메서드라 **트랜잭션 커넥션**을 받아요. 그래서 `JdbcClient`·JPA와 같은 커넥션·같은 트랜잭션이에요(5.4 실행 확인).
+3. 그 `SqlSession`이 커넥션이 필요할 때 `SpringManagedTransaction`이 **`DataSourceUtils.getConnection()`을** 불러요. 08-05의 바로 그 메서드라 **트랜잭션 커넥션**을 받아요. 그래서 `JdbcClient`·JPA와 같은 커넥션·같은 트랜잭션이에요(5.4 실행 확인).
 4. 커밋·롤백은 **스프링 트랜잭션 매니저**가 해요. MyBatis 세션은 스스로 커밋하지 않고, 트랜잭션이 끝나면 동기화 콜백으로 닫혀요.
 5. 트랜잭션이 **없을 때** 부르면 템플릿은 호출마다 세션을 열고, **실행 후 바로 커밋**하고 닫아요(자동 커밋처럼 동작).
 
@@ -370,7 +370,7 @@ String attack = "없는메뉴' or '1'='1";
 > [!warning] ⚠️ 함정 4: 매퍼 메서드를 `@Transactional` 없이 여러 번 호출
 > **증상**: 주문 INSERT는 됐는데 주문 항목 INSERT에서 실패해, 항목 없는 주문이 남아요.
 > **원인**: 트랜잭션 없이 부르면 매퍼 호출마다 세션이 열리고 **즉시 커밋**돼요(4.4 ⑤).
-> **해결**: 여러 매퍼 호출을 하나로 묶는 **서비스 메서드에 `@Transactional`**을 붙여요. 매퍼(리포지토리 계층)에는 보통 붙이지 않아요([[08-06_Transactional_동작_원리|08-06]]).
+> **해결**: 여러 매퍼 호출을 하나로 묶는 **서비스 메서드에 `@Transactional`을** 붙여요. 매퍼(리포지토리 계층)에는 보통 붙이지 않아요([[08-06_Transactional_동작_원리|08-06]]).
 
 **베스트 프랙티스**
 

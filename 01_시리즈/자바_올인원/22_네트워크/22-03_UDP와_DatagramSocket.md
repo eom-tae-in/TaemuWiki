@@ -7,7 +7,7 @@ since: "JDK 1.0 (DatagramSocket)"
 checked_jdk: 25
 status: review
 prereq: ["[[22-02_TCP_소켓_프로그래밍]]"]
-aliases: [UDP, DatagramSocket, DatagramPacket, DatagramChannel, MulticastSocket, 데이터그램, 메시지 경계, 잘림, truncation, 65507, Message too long, 받기 버퍼, RcvbufErrors, 패킷 손실, PortUnreachableException, ICMP, connect된 UDP, 신뢰성, 재전송, 순서 번호, 멱등, DNS, JNDI DNS, 멀티캐스트, 브로드캐스트, QUIC, StatsD]
+aliases: [UDP, DatagramSocket, DatagramPacket, DatagramChannel, MulticastSocket, 데이터그램, 메시지 경계, 잘림, truncation, "65507", Message too long, 받기 버퍼, RcvbufErrors, 패킷 손실, PortUnreachableException, ICMP, connect된 UDP, 신뢰성, 재전송, 순서 번호, 멱등, DNS, JNDI DNS, 멀티캐스트, 브로드캐스트, QUIC, StatsD]
 tags: [java/network, level/2, interview]
 ---
 

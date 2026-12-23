@@ -59,7 +59,7 @@ Vault의 Lookup으로 findVirtual → 1002 · lookupModes [PUBLIC, PRIVATE, PROT
 - **건네받은 핸들은 그냥 불려요.** `Vault` 자신이 만든 핸들이니 `Vault`의 권한으로 이미 검사를 통과했고, 그 뒤로는 **누가 부르든** 검사가 없어요. 핸들은 **권한 그 자체**(capability)예요. 반대로 말하면 핸들을 밖에 흘리는 건 `private` 메서드를 공개하는 것과 같아요.
 - **`Lookup`도 건넬 수 있어요.** `Vault.lookupFor()`가 준 `Lookup`은 `Vault`의 권한을 그대로 들고 있어서, 받은 쪽이 `Vault`의 `private`을 찾을 수 있었어요.
 
-마지막 성질이 모듈 시대의 프레임워크 설계에 쓰여요. 라이브러리가 사용자 클래스의 `private`에 접근해야 할 때, 사용자에게 `opens`를 요구하는 대신 **"`MethodHandles.lookup()`을 넘겨 주세요"**라고 하는 방식이에요(`Framework.register(MethodHandles.lookup())`). 사용자가 열어 줄 범위를 자기 손으로 정하는 거예요.
+마지막 성질이 모듈 시대의 프레임워크 설계에 쓰여요. 라이브러리가 사용자 클래스의 `private`에 접근해야 할 때, 사용자에게 `opens`를 요구하는 대신 **"`MethodHandles.lookup()`을 넘겨 주세요"라고** 하는 방식이에요(`Framework.register(MethodHandles.lookup())`). 사용자가 열어 줄 범위를 자기 손으로 정하는 거예요.
 
 **핵심 정리** — 리플렉션은 **부를 때마다** 호출자를 검사하고(`setAccessible`로 끔), 핸들은 **만들 때 한 번** `Lookup`의 권한으로 검사해요. 만들어진 핸들은 권한 그 자체라 누가 불러도 동작해요(실측 1001).
 
@@ -127,7 +127,7 @@ lookup.unreflectSetter(새 Field) → IllegalAccessException: unexpected set of 
 ```
 
 - **`VarHandle`은 `final` 필드를 읽기 전용으로 만들어요.** `privateLookupIn`으로 전체 권한을 가져도 `SET`·`CAS` 같은 쓰기 모드는 아예 지원 안 함(`false`)이고, 불러 보면 `UnsupportedOperationException`이에요. 9에 새로 설계된 API라 처음부터 "final은 final"로 만들었어요.
-- **리플렉션은 여전히 바꿔 줘요**(JDK 25, 19-02). 이 옛 구멍과 짝을 맞추느라 `unreflectSetter`도 **`setAccessible(true)`를 한 `Field`**에서 만들면 `final` 인스턴스 필드의 setter 핸들을 줬어요(실측 `v = 4`). 같은 필드라도 `setAccessible` 안 한 `Field`면 거부됐어요.
+- **리플렉션은 여전히 바꿔 줘요**(JDK 25, 19-02). 이 옛 구멍과 짝을 맞추느라 `unreflectSetter`도 **`setAccessible(true)`를 한 `Field`에서** 만들면 `final` 인스턴스 필드의 setter 핸들을 줬어요(실측 `v = 4`). 같은 필드라도 `setAccessible` 안 한 `Field`면 거부됐어요.
 - JDK 26부터 이 리플렉션 쪽 `final` 쓰기에 경고가 붙기 시작했어요(JEP 500). 새 코드에서 `final`을 다뤄야 한다면 `VarHandle`의 태도가 앞으로의 자바예요.
 
 **핵심 정리** — `VarHandle`은 `final` 필드에 쓰기 모드를 아예 주지 않아요(실측 `UnsupportedOperationException`). 리플렉션과 `setAccessible`한 `Field`에서 만든 `unreflectSetter`만 바꿀 수 있고, 그 길은 JDK 26부터 경고 대상이에요.
@@ -187,7 +187,7 @@ LambdaMetafactory    applyAsInt(21)=42 · 클래스 HandleLab$$Lambda/0x… · h
 isWrapperInstance(viaProxy) true · wrapperInstanceTarget == twice? true
 ```
 
-- `MethodHandleProxies.asInterfaceInstance`(7)는 JDK 21까지 **19-05의 `java.lang.reflect.Proxy`**로 만들었어요. JDK 22에서 숨은 클래스로 다시 구현돼서 이제 `Proxy.isProxyClass`가 `false`고, 이름이 `jdk.MHProxyN.인터페이스/0x…`예요. 아무 핸들이나 감쌀 수 있고, 나중에 `wrapperInstanceTarget`으로 원래 핸들을 꺼낼 수 있어요.
+- `MethodHandleProxies.asInterfaceInstance`(7)는 JDK 21까지 **19-05의 `java.lang.reflect.Proxy`로** 만들었어요. JDK 22에서 숨은 클래스로 다시 구현돼서 이제 `Proxy.isProxyClass`가 `false`고, 이름이 `jdk.MHProxyN.인터페이스/0x…`예요. 아무 핸들이나 감쌀 수 있고, 나중에 `wrapperInstanceTarget`으로 원래 핸들을 꺼낼 수 있어요.
 - `LambdaMetafactory`는 **람다를 만드는 바로 그 장치**예요(11-06·15-07). 결과 클래스가 메서드 참조와 같은 `$$Lambda` 숨은 클래스였어요. 대신 직접 메서드 핸들(`findStatic`·`findVirtual`로 찾은 것)만 받고, 조합기로 만든 핸들은 못 받아요.
 - 둘 다 실행 중에 클래스를 하나 만들어요. 그래서 이런 객체를 **필드 하나마다** 만드는 직렬화기는 클래스가 필드 수만큼 생겨요(메타스페이스, 15-13).
 

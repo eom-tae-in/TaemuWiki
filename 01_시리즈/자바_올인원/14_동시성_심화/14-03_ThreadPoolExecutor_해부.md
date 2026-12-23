@@ -14,7 +14,7 @@ tags: [java/concurrency, level/3, interview]
 # 14-03. ThreadPoolExecutor 해부 — 작업이 갈 곳을 정하는 네 갈래
 
 > [!abstract] 🧭 이 노트의 자리
-> **앞에서** `Executors.newFixedThreadPool()` 같은 팩터리로 실행기를 만들고, 맡기고, 닫았어요(14-02). 그 팩터리들이 돌려주는 진짜 객체가 **`ThreadPoolExecutor`**예요.
+> **앞에서** `Executors.newFixedThreadPool()` 같은 팩터리로 실행기를 만들고, 맡기고, 닫았어요(14-02). 그 팩터리들이 돌려주는 진짜 객체가 **`ThreadPoolExecutor`예요**.
 > **이 노트**는 그 속을 열어요. 생성자의 숫자 다섯 개(core, max, keepAlive, 큐, 거절 정책)가 어떻게 맞물리는지가 핵심이에요. 직관과 다른 점이 많아요. core 2·max 4·큐 2칸 풀에 작업을 넣자, 나중에 온 작업5·6이 큐에서 기다리던 작업3·4보다 **먼저 시작**했어요. max를 10으로 줘도 큐에 크기 제한이 없으면 스레드는 끝까지 2개였어요. 그 모양 그대로인 `newFixedThreadPool`에 작업을 쉬지 않고 넣자 **421 ms 만에 메모리가 바닥**났고, `newCachedThreadPool`은 막히는 작업 2,000개에 스레드를 2,000개 만들었어요.
 > **다음**은 정해진 시각과 주기에 작업을 돌리는 실행기예요: [[14-04_ScheduledExecutorService|14-04 ScheduledExecutorService]]
 >

@@ -26,7 +26,7 @@ tags: [spring, spring/security]
 >
 > ⏱ 40분 · 난이도 🟡 실무 · 선수 지식: [[01-10_서블릿과_서블릿_컨테이너|01-10 서블릿과 필터]], [[06-11_필터_인터셉터_AOP|06-11 필터·인터셉터·AOP]], [[12-02_웹_공격의_이해|12-02 웹 공격]] · 📌 기준 Spring Security 7.1 · Framework 7.0 · Boot 4.1 (확인 2026-11-05)
 
-> **한 줄 요약**: 스프링 시큐리티는 톰캣 필터 사슬에 **필터 하나**(`DelegatingFilterProxy`)로 끼어들고, 그 필터는 스프링 빈 **`FilterChainProxy`**에게 일을 넘기며, `FilterChainProxy`는 여러 **`SecurityFilterChain`** 중 요청에 맞는 **첫 번째 체인**의 보안 필터들을 차례로 실행해요. 이 모든 일이 **`DispatcherServlet`보다 먼저** 일어나요.
+> **한 줄 요약**: 스프링 시큐리티는 톰캣 필터 사슬에 **필터 하나**(`DelegatingFilterProxy`)로 끼어들고, 그 필터는 스프링 빈 **`FilterChainProxy`에게** 일을 넘기며, `FilterChainProxy`는 여러 **`SecurityFilterChain`** 중 요청에 맞는 **첫 번째 체인**의 보안 필터들을 차례로 실행해요. 이 모든 일이 **`DispatcherServlet`보다 먼저** 일어나요.
 
 🗺 **지금 어디쯤?** `시큐리티` › `12 Spring Security ① 아키텍처` › **전체 구조** — 앞 장에서 막아야 할 웹 공격들을 봤어요. 이 장에서는 그 공격을 막는 장치들이 **요청 흐름의 어디에** 놓이는지 큰 그림을 그리고, 다음 장에서는 체인 안의 **보안 필터를 하나씩** 해부해요.
 
@@ -39,7 +39,7 @@ tags: [spring, spring/security]
 | **서블릿 필터(Filter)** | 서블릿 컨테이너(톰캣)가 **서블릿보다 먼저** 실행하는 가로채기 장치. 요청을 검사·변형하거나 아예 막을 수 있어요 |
 | **필터 체인(FilterChain)** | 필터들을 줄 세운 사슬. 필터가 `chain.doFilter()`를 불러야 **다음 필터**로 넘어가요 |
 | **서블릿 컨테이너** | 톰캣처럼 HTTP 요청을 받아 필터·서블릿을 실행해 주는 프로그램. 스프링 빈을 **모르는** 세계예요 |
-| **`DelegatingFilterProxy`** | 톰캣에 등록되는 **대리 필터**. 진짜 일은 스프링 컨테이너의 빈에게 **위임(delegate)**해요 |
+| **`DelegatingFilterProxy`** | 톰캣에 등록되는 **대리 필터**. 진짜 일은 스프링 컨테이너의 빈에게 **위임(delegate)해요** |
 | **`FilterChainProxy`** | 스프링 시큐리티의 **총괄 필터** 빈. 여러 보안 체인 중 하나를 골라 실행해요. 빈 이름은 `springSecurityFilterChain` |
 | **`SecurityFilterChain`** | "어떤 요청에(matcher) + 어떤 보안 필터들을(filters)" 적용할지 묶은 **보안 규칙 한 세트** |
 | **보안 필터** | `CsrfFilter`, `UsernamePasswordAuthenticationFilter`, `AuthorizationFilter`처럼 **한 가지 보안 일**만 하는 필터 |
@@ -87,10 +87,10 @@ public SalesReport sales(HttpSession session) {
 >
 > - **`DelegatingFilterProxy`** = 건물 경비실에 놓인 **Spring Café 전용 인터폰**. 건물 경비원은 손님이 오면 인터폰만 눌러 줘요. 실제 판단은 인터폰 너머 Spring Café 쪽이 해요.
 > - **`FilterChainProxy`** = 인터폰을 받는 **Spring Café 보안 실장**. 손님이 어디로 가는지 보고 맞는 **보안 검색대 라인**을 골라 줘요.
-> - **`SecurityFilterChain`** = **검색대 라인**. "배달 기사 라인(`/api/**`)"은 신분 확인만 빠르게, "일반 손님 라인(나머지)"은 출입증 발급·가방 검사까지. 라인마다 거치는 **검색 단계(보안 필터)**가 달라요.
+> - **`SecurityFilterChain`** = **검색대 라인**. "배달 기사 라인(`/api/**`)"은 신분 확인만 빠르게, "일반 손님 라인(나머지)"은 출입증 발급·가방 검사까지. 라인마다 거치는 **검색 단계(보안 필터)가** 달라요.
 > - **보안 필터** = 라인 위의 각 **검색 단계**: 위조 서류 확인(CSRF), 신분증 확인(인증), 출입 등급 확인(인가).
 >
-> **비유와 실제가 다른 점**: 실제 보안 실장은 라인을 고를 때 **위에서부터 순서대로** 물어보고 **처음 맞는 라인 하나**만 보내요. 두 라인에 동시에 서는 일은 없어요. 그리고 검색대를 통과한 뒤에야 손님은 **카운터(`DispatcherServlet`)**에 도착해요. 카운터 직원은 손님이 검색대를 거쳤는지 따로 확인하지 않아요.
+> **비유와 실제가 다른 점**: 실제 보안 실장은 라인을 고를 때 **위에서부터 순서대로** 물어보고 **처음 맞는 라인 하나**만 보내요. 두 라인에 동시에 서는 일은 없어요. 그리고 검색대를 통과한 뒤에야 손님은 **카운터(`DispatcherServlet`)에** 도착해요. 카운터 직원은 손님이 검색대를 거쳤는지 따로 확인하지 않아요.
 
 ---
 
@@ -328,7 +328,7 @@ void structure() throws Exception {
 // GET /orders → 302 Location=/login
 ```
 
-① ④ `@Order`가 작은 체인을 먼저 물어봐요. 체인 빈의 **선언 순서가 아니라 `@Order`**가 기준이에요.
+① ④ `@Order`가 작은 체인을 먼저 물어봐요. 체인 빈의 **선언 순서가 아니라 `@Order`가** 기준이에요.
 ② `securityMatcher`가 있는 체인은 `/api/**`에만 맞아요. 출력에서 체인 1은 `/menus`에 `false`예요.
 ③ API 체인은 쿠키 세션을 안 쓰니 CSRF를 껐어요([[12-02_웹_공격의_이해|12-02]] 4.3). 필터 수가 웹 체인보다 **3개 적은** 이유가 이런 차이예요(CSRF·폼 로그인 관련 필터 등).
 ⑤ 출력 첫 줄을 보세요. `springSecurityFilterChain`이라는 **이름의 빈**은 `CompositeFilterChainProxy`예요. 7.x는 원래의 `FilterChainProxy` 앞에 경로 파싱 캐시 필터를 붙인 **복합 필터**로 감싸 등록해요(8장 🔬 2). `FilterChainProxy` **타입**으로 주입하면 안쪽 진짜 `FilterChainProxy`가 와요.
@@ -418,7 +418,7 @@ void structure() throws Exception {
 > 1. **Boot**: `SecurityFilterAutoConfiguration`이 `springSecurityFilterChain` 빈이 있으면(`@ConditionalOnBean(name = DEFAULT_FILTER_NAME)`) `DelegatingFilterProxyRegistrationBean`을 등록해요. 순서는 `SecurityFilterProperties.DEFAULT_FILTER_ORDER = OrderedFilter.REQUEST_WRAPPER_FILTER_MAX_ORDER - 100` = **-100**, 디스패처 타입은 기본 **전부**(`REQUEST`, `ERROR`, `ASYNC`, `FORWARD`, `INCLUDE`). 속성 접두사는 `spring.security.filter`.
 > 2. **Security config**: `@EnableWebSecurity` → `WebSecurityConfiguration#springSecurityFilterChain()`(`@Bean(name = "springSecurityFilterChain")`). 등록된 `SecurityFilterChain` 빈들을 `webSecurity.addSecurityFilterChainBuilder()`로 넣고, `WebSecurityCustomizer`를 적용한 뒤 `webSecurity.build()`. `SecurityFilterChain` 빈이 **하나도 없으면** 여기서 직접 기본 체인(`anyRequest().authenticated()` + `formLogin` + `httpBasic`)을 만들어요.
 > 3. **`WebSecurity#performBuild()`**: `ignoring()` 경로마다 필터가 **빈** `DefaultSecurityFilterChain`을 먼저 넣고(그리고 "This is not recommended -- please use permitAll" 경고), 그다음 체인 빌더들을 `build()`해 `new FilterChainProxy(securityFilterChains)`. 방화벽·`RequestRejectedHandler`·`WebSecurityFilterChainValidator`·`FilterChainDecorator`를 설정하고, `debugEnabled`면 `new DebugFilter(filterChainProxy)`로 감싸요.
-> 4. **7.x의 포장**: `WebSecurityConfiguration`의 `BeanDefinitionRegistryPostProcessor`가 `springSecurityFilterChain` 빈 정의를 꺼내, **`ServletRequestPathFilter`**(요청 경로를 한 번 파싱해 요청 속성에 캐시 — `PathPatternRequestMatcher`용) + 원래 `FilterChainProxy`를 묶은 **`CompositeFilterChainProxy`**로 바꿔 같은 이름으로 다시 등록해요. 5.2 출력의 `CompositeFilterChainProxy`가 이거예요.
+> 4. **7.x의 포장**: `WebSecurityConfiguration`의 `BeanDefinitionRegistryPostProcessor`가 `springSecurityFilterChain` 빈 정의를 꺼내, **`ServletRequestPathFilter`**(요청 경로를 한 번 파싱해 요청 속성에 캐시 — `PathPatternRequestMatcher`용) + 원래 `FilterChainProxy`를 묶은 **`CompositeFilterChainProxy`로** 바꿔 같은 이름으로 다시 등록해요. 5.2 출력의 `CompositeFilterChainProxy`가 이거예요.
 >
 > 📁 `spring-boot-security/.../autoconfigure/web/servlet/SecurityFilterAutoConfiguration.java`, `SecurityFilterProperties.java` / `spring-security-config/.../configuration/WebSecurityConfiguration.java`, `.../builders/WebSecurity.java`
 

@@ -7,7 +7,7 @@ since: ""
 checked_jdk: 25
 status: review
 prereq: ["[[02-05_설치와_여러_버전_관리]]"]
-aliases: [Hello World, main 메서드, public static void main, String[] args, 명령줄 인자, System.out.println, 간결한 소스 파일, compact source file, 인스턴스 main, instance main method, void main, IO.println, 암묵적 클래스]
+aliases: [Hello World, main 메서드, public static void main, "String[] args", 명령줄 인자, System.out.println, 간결한 소스 파일, compact source file, 인스턴스 main, instance main method, void main, IO.println, 암묵적 클래스]
 tags: [java/start, level/1]
 ---
 

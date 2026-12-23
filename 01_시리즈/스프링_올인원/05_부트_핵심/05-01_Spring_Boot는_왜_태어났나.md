@@ -83,7 +83,7 @@ tags: [spring, spring/boot]
 <context:component-scan base-package="cafe"/>
 ```
 
-④ 배포는 `cafe.war`를 운영 톰캣의 `webapps/`에 복사하고 재시작하는 일이었어요. 포트·스레드 수는 앱이 아니라 **톰캣의 `conf/server.xml`**에 있었고요.
+④ 배포는 `cafe.war`를 운영 톰캣의 `webapps/`에 복사하고 재시작하는 일이었어요. 포트·스레드 수는 앱이 아니라 **톰캣의 `conf/server.xml`에** 있었고요.
 
 고통을 정리하면 이래요.
 
@@ -103,7 +103,7 @@ tags: [spring, spring/boot]
 > [!tip] ☕ 카페로 치면
 > **2013년의 점주**는 장비를 업체마다 따로 골라 규격을 맞추고(버전), 배선도 직접 하고(XML), 쇼핑몰 건물(외부 톰캣)에 **입점 신청**을 해야 매장을 열어요.
 >
-> **프랜차이즈 본사(Spring Boot)**는 **표준 매장 세팅 키트**(자동 구성)를 줘요. 메뉴별 **장비 패키지**(스타터)를 고르면 규격이 맞는 장비가 함께 오고(BOM), 장비를 내려놓으면 **배선이 저절로** 연결돼요. 디저트 장비가 없으면 디저트 배선은 안 해요(조건부). 키트에는 **매장 건물까지** 들어 있어 어디서든 펴면 영업하고(내장 서버), 매장 **계기판과 CCTV**(Actuator)도 달려 있어요. 점주가 **자기 머신을 들여오면** 키트의 기본 머신은 빠져요.
+> **프랜차이즈 본사(Spring Boot)는** **표준 매장 세팅 키트**(자동 구성)를 줘요. 메뉴별 **장비 패키지**(스타터)를 고르면 규격이 맞는 장비가 함께 오고(BOM), 장비를 내려놓으면 **배선이 저절로** 연결돼요. 디저트 장비가 없으면 디저트 배선은 안 해요(조건부). 키트에는 **매장 건물까지** 들어 있어 어디서든 펴면 영업하고(내장 서버), 매장 **계기판과 CCTV**(Actuator)도 달려 있어요. 점주가 **자기 머신을 들여오면** 키트의 기본 머신은 빠져요.
 >
 > **비유와 실제가 다른 점**: 키트는 한 번 설치하면 끝이지만, 자동 구성은 **앱을 띄울 때마다** 클래스패스와 설정을 다시 보고 판단해요. 또 부트는 **조립만** 하고, 실제로 주문을 받는 직원은 스프링 프레임워크의 빈이에요(5.3). 스타터가 없는 라이브러리는 예전처럼 직접 설정해요.
 
@@ -163,7 +163,7 @@ tags: [spring, spring/boot]
 
 ### 4.4 부트는 새 프레임워크가 아니라 '조립 도구'
 
-층으로 그리면 **내 코드 → Spring Boot(조립) → Spring Framework(IoC·AOP·MVC) + 서드파티(Tomcat·Jackson·HikariCP)**예요. 문서 첫 문장은 "Spring Boot helps you to create stand-alone, production-grade **Spring-based** applications"이고, 시스템 요구 사항은 Spring Framework 7.0.9 이상이에요. 그래서 5.3의 빈 목록에서 요청을 받는 빈은 프레임워크의 `DispatcherServlet`, JSON을 만드는 빈은 Jackson의 `JsonMapper`예요. 02~04 파트의 지식이 부트 앱에서 **그대로** 쓰여요.
+층으로 그리면 **내 코드 → Spring Boot(조립) → Spring Framework(IoC·AOP·MVC) + 서드파티(Tomcat·Jackson·HikariCP)예요**. 문서 첫 문장은 "Spring Boot helps you to create stand-alone, production-grade **Spring-based** applications"이고, 시스템 요구 사항은 Spring Framework 7.0.9 이상이에요. 그래서 5.3의 빈 목록에서 요청을 받는 빈은 프레임워크의 `DispatcherServlet`, JSON을 만드는 빈은 Jackson의 `JsonMapper`예요. 02~04 파트의 지식이 부트 앱에서 **그대로** 쓰여요.
 
 ---
 
@@ -434,7 +434,7 @@ GET /nope            → 404 {"timestamp":"…","status":404,"error":"Not Found"
 
 모듈화의 크기는 `spring-boot-autoconfigure` jar로 보여요(Maven Central): 1.0.0 **186KB** → 2.0.0 1.1MB → 3.0.0 1.6MB → 3.5.0 **2.07MB** → 4.0.0 **369KB** → 4.1.1 373KB. 4.1.1에서 이 jar에 남은 자동 구성은 12개이고, 나머지는 모듈 96곳의 `AutoConfiguration.imports`에 나뉘어 모두 321개예요(소스에서 셈). 키트가 너무 커지자 **필요한 상자만 받게** 나눈 거예요. 자세히는 [[05-03_스타터와_의존성_관리|05-03]]·[[16-08_부트_3에서_4_마이그레이션|16-08]].
 
-Java 기준선·패키지·모듈 구조는 바뀌었지만, **"기본값을 주고, 사용자가 다르게 하면 비켜 준다"**는 축은 1.0의 `@ConditionalOnMissingBean`부터 그대로예요.
+Java 기준선·패키지·모듈 구조는 바뀌었지만, **"기본값을 주고, 사용자가 다르게 하면 비켜 준다"는** 축은 1.0의 `@ConditionalOnMissingBean`부터 그대로예요.
 
 ---
 

@@ -195,7 +195,7 @@ JDK 25에서 `wait` 세 개는 모두 `native`가 아닌 것도 보이죠. 내�
 | 버전 | 변화 | 근거 |
 |---|---|---|
 | 1.0 | `Object`와 11개 메서드의 원형 | JLS 1판 |
-| 5 | `getClass()` 반환 타입 규칙(`Class<? extends |X|>`), 공변 반환으로 `clone()`이 자기 타입 반환 가능 | JSR 14 |
+| 5 | `getClass()` 반환 타입 규칙(`Class<? extends \|X\|>`), 공변 반환으로 `clone()`이 자기 타입 반환 가능 | JSR 14 |
 | 7 | `java.util.Objects`(`equals`, `hash`, `requireNonNull` …) | |
 | 9 | `finalize()` `@Deprecated`, `Objects.checkIndex` 등 추가 | |
 | 18 | `finalize()` **제거 예정**(`forRemoval=true`) | JEP 421 |

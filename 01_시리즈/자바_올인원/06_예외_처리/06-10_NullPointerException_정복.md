@@ -7,7 +7,7 @@ since: "1.0"
 checked_jdk: 25
 status: review
 prereq: ["[[06-09_스택_트레이스_읽는_법]]", "[[03-02_기본형_8가지]]"]
-aliases: [NullPointerException, NPE, 널 포인터, null, null 안전, null safety, Objects.requireNonNull, requireNonNullElse, Objects.equals, Optional, JSpecify, "@Nullable", "@NullMarked", NullAway, 십억 달러의 실수, billion-dollar mistake, 언박싱 NPE, 삼항 연산자 NPE, String.valueOf(null), List.of contains null, null 객체 패턴, null object pattern]
+aliases: [NullPointerException, NPE, 널 포인터, "null", null 안전, null safety, Objects.requireNonNull, requireNonNullElse, Objects.equals, Optional, JSpecify, "@Nullable", "@NullMarked", NullAway, 십억 달러의 실수, billion-dollar mistake, 언박싱 NPE, 삼항 연산자 NPE, String.valueOf(null), List.of contains null, null 객체 패턴, null object pattern]
 tags: [java/exception, java/null, level/2]
 ---
 

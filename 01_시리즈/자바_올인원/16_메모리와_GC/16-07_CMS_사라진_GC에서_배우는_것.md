@@ -85,7 +85,7 @@ JDK 14의 `arguments.cpp`에는 `{ "UseConcMarkSweepGC", undefined, jdk(14), jdk
 
 동시 GC에는 근본적인 경주가 있어요. GC가 늙은 세대를 표시하고 쓰는 동안에도 젊은 GC는 계속 객체를 승격해요. 동시 주기가 끝나기 전에 늙은 세대가 꽉 차면 더 기다릴 수가 없어요. CMS는 이것을 **concurrent mode failure**라고 불렀어요.
 
-그래서 "언제 시작하나"가 중요했어요. CMS의 기본 시작 문턱은 JDK 13 소스의 공식 `(100 − MinHeapFreeRatio) + CMSTriggerRatio × MinHeapFreeRatio / 100`에 기본값 40, 80을 넣은 **92%**예요. 실습 ③은 이 경주를 계산했어요(늙은 세대 4 GiB, 살아 있는 2 GiB, 동시 표시 속도는 16-05 실측 근사 0.66 GiB/s, 쓸기 2 GiB/s 가정).
+그래서 "언제 시작하나"가 중요했어요. CMS의 기본 시작 문턱은 JDK 13 소스의 공식 `(100 − MinHeapFreeRatio) + CMSTriggerRatio × MinHeapFreeRatio / 100`에 기본값 40, 80을 넣은 **92%예요**. 실습 ③은 이 경주를 계산했어요(늙은 세대 4 GiB, 살아 있는 2 GiB, 동시 표시 속도는 16-05 실측 근사 0.66 GiB/s, 쓸기 2 GiB/s 가정).
 
 ```text
 시작 문턱 92%:  승격  50 MB/s → 끝날 때  97.9%  · 100 MB/s → 103.9% ✗실패 · 200 MB/s → 115.8% ✗실패 · 400 MB/s → 139.6% ✗실패
@@ -212,7 +212,7 @@ JDK 13의 `concurrentMarkSweepGeneration.hpp`에는 `Resizing, Resetting, Idling
 
 #### 시작 문턱 공식
 
-`init_initiating_occupancy`의 주석과 코드: 문턱 = `(100 − MinHeapFreeRatio) + CMSTriggerRatio × MinHeapFreeRatio / 100`. 기본값 `MinHeapFreeRatio=40`, `CMSTriggerRatio=80`이면 60 + 32 = **92%**예요. `CMSInitiatingOccupancyFraction`을 주면 그 값을 쓰지만, `UseCMSInitiatingOccupancyOnly`가 없으면 CMS는 사용률 외에 자체 추정(지난 주기들로 계산한 "이쯤 시작해야 안 늦는다")도 시작 기준으로 썼어요. 시작 시점을 예측 가능하게 하려고 두 옵션을 늘 함께 썼어요.
+`init_initiating_occupancy`의 주석과 코드: 문턱 = `(100 − MinHeapFreeRatio) + CMSTriggerRatio × MinHeapFreeRatio / 100`. 기본값 `MinHeapFreeRatio=40`, `CMSTriggerRatio=80`이면 60 + 32 = **92%예요**. `CMSInitiatingOccupancyFraction`을 주면 그 값을 쓰지만, `UseCMSInitiatingOccupancyOnly`가 없으면 CMS는 사용률 외에 자체 추정(지난 주기들로 계산한 "이쯤 시작해야 안 늦는다")도 시작 기준으로 썼어요. 시작 시점을 예측 가능하게 하려고 두 옵션을 늘 함께 썼어요.
 
 #### 실패하면 어디로
 

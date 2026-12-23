@@ -544,7 +544,7 @@ DefaultWsdl11Definition menuWsdl(XsdSchema menuSchema) { /* 5.1과 같은 설정
 ```
 
 > [!success]- 정답과 해설
-> ① `spring.webservices.path`가 없어 서블릿이 **`/services`**에 있어요. ② WSDL은 **빈 이름**(여기선 메서드 이름 `menuWsdl`)으로 공개돼 `/services/menuWsdl.wsdl`이에요. `path: /ws`와 `@Bean(name = "menu")`로 고쳐요.
+> ① `spring.webservices.path`가 없어 서블릿이 **`/services`에** 있어요. ② WSDL은 **빈 이름**(여기선 메서드 이름 `menuWsdl`)으로 공개돼 `/services/menuWsdl.wsdl`이에요. `path: /ws`와 `@Bean(name = "menu")`로 고쳐요.
 
 **문제 3. (설계 선택)** 주문 · 정산 · 쿠폰 서비스가 모두 본사 SOAP 메뉴 시스템의 가격이 필요해요. 각자 `WebServiceTemplate`을 만들까요, 어댑터 하나를 둘까요?
 

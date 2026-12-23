@@ -317,7 +317,7 @@ ZIP은 항목마다 **로컬 머리말 + 데이터**가 이어지고, 파일 맨
 
 #### 덤: `/proc` 파일과 `Files.readString`
 
-실습 ③을 만들다 발견한 함정이에요. 리눅스의 `/proc/sys/fs/inotify/max_user_instances`를 `Files.readAllLines`로 읽으면 `[128]`인데, `Files.readString`으로 읽으면 **`"1"`**이었어요. `/proc` 파일은 크기가 0으로 보여요. `Files.readAllBytes`는 크기(0)만큼 버퍼를 잡고 읽은 뒤, 혹시 더 있나 **1바이트를 더 읽어 보고**(`'1'`) 나머지를 이어서 읽어요. 그런데 리눅스의 sysctl 파일은 **0이 아닌 위치에서 읽으면 끝(EOF)**을 돌려줘요. 그래서 첫 1바이트만 남았어요. `/proc`·`/sys`처럼 크기가 0인 특수 파일은 버퍼를 넉넉히 잡고 한 번에 읽는 `readAllLines`나 `BufferedReader`로 읽으세요.
+실습 ③을 만들다 발견한 함정이에요. 리눅스의 `/proc/sys/fs/inotify/max_user_instances`를 `Files.readAllLines`로 읽으면 `[128]`인데, `Files.readString`으로 읽으면 **`"1"`이었어요**. `/proc` 파일은 크기가 0으로 보여요. `Files.readAllBytes`는 크기(0)만큼 버퍼를 잡고 읽은 뒤, 혹시 더 있나 **1바이트를 더 읽어 보고**(`'1'`) 나머지를 이어서 읽어요. 그런데 리눅스의 sysctl 파일은 **0이 아닌 위치에서 읽으면 끝(EOF)을** 돌려줘요. 그래서 첫 1바이트만 남았어요. `/proc`·`/sys`처럼 크기가 0인 특수 파일은 버퍼를 넉넉히 잡고 한 번에 읽는 `readAllLines`나 `BufferedReader`로 읽으세요.
 
 ### 🕰️ 버전별 변화
 

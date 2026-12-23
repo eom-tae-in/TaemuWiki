@@ -27,7 +27,7 @@ tags: [spring, spring/security]
 >
 > ⏱ 40분 · 난이도 🟡 실무 · 선수 지식: [[12-03_Spring_Security_전체_구조|12-03 전체 구조]], [[12-04_보안_필터_체인_해부|12-04 필터 체인 해부]] · 📌 기준 Spring Security 7.1 · Boot 4.1 (확인 2026-11-05)
 
-> **한 줄 요약**: 보안 설정은 `HttpSecurity`를 받아 **람다로 각 기능을 설정**하고 `http.build()`한 결과를 **`SecurityFilterChain` 빈**으로 등록하는 거예요. 체인이 여럿이면 `securityMatcher` + `@Order`로 나누고, 공통 설정은 `Customizer<HttpSecurity>` 빈으로 빼요. 보안을 아예 끄는 `ignoring()`보다 **`permitAll()`**이 기본이에요.
+> **한 줄 요약**: 보안 설정은 `HttpSecurity`를 받아 **람다로 각 기능을 설정**하고 `http.build()`한 결과를 **`SecurityFilterChain` 빈**으로 등록하는 거예요. 체인이 여럿이면 `securityMatcher` + `@Order`로 나누고, 공통 설정은 `Customizer<HttpSecurity>` 빈으로 빼요. 보안을 아예 끄는 `ignoring()`보다 **`permitAll()`이** 기본이에요.
 
 🗺 **지금 어디쯤?** `시큐리티` › `12 Spring Security ① 아키텍처` › **HttpSecurity DSL** — 앞 장들에서 체인의 구조(12-03), 필터(12-04), 보관함(12-05)을 봤어요. 이 장에서는 그 모든 것을 **코드로 설정하는 문법**을 익히고, 다음 장에서는 설정의 결과로 **401·403이 만들어지는 과정**을 봐요.
 
@@ -117,8 +117,8 @@ public class SecurityConfig {
 
 1. **`HttpSecurity`를 파라미터로 받아요.** 이 빈은 **프로토타입**이라 체인 메서드마다 새 인스턴스가 와요. 이미 기본 설정자(CSRF·헤더·세션·익명 등 [[12-04_보안_필터_체인_해부|12-04]] 4.3)가 붙어 있어요.
 2. **기능마다 람다 하나.** 람다 안의 `auth`는 그 기능의 설정자예요. 범위가 **들여쓰기 그대로** 보여요.
-3. **`Customizer.withDefaults()`**는 "옵션 없이 기본값으로 켜기"예요.
-4. **`build()`**가 설정자들의 `configure()`를 실행해 필터를 만들고 순번표대로 정렬한 `DefaultSecurityFilterChain`을 돌려줘요.
+3. **`Customizer.withDefaults()`는** "옵션 없이 기본값으로 켜기"예요.
+4. **`build()`가** 설정자들의 `configure()`를 실행해 필터를 만들고 순번표대로 정렬한 `DefaultSecurityFilterChain`을 돌려줘요.
 
 Spring Boot에서 `@EnableWebSecurity`는 생략해도 돼요. 자동 구성이 붙여 줘요([[12-08_부트의_보안_자동_구성|12-08]]). 하지만 "이 클래스가 보안 설정"이라는 표시로 붙여 두는 팀도 많아요.
 
@@ -297,7 +297,7 @@ public class CafeSecurityConfig {
 }
 ```
 
-① API 체인은 **무상태**예요. JWT로 매 요청 인증하고, 세션을 만들지 않고, 쿠키를 쓰지 않으니 CSRF를 꺼요. 인증 실패 응답도 리다이렉트가 아니라 **401 + `WWW-Authenticate: Bearer`**로 바꿨어요([[12-07_보안_예외_처리|12-07]]).
+① API 체인은 **무상태**예요. JWT로 매 요청 인증하고, 세션을 만들지 않고, 쿠키를 쓰지 않으니 CSRF를 꺼요. 인증 실패 응답도 리다이렉트가 아니라 **401 + `WWW-Authenticate: Bearer`로** 바꿨어요([[12-07_보안_예외_처리|12-07]]).
 ② 웹 체인은 `securityMatcher`가 없어 **모든 나머지** 요청을 맡아요. 그래서 `@Order`가 더 커야 해요. 정적 리소스는 `ignoring()`이 아니라 `permitAll()`로 열었어요.
 
 여기에 Boot의 `PathRequest.toStaticResources().atCommonLocations()`를 쓰면 `/css/**`, `/js/**`, `/images/**`, `/webjars/**`, `/favicon.*` 등 **흔한 정적 경로**를 한 번에 지정할 수 있어요(Boot 4: `org.springframework.boot.security.autoconfigure.web.servlet.PathRequest`).
@@ -505,7 +505,7 @@ SecurityFilterChain web(HttpSecurity http) throws Exception {
 - (D) `csrf(c -> c.disable())`
 
 > [!success]- 정답과 해설
-> **(A)와 (C)**예요. 어떤 체인(API든 웹이든)에도 맞는 **보편적 보호**예요.
+> **(A)와 (C)예요**. 어떤 체인(API든 웹이든)에도 맞는 **보편적 보호**예요.
 > (B)는 웹 체인 전용이라 API 체인까지 로그인 리다이렉트를 하게 돼요(함정 3). (D)는 쿠키 인증 웹 체인의 CSRF 방어까지 꺼 버려요. 체인마다 다른 결정은 각 서비스의 체인 메서드에 둬요.
 
 ---

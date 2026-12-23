@@ -61,7 +61,7 @@ tags: [spring, spring/web]
 
 화면별 엔드포인트(`/mobile/menus`)나 `?fields=name,price`로 버텨도, 화면이 늘수록 규칙이 늘고 서버 배포가 화면 배포에 묶여요. 모바일에서는 왕복 횟수가 곧 체감 속도예요.
 
-**해결 아이디어**: 서버는 "줄 수 있는 것"의 **목록(스키마)**만 공개하고, 클라이언트가 "필요한 것"을 **한 번의 요청(쿼리)**으로 골라 보내자. 서버는 고른 필드만 계산해 같은 모양으로 돌려주자. 이게 GraphQL이에요. 다만 REST의 '상위 버전'이 아니라, 화면이 다양하고 데이터가 그래프처럼 얽힌 경우에 강한 **다른 도구**예요(4.5절).
+**해결 아이디어**: 서버는 "줄 수 있는 것"의 **목록(스키마)만** 공개하고, 클라이언트가 "필요한 것"을 **한 번의 요청(쿼리)으로** 골라 보내자. 서버는 고른 필드만 계산해 같은 모양으로 돌려주자. 이게 GraphQL이에요. 다만 REST의 '상위 버전'이 아니라, 화면이 다양하고 데이터가 그래프처럼 얽힌 경우에 강한 **다른 도구**예요(4.5절).
 
 ---
 
@@ -72,7 +72,7 @@ tags: [spring, spring/web]
 >
 > GraphQL은 **체크 주문서**예요. 매장 벽에는 주문서에 쓸 수 있는 항목과 형식을 적은 **공식 메뉴판**(스키마)이 걸려 있어요. 손님은 주문서에 원하는 항목만 체크해 카운터 한 곳(`/graphql`)에 내요. 카운터 직원은 메뉴판에 없는 항목이 있으면 돌려보내고(검증), 체크된 항목마다 **담당 직원**(DataFetcher)에게 맡겨요. 재고 담당은 항목마다 창고를 오가지 않고 **장보기 목록**처럼 모아 한 번에 다녀와요(DataLoader). 결과는 주문서와 같은 칸 순서로 한 쟁반에 나와요.
 >
-> **비유와 실제가 다른 점**: 카페는 한 항목이 안 되면 주문을 다시 받지만, GraphQL은 **되는 필드는 채우고 실패한 필드만 `null` + `errors`**로 돌려줘요(부분 성공). 주문서는 종이 한 장이 한계지만 쿼리는 **얼마든지 깊고 크게** 쓸 수 있어 서버가 한도를 정해야 해요(7장 함정 3).
+> **비유와 실제가 다른 점**: 카페는 한 항목이 안 되면 주문을 다시 받지만, GraphQL은 **되는 필드는 채우고 실패한 필드만 `null` + `errors`로** 돌려줘요(부분 성공). 주문서는 종이 한 장이 한계지만 쿼리는 **얼마든지 깊고 크게** 쓸 수 있어 서버가 한도를 정해야 해요(7장 함정 3).
 
 ---
 
@@ -420,7 +420,7 @@ class MenuControllerTest {
 
 > [!warning] ⚠️ 함정 4: URL 보안만 걸고 끝냈다
 > **증상·원인**: 손님 계정으로 가격 변경 뮤테이션까지 됐어요. 모든 연산이 **한 URL**이라 URL 단위 인가로는 연산·필드를 구분하지 못해요.
-> **해결**: 인증은 URL에, 인가는 **서비스 메서드의 `@PreAuthorize`**로 걸어요([[13-08_메서드_보안|13-08]]). Spring Security가 있으면 Boot가 `SecurityDataFetcherExceptionResolver`를 등록해 `AccessDeniedException`을 익명이면 `UNAUTHORIZED`, 로그인 상태면 `FORBIDDEN`으로 바꿔요. CORS는 `spring.graphql.cors.*`로 열어요.
+> **해결**: 인증은 URL에, 인가는 **서비스 메서드의 `@PreAuthorize`로** 걸어요([[13-08_메서드_보안|13-08]]). Spring Security가 있으면 Boot가 `SecurityDataFetcherExceptionResolver`를 등록해 `AccessDeniedException`을 익명이면 `UNAUTHORIZED`, 로그인 상태면 `FORBIDDEN`으로 바꿔요. CORS는 `spring.graphql.cors.*`로 열어요.
 
 **베스트 프랙티스**
 
@@ -451,7 +451,7 @@ Spring for GraphQL 2.0.5 · Boot 4.1.1 소스로 "시작 → 요청 하나 → �
 > [!info]- 🔬 소스 코드로 확인 2 — 요청 하나의 여정 (펼치기)
 > 1. `GraphQlWebMvcAutoConfiguration#graphQlRouterFunction()`이 `@Order(0)` `RouterFunction`을 만들어요([[06-17_함수형_엔드포인트|06-17]]): `graphQlHttp(path)` → `GraphQlHttpHandler`, `graphQlSse(path)` → `GraphQlSseHandler`, 그 밖의 POST → 415, GET → 405.
 > 2. `AbstractGraphQlHttpHandler#handleRequest()` → `WebGraphQlHandler`. `DefaultWebGraphQlHandlerBuilder#build()`가 `reduce(WebGraphQlInterceptor::andThen)`으로 만든 인터셉터 사슬이고, 끝에서 `ExecutionGraphQlService#execute()`를 불러요.
-> 3. `DefaultExecutionGraphQlService#execute()`는 `registerDataLoaders()`로 **요청마다 새 `DataLoaderRegistry`**를 만들고 `graphQl().executeAsync(...)`를 불러요. DataLoader 캐시가 요청 단위인 이유예요.
+> 3. `DefaultExecutionGraphQlService#execute()`는 `registerDataLoaders()`로 **요청마다 새 `DataLoaderRegistry`를** 만들고 `graphQl().executeAsync(...)`를 불러요. DataLoader 캐시가 요청 단위인 이유예요.
 > 4. `GraphQlHttpHandler#prepareResponse()`: `selectResponseMediaType()`은 `Accept`에 지원 타입이 없으면(`*/*` 포함) `application/json`, `selectResponseStatus()`는 `!isDataPresent()`이고 `graphql-response+json`일 때만 400이에요(오해 2).
 >
 > 📁 `.../servlet/GraphQlWebMvcAutoConfiguration.java`, `.../server/webmvc/GraphQlHttpHandler.java`, `.../server/DefaultWebGraphQlHandlerBuilder.java`, `.../execution/DefaultExecutionGraphQlService.java`

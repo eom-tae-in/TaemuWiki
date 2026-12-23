@@ -26,7 +26,7 @@ tags: [spring, spring/core]
 >
 > ⏱ 40분 · 난이도 🟡 실무 · ⭐ 핵심 · 선수 지식: [[02-02_IoC와_DI|02-02 IoC와 DI]] · 📌 기준 Spring Framework 7.0 · Boot 4.1 (확인 2026-10-22)
 
-> **한 줄 요약**: `BeanFactory`는 **빈을 만들고 꺼내 주는 최소 계약**이고, `ApplicationContext`는 그 위에 **메시지·이벤트·환경·리소스·생명주기**를 더한 '완전한 컨테이너'예요. 실제 빈 저장소는 둘 다 **`DefaultListableBeanFactory`**이고, 싱글톤은 그 안의 **이름 → 객체 맵** 하나로 보장돼요.
+> **한 줄 요약**: `BeanFactory`는 **빈을 만들고 꺼내 주는 최소 계약**이고, `ApplicationContext`는 그 위에 **메시지·이벤트·환경·리소스·생명주기**를 더한 '완전한 컨테이너'예요. 실제 빈 저장소는 둘 다 **`DefaultListableBeanFactory`이고**, 싱글톤은 그 안의 **이름 → 객체 맵** 하나로 보장돼요.
 
 🗺 **지금 어디쯤?** `스프링 코어` › `02 IoC 컨테이너` › **BeanFactory와 ApplicationContext** — 앞 장에서 `new AnnotationConfigApplicationContext(AppConfig.class)`로 컨테이너를 만들고 `getBean`으로 `OrderService`를 꺼냈어요. 이 장에서는 그 **`context`라는 객체의 정체**를 열어 봐요. 다음 장에서는 이 컨테이너에 빈을 올리는 [[02-04_빈_등록_방법_총정리|다섯 가지 방법]]을 정리해요.
 
@@ -61,7 +61,7 @@ OrderService orderService = new AppConfig().orderService();
 3. **부가 서비스가 없어요** — 주문 완료 알림(이벤트), 다국어 문구(메시지), `application.yml` 값(환경), 메뉴 파일(리소스)을 따로 만들어야 해요.
 4. **시작·종료가 없어요** — 종료 때 커넥션 풀을 닫는 **생명주기 관리**도 직접 해야 해요.
 
-**해결 아이디어**: 1·2번(객체를 만들고 이름·타입으로 찾아 주기)을 **최소 계약 `BeanFactory`**로 정의하고, 3·4번(운영에 필요한 부가 서비스)을 **`ApplicationContext`**로 그 위에 쌓아요.
+**해결 아이디어**: 1·2번(객체를 만들고 이름·타입으로 찾아 주기)을 **최소 계약 `BeanFactory`로** 정의하고, 3·4번(운영에 필요한 부가 서비스)을 **`ApplicationContext`로** 그 위에 쌓아요.
 
 ---
 
@@ -69,8 +69,8 @@ OrderService orderService = new AppConfig().orderService();
 
 > [!tip] ☕ 카페로 치면
 > 컨테이너는 **카페 매니저**예요([[00-04_Spring_Café_예제_도메인|00-04]] 세계관).
-> - **`BeanFactory`**는 매니저의 **인사 기본 업무**예요. 채용 공고(빈 정의)를 보고 직원(빈)을 고용하고, "주문 담당 불러 주세요"라고 하면 데려와요. 매니저는 **직원 명부**(싱글톤 레지스트리)를 갖고 있어서, 이미 고용한 직원이면 같은 사람을 데려오고 없으면 그때 고용해요.
-> - **`ApplicationContext`**는 매장 운영 전체를 맡은 매니저예요. 인사 업무에 더해 **매장 방송**(이벤트), **다국어 안내판**(메시지), **매장 환경 설정표**(Environment), **창고 열쇠**(리소스)를 관리하고, 개점 전에 **모든 직원을 미리 출근**시키고(사전 생성) 폐점 때 **퇴근**시켜요(생명주기).
+> - **`BeanFactory`는** 매니저의 **인사 기본 업무**예요. 채용 공고(빈 정의)를 보고 직원(빈)을 고용하고, "주문 담당 불러 주세요"라고 하면 데려와요. 매니저는 **직원 명부**(싱글톤 레지스트리)를 갖고 있어서, 이미 고용한 직원이면 같은 사람을 데려오고 없으면 그때 고용해요.
+> - **`ApplicationContext`는** 매장 운영 전체를 맡은 매니저예요. 인사 업무에 더해 **매장 방송**(이벤트), **다국어 안내판**(메시지), **매장 환경 설정표**(Environment), **창고 열쇠**(리소스)를 관리하고, 개점 전에 **모든 직원을 미리 출근**시키고(사전 생성) 폐점 때 **퇴근**시켜요(생명주기).
 >
 > **비유와 실제가 다른 점**: `ApplicationContext`는 `BeanFactory` 인터페이스를 **물려받아** 같은 질문에 답하지만, 실제 인사 업무는 **안에 둔 `DefaultListableBeanFactory`에게 맡겨요**(위임). 매니저가 인사 담당자를 한 명 데리고 있는 구조예요. 그리고 '직원 명부의 한 명'은 **그 컨테이너 안에서만** 한 명이에요 — 컨테이너를 두 개 만들면 같은 클래스의 '한 명'이 둘 생겨요.
 
@@ -468,7 +468,7 @@ context.getBeanProvider(DiscountPolicy.class).orderedStream().toList();   // ⑥
 **문제 1. (출력 예측)** 5.1의 맨 `BeanFactory` 코드에서 `getBean`을 부르기 **전에** `factory.containsBean("orderService")`와 `factory.containsSingleton("orderService")`를 출력하면?
 
 > [!success]- 정답과 해설
-> **`true`, `false`**예요. `containsBean`은 **빈 정의**가 있는지(또는 이미 등록된 싱글톤이 있는지)를 보고, `containsSingleton`은 **레지스트리에 완성된 객체**가 있는지를 봐요. 맨 `BeanFactory`는 지연 생성이라 정의만 있고 객체는 아직 없어요. `ApplicationContext`였다면 `refresh()`에서 미리 만들어 둬서 둘 다 `true`예요.
+> **`true`, `false`예요**. `containsBean`은 **빈 정의**가 있는지(또는 이미 등록된 싱글톤이 있는지)를 보고, `containsSingleton`은 **레지스트리에 완성된 객체**가 있는지를 봐요. 맨 `BeanFactory`는 지연 생성이라 정의만 있고 객체는 아직 없어요. `ApplicationContext`였다면 `refresh()`에서 미리 만들어 둬서 둘 다 `true`예요.
 
 **문제 2. (버그 찾기)** 아래 코드는 `NoUniqueBeanDefinitionException`으로 실패해요. 원인과 고치는 방법 두 가지를 말해 보세요.
 

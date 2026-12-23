@@ -163,9 +163,9 @@ Boot 문서는 "자기 컴포넌트용 키는 `@ConfigurationProperties` POJO로
 
 ### 4.6 기본값과 검증
 
-- **생성자 바인딩의 기본값**은 `@DefaultValue("3s")`예요. 값이 하나도 없는 중첩 record는 `null`이지만, **빈 `@DefaultValue`**를 붙이면 기본값 객체가 들어가요.
+- **생성자 바인딩의 기본값**은 `@DefaultValue("3s")`예요. 값이 하나도 없는 중첩 record는 `null`이지만, **빈 `@DefaultValue`를** 붙이면 기본값 객체가 들어가요.
 - **기본값은 `Environment`에 없어요.** 객체 안에만 있어서 `@Value`나 조건([[02-14_Conditional과_조건부_빈|02-14]])에서는 안 보여요.
-- **검증**은 클래스에 `@Validated`, 필드에 `@NotNull`·`@Min` 같은 제약을 달아요(`spring-boot-starter-validation` 필요). 중첩 객체까지 내려가려면 그 필드에 **`@Valid`**가 있어야 해요(3.4부터). 제약 자체와 `@Valid`·`@Validated`의 차이는 [[03-06_검증_Validation|03-06]]에서 다뤄요.
+- **검증**은 클래스에 `@Validated`, 필드에 `@NotNull`·`@Min` 같은 제약을 달아요(`spring-boot-starter-validation` 필요). 중첩 객체까지 내려가려면 그 필드에 **`@Valid`가** 있어야 해요(3.4부터). 제약 자체와 `@Valid`·`@Validated`의 차이는 [[03-06_검증_Validation|03-06]]에서 다뤄요.
 
 ---
 
@@ -528,7 +528,7 @@ class StockAlertProperties {
 - (D) 직접 만든 `Condition`([[02-14_Conditional과_조건부_빈|02-14]])에서 `cafe.payment.provider` 확인
 
 > [!success]- 정답과 해설
-> - (A) **`@Value("${cafe.menu.show-sold-out:false}")`**로 충분해요(키는 케밥).
+> - (A) **`@Value("${cafe.menu.show-sold-out:false}")`로** 충분해요(키는 케밥).
 > - (B) **`@ConfigurationProperties` record + `@Validated`**. 세 서비스는 객체를 주입받아요.
 > - (C) **`@ConfigurationProperties` + 자동 구성의 `@EnableConfigurationProperties(AuditProperties.class)`**. 라이브러리는 사용자의 스캔에 기대지 않고, 메타데이터도 jar에 넣어요.
 > - (D) **`Environment`**(구조가 있으면 `Binder`). 조건은 설계도 등록 단계라 설정 빈이 아직 없고, 클래스의 기본값은 `Environment`에 없으니 기본값도 직접 줘요.

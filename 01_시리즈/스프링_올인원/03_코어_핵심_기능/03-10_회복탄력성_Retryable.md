@@ -143,7 +143,7 @@ sequenceDiagram
 
 ### 4.3 재시도의 전제 — 멱등성
 
-재시도는 "실패했다"는 신호만 보고 다시 호출해요. 그런데 **타임아웃은 '실패'가 아니라 '모름'**이에요. 상대 서버는 처리를 끝냈는데 응답만 늦었을 수도 있어요. 스프링 없이 직접 확인해 볼게요.
+재시도는 "실패했다"는 신호만 보고 다시 호출해요. 그런데 **타임아웃은 '실패'가 아니라 '모름'이에요**. 상대 서버는 처리를 끝냈는데 응답만 늦었을 수도 있어요. 스프링 없이 직접 확인해 볼게요.
 
 ```java
 import java.util.HashSet;
@@ -217,7 +217,7 @@ public class RetryAndIdempotency {
 
 ## 5. 🟡 코드로 보기
 
-> 아래 예제는 같은 패키지 안에 있다고 가정하고 `package`·`import`는 생략했어요. `@Retryable`은 **`org.springframework.resilience.annotation.Retryable`**이에요(이름이 같은 다른 타입에 주의 — 7장 함정 3).
+> 아래 예제는 같은 패키지 안에 있다고 가정하고 `package`·`import`는 생략했어요. `@Retryable`은 **`org.springframework.resilience.annotation.Retryable`이에요**(이름이 같은 다른 타입에 주의 — 7장 함정 3).
 
 ### 5.1 최소 예제 — 켜고, 붙이기
 
@@ -402,7 +402,7 @@ public Mono<PaymentResult> payReactive(String orderId, int amount) {
 `@EnableResilientMethods` 한 줄과 애노테이션 하나가 어떻게 "다시 시도"가 되는지 **Framework 7.0.9 소스**로 따라가 볼게요.
 
 > [!info]- 🔬 소스 코드로 확인 1 — 켜기와 프록시 (펼치기)
-> 1. `@EnableResilientMethods`는 `@Import(ResilientMethodsConfiguration.class)`예요. 이 설정이 **`RetryAnnotationBeanPostProcessor`**와 **`ConcurrencyLimitBeanPostProcessor`** 두 빈 후처리기를 등록하고, 애노테이션의 `proxyTargetClass`·`order`를 넘겨요.
+> 1. `@EnableResilientMethods`는 `@Import(ResilientMethodsConfiguration.class)`예요. 이 설정이 **`RetryAnnotationBeanPostProcessor`와** **`ConcurrencyLimitBeanPostProcessor`** 두 빈 후처리기를 등록하고, 애노테이션의 `proxyTargetClass`·`order`를 넘겨요.
 > 2. 둘 다 `AbstractBeanFactoryAwareAdvisingPostProcessor`를 상속해요(`@Async` 처리기와 같은 가족, [[03-09_비동기와_스케줄링|03-09]]). 생성자는 이래요.
 >    ```java
 >    setBeforeExistingAdvisors(true);
@@ -410,7 +410,7 @@ public Mono<PaymentResult> payReactive(String orderId, int amount) {
 >    Pointcut mpc = new AnnotationMatchingPointcut(null, Retryable.class, true);  // 메서드에 붙은 경우
 >    this.advisor = new DefaultPointcutAdvisor(new ComposablePointcut(cpc).union(mpc), this.interceptor);
 >    ```
-> 3. `setBeforeExistingAdvisors(true)` 때문에, 이미 `@Transactional` 프록시가 된 빈이면 어드바이저 체인 **맨 앞(바깥)**에 끼어요. 그래서 한 메서드에 둘 다 붙이면 재시도가 트랜잭션을 감싸요(함정 1).
+> 3. `setBeforeExistingAdvisors(true)` 때문에, 이미 `@Transactional` 프록시가 된 빈이면 어드바이저 체인 **맨 앞(바깥)에** 끼어요. 그래서 한 메서드에 둘 다 붙이면 재시도가 트랜잭션을 감싸요(함정 1).
 > 4. `order` 기본값은 `Ordered.LOWEST_PRECEDENCE - 1`("`@EnableAsync`만 빼고 일반 후처리기들 뒤")이라, `@Async`가 더 바깥에 놓여 재시도는 작업 스레드 안에서 일어나요. 프록시 종류는 7.0 전역 기본값을 따르고, 빈별로는 `@Proxyable`을 권해요([[04-03_스프링_AOP_구조|04-03]]).
 >
 > 📁 `spring-context/.../resilience/annotation/EnableResilientMethods.java`, `.../ResilientMethodsConfiguration.java`, `.../RetryAnnotationBeanPostProcessor.java`
@@ -500,7 +500,7 @@ public String fetch() { ... }
 ```
 
 > [!success]- 정답과 해설
-> **3번**(1 + 2) 실행되고, 대기는 **100ms → 300ms**예요(지터 0이라 정확히 그 값). 끝내 실패하면 `AbstractRetryInterceptor`가 `RetryException`의 원인을 꺼내 던지므로 호출자는 **`ResourceAccessException`**을 받아요. `RetryException`을 받는 건 `RetryTemplate#execute()`를 직접 쓸 때예요.
+> **3번**(1 + 2) 실행되고, 대기는 **100ms → 300ms**예요(지터 0이라 정확히 그 값). 끝내 실패하면 `AbstractRetryInterceptor`가 `RetryException`의 원인을 꺼내 던지므로 호출자는 **`ResourceAccessException`을** 받아요. `RetryException`을 받는 건 `RetryTemplate#execute()`를 직접 쓸 때예요.
 
 **문제 2. (설계 선택)** 다음 중 `@Retryable`을 그대로 붙여도 안전한 것은? 안전하지 않은 것은 어떻게 바꾸면 될까요?
 - (A) 메뉴 목록 조회 `GET /menus`
@@ -509,7 +509,7 @@ public String fetch() { ... }
 - (D) 쿠폰 발급 `INSERT` (회원·쿠폰에 유니크 제약)
 
 > [!success]- 정답과 해설
-> **(A)**는 안전해요(조회는 멱등). **(D)**도 비교적 안전해요 — 중복이면 유니크 제약 위반이 나니, 그 예외를 `excludes`에 넣고 "이미 발급됨"으로 처리해요. **(B)**는 이중 결제 위험 → 멱등성 키를 붙이거나 결과 조회로 판단해요. **(C)**는 반영된 뒤 재시도하면 두 번 깎여요 → 주문 ID별 차감 이력을 남겨 같은 주문은 한 번만 차감되게 해요.
+> **(A)는** 안전해요(조회는 멱등). **(D)도** 비교적 안전해요 — 중복이면 유니크 제약 위반이 나니, 그 예외를 `excludes`에 넣고 "이미 발급됨"으로 처리해요. **(B)는** 이중 결제 위험 → 멱등성 키를 붙이거나 결과 조회로 판단해요. **(C)는** 반영된 뒤 재시도하면 두 번 깎여요 → 주문 ID별 차감 이력을 남겨 같은 주문은 한 번만 차감되게 해요.
 
 ---
 

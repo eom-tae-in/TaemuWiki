@@ -20,13 +20,13 @@ tags: [spring, spring/security]
 >
 > 이 장을 마치면,
 > - 리소스 서버가 **JWT를 스스로 검증**(`issuer-uri`·`jwk-set-uri`, 서명·만료·발급자·대상)하는 방법과 **키 교체**가 어떻게 따라가는지 **설명할 수 있어요**
-> - **불투명 토큰 조회(introspection)**를 설정하고(7.1 `RestClientOpaqueTokenIntrospector`), JWT와의 **맞바꿈**(즉시 폐기 vs 조회 비용)을 실행 결과로 비교할 수 있어요
+> - **불투명 토큰 조회(introspection)를** 설정하고(7.1 `RestClientOpaqueTokenIntrospector`), JWT와의 **맞바꿈**(즉시 폐기 vs 조회 비용)을 실행 결과로 비교할 수 있어요
 > - 여러 발급자를 믿는 **멀티 테넌시**를 `JwtIssuerAuthenticationManagerResolver`로 구성할 수 있어요
 > - 표준 **오류 응답**(`WWW-Authenticate`)과 7.0의 **보호 리소스 메타데이터**(RFC 9728)를 읽을 수 있어요
 >
 > ⏱ 35분 · 난이도 🟡 실무 · 선수 지식: [[14-02_JWT_인증_구현|14-02 리소스 서버 기본]], [[14-04_OAuth2_핵심_개념|14-04 OAuth 2.0]] · 📌 기준 Spring Security 7.1 · Boot 4.1 (확인 2026-11-11)
 
-> **한 줄 요약**: 리소스 서버의 검증 방식은 둘이에요. **JWT**는 인가 서버의 **공개키(JWK Set)**로 **스스로** 검증해 빠르지만, 인가 서버가 폐기해도 **만료까지 통과**해요. **불투명 토큰**은 요청마다 인가 서버에 **물어봐서(introspection)** 폐기가 즉시 반영되지만, 그만큼 인가 서버에 의존해요. Boot에선 `issuer-uri` 한 줄이 디스커버리 → JWK → 발급자 검증까지 해요.
+> **한 줄 요약**: 리소스 서버의 검증 방식은 둘이에요. **JWT**는 인가 서버의 **공개키(JWK Set)로** **스스로** 검증해 빠르지만, 인가 서버가 폐기해도 **만료까지 통과**해요. **불투명 토큰**은 요청마다 인가 서버에 **물어봐서(introspection)** 폐기가 즉시 반영되지만, 그만큼 인가 서버에 의존해요. Boot에선 `issuer-uri` 한 줄이 디스커버리 → JWK → 발급자 검증까지 해요.
 
 🗺 **지금 어디쯤?** `시큐리티` › `14 Spring Security ③` › **OAuth2 Resource Server** — [[14-02_JWT_인증_구현|14-02]]에서 리소스 서버의 흐름과 권한 매핑을, [[14-07_OAuth2_Client|14-07]]에서 토큰을 **보내는** 쪽을 봤어요. 이 장은 **외부 인가 서버**가 발급한 토큰을 **받는** 쪽을 완성해요. 다음 장 [[14-09_Spring_Authorization_Server|14-09]]에서 그 인가 서버를 직접 만들어요.
 
@@ -53,7 +53,7 @@ tags: [spring, spring/security]
 2. **폐기한 토큰이 계속 통한다** — 보안팀이 유출된 토큰을 인가 서버에서 폐기했는데, 주문 API는 그 토큰을 만료(1시간)까지 받아 줬어요. "폐기했는데 왜 되죠?"
 3. **가맹점마다 인가 서버** — 가맹점 체인 두 곳이 각자 인가 서버를 쓰게 되자, API 하나가 **두 발급자**의 토큰을 받아야 했어요.
 
-이 장의 도구들이 각각의 답이에요. 1번은 **`issuer-uri`/`jwk-set-uri`와 `kid` 기반 키 갱신**, 2번은 **불투명 토큰 조회**(또는 짧은 수명), 3번은 **`JwtIssuerAuthenticationManagerResolver`**예요.
+이 장의 도구들이 각각의 답이에요. 1번은 **`issuer-uri`/`jwk-set-uri`와 `kid` 기반 키 갱신**, 2번은 **불투명 토큰 조회**(또는 짧은 수명), 3번은 **`JwtIssuerAuthenticationManagerResolver`예요**.
 
 ---
 
@@ -90,8 +90,8 @@ flowchart LR
 | `jws-algorithms` | 허용 서명 알고리즘, 기본 `RS256` |
 | `audiences` | `aud` 검증 ([[14-01_토큰_기반_인증과_JWT\|14-01]] 함정 3) |
 
-- Boot는 `issuer-uri`로 **`SupplierJwtDecoder`**를 만들어요. 디코더를 **첫 요청 때** 만들어서, 리소스 서버가 인가 서버보다 **먼저 떠도** 기동에 실패하지 않아요(5.1 J0). 컨테이너 기동 순서가 제각각인 환경에서 중요해요.
-- **키 교체**: JWT 헤더의 `kid`로 JWK Set에서 키를 골라요. 기본은 Nimbus의 내장 JWK 캐시를 쓰고, 캐시에 **없는 `kid`**가 오면 JWK Set을 다시 받아요. 인가 서버가 새 키를 **미리 JWK Set에 추가**하고, 옛 키로 서명된 토큰이 다 만료된 뒤 옛 키를 빼면 무중단으로 교체돼요. 스프링 캐시를 쓰려면 `NimbusJwtDecoder.withJwkSetUri(...).cache(cache)`.
+- Boot는 `issuer-uri`로 **`SupplierJwtDecoder`를** 만들어요. 디코더를 **첫 요청 때** 만들어서, 리소스 서버가 인가 서버보다 **먼저 떠도** 기동에 실패하지 않아요(5.1 J0). 컨테이너 기동 순서가 제각각인 환경에서 중요해요.
+- **키 교체**: JWT 헤더의 `kid`로 JWK Set에서 키를 골라요. 기본은 Nimbus의 내장 JWK 캐시를 쓰고, 캐시에 **없는 `kid`가** 오면 JWK Set을 다시 받아요. 인가 서버가 새 키를 **미리 JWK Set에 추가**하고, 옛 키로 서명된 토큰이 다 만료된 뒤 옛 키를 빼면 무중단으로 교체돼요. 스프링 캐시를 쓰려면 `NimbusJwtDecoder.withJwkSetUri(...).cache(cache)`.
 
 ### 4.2 JWT vs 불투명 토큰
 
@@ -107,7 +107,7 @@ flowchart LR
 
 어느 쪽이든 **표준 흐름은 같아요**([[14-02_JWT_인증_구현|14-02]] 4.1). 차이는 "토큰 문자열 → 인증 객체"를 만드는 한 단계뿐이에요. 실무에선 **JWT + 짧은 수명**이 기본이고, 즉시 폐기가 꼭 필요한 API(결제 등)나 외부에 토큰 내용을 보이면 안 될 때 불투명 토큰을 써요. 조회 결과를 몇 초 캐시해 부하를 줄이기도 해요(그만큼 폐기 반영이 늦어져요).
 
-7.1에서 조회 클라이언트가 `RestTemplate` 기반 `SpringOpaqueTokenIntrospector`에서 **`RestClient` 기반 `RestClientOpaqueTokenIntrospector`**로 하나 더 생겼어요. Boot 4.1의 자동 구성(`opaquetoken.introspection-uri` 속성)은 아직 `SpringOpaqueTokenIntrospector`를 만들어요.
+7.1에서 조회 클라이언트가 `RestTemplate` 기반 `SpringOpaqueTokenIntrospector`에서 **`RestClient` 기반 `RestClientOpaqueTokenIntrospector`로** 하나 더 생겼어요. Boot 4.1의 자동 구성(`opaquetoken.introspection-uri` 속성)은 아직 `SpringOpaqueTokenIntrospector`를 만들어요.
 
 ### 4.3 멀티 테넌시 — 여러 발급자
 
@@ -350,7 +350,7 @@ var resolver = new JwtIssuerAuthenticationManagerResolver(issuer -> {
 ```
 
 > [!success]- 정답과 해설
-> **어떤 발급자든 믿어요.** 공격자가 `https://evil.example`에 인가 서버를 띄우고 그 키로 서명한 토큰(`iss=https://evil.example`, `scope=admin`)을 보내면, 리소스 서버가 그 디스커버리·키로 검증해 통과시켜요. 신뢰하는 테넌트 발급자를 **DB 목록으로 조회하는 `Predicate`**를 `fromTrustedIssuers(...)`에 주거나, 위 함수 안에서 목록에 없는 `iss`는 거부해야 해요(오해 3).
+> **어떤 발급자든 믿어요.** 공격자가 `https://evil.example`에 인가 서버를 띄우고 그 키로 서명한 토큰(`iss=https://evil.example`, `scope=admin`)을 보내면, 리소스 서버가 그 디스커버리·키로 검증해 통과시켜요. 신뢰하는 테넌트 발급자를 **DB 목록으로 조회하는 `Predicate`를** `fromTrustedIssuers(...)`에 주거나, 위 함수 안에서 목록에 없는 `iss`는 거부해야 해요(오해 3).
 
 **문제 3. (설계 선택)** 각 API에 맞는 방식은? ⓐ JWT 로컬 검증 ⓑ 불투명 토큰 조회 ⓒ JWT + 특정 경로만 조회
 - (A) 메뉴 조회 API (초당 수천 요청, 폐기 지연 5분 허용)

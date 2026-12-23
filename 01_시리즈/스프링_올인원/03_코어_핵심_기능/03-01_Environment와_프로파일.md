@@ -26,7 +26,7 @@ tags: [spring, spring/core]
 >
 > ⏱ 35분 · 난이도 🟡 실무 · 선수 지식: [[02-12_컨테이너_확장_포인트|02-12 BFPP]], [[02-14_Conditional과_조건부_빈|02-14 @Profile의 정체]] (몰라도 읽을 수 있어요) · 📌 기준 Spring Framework 7.0.9 · Boot 4.1.1 (확인 2026-10-22)
 
-> **한 줄 요약**: `Environment`는 **지금 켜진 프로파일**과 **이름 → 값 목록의 사슬(PropertySource 체인)**을 가진 설정 창구예요. 값은 사슬의 **앞에서부터 처음 찾은 것**이 이기고, `@Value("${…}")`는 그 창구에서 값을 꺼내 타입을 바꿔 넣어요.
+> **한 줄 요약**: `Environment`는 **지금 켜진 프로파일**과 **이름 → 값 목록의 사슬(PropertySource 체인)을** 가진 설정 창구예요. 값은 사슬의 **앞에서부터 처음 찾은 것**이 이기고, `@Value("${…}")`는 그 창구에서 값을 꺼내 타입을 바꿔 넣어요.
 
 🗺 **지금 어디쯤?** `스프링 코어` › `03 코어 핵심 기능` › **Environment와 프로파일** — 앞 파트에서 컨테이너가 빈을 만드는 [[02-16_refresh_완전_해부|전체 공정]]을 봤어요. 이 장에서는 그 공정 곳곳에서 쓰인 **설정 값이 어디서 오는지** 봐요. 다음 장에서는 설정 파일 같은 리소스를 읽는 [[03-02_Resource_추상화|Resource 추상화]]를 봐요.
 
@@ -61,7 +61,7 @@ PaymentClient client = "local".equals(System.getenv("MODE"))                  //
 3. **기본값·형 변환이 반복돼요** — `parseInt`, `null` 체크가 곳곳에 퍼져요.
 4. **환경 구분이 `if`로 흩어져요** — 가짜 결제 클라이언트를 고르는 `if`가 여기저기 생겨요.
 
-**해결 아이디어**: 출처를 **순서 있는 목록 하나**(PropertySource 체인)로 묶고, 값은 **한 창구**(`Environment`)에서 이름으로 꺼내요. 환경 구분은 `if` 대신 **이름표(프로파일)**를 빈 등록 규칙에 붙여요.
+**해결 아이디어**: 출처를 **순서 있는 목록 하나**(PropertySource 체인)로 묶고, 값은 **한 창구**(`Environment`)에서 이름으로 꺼내요. 환경 구분은 `if` 대신 **이름표(프로파일)를** 빈 등록 규칙에 붙여요.
 
 ---
 
@@ -117,7 +117,7 @@ flowchart LR
 |---|---|
 | `StandardEnvironment` (일반 앱) | `systemProperties`(JVM `-D`) → `systemEnvironment`(OS 환경 변수) |
 | `StandardServletEnvironment` (웹) | `servletConfigInitParams` → `servletContextInitParams` → (`jndiProperties`) → 위 두 개 |
-| `@PropertySource` 파일 | 체인의 **맨 뒤(가장 낮음)**에 붙어요 |
+| `@PropertySource` 파일 | 체인의 **맨 뒤(가장 낮음)에** 붙어요 |
 
 시스템 속성이 앞인 이유(`StandardEnvironment` 자바독): 환경 변수는 한 서버의 여러 JVM이 같이 쓰지만 시스템 속성은 JVM마다 따로라, JVM 단위로 덮어쓰게 하려는 거예요.
 
@@ -527,7 +527,7 @@ public class CafeApp {
 **문제 1. (출력 예측)** 5.1에서 `System.setProperty` 줄을 지우고, 두 `processPropertySource` 호출의 **순서를 바꿔**(`local` 먼저, `base` 나중) 실행했어요. 그리고 맨 앞에 `sources.addFirst(new MapPropertySource("popup", Map.of("cafe.vip-rate", "30")))`를 추가했어요. `env.getProperty("cafe.name") + " / " + env.getProperty("cafe.vip-rate")`는?
 
 > [!success]- 정답과 해설
-> **`Spring Cafe / 30`**이에요. 나중에 처리된 `base.properties`가 `local.properties` **앞**에 끼워져서 `cafe.name`은 base 값이 이겨요. `popup`은 `addFirst`로 맨 앞이라 시스템 속성보다도 우선해서 `30`이에요. (이 장의 실행 환경에서 확인한 결과예요.)
+> **`Spring Cafe / 30`이에요**. 나중에 처리된 `base.properties`가 `local.properties` **앞**에 끼워져서 `cafe.name`은 base 값이 이겨요. `popup`은 `addFirst`로 맨 앞이라 시스템 속성보다도 우선해서 `30`이에요. (이 장의 실행 환경에서 확인한 결과예요.)
 
 **문제 2. (출력 예측)** 활성 프로파일이 `local, cloud`일 때 각 결과는? (가) `matchesProfiles("local & !cloud")` (나) `matchesProfiles("!(prod | staging)")` (다) `matchesProfiles("default")` (라) `@Profile("prod & cloud | local")`인 빈이 있는 앱의 시작
 

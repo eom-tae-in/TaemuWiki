@@ -96,7 +96,7 @@ flowchart LR
 
 1. **바인딩** — 요청 값이 객체에 들어가요([[03-05_데이터_바인딩|03-05]]).
 2. **검증 지점** — 파라미터의 `@Valid`(또는 `@Validated`)가 "여기서 검증"을 알려요.
-3. **어댑터** — `LocalValidatorFactoryBean`은 표준 `jakarta.validation.Validator`이면서 **스프링 `Validator`**예요.
+3. **어댑터** — `LocalValidatorFactoryBean`은 표준 `jakarta.validation.Validator`이면서 **스프링 `Validator`예요**.
 4. **제약 실행** — Hibernate Validator가 애노테이션대로 검사하고, 중첩 객체는 `@Valid`를 따라 내려가요.
 5. **변환** — 위반 보고(`ConstraintViolation`)를 `FieldError`로 바꿔요. 코드는 제약 이름에서 출발해 `NotBlank.orderRequest.memberName` → … → `NotBlank`로 펼쳐져요.
 6. **결과 전달** — 바로 뒤에 `BindingResult`가 있으면 거기에 담고, 없으면 예외(`MethodArgumentNotValidException`)로 400 응답이 돼요([[06-09_요청_검증|06-09]]).
@@ -146,7 +146,7 @@ Boot는 구현체가 클래스패스에 있을 때만 검증을 켜요(8장 🔬
 | 클래스에 붙이면 | 의미 없음 | **메서드 검증 대상 표시**(프록시 생성 지점) |
 | 메서드에 붙이면 | — | 그 메서드의 그룹 지정(단독으로는 프록시를 만들지 않음) |
 
-컨트롤러 파라미터에서는 둘 다 "검증 힌트"로 읽혀요(`ValidationAnnotationUtils#determineValidationHints`). 중첩 객체는 언제나 **필드에 `@Valid`**를 붙여야 내려가요.
+컨트롤러 파라미터에서는 둘 다 "검증 힌트"로 읽혀요(`ValidationAnnotationUtils#determineValidationHints`). 중첩 객체는 언제나 **필드에 `@Valid`를** 붙여야 내려가요.
 
 ### 4.5 검증 그룹 — 생성과 수정의 규칙이 다를 때
 
@@ -409,7 +409,7 @@ typeMismatch.int=숫자를 입력해 주세요
 >     bindingResult.addError(new ValidationFieldError(…, errorCodes, errorArgs, violation, this));
 > }
 > ```
-> `getArgumentsForConstraint()`는 첫 인자로 **칸 이름(해석 가능한 메시지)**을, 이어서 애노테이션 속성(`message`·`groups`·`payload` 제외)을 **이름의 알파벳순**으로 넣어요. `@Size(min = 1, max = 10)`이면 `{0}`=칸, `{1}`=max, `{2}`=min이에요 — 레퍼런스 예시 "`Size.person.name=… between {2} and {1} …`"이 이 순서예요.
+> `getArgumentsForConstraint()`는 첫 인자로 **칸 이름(해석 가능한 메시지)을**, 이어서 애노테이션 속성(`message`·`groups`·`payload` 제외)을 **이름의 알파벳순**으로 넣어요. `@Size(min = 1, max = 10)`이면 `{0}`=칸, `{1}`=max, `{2}`=min이에요 — 레퍼런스 예시 "`Size.person.name=… between {2} and {1} …`"이 이 순서예요.
 >
 > 📁 `spring-context/.../validation/beanvalidation/SpringValidatorAdapter.java`, `.../LocalValidatorFactoryBean.java`
 

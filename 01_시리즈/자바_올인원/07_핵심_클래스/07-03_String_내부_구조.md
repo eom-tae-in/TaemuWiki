@@ -7,7 +7,7 @@ since: "9"
 checked_jdk: 25
 status: review
 prereq: ["[[07-01_String_기초와_불변성]]", "[[07-02_String_Pool과_intern]]", "[[01-06_문자의_표현]]"]
-aliases: [String 메모리, String 크기, Compact Strings, 컴팩트 스트링, JEP 254, coder, LATIN1, UTF16, byte[] value, CompactStrings, 해시 캐싱, hash caching, hashIsZero, String.hashCode 31, 해시 충돌, 문자열 중복 제거, String Deduplication, UseStringDeduplication, Compact Object Headers, 클래스 히스토그램, gcClassHistogram]
+aliases: [String 메모리, String 크기, Compact Strings, 컴팩트 스트링, JEP 254, coder, LATIN1, UTF16, "byte[] value", CompactStrings, 해시 캐싱, hash caching, hashIsZero, String.hashCode 31, 해시 충돌, 문자열 중복 제거, String Deduplication, UseStringDeduplication, Compact Object Headers, 클래스 히스토그램, gcClassHistogram]
 tags: [java/core-classes, java/string, java/jvm, level/3]
 ---
 

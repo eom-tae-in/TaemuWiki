@@ -7,7 +7,7 @@ since: ""
 checked_jdk: 25
 status: review
 prereq: ["[[02-11_코드_컨벤션과_좋은_이름_짓기]]", "[[03-13_메서드_기초]]"]
-aliases: [주석, comment, 한 줄 주석, 블록 주석, 문서 주석, Javadoc, javadoc 태그, @param, @return, @throws, @see, @since, @deprecated, {@code}, {@link}, {@snippet}, 마크다운 문서 주석, ///, doclint, @Deprecated forRemoval]
+aliases: [주석, comment, 한 줄 주석, 블록 주석, 문서 주석, Javadoc, javadoc 태그, "@param", "@return", "@throws", "@see", "@since", "@deprecated", "{@code}", "{@link}", "{@snippet}", 마크다운 문서 주석, ///, doclint, "@Deprecated forRemoval"]
 tags: [java/basics, level/1]
 ---
 

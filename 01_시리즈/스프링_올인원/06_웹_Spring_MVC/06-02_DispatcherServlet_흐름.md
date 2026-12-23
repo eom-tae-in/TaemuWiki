@@ -47,7 +47,7 @@ tags: [spring, spring/web]
 | **ViewResolver · View** | 뷰 이름을 화면 객체로 바꾸는 부품 · HTML 등을 그려 응답에 쓰는 객체 |
 | **HttpMessageConverter** | 객체 ↔ 요청·응답 본문(JSON 등) 변환기 |
 | **HandlerExceptionResolver** | 처리 중 난 예외를 응답(상태 코드·오류 본문·오류 화면)으로 바꾸는 부품 |
-| **특수 빈(special bean)** | `DispatcherServlet`이 찾아 쓰는 위 부품 빈들. 갈아 끼울 수 있어 **전략(strategy)**이라고도 해요 |
+| **특수 빈(special bean)** | `DispatcherServlet`이 찾아 쓰는 위 부품 빈들. 갈아 끼울 수 있어 **전략(strategy)이라고도** 해요 |
 
 ---
 
@@ -512,7 +512,7 @@ LocaleResolver cafeLocaleResolver() { return new FixedLocaleResolver(Locale.KORE
 ```
 
 > [!success]- 정답과 해설
-> `LocaleResolver`는 단일형이라 **이름 `localeResolver`**로만 찾아요. Boot의 `localeResolver` 빈은 `@ConditionalOnMissingBean(name = "localeResolver")`라 그대로 만들어지고, `DispatcherServlet`은 그걸 써요. 띄워 보니 `localeResolver = AcceptHeaderLocaleResolver`였어요. 메서드 이름을 `localeResolver()`로 바꾸세요.
+> `LocaleResolver`는 단일형이라 **이름 `localeResolver`로만** 찾아요. Boot의 `localeResolver` 빈은 `@ConditionalOnMissingBean(name = "localeResolver")`라 그대로 만들어지고, `DispatcherServlet`은 그걸 써요. 띄워 보니 `localeResolver = AcceptHeaderLocaleResolver`였어요. 메서드 이름을 `localeResolver()`로 바꾸세요.
 
 **문제 3. (설계 선택)** 세 요구를 어디에 둘까요? (가) 모든 요청의 상태 코드와 처리 시간 기록 (나) `/api/orders/**`만 점검 중이면 503 (다) 메뉴 응답마다 `X-Menu-Version` 헤더
 

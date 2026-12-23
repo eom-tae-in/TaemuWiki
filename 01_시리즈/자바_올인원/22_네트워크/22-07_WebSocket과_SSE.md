@@ -7,7 +7,7 @@ since: "JDK 11 (java.net.http.WebSocket)"
 checked_jdk: 25
 status: review
 prereq: ["[[22-05_HttpClient]]", "[[22-06_논블로킹_서버와_Netty_구조]]"]
-aliases: [WebSocket, 웹소켓, SSE, Server-Sent Events, EventSource, text/event-stream, Last-Event-ID, 폴링, 짧은 폴링, 긴 폴링, long polling, 서버 푸시, 실시간, Upgrade, 101 Switching Protocols, Sec-WebSocket-Key, Sec-WebSocket-Accept, 프레임, opcode, 마스킹, ping, pong, close 코드, 1000, WebSocket.Listener, request(n), 하트비트, 프록시 버퍼링]
+aliases: [WebSocket, 웹소켓, SSE, Server-Sent Events, EventSource, text/event-stream, Last-Event-ID, 폴링, 짧은 폴링, 긴 폴링, long polling, 서버 푸시, 실시간, Upgrade, 101 Switching Protocols, Sec-WebSocket-Key, Sec-WebSocket-Accept, 프레임, opcode, 마스킹, ping, pong, close 코드, "1000", WebSocket.Listener, request(n), 하트비트, 프록시 버퍼링]
 tags: [java/network, level/3, interview]
 ---
 

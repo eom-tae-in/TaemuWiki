@@ -417,7 +417,7 @@ Kotlin 공식 문서에 따르면 Kotlin 컴파일러는 JSpecify 불일치를 *
 > [!info]- 🔬 소스 코드로 확인 2 — `Nullness`가 널 여부를 판단하는 순서 (펼치기)
 > `Nullness.forParameter(Parameter)` / `forMethodReturnType(Method)` / `forField(Field)`는 이 순서로 판단해요.
 > 1. 선언한 클래스가 **Kotlin**이면 `KotlinDelegate`가 `kotlin-reflect`의 `isMarkedNullable()`로 판단해요.
-> 2. 선언 애노테이션 중 **단순 이름이 `Nullable`**인 것이 있으면 `NULLABLE` — 패키지를 가리지 않아 옛 스프링·JSR-305·Jakarta의 `@Nullable`도 인정해요.
+> 2. 선언 애노테이션 중 **단순 이름이 `Nullable`인** 것이 있으면 `NULLABLE` — 패키지를 가리지 않아 옛 스프링·JSR-305·Jakarta의 `@Nullable`도 인정해요.
 > 3. `jSpecifyNullness()` — 기본형이면 `NON_NULL`(void 제외), `AnnotatedType`에 JSpecify `@Nullable`이면 `NULLABLE`, `@NonNull`이면 `NON_NULL`. 아니면 **패키지 → 클래스 → 메서드/필드** 순으로 `@NullMarked`(→ `NON_NULL`)·`@NullUnmarked`(→ `UNSPECIFIED`)를 덮어쓰며 결정해요.
 >
 > 그리고 이 결과를 쓰는 곳이에요.
@@ -483,7 +483,7 @@ void order(String menuName, @Nullable String memo, @Nullable String[] options) {
 ```
 
 > [!success]- 정답과 해설
-> `menuName`은 **`NON_NULL`**(표시 없음 + `@NullMarked`), `memo`는 **`NULLABLE`**(파라미터 타입에 `@Nullable`), `options`는 **`NON_NULL`**이에요. `@Nullable String[]`의 `@Nullable`은 원소 타입 `String`에 붙었고, 파라미터 타입(배열) 자체엔 없어요. 그래서 스프링 입장에서 `options`는 **필수**예요. 배열 자체를 선택으로 하려면 `String @Nullable [] options`로 써야 해요.
+> `menuName`은 **`NON_NULL`**(표시 없음 + `@NullMarked`), `memo`는 **`NULLABLE`**(파라미터 타입에 `@Nullable`), `options`는 **`NON_NULL`이에요**. `@Nullable String[]`의 `@Nullable`은 원소 타입 `String`에 붙었고, 파라미터 타입(배열) 자체엔 없어요. 그래서 스프링 입장에서 `options`는 **필수**예요. 배열 자체를 선택으로 하려면 `String @Nullable [] options`로 써야 해요.
 
 **문제 2. (버그 찾기)** NullAway를 켠 `@NullMarked` 패키지의 인터셉터예요. 빌드는 통과했는데 운영에서 NPE가 나요. 무엇이 문제일까요?
 
