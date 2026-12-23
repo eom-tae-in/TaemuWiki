@@ -23,7 +23,7 @@ tags: [kotlin]
 | 17-04 | [[17-04_noinline과_crossinline\|noinline과 crossinline]] | 개념 | 검토 중 | 필요한 조건과 컴파일 오류로 이해하기 |
 | 17-05 | [[17-05_inline_프로퍼티와_@PublishedApi\|inline 프로퍼티와 @PublishedApi]] | 개념 | 검토 중 | inline 프로퍼티, `@PublishedApi`, 공개 inline 함수의 바이너리 호환성 위험 |
 | 17-06 | [[17-06_inline_사용_판단_기준\|inline 사용 판단 기준]] | 실습 | 검토 중 | 판단 기준, 관련 컴파일러 경고의 의미 |
-| 17-07 | [[17-07_inline_함수의_JVM_바이트코드(심화)\|inline 함수의 JVM 바이트코드 (심화)]] | 심화 | 계획 | [L3][JVM] 전/후 바이트코드, 디버깅 시 스택 프레임 (구현 세부) |
+| 17-07 | [[17-07_inline_함수의_JVM_바이트코드(심화)\|inline 함수의 JVM 바이트코드 (심화)]] | 심화 | 검토 중 | [L3][JVM] 전/후 바이트코드, 디버깅 시 스택 프레임 (구현 세부) |
 | 17-99 | [[17-99_inline_함수_복습\|inline 함수 복습]] | 복습 | 검토 중 |  |
 
 ## 실습

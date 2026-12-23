@@ -2,9 +2,9 @@
 generated_on: '2026-12-23'
 total: 476
 byStatus:
-  planned: 232
+  planned: 224
   draft: 1
-  review: 243
+  review: 251
   verified: 0
   outdated: 0
 byPhase:
@@ -38,9 +38,9 @@ byPhase:
     outdated: 0
   '4':
     total: 47
-    planned: 47
+    planned: 39
     draft: 0
-    review: 0
+    review: 8
     verified: 0
     outdated: 0
   '5':
@@ -369,6 +369,11 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-23'
+  - id: 10-08
+    file: 10-08_명세로_보는_타입_시스템(심화)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
   - id: 10-99
     file: 10-99_타입_시스템_복습
     status: review
@@ -414,6 +419,11 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-23'
+  - id: 11-09
+    file: 11-09_null_검사의_JVM_컴파일(심화)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
   - id: 11-99
     file: 11-99_null_안전성_복습
     status: review
@@ -529,6 +539,11 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-23'
+  - id: 13-12
+    file: 13-12_클래스와_객체의_JVM_컴파일(심화)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
   - id: 13-99
     file: 13-99_클래스와_객체_복습
     status: review
@@ -579,6 +594,11 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-23'
+  - id: 14-10
+    file: 14-10_위임_프로퍼티의_JVM_컴파일(심화)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
   - id: 14-99
     file: 14-99_프로퍼티·규약·위임_복습
     status: review
@@ -619,6 +639,11 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-23'
+  - id: 15-08
+    file: 15-08_변성_규칙과_JVM_시그니처(심화)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
   - id: 15-99
     file: 15-99_제네릭_복습
     status: review
@@ -669,6 +694,11 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-23'
+  - id: 16-10
+    file: 16-10_확장_함수의_JVM_컴파일(심화)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
   - id: 16-99
     file: 16-99_확장과_수신_객체_복습
     status: review
@@ -704,6 +734,11 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-23'
+  - id: 17-07
+    file: 17-07_inline_함수의_JVM_바이트코드(심화)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
   - id: 17-99
     file: 17-99_inline_함수_복습
     status: review
@@ -769,6 +804,11 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-23'
+  - id: 18-13
+    file: 18-13_컬렉션_인터페이스의_JVM_매핑(심화)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
   - id: 18-99
     file: 18-99_컬렉션과_데이터_처리_복습
     status: review

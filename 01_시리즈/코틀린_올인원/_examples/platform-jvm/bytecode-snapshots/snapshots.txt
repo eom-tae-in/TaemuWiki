@@ -11,3 +11,10 @@ variables-and-memory | core.foundations.memory.VariablesAndMemoryKt | default
 reading-bytecode | interop.jvm.ReadingKt                         | default
 kotlin-shapes   | interop.jvm.ShapesKt interop.jvm.Registry interop.jvm.Point interop.jvm.State interop.jvm.Idle interop.jvm.Busy interop.jvm.Screen | default
 kotlin-for-java | interop.books.TitlesKt interop.books.BookTitles interop.books.Book* interop.books.Greeter interop.books.Isbn | default
+null-checks     | interop.compiled.NullChecksKt interop.compiled.Panel | default
+class-shapes    | interop.compiled.Seat interop.compiled.Ticket* interop.compiled.Counter interop.compiled.Window interop.compiled.Isbn interop.compiled.ClassShapesKt | default
+delegate-shapes | interop.compiled.Profile interop.compiled.Report interop.compiled.Settings interop.compiled.Row | default
+variance-shapes | interop.compiled.VarianceShapesKt interop.compiled.PenSource interop.compiled.Version | default
+extension-shapes | interop.compiled.ExtensionShapesKt interop.compiled.Printer interop.compiled.TextTools | default
+inline-shapes   | interop.compiled.InlineShapesKt               | default
+collection-shapes | interop.compiled.CollectionShapesKt interop.compiled.OneBook interop.compiled.Shelf | default

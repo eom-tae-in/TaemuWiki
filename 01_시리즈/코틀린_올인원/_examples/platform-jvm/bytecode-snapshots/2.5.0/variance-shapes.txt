@@ -1,0 +1,170 @@
+# 바이트코드 스냅숏: variance-shapes
+# Kotlin 2.5.0 · JDK 21 · javap -c -p · 클래스패스 집합: default
+# 생성: _examples/verifier (BytecodeSnapshots.kt). 손으로 고치지 마세요. 상수 풀 번호는 #_로 정규화했습니다.
+
+Compiled from "VarianceShapes.kt"
+// region VarianceShapesKt.header
+public final class interop.compiled.VarianceShapesKt {
+// endregion
+// region VarianceShapesKt.readAll
+  public static final int readAll(java.util.List<? extends interop.compiled.Item>);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String items
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: invokeinterface #_ // InterfaceMethod java/util/List.size:()I
+      12: ireturn
+
+// endregion
+// region VarianceShapesKt.readPens
+  public static final int readPens(java.util.List<interop.compiled.Pen>);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String pens
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: invokeinterface #_ // InterfaceMethod java/util/List.size:()I
+      12: ireturn
+
+// endregion
+// region VarianceShapesKt.makeAll
+  public static final java.util.List<interop.compiled.Item> makeAll();
+    Code:
+       0: new           #_ // class interop/compiled/Item
+       3: dup
+       4: invokespecial #_ // Method interop/compiled/Item."<init>":()V
+       7: invokestatic  #_ // Method kotlin/collections/CollectionsKt.listOf:(Ljava/lang/Object;)Ljava/util/List;
+      10: areturn
+
+// endregion
+// region VarianceShapesKt.changeAll
+  public static final void changeAll(java.util.List<interop.compiled.Item>);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String items
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: checkcast     #_ // class java/util/Collection
+      10: new           #_ // class interop/compiled/Item
+      13: dup
+      14: invokespecial #_ // Method interop/compiled/Item."<init>":()V
+      17: invokeinterface #_ // InterfaceMethod java/util/Collection.add:(Ljava/lang/Object;)Z
+      22: pop
+      23: return
+
+// endregion
+// region VarianceShapesKt.pour
+  public static final void pour(interop.compiled.Sink<? super interop.compiled.Pen>);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String sink
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: new           #_ // class interop/compiled/Pen
+      10: dup
+      11: invokespecial #_ // Method interop/compiled/Pen."<init>":()V
+      14: invokeinterface #_ // InterfaceMethod interop/compiled/Sink.put:(Ljava/lang/Object;)V
+      19: return
+
+// endregion
+// region VarianceShapesKt.plain
+  public static final int plain(java.util.List<interop.compiled.Item>);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String items
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: invokeinterface #_ // InterfaceMethod java/util/List.size:()I
+      12: ireturn
+
+// endregion
+// region VarianceShapesKt.loose
+  public static final int loose(java.util.List<? extends interop.compiled.Pen>);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String pens
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: invokeinterface #_ // InterfaceMethod java/util/List.size:()I
+      12: ireturn
+// endregion
+}
+Compiled from "VarianceShapes.kt"
+// region PenSource.header
+public final class interop.compiled.PenSource implements interop.compiled.Source<interop.compiled.Pen> {
+// endregion
+// region PenSource.<init>
+  public interop.compiled.PenSource();
+    Code:
+       0: aload_0
+       1: invokespecial #_ // Method java/lang/Object."<init>":()V
+       4: return
+
+// endregion
+// region PenSource.next
+  public interop.compiled.Pen next();
+    Code:
+       0: new           #_ // class interop/compiled/Pen
+       3: dup
+       4: invokespecial #_ // Method interop/compiled/Pen."<init>":()V
+       7: areturn
+
+// endregion
+// region PenSource.next~2
+  public java.lang.Object next();
+    Code:
+       0: aload_0
+       1: invokevirtual #_ // Method next:()Linterop/compiled/Pen;
+       4: areturn
+// endregion
+}
+Compiled from "VarianceShapes.kt"
+// region Version.header
+public final class interop.compiled.Version implements java.lang.Comparable<interop.compiled.Version> {
+  private final int number;
+
+// endregion
+// region Version.<init>
+  public interop.compiled.Version(int);
+    Code:
+       0: aload_0
+       1: invokespecial #_ // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iload_1
+       6: putfield      #_ // Field number:I
+       9: return
+
+// endregion
+// region Version.getNumber
+  public final int getNumber();
+    Code:
+       0: aload_0
+       1: getfield      #_ // Field number:I
+       4: ireturn
+
+// endregion
+// region Version.compareTo
+  public int compareTo(interop.compiled.Version);
+    Code:
+       0: aload_1
+       1: ldc           #_ // String other
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: getfield      #_ // Field number:I
+      10: aload_1
+      11: getfield      #_ // Field number:I
+      14: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.compare:(II)I
+      17: ireturn
+
+// endregion
+// region Version.compareTo~2
+  public int compareTo(java.lang.Object);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #_ // class interop/compiled/Version
+       5: invokevirtual #_ // Method compareTo:(Linterop/compiled/Version;)I
+       8: ireturn
+// endregion
+}
