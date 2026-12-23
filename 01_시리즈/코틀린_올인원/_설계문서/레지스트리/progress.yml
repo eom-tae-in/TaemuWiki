@@ -2,9 +2,9 @@
 generated_on: '2026-12-23'
 total: 476
 byStatus:
-  planned: 263
+  planned: 257
   draft: 1
-  review: 212
+  review: 218
   verified: 0
   outdated: 0
 byPhase:
@@ -31,9 +31,9 @@ byPhase:
     outdated: 0
   '3':
     total: 97
-    planned: 31
+    planned: 25
     draft: 0
-    review: 66
+    review: 72
     verified: 0
     outdated: 0
   '4':
@@ -1131,6 +1131,36 @@ written:
     checked_on: '2026-12-24'
   - id: 32-99
     file: 32-99_공유_상태와_동기화_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 33-01
+    file: 33-01_runTest와_가상_시간
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 33-02
+    file: 33-02_테스트_디스패처
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 33-03
+    file: 33-03_Flow_테스트
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 33-04
+    file: 33-04_코루틴_디버깅
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 33-05
+    file: 33-05_Lincheck로_동시성_검증
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 33-99
+    file: 33-99_코루틴_테스트와_디버깅_복습
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'

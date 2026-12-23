@@ -17,6 +17,10 @@ kotlin {
         commonTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)
         }
+        jvmTest.dependencies {
+            implementation(libs.kotlinx.coroutines.debug)
+            implementation(libs.lincheck)
+        }
     }
 }
 
