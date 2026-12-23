@@ -137,6 +137,20 @@ Member m = repo.findByEmail(email);
 m.name();                                     // 🔴 NullAway/IntelliJ: "@Nullable 값의 역참조"
 ```
 
+작은 Gradle 프로젝트에 NullAway를 붙여 컴파일해 봤어요(실습 3). `null`이 샐 수 있는 세 곳이 모두 **컴파일 오류**가 됐어요.
+
+```text
+Members.java:17: error: [NullAway] dereferenced expression 'findByEmail(email)' is @Nullable
+        return "안녕 " + findByEmail(email).name();         // ① 검사 없이 역참조
+Members.java:21: error: [NullAway] dereferenced expression 'm.email()' is @Nullable
+        return m.email().split("@")[1];                     // ② @Nullable 필드를 검사 없이
+Members.java:25: error: [NullAway] passing @Nullable parameter 'null' where @NonNull is required
+        return new Member(null, null);                      // ③ name은 null 불가 (email은 괜찮음)
+3 errors … BUILD FAILED
+```
+
+`Member m = findByEmail(email); return m == null ? "안녕 손님" : "안녕 " + m.name();`처럼 먼저 검사한 코드는 통과했어요. 도구가 `if`와 `? :`의 흐름을 따라가며 "여기서는 `null`이 아니다"를 알아내기 때문이에요. ③에서는 `@Nullable`을 붙인 `email` 자리의 `null`은 넘어가고, 표시가 없는 `name` 자리의 `null`만 걸렸어요. 표시가 없으면 `null` 불가라는 `@NullMarked`의 뜻 그대로예요.
+
 - **`@NullMarked`**: 범위 안에서 표시 없는 타입은 "`null` 아님"이 기본. 그래서 `@Nullable`만 붙이면 돼요(표시가 훨씬 적어요).
 - **검사는 도구가**: 컴파일러(`javac`)는 이 어노테이션을 검사하지 않아요(05-10: 어노테이션은 읽는 쪽이 의미를 줌). 빌드에서 **NullAway**(Error Prone 플러그인)나 IDE(IntelliJ)가 읽어서 경고·오류를 내요.
 - **생태계**: 스프링 프레임워크 7은 코드베이스 전체에 JSpecify 어노테이션을 붙이고 빌드에서 NullAway로 검사해요. 스프링의 옛 `@Nullable`은 7에서 폐기 예정이 됐어요. Kotlin은 JSpecify 어노테이션을 자기 `null` 안전 타입(`String?`)으로 읽어요.
@@ -213,7 +227,7 @@ m.name();                                     // 🔴 NullAway/IntelliJ: "@Nulla
 
 ### 🛠️ 직접 해보기
 
-실습 파일: `_examples/06-10/` (`NullTraps.java`, `FailFast.java`)
+실습 파일: `_examples/06-10/` (`NullTraps.java`, `FailFast.java`, 실습 3의 Gradle 프로젝트 `nullaway/`)
 
 > [!todo] 🛠️ 실습 1 — 열두 가지 함정
 > ```bash
@@ -226,18 +240,33 @@ m.name();                                     // 🔴 NullAway/IntelliJ: "@Nulla
 > javac -d out FailFast.java && java -cp out FailFast
 > ```
 
-> [!todo] 🛠️ 실습 3 — JSpecify + NullAway를 내 프로젝트에 (그레이들 예)
+> [!todo] 🛠️ 실습 3 — JSpecify + NullAway를 내 프로젝트에 (Gradle)
 > ```kotlin
+> plugins {
+>     java
+>     id("net.ltgt.errorprone") version "5.2.0"      // javac 포크와 --add-exports를 알아서 처리해요
+> }
 > dependencies {
 >     implementation("org.jspecify:jspecify:1.0.0")
->     errorprone("com.google.errorprone:error_prone_core:<버전>")
->     errorprone("com.uber.nullaway:nullaway:<버전>")
+>     errorprone("com.google.errorprone:error_prone_core:2.54.0")
+>     errorprone("com.uber.nullaway:nullaway:0.14.4")
 > }
 > tasks.withType<JavaCompile>().configureEach {
->     options.errorprone.option("NullAway:OnlyNullMarked", "true")   // @NullMarked 범위만 검사
+>     options.errorprone {
+>         error("NullAway")                          // 경고 대신 컴파일 오류로
+>         option("NullAway:OnlyNullMarked", "true")  // @NullMarked 범위만 검사
+>     }
 > }
 > ```
-> 이 실습 환경은 외부 저장소에 접속할 수 없어 직접 돌려 보지 못했어요. 버전과 플러그인 설정은 NullAway·Error Prone 문서를 확인하세요.
+> ```bash
+> cd _examples/06-10/nullaway
+> gradle compileJava          # 오류 3개로 실패하는 게 정답. JDK 25에서는 Gradle 9.1 이상이 필요해요
+> ```
+> **변형 과제**
+> 1. 오류 세 곳을 고쳐 `BUILD SUCCESSFUL`을 만들어 보세요. ①은 `requireNonNull`, ②는 `null`이면 `"(없음)"`, ③은 이름을 `"손님"`으로 바꾸면 통과해요(실측).
+> 2. `legacy/OldMembers.java`에도 똑같은 실수(`nick(id).toUpperCase()`)가 있는데 오류가 안 나요. 이 패키지에는 `@NullMarked`가 없어서예요. `legacy`에도 `package-info.java`를 만들어 붙이면 어떻게 되나요?
+>
+> Maven으로 붙이는 설정은 [[21-10_정적_분석_도구|21-10 정적 분석 도구]]에 있어요.
 
 ### 🔬 내부 동작
 
@@ -303,6 +332,7 @@ Valhalla 프로젝트는 값 객체(JEP 401, JDK 28 Preview 목표)와 함께 **
 ### 🔗 근거
 
 - 실행 확인(JDK 25.0.4): `NullTraps.java`(12가지 함정과 도움말 NPE 메시지), `FailFast.java`(`requireNonNull` 세 형태, `requireNonNullElse`, `List.copyOf`의 `null` 거부, `checkIndex`, `Objects.toString`, `Optional.of(null)`)
+- 실행 확인(2026-12-23, JDK 25.0.5.1, Gradle 9.9.4): `nullaway/`(`net.ltgt.errorprone` 5.2.0, Error Prone 2.54.0, NullAway 0.14.4, JSpecify 1.0.0에서 오류 3개로 실패, `@NullMarked`가 없는 `legacy` 패키지는 오류 없음, 세 곳을 고치면 성공)
 - JLS 25 §15.25 (Conditional Operator `? :`: 숫자 조건식), §15.12.2.5 (Choosing the Most Specific Method), §5.1.8 (Unboxing Conversion)
 - `java.util.Objects`, `java.util.List#of`, `java.util.Collection#contains` Javadoc(JDK 25) · JEP 269 (Convenience Factory Methods for Collections), JEP 358
 - JSpecify 1.0.0 (InfoQ 2024-08-12 보도: `@Nullable`·`@NonNull`·`@NullMarked`·`@NullUnmarked`) · Spring Framework 7 레퍼런스 "Null-safety"(JSpecify + NullAway, 옛 `@Nullable` 폐기 예정, Kotlin 변환) · JDK-8303099 (JEP 초안 "Null-Restricted and Nullable Types (Preview)")
