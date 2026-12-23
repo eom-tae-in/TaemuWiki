@@ -23,6 +23,11 @@ import conc.flow.plain
 import conc.flow.readOnce
 import conc.flow.readTwice
 import conc.flow.takeTwo
+import conc.hot.chat
+import conc.hot.playFile
+import conc.hot.playRadio
+import conc.hot.watchScore
+import conc.hot.watchSlowly
 import kotlinx.coroutines.CoroutineName
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -192,7 +197,25 @@ private fun flowCancellation() = trace(
     ),
 )
 
+private fun coldAndHot() = trace(
+    "conc-cold-vs-hot", "$SOURCES/commonMain/kotlin/conc/hot/ColdAndHot.kt",
+    linkedMapOf(
+        "file" to timedLines("ColdAndHot.kt") { playFile(it) },
+        "radio" to timedLines("ColdAndHot.kt") { playRadio(it) },
+    ),
+)
+
+private fun hotSubscribers() = trace(
+    "conc-state-shared-flow", "$SOURCES/commonMain/kotlin/conc/hot/Subscribers.kt",
+    linkedMapOf(
+        "state" to timedLines("Subscribers.kt") { watchScore(it) },
+        "slow" to timedLines("Subscribers.kt") { watchSlowly(it) },
+        "chat" to timedLines("Subscribers.kt") { chat(replay = 0, log = it) },
+        "replay" to timedLines("Subscribers.kt") { chat(replay = 2, log = it) },
+    ),
+)
+
 fun sceneTraces(): Map<String, String> = mapOf(
     blockingAndSuspending(), dispatchers(), jobTree(), cooperativeCancellation(), supervisor(),
-    coldFlow(), flowBuffering(), flowCancellation(),
+    coldFlow(), flowBuffering(), flowCancellation(), coldAndHot(), hotSubscribers(),
 )

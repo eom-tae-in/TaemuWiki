@@ -253,6 +253,17 @@ sources:
   coroutines-api:transform: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/transform.html", kind: api, checked: 2026-12-23 }
   coroutines-api:distinctUntilChanged: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/distinct-until-changed.html", kind: api, checked: 2026-12-23 }
   coroutines-api:awaitClose: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.channels/await-close.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:StateFlow: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-state-flow/", kind: api, checked: 2026-12-23 }
+  coroutines-api:MutableStateFlow: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-mutable-state-flow/", kind: api, checked: 2026-12-23 }
+  coroutines-api:update: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/update.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:SharedFlow: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-shared-flow/", kind: api, checked: 2026-12-23 }
+  coroutines-api:MutableSharedFlow: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-mutable-shared-flow/", kind: api, checked: 2026-12-23 }
+  coroutines-api:MutableSharedFlow-function: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-mutable-shared-flow.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:onSubscription: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/on-subscription.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:stateIn: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/state-in.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:shareIn: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/share-in.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:SharingStarted: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-sharing-started/", kind: api, checked: 2026-12-23 }
+  coroutines-api:receiveAsFlow: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/receive-as-flow.html", kind: api, checked: 2026-12-23 }
   repo:kotlinx.coroutines: { url: "https://github.com/Kotlin/kotlinx.coroutines", kind: repo, checked: 2026-12-23 }
   kotlinx-coroutines:annotations:   { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/common/src/Annotations.kt", kind: repo, checked: 2026-10-22 }
   kotlinx-coroutines:changes:       { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/master/CHANGES.md", kind: repo, checked: 2026-12-23 }
@@ -260,6 +271,9 @@ sources:
   kotlinx-coroutines:SafeCollector: { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/1.11.0/kotlinx-coroutines-core/common/src/flow/internal/SafeCollector.common.kt", kind: repo, checked: 2026-12-23 }
   kotlinx-coroutines:CoroutineScheduler: { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/1.11.0/kotlinx-coroutines-core/jvm/src/scheduling/CoroutineScheduler.kt", kind: repo, checked: 2026-12-23 }
   kotlinx-coroutines:DispatchedContinuation: { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/1.11.0/kotlinx-coroutines-core/common/src/internal/DispatchedContinuation.kt", kind: repo, checked: 2026-12-23 }
+
+  android-docs:ui-events: { url: "https://developer.android.com/topic/architecture/ui-layer/events", kind: docs, checked: 2026-12-23 }
+  android-docs:stateflow-sharedflow: { url: "https://developer.android.com/kotlin/flow/stateflow-and-sharedflow", kind: docs, checked: 2026-12-23 }
 
   # --- 개발 도구 공식 문서 (코틀린 밖) ---
   git-docs:what-is-git:             { url: "https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F", kind: docs, checked: 2026-12-23 }

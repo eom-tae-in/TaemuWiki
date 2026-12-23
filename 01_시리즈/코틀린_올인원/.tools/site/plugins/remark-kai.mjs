@@ -1,11 +1,20 @@
 // 노트(Obsidian 문법)를 사이트용으로 바꾸는 remark 플러그인 (ADR-0007).
 // - [[위키 링크]] → 사이트 주소. 계획에만 있는 노트는 "준비 중", 위키의 다른 노트는 글자로만
 // - Obsidian 콜아웃 → 제목 달린 상자(aside), 접힌 콜아웃(-, +) → details
+// - ![[그림.svg]] → <img> (그림은 copy-viz.mjs가 public/figures로 복사한다)
 // - [!viz] 콜아웃 → <kt-viz> 웹 컴포넌트 + 접힌 단계별 설명
 // - 본문 첫 H1 제거 (사이트는 front matter title로 제목을 그린다)
+import fs from 'node:fs';
 import path from 'node:path';
-import { remarkCallouts, remarkWikilinks, escapeHtml } from '../../scripts/lib/obsidian.mjs';
+import { remarkCallouts, remarkWikilinks, escapeHtml, isFigure } from '../../scripts/lib/obsidian.mjs';
 import { notes, ROOT, BASE } from './notes.mjs';
+
+/** 그림의 <title>과 <desc>를 대체 글로 쓴다 */
+function figureHtml(name, file) {
+  const svg = fs.readFileSync(file, 'utf8');
+  const inner = (tag) => svg.match(new RegExp(`<${tag}[^>]*>([^<]*)</${tag}>`))?.[1] ?? '';
+  return `<img class="kai-figure" src="${BASE}/figures/${encodeURIComponent(name)}" alt="${inner('title')} — ${inner('desc')}" loading="lazy" />`;
+}
 
 export default function remarkKai() {
   return (tree, file) => {
@@ -33,7 +42,8 @@ export default function remarkKai() {
     })(tree);
 
     remarkWikilinks({
-      resolve(target) {
+      resolve(target, link) {
+        if (isFigure(link)) return { html: figureHtml(target, path.join(path.dirname(filePath), 'assets', target)) };
         if (hrefByName.has(target)) return { href: hrefByName.get(target) };
         if (planned.has(target)) return { missing: true };
         return { external: true };

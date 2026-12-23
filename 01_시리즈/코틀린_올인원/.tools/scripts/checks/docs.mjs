@@ -5,7 +5,7 @@ import path from 'node:path';
 import Ajv from 'ajv';
 import { toString } from 'mdast-util-to-string';
 import { ROOT, VAULT, REG, abs, rel, listNotes, listAllMarkdown, loadDoc, plan, partFolder, partMapFile, readYaml, walk, NOTE_RE } from '../lib/repo.mjs';
-import { parseCallout, findWikilinks, openWikilinkTarget, unwrapWikilink } from '../lib/obsidian.mjs';
+import { parseCallout, findWikilinks, isFigure, openWikilinkTarget, unwrapWikilink } from '../lib/obsidian.mjs';
 
 const ajv = new Ajv({ allErrors: true });
 const validateFm = ajv.compile(JSON.parse(fs.readFileSync(abs(`${REG}/schemas/frontmatter.schema.json`), 'utf8')));
@@ -54,6 +54,7 @@ export function checkDocs() {
   const notes = listNotes().map(loadDoc);
   const homes = new Map();
   let plannedLinks = 0;
+  const usedFigures = new Set();
 
   // 0. 위키 전체 파일 이름 중복 (이 시리즈 파일이 끼어 있는 것만)
   for (const [n, ps] of names) {
@@ -155,6 +156,12 @@ export function checkDocs() {
         const links = [...findWikilinks(n.value), ...(open ? [{ raw: `[[${open}|…]]`, target: open }] : [])];
         for (const w of links) {
           if (w.target.startsWith('@')) { errors.push(`${at(line)} 풀리지 않은 키 링크: ${w.raw}`); continue; }
+          if (isFigure(w)) {
+            const file = `${path.dirname(d.path)}/assets/${w.target}`;
+            if (!fs.existsSync(abs(file))) errors.push(`${at(line)} 그림이 노트 옆 assets/에 없습니다: ${w.raw}`);
+            else usedFigures.add(file);
+            continue;
+          }
           if (!names.has(w.target)) {
             if (known(w.target)) plannedLinks++;
             else errors.push(`${at(line)} 링크 대상이 위키에도 계획에도 없습니다: ${w.raw}`);
@@ -182,7 +189,14 @@ export function checkDocs() {
     });
   }
 
-  // 10. 선수 지식 순환 (작성된 노트 기준)
+  // 10. 아무 노트도 쓰지 않는 그림
+  for (const p of P.parts) {
+    const dir = `${partFolder(p)}/assets`;
+    if (!fs.existsSync(abs(dir))) continue;
+    for (const f of fs.readdirSync(abs(dir))) if (/\.(svg|png|webp)$/i.test(f) && !usedFigures.has(`${dir}/${f}`)) warnings.push(`${dir}/${f} 그림을 쓰는 노트가 없습니다`);
+  }
+
+  // 11. 선수 지식 순환 (작성된 노트 기준)
   const graph = new Map(notes.filter((d) => d.fm).map((d) => [d.name, (d.fm.prereq ?? []).map(unwrapWikilink)]));
   const state = new Map();
   const cycle = (id, stack) => {

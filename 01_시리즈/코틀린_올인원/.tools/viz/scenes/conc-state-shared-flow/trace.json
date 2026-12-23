@@ -1,0 +1,223 @@
+{
+  "scene": "conc-state-shared-flow",
+  "source": "_examples/concurrency/src/commonMain/kotlin/conc/hot/Subscribers.kt",
+  "generator": "_examples/concurrency/src/jvmMain/kotlin/conc/trace/SceneTraces.kt",
+  "verified_with": {
+    "kotlin": "2.5.0",
+    "jvm": "21"
+  },
+  "runs": {
+    "state": [
+      {
+        "text": "민지: 0",
+        "line": 14,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "전광판: 1",
+        "line": 17,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "민지: 1",
+        "line": 14,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "전광판: 1",
+        "line": 17,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "전광판: 2",
+        "line": 17,
+        "thread": "main",
+        "time": 300
+      },
+      {
+        "text": "민지: 2",
+        "line": 14,
+        "thread": "main",
+        "time": 300
+      },
+      {
+        "text": "준호: 2",
+        "line": 21,
+        "thread": "main",
+        "time": 400
+      }
+    ],
+    "slow": [
+      {
+        "text": "민지: 0",
+        "line": 31,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "전광판: 1",
+        "line": 34,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "전광판: 2",
+        "line": 34,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "민지: 2",
+        "line": 31,
+        "thread": "main",
+        "time": 250
+      },
+      {
+        "text": "전광판: 3",
+        "line": 34,
+        "thread": "main",
+        "time": 300
+      },
+      {
+        "text": "전광판: 4",
+        "line": 34,
+        "thread": "main",
+        "time": 400
+      },
+      {
+        "text": "민지: 4",
+        "line": 31,
+        "thread": "main",
+        "time": 500
+      }
+    ],
+    "chat": [
+      {
+        "text": "보냄: 안녕",
+        "line": 48,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "민지: 안녕",
+        "line": 45,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "보냄: 안녕",
+        "line": 48,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "민지: 안녕",
+        "line": 45,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "보냄: 밥 먹자",
+        "line": 48,
+        "thread": "main",
+        "time": 300
+      },
+      {
+        "text": "민지: 밥 먹자",
+        "line": 45,
+        "thread": "main",
+        "time": 300
+      },
+      {
+        "text": "보냄: 갈게",
+        "line": 54,
+        "thread": "main",
+        "time": 500
+      },
+      {
+        "text": "민지: 갈게",
+        "line": 45,
+        "thread": "main",
+        "time": 500
+      },
+      {
+        "text": "준호: 갈게",
+        "line": 52,
+        "thread": "main",
+        "time": 500
+      }
+    ],
+    "replay": [
+      {
+        "text": "보냄: 안녕",
+        "line": 48,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "민지: 안녕",
+        "line": 45,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "보냄: 안녕",
+        "line": 48,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "민지: 안녕",
+        "line": 45,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "보냄: 밥 먹자",
+        "line": 48,
+        "thread": "main",
+        "time": 300
+      },
+      {
+        "text": "민지: 밥 먹자",
+        "line": 45,
+        "thread": "main",
+        "time": 300
+      },
+      {
+        "text": "준호: 안녕",
+        "line": 52,
+        "thread": "main",
+        "time": 400
+      },
+      {
+        "text": "준호: 밥 먹자",
+        "line": 52,
+        "thread": "main",
+        "time": 400
+      },
+      {
+        "text": "보냄: 갈게",
+        "line": 54,
+        "thread": "main",
+        "time": 500
+      },
+      {
+        "text": "민지: 갈게",
+        "line": 45,
+        "thread": "main",
+        "time": 500
+      },
+      {
+        "text": "준호: 갈게",
+        "line": 52,
+        "thread": "main",
+        "time": 500
+      }
+    ]
+  }
+}
