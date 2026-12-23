@@ -129,6 +129,17 @@ LSP를 지키는 자식의 조건은 04-10의 재정의 규칙을 **의미**까�
 
 해결은 대개 **상속 관계를 끊는 것**이에요. `Square`와 `Rectangle`을 둘 다 불변 `record`로 만들거나(바꿀 수 없으면 약속 충돌이 없어요, 04-20), 공통 인터페이스 `Shape { double area(); }`만 공유해요.
 
+> [!example]- 🔮 예측해 보기: JDK 안에도 LSP 위반이 있을까? (클릭해서 정답 확인)
+> ```java
+> java.util.Date d = new java.util.Date(1000);
+> java.sql.Timestamp t = new java.sql.Timestamp(1000);     // Timestamp extends Date
+> System.out.println(d.equals(t) + " " + t.equals(d));
+> ```
+> **정답**: `true false`
+> **해설**: `Timestamp`는 `Date`를 상속하면서 나노초 필드를 더하고, `equals`를 "상대도 `Timestamp`일 때만 같다"로 바꿨어요. 그래서 `Date`가 약속한 **대칭성**(04-17: `a.equals(b)`면 `b.equals(a)`)이 깨졌어요. `Date`를 믿고 짠 코드에 `Timestamp`를 넣으면 비교 순서에 따라 답이 달라져요.
+> **흔한 오해**: "표준 라이브러리니까 상속 관계도 옳다." `Timestamp`의 Javadoc은 이 상속이 **구현을 빌려 온 것**일 뿐이니 `Date`로 다루지 말라고 직접 적어 두었어요.
+> **더 생각해 보기**: DB 시각은 `java.time`으로 받으면 이 문제가 없어요(`rs.getObject("created_at", LocalDateTime.class)`). `java.time`의 클래스들은 모두 `final`이라 이런 자식이 생길 수 없어요.
+
 ## 6. I — 인터페이스 분리 원칙 (Interface Segregation)
 
 > **쓰는 쪽(클라이언트)이 자기가 쓰지 않는 메서드에 의존하지 않게, 인터페이스를 작게 나눠요.**

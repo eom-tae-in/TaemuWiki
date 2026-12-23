@@ -180,6 +180,25 @@ void main() {
 
 `IO`는 JDK 25에 `java.lang`으로 들어온 간단한 콘솔 입출력 클래스예요([[03-18_표준_입출력|03-18]]). 초보자가 처음부터 `import`와 `System.out`을 몰라도 시작할 수 있게 한 변화예요. 실무 코드(이름 있는 클래스)에는 자동 import가 없어요.
 
+> [!example]- 🔮 예측해 보기: 같은 패키지에 `String`이라는 클래스를 만들면? (클릭해서 정답 확인)
+> ```java
+> // shop/String.java
+> package shop;
+> class String { }
+>
+> // shop/Main.java
+> package shop;
+> public class Main {
+>     public static void main(String[] args) {
+>         System.out.println("영업 시작");
+>     }
+> }
+> ```
+> **정답**: 컴파일은 되지만, 실행하면 `Error: Main method not found in class shop.Main`이 나와요.
+> **해설**: `Main` 안의 단순 이름 `String`은 이제 **`shop.String`** 이에요. **같은 패키지의 타입**이 자동 `import`(`java.lang.*`)나 와일드카드 `import`보다 우선이거든요. 그래서 이 메서드는 `main(shop.String[])`이고, JVM이 찾는 `main(java.lang.String[])`이 아니에요. 문법에는 문제가 없으니 컴파일러는 아무 말도 안 해요.
+> **흔한 오해**: "`import`를 하나도 안 썼으니 `String`은 당연히 자바의 `String`이다." 자동 `import`는 우선순위가 가장 낮은 편이에요.
+> **더 생각해 보기**: `main(java.lang.String[] args)`로 고치면 실행돼요. 더 좋은 해결은 `String`·`Object`·`List`처럼 널리 쓰는 이름을 내 클래스에 붙이지 않는 거예요.
+
 **핵심 정리** — `import`는 단순 이름 → 전체 이름 대응표. 단일 > 와일드카드 > 모듈 순으로 이기고, `java.lang`과 같은 패키지는 자동이에요.
 
 ## 7. 📌 한 장 요약

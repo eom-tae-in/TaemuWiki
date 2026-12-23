@@ -1,0 +1,4 @@
+<Configuration>
+  <Appenders><Console name="OUT"><PatternLayout pattern="[req=%X{req}] %msg%n"/></Console></Appenders>
+  <Loggers><Root level="INFO"><AppenderRef ref="OUT"/></Root></Loggers>
+</Configuration>

@@ -195,7 +195,7 @@ for r, (k, v, how) in enumerate(ROWS):
           + a.text(360, y + 20, how, size=11, color=SUB), show=[9])
 note(["기본값은 대부분 무난해요. 바꿀 땐 '왜'를 측정으로 정하세요(대기 시간·사용 중 연결 수 지표).",
       "가장 흔한 실수: 풀을 크게만 잡기(DB가 버거워짐), maxLifetime을 장비 한도보다 길게 두기(끊긴 연결 빌려줌).",
-      "이 노트의 실험은 직접 만든 MiniPool로 했어요. HikariCP의 원리를 줄여 옮긴 것이고 HikariCP 자체는 실행하지 않았어요."], [9], "green")
+      "그림의 실험은 원리를 줄여 옮긴 MiniPool로 했어요. 진짜 HikariCP의 결과는 노트의 더 깊이 ⑧~⑫에 있어요."], [9], "green")
 
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else "23-05_pool.svg"

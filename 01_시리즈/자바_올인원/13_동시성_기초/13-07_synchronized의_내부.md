@@ -87,6 +87,35 @@ JDK 25의 기본 잠금 방식(`LockingMode=2`, 경량 잠금)은 이렇게 해�
 
 부풀려진 모니터는 경합이 끝나도 바로 사라지지 않아요(실습의 "경합이 끝난 직후"). JVM의 **모니터 회수 스레드**(`MonitorDeflationThread`)가 주기적으로 안 쓰이는 모니터를 떼어 내고 원래 헤더를 되돌려요. 기본 설정은 쓰이는 모니터가 한도의 90%를 넘으면 0.25초마다, 아니어도 최소 60초마다 회수해요. 실습에서는 그 주기를 0.5초로 줄여(`-XX:GuaranteedAsyncDeflationInterval=500`) 1.5초 뒤 회수된 걸 확인했어요.
 
+> [!example]- 🔮 예측해 보기: 스레드 둘이 잠그면 무조건 부풀까? (클릭해서 정답 확인)
+> ```java
+> Object o = new Object();
+> Runnable lock = () -> { synchronized (o) { System.out.print(bits(o) + " "); } };   // 아래 2비트 출력
+>
+> // (가) 차례로: A가 완전히 끝난 뒤 B가 잠금
+> Thread a = new Thread(lock); a.start(); a.join();
+> Thread b = new Thread(lock); b.start(); b.join();
+> System.out.println(bits(o));
+>
+> // (나) 겹쳐서: main이 쥐고 있는 동안 C가 기다림
+> Thread c = new Thread(lock);
+> synchronized (o) {
+>     c.start();
+>     while (c.getState() != Thread.State.BLOCKED) Thread.onSpinWait();
+>     System.out.print(bits(o) + " ");
+> }
+> c.join();
+> System.out.println(bits(o));
+> ```
+> **정답**:
+> ```text
+> 00 00 01
+> 10 10 10
+> ```
+> **해설**: 부풀게 하는 건 "스레드가 여럿"이 아니라 **"겹쳐서 기다림"** 이에요. (가)는 두 스레드가 썼지만 시간이 겹치지 않아 둘 다 CAS 한 번으로 끝난 경량 잠금(`00`)이고, 다 쓰면 `01`로 돌아와요. (나)는 C가 잠들어 기다려야 하니 대기 줄이 있는 모니터가 필요해서 `10`이 됐고, 끝난 직후에도 회수 전이라 `10`이에요.
+> **흔한 오해**: "여러 스레드가 쓰는 객체의 락은 비싸다." 비용은 스레드 수가 아니라 **동시에 부딪히는 정도**로 정해져요. 스레드 200개가 써도 임계 구역이 짧아 거의 안 겹치면 싸요.
+> **더 생각해 보기**: 편향 락(5절)이 있던 시절이라면 (가)에서 B가 잠글 때 A에게 쏠린 편향을 취소하는 비용이 들었을 거예요. 확인 코드는 `_examples/13-07/quiz/Predict.java`예요.
+
 **핵심 정리** — 경합 없으면 CAS로 마크 워드를 `00`으로 바꾸고 스레드의 락 스택(8칸)에 기록(경량 잠금). 남이 쥐고 있으면 잠깐 스핀하고, 안 되면 `ObjectMonitor`를 만들어 연결한 뒤 잠든다(부풀림, `wait()`도 부풀림). 안 쓰는 모니터는 회수 스레드가 나중에 떼어 낸다(기본 최대 60초).
 
 ## 4. 얼마나 비싼가

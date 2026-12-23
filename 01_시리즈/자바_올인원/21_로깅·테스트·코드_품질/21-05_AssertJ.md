@@ -15,7 +15,7 @@ tags: [java/testing, level/2]
 
 > [!abstract] 🧭 이 노트의 자리
 > **앞에서**(21-03·04) 테스트의 구조와 JUnit을 봤어요. 테스트가 실패하는 순간 개발자가 가장 먼저 보는 건 **실패 메시지**예요.
-> **이 노트**에서는 같은 실패("장바구니에 '노트'가 없음")를 네 가지 단언으로 써 봤어요. `assertTrue`는 메시지가 **`null`** 한 단어였고, `assertEquals(true, …)`는 `expected:<true> but was:<false>`, Hamcrest는 "노트를 포함한 컬렉션을 기대했는데 책·펜이었다"까지 말해 줬어요. 이 환경엔 AssertJ가 없어서(중앙 저장소 차단) AssertJ의 설계를 **직접 만든 미니 AssertJ**로 재현했어요. 자기 타입 제네릭으로 `.isNotNull().startsWith("A-").contains("17")`처럼 이어 썼고, AssertJ의 대표 함정 두 가지도 그대로 나왔어요. 단언 없이 `assertThat(x)`만 쓰면 **조용히 통과**했고, `as("설명")`을 단언 **뒤에** 붙이면 설명이 사라졌어요. 소프트 단언은 틀린 두 필드를 한꺼번에 보고했어요.
+> **이 노트**에서는 같은 실패("장바구니에 '노트'가 없음")를 네 가지 단언으로 써 봤어요. `assertTrue`는 메시지가 **`null`** 한 단어였고, `assertEquals(true, …)`는 `expected:<true> but was:<false>`, Hamcrest는 "노트를 포함한 컬렉션을 기대했는데 책·펜이었다"까지 말해 줬어요. AssertJ의 설계를 **직접 만든 미니 AssertJ**로 뜯어보고, 진짜 AssertJ 3.27.7로 같은 결과가 나오는지 확인했어요. 자기 타입 제네릭으로 `.isNotNull().startsWith("A-").contains("17")`처럼 이어 썼고, AssertJ의 대표 함정 두 가지도 그대로 나왔어요. 단언 없이 `assertThat(x)`만 쓰면 **조용히 통과**했고, `as("설명")`을 단언 **뒤에** 붙이면 설명이 사라졌어요. 소프트 단언은 틀린 두 필드를 한꺼번에 보고했어요.
 > **다음**은 진짜 의존성을 대신하는 가짜들이에요: [[21-06_Mockito와_테스트_더블|21-06 Mockito와 테스트 더블]]
 >
 > **본편** 약 25분 · **🔎 더 깊이**는 두 번째 읽을 때 · 난이도 🌿 Lv2
@@ -58,9 +58,6 @@ Hamcrest assertThat(cart, hasItem("노트"))      : Expected: a collection conta
 
 ## 3. AssertJ 문법 한눈에
 
-> [!warning] 3절의 AssertJ 코드는 실행하지 않은 예시예요
-> 이 환경에선 AssertJ를 받을 수 없어서(중앙 저장소 차단) AssertJ 공식 문서 기준으로 적었어요. 같은 설계를 미니 AssertJ로 재현해 실측한 결과는 2·4·5절에 있어요.
-
 ```java
 import static org.assertj.core.api.Assertions.*;
 
@@ -84,9 +81,41 @@ SoftAssertions.assertSoftly(softly -> {                                      // 
 });
 ```
 
+진짜 AssertJ의 실패 메시지는 이렇게 생겼어요. 2절의 `null` 한 단어와 비교해 보세요.
+
+```text
+⑦ AssertJ 3.27.7의 실패 메시지                                               (실측)
+assertThat(cart).containsExactly("책", "노트")
+    Expecting actual:
+      ["책", "펜"]
+    to contain exactly (and in same order):
+      ["책", "노트"]
+    but some elements were not found:
+      ["노트"]                                   ← 빠진 것
+    and others were not expected:
+      ["펜"]                                     ← 남는 것
+assertThat(orders).extracting(Order::status).containsOnly("PAID")
+    … but the following element(s) were unexpected:
+      ["CANCELLED"]
+assertThat(order.amount()).as("결제 금액").isBetween(1L, 5_000L)
+    [결제 금액]
+    Expecting actual:
+      9000L
+    to be between:
+      [1L, 5000L]
+```
+
 - **읽는 순서가 문장 순서예요.** `assertEquals(기대, 실제)`는 인자 순서를 헷갈리기 쉬웠지만(21-03), `assertThat(실제).isEqualTo(기대)`는 헷갈릴 수가 없어요. 21-04 🔮의 "메시지 위치" 함정도 없고요.
-- **타입이 단언을 고른다.** `assertThat`은 오버로드가 수십 개라, 넘긴 값의 타입에 맞는 단언 객체(`StringAssert`, `ListAssert`, `OptionalAssert`, `LocalDateAssert`…)를 돌려줘요. IDE에서 `.`을 찍으면 그 타입에 쓸 수 있는 단언만 보여요.
-- `isEqualTo`는 `equals`, `isSameAs`는 `==`(같은 객체)예요. `equals`가 없는 DTO를 필드별로 비교하려면 `usingRecursiveComparison()`을 써요.
+- **타입이 단언을 고른다.** `assertThat`은 오버로드가 **101개**라(3.27.7에서 센 값), 넘긴 값의 타입에 맞는 단언 객체(`StringAssert`, `ListAssert`, `OptionalAssert`, `LocalDateAssert`…)를 돌려줘요. IDE에서 `.`을 찍으면 그 타입에 쓸 수 있는 단언만 보여요.
+- `isEqualTo`는 `equals`, `isSameAs`는 `==`(같은 객체)예요. `equals`가 없는 DTO를 필드별로 비교하려면 `usingRecursiveComparison()`을 써요. 다르면 **어느 필드가** 다른지 짚어 줘요. 단, 필드가 `BigDecimal` 같은 JDK 타입이면 그 타입의 `equals`로 비교해서 `1.0`과 `1.00`을 다르다고 봐요.
+
+  ```text
+  assertThat(a).usingRecursiveComparison().isEqualTo(c)   → 다른 곳 2개             (실측)
+      field/property 'name' differ:   actual "책",  expected "펜"
+      field/property 'price' differ:  actual 1.0,   expected 1.00      ← 값은 같은데 다르다고 나옴
+  ```
+
+  이럴 땐 `.withComparatorForType(BigDecimal::compareTo, BigDecimal.class)`로 비교 방법을 바꿔 줘요. 그러자 다른 곳이 `name` 하나로 줄었어요(실측).
 - 실수는 `isEqualTo`로 비교하지 마세요. `0.1 + 0.2`는 `0.3`이 아니에요(03-07). `isCloseTo(…, within(오차))`나, 돈이면 `BigDecimal`의 `isEqualByComparingTo`를 써요(`BigDecimal("1.0")`과 `"1.00"`은 `equals`로 다름, 07-13).
 
 **핵심 정리** — `assertThat(실제)` → 타입별 단언 → `.isEqualTo(기대)`. 설명은 `as()`로 앞에, 실수는 오차로, `equals` 없는 객체는 재귀 비교로, 예외는 `assertThatThrownBy`로.
@@ -136,9 +165,9 @@ as()를 단언 앞에 붙이면              : [주문 상태] expected: "REFUND
 expected exactly (in order): [PAID, PAID, PAID] but was: [PAID, CANCELLED, PAID]
 ```
 
-- **단언 없는 `assertThat`.** `assertThat(x)`는 단언 객체를 **만들기만** 해요. 그 뒤에 `.isEqualTo(…)` 같은 메서드를 부르지 않으면 아무것도 검사하지 않고 테스트는 초록불이에요. 리팩터링하다 줄을 지우거나 자동 완성을 덜 써서 흔히 생겨요. AssertJ는 `assertThat`에 `@CheckReturnValue`를 달아 두어서, SpotBugs·Error Prone(21-10)이 "반환값을 버렸다"고 경고해 줘요. 정적 분석을 켜 두는 이유예요.
+- **단언 없는 `assertThat`.** `assertThat(x)`는 단언 객체를 **만들기만** 해요. 그 뒤에 `.isEqualTo(…)` 같은 메서드를 부르지 않으면 아무것도 검사하지 않고 테스트는 초록불이에요. 리팩터링하다 줄을 지우거나 자동 완성을 덜 써서 흔히 생겨요. 진짜 AssertJ로 해도 똑같이 통과했어요(실측). 대신 AssertJ는 `Assertions` 클래스에 `@CheckReturnValue`를 달아 두어서(3.27.7의 클래스 파일에서 확인), SpotBugs·Error Prone(21-10)이 "반환값을 버렸다"고 경고해 줘요. 정적 분석을 켜 두는 이유예요.
 - **늦게 붙인 `as()`.** 단언은 호출되는 **순간** 판정하고 실패하면 바로 예외를 던져요. 그 뒤에 붙은 `as("주문 상태")`는 실행될 기회조차 없어요(성공했다면 이미 판정이 끝난 뒤라 쓸모가 없고요). `as()`는 반드시 단언 **앞**에 써요.
-- **소프트 단언**은 실패해도 멈추지 않고 모았다가 마지막에 한꺼번에 보고해요. 한 객체의 여러 필드, 응답 하나의 여러 속성을 볼 때 "고치고 돌리고 다음 실패 보고"를 반복하지 않게 해 줘요. JUnit의 `assertAll`(21-04)과 같은 목적이에요. 단, 앞의 단언이 실패하면 뒤가 의미 없는 경우(`isNotNull` 다음 필드 접근)엔 쓰지 마세요.
+- **소프트 단언**은 실패해도 멈추지 않고 모았다가 마지막에 한꺼번에 보고해요. 한 객체의 여러 필드, 응답 하나의 여러 속성을 볼 때 "고치고 돌리고 다음 실패 보고"를 반복하지 않게 해 줘요. JUnit의 `assertAll`(21-04)과 같은 목적이에요. 주의할 점이 하나 있어요. `new SoftAssertions()`를 직접 만들어 쓰면 마지막에 **`assertAll()`을 꼭 불러야** 해요. 빠뜨리면 실패를 모아만 두고 테스트는 통과해요(실측). `assertSoftly(softly -> …)`는 끝에서 알아서 불러 주니 이쪽을 쓰세요. 단, 앞의 단언이 실패하면 뒤가 의미 없는 경우(`isNotNull` 다음 필드 접근)엔 쓰지 마세요.
 - **`extracting`**은 목록에서 비교할 필드만 뽑아요. 객체 전체를 비교하면 실패 메시지에 모든 필드가 쏟아져 나와 무엇이 다른지 찾기 어려워요. 상태만 보면 `CANCELLED` 하나가 바로 보여요.
 
 **핵심 정리** — `assertThat`만 쓰고 단언을 안 부르면 조용히 통과(실측) → 정적 분석으로 막기. `as()`는 단언 앞에(실측). 여러 필드는 소프트 단언(실측 2개 동시 보고), 목록은 `extracting`(실측).
@@ -163,7 +192,7 @@ assertThat(id, anyOf(nullValue(), containsString("-1")));
 **핵심 정리** — Hamcrest는 매처를 조합하는 방식(실측), AssertJ는 타입별 메서드를 이어 쓰는 방식. 새 프로젝트는 자동 완성이 되는 AssertJ가 일반적이고, 매처를 받는 API(Mockito 등)엔 Hamcrest가 남아 있어요.
 
 > [!example]- 🔮 예측해 보기: 주문 금액을 확인하는 테스트 `assertThat(order.amount(), is(9000))`이 실패하는데, 메시지가 `Expected: is <9000> but: was <9000L>`이에요. 9000과 9000이 다르다니, 무슨 일일까요? (클릭해서 정답 확인)
-> **정답**: `order.amount()`는 `long`이라 박싱하면 `Long`, `9000`은 `int`라 박싱하면 `Integer`예요. `is(9000)`은 `equals`로 비교하는데 `Long.equals(Integer)`는 **타입이 달라 항상 `false`**예요(07-11). 메시지의 `9000L`의 `L`이 그 힌트예요(퀴즈 2의 6번과 같은 상황). ① `is(9000L)`로 기대값을 `long`으로 쓰거나, ② AssertJ라면 `assertThat(order.amount()).isEqualTo(9000)`처럼 써도 `LongAssert`가 `long`끼리 비교해 줘서 이 함정이 덜해요.
+> **정답**: `order.amount()`는 `long`이라 박싱하면 `Long`, `9000`은 `int`라 박싱하면 `Integer`예요. `is(9000)`은 `equals`로 비교하는데 `Long.equals(Integer)`는 **타입이 달라 항상 `false`**예요(07-11). 메시지의 `9000L`의 `L`이 그 힌트예요(퀴즈 2의 6번과 같은 상황). ① `is(9000L)`로 기대값을 `long`으로 쓰거나, ② AssertJ라면 `assertThat(order.amount()).isEqualTo(9000)`처럼 써도 `LongAssert`가 `long`끼리 비교해 줘서 통과해요(실측, AssertJ 3.27.7).
 > **흔한 오해**: "숫자는 숫자끼리 같으면 같다" — 박싱된 래퍼의 `equals`는 **타입까지** 같아야 해요. `Integer.valueOf(1).equals(Long.valueOf(1))`은 `false`예요.
 > **더 생각해 보기**: 컴파일러가 이걸 왜 못 막았을까요? Hamcrest의 `assertThat(T actual, Matcher<? super T>)`에서 `T`가 `Object`로 추론되면 `Matcher<Integer>`도 들어갈 수 있어요(09장 타입 추론). 타입이 넓어지는 곳에서 이런 실수가 숨어요.
 
@@ -247,19 +276,22 @@ assertThat(id, anyOf(nullValue(), containsString("-1")));
 
 ### 🛠️ 직접 해보기
 
-실습 파일: `_examples/21-05/` (`AssertLab.java` — ① 네 가지 단언의 실패 메시지, ② 미니 AssertJ 체이닝, ③ 함정 두 가지, ④ 소프트 단언, ⑤ `extracting` / 퀴즈 확인 `quiz/Quiz.java`)
+실습 파일: `_examples/21-05/` (`AssertLab.java` — ① 네 가지 단언의 실패 메시지, ② 미니 AssertJ 체이닝, ③ 함정 두 가지, ④ 소프트 단언, ⑤ `extracting` / `assertj/` 진짜 AssertJ 3.27.7 실습 ⑥~⑨ / 퀴즈 확인 `quiz/Quiz.java`)
 
 > [!todo] 🛠️ 실습
 > ```bash
 > cd _examples/21-05
 > java -cp "<junit-4.13.2.jar>:<hamcrest-core-1.3.jar>" -Dstdout.encoding=UTF-8 AssertLab.java
 > java -cp "<hamcrest-core-1.3.jar>" -Dstdout.encoding=UTF-8 quiz/Quiz.java
-> # AssertJ를 받을 수 있다면: testImplementation("org.assertj:assertj-core:<버전>")
+>
+> cd assertj                                          # 진짜 AssertJ 3.27.7 (Maven, 인터넷 필요)
+> mvn -q test-compile exec:exec                       # ⑥ 문법 ⑦ 실패 메시지 ⑧ 재귀 비교 ⑨ 함정과 소프트 단언
 > ```
 > **변형 과제**
 > 1. 미니 AssertJ에 `OptionalAssert`를 추가해 `assertThat(opt).isPresent().hasValue("A-17")`을 지원해 보세요. `isPresent()`의 반환 타입이 `SELF`여야 `hasValue`가 이어지는지 확인해요.
 > 2. 미니 `ListAssert.containsExactly`의 실패 메시지를 AssertJ처럼 "빠진 것: [노트], 남는 것: []"까지 보여 주게 고쳐 보세요. 좋은 실패 메시지를 만드는 데 얼마나 많은 코드가 드는지 느낄 수 있어요.
-> 3. 퀴즈의 6번을 `is(9000L)`로 고치고, `check("7", 9000L, equalTo((Object) 9000))`도 넣어 보세요. 왜 컴파일러가 막지 못하나요?
+> 3. `assertj/`의 ⑧에서 재귀 비교에 `Dto`에 `double` 필드를 하나 더하고 `0.1 + 0.2`와 `0.3`을 넣어 보세요. 재귀 비교는 둘을 같다고 볼까요? 출력의 `DoubleComparator[precision=1.0E-15]` 줄이 힌트예요.
+> 4. 퀴즈의 6번을 `is(9000L)`로 고치고, `check("7", 9000L, equalTo((Object) 9000))`도 넣어 보세요. 왜 컴파일러가 막지 못하나요?
 
 ### 🔬 내부 동작
 
@@ -324,5 +356,6 @@ AssertJ는 `assertThat`과 단언 클래스에 `@CheckReturnValue`를 붙여 둬
 
 ### 🔗 근거
 
-- 실행 확인(JDK 25.0.4.1, JUnit 4.13.2·hamcrest-core 1.3 — 설치된 Gradle 8.14.3의 `lib`, 리눅스 6.18): `AssertLab.java`(① `assertTrue`·`assertEquals`·Hamcrest·미니 AssertJ의 실패 메시지, ② 자기 타입 제네릭 체이닝, ③ 단언 없는 `assertThat`·늦은 `as()`, ④ 소프트 단언, ⑤ `extracting`, `Assert.assertThat` 폐기 경고), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint` 동일). AssertJ는 이 환경에서 받을 수 없어(중앙 저장소 차단) 3절 코드는 실행하지 않았고, 미니 AssertJ는 AssertJ의 설계(`AbstractAssert<SELF, ACTUAL>`, `as`, 소프트 단언)를 따라 직접 만든 것
+- 실행 확인(JDK 25.0.4.1, JUnit 4.13.2·hamcrest-core 1.3 — 설치된 Gradle 8.14.3의 `lib`, 리눅스 6.18): `AssertLab.java`(① `assertTrue`·`assertEquals`·Hamcrest·미니 AssertJ의 실패 메시지, ② 자기 타입 제네릭 체이닝, ③ 단언 없는 `assertThat`·늦은 `as()`, ④ 소프트 단언, ⑤ `extracting`, `Assert.assertThat` 폐기 경고), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint` 동일). 미니 AssertJ는 AssertJ의 설계(`AbstractAssert<SELF, ACTUAL>`, `as`, 소프트 단언)를 따라 직접 만든 것
+- 실행 확인(2026-12-23, JDK 25.0.5.1, AssertJ 3.27.7, 두 번 실행해 출력 동일): `assertj/`의 `AssertjLab`(⑥ 3절 문법, ⑦ `as()`·`containsExactly`·`extracting`·예외·실수의 실패 메시지, ⑧ 재귀 비교와 `BigDecimal`, ⑨ 단언 없는 `assertThat`·소프트 단언·`assertAll()` 누락, `assertThat` 오버로드 수), `javap`로 본 `Assertions`의 `@CheckReturnValue`
 - AssertJ 공식 문서(Core assertions guide, Soft assertions, Recursive comparison, `@CheckReturnValue`), Hamcrest 문서, JUnit 4.13 릴리스 노트(`Assert.assertThat` 폐기)

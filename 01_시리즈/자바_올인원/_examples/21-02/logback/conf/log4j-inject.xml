@@ -1,0 +1,8 @@
+<Configuration>
+  <Appenders>
+    <Console name="PLAIN"><PatternLayout pattern="평문     09:00:00 %level %logger - %msg%n"/></Console>
+    <Console name="SAFE"><PatternLayout pattern="enc      09:00:00 %level %logger - %enc{%msg}{CRLF}%n"/></Console>
+    <Console name="JSON"><JsonTemplateLayout eventTemplate='{"level":{"$resolver":"level","field":"name"},"logger":{"$resolver":"logger","field":"name"},"message":{"$resolver":"message","stringified":true},"req":{"$resolver":"mdc","key":"req"}}'/></Console>
+  </Appenders>
+  <Loggers><Root level="INFO"><AppenderRef ref="PLAIN"/><AppenderRef ref="SAFE"/><AppenderRef ref="JSON"/></Root></Loggers>
+</Configuration>
