@@ -77,7 +77,7 @@ scenes:
     docs:
       - "13-02"
     goal: 프로퍼티 초기화·`init` 블록·상위 클래스 생성자의 실행 순서, `open` 멤버 호출 시 미초기화 값 노출
-    data: trace
+    data: hand
     priority: P2
   - code: V09
     id: core-property-delegation
