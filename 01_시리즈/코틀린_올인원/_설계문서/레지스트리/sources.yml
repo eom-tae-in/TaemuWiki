@@ -56,12 +56,14 @@ sources:
   kotlin-docs:data-analysis-libraries: { url: "https://kotlinlang.org/docs/data-analysis-libraries.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:gradle-configure-project: { url: "https://kotlinlang.org/docs/gradle-configure-project.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:command-line:         { url: "https://kotlinlang.org/docs/command-line.html", kind: docs, checked: 2026-11-05 }
+  kotlin-docs:custom-compiler-plugins: { url: "https://kotlinlang.org/docs/custom-compiler-plugins.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:native-overview:      { url: "https://kotlinlang.org/docs/native-overview.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:native-memory-manager: { url: "https://kotlinlang.org/docs/native-memory-manager.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:js-overview:          { url: "https://kotlinlang.org/docs/js-overview.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:wasm-overview:        { url: "https://kotlinlang.org/docs/wasm-overview.html", kind: docs, checked: 2026-11-05 }
   kmp-docs:expect-actual:           { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-expect-actual.html", kind: docs, checked: 2026-10-22 }
   kmp-docs:supported-platforms:     { url: "https://kotlinlang.org/docs/multiplatform/supported-platforms.html", kind: docs, checked: 2026-10-22 }
+  kmp-docs:advanced-project-structure: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-advanced-project-structure.html", kind: docs, checked: 2026-12-23 }
   kmp-docs:kmp-overview:             { url: "https://kotlinlang.org/docs/multiplatform/kmp-overview.html", kind: docs, checked: 2026-12-23 }
   kmp-docs:kotlin-toolchain:        { url: "https://kotlinlang.org/docs/multiplatform/kotlin-toolchain.html", kind: docs, checked: 2026-10-22 }
 
@@ -70,6 +72,7 @@ sources:
   kotlin-spec:coroutines:           { url: "https://kotlinlang.org/spec/asynchronous-programming-with-coroutines.html", kind: spec, checked: 2026-10-23, note: "명세는 언어 버전 1.9 기준" }
   kotlin-spec:expressions:          { url: "https://kotlinlang.org/spec/expressions.html", kind: spec, checked: 2026-11-05, note: "명세는 언어 버전 1.9 기준" }
   kotlin-spec:statements:           { url: "https://kotlinlang.org/spec/statements.html", kind: spec, checked: 2026-11-05, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:built-in-types:       { url: "https://kotlinlang.org/spec/built-in-types-and-their-semantics.html", kind: spec, checked: 2026-12-23, note: "명세는 언어 버전 1.9 기준" }
   kotlin-spec:declarations:         { url: "https://kotlinlang.org/spec/declarations.html", kind: spec, checked: 2026-10-22 }
   keep:coroutines:                  { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0164-coroutines.md", kind: keep, checked: 2026-10-23 }
   keep:rich-errors:                 { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0441-rich-errors-motivation.md", kind: keep, checked: 2026-10-22 }

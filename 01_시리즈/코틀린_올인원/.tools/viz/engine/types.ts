@@ -34,7 +34,7 @@ export interface MemoryView {
 /** 실행 레인 보기: 누가 실행 중인가 + 출력 + (선택) continuation 객체 */
 export interface LanesView {
   type: 'lanes';
-  lanes: { id: string; label: string; state: 'running' | 'idle' | 'waiting' | 'suspended' | 'done'; note?: string }[];
+  lanes: { id: string; label: string; state: 'running' | 'idle' | 'waiting' | 'suspended' | 'done'; stateText?: string; note?: string }[];   // stateText: 상태 이름 대신 보일 글자
   log: { actor: string; text: string; fresh?: boolean }[];
   machine?: { title: string; fields: { name: string; value: string; changed?: boolean }[]; chain?: string[]; note?: string };
 }
