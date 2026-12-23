@@ -1,0 +1,21 @@
+id: core-exception-unwinding
+code: V14
+title: 예외와 호출 스택 풀림
+kind: T
+learning_goal: >
+  예외가 던져지면 가장 가까운 catch를 만날 때까지 함수가 하나씩 끝나고, 지나가는 길의 finally가 차례로 실행된다는 것을 예측하고,
+  예외가 없을 때도 finally가 return보다 나중에 끝난다는 것을 설명할 수 있어요.
+misconceptions:
+  - "예외가 나면 finally를 건너뛰고 곧바로 catch로 간다"
+  - "catch가 처리하면 던져진 자리로 돌아가 이어서 실행한다"
+  - "try 안에서 return하면 finally는 실행되지 않는다"
+docs: ["19-01"]
+data: hand
+model: observed
+model_note: >
+  기록의 순서와 돌려준 값은 실제로 실행해 테스트로 확인한 것이에요(FailuresTest.unwindingRunsFinallyOnTheWay).
+  날아가는 예외를 상자로 그린 것은 이해하기 쉽게 하려는 거예요.
+layers: [language]
+sources: [kotlin-docs:exceptions, repo:test#FailuresTest]
+verified_with: { kotlin: "2.4.21", jdk: "21" }
+priority: P3

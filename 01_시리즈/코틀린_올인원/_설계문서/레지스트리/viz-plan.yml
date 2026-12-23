@@ -132,7 +132,7 @@ scenes:
     docs:
       - "19-01"
     goal: '`throw`에서 가장 가까운 `catch`까지 스택이 풀리고 `finally`가 실행되는 순서'
-    data: trace
+    data: hand
     priority: P3
   - code: V15
     id: conc-threads-and-coroutines

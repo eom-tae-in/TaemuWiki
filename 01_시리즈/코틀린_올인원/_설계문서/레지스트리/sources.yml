@@ -54,7 +54,7 @@ sources:
   kotlin-docs:arrays: { url: "https://kotlinlang.org/docs/arrays.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:list-operations:      { url: "https://kotlinlang.org/docs/list-operations.html", kind: docs, checked: 2026-11-11 }
   kotlin-docs:map-operations:       { url: "https://kotlinlang.org/docs/map-operations.html", kind: docs, checked: 2026-11-11 }
-  kotlin-docs:exceptions:           { url: "https://kotlinlang.org/docs/exceptions.html", kind: docs, checked: 2026-11-11 }
+  kotlin-docs:exceptions:           { url: "https://kotlinlang.org/docs/exceptions.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:null-safety:          { url: "https://kotlinlang.org/docs/null-safety.html", kind: docs, checked: 2026-10-23 }
   kotlin-docs:functions:            { url: "https://kotlinlang.org/docs/functions.html", kind: docs, checked: 2026-11-11 }
   kotlin-docs:lambdas:              { url: "https://kotlinlang.org/docs/lambdas.html", kind: docs, checked: 2026-10-23 }
@@ -129,13 +129,15 @@ sources:
   kotlin-spec:type-system:          { url: "https://kotlinlang.org/spec/type-system.html", kind: spec, checked: 2026-12-23, note: "명세는 언어 버전 1.9 기준" }
   kotlin-spec:type-inference:       { url: "https://kotlinlang.org/spec/type-inference.html", kind: spec, checked: 2026-10-23, note: "명세는 언어 버전 1.9 기준" }
   kotlin-spec:coroutines:           { url: "https://kotlinlang.org/spec/asynchronous-programming-with-coroutines.html", kind: spec, checked: 2026-10-23, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:exceptions:           { url: "https://kotlinlang.org/spec/exceptions.html", kind: spec, checked: 2026-12-23 }
   kotlin-spec:expressions:          { url: "https://kotlinlang.org/spec/expressions.html", kind: spec, checked: 2026-11-05, note: "명세는 언어 버전 1.9 기준" }
   kotlin-spec:statements:           { url: "https://kotlinlang.org/spec/statements.html", kind: spec, checked: 2026-11-05, note: "명세는 언어 버전 1.9 기준" }
   kotlin-spec:built-in-types:       { url: "https://kotlinlang.org/spec/built-in-types-and-their-semantics.html", kind: spec, checked: 2026-12-23, note: "명세는 언어 버전 1.9 기준" }
   kotlin-spec:declarations:         { url: "https://kotlinlang.org/spec/declarations.html", kind: spec, checked: 2026-10-22 }
   keep:coroutines:                  { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0164-coroutines.md", kind: keep, checked: 2026-10-23 }
-  keep:rich-errors:                 { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0441-rich-errors-motivation.md", kind: keep, checked: 2026-10-22 }
+  keep:rich-errors:                 { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0441-rich-errors-motivation.md", kind: keep, checked: 2026-12-23 }
   keep:scripting-support:           { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0075-scripting-support.md", kind: keep, checked: 2026-12-23 }
+  keep:result: { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/stdlib/KEEP-0127-result.md", kind: keep, checked: 2026-12-23 }
   keep:guards:                      { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0371-guards.md", kind: keep, checked: 2026-12-23 }
   keep:context-parameters:          { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0367-context-parameters.md", kind: keep, checked: 2026-12-23 }
   keep:repository:                   { url: "https://github.com/Kotlin/KEEP", kind: keep, checked: 2026-12-23 }
@@ -152,6 +154,12 @@ sources:
   kotlin-api:kotlin.text.toInt:     { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/to-int.html", kind: api, checked: 2026-12-23 }
   kotlin-api:kotlin.collections.first: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/first.html", kind: api, checked: 2026-12-23 }
   kotlin-api:kotlin.Deprecated:      { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-deprecated/", kind: api, checked: 2026-12-23 }
+  kotlin-api:kotlin.AutoCloseable: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-auto-closeable/", kind: api, checked: 2026-12-23 }
+  kotlin-api:kotlin.use: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/use.html", kind: api, checked: 2026-12-23 }
+  kotlin-api:kotlin.Result: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-result/", kind: api, checked: 2026-12-23 }
+  kotlin-api:kotlin.runCatching: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/run-catching.html", kind: api, checked: 2026-12-23 }
+  kotlin-api:kotlin.Throws: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-throws/", kind: api, checked: 2026-12-23 }
+  kotlin-api:kotlin.require: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/require.html", kind: api, checked: 2026-12-23 }
   kotlin-api:kotlin.RequiresOptIn:   { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-requires-opt-in/", kind: api, checked: 2026-12-23 }
   kotlin-api:kotlin.coroutines:     { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/", kind: api, checked: 2026-10-22 }
   kotlin-api:kotlin.coroutines.intrinsics: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines.intrinsics/", kind: api, checked: 2026-10-22 }
