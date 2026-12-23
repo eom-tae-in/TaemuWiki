@@ -217,6 +217,7 @@ RedisCacheManagerBuilderCustomizer cacheCustomizer(RedisConnectionFactory factor
     return builder -> builder
         .cacheWriter(RedisCacheWriter.create(factory, writer -> writer
             .immediateWrites()                                               // 지우면 바로 지워지게
+            .enableLocking(lock -> { })                                      // sync = true일 때 한 명만 DB로
             .batchStrategy(BatchStrategies.scan(1000))))                     // 비울 때 KEYS 대신 SCAN
         .withCacheConfiguration("menus", RedisCacheConfiguration.defaultCacheConfig()
             .entryTtl(Duration.ofMinutes(10))
@@ -225,7 +226,7 @@ RedisCacheManagerBuilderCustomizer cacheCustomizer(RedisConnectionFactory factor
 }
 ```
 
-`writer` 설정에 따른 차이를 직접 재 봤어요(300번씩, Lettuce).
+이 설정으로 다시 돌리니 비운 직후 옛 값은 0번, 동시 20명의 DB 조회는 1번이었어요. `writer` 설정에 따른 차이를 하나씩 재 보면 이래요(300번씩, Lettuce).
 
 | 설정 | `put` 직후 못 읽음 | `evict` 직후 남아 있음 | 동시 20명이 빈 캐시를 조회 (`sync`) |
 |---|---|---|---|
@@ -259,7 +260,7 @@ cart:memberId:7   SET           [1]                         색인
 cart:1:idx        SET           [cart:memberId:7]           이 장바구니가 쓰는 색인 목록
 ```
 
-유통기한은 **본체에만** 붙어요. 1초 뒤에 보니 본체는 사라졌는데 나머지 셋은 남아 있고, `count()`는 여전히 1이었어요. 정리하려면 `@EnableRedisRepositories(enableKeyspaceEvents = ON_STARTUP)`으로 만료 이벤트를 받아야 해요. 이런 부담 때문에 단순한 저장이라면 **템플릿에 JSON 하나**가 더 나을 때가 많아요.
+유통기한은 **본체에만** 붙어요. 1초 뒤에 보니 본체는 사라졌는데 나머지 셋은 남아 있고, `count()`는 여전히 1이었어요. 정리하려면 `@EnableRedisRepositories(enableKeyspaceEvents = ON_STARTUP)`으로 만료 이벤트를 받아야 해요. 켜고 다시 해 보니 색인까지 모두 지워지고 `count()`가 0이 됐어요. 대신 만료를 알아채려고 `cart:1:phantom`이라는 사본 키가 하나 더 생겨요. 이런 부담 때문에 단순한 저장이라면 **템플릿에 JSON 하나**가 더 나을 때가 많아요.
 
 ### 5.6 방송 듣기: `@RedisListener` (실행 확인)
 
@@ -316,7 +317,7 @@ lock1 true   lock2 false      다른 사람이 풀기 0   주인이 풀기 1
 
 세 가지가 모두 필요해요. **유통기한**(죽어도 풀리게), **내 표시**(남의 것을 풀지 않게), **확인과 삭제를 한 번에**(Lua 스크립트).
 
-Spring Data Redis 4.1의 `compareAndDelete(key, token)`이 이 스크립트를 대신해 줘요. 다만 Redis 서버가 **새 명령(`DELEX`)을 알아야** 해요. 7.0 서버에서는 `ERR unknown command 'DELEX'`가 났어요. 서버 버전을 먼저 확인해요.
+Spring Data Redis 4.1의 `compareAndDelete(key, token)`이 이 스크립트를 대신해 줘요. 다만 Redis 서버가 **새 명령(`DELEX`)을 알아야** 해요. 7.0 서버에서는 `ERR unknown command 'DELEX'`가 났고, 8.12 서버에서는 `true`로 잘 됐어요. 서버 버전을 먼저 확인해요.
 
 일이 길어질 수 있으면 **Redisson**이 편해요.
 
@@ -342,7 +343,7 @@ if (lock.tryLock(300, TimeUnit.MILLISECONDS)) {          // 최대 0.3초 기다
 > ✅ **명령 하나하나**가 안전할 뿐이에요. `get` 해서 판단하고 `set` 하는 사이에는 다른 명령이 끼어들어요. `increment`, `setIfAbsent`처럼 한 명령으로 끝내거나 Lua 스크립트로 묶어요.
 
 > [!failure] ❌ 오해 2: "`@Cacheable(sync = true)`면 스탬피드가 막힌다"
-> ✅ 메모리 캐시에서는 맞지만, Redis 캐시는 기본 설정이면 **20명 모두 DB로** 갔어요. `enableLocking`을 켜야 해요. 직접 재 보기 전에는 저도 믿기 어려운 결과였어요.
+> ✅ 메모리 캐시에서는 맞지만, Redis 캐시는 기본 설정이면 **20명 모두 DB로** 갔어요. `enableLocking`을 켜야 해요.
 
 > [!failure] ❌ 오해 3: "Redis 트랜잭션 안에서 읽은 값으로 판단하면 된다"
 > ✅ `multi()` 뒤의 명령은 **줄만 서고** 실행은 `exec()` 때 돼요. 안에서 `get`을 하면 `null`이에요(실행 확인). 되돌리기(롤백)도 없어요.
@@ -541,8 +542,8 @@ if (redis.opsForValue().get("lock:coupon") == null) {
 ## 📚 참고 자료
 
 - 소스 대조: `spring-data-redis` 4.2.1 — `cache/DefaultRedisCacheWriter`, `cache/RedisCache`, `cache/BatchStrategies`, `core/RedisTemplate`, `annotation/RedisListener`, `serializer/GenericJacksonJsonRedisSerializer` · Spring Data 2025.1·2026.0·2026.1 릴리스 노트
-- 실행 확인: `Ch111`(자료구조, 직렬화, 리포지토리, Pub/Sub, 스트림, 락, 파이프라인), `Ch111b`(캐시 매니저, Jedis, Redisson), `Ch111c`(Redis가 없을 때), `Ch111d`(멈춘 서버와 대기 시간), `Ch111e`(캐시 쓰기 방식 비교) — Redis 7.0.15
-- 실행하지 않은 것: Valkey 서버, 클러스터와 센티널, 만료 이벤트 정리(`enableKeyspaceEvents`), `RedisJsonTemplate`, 5.4의 `SCAN` 방식과 `transactionAware()`, 새 서버에서의 `compareAndDelete`
+- 실행 확인: `Ch111`(자료구조, 직렬화, 리포지토리, Pub/Sub, 스트림, 락, 파이프라인), `Ch111b`(캐시 매니저, Jedis, Redisson), `Ch111c`(Redis가 없을 때), `Ch111d`(멈춘 서버와 대기 시간), `Ch111e`(캐시 쓰기 방식 비교), `Ch111f`(5.4의 설정 전체와 만료 이벤트 정리) — Redis 7.0.15. `compareAndDelete`는 Redis 8.12.2에서도 실행
+- 실행하지 않은 것: Valkey 서버, 클러스터와 센티널, `RedisJsonTemplate`, `transactionAware()`
 
 ---
 
