@@ -82,11 +82,11 @@ a.add(a.path_arrow(f"M {FX + FW + 6} {fy(1) + 25} C {FX + FW + 26} {fy(1) + 30},
 # ⑧ 스택 오버플로
 thin = ""
 for k in range(14):
-    y = 380 - 6 - k * 17
-    if y < LIMIT_Y + 4:
+    y = 374 - k * 19
+    if y < LIMIT_Y + 18:
         break
-    thin += a.rect(FX, y, FW, 14, C["red"][1] if k > 10 else "#FFFFFF", C["red"][0] if k > 10 else C["blue"][0], rx=3, sw=1)
-    thin += a.text(FX + 10, y + 11, "dive()", size=10, mono=True, color=SUB)
+    thin += a.rect(FX, y, FW, 16, C["red"][1] if k > 8 else "#FFFFFF", C["red"][0] if k > 8 else C["blue"][0], rx=3, sw=1)
+    thin += a.text(FX + 10, y + 12.2, "dive()", size=12, mono=True, color=SUB)
 a.add(a.rect(FX, 392, FW, 38, "#FFFFFF", C["blue"][0], rx=6, sw=1.2) + a.text(FX + 14, 416, "main", size=13, mono=True, weight="700"), show=[8])
 a.add(thin, show=[8])
 a.add(a.box(FX + 40, 200, 280, 40, "red", "java.lang.StackOverflowError", size=13, bold=True), show=[8])

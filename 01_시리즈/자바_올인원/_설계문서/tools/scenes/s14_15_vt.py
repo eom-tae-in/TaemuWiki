@@ -42,7 +42,7 @@ def vt(x, y, name, color, show, w=56, pos=None):
 
 def carrier(x, y, name, show, w=150):
     line, fill = C["gray"]
-    a.add(a.rect(x, y, w, 70, "#FFFFFF", line, rx=10, sw=1.8) + a.text(x + w / 2, y + 62, name, size=10.5, anchor="middle", color=MUTED, mono=True), show=show)
+    a.add(a.rect(x - 14, y, w + 28, 70, "#FFFFFF", line, rx=10, sw=1.8) + a.text(x + w / 2, y + 62, name, size=12, anchor="middle", color=MUTED, mono=True), show=show)
 
 
 a.add(a.panel(24, 104, 752, 290), show=ALL)

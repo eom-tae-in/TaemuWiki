@@ -120,7 +120,7 @@ a.add(a.text(48, 345, "int t = 100", size=13, mono=True, color=SUB), show=[3])
 # ⑥ 화살표: inc가 두 칸을 올림
 a.add(a.badge(400, 420, "a.count +1 (객체 ①만)", "yellow") + a.badge(620, 420, "total +1 (공유)", "yellow"), show=[6])
 # ⑦ static 메서드
-a.add(a.badge(470, 420, "report(): this 없음 → count는 못 봄, total만", "purple"), show=[7])
+a.add(a.badge(444, 420, "report(): this 없음 → count는 못 봄, total만", "purple"), show=[7])
 a.add(a.path_arrow("M 294 210 C 330 210, 330 205, 356 200", "purple", sw=1.9), show=[7])
 
 out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("04-05_static-vs-instance.svg")

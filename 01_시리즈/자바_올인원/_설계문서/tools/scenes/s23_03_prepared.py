@@ -53,12 +53,12 @@ def sql_line(parts, show, y=190, label="만들어진 SQL"):
     x = 50
     for s, col, strike in parts:
         lead = len(s) - len(s.lstrip(" "))
-        x += lead * 6.62                                   # 글자 요소 맨 앞의 공백은 그려지지 않아서 자리만 옮겨요
+        x += lead * 7.22                                   # 글자 요소 맨 앞의 공백은 그려지지 않아서 자리만 옮겨요
         s = s.lstrip(" ")
-        w = sum(11.0 if ord(ch) >= 0x1100 else 6.62 for ch in s)
+        w = sum(12.0 if ord(ch) >= 0x1100 else 7.22 for ch in s)
         if col:
             out += a.rect(x - 1, y - 9, w + 2, 20, C[col][1], None, rx=3)
-        out += mono(x, y + 5, s, size=11, color=C[col][0] if col else TEXT, weight="700" if col else None)
+        out += mono(x, y + 5, s, size=12, color=C[col][0] if col else TEXT, weight="700" if col else None)
         if strike:
             out += f'<line x1="{x}" y1="{y + 1}" x2="{x + w}" y2="{y + 1}" stroke="{C["gray"][0]}" stroke-width="1.4"/>'
         x += w

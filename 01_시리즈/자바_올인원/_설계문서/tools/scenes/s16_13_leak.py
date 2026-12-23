@@ -54,7 +54,7 @@ a.add(a.rect(52, 160, 126, 54, "#FFFFFF", C["blue"][0], rx=6, sw=1.4) + mono(115
 a.add(a.arrow(150, 198, 248, 198, "blue", sw=1.8), show=[1])
 a.add(a.rect(250, 172, 140, 48, C["orange"][1], C["orange"][0], rx=6, sw=1.6) + a.text(320, 194, "byte[100 KiB]", size=11, anchor="middle", weight="700", color=C["orange"][0])
       + a.text(320, 211, "요청 처리 중 씀", size=10, anchor="middle", color=SUB), show=[1])
-a.add(a.rect(52, 250, 126, 40, "#FFFFFF", C["gray"][0], rx=6, sw=1.2, dash="5 3") + a.text(115, 275, "요청 끝 → 프레임 사라짐", size=10.2, anchor="middle", color=MUTED), show=[1])
+a.add(a.rect(52, 250, 126, 40, "#FFFFFF", C["gray"][0], rx=6, sw=1.2, dash="5 3") + a.text(115, 267, "요청 끝 →", size=12, anchor="middle", color=MUTED) + a.text(115, 282, "프레임 사라짐", size=12, anchor="middle", color=MUTED), show=[1])
 a.add(a.rect(250, 250, 140, 48, "#FFFFFF", C["red"][0], rx=6, sw=1.4, dash="5 3") + a.text(320, 272, "닿을 수 없음", size=11, anchor="middle", weight="700", color=C["red"][0])
       + a.text(320, 289, "→ 다음 GC가 치움", size=10, anchor="middle", color=C["red"][0]), show=[1])
 a.add(a.text(220, 344, "지역 변수가 사라지면 그 객체로 가는 길도 사라져요 — 일부러 null을 넣을 필요가 없어요(04-02)", size=11, color=SUB), show=[1])
@@ -124,7 +124,7 @@ for m in (0, 32, 64, 96, 128):
     g += f'<line x1="{GX0}" y1="{gy(m):.1f}" x2="{GX0 + GW}" y2="{gy(m):.1f}" stroke="#ECE9E2" stroke-width="1"/>' + a.text(GX0 - 8, gy(m) + 4, f"{m}", size=10, anchor="end", color=MUTED)
 for r in (0, 50_000, 100_000, 150_000, 200_000):
     g += a.text(gx(r), GY0 + GH + 16, f"{r // 1000}k", size=10, anchor="middle", color=MUTED)
-g += a.text(GX0 - 8, GY0 - 8, "MiB", size=10, anchor="end", color=MUTED) + a.text(GX0 + GW, GY0 + GH + 32, "요청 수", size=10, anchor="end", color=MUTED)
+g += a.text(GX0 - 8, GY0 - 11, "MiB", size=12, anchor="end", color=MUTED) + a.text(GX0 + GW, GY0 + GH + 32, "요청 수", size=10, anchor="end", color=MUTED)
 g += f'<line x1="{GX0}" y1="{gy(128):.1f}" x2="{GX0 + GW}" y2="{gy(128):.1f}" stroke="{C["red"][0]}" stroke-width="1.4" stroke-dasharray="5 3"/>'
 g += a.text(GX0 + GW - 4, gy(128) + 14, "-Xmx128m", size=10, anchor="end", color=C["red"][0], weight="700")
 a.add(g, show=[5])
@@ -152,7 +152,7 @@ a.add(a.text(gx(150_000), gy(14), "누수 없음: 바닥 1~6 MiB", size=10.6, an
 a.add(a.rect(672, 132, 92, 210, "#FFFFFF", "#D6D2C8", rx=6, sw=1) + a.text(718, 152, "GC 시간 비율", size=10.2, anchor="middle", weight="700", color=SUB)
       + "".join(a.text(718, 176 + k * 26, s, size=10.4, anchor="middle", color=c, weight=w) for k, (s, c, w) in enumerate(
           [("2만: 20.0%", SUB, None), ("4만: 25.0%", SUB, None), ("6만: 25.3%", SUB, None), ("8만: 30.0%", SUB, None), ("10만: 29.7%", SUB, None), ("12만: 47.1%", C["red"][0], "700")]))
-      + a.text(718, 334, "누수 없음 12~15%", size=9.8, anchor="middle", color=C["green"][0]), show=[5])
+      + a.text(718, 322, "누수 없는 쪽", size=12, anchor="middle", color=C["green"][0]) + a.text(718, 337, "12~15%", size=12, anchor="middle", color=C["green"][0]), show=[5])
 strip("진단의 핵심: '최고점'이 아니라 GC 직후의 '바닥'이 올라가나?", [5])
 note(["힙 사용량은 할당으로 오르고 GC로 떨어지는 톱니 모양이에요. 톱니의 높이는 상관없고, 바닥이 문제예요.",
       "실측(요청마다 1 KiB 누수, -Xmx128m): 바닥 26 → 46 → 66 → 81 → 101 → 122 MiB, 2만 요청마다 약 20 MiB.",

@@ -45,7 +45,7 @@ a.static(a.box(560, y, 90, 40, "gray", "CPU", mono=False, bold=True))
 arrow_lr(150, 198, y + 20)
 arrow_lr(310, 358, y + 20)
 arrow_lr(510, 558, y + 20, "green")
-a.add(a.badge(664, y + 8, "빠름", color="green", size=11.5), show=[1, 6])
+a.add(a.badge(664, y + 8, "빠름", color="green", size=12), show=[1, 6])
 a.add(a.text(40, y + 62, "실행 전에 한 번 번역해 두고, 실행할 때는 CPU가 기계어를 바로 실행해요 · 대신 CPU·OS마다 따로 빌드해요",
              size=11.5, color=SUB), show=[1, 6])
 
@@ -62,7 +62,7 @@ for k, line in enumerate(["1줄 읽기 → 해석 → 실행", "2줄 읽기 → 
 for k, line in enumerate(["1줄 읽기 → 해석 → 실행", "반복할 때마다 또 해석"]):
     pass
 a.add(a.text(214, y + 32, "한 줄 읽기 → 해석 → 실행 → 다음 줄 …", size=12, color=TEXT), show=[1, 3, 4, 5, 6])
-a.add(a.badge(664, y + 8, "느림", color="red", size=11.5), show=[2, 6])
+a.add(a.badge(664, y + 8, "느림", color="red", size=12), show=[2, 6])
 a.add(a.text(40, y + 62, "바로 실행되지만, 같은 줄도 반복할 때마다 다시 해석해요", size=11.5, color=SUB), show=[2, 6])
 
 # ── 3행: 자바 ─────────────────────────────────────────────────
@@ -92,10 +92,10 @@ a.add(a.text(40, y + 96, "어느 CPU에서나 같은 .class예요", size=11.5, c
 a.add(a.text(JX + 14, y + 62, "work() 호출 횟수: 1 … 2 … 5 …", size=11.5, color=TEXT, weight="700"), show=[4])
 a.add(a.text(JX + 14, y + 62, "work() 호출 횟수: 수십~수백 번 → \"뜨거운\" 메서드!", size=11.5, color=C["red"][0], weight="700"), show=[5])
 # 장면 ⑤: 기계어로 바뀜
-a.add(a.badge(JX + 150, y - 22, "work() → 기계어 ✓", color="green", size=10.5), show=[5, 6])
+a.add(a.badge(JX + 150, y - 22, "work() → 기계어 ✓", color="green", size=12), show=[5, 6])
 a.add(a.text(40, y + 78, "work() 한 번: 처음 약 240µs", size=11.5, color=SUB), show=[5])
 a.add(a.text(40, y + 96, "→ 수백 번 뒤 약 10µs (20배 이상)", size=11.5, color=C["green"][0], weight="700"), show=[5])
-a.add(a.badge(668, y - 30, "시작 빠름 + 나중엔 빠름", color="green", size=10.5), show=[6])
+a.add(a.badge(606, y + 82, "시작 빠름 + 나중엔 빠름", color="green", size=12), show=[6])
 a.add(a.text(40, y + 78, "대가: JVM이 필요하고, 워밍업 전에는 느려요", size=11.5, color=SUB), show=[6])
 
 out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("01-07_compiler-interpreter-vm.svg")

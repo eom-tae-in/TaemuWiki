@@ -89,10 +89,10 @@ a.add(a.rect(RX + 16, RY + 128, 150, 44, "#FFFFFF", C["purple"][0], rx=7, sw=1.4
       a.text(RX + 26, RY + 163, "처음 실행 때 1번", size=10.5, color=SUB) +
       a.arrow(RX + 168, RY + 150, RX + 196, RY + 150, "purple", sw=1.6) +
       a.rect(RX + 198, RY + 128, 158, 44, "#FFFFFF", C["green"][0], rx=7, sw=1.4) +
-      a.text(RX + 208, RY + 146, "이 모양 전용 코드", size=11, weight="700") +
-      a.text(RX + 208, RY + 163, "(int, String) → 호출 지점에 연결", size=10, color=SUB),
+      a.text(RX + 208, RY + 146, "(int, String) 전용 코드", size=12, weight="700") +
+      a.text(RX + 208, RY + 163, "호출 지점에 연결해 둠", size=12, color=SUB),
       show=[7, 8])
-a.add(a.badge(RX + 290, RY + 120, "한 번만", "yellow", size=10.5), show=[7])
+a.add(a.badge(RX + 306, RY + 107, "한 번만", "yellow", size=12), show=[7])
 
 # 매번 실행
 STEPS = ["① 길이 = 3 + 1 + 7 + 14 = 25, 모두 라틴-1",

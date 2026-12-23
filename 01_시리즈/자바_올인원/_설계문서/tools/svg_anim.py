@@ -145,7 +145,8 @@ class Anim:
     def badge(x, y, s, color="yellow", size=12):
         """작은 알약 모양 라벨"""
         line, fill = C[color]
-        w = max(26, len(s) * size * 0.62 + 14)
+        # 한글·이모지는 글자 폭이 거의 size, 영문·숫자·기호는 그 0.6배쯤
+        w = max(26, sum(size * (0.94 if ord(ch) >= 0x1100 and not 0x2000 <= ord(ch) < 0x2E80 else 0.6) for ch in s) + 14)
         return (f'<rect x="{x}" y="{y}" width="{w:.1f}" height="{size + 10}" rx="{(size + 10) / 2}" '
                 f'fill="{fill}" stroke="{line}" stroke-width="1.2"/>'
                 f'<text x="{x + w / 2:.1f}" y="{y + size + 3.5}" font-size="{size}" fill="{TEXT}" '

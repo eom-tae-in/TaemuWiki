@@ -247,7 +247,7 @@ Charset 수 173 · System.LoggerFinder sun.util.logging.internal.LoggingProvider
 **핵심 정리** — `javac`·파일 시스템·어노테이션 프로세서·JDBC·로깅 백엔드까지 자바의 "끼워 넣기"는 대부분 `ServiceLoader`예요(실측 `ToolProvider` 9개, `FileSystemProvider` 3개).
 
 > [!example]- 🔮 예측해 보기: MySQL과 PostgreSQL 드라이버를 둘 다 쓰는 배치 프로그램을 실행 가능한 "fat JAR"(의존성을 모두 한 JAR에 합친 것)로 만들어 배포했어요. IDE에선 둘 다 잘 붙었는데, fat JAR로 돌리자 PostgreSQL 쪽만 `No suitable driver found for jdbc:postgresql://…`가 났어요. 왜일까요? (클릭해서 정답 확인)
-> **정답**: 두 드라이버 JAR 모두 `META-INF/services/java.sql.Driver`라는 **같은 경로의 파일**을 갖고 있어요. 여러 JAR을 한 JAR로 합치면서 이 파일이 하나만 남고(나중 것이 앞의 것을 덮어씀) MySQL 드라이버 이름만 적힌 파일이 남은 거예요. `ServiceLoader`는 PostgreSQL 드라이버를 찾지 못했고(2절: 파일에 적힌 이름만 찾음), `DriverManager`에 등록되지 않았어요(7절). IDE에선 JAR이 따로따로라 파일이 두 개 다 보였어요. 해결은 합칠 때 서비스 파일을 **합치도록** 설정하는 거예요. Maven Shade 플러그인은 `ServicesResourceTransformer`, Gradle Shadow 플러그인은 `mergeServiceFiles()`. 또는 스프링 부트처럼 JAR을 안에 그대로 넣는 방식(중첩 JAR)을 써요.
+> **정답**: 두 드라이버 JAR 모두 `META-INF/services/java.sql.Driver`라는 **같은 경로의 파일**을 갖고 있어요. 여러 JAR을 한 JAR로 합치면서 이 파일이 하나만 남고, MySQL 드라이버 이름만 적힌 파일이 남은 거예요(어느 것이 남는지는 도구와 순서에 따라 달라요). `ServiceLoader`는 PostgreSQL 드라이버를 찾지 못했고(2절: 파일에 적힌 이름만 찾음), `DriverManager`에 등록되지 않았어요(7절). IDE에선 JAR이 따로따로라 파일이 두 개 다 보였어요. 해결은 합칠 때 서비스 파일을 **합치도록** 설정하는 거예요. Maven Shade 플러그인은 `ServicesResourceTransformer`, Gradle Shadow 플러그인은 `mergeServiceFiles()`. 또는 스프링 부트처럼 JAR을 안에 그대로 넣는 방식(중첩 JAR)을 써요.
 > **흔한 오해**: "의존성에 드라이버가 있으면 자동으로 잡힌다" — 잡히는 근거는 클래스가 아니라 **설정 파일 한 줄**이에요.
 > **더 생각해 보기**: 같은 이유로 SLF4J 백엔드, Jackson 모듈, 어노테이션 프로세서도 fat JAR에서 사라질 수 있어요. 빌드 후 `jar tf app.jar | grep META-INF/services`와 파일 내용을 확인하는 단계를 두세요(20-01).
 
@@ -329,7 +329,7 @@ Charset 수 173 · System.LoggerFinder sun.util.logging.internal.LoggingProvider
 
 ### 🛠️ 직접 해보기
 
-실습 파일: `_examples/19-09/` (`SpiLab.java` — ① 기본, ② `stream()`, ③ 캐시, ④ 로더, ⑤ 플러그인 추가, ⑥ 잘못된 설정, ⑦ JDBC(자식 JVM), ⑧ 모듈(자식 JVM), ⑨ JDK 안의 SPI / `src/` — 서비스·공급자·가짜 드라이버 소스와 설정 파일 / `mods/` — 모듈 실험 / 퀴즈 확인 `quiz/Quiz.java`)
+실습 파일: `_examples/19-09/` (`SpiLab.java` — ① 기본, ② `stream()`, ③ 캐시, ④ 로더, ⑤ 플러그인 추가, ⑥ 잘못된 설정, ⑦ JDBC(자식 JVM), ⑧ 모듈(자식 JVM), ⑨ JDK 안의 SPI / `src/` — 서비스·공급자·가짜 드라이버 소스와 설정 파일 / `mods/` — 모듈 실험 / `shade/` — Maven Shade로 서비스 파일 합치기 / 퀴즈 확인 `quiz/Quiz.java`)
 
 > [!todo] 🛠️ 실습
 > ```bash
@@ -344,6 +344,40 @@ Charset 수 173 · System.LoggerFinder sun.util.logging.internal.LoggingProvider
 > 1. `mods/greet.ko`의 `provider()` 반환 타입을 `HelloKo`로 바꾸고 `Provider.type()`이 어떻게 달라지는지 보세요.
 > 2. 공급자에 `@Priority(int)` 어노테이션을 만들어 붙이고, `stream()`에서 우선순위가 가장 높은 공급자만 `get()`하는 `best()` 메서드를 만들어 보세요.
 > 3. `ko.jar`과 `en.jar`을 하나로 합치는 스크립트를 짜되, `META-INF/services/api.Greeter`를 **덮어쓰는** 경우와 **합치는** 경우를 만들어 🔮의 fat JAR 사고를 재현해 보세요.
+
+#### 진짜 도구로 확인 — fat JAR과 톰캣
+
+예측해 보기의 사고를 진짜 Maven Shade로 다시 만들었어요. PostgreSQL과 MySQL 드라이버를 함께 묶되, 한 번은 그대로(`plain.jar`), 한 번은 서비스 파일을 합치는 변환기를 넣어서(`merged.jar`) 묶었어요.
+
+```text
+$ cd _examples/19-09/shade && mvn -q package                       (실측, Maven Shade 3.6.2)
+$ java -cp build/plain.jar Drivers
+서비스 파일: [org.postgresql.Driver]
+찾은 드라이버: org.postgresql.Driver
+jdbc:postgresql://127.0.0.1:1/x → Connection to 127.0.0.1:1 refused. …
+jdbc:mysql://127.0.0.1:1/x → No suitable driver found for jdbc:mysql://127.0.0.1:1/x
+$ java -cp build/merged.jar Drivers
+서비스 파일: [org.postgresql.Driver, com.mysql.cj.jdbc.Driver]
+찾은 드라이버: org.postgresql.Driver, com.mysql.cj.jdbc.Driver
+jdbc:postgresql://127.0.0.1:1/x → Connection to 127.0.0.1:1 refused. …
+jdbc:mysql://127.0.0.1:1/x → Communications link failure
+```
+
+- 두 JAR의 크기는 16바이트만 달라요. 드라이버 **클래스는 양쪽에 다 있고**, 서비스 파일의 한 줄만 달랐어요.
+- Shade는 **먼저 나온** 파일을 남겨서 이번에는 MySQL 쪽이 사라졌어요. 예측해 보기와 반대죠. 어느 쪽이 사라질지 외우지 말고, 합치는 설정을 넣으세요.
+- `Connection refused`와 `Communications link failure`는 여기서 **성공 신호**예요. 드라이버를 찾아 접속까지 시도했다는 뜻이거든요(1번 포트에는 아무도 없어요).
+
+톰캣도 직접 띄워서, 웹앱의 `WEB-INF/lib`에 든 드라이버가 등록된 채로 웹앱만 멈춰 봤어요.
+
+```text
+$ mvn -q dependency:copy-dependencies -DincludeGroupIds=org.apache.tomcat.embed,org.apache.tomcat -DoutputDirectory=build/tomcat
+$ java -cp "build/classes:build/tomcat/*" TomcatLeak ~/.m2/repository/org/postgresql/postgresql/42.7.15/postgresql-42.7.15.jar
+웹앱 시작: 드라이버를 올린 로더 ParallelWebappClassLoader                              (실측, Tomcat 11.0.30)
+WARNING: The web application [shop] registered the JDBC driver [org.postgresql.Driver] but failed to unregister it when the web application was stopped. To prevent a memory leak, the JDBC Driver has been forcibly unregistered.
+멈춘 뒤 DriverManager에 남은 드라이버: []
+```
+
+톰캣이 대신 치워 줘서 `DriverManager`에는 남지 않았어요. 하지만 톰캣이 모르는 곳(직접 만든 스레드, 정적 캐시)이 붙잡은 것은 치워 주지 못하니, 이 경고를 보면 등록과 해제의 짝을 맞추는 게 정답이에요.
 
 ### 🔬 내부 동작
 
@@ -391,7 +425,7 @@ Charset 수 173 · System.LoggerFinder sun.util.logging.internal.LoggingProvider
 - **확장 지점은 `ServiceLoader` + 인터페이스로 열어 두세요.** 라이브러리가 "로깅 백엔드·직렬화 형식·저장소"처럼 사용자가 갈아 끼울 부분을 가지면, 스프링 같은 큰 프레임워크 없이도 표준 방법으로 열 수 있어요. 단 공급자를 고르는 규칙(우선순위·이름·설정)을 문서로 정해 두세요. 클래스 경로 순서에 기대면 환경마다 다른 구현이 잡혀요.
 - **`ServiceLoader`는 한 번 만들어 목록으로 들고 계세요.** 요청마다 `load()`하면 매번 리소스 스캔과 객체 생성이 일어나요. 반대로 플러그인을 다시 읽어야 하면 `reload()`나 새 로더를 명시적으로 쓰세요.
 - **fat JAR·셰이딩 빌드엔 서비스 파일 병합을 꼭 넣으세요**(🔮). 빌드 파이프라인에 "합친 JAR의 `META-INF/services` 내용 검사"를 두면 배포 후 사고를 막아요.
-- **웹앱·플러그인에서 JDBC 드라이버를 직접 등록했다면 내릴 때 해제하세요.** `DriverManager`는 `java.sql`(플랫폼 로더) 쪽에 있어서, 웹앱 로더가 올린 드라이버를 붙잡으면 웹앱 로더 전체가 안 내려가요(15-10). 톰캣이 재배포 때 "registered the JDBC driver … but failed to unregister it"라고 경고하는 이유예요. 드라이버는 서버의 공용 라이브러리 폴더에 두거나, 종료 훅에서 `DriverManager.deregisterDriver`를 부르세요.
+- **웹앱·플러그인에서 JDBC 드라이버를 직접 등록했다면 내릴 때 해제하세요.** `DriverManager`는 `java.sql`(플랫폼 로더) 쪽에 있어서, 웹앱 로더가 올린 드라이버를 붙잡으면 웹앱 로더 전체가 안 내려가요(15-10). 톰캣이 재배포 때 "registered the JDBC driver … but failed to unregister it"라고 경고하고 강제로 해제하는 이유예요(실측, 🔎 더 깊이). 드라이버는 서버의 공용 라이브러리 폴더에 두거나, 종료 훅에서 `DriverManager.deregisterDriver`를 부르세요.
 
 > [!danger] 🔥 실무 사고 — 운영에서만 로그가 사라졌어요
 > **증상**: 새 배포 후 운영 서버의 애플리케이션 로그가 한 줄도 안 남았어요. 표준 오류에 `SLF4J(W): No SLF4J providers were found.`와 "Defaulting to no-operation (NOP) logger implementation"이 한 번 찍혔을 뿐, 예외도 없었어요. 개발 PC에선 로그가 잘 나왔어요.
@@ -409,4 +443,5 @@ Charset 수 173 · System.LoggerFinder sun.util.logging.internal.LoggingProvider
 
 - 실행 확인(JDK 25.0.4.1, 리눅스 6.18 x86_64): `SpiLab.java`(준비 단계의 `ToolProvider` `javac`, ① 경로 순서별 생성·출력, ② `stream()`·`type()`·어노테이션, ③ 캐시·`reload`·새 로더, ④ TCCL 0개/2개·`loadInstalled` 0개, ⑤ `fr` 추가, ⑥ 오류 문구 세 가지와 이후 성공, ⑦ 자식 JVM의 `FakeDriver` 초기화 순서·`No suitable driver` 두 경우·`drivers()`, ⑧ 모듈 공급자·`provider()`·`type()`·`exports` 여부·서비스 바인딩·`uses` 없음 오류 문구, ⑨ `ToolProvider`·`FileSystemProvider` 목록), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint` 동일)
 - `java.util.ServiceLoader` API 문서(JDK 25: 설정 파일 형식, 중복 무시, 모듈 공급자와 `provider()`, `Provider.type()`, 스레드 안전성), `java.sql.DriverManager` API 문서, JDBC 4.0(JSR 221), JEP 261
-- SLF4J 2.x의 공급자 탐색 방식과 메시지, Maven Shade `ServicesResourceTransformer`·Gradle Shadow `mergeServiceFiles()`, 톰캣의 JDBC 드라이버 해제 경고는 각 프로젝트 문서에 따름(이 환경에서 실행하지 않음)
+- 실행 확인(2026-12-23, JDK 25.0.5.1, Maven Shade 3.6.2, Tomcat 11.0.30, pgjdbc 42.7.15, Connector/J 26.10.0): `shade/`의 `Drivers.java`(변환기 없이/넣고 묶은 두 JAR), `TomcatLeak.java`(웹앱을 멈출 때의 경고)
+- SLF4J 2.x의 공급자 탐색과 메시지는 21-01에서 실행해 확인. Gradle Shadow의 `mergeServiceFiles()`는 Shadow 플러그인 문서

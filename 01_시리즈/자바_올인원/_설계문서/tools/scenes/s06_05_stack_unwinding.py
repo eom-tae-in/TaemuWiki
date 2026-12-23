@@ -68,7 +68,7 @@ EXC = (a.rect(414, 126, 352, 64, "#FFFFFF", C["orange"][0], rx=8, sw=1.6) +
        a.text(426, 166, "stackTrace: checkQty ← reserve", size=11.5, mono=True, color=SUB) +
        a.text(426, 182, "            ← placeOrder ← main", size=11.5, mono=True, color=SUB))
 a.add(EXC, show=[2, 3, 4, 5, 6, 7, 8])
-a.add(a.badge(660, 102, "방금 생성", "yellow", size=11), show=[2])
+a.add(a.badge(660, 102, "방금 생성", "yellow", size=12), show=[2])
 a.add(a.text(764, 116, "e가 가리킴", size=11, color=C["green"][0], weight="700", anchor="end"), show=[6, 7])
 
 # ── 스택 패널 ───────────────────────────────────────────────────────

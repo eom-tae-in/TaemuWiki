@@ -87,7 +87,7 @@ a.add(a.rect(HX, 148, HW, 320, C["orange"][1], C["orange"][0], rx=9, sw=1.4) +
 a.add(a.text(HX + 12, 196, "최대 64MB(-Xmx64m)를 예약만 해 둬요", size=11, color=MUTED), show=[2, 3])
 a.add(a.text(HX + 12, 216, "(01-09: 예약 ≠ 실제 RAM)", size=11, color=MUTED), show=[2])
 a.add(a.box(HX + 16, 212, 120, 26, "orange", "Class 객체: Life", size=11), show=[3, 4, 5, 6, 7, 8])
-a.add(a.text(HX + 142, 230, "← static calls는 여기(⚙️ HotSpot)", size=10, color=SUB), show=[3])
+a.add(a.text(HX + 142, 223, "← static calls는 여기에", size=12, color=SUB) + a.text(HX + 156, 239, "(⚙️ HotSpot 기준)", size=12, color=SUB), show=[3])
 
 def obj(x, y, label, color="orange"):
     return a.box(x, y, 92, 26, color, label, size=11, bold=True)
