@@ -44,7 +44,9 @@ class CommandLineTest {
     @Test
     fun compilingToDirectoryMakesClassFile() {
         assertEquals(0, kotlinc(program("hello.kt"), "-d", "out").exitCode)
-        assertTrue(work.resolve("out/HelloKt.class").exists())
+        val classFile = work.resolve("out/HelloKt.class")
+        assertTrue(classFile.exists())
+        assertEquals(52, classFile.readBytes()[7].toInt())     // -jvm-target 기본값 1.8
         assertEquals("안녕, 코틀린!", java("-cp", "out", "HelloKt").output)
     }
 
@@ -53,7 +55,7 @@ class CommandLineTest {
         kotlinc(program("names.kt"), "-d", "names.jar")
         val failed = java("-jar", "names.jar")
         assertNotEquals(0, failed.exitCode)
-        assertContains(failed.output, "java.lang.NoClassDefFoundError: kotlin/")
+        assertContains(failed.output, "java.lang.NoClassDefFoundError: kotlin/jvm/internal/Intrinsics")
 
         val withLibrary = java("-cp", "names.jar${File.pathSeparator}$stdlib", "NamesKt", "준호", "민지")
         assertEquals("안녕, 민지!\n안녕, 준호!", withLibrary.output)
@@ -72,6 +74,16 @@ class CommandLineTest {
     fun helloDoesNotTouchStandardLibrary() {
         kotlinc(program("hello.kt"), "-d", "hello.jar")
         assertEquals("안녕, 코틀린!", java("-jar", "hello.jar").output)
+    }
+
+    @Test
+    fun filesOfOneProgramAreCompiledTogether() {
+        val alone = kotlinc(program("shop/App.kt"), "-d", "alone")
+        assertNotEquals(0, alone.exitCode)
+        assertContains(alone.output, "unresolved reference 'priceText'")
+
+        kotlinc(program("shop"), "-d", "shop")
+        assertEquals("4500원", java("-cp", "shop${File.pathSeparator}$stdlib", "shop.AppKt").output)
     }
 
     @Test
