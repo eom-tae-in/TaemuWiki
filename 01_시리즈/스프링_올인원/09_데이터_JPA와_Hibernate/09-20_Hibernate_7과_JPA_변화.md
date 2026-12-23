@@ -97,7 +97,7 @@ Boot 4 안에서도 4.0과 4.1 사이에 Hibernate가 7.2에서 7.4로 올라가
 | 값 타입 | 기본 생성자가 있는 클래스 | **레코드**를 `@Embeddable`로 |
 | 결과 합치기 | 쿼리 두 번 또는 네이티브 | **`union` · `intersect` · `except`** |
 | null을 뒤로 정렬 | `case when` | **`nulls last`** |
-| 문자열 자르기·바꾸기·형 변환 | `function(…)` | **`left` · `right` · `replace` · `cast` · `||`** |
+| 문자열 자르기·바꾸기·형 변환 | `function(…)` | **`left` · `right` · `replace` · `cast`**, 문자열 잇기 연산자 |
 | 트랜잭션 안에서 짧은 작업 | 열고 시작하고 커밋하고 닫기 | **`emf.runInTransaction(em -> …)`** |
 | 테스트에서 테이블 비우기 | 직접 `truncate` | **`emf.getSchemaManager().truncate()`** |
 | 캐시·락·타임아웃 지정 | 힌트 문자열 맵 | **`find(…, LockModeType, Timeout)`** 옵션 |
@@ -289,9 +289,9 @@ class PointImportService {
 > **해결**: 오류가 가리키는 자리를 고쳐요. 그동안 **적용되지 않던** 설정이라, 고친 뒤 컬럼 제약이 실제로 달라지지 않는지 스키마도 확인해요.
 
 > [!warning] ⚠️ 함정 3: 식별 관계의 cascade
-> **증상**: `@MapsId`로 묶인 상세 엔티티를 저장하니 부모가 저장되지 않았다는 오류가 나요.
-> **원인**: 예전에는 `@Id`나 `@MapsId`가 붙은 연관에 `PERSIST`가 **자동으로** 전이됐어요. 7부터는 아니에요.
-> **해결**: 부모를 먼저 `persist`하거나 `cascade = PERSIST`를 명시해요.
+> **증상**: 부모와 ID를 함께 쓰는 엔티티(`@Id @OneToOne`)를 저장하니 오류가 나요.
+> **원인**: 예전에는 식별 관계에 `PERSIST`가 **자동으로** 전이됐는데, 7.0 마이그레이션 안내는 더는 그렇지 않다고 해요. 7.4.18에서 저장하지 않은 부모로 해 보니 `@Id`를 직접 붙인 연관은 `NullPointerException`으로 실패했고, `@MapsId`는 여전히 부모까지 저장됐어요(실행 확인).
+> **해결**: 버전에 따라 달라지는 동작에 기대지 말고, 부모를 먼저 `persist`하거나 `cascade = PERSIST`를 **명시**해요.
 
 > [!warning] ⚠️ 함정 4: 스키마 검사(`validate`) 실패
 > **증상**: 엔티티는 그대로인데 `ddl-auto=validate`에서 타입이 다르다고 해요.
@@ -306,7 +306,7 @@ class PointImportService {
 - [ ] 준영속 엔티티를 받아 `refresh`·`lock`·`persist`하는 코드 찾기
 - [ ] 네이티브 쿼리마다 **실제 DB로** 도는 테스트 하나씩 ([[11-08_Testcontainers|11-08 Testcontainers]])
 - [ ] 주요 화면의 SQL 로그를 올리기 전후로 비교하기 (쿼리 수와 모양)
-- [ ] 스키마는 `validate`로만 확인하고 변경은 마이그레이션 도구로 ([[08-15_MyBatis|08-15]])
+- [ ] 스키마는 `validate`로만 확인하고 변경은 마이그레이션 도구로 ([[08-14_DB_마이그레이션|08-14]])
 - [ ] 함께 쓰는 라이브러리(Querydsl, 하이버네이트 확장)가 Hibernate 7을 지원하는지 확인 ([[09-19_Querydsl과_동적_쿼리|09-19]])
 
 **JPA 4.0을 위해 지금 할 일**
@@ -444,7 +444,7 @@ public Long create(Long menuId) {                      // @Transactional 없음
 - [Jakarta Persistence 4.0 Milestone 1 — In Relation To](https://in.relation.to/2026/01/20/JPA-4-M1/)
 - [Spring Framework 7.1 Release Notes](https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-7.1-Release-Notes)
 - 소스 대조: `spring-orm` 7.1.1 — `jpa/AbstractEntityManagerFactoryBean`, `jpa/vendor/HibernateJpaDialect`, `jpa/vendor/HibernateJpaVendorAdapter` · 4.1의 버전은 각 `spring-boot-dependencies` pom에서 확인
-- 실행 확인: `Ch20`(Boot 4.2.1 · Hibernate 7.4.18 — 5.1~5.3 전부), `Ch20h`(같은 Boot에 Hibernate 8.0.0.CR3 · JPA 4.0.0-M8 — 5.4). 함정 2~4와 JPA 4.0의 LAZY 기본값 설정은 마이그레이션 안내와 공식 글을 정리한 것으로 직접 실행하지 않았어요. JPA 4.0은 아직 정식이 아니라 바뀔 수 있어요
+- 실행 확인: `Ch20`(Boot 4.2.1 · Hibernate 7.4.18 — 5.1~5.3 전부), `Ch20h`(같은 Boot에 Hibernate 8.0.0.CR3 · JPA 4.0.0-M8 — 5.4), `Ch20b`·`Ch20c`(연습문제 2, 함정 3). 함정 2·4와 JPA 4.0의 LAZY 기본값 설정은 마이그레이션 안내와 공식 글을 정리한 것으로 직접 실행하지 않았어요. JPA 4.0은 아직 정식이 아니라 바뀔 수 있어요
 
 ---
 
