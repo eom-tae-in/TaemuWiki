@@ -6,14 +6,14 @@ track: "부트"
 type: chapter
 level: 심화
 status: 완료
-animation: 계획
+animation: 완료
 star: true
 verified: 2026-11-12
 versions: "Spring Boot 4.1 · Micrometer Tracing 1.7 · OpenTelemetry Java 1.62"
 tags: [spring, spring/boot]
 ---
 
-# 16-04. 관측성 2: Observation과 분산 추적
+# 16-04. 관측성 2: Observation과 분산 추적 🎬
 
 > [!abstract] 이 장에서 얻는 것
 > 🎯 **이 장이 답하는 질문**: 요청 하나가 여러 서비스를 거칠 때 전체 경로를 어떻게 추적할까?
@@ -99,8 +99,15 @@ flowchart LR
 
 ### 4.2 Trace · Span · 전파
 
-> [!todo] 🎬 애니메이션 계획 — `16-04-trace-waterfall.svg`
-> 왼쪽에서 요청이 `cafe-order`로 들어오며 루트 span(`http post /orders/{name}`)이 시간축 위에 길게 그려져요. 주문 서비스가 메뉴 서비스를 부를 때 그 아래에 클라이언트 span(`http get`)이 생기고, `traceparent` 헤더가 날아가 메뉴 서비스의 서버 span(`http get /menus/{name}`)이 그 안쪽에 쌓여요. 이어서 `음료 추출` → `원두 갈기`가 계단처럼 붙으며 같은 traceId 아래 **폭포 그래프**가 완성돼요. 아직 제작 전이라 아래 5.1 표로 대신해요.
+![[16-04-trace-waterfall.svg]]
+
+1. **루트 span** — 요청이 `cafe-order`에 들어오며 `http post /orders/{name}`이 시작돼요.
+2. **부르는 쪽 span** — 메뉴 서비스를 부르는 순간 `http get`(CLIENT)이 그 아래에 생겨요.
+3. **서비스 넘기** — `traceparent` 헤더가 추적 번호를 실어 날라, 메뉴 서비스의 서버 span이 안쪽에 쌓여요.
+4. **내 코드의 span** — `음료 추출`과 그 안의 `원두 갈기`가 계단처럼 붙어요.
+5. **폭포 완성** — 부르는 쪽 76ms와 메뉴 서비스 30ms의 차이 46ms는 메뉴 서비스 바깥(연결, 전송, 변환)에서 쓴 시간이에요.
+
+그림의 숫자는 아래 표(5.1에서 수집)의 값이에요.
 
 5.1에서 수집한 span 5개(모두 같은 traceId `2db6d657…`):
 

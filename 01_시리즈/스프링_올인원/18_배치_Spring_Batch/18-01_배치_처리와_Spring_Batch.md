@@ -6,14 +6,14 @@ track: "메시징·배치"
 type: chapter
 level: 입문
 status: 완료
-animation: 계획
+animation: 완료
 star: false
 verified: 2026-11-05
 versions: "Spring Framework 7.0 · Spring Boot 4.1 · Spring Batch 6.0"
 tags: [spring, spring/messaging]
 ---
 
-# 18-01. 배치 처리란: Spring Batch 구조
+# 18-01. 배치 처리란: Spring Batch 구조 🎬
 
 > [!abstract] 이 장에서 얻는 것
 > 🎯 **이 장이 답하는 질문**: 매일 밤 수백만 건을 처리하는 프로그램은 어떻게 만들까?
@@ -104,9 +104,7 @@ public void settle() {
 
 ## 4. 🟢 핵심 개념과 동작 원리
 
-> [!todo] 🎬 애니메이션 제작 예정
-> **장면**: JobOperator가 `dailySettlementJob`을 시작하면 Step(집계 → 리포트)이 차례로 실행되고, 각 Step의 시작 · 완료 · 실패가 JobRepository(메타데이터 테이블)에 한 줄씩 기록되는 장면 · 파일: `assets/18-01-job-step-repository.svg`
-> 제작 전까지는 아래 그림과 단계 설명으로 흐름을 따라가 보세요.
+![[18-01-job-step-repository.svg]]
 
 ```mermaid
 sequenceDiagram
