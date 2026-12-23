@@ -1,0 +1,21 @@
+id: core-property-delegation
+code: V09
+title: 프로퍼티 위임 호출 흐름
+kind: T
+learning_goal: >
+  위임 프로퍼티를 읽고 쓰는 일이 대리 객체의 getValue와 setValue를 부르는 일이라는 것을 따라가고,
+  lazy는 처음 읽을 때 한 번만 계산하고 그 뒤로는 저장한 값을 돌려준다는 것을 설명할 수 있어요.
+misconceptions:
+  - "위임 프로퍼티의 값은 객체 안에 그대로 저장된다"
+  - "by lazy의 람다는 객체를 만들 때 실행된다"
+  - "읽을 때마다 lazy의 람다가 다시 실행된다"
+docs: ["14-07"]
+data: hand
+model: observed
+model_note: >
+  기록의 순서는 실제로 실행해 테스트로 확인한 결과예요(DelegationTest). score$delegate라는 이름은 JVM으로 컴파일한 클래스에서
+  확인했고(DelegationJvmTest), lazy의 대리 객체 안은 이해하기 쉽게 두 칸으로 줄여 그렸어요.
+layers: [language]
+sources: [kotlin-docs:delegated-properties, repo:test#DelegationTest, repo:test#DelegationJvmTest]
+verified_with: { kotlin: "2.4.21", jdk: "21" }
+priority: P3

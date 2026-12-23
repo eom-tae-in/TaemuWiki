@@ -86,7 +86,7 @@ scenes:
     docs:
       - "14-07"
     goal: 접근 시 `getValue` 호출, `lazy`의 최초 계산과 이후 재사용
-    data: trace
+    data: hand
     priority: P3
   - code: V10
     id: core-variance
