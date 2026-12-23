@@ -6,14 +6,14 @@ track: "시큐리티"
 type: chapter
 level: 실무
 status: 완료
-animation: 계획
+animation: 완료
 star: false
 verified: 2026-11-11
 versions: "Spring Security 7.1 · Spring Session 4.1 · Spring Boot 4.1"
 tags: [spring, spring/security]
 ---
 
-# 13-05. Spring Session: 분산 세션
+# 13-05. Spring Session: 분산 세션 🎬
 
 > [!abstract] 이 장에서 얻는 것
 > 🎯 **이 장이 답하는 질문**: 서버가 여러 대일 때 로그인이 풀리지 않게 하려면?
@@ -83,8 +83,7 @@ tags: [spring, spring/security]
 
 ## 4. 🟢 핵심 개념과 동작 원리
 
-> [!todo] 🎬 애니메이션 계획 — `13-05-shared-session.svg`
-> 로드밸런서가 요청을 다른 서버로 보내도, 두 서버가 같은 Redis 세션을 조회해 로그인이 유지되는 장면. 아직 제작 전이라 아래 구조도와 단계 설명으로 대신해요.
+![[13-05-shared-session.svg]]
 
 ```mermaid
 flowchart LR

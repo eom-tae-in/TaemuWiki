@@ -6,14 +6,14 @@ track: "시큐리티"
 type: chapter
 level: 실무
 status: 완료
-animation: 계획
+animation: 완료
 star: true
 verified: 2026-11-05
 versions: "Spring Security 7.1 · Spring Framework 7.0 · Spring Boot 4.1"
 tags: [spring, spring/security]
 ---
 
-# 12-03. Spring Security 전체 구조: DelegatingFilterProxy · FilterChainProxy · SecurityFilterChain
+# 12-03. Spring Security 전체 구조: DelegatingFilterProxy · FilterChainProxy · SecurityFilterChain 🎬
 
 > [!abstract] 이 장에서 얻는 것
 > 🎯 **이 장이 답하는 질문**: 스프링 시큐리티는 요청 흐름의 어디에 끼어들까?
@@ -96,8 +96,7 @@ public SalesReport sales(HttpSession session) {
 
 ## 4. 🟢 핵심 개념과 동작 원리
 
-> [!todo] 🎬 애니메이션 계획 — `12-03-security-request-flow.svg`
-> 요청이 톰캣 필터 → `DelegatingFilterProxy` → `FilterChainProxy` → 매칭된 `SecurityFilterChain`의 보안 필터들 → `DispatcherServlet`으로 이동하는 장면. 아직 제작 전이라 아래 구조도와 단계 설명으로 대신해요.
+![[12-03-security-request-flow.svg]]
 
 ```mermaid
 flowchart LR
