@@ -1,4 +1,4 @@
-// 실습: 스마트 캐스트 (노트 11-04_스마트_캐스트, 안내 실습_11_null_안전성)
+// 실습: null 안전성 (노트 11-01~11-08, 안내 실습_11_null_안전성)
 // 규칙: `!!`와 `as`를 쓰지 않습니다. 스마트 캐스트, `?.`, `?:`, 조기 반환만으로 풀어 보세요.
 package exercise.nullsafety
 
@@ -19,3 +19,16 @@ fun payable(cart: Cart): Int = TODO("3번 문제")
 
 /** 4. 포트 번호 문자열을 정수로. null·공백·숫자가 아님·1..65535 밖이면 null */
 fun parsePort(text: String?): Int? = TODO("4번 문제")
+
+/** 5. 숫자로 읽히는 것만 모은 평균. null, 빈칸, 숫자가 아닌 글자는 뺀다. 남는 것이 없으면 null */
+fun averageScore(texts: List<String?>?): Double? = TODO("5번 문제")
+
+class SignUpForm(val name: String?, val email: String?)
+
+sealed interface SignUpResult {
+    data class Ok(val name: String, val email: String) : SignUpResult
+    data class Missing(val fields: List<String>) : SignUpResult
+}
+
+/** 6. 앞뒤 공백을 지운 이름과 이메일이 모두 있으면 Ok. 비어 있는 칸은 "이름", "이메일" 순서로 Missing에 담는다 */
+fun signUp(form: SignUpForm): SignUpResult = TODO("6번 문제")
