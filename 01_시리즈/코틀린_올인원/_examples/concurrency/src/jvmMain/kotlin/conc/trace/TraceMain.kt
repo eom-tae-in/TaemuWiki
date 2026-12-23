@@ -100,7 +100,7 @@ private fun nextLink(obj: Any): Any? {
     var cls: Class<*>? = obj.javaClass
     while (cls != null) {
         for (name in listOf("delegate", "completion")) {
-            val f = runCatching { cls!!.getDeclaredField(name) }.getOrNull() ?: continue
+            val f = runCatching { cls.getDeclaredField(name) }.getOrNull() ?: continue
             f.isAccessible = true
             return f.get(obj)
         }

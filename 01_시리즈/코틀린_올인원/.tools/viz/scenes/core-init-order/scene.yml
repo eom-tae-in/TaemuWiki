@@ -17,5 +17,5 @@ model_note: >
   아직 채워지지 않은 자리의 값은 JVM 기준이에요. JS에서는 null 대신 undefined로 보여요(ClassesJsTest).
 layers: [language]
 sources: [kotlin-docs:classes, kotlin-docs:inheritance, repo:test#ClassesTest, repo:test#ClassesJvmTest]
-verified_with: { kotlin: "2.4.21", jdk: "21" }
+verified_with: { kotlin: "2.5.0", jdk: "21" }
 priority: P2

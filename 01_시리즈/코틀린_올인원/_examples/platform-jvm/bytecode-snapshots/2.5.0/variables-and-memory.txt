@@ -1,0 +1,156 @@
+# 바이트코드 스냅숏: variables-and-memory
+# Kotlin 2.5.0 · JDK 21 · javap -c -p · 클래스패스 집합: default
+# 생성: _examples/verifier (BytecodeSnapshots.kt). 손으로 고치지 마세요. 상수 풀 번호는 #_로 정규화했습니다.
+
+Compiled from "VariablesAndMemory.kt"
+// region VariablesAndMemoryKt.header
+public final class core.foundations.memory.VariablesAndMemoryKt {
+// endregion
+// region VariablesAndMemoryKt.area
+  public static final int area(int, int);
+    Code:
+       0: iload_0
+       1: iload_1
+       2: imul
+       3: istore_2
+       4: iload_2
+       5: ireturn
+
+// endregion
+// region VariablesAndMemoryKt.totalArea
+  public static final int totalArea();
+    Code:
+       0: iconst_2
+       1: iconst_3
+       2: invokestatic  #_ // Method area:(II)I
+       5: istore_0
+       6: iconst_4
+       7: iconst_5
+       8: invokestatic  #_ // Method area:(II)I
+      11: istore_1
+      12: iload_0
+      13: iload_1
+      14: iadd
+      15: ireturn
+
+// endregion
+// region VariablesAndMemoryKt.makeBox
+  public static final core.foundations.memory.Box makeBox();
+    Code:
+       0: new           #_ // class core/foundations/memory/Box
+       3: dup
+       4: iconst_1
+       5: invokespecial #_ // Method core/foundations/memory/Box."<init>":(I)V
+       8: astore_0
+       9: aload_0
+      10: areturn
+
+// endregion
+// region VariablesAndMemoryKt.useBox
+  public static final int useBox();
+    Code:
+       0: invokestatic  #_ // Method makeBox:()Lcore/foundations/memory/Box;
+       3: astore_0
+       4: aload_0
+       5: aload_0
+       6: invokevirtual #_ // Method core/foundations/memory/Box.getCount:()I
+       9: iconst_1
+      10: iadd
+      11: invokevirtual #_ // Method core/foundations/memory/Box.setCount:(I)V
+      14: aload_0
+      15: invokevirtual #_ // Method core/foundations/memory/Box.getCount:()I
+      18: ireturn
+
+// endregion
+// region VariablesAndMemoryKt.sharedReference
+  public static final java.util.List<java.lang.Integer> sharedReference();
+    Code:
+       0: new           #_ // class core/foundations/memory/Box
+       3: dup
+       4: bipush        10
+       6: invokespecial #_ // Method core/foundations/memory/Box."<init>":(I)V
+       9: astore_0
+      10: aload_0
+      11: astore_1
+      12: aload_1
+      13: bipush        99
+      15: invokevirtual #_ // Method core/foundations/memory/Box.setCount:(I)V
+      18: iconst_2
+      19: anewarray     #_ // class java/lang/Integer
+      22: astore_2
+      23: aload_2
+      24: iconst_0
+      25: aload_0
+      26: invokevirtual #_ // Method core/foundations/memory/Box.getCount:()I
+      29: invokestatic  #_ // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      32: aastore
+      33: aload_2
+      34: iconst_1
+      35: aload_1
+      36: invokevirtual #_ // Method core/foundations/memory/Box.getCount:()I
+      39: invokestatic  #_ // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      42: aastore
+      43: aload_2
+      44: invokestatic  #_ // Method kotlin/collections/CollectionsKt.listOf:([Ljava/lang/Object;)Ljava/util/List;
+      47: areturn
+
+// endregion
+// region VariablesAndMemoryKt.valFixesOnlyTheReference
+  public static final int valFixesOnlyTheReference();
+    Code:
+       0: new           #_ // class core/foundations/memory/Box
+       3: dup
+       4: iconst_1
+       5: invokespecial #_ // Method core/foundations/memory/Box."<init>":(I)V
+       8: astore_0
+       9: aload_0
+      10: iconst_5
+      11: invokevirtual #_ // Method core/foundations/memory/Box.setCount:(I)V
+      14: aload_0
+      15: invokevirtual #_ // Method core/foundations/memory/Box.getCount:()I
+      18: ireturn
+
+// endregion
+// region VariablesAndMemoryKt.reassignOnlyChangesOneVariable
+  public static final java.util.List<java.lang.Integer> reassignOnlyChangesOneVariable();
+    Code:
+       0: bipush        10
+       2: istore_0
+       3: iload_0
+       4: istore_1
+       5: bipush        20
+       7: istore_1
+       8: iconst_2
+       9: anewarray     #_ // class java/lang/Integer
+      12: astore_2
+      13: aload_2
+      14: iconst_0
+      15: iload_0
+      16: invokestatic  #_ // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      19: aastore
+      20: aload_2
+      21: iconst_1
+      22: iload_1
+      23: invokestatic  #_ // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      26: aastore
+      27: aload_2
+      28: invokestatic  #_ // Method kotlin/collections/CollectionsKt.listOf:([Ljava/lang/Object;)Ljava/util/List;
+      31: areturn
+
+// endregion
+// region VariablesAndMemoryKt.depth
+  public static final int depth(int);
+    Code:
+       0: iload_0
+       1: ifne          8
+       4: iconst_0
+       5: goto          16
+       8: iconst_1
+       9: iload_0
+      10: iconst_1
+      11: isub
+      12: invokestatic  #_ // Method depth:(I)I
+      15: iadd
+      16: ireturn
+// endregion
+}

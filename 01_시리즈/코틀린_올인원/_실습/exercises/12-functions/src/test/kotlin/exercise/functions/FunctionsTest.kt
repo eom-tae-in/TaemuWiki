@@ -27,8 +27,7 @@ class FunctionsTest {
         var calls = 0
         val counted = pipeline({ calls++; it })
         assertEquals(0, calls)
-        counted("가")
-        counted("나")
+        assertEquals(listOf("가", "나"), listOf("가", "나").map(counted))
         assertEquals(2, calls)
     }
 

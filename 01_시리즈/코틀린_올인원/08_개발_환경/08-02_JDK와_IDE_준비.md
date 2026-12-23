@@ -27,7 +27,7 @@ sources:
   - jetbrains-blog:idea-2025-1
   - jetbrains-blog:k1-mode-deprecation
   - gradle-docs:compatibility
-checked_kotlin: "2.4.21"
+checked_kotlin: "2.5.0"
 checked_on: 2026-12-23
 status: review
 tags: [kotlin/intro]
@@ -152,7 +152,7 @@ JDK는 코틀린 개발에서 **세 가지 역할**로 쓰여요. 이 셋을 섞
 | ② 코드가 **쓸 수 있는** 자바 API의 JDK | Gradle의 `jvmToolchain(…)` | 빌드 스크립트 |
 | ③ 완성된 프로그램을 **실행하는** JVM | 실행하는 컴퓨터의 `java` | 그 컴퓨터에서 `java -version` |
 
-①에는 하한이 있어요. Gradle 9는 [실행에 JVM 17 이상](https://docs.gradle.org/current/userguide/compatibility.html)을 요구해요. 코틀린 컴파일러도 8에서 17로 올리는 중이에요. [2.5.0부터는](https://kotlinlang.org/docs/whatsnew25.html) 17보다 낮은 JDK로 컴파일러를 돌리면 오류가 나고, 2.5.20에서는 우회 옵션도 사라질 예정이에요. 그래서 **개발용 JDK로 8이나 11을 새로 고를 이유는 거의 없어요.** ③이 Java 8이어야 하는 프로젝트라도, 21로 개발하면서 결과물만 8용으로 만들 수 있어요.
+①에는 하한이 있어요. Gradle 9는 [실행에 JVM 17 이상](https://docs.gradle.org/current/userguide/compatibility.html)을 요구해요. 코틀린 컴파일러도 [2.5.0부터](https://kotlinlang.org/docs/whatsnew25.html) JDK 17 이상에서 돌려요. 더 낮은 JDK로 돌리면 오류가 나고, 잠시 피하는 옵션도 2.5.20에서 사라질 예정이에요. 그래서 **개발용 JDK로 8이나 11을 새로 고를 이유는 거의 없어요.** ③이 Java 8이어야 하는 프로젝트라도, 21로 개발하면서 결과물만 8용으로 만들 수 있어요.
 
 IDE도 하는 일이 둘로 나뉘어요. 글자를 치는 동안 빨간 줄을 긋는 것은 IDE 안의 **분석기**이고, 실행 단추를 눌렀을 때 번역하는 것은 프로젝트에 적힌 **코틀린 컴파일러**예요. 둘의 버전이 크게 다르면 "IDE에는 빨간 줄이 있는데 빌드는 성공"하는 일이 생겨요. 이때 기준은 빌드 결과이고, IDE를 업데이트하면 대개 맞춰져요.
 
@@ -173,7 +173,7 @@ IDE도 하는 일이 둘로 나뉘어요. 글자를 치는 동안 빨간 줄을 
 | VS Code + Kotlin by JetBrains 확장 | 공식이지만 **Alpha** | 이미 VS Code에 익숙하고 바뀌는 것을 감수할 때 |
 | 그 밖의 편집기 | 커뮤니티 지원 또는 언어 서버 연결 | 그 편집기를 꼭 써야 할 때 |
 
-> [!warning] 🧪 Alpha · 2.4.21 기준 — [Kotlin Language Server](https://kotlinlang.org/docs/kotlin-lsp.html)
+> [!warning] 🧪 Alpha · 2.5.0 기준 — [Kotlin Language Server](https://kotlinlang.org/docs/kotlin-lsp.html)
 > VS Code 확장이 쓰는 언어 서버는 Alpha 단계예요. Gradle과 Maven을 쓰는 JVM 프로젝트를 지원하고, 멀티플랫폼 지원은 개발 중이에요. 공식 문서도 가장 좋은 개발 경험은 IntelliJ IDEA와 Android Studio라고 안내해요.
 
 **어떤 JDK를 쓸까**

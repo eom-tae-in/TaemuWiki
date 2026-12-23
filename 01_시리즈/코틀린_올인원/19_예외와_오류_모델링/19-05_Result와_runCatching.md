@@ -20,7 +20,7 @@ sources:
   - kotlin-api:kotlin.Result
   - kotlin-api:kotlin.runCatching
   - keep:result
-checked_kotlin: "2.4.21"
+checked_kotlin: "2.5.0"
 checked_on: 2026-12-23
 status: review
 tags: [kotlin/errors]

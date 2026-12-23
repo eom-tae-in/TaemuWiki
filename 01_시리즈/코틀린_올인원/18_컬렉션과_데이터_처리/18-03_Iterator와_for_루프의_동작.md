@@ -20,7 +20,7 @@ examples:
 sources:
   - kotlin-docs:iterators
   - kotlin-docs:control-flow
-checked_kotlin: "2.4.21"
+checked_kotlin: "2.5.0"
 checked_on: 2026-12-23
 status: review
 tags: [kotlin/collections]
@@ -137,7 +137,7 @@ operator fun Week.iterator(): Iterator<String> = days.iterator()
 > [!note] 🖥️ JVM에서는 — [공식 문서](https://kotlinlang.org/docs/control-flow.html)
 > 배열과 숫자 범위를 도는 `for`는 반복자 객체를 만들지 않고, 번호를 하나씩 올리는 반복문으로 컴파일돼요. 목록을 도는 `for`는 `Iterator`를 써요.
 
-**도는 중에 목록이 바뀌었는지** 확인하는 방법은 플랫폼마다 달라요. 아래 함수에 `[2, 4, 6]`을 넣어 봤어요(2.4.21).
+**도는 중에 목록이 바뀌었는지** 확인하는 방법은 플랫폼마다 달라요. 아래 함수에 `[2, 4, 6]`을 넣어 봤어요(2.5.0).
 
 ```kotlin title="Iterators.kt" snippet="_examples/core/src/commonMain/kotlin/core/collections/Iterators.kt#remove-while-looping"
 fun removeWrong(numbers: MutableList<Int>) {

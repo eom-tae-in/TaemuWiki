@@ -1,4 +1,6 @@
 // 시퀀스와 지연 평가 (노트 18-09_시퀀스와_지연_평가)
+@file:Suppress("RETURN_VALUE_NOT_USED") // 결과를 버리는 모습을 일부러 보여 주는 예제
+
 package core.collections
 
 // region smallest

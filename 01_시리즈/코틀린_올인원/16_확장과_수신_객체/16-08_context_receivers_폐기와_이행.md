@@ -24,7 +24,7 @@ sources:
   - kotlin-docs:context-parameters
   - keep:context-parameters
   - jetbrains-blog:context-parameters-2025
-checked_kotlin: "2.4.21"
+checked_kotlin: "2.5.0"
 checked_on: 2026-12-23
 status: review
 tags: [kotlin/extensions]
@@ -56,7 +56,7 @@ context(LoggingContext)          // 이름이 없어요
 fun startBusinessOperation() { log.info("시작") }
 ```
 
-2.4.21에서는 컴파일되지 않아요.
+2.5.0에서는 컴파일되지 않아요.
 
 ```kotlin title="ContextParameterRules.kt" snippet="_examples/core/src/compileErrors/kotlin/core/extensions/ContextParameterRules.kt#receivers-syntax"
 context(Logger) // ❌ 컴파일 오류(CONTEXT_PARAMETER_WITHOUT_NAME)
@@ -116,7 +116,7 @@ class Cashier(private val logger: Logger) {
 
 **고치는 순서예요.**
 
-1. 옛 옵션 `-Xcontext-receivers`를 지워요. 2.4.21에서 켜 두면 `Experimental context receivers are superseded by context parameters.`라는 오류가 나요.
+1. 옛 옵션 `-Xcontext-receivers`를 지워요. 2.4.21에서 켜 두면 `Experimental context receivers are superseded by context parameters.`라는 오류가 나고, 2.5.0은 옵션이 없어졌다는 경고(`It has no effect.`)를 내고 무시해요.
 2. 선언에 이름을 붙여요. `context(Logger)`를 `context(logger: Logger)`로요.
 3. 본문에서 문맥의 멤버를 부르던 곳에 이름을 붙여요. `add(…)`를 `logger.add(…)`로요.
 4. `this@Logger`는 `logger`로 바꿔요.

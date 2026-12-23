@@ -21,7 +21,7 @@ class TypesJsTest {
 
     @Test
     fun changedKeyMayStillBeFound() {
-        assertEquals(listOf(true, true, true), lostInTheSet())   // 2.4.21의 JS에서는 우연히 찾는다
+        assertEquals(listOf(true, true, true), lostInTheSet())   // 2.5.0의 JS에서는 우연히 찾는다
     }
 
     @Test

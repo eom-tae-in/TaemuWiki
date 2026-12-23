@@ -1447,28 +1447,28 @@ docs:
     key: core.previews.companion-blocks
     type: concept
     phase: 4
-    summary: companion 블록·확장 (2.5.0-Beta2 기준 실험적)
+    summary: companion 블록·확장 (2.5.0부터 실험적)
   - id: 23-03
     file: 23-03_다중_필드_value_class
     title: 다중 필드 value class
     key: core.previews.full-value-classes
     type: concept
     phase: 4
-    summary: 다중 필드 value class와 단일 필드 표기 이행 계획 (2.5.0-Beta2 기준 실험적, KEEP 논의 중)
+    summary: 다중 필드 value class와 단일 필드 표기 이행 계획 (2.5.0부터 실험적)
   - id: 23-04
     file: 23-04_이름_기반_구조_분해
     title: 이름 기반 구조 분해
     key: core.previews.name-based-destructuring
     type: concept
     phase: 4
-    summary: 이름 기반 구조 분해 (2.3.20 실험적 → 2.5.0-Beta2에서 구문 모드 안정 예고)
+    summary: 이름 기반 구조 분해 (2.3.20 실험적 → 2.5.0 구문 모드 안정)
   - id: 23-05
     file: 23-05_미사용_반환값_검사기
     title: 미사용 반환값 검사기
     key: core.previews.unused-return-value-checker
     type: concept
     phase: 4
-    summary: 반환값을 버리는 버그와 미사용 반환값 검사기, `@MustUseReturnValues`/`@IgnorableReturnValue` (2.3.0 실험적 → 2.5.0-Beta2에서 안정·기본 활성화 예고)
+    summary: 반환값을 버리는 버그와 미사용 반환값 검사기, `@MustUseReturnValues`/`@IgnorableReturnValue` (2.3.0 실험적 → 2.5.0 안정·기본 켜짐)
   - id: 23-06
     file: 23-06_문맥_기반_이름_해석
     title: 문맥 기반 이름 해석
@@ -1497,7 +1497,7 @@ docs:
     type: concept
     phase: 4
     summary: >-
-      그 밖의 실험 기능 한 줄 요약표: 지역 타입 별칭, 개선된 컴파일 타임 상수(2.4.0 실험적 → 2.5.0-Beta2 안정 예고), `@IntroducedAt`(2.4.0 실험적 → 2.5.0-Beta2 안정 예고), `returnsResultOf()` 계약(2.4.0 실험적), `@JvmExposeBoxed`(2.2.0 실험적, JVM),
+      그 밖의 실험 기능 한 줄 요약표: 지역 타입 별칭, 개선된 컴파일 타임 상수(2.4.0 실험적 → 2.5.0 안정), `@IntroducedAt`(2.4.0 실험적 → 2.5.0 안정), `returnsResultOf()` 계약(2.4.0 실험적), `@JvmExposeBoxed`(2.2.0 실험적, JVM),
       `catch`의 reified 타입(opt-in) 등
   - id: 24-01
     file: 24-01_비동기_프로그래밍의_어려움
@@ -2506,7 +2506,7 @@ docs:
     key: plat.native.objc-swift-interop
     type: concept
     phase: 7
-    summary: Objective-C 경유 상호운용(Beta), Swift에서 보이는 모습, Swift export(2.4.0 Alpha → 2.5.0-Beta에서 Beta 예고), Swift 패키지 가져오기 (상태)
+    summary: Objective-C 경유 상호운용(Beta), Swift에서 보이는 모습, Swift export(2.4.0 Alpha → 2.5.0 Beta), Swift 패키지 가져오기 (상태)
     status_sensitive: true
   - id: 43-07
     file: 43-07_Native_최종_바이너리

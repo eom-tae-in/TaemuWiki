@@ -1,4 +1,6 @@
 // 노트: 09-04_문자열_기초
+@file:Suppress("RETURN_VALUE_NOT_USED") // 결과를 버리는 모습을 일부러 보여 주는 예제
+
 package core.basics
 
 // region immutable

@@ -20,6 +20,7 @@ class DelegationTest {
     fun constAndTopLevel() {
         assertEquals(1, remaining(2))
         assertEquals("비밀번호는 3번까지 틀릴 수 있어요", LOGIN_GUIDE)
+        assertEquals("코틀린 가계부 LEDGER", "$APP_NAME $LOG_TAG")
         assertEquals(listOf("안녕하세요 (1)", "Hello (2)"), listOf(greet("ko"), greet("fr")))
         assertEquals(4_500, priceOf("라테"))
         assertEquals(listOf("버전 7", "Config 준비", "이름 앱"), constDoesNotTouchTheObject())
@@ -48,6 +49,8 @@ class DelegationTest {
         assertEquals(listOf("라테 4500", "모카 5000", "라테 4천", "모카 5천", "비 true", "[9, 6] [3]"), places())
         assertEquals("2시간 15분", customComponent())
         assertEquals("성 다온, 이름 엄", orderTrap())
+        assertEquals("성 엄, 이름 다온", byName())
+        assertEquals("첫째 다온, 둘째 엄", byPosition())
         assertEquals(listOf("component2", "값 2"), skippedComponent())
     }
 

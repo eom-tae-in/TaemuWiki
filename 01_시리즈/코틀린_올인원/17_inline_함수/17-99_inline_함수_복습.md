@@ -18,7 +18,7 @@ examples:
   - _examples/core/src/commonMain/kotlin/core/inlining/InlineReview.kt
 sources:
   - kotlin-docs:inline-functions
-checked_kotlin: "2.4.21"
+checked_kotlin: "2.5.0"
 checked_on: 2026-12-23
 status: review
 tags: [kotlin/inline]

@@ -28,7 +28,7 @@ sources:
   - gradle-docs:gradle-basics
   - gradle-docs:wrapper-basics
   - gradle-docs:application-plugin
-checked_kotlin: "2.4.21"
+checked_kotlin: "2.5.0"
 checked_on: 2026-12-23
 status: review
 tags: [kotlin/intro]
@@ -231,7 +231,7 @@ rootProject.name = "first-project"
 | 회사가 Maven을 씀 | 새 프로젝트 화면에서 Maven | 코틀린은 Maven도 지원해요. 팀의 도구에 맞춰요 |
 | 안드로이드·서버 프로젝트 | Android Studio, Spring Initializr 등의 생성기 | 필요한 플러그인과 버전의 짝을 맞춰 줘요 |
 
-생성기로 만든 프로젝트는 만든 날의 버전을 담고 있어요. 이 시리즈의 결과와 맞춰 보고 싶다면 `kotlin("jvm") version`을 `2.4.21`로 바꿔요.
+생성기로 만든 프로젝트는 만든 날의 버전을 담고 있어요. 이 시리즈의 결과와 맞춰 보고 싶다면 `kotlin("jvm") version`을 `2.5.0`로 바꿔요.
 
 ## 9. 흔한 오해와 실패 사례
 
@@ -251,7 +251,7 @@ rootProject.name = "first-project"
 >
 > 파일을 못 찾은 것이 아니라 `Main`이라는 **클래스**가 없는 거예요. `Main.kt`에 있는 최상위 `main`은 `MainKt`에 들어 있어요. 이 오류를 보면 소스보다 `build.gradle.kts`의 `mainClass`를 먼저 확인해요.
 
-또 하나 자주 만나는 실패는 `repositories` 블록이 빠졌을 때예요. `Cannot resolve external dependency org.jetbrains.kotlin:kotlin-stdlib:2.4.21 because no repositories are defined.`라고 나와요. 내가 적지 않은 `kotlin-stdlib`가 언급되어 당황스럽지만, 플러그인이 넣은 표준 라이브러리를 받을 곳이 없다는 뜻이에요.
+또 하나 자주 만나는 실패는 `repositories` 블록이 빠졌을 때예요. `Cannot resolve external dependency org.jetbrains.kotlin:kotlin-stdlib:2.5.0 because no repositories are defined.`라고 나와요. 내가 적지 않은 `kotlin-stdlib`가 언급되어 당황스럽지만, 플러그인이 넣은 표준 라이브러리를 받을 곳이 없다는 뜻이에요.
 
 ## 10. 주의점 — 성능·안전성·유지보수
 

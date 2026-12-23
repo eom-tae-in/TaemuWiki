@@ -8,6 +8,11 @@ const val LOGIN_GUIDE = "비밀번호는 ${MAX_LOGIN_TRIES}번까지 틀릴 수 
 fun remaining(used: Int): Int = MAX_LOGIN_TRIES - used
 // endregion
 
+// region const-functions
+const val APP_NAME = "  코틀린 가계부 ".trim()
+const val LOG_TAG = "ledger".uppercase()
+// endregion
+
 // region top-level
 val supportedLanguages: List<String> = listOf("ko", "en")   // 파일에 하나뿐인 프로퍼티
 private var greetingCount = 0                                // 이 파일에서만 보인다

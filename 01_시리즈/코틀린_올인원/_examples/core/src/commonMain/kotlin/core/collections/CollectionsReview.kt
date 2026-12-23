@@ -1,4 +1,6 @@
 // 컬렉션과 데이터 처리 복습 (노트 18-99_컬렉션과_데이터_처리_복습)
+@file:Suppress("RETURN_VALUE_NOT_USED") // 결과를 버리는 모습을 일부러 보여 주는 예제
+
 package core.collections
 
 // region quiz-order

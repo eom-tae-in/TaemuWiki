@@ -22,7 +22,7 @@ examples:
 viz: [core-sealed-when]
 sources:
   - kotlin-docs:sealed-classes
-checked_kotlin: "2.4.21"
+checked_kotlin: "2.5.0"
 checked_on: 2026-12-23
 status: review
 tags: [kotlin/classes]
@@ -106,7 +106,7 @@ fun receipt(payment: Payment): String = when (payment) {
 > > 5. 다른 예에서 Point를 새로 더했어요. when은 그대로라 Point를 맡은 가지가 없어요. 실제 오류: NO_ELSE_IN_WHEN — 'when' expression must be exhaustive. Add the 'is Point' branch or an 'else' branch. (SealedHierarchies.kt 8·11행)
 > >     - 🔮 종류를 하나 더하고 when을 고치지 않으면 어떻게 될까요? → **컴파일되지 않아요**. 빠진 가지가 있는 when 식은 컴파일되지 않아요. 고칠 곳을 실행 전에 모두 찾을 수 있어요.
 > >
-> > 화살표는 "이 종류는 Payment이다"라는 뜻이에요. 오류 문구는 SealedRules.kt를 Kotlin 2.4.21로 컴파일해 얻은 실제 메시지예요.
+> > 화살표는 "이 종류는 Payment이다"라는 뜻이에요. 오류 문구는 SealedRules.kt를 Kotlin 2.5.0으로 컴파일해 얻은 실제 메시지예요.
 
 **① 종류를 더하면 고칠 곳이 드러나요.**
 

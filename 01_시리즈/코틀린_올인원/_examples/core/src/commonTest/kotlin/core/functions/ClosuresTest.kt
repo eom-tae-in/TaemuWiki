@@ -47,8 +47,6 @@ class ClosuresTest {
     @Test
     fun capturedVariableOutlivesTheCall() {
         val counter = makeCounter()   // makeCounter는 이미 반환했지만
-        counter()
-        counter()
-        assertEquals(3, counter())    // count는 계속 살아 있다
+        assertEquals(listOf(1, 2, 3), List(3) { counter() })   // count는 계속 살아 있다
     }
 }

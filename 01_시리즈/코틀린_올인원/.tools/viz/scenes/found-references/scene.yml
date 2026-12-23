@@ -17,5 +17,5 @@ model_note: >
   실제로 메모리의 어디에 어떻게 놓이는지는 플랫폼과 컴파일러가 정해요. 각 단계의 값은 VariablesAndMemoryTest가 확인해요.
 layers: [language]
 sources: [repo:test#VariablesAndMemoryTest, repo:compile-error#ValReassignment.kt]
-verified_with: { kotlin: "2.4.21" }
+verified_with: { kotlin: "2.5.0" }
 priority: P1

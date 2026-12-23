@@ -8,6 +8,6 @@ class Plain(val x: Int)
 fun destructuringRules(point: Point, plain: Plain) {
     val (a, b, c) = point // ❌ 컴파일 오류(COMPONENT_FUNCTION_MISSING)
     val (d) = plain // ❌ 컴파일 오류(COMPONENT_FUNCTION_MISSING)
-    val [e, f] = point // ❌ 컴파일 오류(UNSUPPORTED_FEATURE)
+    (val z) = point // ❌ 컴파일 오류(UNRESOLVED_REFERENCE)
 }
 // endregion

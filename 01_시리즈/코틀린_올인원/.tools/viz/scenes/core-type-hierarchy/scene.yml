@@ -17,5 +17,5 @@ model_note: >
   실제로는 클래스마다 상자가 하나씩 더 있어요. 갈 수 없는 길은 HierarchyRules.kt의 실제 컴파일 오류로 확인했어요.
 layers: [language]
 sources: [kotlin-spec:type-system, repo:test#TypeHierarchyTest, repo:compile-error#HierarchyRules.kt]
-verified_with: { kotlin: "2.4.21" }
+verified_with: { kotlin: "2.5.0" }
 priority: P2

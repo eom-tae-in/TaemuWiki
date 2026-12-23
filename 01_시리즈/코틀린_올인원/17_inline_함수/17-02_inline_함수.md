@@ -21,7 +21,7 @@ examples:
 viz: [core-inline-expansion]
 sources:
   - kotlin-docs:inline-functions
-checked_kotlin: "2.4.21"
+checked_kotlin: "2.5.0"
 checked_on: 2026-12-23
 status: review
 tags: [kotlin/inline]
@@ -169,7 +169,7 @@ fun evaluatedOnce(log: MutableList<String>): List<String> {
 ## 6. 내부에서는
 
 > [!note] 🖥️ JVM에서는 — [공식 문서](https://kotlinlang.org/docs/inline-functions.html)
-> 람다 안에서 바깥 변수를 바꾸는 코드를 두 가지로 컴파일해 봤어요(2.4.21). 보통 함수에 넘기면 `Ref$IntRef` 상자를 만들고 `invokedynamic`으로 함수 객체를 얻어요. `inline` 함수에 넘기면 둘 다 없고, 변수를 더하는 명령(`iadd`)만 남아요. 스택 추적에도 `logged`라는 이름이 나오지 않아요.
+> 람다 안에서 바깥 변수를 바꾸는 코드를 두 가지로 컴파일해 봤어요(2.5.0). 보통 함수에 넘기면 `Ref$IntRef` 상자를 만들고 `invokedynamic`으로 함수 객체를 얻어요. `inline` 함수에 넘기면 둘 다 없고, 변수를 더하는 명령(`iadd`)만 남아요. 스택 추적에도 `logged`라는 이름이 나오지 않아요.
 
 `inline`이어도 펼쳐지지 않는 경우가 있어요. 람다를 **직접 쓰지 않고 변수로** 넘기면, 컴파일할 때 그 안을 볼 수 없으니 함수 객체를 그대로 불러요.
 

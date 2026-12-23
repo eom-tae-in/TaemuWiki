@@ -44,6 +44,18 @@ fun orderTrap(): String {
 }
 // endregion
 
+// region by-name
+fun byName(): String {
+    (val lastName, val given = firstName) = Person("다온", "엄")   // 프로퍼티 이름으로 꺼낸다
+    return "성 $lastName, 이름 $given"
+}
+
+fun byPosition(): String {
+    val [first, second] = Person("다온", "엄")                     // 대괄호는 언제나 자리로 꺼낸다
+    return "첫째 $first, 둘째 $second"
+}
+// endregion
+
 // region skipped-component
 class Loud(private val log: MutableList<String>) {
     operator fun component1(): Int = 1.also { log += "component1" }

@@ -12,8 +12,8 @@ docs: ["13-08"]
 data: hand
 model: concept
 model_note: >
-  화살표는 "이 종류는 Payment이다"라는 뜻이에요. 오류 문구는 SealedRules.kt를 Kotlin 2.4.21로 컴파일해 얻은 실제 메시지예요.
+  화살표는 "이 종류는 Payment이다"라는 뜻이에요. 오류 문구는 SealedRules.kt를 Kotlin 2.5.0으로 컴파일해 얻은 실제 메시지예요.
 layers: [language]
 sources: [kotlin-docs:sealed-classes, repo:compile-error#SealedRules.kt]
-verified_with: { kotlin: "2.4.21" }
+verified_with: { kotlin: "2.5.0" }
 priority: P3

@@ -16,5 +16,5 @@ model_note: >
   "컴파일할 때"와 "실행할 때"의 표는 고르는 과정을 이해하기 쉽게 정리한 거예요.
 layers: [language]
 sources: [kotlin-docs:extensions, repo:test#ExtensionsTest]
-verified_with: { kotlin: "2.4.21", jdk: "21" }
+verified_with: { kotlin: "2.5.0", jdk: "21" }
 priority: P2

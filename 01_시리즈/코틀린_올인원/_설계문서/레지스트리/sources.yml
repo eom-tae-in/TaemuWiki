@@ -88,7 +88,8 @@ sources:
   kotlin-docs:evolution-principles:  { url: "https://kotlinlang.org/docs/kotlin-evolution-principles.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:language-features-and-proposals: { url: "https://kotlinlang.org/docs/kotlin-language-features-and-proposals.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:compatibility-guide-24: { url: "https://kotlinlang.org/docs/compatibility-guide-24.html", kind: docs, checked: 2026-12-23 }
-  kotlin-docs:whatsnew25:            { url: "https://kotlinlang.org/docs/whatsnew25.html", kind: docs, checked: 2026-12-23, note: "2.5.0은 2026-12-02 출시. 기준선은 2.4.21" }
+  kotlin-docs:whatsnew25:            { url: "https://kotlinlang.org/docs/whatsnew25.html", kind: docs, checked: 2026-12-23, note: "2.5.0은 2026-12-02 출시. 지금 기준선" }
+  kotlin-docs:compatibility-guide-25: { url: "https://kotlinlang.org/docs/compatibility-guide-25.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:opt-in-requirements:   { url: "https://kotlinlang.org/docs/opt-in-requirements.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:comparison-to-java:    { url: "https://kotlinlang.org/docs/comparison-to-java.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:server-overview:       { url: "https://kotlinlang.org/docs/server-overview.html", kind: docs, checked: 2026-12-23 }

@@ -23,9 +23,9 @@ class BuildModelTest {
         assertFalse(promisesCompatibility(version("0.7.1"), version("0.8.0")))    // 0.x는 초기 개발 단계
     }
 
-    // 실제 의존성 트리(kotlinx-coroutines-core 1.11.0, Kotlin 2.4.21)에서 옮긴 관계
+    // 실제 의존성 트리(kotlinx-coroutines-core 1.11.0, Kotlin 2.5.0)에서 옮긴 관계
     private val repository = listOf(
-        Library("kotlin-stdlib", version("2.4.21"), mapOf("annotations" to version("13.0.0"))),
+        Library("kotlin-stdlib", version("2.5.0"), mapOf("annotations" to version("13.0.0"))),
         Library("kotlin-stdlib", version("2.2.20"), mapOf("annotations" to version("13.0.0"))),
         Library("kotlinx-coroutines-core", version("1.11.0"), mapOf("annotations" to version("23.0.0"), "kotlin-stdlib" to version("2.2.20"))),
         Library("annotations", version("13.0.0")),
@@ -34,10 +34,10 @@ class BuildModelTest {
 
     @Test
     fun highestRequestedVersionWins() {
-        val direct = mapOf("kotlin-stdlib" to version("2.4.21"), "kotlinx-coroutines-core" to version("1.11.0"))
+        val direct = mapOf("kotlin-stdlib" to version("2.5.0"), "kotlinx-coroutines-core" to version("1.11.0"))
         assertEquals(
             mapOf(
-                "kotlin-stdlib" to version("2.4.21"),
+                "kotlin-stdlib" to version("2.5.0"),
                 "kotlinx-coroutines-core" to version("1.11.0"),
                 "annotations" to version("23.0.0"),
             ),

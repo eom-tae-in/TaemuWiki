@@ -20,7 +20,7 @@ examples:
 sources:
   - kotlin-docs:inline-functions
   - kotlin-docs:generics
-checked_kotlin: "2.4.21"
+checked_kotlin: "2.5.0"
 checked_on: 2026-12-23
 status: review
 tags: [kotlin/generics]
@@ -152,7 +152,7 @@ inline fun <reified T> nameOf(): String = T::class.simpleName ?: "이름 없음"
 inline fun <reified T> fullTypeOf(): String = typeOf<T>().toString()
 ```
 
-`T::class`는 클래스만 알고, `typeOf<T>()`는 타입 인자와 `?`까지 알아요. `fullTypeOf<List<String?>>()`의 글자는 플랫폼마다 달라요. Kotlin 2.4.21에서 JS는 `List<String?>`, Wasm은 `kotlin.collections.List<kotlin.String?>`, `kotlin-reflect`가 없는 JVM은 `java.util.List<java.lang.String?> (Kotlin reflection is not available)`이었어요. 글자를 비교하는 데 쓰지 않아요.
+`T::class`는 클래스만 알고, `typeOf<T>()`는 타입 인자와 `?`까지 알아요. `fullTypeOf<List<String?>>()`의 글자는 플랫폼마다 달라요. Kotlin 2.5.0에서 JS는 `List<String?>`, Wasm은 `kotlin.collections.List<kotlin.String?>`, `kotlin-reflect`가 없는 JVM은 `java.util.List<java.lang.String?> (Kotlin reflection is not available)`이었어요. 글자를 비교하는 데 쓰지 않아요.
 
 ## 7. 다른 개념과의 관계
 

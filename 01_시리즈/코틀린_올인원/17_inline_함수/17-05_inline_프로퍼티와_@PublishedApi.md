@@ -20,7 +20,7 @@ examples:
   - _examples/core/src/compileErrors/kotlin/core/inlining/PublicInlineRules.kt
 sources:
   - kotlin-docs:inline-functions
-checked_kotlin: "2.4.21"
+checked_kotlin: "2.5.0"
 checked_on: 2026-12-23
 status: review
 tags: [kotlin/inline]
@@ -151,7 +151,7 @@ inline fun version(): String = "첫 판"
 fun plainVersion(): String = "첫 판"
 ```
 
-앱을 첫 판에 맞춰 컴파일한 다음, 앱은 그대로 두고 라이브러리만 둘째 판으로 바꿔 실행했어요(2.4.21, JVM).
+앱을 첫 판에 맞춰 컴파일한 다음, 앱은 그대로 두고 라이브러리만 둘째 판으로 바꿔 실행했어요(2.5.0, JVM).
 
 | 부른 함수 | 출력 |
 |---|---|
