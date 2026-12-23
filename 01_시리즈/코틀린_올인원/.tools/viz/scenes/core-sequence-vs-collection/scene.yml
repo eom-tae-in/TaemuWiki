@@ -1,0 +1,21 @@
+id: core-sequence-vs-collection
+code: V12
+title: 컬렉션과 시퀀스의 처리 순서
+kind: T+M
+learning_goal: >
+  컬렉션은 한 단계를 모두 마치고 다음 단계로, 시퀀스는 원소 하나를 끝까지 보내고 다음 원소로 간다는 것을
+  예측하고, take가 있을 때 연산 횟수가 달라지는 까닭을 설명할 수 있어요.
+misconceptions:
+  - "시퀀스는 같은 순서로 하되 더 빠르게 한다"
+  - "시퀀스의 map을 부르면 그때 계산된다"
+  - "take(2)는 앞의 원소 두 개만 본다"
+docs: ["18-09", "18-10"]
+data: hand
+model: observed
+model_note: >
+  기록의 순서와 횟수는 실제로 실행해 테스트로 확인한 것이에요(CollectionsTest.sequencesWorkOneByOne).
+  중간 목록과 "지나가는 원소" 상자는 이해하기 쉽게 그린 거예요.
+layers: [language]
+sources: [kotlin-docs:sequences, repo:test#CollectionsTest]
+verified_with: { kotlin: "2.4.21", jdk: "21" }
+priority: P1

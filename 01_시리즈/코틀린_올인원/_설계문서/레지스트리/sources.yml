@@ -36,7 +36,22 @@ sources:
   kotlin-docs:ranges: { url: "https://kotlinlang.org/docs/ranges.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:coding-conventions: { url: "https://kotlinlang.org/docs/coding-conventions.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:control-flow:         { url: "https://kotlinlang.org/docs/control-flow.html", kind: docs, checked: 2026-11-05 }
-  kotlin-docs:collections-overview: { url: "https://kotlinlang.org/docs/collections-overview.html", kind: docs, checked: 2026-11-11 }
+  kotlin-docs:collections-overview: { url: "https://kotlinlang.org/docs/collections-overview.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:collection-types: { url: "https://kotlinlang.org/docs/collection-types.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:constructing-collections: { url: "https://kotlinlang.org/docs/constructing-collections.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:iterators: { url: "https://kotlinlang.org/docs/iterators.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:sequences: { url: "https://kotlinlang.org/docs/sequences.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:collection-operations: { url: "https://kotlinlang.org/docs/collection-operations.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:collection-transformations: { url: "https://kotlinlang.org/docs/collection-transformations.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:collection-filtering: { url: "https://kotlinlang.org/docs/collection-filtering.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:collection-grouping: { url: "https://kotlinlang.org/docs/collection-grouping.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:collection-aggregate: { url: "https://kotlinlang.org/docs/collection-aggregate.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:collection-ordering: { url: "https://kotlinlang.org/docs/collection-ordering.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:collection-parts: { url: "https://kotlinlang.org/docs/collection-parts.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:collection-elements: { url: "https://kotlinlang.org/docs/collection-elements.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:collection-write: { url: "https://kotlinlang.org/docs/collection-write.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:set-operations: { url: "https://kotlinlang.org/docs/set-operations.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:arrays: { url: "https://kotlinlang.org/docs/arrays.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:list-operations:      { url: "https://kotlinlang.org/docs/list-operations.html", kind: docs, checked: 2026-11-11 }
   kotlin-docs:map-operations:       { url: "https://kotlinlang.org/docs/map-operations.html", kind: docs, checked: 2026-11-11 }
   kotlin-docs:exceptions:           { url: "https://kotlinlang.org/docs/exceptions.html", kind: docs, checked: 2026-11-11 }
@@ -128,6 +143,11 @@ sources:
   # --- API ---
   kotlin-api:kotlin.text:           { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/", kind: api, checked: 2026-11-05 }
   kotlin-api:kotlin.ranges.coerceIn: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/coerce-in.html", kind: api, checked: 2026-12-23 }
+  kotlin-api:kotlin.collections.getOrPut: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/get-or-put.html", kind: api, checked: 2026-12-23 }
+  kotlin-api:kotlin.collections.sortedWith: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/sorted-with.html", kind: api, checked: 2026-12-23 }
+  kotlin-api:kotlin.collections.isSorted: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/is-sorted.html", kind: api, checked: 2026-12-23 }
+  kotlin-api:kotlin.collections.buildList: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/build-list.html", kind: api, checked: 2026-12-23 }
+  kotlin-api:kotlin.text.Regex: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/-regex/", kind: api, checked: 2026-12-23 }
   kotlin-api:kotlin.collections.chunked: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/chunked.html", kind: api, checked: 2026-12-23 }
   kotlin-api:kotlin.text.toInt:     { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/to-int.html", kind: api, checked: 2026-12-23 }
   kotlin-api:kotlin.collections.first: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/first.html", kind: api, checked: 2026-12-23 }
