@@ -87,6 +87,13 @@ class CommandLineTest {
     }
 
     @Test
+    fun packageIsPartOfTheClassName() {
+        kotlinc(program("cafe.kt"), "-d", "out")
+        assertTrue(work.resolve("out/cafe/CafeKt.class").exists())
+        assertEquals("라테 4950원", java("-cp", "out${File.pathSeparator}$stdlib", "cafe.CafeKt").output)
+    }
+
+    @Test
     fun scriptRunsWithoutMain() {
         assertEquals("2개, 합계 31000원\n무료 배송", kotlinc("-script", script("calc.kts"), "--", "12000", "19000").output)
         assertEquals("1개, 합계 9000원", kotlinc("-script", script("calc.kts"), "--", "9000").output)
