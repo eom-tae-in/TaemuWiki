@@ -1,0 +1,21 @@
+id: conc-channel
+code: V26
+title: 채널로 건네기
+kind: M
+learning_goal: >
+  굽는 사람과 포장하는 사람 사이의 선반(채널)에 자리가 0, 1, 최신 하나, 무제한일 때 send가 언제 멈추고 언제 돌아오는지, 잃는 빵이 있는지
+  시각과 함께 예측할 수 있어요.
+misconceptions:
+  - "send는 넣기만 하니 멈추지 않는다"
+  - "버퍼를 늘리면 전체가 빨리 끝난다"
+  - "CONFLATED는 빨라지기만 하고 잃는 것이 없다"
+docs: ["31-01", "31-02"]
+data: trace
+model: observed
+model_note: >
+  같은 함수를 용량만 바꿔 가상 시각 위에서 실제로 실행한 기록이에요. 시각, 순서, 줄 번호는 기록 그대로이고, "선반" 줄은 기록에서 올렸지만 아직
+  포장하지 않은 빵을 세어 그렸어요.
+layers: [language]
+sources: [coroutines-api:Channel, coroutines-api:SendChannel-send, repo:test#ChannelTest]
+verified_with: { kotlin: "2.5.0", jdk: "21" }
+priority: P1

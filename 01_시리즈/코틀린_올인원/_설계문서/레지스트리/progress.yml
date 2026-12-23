@@ -2,9 +2,9 @@
 generated_on: '2026-12-23'
 total: 476
 byStatus:
-  planned: 275
+  planned: 269
   draft: 1
-  review: 200
+  review: 206
   verified: 0
   outdated: 0
 byPhase:
@@ -31,9 +31,9 @@ byPhase:
     outdated: 0
   '3':
     total: 97
-    planned: 43
+    planned: 37
     draft: 0
-    review: 54
+    review: 60
     verified: 0
     outdated: 0
   '4':
@@ -1071,6 +1071,36 @@ written:
     checked_on: '2026-12-23'
   - id: 30-99
     file: 30-99_핫_스트림_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 31-01
+    file: 31-01_채널_기초
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 31-02
+    file: 31-02_채널_용량과_오버플로_정책
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 31-03
+    file: 31-03_produce와_파이프라인
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 31-04
+    file: 31-04_select_식
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 31-05
+    file: 31-05_채널과_Flow_선택_기준
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 31-99
+    file: 31-99_채널과_select_복습
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-23'

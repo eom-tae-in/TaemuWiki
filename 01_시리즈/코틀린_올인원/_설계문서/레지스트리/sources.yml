@@ -72,6 +72,7 @@ sources:
   kotlin-docs:debug-coroutines-with-idea: { url: "https://kotlinlang.org/docs/debug-coroutines-with-idea.html", kind: docs, checked: 2026-10-23 }
   kotlin-docs:coroutines-debugging: { url: "https://kotlinlang.org/docs/coroutines-debugging.html", kind: docs, checked: 2026-10-23 }
   kotlin-docs:select-expression:    { url: "https://kotlinlang.org/docs/select-expression.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:channels: { url: "https://kotlinlang.org/docs/channels.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:java-interop:         { url: "https://kotlinlang.org/docs/java-interop.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:compiler-reference:   { url: "https://kotlinlang.org/docs/compiler-reference.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:k2-migration:         { url: "https://kotlinlang.org/docs/k2-compiler-migration-guide.html", kind: docs, checked: 2026-10-22 }
@@ -264,6 +265,20 @@ sources:
   coroutines-api:shareIn: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/share-in.html", kind: api, checked: 2026-12-23 }
   coroutines-api:SharingStarted: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-sharing-started/", kind: api, checked: 2026-12-23 }
   coroutines-api:receiveAsFlow: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/receive-as-flow.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:Channel: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.channels/-channel/", kind: api, checked: 2026-12-23 }
+  coroutines-api:Channel-factory: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.channels/-channel.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:SendChannel-send: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.channels/-send-channel/send.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:SendChannel-close: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.channels/-send-channel/close.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:SendChannel-trySend: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.channels/-send-channel/try-send.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:ReceiveChannel: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.channels/-receive-channel/", kind: api, checked: 2026-12-23 }
+  coroutines-api:ReceiveChannel-cancel: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.channels/-receive-channel/cancel.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:BufferOverflow: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.channels/-buffer-overflow/", kind: api, checked: 2026-12-23 }
+  coroutines-api:produce: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.channels/produce.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:consumeEach: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.channels/consume-each.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:select: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.selects/select.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:selectUnbiased: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.selects/select-unbiased.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:onTimeout: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.selects/on-timeout.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:consumeAsFlow: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/consume-as-flow.html", kind: api, checked: 2026-12-23 }
   repo:kotlinx.coroutines: { url: "https://github.com/Kotlin/kotlinx.coroutines", kind: repo, checked: 2026-12-23 }
   kotlinx-coroutines:annotations:   { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/common/src/Annotations.kt", kind: repo, checked: 2026-10-22 }
   kotlinx-coroutines:changes:       { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/master/CHANGES.md", kind: repo, checked: 2026-12-23 }
