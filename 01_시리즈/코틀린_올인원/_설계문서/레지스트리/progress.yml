@@ -2,9 +2,9 @@
 generated_on: '2026-12-23'
 total: 476
 byStatus:
-  planned: 257
+  planned: 252
   draft: 1
-  review: 218
+  review: 223
   verified: 0
   outdated: 0
 byPhase:
@@ -31,9 +31,9 @@ byPhase:
     outdated: 0
   '3':
     total: 97
-    planned: 25
+    planned: 20
     draft: 0
-    review: 72
+    review: 77
     verified: 0
     outdated: 0
   '4':
@@ -1161,6 +1161,31 @@ written:
     checked_on: '2026-12-24'
   - id: 33-99
     file: 33-99_코루틴_테스트와_디버깅_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 34-01
+    file: 34-01_플랫폼별_코루틴_연동
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 34-02
+    file: 34-02_리액티브_라이브러리_연동
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 34-03
+    file: 34-03_블로킹_코드와_입출력_다루기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 34-04
+    file: 34-04_코루틴_안티패턴
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 34-99
+    file: 34-99_코루틴_실전_복습
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
