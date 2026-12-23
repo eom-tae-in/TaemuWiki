@@ -1,5 +1,5 @@
 // 순수 렌더러: 상태 → HTML 문자열. 같은 함수를 브라우저(웹 컴포넌트)와 Node(정적 대체본 생성)에서 쓴다.
-import type { CodeBlock, GraphView, Highlight, LanesView, MemoryView, TypesView, View } from './types.ts';
+import type { CodeBlock, BarsView, GraphView, Highlight, LanesView, MemoryView, TypesView, View } from './types.ts';
 
 export const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -119,12 +119,23 @@ function graphText(v: GraphView): string {
   return [`${v.title}.`, marked.length ? `표시된 상자: ${marked.join(', ')}.` : '', walked.length ? `지나간 화살표: ${walked.join(', ')}.` : ''].filter(Boolean).join(' ');
 }
 
+const barValue = (value: number, unit: string) => `${value.toLocaleString('ko-KR')}${unit}`;
+
+function renderBars(v: BarsView): string {
+  const longest = Math.max(...v.bars.map((b) => b.value));
+  const rows = v.bars
+    .map((b) => `<div class="bar-row${b.dim ? ' dim' : ''}"><dt>${esc(b.label)}</dt><dd><span class="bar" style="width:${Math.max(0.5, (b.value / longest) * 70).toFixed(1)}%"></span><span class="bar-value">${esc(barValue(b.value, v.unit))}</span></dd></div>`)
+    .join('');
+  return `<figure class="bars"><figcaption>${esc(v.title)}</figcaption><dl>${rows}</dl>${v.note ? `<p class="note">${esc(v.note)}</p>` : ''}</figure>`;
+}
+
 export function renderView(v: View): string {
   switch (v.type) {
     case 'types': return renderTypes(v);
     case 'memory': return renderMemory(v);
     case 'lanes': return renderLanes(v);
     case 'graph': return renderGraph(v);
+    case 'bars': return renderBars(v);
   }
 }
 
@@ -146,6 +157,7 @@ export function viewToMarkdown(v: View): string {
       const m = v.machine ? `\n\n${v.machine.title}: ${v.machine.fields.map((f) => `\`${f.name}\`=${f.value}`).join(', ')}` : '';
       return `${l}${m}`;
     }
+    case 'bars': return `| ${v.title} | 값 |\n|---|---|\n${v.bars.map((b) => `| ${b.label} | ${barValue(b.value, v.unit)} |`).join('\n')}${v.note ? `\n\n${v.note}` : ''}`;
     case 'graph': {
       const label = new Map(v.rows.flat().map((n) => [n.id, n.label]));
       const rows = v.rows.map((row) => `- ${row.map((n) => `\`${n.label}\`${n.state ? ` (${NODE_STATE[n.state]})` : ''}`).join(', ')}`).join('\n');

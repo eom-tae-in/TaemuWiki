@@ -1,0 +1,20 @@
+id: conc-job-tree
+code: V19
+title: Job 트리와 취소 전파
+kind: T+M
+learning_goal: >
+  coroutineScope 안에서 시작한 코루틴이 부모와 자식으로 이어진다는 것, 부모가 자식을 모두 기다린다는 것, 자식 하나가 실패하면 형제와
+  그 아래까지 취소되고 예외가 부른 곳으로 나온다는 것을 순서대로 설명할 수 있어요.
+misconceptions:
+  - "본문이 끝나면 코루틴이 끝난다"
+  - "launch한 코루틴의 실패는 다른 코루틴과 상관없다"
+docs: ["25-04", "26-04"]
+data: trace
+model: observed
+model_note: >
+  planTrip과 planTripSoldOut을 가상 시간으로 실제로 실행해 남긴 기록이에요. 시각, 로그, Job의 상태는 기록 그대로예요. Job 상태는
+  디버깅용 출력(toString)에서 읽었고, 화면에는 우리말로 옮겨 적었어요.
+layers: [language]
+sources: [kotlin-docs:coroutines-basics, coroutines-api:CoroutineScope, repo:test#CoroutineBasicsTest]
+verified_with: { kotlin: "2.5.0", jdk: "21" }
+priority: P1

@@ -1,0 +1,20 @@
+id: conc-blocking-vs-suspending
+code: V16
+title: 블로킹과 중단
+kind: M
+learning_goal: >
+  스레드 하나에 코루틴이 둘일 때 Thread.sleep은 스레드째 멈춰 다른 코루틴을 막고, delay는 스레드를 놓아줘 다른 코루틴이 그 사이를 쓴다는
+  것을 실행 순서로 확인하고 예측할 수 있어요.
+misconceptions:
+  - "launch로 시작했으니 Thread.sleep을 써도 다른 코루틴은 돈다"
+  - "delay도 그 자리에서 기다리니 sleep과 같다"
+docs: ["25-01"]
+data: trace
+model: observed
+model_note: >
+  runBlocking의 스레드 하나에서 두 함수를 실제로 실행해 남긴 기록이에요. 로그의 순서와 줄 번호, 스레드 이름은 기록 그대로이고,
+  시각은 코드에 적힌 기다리는 시간을 더한 값이에요. 실제 실행에서는 조금씩 더 걸려요.
+layers: [language]
+sources: [kotlin-docs:coroutines-basics, coroutines-api:delay, repo:test#BlockOrSuspendTest]
+verified_with: { kotlin: "2.5.0", jdk: "21" }
+priority: P1

@@ -63,6 +63,10 @@ sources:
   kotlin-docs:delegated-properties: { url: "https://kotlinlang.org/docs/delegated-properties.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:inline-classes:       { url: "https://kotlinlang.org/docs/inline-classes.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:coroutines-overview:  { url: "https://kotlinlang.org/docs/coroutines-overview.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:coroutines-basics: { url: "https://kotlinlang.org/docs/coroutines-basics.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:composing-suspending-functions: { url: "https://kotlinlang.org/docs/composing-suspending-functions.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:coroutines-cancellation: { url: "https://kotlinlang.org/docs/coroutines-cancellation.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:coroutine-context-and-dispatchers: { url: "https://kotlinlang.org/docs/coroutine-context-and-dispatchers.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:debug-coroutines-with-idea: { url: "https://kotlinlang.org/docs/debug-coroutines-with-idea.html", kind: docs, checked: 2026-10-23 }
   kotlin-docs:coroutines-debugging: { url: "https://kotlinlang.org/docs/coroutines-debugging.html", kind: docs, checked: 2026-10-23 }
   kotlin-docs:select-expression:    { url: "https://kotlinlang.org/docs/select-expression.html", kind: docs, checked: 2026-10-22 }
@@ -167,8 +171,17 @@ sources:
   kotlin-api:kotlin.concurrent.atomics: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.concurrent.atomics/", kind: api, checked: 2026-10-22 }
 
   # --- 라이브러리 저장소 ---
+  coroutines-api:launch: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/launch.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:async: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/async.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:runBlocking: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/run-blocking.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:CoroutineScope: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-scope/", kind: api, checked: 2026-12-23 }
+  coroutines-api:GlobalScope: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-global-scope/", kind: api, checked: 2026-12-23 }
+  coroutines-api:CoroutineStart: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-start/", kind: api, checked: 2026-12-23 }
+  coroutines-api:MainScope: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-main-scope.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:delay: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/delay.html", kind: api, checked: 2026-12-23 }
+  repo:kotlinx.coroutines: { url: "https://github.com/Kotlin/kotlinx.coroutines", kind: repo, checked: 2026-12-23 }
   kotlinx-coroutines:annotations:   { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/common/src/Annotations.kt", kind: repo, checked: 2026-10-22 }
-  kotlinx-coroutines:changes:       { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/master/CHANGES.md", kind: repo, checked: 2026-10-22 }
+  kotlinx-coroutines:changes:       { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/master/CHANGES.md", kind: repo, checked: 2026-12-23 }
 
   # --- 개발 도구 공식 문서 (코틀린 밖) ---
   git-docs:what-is-git:             { url: "https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F", kind: docs, checked: 2026-12-23 }
@@ -219,7 +232,10 @@ sources:
   java-docs:java-command:           { url: "https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html", kind: docs, checked: 2026-12-23, note: "-Xss 기본값" }
   java-spec:runtime-data-areas:     { url: "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html", kind: spec, checked: 2026-12-23, note: "스레드별 스택, 공유 힙" }
   java-spec:memory-model:           { url: "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html", kind: spec, checked: 2026-12-23, note: "17.3 sleep 예, 17.4 메모리 모델" }
+  reactor-docs:core-features:       { url: "https://projectreactor.io/docs/core/release/reference/coreFeatures.html", kind: docs, checked: 2026-12-23 }
+  openjdk:jep-491:                  { url: "https://openjdk.org/jeps/491", kind: docs, checked: 2026-12-23, note: "synchronized에서도 내려오는 가상 스레드(JDK 24)" }
   openjdk:jep-444:                  { url: "https://openjdk.org/jeps/444", kind: docs, checked: 2026-12-23, note: "가상 스레드" }
+  mdn:async-function:               { url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function", kind: docs, checked: 2026-12-23 }
   mdn:execution-model:              { url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model", kind: docs, checked: 2026-12-23 }
 
   # --- 이 저장소의 검증 산출물 (근거로 인용 가능) ---

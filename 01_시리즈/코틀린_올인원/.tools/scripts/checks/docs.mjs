@@ -5,7 +5,7 @@ import path from 'node:path';
 import Ajv from 'ajv';
 import { toString } from 'mdast-util-to-string';
 import { ROOT, VAULT, REG, abs, rel, listNotes, listAllMarkdown, loadDoc, plan, partFolder, partMapFile, readYaml, walk, NOTE_RE } from '../lib/repo.mjs';
-import { parseCallout, findWikilinks, unwrapWikilink } from '../lib/obsidian.mjs';
+import { parseCallout, findWikilinks, openWikilinkTarget, unwrapWikilink } from '../lib/obsidian.mjs';
 
 const ajv = new Ajv({ allErrors: true });
 const validateFm = ajv.compile(JSON.parse(fs.readFileSync(abs(`${REG}/schemas/frontmatter.schema.json`), 'utf8')));
@@ -150,7 +150,10 @@ export function checkDocs() {
       }
       // 8. 위키 링크·마크다운 링크
       if (n.type === 'text' && n.value.includes('[[') && !parents.some((p) => p.type === 'link')) {
-        for (const w of findWikilinks(n.value)) {
+        if (parents.some((p) => p.type === 'tableCell') && /\[\[[^\]|]*$/.test(n.value)) errors.push(`${at(line)} 표 안의 링크는 [[파일명\\|글자]]처럼 \\|로 씁니다: ${n.value}`);
+        const open = openWikilinkTarget(n.value);
+        const links = [...findWikilinks(n.value), ...(open ? [{ raw: `[[${open}|…]]`, target: open }] : [])];
+        for (const w of links) {
           if (w.target.startsWith('@')) { errors.push(`${at(line)} 풀리지 않은 키 링크: ${w.raw}`); continue; }
           if (!names.has(w.target)) {
             if (known(w.target)) plannedLinks++;

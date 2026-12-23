@@ -63,7 +63,7 @@ terms:
   - { term: 상태 머신, en: state machine, avoid: [상태 기계] }
   - { term: 인터셉터, en: interceptor }
   - { term: 디스패처, en: dispatcher }
-  - { term: 구조적 동시성, en: structured concurrency }
+  - { term: 구조화된 동시성, en: structured concurrency }
   - { term: 동시성, en: concurrency }
   - { term: 병렬성, en: parallelism }
   - { term: 블로킹, en: blocking }

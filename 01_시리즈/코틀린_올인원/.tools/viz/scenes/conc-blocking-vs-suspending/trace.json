@@ -1,0 +1,55 @@
+{
+  "scene": "conc-blocking-vs-suspending",
+  "source": "_examples/concurrency/src/jvmMain/kotlin/conc/coroutines/BlockOrSuspend.kt",
+  "generator": "_examples/concurrency/src/jvmMain/kotlin/conc/trace/SceneTraces.kt",
+  "verified_with": {
+    "kotlin": "2.5.0",
+    "jvm": "21"
+  },
+  "runs": {
+    "blocking": [
+      {
+        "text": "커피: 물 붓기",
+        "line": 11,
+        "thread": "main"
+      },
+      {
+        "text": "커피: 컵에 따르기",
+        "line": 13,
+        "thread": "main"
+      },
+      {
+        "text": "토스트: 빵 넣기",
+        "line": 16,
+        "thread": "main"
+      },
+      {
+        "text": "토스트: 잼 바르기",
+        "line": 18,
+        "thread": "main"
+      }
+    ],
+    "suspending": [
+      {
+        "text": "커피: 물 붓기",
+        "line": 26,
+        "thread": "main"
+      },
+      {
+        "text": "토스트: 빵 넣기",
+        "line": 31,
+        "thread": "main"
+      },
+      {
+        "text": "토스트: 잼 바르기",
+        "line": 33,
+        "thread": "main"
+      },
+      {
+        "text": "커피: 컵에 따르기",
+        "line": 28,
+        "thread": "main"
+      }
+    ]
+  }
+}

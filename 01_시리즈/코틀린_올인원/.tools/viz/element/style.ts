@@ -76,6 +76,13 @@ ol.log li.log-coroutine::marker { color: var(--suspended-edge); }
 .machine { border: 1px dashed var(--line); border-radius: 6px; padding: 0.4rem 0.5rem; }
 .machine .changed dd { font-weight: 700; }
 .chain { font-size: 0.75rem; color: var(--muted); overflow-wrap: anywhere; }
+.bars { margin: 0; }
+.bars figcaption { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.4rem; }
+.bar-row { display: grid; grid-template-columns: 11em 1fr; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
+.bar-row dt { min-width: 0; } .bar-row dd { display: flex; align-items: center; gap: 0.4rem; }
+.bar { flex: none; height: 14px; background: var(--accent); border-radius: 0 4px 4px 0; }
+.bar-value { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar-row.dim .bar { opacity: 0.35; } .bar-row.dim { color: var(--muted); }
 .graph { margin: 0; }
 .graph figcaption { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.3rem; }
 .graph svg { width: 100%; height: auto; max-height: 26rem; }

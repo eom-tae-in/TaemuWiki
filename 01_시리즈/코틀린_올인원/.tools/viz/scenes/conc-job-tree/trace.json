@@ -1,0 +1,223 @@
+{
+  "scene": "conc-job-tree",
+  "source": "_examples/concurrency/src/commonMain/kotlin/conc/coroutines/Structured.kt",
+  "generator": "_examples/concurrency/src/jvmMain/kotlin/conc/trace/SceneTraces.kt",
+  "verified_with": {
+    "kotlin": "2.5.0",
+    "jvm": "21"
+  },
+  "runs": {
+    "waits": [
+      {
+        "time": 0,
+        "log": [
+          {
+            "text": "여행: 본문 끝",
+            "line": 23,
+            "thread": "main"
+          }
+        ],
+        "finished": [],
+        "jobs": [
+          {
+            "name": "여행",
+            "depth": 0,
+            "state": "Completing"
+          },
+          {
+            "name": "항공권",
+            "depth": 1,
+            "state": "Active"
+          },
+          {
+            "name": "숙소",
+            "depth": 1,
+            "state": "Active"
+          },
+          {
+            "name": "사진",
+            "depth": 2,
+            "state": "Active"
+          }
+        ]
+      },
+      {
+        "time": 100,
+        "log": [
+          {
+            "text": "숙소: 본문 끝",
+            "line": 21,
+            "thread": "main"
+          }
+        ],
+        "finished": [],
+        "jobs": [
+          {
+            "name": "여행",
+            "depth": 0,
+            "state": "Completing"
+          },
+          {
+            "name": "항공권",
+            "depth": 1,
+            "state": "Active"
+          },
+          {
+            "name": "숙소",
+            "depth": 1,
+            "state": "Completing"
+          },
+          {
+            "name": "사진",
+            "depth": 2,
+            "state": "Active"
+          }
+        ]
+      },
+      {
+        "time": 200,
+        "log": [
+          {
+            "text": "사진: 내려받음",
+            "line": 18,
+            "thread": "main"
+          }
+        ],
+        "finished": ["사진", "숙소"],
+        "jobs": [
+          {
+            "name": "여행",
+            "depth": 0,
+            "state": "Completing"
+          },
+          {
+            "name": "항공권",
+            "depth": 1,
+            "state": "Active"
+          },
+          {
+            "name": "숙소",
+            "depth": 1,
+            "state": "Completed"
+          },
+          {
+            "name": "사진",
+            "depth": 2,
+            "state": "Completed"
+          }
+        ]
+      },
+      {
+        "time": 300,
+        "log": [
+          {
+            "text": "항공권: 예약",
+            "line": 13,
+            "thread": "main"
+          },
+          {
+            "text": "계획 완성",
+            "line": 52,
+            "thread": "main"
+          }
+        ],
+        "finished": ["여행", "항공권"],
+        "jobs": [
+          {
+            "name": "여행",
+            "depth": 0,
+            "state": "Completed"
+          },
+          {
+            "name": "항공권",
+            "depth": 1,
+            "state": "Completed"
+          },
+          {
+            "name": "숙소",
+            "depth": 1,
+            "state": "Completed"
+          },
+          {
+            "name": "사진",
+            "depth": 2,
+            "state": "Completed"
+          }
+        ]
+      }
+    ],
+    "fails": [
+      {
+        "time": 0,
+        "log": [
+          {
+            "text": "여행: 본문 끝",
+            "line": 44,
+            "thread": "main"
+          }
+        ],
+        "finished": [],
+        "jobs": [
+          {
+            "name": "여행",
+            "depth": 0,
+            "state": "Completing"
+          },
+          {
+            "name": "항공권",
+            "depth": 1,
+            "state": "Active"
+          },
+          {
+            "name": "숙소",
+            "depth": 1,
+            "state": "Active"
+          },
+          {
+            "name": "사진",
+            "depth": 2,
+            "state": "Active"
+          }
+        ]
+      },
+      {
+        "time": 100,
+        "log": [
+          {
+            "text": "항공권: 매진",
+            "line": 33,
+            "thread": "main"
+          },
+          {
+            "text": "다시 고르기: 항공권이 없어요",
+            "line": 54,
+            "thread": "main"
+          }
+        ],
+        "finished": ["항공권", "사진", "숙소", "여행"],
+        "jobs": [
+          {
+            "name": "여행",
+            "depth": 0,
+            "state": "Cancelled"
+          },
+          {
+            "name": "항공권",
+            "depth": 1,
+            "state": "Cancelled"
+          },
+          {
+            "name": "숙소",
+            "depth": 1,
+            "state": "Cancelled"
+          },
+          {
+            "name": "사진",
+            "depth": 2,
+            "state": "Cancelled"
+          }
+        ]
+      }
+    ]
+  }
+}

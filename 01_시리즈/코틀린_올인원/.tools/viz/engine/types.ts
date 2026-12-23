@@ -49,7 +49,16 @@ export interface GraphView {
   note?: string;
 }
 
-export type View = TypesView | MemoryView | LanesView | GraphView;
+/** 막대 보기: 같은 단위로 잰 값 비교. 막대는 0에서 시작하고, 값은 글자로도 함께 적는다. */
+export interface BarsView {
+  type: 'bars';
+  title: string;
+  unit: string;
+  bars: { label: string; value: number; dim?: boolean }[];   // dim: 이 단계에서 견주지 않는 막대
+  note?: string;
+}
+
+export type View = TypesView | MemoryView | LanesView | GraphView | BarsView;
 
 export interface Predict {
   question: string;
