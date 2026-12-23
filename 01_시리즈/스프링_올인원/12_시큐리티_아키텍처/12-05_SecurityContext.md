@@ -6,14 +6,14 @@ track: "시큐리티"
 type: chapter
 level: 실무
 status: 완료
-animation: 계획
+animation: 완료
 star: true
 verified: 2026-11-05
 versions: "Spring Security 7.1 · Spring Framework 7.0 · Spring Boot 4.1"
 tags: [spring, spring/security]
 ---
 
-# 12-05. SecurityContext와 SecurityContextHolder
+# 12-05. SecurityContext와 SecurityContextHolder 🎬
 
 > [!abstract] 이 장에서 얻는 것
 > 🎯 **이 장이 답하는 질문**: 로그인한 사용자 정보는 어디에 보관되고, 어떻게 꺼낼까?
@@ -133,8 +133,7 @@ flowchart LR
 
 ### 4.3 요청 하나의 생애 — 꺼내고, 쓰고, 비운다
 
-> [!todo] 🎬 애니메이션 계획 — `12-05-context-lifecycle.svg`
-> 요청 시작 시 세션에서 `SecurityContext`를 꺼내 `ThreadLocal`에 넣고, 응답 후 깨끗이 비우는 장면. 아직 제작 전이라 아래 시퀀스 다이어그램과 단계 설명으로 대신해요.
+![[12-05-context-lifecycle.svg]]
 
 ```mermaid
 sequenceDiagram
