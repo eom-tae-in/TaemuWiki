@@ -1,0 +1,29 @@
+# 사람을 깨울 일만 적어요. 숫자는 우리 카페의 약속(SLO)이라 카페마다 달라요
+groups:
+  - name: cafe
+    rules:
+      - alert: 주문이느려요
+        expr: histogram_quantile(0.95, sum by (le) (rate(http_server_requests_milliseconds_bucket{method="POST", uri="/api/orders"}[5m]))) > 500
+        for: 5m
+        annotations: { summary: "주문 95%가 0.5초 안에 끝나지 않아요", next: "추적에서 느린 주문을 하나 열어 어디서 멈췄는지 봐요" }
+
+      - alert: 주문이실패해요
+        expr: >
+          sum(rate(http_server_requests_milliseconds_count{uri="/api/orders", outcome="SERVER_ERROR"}[5m]))
+          / sum(rate(http_server_requests_milliseconds_count{uri="/api/orders"}[5m])) > 0.01
+        for: 2m
+        annotations: { summary: "주문 100건 중 1건 넘게 우리 잘못으로 실패해요", next: "로그에서 level이 ERROR인 줄의 traceId를 봐요" }
+
+      - alert: 편지가쌓여요
+        expr: max(cafe_outbox_lag_seconds) > 60
+        for: 2m
+        annotations: { summary: "포인트와 알림이 1분 넘게 늦어요", next: "카프카가 살아 있는지부터 봐요" }
+
+      - alert: 못읽은편지가있어요
+        expr: sum(increase(cafe_dead_letters_total[10m])) > 0
+        annotations: { summary: "세 번 더 해도 안 된 편지가 orders-dlt에 있어요", next: "편지의 예외 헤더를 보고, 고친 뒤 다시 보내요" }
+
+      - alert: 정산이안끝났어요
+        expr: max(cafe_settlement_age_days) > 1
+        for: 6h
+        annotations: { summary: "아침 6시까지 어제 정산이 안 끝났어요", next: "BATCH_JOB_EXECUTION에서 마지막 실행의 상태를 봐요" }
