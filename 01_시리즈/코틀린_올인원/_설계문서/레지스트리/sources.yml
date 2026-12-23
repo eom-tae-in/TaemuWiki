@@ -29,6 +29,9 @@ sources:
   kotlin-docs:sealed-classes: { url: "https://kotlinlang.org/docs/sealed-classes.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:object-declarations: { url: "https://kotlinlang.org/docs/object-declarations.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:nested-classes: { url: "https://kotlinlang.org/docs/nested-classes.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:operator-overloading: { url: "https://kotlinlang.org/docs/operator-overloading.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:destructuring-declarations: { url: "https://kotlinlang.org/docs/destructuring-declarations.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:delegation: { url: "https://kotlinlang.org/docs/delegation.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:returns: { url: "https://kotlinlang.org/docs/returns.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:ranges: { url: "https://kotlinlang.org/docs/ranges.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:coding-conventions: { url: "https://kotlinlang.org/docs/coding-conventions.html", kind: docs, checked: 2026-12-23 }
@@ -42,7 +45,7 @@ sources:
   kotlin-docs:lambdas:              { url: "https://kotlinlang.org/docs/lambdas.html", kind: docs, checked: 2026-10-23 }
   kotlin-docs:inline-functions:     { url: "https://kotlinlang.org/docs/inline-functions.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:visibility-modifiers: { url: "https://kotlinlang.org/docs/visibility-modifiers.html", kind: docs, checked: 2026-10-22 }
-  kotlin-docs:delegated-properties: { url: "https://kotlinlang.org/docs/delegated-properties.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:delegated-properties: { url: "https://kotlinlang.org/docs/delegated-properties.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:inline-classes:       { url: "https://kotlinlang.org/docs/inline-classes.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:coroutines-overview:  { url: "https://kotlinlang.org/docs/coroutines-overview.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:debug-coroutines-with-idea: { url: "https://kotlinlang.org/docs/debug-coroutines-with-idea.html", kind: docs, checked: 2026-10-23 }
@@ -61,7 +64,7 @@ sources:
   kotlin-docs:whatsnew2220:         { url: "https://kotlinlang.org/docs/whatsnew2220.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:whatsnew23:           { url: "https://kotlinlang.org/docs/whatsnew23.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:whatsnew2320:         { url: "https://kotlinlang.org/docs/whatsnew2320.html", kind: docs, checked: 2026-10-22 }
-  kotlin-docs:whatsnew24:           { url: "https://kotlinlang.org/docs/whatsnew24.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:whatsnew24:           { url: "https://kotlinlang.org/docs/whatsnew24.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:whatsnew2420:         { url: "https://kotlinlang.org/docs/whatsnew2420.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:whatsnew-eap:         { url: "https://kotlinlang.org/docs/whatsnew-eap.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:faq:                  { url: "https://kotlinlang.org/docs/faq.html", kind: docs, checked: 2026-11-05 }
