@@ -8,5 +8,7 @@ tasks.register("verifyAll") {
         ":verifier:verifyCompileErrors",
         ":verifier:verifyBytecodeSnapshots",
         ":concurrency:verifyTraces",
+        ":command-line:test",
+        gradle.includedBuild("first-project").task(":test"),
     )
 }

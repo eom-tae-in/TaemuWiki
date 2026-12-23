@@ -1,0 +1,104 @@
+import java.io.File
+import java.nio.file.Files
+import kotlin.test.AfterTest
+import kotlin.test.Test
+import kotlin.test.assertContains
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
+import kotlin.test.assertTrue
+
+private data class Result(val exitCode: Int, val output: String)
+
+class CommandLineTest {
+    private val kotlinHome = File(System.getProperty("kotlin.home.dir"))
+    private val examples = File(System.getProperty("examples.dir"))
+    private val work = Files.createTempDirectory("command-line").toFile()
+    private val stdlib = kotlinHome.resolve("lib/kotlin-stdlib.jar").absolutePath
+
+    @AfterTest
+    fun cleanUp() {
+        work.deleteRecursively()
+    }
+
+    private fun run(vararg command: String): Result {
+        val process = ProcessBuilder(*command).directory(work).redirectErrorStream(true)
+            .apply { environment()["LC_ALL"] = System.getenv("LC_ALL") ?: "C.UTF-8" }
+            .start()
+        val output = process.inputStream.bufferedReader().readText()
+        return Result(process.waitFor(), output.trim())
+    }
+
+    private fun java(vararg args: String) =
+        run("java", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", *args)
+
+    /** 배포판의 kotlinc 스크립트와 같은 진입점(K2JVMCompiler)을 실행한다. */
+    private fun kotlinc(vararg args: String) = java(
+        "-Dkotlin.home=$kotlinHome", "-cp", "$kotlinHome/lib/*",
+        "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler", *args,
+    )
+
+    private fun program(name: String) = examples.resolve("programs/$name").absolutePath
+    private fun script(name: String) = examples.resolve("scripts/$name").absolutePath
+
+    @Test
+    fun compilingToDirectoryMakesClassFile() {
+        assertEquals(0, kotlinc(program("hello.kt"), "-d", "out").exitCode)
+        assertTrue(work.resolve("out/HelloKt.class").exists())
+        assertEquals("안녕, 코틀린!", java("-cp", "out", "HelloKt").output)
+    }
+
+    @Test
+    fun jarWithoutRuntimeNeedsStandardLibrary() {
+        kotlinc(program("names.kt"), "-d", "names.jar")
+        val failed = java("-jar", "names.jar")
+        assertNotEquals(0, failed.exitCode)
+        assertContains(failed.output, "java.lang.NoClassDefFoundError: kotlin/")
+
+        val withLibrary = java("-cp", "names.jar${File.pathSeparator}$stdlib", "NamesKt", "준호", "민지")
+        assertEquals("안녕, 민지!\n안녕, 준호!", withLibrary.output)
+    }
+
+    @Test
+    fun jarWithRuntimeRunsAlone() {
+        kotlinc(program("names.kt"), "-d", "small.jar")
+        kotlinc(program("names.kt"), "-include-runtime", "-d", "names.jar")
+        assertEquals("안녕, 자바!\n안녕, 코틀린!", java("-jar", "names.jar").output)
+        assertTrue(work.resolve("small.jar").length() < 10_000)
+        assertTrue(work.resolve("names.jar").length() > 1_000_000)
+    }
+
+    @Test
+    fun helloDoesNotTouchStandardLibrary() {
+        kotlinc(program("hello.kt"), "-d", "hello.jar")
+        assertEquals("안녕, 코틀린!", java("-jar", "hello.jar").output)
+    }
+
+    @Test
+    fun scriptRunsWithoutMain() {
+        assertEquals("2개, 합계 31000원\n무료 배송", kotlinc("-script", script("calc.kts"), "--", "12000", "19000").output)
+        assertEquals("1개, 합계 9000원", kotlinc("-script", script("calc.kts"), "--", "9000").output)
+    }
+
+    @Test
+    fun scriptIsCompiledBeforeRunning() {
+        val result = kotlinc("-script", script("broken.kts"))
+        assertNotEquals(0, result.exitCode)
+        assertContains(result.output, "initializer type mismatch: expected 'Int', actual 'String'.")
+        assertFalse(result.output.contains("문제가 없어 보여요\n"))
+    }
+
+    @Test
+    fun mainKtsResolvesLibrary() {
+        val mainKts = kotlinHome.resolve("lib/kotlin-main-kts.jar").absolutePath
+        val result = kotlinc("-cp", mainKts, "-script", script("days-left.main.kts"), "--", "2026-01-01", "2026-12-31")
+        assertEquals("2026-01-01부터 2026-12-31까지 364일", result.output)
+    }
+
+    @Test
+    fun replMustBeEnabledExplicitly() {
+        val result = kotlinc()
+        assertNotEquals(0, result.exitCode)
+        assertContains(result.output, "Kotlin REPL is deprecated and should be enabled explicitly for now; please use the '-Xrepl' option")
+    }
+}
