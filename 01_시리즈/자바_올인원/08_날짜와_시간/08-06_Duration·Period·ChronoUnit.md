@@ -275,9 +275,9 @@ Duration.ofHours(24).equals(Duration.ofDays(1)) = true
 - **"몇 일 남음" 표시는 사용자의 날짜로.** D-day 계산은 `DAYS.between(오늘(사용자 시간대), 마감일)`이에요. 서버 UTC 날짜로 세면 한국 오전 0~9시 사이에 하루씩 틀려요.
 
 > [!danger] 🔥 실무 사고 — "첫 달 무료 체험이 1월 말 가입자만 최대 3일 짧아요"
-> **증상**: "가입 후 1개월 무료" 프로모션에서, 1월 29~31일 가입자의 무료 기간이 2월 28일에 끝났다는 항의가 들어왔어요. 반대로 같은 사람들이 "1개월 이상 이용자 쿠폰"은 3월 1일이 돼서야 받았어요. 두 기능이 서로 다른 날을 "1개월"로 봤어요.
+> **증상**: "가입 후 1개월 무료" 프로모션에서, 1월 29\~31일 가입자의 무료 기간이 2월 28일에 끝났다는 항의가 들어왔어요. 반대로 같은 사람들이 "1개월 이상 이용자 쿠폰"은 3월 1일이 돼서야 받았어요. 두 기능이 서로 다른 날을 "1개월"로 봤어요.
 > **원인**: 만료일은 `join.plusMonths(1)`(말일 보정 → 2월 28일)로 계산했고, 쿠폰 조건은 `ChronoUnit.MONTHS.between(join, today) >= 1`(완전한 한 달 → 3월 1일)로 계산했어요. 4절 함정 2의 어긋남이 두 팀 코드에 갈라져 들어갔어요.
-> **해결**: "1개월 경과"를 하나의 메서드 `hasPassedOneMonth(join, today) = !today.isBefore(join.plusMonths(1))`로 통일하고, 약관에 "1개월 = 다음 달 같은 날, 그 날이 없으면 그달 말일"을 명시했어요. 1월 29~31일 가입자를 경계 테스트에 넣었어요.
+> **해결**: "1개월 경과"를 하나의 메서드 `hasPassedOneMonth(join, today) = !today.isBefore(join.plusMonths(1))`로 통일하고, 약관에 "1개월 = 다음 달 같은 날, 그 날이 없으면 그달 말일"을 명시했어요. 1월 29\~31일 가입자를 경계 테스트에 넣었어요.
 > **교훈**: 날짜 산술에서 "더하기"와 "세기"는 대칭이 아니에요. 같은 개념(1개월)은 **한 곳에서 한 가지 방법으로** 계산하고, 말일 가입자로 테스트하세요.
 
 ### 🎤 면접 포인트
@@ -288,6 +288,6 @@ Duration.ofHours(24).equals(Duration.ofDays(1)) = true
 
 ### 🔗 근거
 
-- 실행 확인(JDK 25.0.4.1): `Amounts.java`(①~④), `Traps.java`(①~⑥: 잘림, 말일 0개월, 2월 29일생 나이, 서머타임 12:00 vs 13:00·23시간, 단위 불일치 예외, `truncatedTo`), 예측·퀴즈 코드, 음수 `Duration`의 부분 값, `long overflow`, `Period`·`Duration`의 `equals`
+- 실행 확인(JDK 25.0.4.1): `Amounts.java`(①\~④), `Traps.java`(①\~⑥: 잘림, 말일 0개월, 2월 29일생 나이, 서머타임 12:00 vs 13:00·23시간, 단위 불일치 예외, `truncatedTo`), 예측·퀴즈 코드, 음수 `Duration`의 부분 값, `long overflow`, `Period`·`Duration`의 `equals`
 - JDK 25 소스: `java.time.LocalDate#monthsUntil`, `java.time.Duration`(`seconds`/`nanos` 표현), `java.time.temporal.ChronoUnit`(`isDateBased`, `isDurationEstimated`)
 - `java.time.Duration`·`Period`·`ChronoUnit` Javadoc(@since 9: `toXxxPart`, `dividedBy(Duration)`, `truncatedTo`; @since 18: `isPositive`)

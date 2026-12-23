@@ -296,7 +296,7 @@ JDK에는 HTTP/3 **서버**가 없어서, HTTP/1.1·2·3를 모두 하는 Caddy�
 
 ### 🛠️ 직접 해보기
 
-실습 파일: `_examples/22-05/` (`HttpLab.java` — ①~⑦, `H2Mini.java` — TLS + ALPN 위의 미니 HTTP/2 서버(프레임 기록, 응답은 `:status 200` 한 바이트 + DATA), ⑤는 `keytool`로 `work/`에 이틀짜리 임시 인증서를 만들고 끝나면 지워요 / `http3/` — JDK 26 이상이 필요한 실습: `Http3Lab.java`(⑧~⑩, Caddy를 도커로 띄우고 끝나면 지워요), `Caddyfile`, `TimeoutBody.java`(본문까지 걸리는 `timeout`, 25에서도 돌아가요) / 퀴즈 확인 `quiz/Quiz.java`)
+실습 파일: `_examples/22-05/` (`HttpLab.java` — ①\~⑦, `H2Mini.java` — TLS + ALPN 위의 미니 HTTP/2 서버(프레임 기록, 응답은 `:status 200` 한 바이트 + DATA), ⑤는 `keytool`로 `work/`에 이틀짜리 임시 인증서를 만들고 끝나면 지워요 / `http3/` — JDK 26 이상이 필요한 실습: `Http3Lab.java`(⑧\~⑩, Caddy를 도커로 띄우고 끝나면 지워요), `Caddyfile`, `TimeoutBody.java`(본문까지 걸리는 `timeout`, 25에서도 돌아가요) / 퀴즈 확인 `quiz/Quiz.java`)
 
 > [!todo] 🛠️ 실습
 > ```bash

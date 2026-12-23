@@ -327,6 +327,6 @@ root.color = BLACK;
 
 ### 🔗 근거
 
-- 실행 확인(JDK 25.0.4.1): `TreeDump.java`(삽입 과정 7단계, 높이: 1천 17/12, 백만 37/24, 1~7 → `2B[1B, 4R[3B, 6B[5R, 7R]]]`), `Navi.java`(①~⑥), `Build.java`(115 ms vs 20 ms, 높이 37 vs 20), 퀴즈 1(`FDBA [0, 60] [90]`)
+- 실행 확인(JDK 25.0.4.1): `TreeDump.java`(삽입 과정 7단계, 높이: 1천 17/12, 백만 37/24, 1\~7 → `2B[1B, 4R[3B, 6B[5R, 7R]]]`), `Navi.java`(①\~⑥), `Build.java`(115 ms vs 20 ms, 높이 37 vs 20), 퀴즈 1(`FDBA [0, 60] [90]`)
 - JDK 25 소스: `java.util.TreeMap`(`Entry`, `RED = false`·`BLACK = true`, `fixAfterInsertion`, `rotateLeft`, `buildFromSorted`·`computeRedLevel`, `putFirst`의 `UnsupportedOperationException`, 주석의 "Cormen, Leiserson, and Rivest", `@author Josh Bloch and Doug Lea`)
 - Cormen·Leiserson·Rivest·Stein, 『Introduction to Algorithms』 13장 · R. Sedgewick, "Left-leaning Red-Black Trees"(2008) · JEP 431

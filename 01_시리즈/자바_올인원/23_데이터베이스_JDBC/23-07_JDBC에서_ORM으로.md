@@ -14,8 +14,8 @@ tags: [java/jdbc, level/3, interview]
 # 23-07. JDBC에서 ORM으로 — 반복은 덜고, 무엇이 숨겨지는지는 알고
 
 > [!abstract] 🧭 이 노트의 자리
-> **앞에서**(23-01~06) JDBC를 맨손으로 다뤘어요. 실무 코드는 대부분 그 위의 도구를 써요: 스프링의 **JdbcTemplate**, SQL을 따로 적는 **MyBatis**, 객체를 저장하듯 쓰는 **JPA/Hibernate**. 이 노트는 각 도구가 JDBC의 무엇을 대신해 주고, 그 대가로 무엇을 숨기는지 봐요.
-> **이 노트**에서는 세 도구의 원리를 줄인 실습용 구현(MiniJdbcTemplate·MiniMapper·Session)을 만들어 H2와 진짜 PostgreSQL 16에 붙였어요. 같은 조회가 네 방식 모두 **같은 SQL 한 줄**이 됐고, 중복 키는 H2(오류 코드 23505)와 PostgreSQL(0)에서 똑같이 `DuplicateKeyException`으로 번역됐어요. ORM 세션에서 같은 id를 두 번 찾자 **SQL 1번, 같은 객체**였고, 필드를 바꾸자 `flush()` 때 `UPDATE`가 저절로 나갔어요. 팀 20개의 회원을 지연 로딩으로 세자 **SQL 21번(N+1)**, 늦춘 연결에서 약 90~100ms였고, 배치 페치는 3번, join fetch는 **1번**(약 10ms)이었어요.
+> **앞에서**(23-01\~06) JDBC를 맨손으로 다뤘어요. 실무 코드는 대부분 그 위의 도구를 써요: 스프링의 **JdbcTemplate**, SQL을 따로 적는 **MyBatis**, 객체를 저장하듯 쓰는 **JPA/Hibernate**. 이 노트는 각 도구가 JDBC의 무엇을 대신해 주고, 그 대가로 무엇을 숨기는지 봐요.
+> **이 노트**에서는 세 도구의 원리를 줄인 실습용 구현(MiniJdbcTemplate·MiniMapper·Session)을 만들어 H2와 진짜 PostgreSQL 16에 붙였어요. 같은 조회가 네 방식 모두 **같은 SQL 한 줄**이 됐고, 중복 키는 H2(오류 코드 23505)와 PostgreSQL(0)에서 똑같이 `DuplicateKeyException`으로 번역됐어요. ORM 세션에서 같은 id를 두 번 찾자 **SQL 1번, 같은 객체**였고, 필드를 바꾸자 `flush()` 때 `UPDATE`가 저절로 나갔어요. 팀 20개의 회원을 지연 로딩으로 세자 **SQL 21번(N+1)**, 늦춘 연결에서 약 90\~100ms였고, 배치 페치는 3번, join fetch는 **1번**(약 10ms)이었어요.
 > **다음**은 DB 연동에서 실제로 자주 터지는 함정들이에요: [[23-08_DB_연동_실무_함정|23-08 DB 연동 실무 함정]]
 >
 > **본편** 약 45분 · **🔎 더 깊이**는 두 번째 읽을 때 · 난이도 🌳 Lv3
@@ -308,7 +308,7 @@ for (Team t : teams) total += t.members.size();          // 팀마다 SQL 1번�
 
 ### 🛠️ 직접 해보기
 
-실습 파일: `_examples/23-07/` (`OrmLab.java` — 미니 드라이버와 `lib/`를 컴파일하고 PostgreSQL 16을 띄워 자식 JVM(`OrmChild.java`)에서 ①~⑥을 돌린 뒤 정리 / `lib/jdbc/` — `MiniJdbcTemplate`, `DataAccessException` 계층, 실행된 SQL을 모으는 `SqlLog` / `lib/mapper/MiniMapper.java` — 애너테이션 SQL + 동적 프록시 / `lib/orm/Session.java` — 식별자 지도·변경 감지·쓰기 지연·지연 로딩·배치 페치·join fetch / `lib/model/` — `Team`, `Member` 엔티티 / `driver/`, `Pg.java` / `real/` — **진짜 스프링 JDBC 7.1.1 · MyBatis 3.6.0 · Hibernate 7.4.18**로 ⑦~⑬을 돌리는 메이븐 프로젝트(`RealOrmLab.java`, `Entities.java`, `PgDocker.java`; SQL은 datasource-proxy로 기록) / 퀴즈 확인 `quiz/Quiz.java`).
+실습 파일: `_examples/23-07/` (`OrmLab.java` — 미니 드라이버와 `lib/`를 컴파일하고 PostgreSQL 16을 띄워 자식 JVM(`OrmChild.java`)에서 ①\~⑥을 돌린 뒤 정리 / `lib/jdbc/` — `MiniJdbcTemplate`, `DataAccessException` 계층, 실행된 SQL을 모으는 `SqlLog` / `lib/mapper/MiniMapper.java` — 애너테이션 SQL + 동적 프록시 / `lib/orm/Session.java` — 식별자 지도·변경 감지·쓰기 지연·지연 로딩·배치 페치·join fetch / `lib/model/` — `Team`, `Member` 엔티티 / `driver/`, `Pg.java` / `real/` — **진짜 스프링 JDBC 7.1.1 · MyBatis 3.6.0 · Hibernate 7.4.18**로 ⑦\~⑬을 돌리는 메이븐 프로젝트(`RealOrmLab.java`, `Entities.java`, `PgDocker.java`; SQL은 datasource-proxy로 기록) / 퀴즈 확인 `quiz/Quiz.java`).
 
 
 > [!todo] 🛠️ 실습

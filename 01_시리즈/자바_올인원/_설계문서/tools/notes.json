@@ -1079,7 +1079,7 @@
    "anim": false,
    "deep": false,
    "preview": true,
-   "desc": "Preview(23~27, 27에서 5번째, JEP 532) 미리 보기",
+   "desc": "Preview(23~27, JEP 532까지 다섯 번) 뒤 28에서 철회된 기능 살펴보기",
    "dir": "05_타입_설계_심화"
   },
   {

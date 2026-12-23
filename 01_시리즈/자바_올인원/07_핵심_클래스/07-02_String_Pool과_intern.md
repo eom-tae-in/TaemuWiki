@@ -296,7 +296,7 @@ JDK 6까지 문자열 풀은 힙이 아니라 **PermGen**(클래스 정보가 �
 
 ### 🔗 근거
 
-- 실행 확인(JDK 25.0.4): `Pool.java`(①~⑬), `PrePooled.java`(기본/`-Xshare:off`), `javap -c`(⑥⑦⑧은 `ldc "java"`, ⑨⑩은 `makeConcatWithConstants`), `PoolGc.java` + `jcmd VM.stringtable`(keep 1,000,028 / drop 28, 공유 표 8,292), `InternCost.java`(intern 151~193ms vs 맵 42~60ms, 2코어 리눅스), `-XX:+PrintFlagsFinal`(`StringTableSize=65536`, `UseStringDeduplication=false`)
+- 실행 확인(JDK 25.0.4): `Pool.java`(①\~⑬), `PrePooled.java`(기본/`-Xshare:off`), `javap -c`(⑥⑦⑧은 `ldc "java"`, ⑨⑩은 `makeConcatWithConstants`), `PoolGc.java` + `jcmd VM.stringtable`(keep 1,000,028 / drop 28, 공유 표 8,292), `InternCost.java`(intern 151\~193ms vs 맵 42\~60ms, 2코어 리눅스), `-XX:+PrintFlagsFinal`(`StringTableSize=65536`, `UseStringDeduplication=false`)
 - JDK 25 `java.lang.String` 소스·Javadoc(`intern()` 규칙, `String(String original)`이 `value`를 공유)
 - JLS 25 §3.10.5 (String Literals: 같은 내용의 리터럴은 같은 인스턴스), §15.29 (Constant Expressions), §4.12.4 (상수 변수)
 - JVMS 25 §5.1 (런타임 상수 풀과 문자열 리터럴), §6.5 `ldc`
