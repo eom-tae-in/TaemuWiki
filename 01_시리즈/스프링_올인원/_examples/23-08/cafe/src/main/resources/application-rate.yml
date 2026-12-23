@@ -1,0 +1,4 @@
+cafe:
+  discount:
+    policy: rate
+    rate-percent: 10
