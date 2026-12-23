@@ -33,3 +33,5 @@ include(
 
 // 독자가 폴더째 복사해 쓰는 독립 프로젝트 (08-03)
 includeBuild("first-project")
+// 모듈 셋으로 된 빌드 연습용 독립 프로젝트 (46-02~46-04)
+includeBuild("gradle-lab")

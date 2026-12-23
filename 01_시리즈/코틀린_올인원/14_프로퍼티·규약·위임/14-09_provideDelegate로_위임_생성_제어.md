@@ -155,7 +155,7 @@ private val first$delegate = Announce(log).provideDelegate(this, this::first)
 
 - **[[14-07_위임_프로퍼티|위임 프로퍼티]]**: `getValue`와 `setValue`에 더해지는 셋째 규약이에요.
 - **[[13-02_객체_초기화_순서|초기화 순서]]**: 언제 불리는지를 정하는 규칙이에요.
-- **[[05-03_빌드와_의존성_기초|Gradle]]**: 빌드 파일의 `val name by tasks.registering { … }`가 프로퍼티 이름으로 일을 등록하는 방식이 이것이에요.
+- **[[05-03_빌드와_의존성_기초|Gradle]]**: 빌드 파일의 `val name by tasks.registering { … }`가 이것으로 만들어졌어요. Gradle 9.6부터는 이 모양을 권하지 않고 `tasks.register("name") { … }`를 쓰게 해요.
 
 ## 8. 실전 판단 기준과 대안
 

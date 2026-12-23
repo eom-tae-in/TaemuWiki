@@ -412,6 +412,16 @@ sources:
   kotlin-docs:mixing-java-kotlin: { url: "https://kotlinlang.org/docs/mixing-java-kotlin-intellij.html", kind: docs, checked: 2026-12-24, note: "자바 프로젝트에 코틀린 더하기, J2K" }
   kotlin-docs:lombok-plugin: { url: "https://kotlinlang.org/docs/lombok.html", kind: docs, checked: 2026-12-24 }
   kotlin-docs:all-open-plugin: { url: "https://kotlinlang.org/docs/all-open-plugin.html", kind: docs, checked: 2026-12-24 }
+  # Gradle과 빌드 (46)
+  gradle-docs:kotlin-dsl: { url: "https://docs.gradle.org/current/userguide/kotlin_dsl.html", kind: docs, checked: 2026-12-24, note: "접근자, 지연 설정" }
+  gradle-docs:groovy-to-kotlin: { url: "https://docs.gradle.org/current/userguide/migrating_from_groovy_to_kotlin_dsl.html", kind: docs, checked: 2026-12-24 }
+  gradle-docs:configurations: { url: "https://docs.gradle.org/current/userguide/dependency_configurations.html", kind: docs, checked: 2026-12-24 }
+  gradle-docs:java-library: { url: "https://docs.gradle.org/current/userguide/java_library_plugin.html", kind: docs, checked: 2026-12-24, note: "api와 implementation 고르기" }
+  gradle-docs:version-catalogs: { url: "https://docs.gradle.org/current/userguide/version_catalogs.html", kind: docs, checked: 2026-12-24 }
+  gradle-docs:platforms: { url: "https://docs.gradle.org/current/userguide/platforms.html", kind: docs, checked: 2026-12-24, note: "BOM" }
+  gradle-docs:dependency-best-practices: { url: "https://docs.gradle.org/current/userguide/best_practices_dependencies.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:gradle-compiler-options: { url: "https://kotlinlang.org/docs/gradle-compiler-options.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:gradle-compilation-and-caches: { url: "https://kotlinlang.org/docs/gradle-compilation-and-caches.html", kind: docs, checked: 2026-12-24 }
 
 
   # --- 이 저장소의 검증 산출물 (근거로 인용 가능) ---

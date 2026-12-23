@@ -4,11 +4,14 @@ package conc.testing
 import kotlinx.coroutines.CopyableThrowable
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
+import kotlin.time.Duration.Companion.milliseconds
 
 // region lost-caller
 suspend fun heatOven(): Int = withContext(Dispatchers.Default) {
+    delay(10.milliseconds)   // 데우는 중
     error("오븐이 꺼졌어요")
 }
 
