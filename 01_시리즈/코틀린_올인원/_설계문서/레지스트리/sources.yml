@@ -67,6 +67,7 @@ sources:
   kotlin-docs:composing-suspending-functions: { url: "https://kotlinlang.org/docs/composing-suspending-functions.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:coroutines-cancellation: { url: "https://kotlinlang.org/docs/coroutines-cancellation.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:coroutines-exception-handling: { url: "https://kotlinlang.org/docs/exception-handling.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:flow: { url: "https://kotlinlang.org/docs/coroutines-flow.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:coroutine-context-and-dispatchers: { url: "https://kotlinlang.org/docs/coroutine-context-and-dispatchers.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:debug-coroutines-with-idea: { url: "https://kotlinlang.org/docs/debug-coroutines-with-idea.html", kind: docs, checked: 2026-10-23 }
   kotlin-docs:coroutines-debugging: { url: "https://kotlinlang.org/docs/coroutines-debugging.html", kind: docs, checked: 2026-10-23 }
@@ -228,9 +229,35 @@ sources:
   coroutines-api:isDispatchNeeded: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-dispatcher/is-dispatch-needed.html", kind: api, checked: 2026-12-23 }
   coroutines-api:CompletionStage.await: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.future/await.html", kind: api, checked: 2026-12-23 }
   coroutines-api:Promise.await: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/await.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:Flow: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-flow/", kind: api, checked: 2026-12-23 }
+  coroutines-api:flow-builder: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/flow.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:collect: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/collect.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:launchIn: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/launch-in.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:flowOn: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/flow-on.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:buffer: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/buffer.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:conflate: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/conflate.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:collectLatest: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/collect-latest.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:catch: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/catch.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:onCompletion: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/on-completion.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:retryWhen: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/retry-when.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:take: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/take.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:cancellable: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/cancellable.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:callbackFlow: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/callback-flow.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:channelFlow: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/channel-flow.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:zip: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/zip.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:combine: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/combine.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:flatMapLatest: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/flat-map-latest.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:flatMapConcat: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/flat-map-concat.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:flatMapMerge: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/flat-map-merge.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:debounce: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/debounce.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:transform: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/transform.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:distinctUntilChanged: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/distinct-until-changed.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:awaitClose: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.channels/await-close.html", kind: api, checked: 2026-12-23 }
   repo:kotlinx.coroutines: { url: "https://github.com/Kotlin/kotlinx.coroutines", kind: repo, checked: 2026-12-23 }
   kotlinx-coroutines:annotations:   { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/common/src/Annotations.kt", kind: repo, checked: 2026-10-22 }
   kotlinx-coroutines:changes:       { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/master/CHANGES.md", kind: repo, checked: 2026-12-23 }
+  kotlinx-coroutines:Flow: { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/1.11.0/kotlinx-coroutines-core/common/src/flow/Flow.kt", kind: repo, checked: 2026-12-23 }
+  kotlinx-coroutines:SafeCollector: { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/1.11.0/kotlinx-coroutines-core/common/src/flow/internal/SafeCollector.common.kt", kind: repo, checked: 2026-12-23 }
   kotlinx-coroutines:CoroutineScheduler: { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/1.11.0/kotlinx-coroutines-core/jvm/src/scheduling/CoroutineScheduler.kt", kind: repo, checked: 2026-12-23 }
   kotlinx-coroutines:DispatchedContinuation: { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/1.11.0/kotlinx-coroutines-core/common/src/internal/DispatchedContinuation.kt", kind: repo, checked: 2026-12-23 }
 
