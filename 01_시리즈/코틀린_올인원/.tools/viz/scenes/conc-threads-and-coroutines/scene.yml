@@ -1,0 +1,21 @@
+id: conc-threads-and-coroutines
+code: V15
+title: 프로세스·스레드·코루틴의 관계
+kind: D+T
+learning_goal: >
+  스레드는 스택을 따로 갖고 힙을 함께 쓰며, 코어는 스레드를 바꿔 가며 실행하고, 코루틴은 스레드 위에서 실행되다가
+  중단하면 내려오고 재개하면 다시 올라타는 작업이라는 것을 설명할 수 있어요.
+misconceptions:
+  - "같은 함수를 부른 두 스레드는 지역 변수를 함께 쓴다"
+  - "코루틴은 가벼운 스레드이므로 스레드가 필요 없다"
+  - "코루틴이 delay로 기다리면 스레드도 기다린다"
+docs: ["04-01", "24-02"]
+data: hand
+model: concept
+model_note: >
+  코어, 스레드, 코루틴이 "지금 무엇을 하는지"만 남긴 개념 모델이에요. "올라탄다"는 비유예요. 실제로는 디스패처가 재개할 작업을
+  스레드의 할 일 줄에 넣어요. 결과의 순서는 ThreadBasicsTest와 TwoOnOneThreadTest가 확인해요.
+layers: [language]
+sources: [java-spec:runtime-data-areas, kotlin-docs:coroutines-overview, repo:test#ThreadBasicsTest, repo:test#TwoOnOneThreadTest]
+verified_with: { kotlin: "2.5.0", jdk: "21" }
+priority: P1
