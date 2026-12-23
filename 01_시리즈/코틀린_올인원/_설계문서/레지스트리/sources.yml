@@ -395,6 +395,15 @@ sources:
   repo:ktor-application: { url: "https://github.com/ktorio/ktor/blob/3.6.3/ktor-server/ktor-server-core/common/src/io/ktor/server/application/Application.kt", kind: repo, checked: 2026-12-24, note: "Application은 CoroutineScope" }
   spring-docs:coroutines: { url: "https://docs.spring.io/spring-framework/reference/languages/kotlin/coroutines.html", kind: docs, checked: 2026-12-24 }
 
+  # 플랫폼 개요 (39)
+  kotlin-docs:native-libraries: { url: "https://kotlinlang.org/docs/native-libraries.html", kind: docs, checked: 2026-12-24, note: "klib의 구조와 직렬화된 IR" }
+  kotlin-docs:js-reflection: { url: "https://kotlinlang.org/docs/js-reflection.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:js-ir-compiler: { url: "https://kotlinlang.org/docs/js-ir-compiler.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:web-overview: { url: "https://kotlinlang.org/docs/web-overview.html", kind: docs, checked: 2026-12-24, note: "JS와 Wasm 고르기 표" }
+  kotlin-docs:native-target-support: { url: "https://kotlinlang.org/docs/native-target-support.html", kind: docs, checked: 2026-12-24, note: "타깃 등급과 빌드할 수 있는 컴퓨터" }
+  android-docs:d8: { url: "https://developer.android.com/tools/d8", kind: docs, checked: 2026-12-24, note: "바이트코드를 DEX로" }
+
+
   # --- 이 저장소의 검증 산출물 (근거로 인용 가능) ---
   repo:snapshot:                    { url: "examples/platform-jvm/bytecode-snapshots/", kind: repo, note: "javap 스냅숏. 키 뒤에 #파일명" }
   repo:test:                        { url: "examples/", kind: repo, note: "테스트 이름. 키 뒤에 #클래스.함수" }
