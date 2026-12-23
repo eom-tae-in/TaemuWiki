@@ -169,6 +169,17 @@ sources:
   kotlin-api:kotlin.RequiresOptIn:   { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-requires-opt-in/", kind: api, checked: 2026-12-23 }
   kotlin-api:kotlin.coroutines:     { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/", kind: api, checked: 2026-10-22 }
   kotlin-api:kotlin.coroutines.intrinsics: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines.intrinsics/", kind: api, checked: 2026-10-22 }
+  kotlin-api:Continuation: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-continuation/", kind: api, checked: 2026-12-23 }
+  kotlin-api:suspendCoroutine: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/suspend-coroutine.html", kind: api, checked: 2026-12-23 }
+  kotlin-api:startCoroutine: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/start-coroutine.html", kind: api, checked: 2026-12-23 }
+  kotlin-api:createCoroutine: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/create-coroutine.html", kind: api, checked: 2026-12-23 }
+  kotlin-api:ContinuationInterceptor: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-continuation-interceptor/", kind: api, checked: 2026-12-23 }
+  kotlin-api:RestrictsSuspension: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-restricts-suspension/", kind: api, checked: 2026-12-23 }
+  kotlin-api:suspendCoroutineUninterceptedOrReturn: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines.intrinsics/suspend-coroutine-unintercepted-or-return.html", kind: api, checked: 2026-12-23 }
+  kotlin-api:sequence-builder: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.sequences/sequence.html", kind: api, checked: 2026-12-23 }
+  kotlin-api:SequenceScope: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.sequences/-sequence-scope/", kind: api, checked: 2026-12-23 }
+  kotlin-stdlib:ContinuationImpl: { url: "https://github.com/JetBrains/kotlin/blob/v2.5.0/libraries/stdlib/jvm/src/kotlin/coroutines/jvm/internal/ContinuationImpl.kt", kind: repo, checked: 2026-12-23 }
+  kotlin-stdlib:SequenceBuilder: { url: "https://github.com/JetBrains/kotlin/blob/v2.5.0/libraries/stdlib/src/kotlin/collections/SequenceBuilder.kt", kind: repo, checked: 2026-12-23 }
   kotlin-api:kotlin.concurrent.atomics: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.concurrent.atomics/", kind: api, checked: 2026-10-22 }
 
   # --- 라이브러리 저장소 ---
@@ -212,9 +223,16 @@ sources:
   coroutines-api:suspendCancellableCoroutine: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/suspend-cancellable-coroutine.html", kind: api, checked: 2026-12-23 }
   coroutines-api:coroutineScope-function: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/coroutine-scope.html", kind: api, checked: 2026-12-23 }
   coroutines-api:delay: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/delay.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:CancellableContinuation: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-cancellable-continuation/", kind: api, checked: 2026-12-23 }
+  coroutines-api:CoroutineDispatcher: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-dispatcher/", kind: api, checked: 2026-12-23 }
+  coroutines-api:isDispatchNeeded: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-dispatcher/is-dispatch-needed.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:CompletionStage.await: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.future/await.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:Promise.await: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/await.html", kind: api, checked: 2026-12-23 }
   repo:kotlinx.coroutines: { url: "https://github.com/Kotlin/kotlinx.coroutines", kind: repo, checked: 2026-12-23 }
   kotlinx-coroutines:annotations:   { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/common/src/Annotations.kt", kind: repo, checked: 2026-10-22 }
   kotlinx-coroutines:changes:       { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/master/CHANGES.md", kind: repo, checked: 2026-12-23 }
+  kotlinx-coroutines:CoroutineScheduler: { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/1.11.0/kotlinx-coroutines-core/jvm/src/scheduling/CoroutineScheduler.kt", kind: repo, checked: 2026-12-23 }
+  kotlinx-coroutines:DispatchedContinuation: { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/1.11.0/kotlinx-coroutines-core/common/src/internal/DispatchedContinuation.kt", kind: repo, checked: 2026-12-23 }
 
   # --- 개발 도구 공식 문서 (코틀린 밖) ---
   git-docs:what-is-git:             { url: "https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F", kind: docs, checked: 2026-12-23 }

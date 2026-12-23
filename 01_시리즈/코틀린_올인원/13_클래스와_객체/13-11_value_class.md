@@ -199,7 +199,7 @@ fun boxingPlaces(): List<Int> {
 **오해 2 — "감싸면 느려진다."** 매개변수나 지역 변수로 쓰는 동안은 원래 값과 같은 모양으로 다녀요. 느려질까 봐 `Int`를 그대로 쓸 이유는 거의 없어요.
 
 > [!warning] ⚠️ 함정
-> **JVM에서 `@JvmInline`을 빼면 컴파일되지 않아요.** `value class Tag(val name: String)`만 적으면 Kotlin 2.5.0은 `Value classes without '@JvmInline' annotation are not yet supported.`라고 해요. 여러 플랫폼이 함께 쓰는 코드(commonMain)에서는 `import kotlin.jvm.JvmInline`을 적어요. JVM이 아닌 곳에서는 이 애너테이션이 아무 일도 하지 않아요.
+> **JVM에서 `@JvmInline`을 빼면 컴파일되지 않아요.** `value class Tag(val name: String)`만 적으면 Kotlin 2.5.0은 `Value classes without '@JvmInline' annotation are not yet supported.`라고 해요. 여러 플랫폼이 함께 쓰는 코드(commonMain)에서는 `import kotlin.jvm.JvmInline`을 적어요. JVM이 아닌 곳에서는 이 어노테이션이 아무 일도 하지 않아요.
 
 ## 10. 주의점 — 성능·안전성·유지보수
 

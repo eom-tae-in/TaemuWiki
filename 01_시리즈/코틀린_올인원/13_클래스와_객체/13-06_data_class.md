@@ -158,7 +158,7 @@ data class Email private constructor(val value: String) {
 fun broken(email: Email): Email = email.copy(value = "골뱅이 없음") // ❌ 컴파일 오류(INVISIBLE_REFERENCE)
 ```
 
-마지막 줄은 `Cannot access 'fun copy(value: String = ...): Email': it is private in …`로 막혀요. 애너테이션이 없으면 Kotlin 2.5.0에서도 **경고만** 나오고 `email.copy(value = "골뱅이 없음")`이 실제로 돼요. 경고에는 `This will become an error in a future release.`라고 적혀 있어요. 버전을 못 박지 않았으니, 기다리지 말고 지금 애너테이션을 붙여요.
+마지막 줄은 `Cannot access 'fun copy(value: String = ...): Email': it is private in …`로 막혀요. 어노테이션이 없으면 Kotlin 2.5.0에서도 **경고만** 나오고 `email.copy(value = "골뱅이 없음")`이 실제로 돼요. 경고에는 `This will become an error in a future release.`라고 적혀 있어요. 버전을 못 박지 않았으니, 기다리지 말고 지금 어노테이션을 붙여요.
 
 ## 6. 내부에서는
 
