@@ -12,6 +12,14 @@ sources:
   kotlin-docs:strings:              { url: "https://kotlinlang.org/docs/strings.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:equality:             { url: "https://kotlinlang.org/docs/equality.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:data-classes:         { url: "https://kotlinlang.org/docs/data-classes.html", kind: docs, checked: 2026-11-05 }
+  kotlin-docs:packages: { url: "https://kotlinlang.org/docs/packages.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:kotlin-doc: { url: "https://kotlinlang.org/docs/kotlin-doc.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:properties: { url: "https://kotlinlang.org/docs/properties.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:booleans: { url: "https://kotlinlang.org/docs/booleans.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:unsigned-integer-types: { url: "https://kotlinlang.org/docs/unsigned-integer-types.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:returns: { url: "https://kotlinlang.org/docs/returns.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:ranges: { url: "https://kotlinlang.org/docs/ranges.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:coding-conventions: { url: "https://kotlinlang.org/docs/coding-conventions.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:control-flow:         { url: "https://kotlinlang.org/docs/control-flow.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:collections-overview: { url: "https://kotlinlang.org/docs/collections-overview.html", kind: docs, checked: 2026-11-11 }
   kotlin-docs:list-operations:      { url: "https://kotlinlang.org/docs/list-operations.html", kind: docs, checked: 2026-11-11 }
