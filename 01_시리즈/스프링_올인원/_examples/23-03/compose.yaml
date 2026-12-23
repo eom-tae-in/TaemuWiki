@@ -1,0 +1,9 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: cafe
+      POSTGRES_USER: cafe
+      POSTGRES_PASSWORD: cafe
+    ports:
+      - "5432:5432"
