@@ -68,7 +68,7 @@ scenes:
     docs:
       - "16-01"
     goal: 선언 타입과 실제 객체 타입을 바꿔 가며 멤버/확장 중 무엇이 호출되는지 예측
-    data: compile+trace
+    data: hand
     priority: P2
   - code: V08
     id: core-init-order

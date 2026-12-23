@@ -60,6 +60,8 @@ sources:
   kotlin-docs:native-swift-export:  { url: "https://kotlinlang.org/docs/native-swift-export.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:kotlin-lsp:           { url: "https://kotlinlang.org/docs/kotlin-lsp.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:whatsnew20:           { url: "https://kotlinlang.org/docs/whatsnew20.html", kind: docs, checked: 2026-10-23 }
+  kotlin-docs:whatsnew1620:         { url: "https://kotlinlang.org/docs/whatsnew1620.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:whatsnew2020:         { url: "https://kotlinlang.org/docs/whatsnew2020.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:whatsnew22:           { url: "https://kotlinlang.org/docs/whatsnew22.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:whatsnew2220:         { url: "https://kotlinlang.org/docs/whatsnew2220.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:whatsnew23:           { url: "https://kotlinlang.org/docs/whatsnew23.html", kind: docs, checked: 2026-10-22 }
@@ -101,6 +103,10 @@ sources:
   java-spec:class-file-format:      { url: "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-4.html", kind: spec, checked: 2026-12-23, note: "표 4.1-A 클래스 파일 주 버전" }
   kotlin-docs:basic-types:          { url: "https://kotlinlang.org/docs/basic-types.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:generics:             { url: "https://kotlinlang.org/docs/generics.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:extensions:           { url: "https://kotlinlang.org/docs/extensions.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:this-expressions:     { url: "https://kotlinlang.org/docs/this-expressions.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:scope-functions:      { url: "https://kotlinlang.org/docs/scope-functions.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:context-parameters:   { url: "https://kotlinlang.org/docs/context-parameters.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:type-aliases:         { url: "https://kotlinlang.org/docs/type-aliases.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:using-builders-with-builder-inference: { url: "https://kotlinlang.org/docs/using-builders-with-builder-inference.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:js-to-kotlin-interop: { url: "https://kotlinlang.org/docs/js-to-kotlin-interop.html", kind: docs, checked: 2026-12-23 }
@@ -116,6 +122,7 @@ sources:
   keep:rich-errors:                 { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0441-rich-errors-motivation.md", kind: keep, checked: 2026-10-22 }
   keep:scripting-support:           { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0075-scripting-support.md", kind: keep, checked: 2026-12-23 }
   keep:guards:                      { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0371-guards.md", kind: keep, checked: 2026-12-23 }
+  keep:context-parameters:          { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0367-context-parameters.md", kind: keep, checked: 2026-12-23 }
   keep:repository:                   { url: "https://github.com/Kotlin/KEEP", kind: keep, checked: 2026-12-23 }
 
   # --- API ---
@@ -160,6 +167,7 @@ sources:
   jetbrains-blog:kotlin-1-3:         { url: "https://blog.jetbrains.com/kotlin/2018/10/kotlin-1-3/", kind: blog, checked: 2026-12-23 }
   jetbrains-blog:kmp-stable-2023:    { url: "https://blog.jetbrains.com/kotlin/2023/11/kotlin-multiplatform-stable/", kind: blog, checked: 2026-12-23 }
   jetbrains-blog:kotlin-2-0:         { url: "https://blog.jetbrains.com/kotlin/2024/05/celebrating-kotlin-2-0-fast-smart-and-multiplatform/", kind: blog, checked: 2026-12-23 }
+  jetbrains-blog:context-parameters-2025: { url: "https://blog.jetbrains.com/kotlin/2025/04/update-on-context-parameters/", kind: blog, checked: 2026-12-23 }
   android-blog:io-2019:              { url: "https://android-developers.googleblog.com/2019/05/google-io-2019-empowering-developers-to-build-experiences-on-Android-Play.html", kind: blog, checked: 2026-12-23 }
   android-docs:kotlin-first:         { url: "https://developer.android.com/kotlin/first", kind: docs, checked: 2026-12-23 }
   kotlin-foundation:structure:       { url: "https://kotlinfoundation.org/structure/", kind: docs, checked: 2026-12-23 }
