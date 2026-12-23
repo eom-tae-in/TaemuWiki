@@ -108,6 +108,17 @@ Objects.requireNonNull → point는 필수예요
 
 `requireNonNull`은 생성자에서 특히 유용해요. 잘못된 `null`을 **받는 순간** 막으면, 나중에 엉뚱한 곳에서 NPE가 나는 것보다 원인을 훨씬 빨리 찾아요.
 
+> [!example]- 🔮 예측해 보기: `Objects.equals`는 배열 내용도 비교해 줄까? (클릭해서 정답 확인)
+> ```java
+> int[] a = {1, 2}, b = {1, 2};
+> System.out.println(a.equals(b) + " " + Objects.equals(a, b)
+>         + " " + Objects.deepEquals(a, b) + " " + Arrays.equals(a, b));
+> ```
+> **정답**: `false false true true`
+> **해설**: 배열은 `equals`를 재정의하지 않아서 `Object`의 것(같은 객체인가)을 써요. `Objects.equals(a, b)`는 `null`만 막아 줄 뿐 결국 `a.equals(b)`를 부르니 똑같이 `false`예요. `Objects.deepEquals`는 둘 다 배열이면 `Arrays`의 비교로 넘겨서 내용까지 봐요.
+> **흔한 오해**: "`Objects.equals`는 안전한 비교니까 배열도 알아서 해 준다." 안전하다는 건 `null`에 대해서만이에요.
+> **더 생각해 보기**: 배열 필드가 있는 `record`도 같은 함정에 빠져요. 자동으로 만들어진 `equals`가 배열을 `==`처럼 비교하거든요. 필드를 `List`로 바꾸는 게 가장 간단해요.
+
 ## 6. 📌 한 장 요약
 
 > [!success] 📌 한 장 요약 — 복습할 땐 이것만

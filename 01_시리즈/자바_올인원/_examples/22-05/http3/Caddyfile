@@ -1,0 +1,22 @@
+{
+	auto_https disable_redirects
+	skip_install_trust
+	servers :8443 {
+		protocols h1 h2 h3
+	}
+	servers :8444 {
+		protocols h1 h2
+	}
+}
+
+# HTTP/3까지 켠 서버 (TCP 8443 + UDP 8443)
+https://localhost:8443 {
+	tls internal
+	respond "proto={http.request.proto}"
+}
+
+# HTTP/3를 끈 서버 (TCP 8444만) — UDP가 막힌 사내망 흉내
+https://localhost:8444 {
+	tls internal
+	respond "proto={http.request.proto}"
+}

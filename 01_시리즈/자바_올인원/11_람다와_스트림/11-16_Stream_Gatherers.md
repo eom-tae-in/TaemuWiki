@@ -133,6 +133,19 @@ static <T> Gatherer<T, ?, T> dedupeConsecutive() {
 > [!warning] ⚠️ 함정: 상태는 반드시 `initializer` 안에서 만드세요
 > `Gatherer`를 만드는 메서드에서 `Set<K> seen = new HashSet<>();`을 만든 뒤 통합 함수가 그걸 캡처하게 쓰면, **같은 `Gatherer` 객체를 두 번 쓸 때** 앞의 상태가 남아 있어요. 상수(`static final`)로 저장해 여러 스트림이 함께 쓰면 상태가 섞이고, 병렬에서는 경쟁 조건까지 생겨요. 상태는 `initializer`(`HashSet::new`)로 **실행할 때마다 새로** 만들어지게 하세요. 그래야 `Gatherer` 객체 하나를 안전하게 재사용할 수 있어요. `Collector`의 공급자와 같은 원칙이에요.
 
+> [!example]- 🔮 예측해 보기: 먼저 멈춘 `Gatherer`도 마무리를 할까? (클릭해서 정답 확인)
+> ```java
+> Gatherer<Integer, int[], Integer> sumUntil10 = Gatherer.ofSequential(
+>         () -> new int[1],                                                   // 초기화: 합계
+>         Gatherer.Integrator.of((sum, x, down) -> { sum[0] += x; return sum[0] < 10; }),   // 10이 되면 false
+>         (sum, down) -> down.push(sum[0]));                                  // 마무리: 합계 내보내기
+> System.out.println(Stream.iterate(1, x -> x + 1).gather(sumUntil10).toList());
+> ```
+> **정답**: `[10]`
+> **해설**: 통합 함수가 `false`를 돌려주는 건 "원소를 그만 받겠다"는 뜻이지 "끝났으니 버려라"가 아니에요. 단락해도 **마무리 함수는 꼭 한 번** 불려요. 그래서 1 + 2 + 3 + 4 = 10에서 멈추고, 마무리가 합계 하나를 내보냈어요. 무한 스트림인데도 끝난 건 단락 덕분이에요.
+> **흔한 오해**: "중간에 멈추면 결과가 비거나, 무한 스트림이라 안 끝난다." 멈춤과 마무리는 따로 정하는 함수예요.
+> **더 생각해 보기**: 통합 함수는 `down.push`를 한 번도 부르지 않았어요. "다 모은 뒤 마지막에 내보내기"는 이렇게 마무리에서 하고, "그때그때 내보내기"는 통합에서 해요. 미리 만들어 둔 `fold`와 `scan`의 차이가 바로 이거예요.
+
 **핵심 정리** — 상태가 있고 순차 전용이면 `Gatherer.ofSequential(초기화, 통합)`. 먼저 멈출 수 있으면 `Integrator.of`(반환 `false` = 단락), 절대 안 멈추면 `Integrator.ofGreedy`. 상태는 `initializer`에서 새로 — 그래야 재사용·병렬에 안전하다.
 
 ## 5. 병렬과 합치기

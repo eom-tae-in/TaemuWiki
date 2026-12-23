@@ -55,7 +55,7 @@ pub.offer(item, (sub, it) -> { dropped++; return false; }); // 차면 버림 처
 - **문제: 빠른 쪽이 느린 쪽을 덮쳐요.** 배압이 없으면 생산자는 1000개를 0~1ms에 다 밀어 넣고 끝났지만, 소비자가 못 처리한 항목이 메모리에 **999개**까지 쌓였어요. 실제 서비스에서는 메시지 브로커에서 읽는 속도가 DB에 쓰는 속도보다 빠를 때, 이 큐가 힙을 다 먹고 `OutOfMemoryError`로 끝나요(16장).
 - **리액티브 스트림의 답: 받을 만큼만 요청.** Reactive Streams 규약(2015)과 이를 그대로 옮긴 JDK 9의 `java.util.concurrent.Flow`(JEP 266)는 구독자가 `request(n)`으로 **받을 수 있는 개수**를 알리고, 발행자는 그보다 많이 보내지 않게 정했어요(14-19). 구독자가 1개씩 요청하자 `SubmissionPublisher`는 버퍼 16칸(+ 전달 중 1개, 그래서 "쌓인 최대 17")을 넘기지 않았어요. 그다음은 정책이에요. `submit`은 버퍼가 차면 **생산자를 기다리게** 해서 1000개를 모두 처리했고(생산자 1127~1143ms), `offer`는 **버리는** 쪽을 골라 17~18개만 처리하고 982~983개를 버렸어요. 실시간 시세처럼 최신 값만 중요하면 버리기, 주문처럼 하나도 잃으면 안 되면 기다리기예요.
 - **가상 스레드의 답: 크기가 정해진 블로킹 큐.** 같은 문제를 가상 스레드로 풀면, 생산자가 `ArrayBlockingQueue(16).put()`을 부르다 큐가 차면 **그냥 막혀요**. 막힌 가상 스레드는 캐리어를 내놓으니 비용이 거의 없고, 결과는 `submit`과 같은 배압이었어요(쌓인 최대 16, 생산자 1233~1264ms). 다만 이건 **같은 JVM 안**의 이야기예요. 네트워크 너머(클라이언트 ↔ 서버, 서버 ↔ DB)까지 "얼마만큼 보내라"를 전파하는 건 리액티브 규약과 그것을 지원하는 프로토콜·드라이버(Reactor Netty, R2DBC, RSocket)가 잘하는 영역이에요.
-- **Reactor에서는 연산자로.** Project Reactor의 `Flux`는 `limitRate(n)`(위로 요청을 n개씩), `onBackpressureDrop()`(버리기), `onBackpressureBuffer(크기)`(정해진 만큼 쌓기), `onBackpressureLatest()`(최신만) 같은 연산자로 이 정책을 고르게 해요.
+- **Reactor에서는 연산자로.** Project Reactor의 `Flux`는 `limitRate(n)`(위로 요청을 n개씩), `onBackpressureDrop()`(버리기), `onBackpressureBuffer(크기)`(정해진 만큼 쌓기), `onBackpressureLatest()`(최신만) 같은 연산자로 이 정책을 고르게 해요. 진짜 Reactor로 돌리면 정책에 따라 처리한 개수와 **마지막 값**이 달라져요(④).
 
 **핵심 정리** — 배압 없으면 쌓이고(실측 999개), `Flow`는 `request(n)`만큼만 보내며 `submit`은 기다리기(실측 1000개 처리), `offer`는 버리기(실측 982~983개 버림). 가상 스레드는 크기가 정해진 블로킹 큐로 같은 배압(실측 쌓인 최대 16). 네트워크 너머까지 배압을 전파하는 건 리액티브 쪽의 강점이에요.
 
@@ -82,7 +82,7 @@ int total = a.get() + b.get() + c.get();
 ```
 
 ```java
-// Spring WebFlux + Reactor로 쓰면(실행하지 않은 예시)
+// Spring WebFlux + Reactor로 쓰면(실제로 돌린 전체 코드는 real/의 WebfluxLab.java, 결과는 ⑥)
 @GetMapping("/checkout/{id}")
 Mono<Receipt> checkout(@PathVariable String id) {
     return Mono.zip(stock.reserve(id), price.quote(id), coupon.find(id))     // 세 호출을 동시에
@@ -92,9 +92,7 @@ Mono<Receipt> checkout(@PathVariable String id) {
 }
 ```
 
-> [!warning] WebFlux·Reactor 코드는 실행하지 않은 예시예요
-> 이 환경은 외부 라이브러리를 받을 수 없어서, 리액티브 쪽은 JDK의 `CompletableFuture`와 논블로킹 타이머(30ms 뒤 결과를 채우는 `ScheduledExecutorService`)로 같은 구조를 흉내 냈어요.
-
+②의 콜백 조합은 JDK의 `CompletableFuture`와 논블로킹 타이머(30ms 뒤 결과를 채우는 `ScheduledExecutorService`)로 리액티브의 구조를 흉내 낸 거예요. 진짜 Reactor와 WebFlux로 돌린 결과는 더 깊이의 ④~⑦에 있어요.
 - **처리량은 비슷해요.** 논블로킹 콜백 조합은 스레드를 막지 않고 1000개 요청의 3000개 호출을 타이머 스레드 하나가 완료시켜 **49~66ms**였어요. 가상 스레드도 세 호출을 동시에 하면 **63~67ms**로 비슷했고, OS 스레드는 둘 다 11개였어요. 플랫폼 풀 200은 블로킹 때문에 **504~536ms**, OS 스레드 211개였어요(26-04와 같은 이유). "리액티브여야 많은 동시 요청을 견딘다"는 말은 가상 스레드 이후로는 더 이상 맞지 않아요.
 - **동시성은 어느 쪽이든 표현해야 해요.** 가상 스레드로 **순서대로** 쓰면 요청마다 90ms라 105~120ms였어요. 동시에 할 수 있는 호출은 직접 갈라야(fork) 63~67ms가 돼요. 리액티브는 `zip`·`flatMap`으로 동시성을 연산자에 담고, 가상 스레드는 실행기나 구조적 동시성(`StructuredTaskScope`, JDK 25 기준 프리뷰, 14-17)으로 담아요. **기다림을 싸게 만드는 것**과 **동시에 하는 것**은 다른 문제예요.
 - **코드 모양이 달라요.** 리액티브 코드는 `Mono`·`Flux`를 반환하고, 반복문·`try/catch`·`if` 대신 `flatMap`·`onErrorResume`·`filter` 같은 연산자를 써요. 한 곳이 리액티브면 호출하는 쪽도 리액티브여야 이득이 있어서(블로킹 JDBC 하나가 끼면 이벤트 루프가 막혀요) 라이브러리 전체가 리액티브 버전이어야 해요(R2DBC, 리액티브 Redis·Kafka 클라이언트). 가상 스레드는 기존 JDBC·`RestClient`·`synchronized` 코드를 그대로 써요(JDK 24+, 26-04).
@@ -111,7 +109,7 @@ Mono<Receipt> checkout(@PathVariable String id) {
 
 - **누가 불렀는지가 남는가.** 가상 스레드에서 난 예외는 `reserveStock → checkout → handleBlocking` 순서로 **호출 경로**가 스택에 그대로 남았어요. 평범한 메서드 호출이니까요. 콜백 조합은 예외가 **타이머 스레드**에서 콜백을 실행하다 났기 때문에, 스택에는 콜백 람다와 실행기 내부 프레임만 있고 "어느 요청 처리 코드가 이 사슬을 만들었는지"(`handleReactive`)는 없어요. Reactor는 이를 보완하려고 `checkpoint()` 연산자, 조립 시점 추적(`Hooks.onOperatorDebug()`, 비용이 커서 운영에선 주의), 빌드 시점에 추적 정보를 넣는 `reactor-tools` 같은 도구를 둬요.
 - **스레드 덤프·프로파일러·로그 문맥.** 가상 스레드는 `jcmd <pid> Thread.dump_to_file -format=json`으로 가상 스레드까지 덤프되고(14-16), 프로파일러의 호출 트리도 평소처럼 읽혀요. 리액티브는 일이 여러 스레드로 옮겨 다녀 `ThreadLocal` 기반 MDC·보안 문맥이 끊기기 쉬워서, Reactor의 `Context`와 문맥 전파 라이브러리로 따로 옮겨 줘요. 26-02의 "현재 스레드 = 현재 요청" 가정이 리액티브에서는 성립하지 않아요.
-- **이벤트 루프를 막지 마세요.** WebFlux의 Netty는 CPU 수 정도의 이벤트 루프 스레드로 모든 연결을 처리해요. 그 스레드에서 블로킹 호출(JDBC, `Thread.sleep`, 파일 I/O) 하나가 돌면 **그 루프의 모든 요청이 멈춰요**. 블로킹이 꼭 필요하면 `subscribeOn(Schedulers.boundedElastic())`로 별도 스레드로 보내고, 테스트에서 BlockHound 같은 도구로 이벤트 루프 블로킹을 잡아요.
+- **이벤트 루프를 막지 마세요.** WebFlux의 Netty는 CPU 수 정도의 이벤트 루프 스레드로 모든 연결을 처리해요. 그 스레드에서 블로킹 호출(JDBC, `Thread.sleep`, 파일 I/O) 하나가 돌면 **그 루프의 모든 요청이 멈춰요**. 진짜 WebFlux에서 100ms짜리 블로킹 요청 100개가 도는 동안, 상관없는 `/ping`이 **4~12ms에서 2.4~3.0초**로 늘었어요(⑦). 블로킹이 꼭 필요하면 `subscribeOn(Schedulers.boundedElastic())`로 별도 스레드로 보내고, 테스트에서 BlockHound 같은 도구로 이벤트 루프 블로킹을 잡아요.
 
 **핵심 정리** — 가상 스레드는 호출 경로가 스택에 남고(실측 `reserveStock → checkout → handleBlocking`), 콜백 조합은 람다만 남음(실측). 리액티브는 `checkpoint`·디버그 훅·`Context`로 보완해야 하고, 이벤트 루프에서 블로킹은 금지(`boundedElastic`으로 격리).
 
@@ -213,18 +211,69 @@ Mono<Receipt> checkout(@PathVariable String id) {
 
 ### 🛠️ 직접 해보기
 
-실습 파일: `_examples/26-05/` (`ReactiveLab.java` — ① `SubmissionPublisher`의 `submit`·`offer`, 무제한 큐, 가상 스레드 + 블로킹 큐로 배압 비교, ② 논블로킹 타이머로 만든 가짜 서비스를 `CompletableFuture`로 조합 vs 가상 스레드(순서대로·동시에) vs 플랫폼 풀 200, ③ 예외의 스택 트레이스 비교 / 퀴즈 확인 `quiz/Quiz.java`).
+실습 파일: `_examples/26-05/` (`ReactiveLab.java` — ① `SubmissionPublisher`의 `submit`·`offer`, 무제한 큐, 가상 스레드 + 블로킹 큐로 배압 비교, ② 논블로킹 타이머로 만든 가짜 서비스를 `CompletableFuture`로 조합 vs 가상 스레드(순서대로·동시에) vs 플랫폼 풀 200, ③ 예외의 스택 트레이스 비교 / 퀴즈 확인 `quiz/Quiz.java`). **진짜 Reactor·WebFlux**는 `real/`에 있어요(`WebfluxLab.java` ④~⑦, 메이븐 필요).
 
 > [!todo] 🛠️ 실습
 > ```bash
 > cd _examples/26-05
 > java -Dstdout.encoding=UTF-8 ReactiveLab.java
 > java quiz/Quiz.java
+> cd real && mvn -q compile exec:exec      # 진짜 Reactor·WebFlux
 > ```
 > **변형 과제**
 > 1. ①의 구독자가 처음에 `request(Long.MAX_VALUE)`를 하게 바꿔 보세요. `submit`과 `offer`의 결과가 어떻게 바뀌나요? "무제한 요청"이 왜 배압을 끄는 것과 같을까요?
 > 2. ②의 가상 스레드 동시 호출을 `StructuredTaskScope`(JDK 25 프리뷰, `--enable-preview --source 25`)로 바꾸고, 세 호출 중 하나가 예외를 던지면 나머지가 취소되는지 확인해 보세요(14-17).
 > 3. ③의 콜백 사슬에 `.whenComplete((v, e) -> ...)`로 "이 사슬을 만든 요청 ID"를 직접 로그에 남겨 보세요. 리액티브에서 문맥을 들고 다니는 일이 왜 따로 필요한지 느껴 보세요.
+
+#### 진짜 Reactor와 WebFlux로 다시
+
+Spring Boot 4.2.1의 WebFlux(Reactor, Netty 서버)로 본편의 주장을 하나씩 확인했어요.
+
+```text
+④ Reactor의 배압 연산자 — 1ms마다 하나씩 쏟아지는 뜨거운 소스 500개, 소비자는 항목마다 5ms
+  아무것도 안 함               → 처리 8개, 마지막 값 7, 버림 처리기 0번 | OverflowException: Could not emit tick 8 due to lack of requests (interval doesn't support small downstream requests that replenish slower than the ticks)
+  onBackpressureDrop()        → 처리 104개, 마지막 값 498, 버림 처리기 396번 | 정상 종료
+  onBackpressureLatest()      → 처리 105개, 마지막 값 499, 버림 처리기 0번 | 정상 종료
+  onBackpressureBuffer(50)    → 처리 63개, 마지막 값 62, 버림 처리기 0번 | OverflowException: The receiver is overrun by more signals than expected (bounded queue...)
+  차가운 소스 + limitRate(10) → 위로 올라간 request(n) [10, 8, 8, 8, 8] … 모두 13번
+```
+
+- **시계는 기다려 주지 않아요.** 1ms마다 값을 내는 뜨거운 소스에 느린 소비자를 붙이고 아무 정책도 안 고르면, 9번째 값에서 **오류로 끝나요**. 정책을 고르지 않는 것도 선택이고, 그 결과가 `OverflowException`이에요.
+- **버리기와 최신만의 차이는 마지막 값이에요.** 둘 다 약 100개를 처리했지만 `Latest`는 늘 마지막 값 499로 끝나요. `Drop`은 498처럼 조금 모자랄 수 있어요. 화면에 현재 시세를 보여 줄 때 이 차이가 중요해요.
+- **버퍼는 시간을 벌 뿐이에요.** 50칸을 주자 63개까지 버티다 결국 넘쳤어요. 계속 느린 소비자는 버퍼로 고칠 수 없어요.
+- **`limitRate(10)`은 나눠서 달라고 해요.** 처음에 10개, 그다음부터 75%인 8개씩 미리 요청했어요. 소스가 기다릴 줄 아는 차가운 소스일 때만 통하는 방법이에요.
+
+```text
+⑤ 조립과 구독, 스택 트레이스, Context
+  구독 전 실행 0번, 두 번 구독 뒤 실행 2번 | cache()를 붙이면 1번
+  그냥 실패         → 우리 메서드 [lambda$reserveStock$0]
+  checkpoint("재고") → *__checkpoint ⇢ 재고 확인
+  Context 읽기      → 요청 A-17 / boundedElastic
+  ThreadLocal 읽기  → 요청 null
+```
+
+- **조립은 실행이 아니에요.** 만들기만 하면 0번, 두 번 구독하면 2번 실행돼요. 결과를 나눠 쓰려면 `cache()`를 붙여요.
+- **스택에는 람다만, `checkpoint`는 이름을 남겨요.** 람다가 들어 있던 메서드 이름은 보이지만 **누가 불렀는지**는 없어요. `checkpoint("재고 확인")`을 달자 예외에 그 이름이 붙었어요.
+- **`ThreadLocal`은 끊기고 `Context`는 따라가요.** 스레드가 바뀌자 `ThreadLocal`은 `null`, `Context`는 `A-17`이었어요.
+
+```text
+⑥ 본문의 WebFlux 컨트롤러 — 세 서비스 각 30ms, CPU 4개
+  /checkout/1        → 200 {"id":"1","total":1100}
+  /checkout/sold-out → 200 {"id":"sold-out","total":-1}  ← onErrorResume
+  /checkout/slow     → 500  ← timeout(1초)은 났지만, onErrorResume은 StockException만 받아서 500
+  동시에 300번       → {200=300} 응답 52~206ms(가운데 143ms) | 요청을 받은 스레드 [reactor-http-epoll-1, reactor-http-epoll-2, reactor-http-epoll-3, reactor-http-epoll-4]
+```
+
+- **세 호출이 동시에 나가요.** 각각 30ms인데 요청 300개가 이벤트 루프 스레드 4개로 약 0.2초에 끝났어요.
+- **오류 처리는 적은 것만 해요.** 품절은 `onErrorResume`이 받아 200으로 바꿨지만, 시간 초과는 다른 예외라 그대로 500이 됐어요. `timeout`을 달았다면 `TimeoutException`도 어떻게 답할지 정해 두세요.
+
+```text
+⑦ 이벤트 루프를 막으면 — 100ms 블로킹 요청 100개가 도는 동안 상관없는 /ping
+  /blocking 100개 → {200=100} 응답 105~3184ms(가운데 1338ms) | 그동안 /ping 20개 → {200=20} 응답 2421~3043ms(가운데 2428ms) | 블로킹이 돈 스레드 [reactor-http-epoll-N]
+  /isolated 100개 → {200=100} 응답 108~314ms(가운데 211ms) | 그동안 /ping 20개 → {200=20} 응답 4~12ms(가운데 8ms) | 블로킹이 돈 스레드 [boundedElastic-N]
+```
+
+- **범인은 막힌 이벤트 루프예요.** `/blocking`은 100ms짜리 일을 이벤트 루프 4개에서 차례로 해서 3초가 넘게 걸렸고, 아무 잘못 없는 `/ping`까지 2.4초 넘게 기다렸어요. `subscribeOn(Schedulers.boundedElastic())` 한 줄로 격리하자 `/ping`은 4~12ms로 돌아왔어요.
 
 ### 🔬 내부 동작
 
@@ -285,7 +334,7 @@ Netty의 이벤트 루프는 `Selector` 하나로 수많은 연결의 읽기·�
 > **증상**: 메시지 브로커에서 이벤트를 읽어 푸시 알림을 보내는 서버가, 야간 대량 발송 때마다 힙이 가득 차 `OutOfMemoryError`로 재시작했어요. 낮에는 멀쩡했어요.
 > **원인**: 소비 코드가 브로커에서 받은 이벤트를 `Flux`로 만들고, 바로 `publishOn` + 무제한 버퍼(`onBackpressureBuffer()` 크기 지정 없음)를 거쳐 외부 푸시 API로 보내고 있었어요. 푸시 API가 초당 처리 한도에 걸려 느려지자, 위쪽은 계속 받고 아래쪽은 못 내보내 버퍼가 끝없이 커졌어요(①의 "배압 없음"과 같은 모양). 배압 연산자를 썼지만 **크기를 정하지 않아** 실제로는 배압이 없었던 거예요.
 > **해결**: 버퍼 크기를 정하고(`onBackpressureBuffer(10_000, 넘치면 실패 처리)`), `limitRate`로 브로커 쪽 요청량을 푸시 API 처리량에 맞췄어요. 푸시 API 호출에는 동시 실행 수 제한(`flatMap(…, 동시성 32)`)을 걸었어요. 넘친 이벤트는 재시도 큐로 보내고 그 개수를 대시보드에 올렸어요.
-> **교훈**: 배압은 "연산자를 쓴다"가 아니라 **"어딘가에 크기 제한이 있다"**예요. 무제한 버퍼는 배압이 아니라 OOM 예약이에요. 리액티브든 가상 스레드든, 생산자와 소비자 사이에 정해진 크기와 넘칠 때의 정책을 두세요.
+> **교훈**: 배압은 "연산자를 쓴다"가 아니라 **"어딘가에 크기 제한이 있다"예요**. 무제한 버퍼는 배압이 아니라 OOM 예약이에요. 리액티브든 가상 스레드든, 생산자와 소비자 사이에 정해진 크기와 넘칠 때의 정책을 두세요.
 
 ### 🎤 면접 포인트
 
@@ -295,6 +344,7 @@ Netty의 이벤트 루프는 `Selector` 하나로 수많은 연결의 읽기·�
 
 ### 🔗 근거
 
+- 실행 확인(JDK 25.0.5.1, Spring Boot 4.2.1 WebFlux, CPU 4개): `real/`의 `web/WebfluxLab.java`(④~⑦, 세 번 실행. 처리 개수는 몇 개, 시간은 실행마다 달랐고 순서와 결론은 같음)
 - 실행 확인(JDK 25.0.4.1): `ReactiveLab.java`(① `submit` 생산자 1127~1143ms·1000개 처리, `offer` 17~18개 처리·982~983개 버림, 무제한 큐 999개 쌓임, 가상 스레드 + 블로킹 큐 쌓인 최대 16; ② 콜백 조합 49~66ms, 가상 스레드 순서대로 105~120ms·동시 63~67ms, 플랫폼 풀 200 504~536ms·OS 스레드 211개; ③ 스택 트레이스 비교; 세 번 실행), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint`, JDK 21에서도 동일)
 - Reactive Streams 1.0 명세(reactive-streams.org), JEP 266(`Flow`), JEP 444·491·505·506, `java.util.concurrent.SubmissionPublisher` API 문서
 - 2026-10-30 확인: [Reactor 릴리스](https://github.com/reactor/reactor/releases), [Reactor 2025.0 소식](https://www.infoq.com/news/2025/11/java-news-roundup-nov03-2025), [Spring Framework 7 — WebFlux 문서](https://docs.spring.io/spring-framework/reference/web-reactive.html), [Spring 7·Boot 4 소식(MVC·WebFlux API 버전 관리)](https://www.infoq.com/news/2025/11/spring-7-spring-boot-4)

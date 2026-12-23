@@ -233,12 +233,13 @@ DNS 질문은 헤더 12바이트(ID, 플래그, 개수들) + 이름(`4shop4test0
 
 ### 🛠️ 직접 해보기
 
-실습 파일: `_examples/22-03/` (`UdpLab.java` — ①~⑦, `MiniDump.java` — 22-02와 같은 미니 패킷 캡처 / 퀴즈 확인 `quiz/Quiz.java`)
+실습 파일: `_examples/22-03/` (`UdpLab.java` — ①~⑦, `MiniDump.java` — 22-02와 같은 미니 패킷 캡처 / `McastLab.java` — ⑧ 멀티캐스트 가입·탈퇴, ⑨ 브로드캐스트 허락 / 퀴즈 확인 `quiz/Quiz.java`)
 
 > [!todo] 🛠️ 실습
 > ```bash
 > cd _examples/22-03
 > sudo java --enable-native-access=ALL-UNNAMED -Dstdout.encoding=UTF-8 UdpLab.java   # 리눅스, ①의 캡처와 ④의 /proc/net/snmp
+> java -Dstdout.encoding=UTF-8 McastLab.java                                       # ⑧⑨ 멀티캐스트(이 컴퓨터 안에서만)
 > java -Dstdout.encoding=UTF-8 quiz/Quiz.java
 > ```
 > **변형 과제**
@@ -262,16 +263,34 @@ UDP 데이터그램이 아무도 없는 포트에 닿으면 받는 기계의 커
 
 #### 멀티캐스트와 브로드캐스트
 
-**브로드캐스트**는 같은 네트워크의 모든 기계에(`255.255.255.255` 또는 서브넷 브로드캐스트 주소), **멀티캐스트**는 그룹(`224.0.0.0/4`)에 가입한 기계들에게만 한 번 보내 여러 대가 받게 해요. 연결이 없는 UDP라서 가능한 일이에요. JDK 17부터는 `DatagramSocket.joinGroup(group, interface)`로 바로 가입할 수 있고, `DatagramChannel`의 `join`도 있어요. 실습 환경에선 패킷이 바깥 네트워크로 나갈 수 있어 직접 돌리지 않았어요.
+**브로드캐스트**는 같은 네트워크의 모든 기계에(`255.255.255.255` 또는 서브넷 브로드캐스트 주소), **멀티캐스트**는 그룹(`224.0.0.0/4`)에 가입한 기계들에게만 한 번 보내 여러 대가 받게 해요. 연결이 없는 UDP라서 가능한 일이에요. JDK 17부터는 `DatagramSocket.joinGroup(group, interface)`로 바로 가입할 수 있고, `DatagramChannel`의 `join`도 있어요. 패킷이 바깥 네트워크로 나가지 않게 루프백(`lo`)과 TTL 0으로 돌려 봤어요.
 
-> [!warning] 아래 코드는 실행하지 않은 예시예요
-> ```java
-> DatagramSocket s = new DatagramSocket(null);        // 아직 묶지 않음
-> s.setReuseAddress(true);                            // 같은 포트를 여러 프로그램이 함께 받도록
-> s.bind(new InetSocketAddress(6789));
-> s.joinGroup(new InetSocketAddress(InetAddress.getByName("239.1.2.3"), 0), NetworkInterface.getByName("eth0"));
-> ```
+```java
+DatagramSocket s = new DatagramSocket(null);        // 아직 묶지 않음
+s.setReuseAddress(true);                            // 같은 포트를 여러 소켓이 함께 받도록
+s.bind(new InetSocketAddress(6789));
+s.joinGroup(new InetSocketAddress("239.1.2.3", 6789), NetworkInterface.getByName("lo"));   // 진짜 네트워크라면 "eth0"·"en0"
+```
 
+```text
+⑧ 멀티캐스트 — 같은 포트에 소켓 3개, A와 B만 239.1.2.3 그룹에 가입
+  보내는 소켓의 기본 TTL 1(같은 네트워크까지만) → 0(이 컴퓨터 안에서만)으로 바꿈
+  그룹으로 한 번 보냄         → A [가격 1200] | B [가격 1200] | C(가입 안 함) []
+  B가 leaveGroup한 뒤         → A [가격 1300] | B []
+  127.0.0.1로 그냥 보냄       → A [] | B [] | C [귓속말] ← 포트를 함께 써도 유니캐스트는 한 소켓만
+```
+
+- **한 번 보내면 가입한 모두가 받아요.** 보내는 쪽은 누가 듣는지 몰라요. 같은 포트를 열었어도 그룹에 가입하지 않은 C는 못 받았고, B는 탈퇴하자 바로 끊겼어요.
+- **TTL이 울타리예요.** 멀티캐스트의 기본 TTL은 1이라 라우터를 넘지 못해요. 더 멀리 보내려면 TTL을 올리고 라우터 설정도 필요해서, 멀티캐스트는 보통 한 네트워크 안에서만 써요. 클라우드 네트워크는 아예 막아 둔 곳도 많아요.
+- **`SO_REUSEADDR`로 포트를 함께 쓸 땐 조심하세요.** 멀티캐스트는 모두에게 가지만, 평범한 유니캐스트는 **한 소켓만** 받았어요(여기선 나중에 묶은 C). 두 프로그램이 같은 포트를 열면 하나는 조용히 굶어요.
+
+```text
+⑨ 브로드캐스트 허락 — 255.255.255.255로 보내기(허락이 없으면 커널이 막는지만 확인)
+  SO_BROADCAST 기본값: DatagramSocket true, DatagramChannel false
+  DatagramChannel → BindException: Permission denied
+```
+
+브로드캐스트는 실수로 모두에게 쏘는 걸 막으려고 **허락 스위치**(`SO_BROADCAST`)가 있어요. 옛 `DatagramSocket`은 켜진 채로, `DatagramChannel`은 꺼진 채로 시작해요. 꺼져 있으면 `Permission denied`인데, 예외 이름이 엉뚱하게 `BindException`이라 포트 문제로 착각하기 쉬워요.
 #### QUIC이 UDP를 고른 이유
 
 TCP를 고치려면 전 세계 운영체제 커널과 중간 장비가 바뀌어야 해요. UDP는 "주소와 포트만 있는 빈 봉투"라 중간 장비가 대부분 그대로 통과시켜서, 그 안에 새 프로토콜을 **응용 수준**(라이브러리)으로 만들어 배포할 수 있어요. QUIC은 UDP 위에 연결, 순서, 재전송, 혼잡 제어, TLS 1.3 암호화를 넣고, 한 연결 안의 여러 흐름이 서로를 기다리지 않게(TCP의 앞 막힘 문제 해결) 만들었어요. HTTP/3가 그 위에서 돌고, JDK 26의 `HttpClient`가 이를 지원해요(22-05).
@@ -327,6 +346,7 @@ TCP를 고치려면 전 세계 운영체제 커널과 중간 장비가 바뀌어
 > **꼬리 질문** → "HTTP/3는 왜 UDP 위에 만들었나요?" → TCP는 커널과 중간 장비에 박혀 있어 바꾸기 어렵고, 한 연결 안에서 패킷 하나가 빠지면 뒤의 모든 흐름이 기다리는 앞 막힘 문제가 있습니다. UDP 위에 QUIC을 응용 수준으로 만들면 흐름마다 독립적으로 재전송하고, 연결과 TLS 핸드셰이크를 합쳐 왕복을 줄이고, 운영체제 업데이트 없이 배포할 수 있습니다.
 
 ### 🔗 근거
+- 실행 확인(JDK 25.0.5.1, 리눅스): `McastLab.java`(⑧⑨, 세 번 실행해 같음. 루프백과 TTL 0으로만, 진짜 네트워크 장비를 거치는 멀티캐스트는 재지 않음)
 
 - 실행 확인(JDK 25.0.4.1, 리눅스 6.18, 루트 권한): `UdpLab.java`(① 데이터그램 3개의 경계와 패킷 크기, ② 4바이트 버퍼의 잘림, ③ 65507 성공·65508 `Message too long`, ④ 2000개 중 1944개 손실과 `/proc/net/snmp` `RcvbufErrors` 1944 증가, ⑤ 연결 안 한 소켓의 시간 초과 vs `connect()`한 소켓의 `PortUnreachableException`, ⑥ 3번째·7번째 패킷을 버리는 중계기에서 send 6번, ⑦ JNDI DNS 클라이언트와 미니 DNS 서버의 27·43바이트 메시지와 `NameNotFoundException`; 세 번 실행해 DNS ID 말고는 같음), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint` 동일)
 - RFC 768(UDP), RFC 8085(UDP 사용 지침: 크기·혼잡 제어), RFC 1035(DNS 메시지 형식), RFC 9000(QUIC), DNS Flag Day 2020(EDNS 버퍼 1232바이트 권장), 리눅스 `udp(7)`·`ip(7)` 매뉴얼, JEP 373, `java.net.DatagramSocket` API 문서(JDK 25: `joinGroup` @since 17, `PortUnreachableException`은 보장되지 않음)

@@ -1,0 +1,44 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>java-all-in-one</groupId>
+  <artifactId>jmh-lab</artifactId>
+  <version>1</version>
+  <properties>
+    <maven.compiler.release>25</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <jmh.version>1.37</jmh.version>
+    <bench>.*</bench>               <!-- 하나만: -Dbench=TextBench -->
+  </properties>
+  <dependencies>
+    <dependency><groupId>org.openjdk.jmh</groupId><artifactId>jmh-core</artifactId><version>${jmh.version}</version></dependency>
+  </dependencies>
+  <build>
+    <directory>build</directory>  <!-- target 대신 build: 저장소의 .gitignore에 맞춤 -->
+    <plugins>
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId><version>3.16.0</version>
+        <configuration>
+          <!-- JMH는 애너테이션 처리기로 측정 반복문을 만들어요. JDK 23부터는 직접 적어 줘야 돌아요 -->
+          <annotationProcessorPaths>
+            <path><groupId>org.openjdk.jmh</groupId><artifactId>jmh-generator-annprocess</artifactId><version>${jmh.version}</version></path>
+          </annotationProcessorPaths>
+        </configuration>
+      </plugin>
+      <plugin><artifactId>maven-resources-plugin</artifactId><version>3.3.1</version></plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.5.0</version>
+        <configuration>
+          <executable>${java.home}/bin/java</executable>
+          <workingDirectory>${project.build.directory}</workingDirectory>
+          <arguments>
+            <argument>-classpath</argument><classpath/>
+            <argument>org.openjdk.jmh.Main</argument>
+            <argument>${bench}</argument>
+            <argument>-prof</argument><argument>gc</argument>            <!-- 연산 한 번에 할당한 바이트 -->
+            <argument>-rf</argument><argument>text</argument><argument>-rff</argument><argument>result.txt</argument>
+          </arguments>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

@@ -89,6 +89,25 @@ tags: [java/io, java/nio, level/2, interview]
 
 `String.startsWith("/srv/ap")`는 `true`인데 `Path.startsWith`는 `false`였어요. 경로를 문자열로 비교하면 `/srv/app`과 `/srv/app-backup`을 같은 줄기로 착각해요. 경로 비교는 언제나 `Path`로 하세요.
 
+> [!example]- 🔮 예측해 보기: `config.yml`의 부모 폴더는? (클릭해서 정답 확인)
+> ```java
+> Path p = Path.of("config.yml");
+> System.out.println(p.getParent());
+> System.out.println(p.toAbsolutePath().getParent() != null);
+> System.out.println(Path.of("/").getParent() + " " + Path.of("/").getFileName());
+> Files.createDirectories(p.getParent());
+> ```
+> **정답**:
+> ```text
+> null
+> true
+> null null
+> NullPointerException
+> ```
+> **해설**: `getParent()`는 디스크를 보지 않고 **이름 조각만** 봐요. `config.yml`은 조각이 하나뿐이라 "한 칸 위"가 없어서 현재 폴더가 아니라 `null`이에요. 루트 `/`는 조각이 0개라 부모도 파일 이름도 `null`이고요.
+> **흔한 오해**: "상대 경로의 부모는 현재 폴더(`.`)다." 사람은 그렇게 읽지만 `Path`는 글자에 없는 것을 지어내지 않아요.
+> **더 생각해 보기**: "저장하기 전에 부모 폴더를 만든다"는 흔한 코드가 `out/config.yml`에서는 잘 되다가 사용자가 `config.yml`만 넘긴 날 터지는 이유예요. `Path parent = p.toAbsolutePath().getParent();`로 먼저 절대 경로로 바꾸세요.
+
 **핵심 정리** — `Path`는 이름 조각의 목록이라 `startsWith`·`endsWith`도 조각 단위다. `resolve`에 절대 경로를 주면 그 경로가 그대로 나온다. `normalize`는 글자만 정리하고, 실제 위치는 `toRealPath`가 알려 준다.
 
 ## 4. 사용자 입력으로 경로를 만들 때 — 폴더 밖으로 나가지 못하게

@@ -15,7 +15,7 @@ tags: [java/network, level/3, interview]
 
 > [!abstract] 🧭 이 노트의 자리
 > **앞에서**(22-01~04) HTTP가 TCP 위의 글자라는 것, 연결을 맺고 닫는 비용, 주소와 이름을 다루는 법을 봤어요. 이 노트는 그걸 다 감싸 주는 JDK 표준 HTTP 클라이언트예요.
-> **이 노트**에서는 서버 쪽에서 연결 수를 세며 클라이언트를 관찰했어요. 옛 `HttpURLConnection`은 시간 제한이 **기본 무한**이었고, 응답 본문을 안 읽으면 요청 3번에 **연결 3개**를 열었어요. `HttpClient` 하나로 차례로 10번 보내면 연결은 **1개**였지만, 요청마다 클라이언트를 새로 만들면 5번에 **5개**였어요. 손으로 만든 HTTP/2 서버에 붙이자 TLS 위에서 ALPN으로 `h2`를 고르고, 요청 4개가 **TCP 연결 하나** 위의 스트림 1·3·5·7로 오갔어요. 그리고 JDK 25의 `timeout()`은 헤더까지만 지켜서, 본문이 1.5초 늦게 온 응답은 300ms 제한에도 그대로 기다렸어요(JDK 26부터는 본문까지 걸려요).
+> **이 노트**에서는 서버 쪽에서 연결 수를 세며 클라이언트를 관찰했어요. 옛 `HttpURLConnection`은 시간 제한이 **기본 무한**이었고, 응답 본문을 안 읽으면 요청 3번에 **연결 3개**를 열었어요. `HttpClient` 하나로 차례로 10번 보내면 연결은 **1개**였지만, 요청마다 클라이언트를 새로 만들면 5번에 **5개**였어요. 손으로 만든 HTTP/2 서버에 붙이자 TLS 위에서 ALPN으로 `h2`를 고르고, 요청 4개가 **TCP 연결 하나** 위의 스트림 1·3·5·7로 오갔어요. 그리고 JDK 25의 `timeout()`은 헤더까지만 지켜서, 본문이 1.5초 늦게 온 응답은 300ms 제한에도 그대로 기다렸어요. 같은 코드를 JDK 26에서 돌리자 0.3초에 끊겼고요. 마지막으로 진짜 HTTP/3 서버를 띄워, `Version.HTTP_3`를 **어디에 적느냐에 따라** 첫 요청이 HTTP/2로 가기도, HTTP/3로 가기도 하는 걸 봤어요.
 > **다음**은 연결 수만 개를 스레드 몇 개로 다루는 서버 쪽 이야기예요: [[22-06_논블로킹_서버와_Netty_구조|22-06 논블로킹 서버와 Netty 구조]]
 >
 > **본편** 약 45분 · **🔎 더 깊이**는 두 번째 읽을 때 · 난이도 🌳 Lv3 · ⭐ 핵심
@@ -162,7 +162,7 @@ JDK에는 HTTP/2 서버가 없어서, TLS 소켓 위에 프레임만 읽고 짧�
   가상 스레드 50개가 각자 send()          →   260~284 ms (200 응답 50개)
 ```
 
-- **`connectTimeout`**(클라이언트 설정)은 TCP·TLS 연결을 맺는 시간, **`timeout`**(요청 설정)은 요청을 보내고 **응답 헤더를 받을 때까지**의 시간이에요. JDK 25까지는 헤더가 온 뒤 본문이 아무리 늦어도 이 제한이 적용되지 않아 1.5초를 다 기다렸어요(실측). JDK 26부터는 `timeout`이 본문을 읽는 시간까지 덮어요. 그 전 버전에서 본문까지 제한하려면 `sendAsync(...).orTimeout(...)`이나 `ofInputStream()`과 읽기 감시를 함께 써요.
+- **`connectTimeout`**(클라이언트 설정)은 TCP·TLS 연결을 맺는 시간, **`timeout`**(요청 설정)은 요청을 보내고 **응답 헤더를 받을 때까지**의 시간이에요. JDK 25까지는 헤더가 온 뒤 본문이 아무리 늦어도 이 제한이 적용되지 않아 1.5초를 다 기다렸어요(실측). JDK 26부터는 `timeout`이 본문을 읽는 시간까지 덮어요. 같은 실습(`http3/TimeoutBody.java`)을 돌리면 JDK 25는 약 1,500ms 뒤 200을 받고, JDK 26·27은 **306~319ms**에 `HttpTimeoutException: request timed out`이 나요(`ofString`·`ofInputStream` 둘 다, 실측). JDK만 올려도 느린 본문이 예외로 바뀔 수 있으니, 올리기 전에 요청별 제한 값이 본문까지 감당하는지 봐요. 그 전 버전에서 본문까지 제한하려면 `sendAsync(...).orTimeout(...)`이나 `ofInputStream()`과 읽기 감시를 함께 써요.
 - **동시에 보내는 방법 두 가지가 성능은 같아요.** `sendAsync`는 `CompletableFuture`를 돌려줘 `thenApply`·`allOf`로 엮고(14-06), 가상 스레드에서는 동기 `send()`를 그냥 써도 기다리는 동안 운반 스레드를 놓아줘요(14-15). 실측에서 50개가 둘 다 약 0.3초였어요. 코드가 읽기 쉬운 쪽은 가상 스레드 + `send()`예요. 동시에 몇 개까지 보낼지는 `Semaphore` 같은 걸로 직접 제한해요. 상대 서버도 받을 수 있는 양이 있어요.
 
 > [!example]- 🔮 예측해 보기: 주문 서비스가 외부 배송 API를 `HttpClient`로 불러요. 클라이언트는 하나를 공유하고 `connectTimeout`도 2초로 걸었어요. 어느 날 배송 API가 응답 헤더는 바로 보내고 본문을 몇 분에 걸쳐 조금씩 보내는 고장이 났어요. 주문 서비스의 요청 처리 스레드가 전부 멈춰 버렸어요. 왜일까요? (클릭해서 정답 확인)
@@ -176,18 +176,46 @@ JDK에는 HTTP/2 서버가 없어서, TLS 소켓 위에 프레임만 읽고 짧�
 
 HTTP/3는 HTTP/2의 스트림과 헤더 압축을 그대로 두고, 그 아래를 TCP + TLS 대신 **UDP 위의 QUIC**으로 바꿨어요(22-03). 스트림마다 따로 재전송해서 패킷 하나가 사라져도 다른 스트림이 기다리지 않고, 연결과 암호화 핸드셰이크를 한 번에 해서 첫 요청이 빨라요. 와이파이 → LTE처럼 주소가 바뀌어도 연결 ID로 이어져요. JDK 26의 `HttpClient`가 이를 지원해요(JEP 517). 기본 버전은 여전히 HTTP/2라 직접 켜야 해요.
 
-> [!warning] 아래 코드는 실행하지 않은 예시예요 (JDK 26 이상)
-> ```java
-> HttpClient client = HttpClient.newBuilder()
->         .version(HttpClient.Version.HTTP_3)                     // HTTP/3를 먼저 시도, 안 되면 HTTP/2·1.1로
->         .build();
-> HttpRequest req = HttpRequest.newBuilder(URI.create("https://www.example.com/"))
->         .setOption(HttpOption.H3_DISCOVERY, Http3DiscoveryMode.ALT_SVC)   // 서버가 Alt-Svc로 알려 줄 때만 HTTP/3로
->         .build();
-> ```
-> 발견 방식은 `HTTP_3_URI_ONLY`(HTTP/3만, 내려가지 않음), `ALT_SVC`(HTTP/1.1·2로 시작했다가 서버가 `Alt-Svc` 헤더로 HTTP/3를 알리면 옮김) 등이 있어요. 회사 방화벽이 UDP 443을 막는 곳이 많아서, 내려가는 경로가 있는 기본 방식이 안전해요.
+그런데 여기엔 닭과 달걀 문제가 있어요. HTTP/2는 TCP 연결을 맺으면서 ALPN으로 "h2 할래요?"를 물으면 됐지만, HTTP/3는 **아예 다른 길**(UDP)이라 TCP로 물어볼 수가 없어요. 그래서 "이 서버가 HTTP/3를 하는지"를 **발견**하는 방법이 따로 필요해요. 서버가 다른 버전의 응답에 `Alt-Svc: h3=":443"` 헤더를 실어 "UDP 443으로도 와요"라고 알려 주는 방식이 표준이고, 아니면 클라이언트가 **일단 UDP로 두드려 보는** 수밖에 없어요.
 
-**핵심 정리** — HTTP/3 = HTTP/2의 의미 + QUIC(UDP). 스트림별 재전송으로 앞 막힘이 없고 핸드셰이크가 짧음. JDK 26에서 `Version.HTTP_3`로 켜고, 기본은 여전히 HTTP/2.
+```java
+// JDK 26 이상
+HttpClient client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_3).build();          // 클라이언트 전체의 선호
+HttpRequest req = HttpRequest.newBuilder(URI.create("https://localhost:8443/"))
+        .version(HttpClient.Version.HTTP_3)                                                       // 이 요청의 선호
+        .setOption(HttpOption.H3_DISCOVERY, HttpOption.Http3DiscoveryMode.ALT_SVC)                // 발견 방식: ANY · ALT_SVC · HTTP_3_URI_ONLY
+        .build();
+```
+
+JDK에는 HTTP/3 **서버**가 없어서, HTTP/1.1·2·3를 모두 하는 Caddy를 도커로 띄우고 JDK 26 클라이언트로 불렀어요.
+
+```text
+⑧ 어떻게 HTTP/3로 가나 — 같은 주소로 세 번씩                                              (실측, JDK 26. JDK 27도 같음)
+  서버가 보낸 Alt-Svc 헤더 → h3=":8443"; ma=2592000
+  기본 클라이언트 → [HTTP_2, HTTP_2, HTTP_2]
+  클라이언트 version(HTTP_3) → [HTTP_2, HTTP_3, HTTP_3]
+  요청 version(HTTP_3) → [HTTP_3, HTTP_3, HTTP_3]
+  요청 version(HTTP_3) + ALT_SVC → [HTTP_2, HTTP_3, HTTP_3]
+  요청 version(HTTP_3) + HTTP_3_URI_ONLY → [HTTP_3, HTTP_3, HTTP_3]
+  version 없이 ALT_SVC만 → [HTTP_2, HTTP_2, HTTP_2]
+  version 없이 HTTP_3_URI_ONLY만 → [HTTP_2, HTTP_2, HTTP_2]
+⑨ HTTP/3가 없는 서버(TCP만 열림)로 보내면
+  요청 version(HTTP_3), 발견 방식 안 정함, 1번째 → HTTP_2 (2765~2776 ms)
+  요청 version(HTTP_3), 발견 방식 안 정함, 2번째 → HTTP_2 (2~3 ms)
+  ALT_SVC, 1번째 → HTTP_2 (7~12 ms)
+  ALT_SVC, 2번째 → HTTP_2 (1~3 ms)
+  HTTP_3_URI_ONLY, 1번째 → HttpConnectTimeoutException: quic connect timeout (5006~5009 ms)
+  HTTP_3_URI_ONLY, 2번째 → HttpConnectTimeoutException: quic connect timeout (5004 ms)
+⑩ HTTP/3로 요청 50개를 한꺼번에
+  버전별 개수 {HTTP_3=50} | 서로 다른 연결 1개 | 서버가 본 프로토콜 [proto=HTTP/3.0]
+```
+
+- **적는 자리가 의미를 바꿔요.** 클라이언트에 `HTTP_3`를 적으면 "되면 좋겠다" 정도라, 첫 요청은 HTTP/2로 가고 `Alt-Svc`를 본 **두 번째부터** HTTP/3였어요. 요청에 적으면 "이 요청은 HTTP/3 먼저"라 첫 요청부터 HTTP/3였어요(⑧).
+- **`H3_DISCOVERY`만으로는 아무 일도 안 일어나요.** 발견 방식은 버전을 `HTTP_3`로 골랐을 때만 의미가 있어요. 버전 없이 옵션만 준 두 줄은 `HTTP_3_URI_ONLY`인데도 전부 HTTP/2였고, 예외도 경고도 없었어요. 쓰기 쉬운 실수라 `response.version()`을 로그에 남겨 확인해요.
+- **UDP가 막혀 있으면 첫 요청이 느려요.** HTTP/3가 없는 서버에 "먼저 HTTP/3"로 보내자, 답 없는 UDP를 기다리다 **약 2.8초** 뒤에야 HTTP/2로 내려갔어요(두 번째부터는 기억해 두고 바로 HTTP/2). 이 시간은 `connectTimeout`이 더 짧으면 그만큼 줄어요(1초로 바꾸자 1,016ms). `ALT_SVC`는 서버가 알려 주기 전엔 시도하지 않아 손해가 없었고, `HTTP_3_URI_ONLY`는 내려가지 않고 `connectTimeout`(5초)에 예외로 끝났어요(⑨). 회사 방화벽이 UDP 443을 막는 곳이 많으니 **모르는 서버에는 `ALT_SVC`가** 무난해요.
+- **연결 하나에 50개.** HTTP/2처럼 QUIC 연결 하나 위의 스트림 50개로 오갔어요(⑩).
+
+**핵심 정리** — HTTP/3 = HTTP/2의 의미 + QUIC(UDP). 스트림별 재전송으로 앞 막힘이 없고 핸드셰이크가 짧음. JDK 26에서 `Version.HTTP_3`로 켜고 기본은 여전히 HTTP/2. 클라이언트에 적으면 두 번째부터, 요청에 적으면 첫 번째부터(실측). UDP가 막힌 곳엔 `ALT_SVC`(실측: 아니면 첫 요청 약 2.8초).
 
 ## 7. 📌 한 장 요약
 
@@ -197,9 +225,9 @@ HTTP/3는 HTTP/2의 스트림과 헤더 압축을 그대로 두고, 그 아래�
 > 3. 기본값: HTTP_2, 리다이렉트 NEVER, 시간 제한 없음 → `connectTimeout` + 요청별 `timeout` 직접
 > 4. 4xx·5xx는 예외 아님 — 상태 코드 확인은 내 몫(실측 404)
 > 5. HTTP/1.1: 한 연결에 한 번에 하나(동시 10 → 연결 10) / HTTP/2: ALPN `h2`, 한 연결 위 스트림 1·3·5·7(실측), HPACK
-> 6. `timeout`은 JDK 25까지 응답 헤더까지만(실측 1.5초 대기), JDK 26부터 본문까지
+> 6. `timeout`은 JDK 25까지 응답 헤더까지만(실측 1.5초 대기), JDK 26부터 본문까지(실측 0.3초에 예외)
 > 7. 동시 요청: `sendAsync` 또는 가상 스레드 + `send()`(실측 50개 약 0.3초), 개수 제한은 직접
-> 8. JDK 26: `Version.HTTP_3`(QUIC, UDP), 기본은 여전히 HTTP/2
+> 8. JDK 26: `Version.HTTP_3`(QUIC, UDP), 기본은 여전히 HTTP/2. 요청에 적으면 첫 요청부터, `H3_DISCOVERY`만 적으면 효과 없음(실측). UDP가 막힌 곳은 `ALT_SVC`
 
 ## 8. ✅ 스스로 설명해 보기
 
@@ -268,7 +296,7 @@ HTTP/3는 HTTP/2의 스트림과 헤더 압축을 그대로 두고, 그 아래�
 
 ### 🛠️ 직접 해보기
 
-실습 파일: `_examples/22-05/` (`HttpLab.java` — ①~⑦, `H2Mini.java` — TLS + ALPN 위의 미니 HTTP/2 서버(프레임 기록, 응답은 `:status 200` 한 바이트 + DATA), ⑤는 `keytool`로 `work/`에 이틀짜리 임시 인증서를 만들고 끝나면 지워요 / 퀴즈 확인 `quiz/Quiz.java`)
+실습 파일: `_examples/22-05/` (`HttpLab.java` — ①~⑦, `H2Mini.java` — TLS + ALPN 위의 미니 HTTP/2 서버(프레임 기록, 응답은 `:status 200` 한 바이트 + DATA), ⑤는 `keytool`로 `work/`에 이틀짜리 임시 인증서를 만들고 끝나면 지워요 / `http3/` — JDK 26 이상이 필요한 실습: `Http3Lab.java`(⑧~⑩, Caddy를 도커로 띄우고 끝나면 지워요), `Caddyfile`, `TimeoutBody.java`(본문까지 걸리는 `timeout`, 25에서도 돌아가요) / 퀴즈 확인 `quiz/Quiz.java`)
 
 > [!todo] 🛠️ 실습
 > ```bash
@@ -276,11 +304,14 @@ HTTP/3는 HTTP/2의 스트림과 헤더 압축을 그대로 두고, 그 아래�
 > java -Dstdout.encoding=UTF-8 HttpLab.java
 > java -Dstdout.encoding=UTF-8 quiz/Quiz.java
 > java -Djdk.httpclient.HttpClient.log=headers,frames:all -Dstdout.encoding=UTF-8 HttpLab.java 2>&1 | less   # 클라이언트 쪽 기록
+> java -Dstdout.encoding=UTF-8 http3/TimeoutBody.java       # JDK 25와 26에서 각각
+> java -Dstdout.encoding=UTF-8 http3/Http3Lab.java          # JDK 26 이상 + 도커
 > ```
 > **변형 과제**
 > 1. ④의 동시 10개를 ⑤의 HTTP/2 서버로 보내면 연결이 몇 개인가요? `H2Mini`가 SETTINGS에 `MAX_CONCURRENT_STREAMS=2`를 보내게 바꾸면 클라이언트는 어떻게 하나요?
 > 2. `H2Mini`가 응답 헤더에 `content-type`을 추가하게 해 보세요. HPACK 정적 표에서 `content-type`은 31번이에요. "이름은 표에서, 값은 글자로"인 표현을 직접 만들어 보세요.
 > 3. ⑦에서 동시 요청을 500개로 늘리고 `Semaphore(20)`으로 동시 실행을 20개로 제한해 보세요. 걸린 시간과 서버가 본 연결 수는 어떻게 바뀌나요?
+> 4. `Caddyfile`의 8443에서 `h3`를 빼고 ⑧을 다시 돌려 보세요. `Alt-Svc` 헤더와 일곱 줄 중 어느 줄이 어떻게 바뀔까요? 돌리기 전에 ⑨를 보고 먼저 적어 보세요.
 
 ### 🔬 내부 동작
 
@@ -324,7 +355,10 @@ JDK 클라이언트는 연결이 맺어지기 전 실패(예: 풀에서 꺼낸 �
 > **사실**: 연결 하나에 몰리는 만큼, 손실이 잦은 망에선 TCP의 앞 막힘 때문에 모든 스트림이 같이 느려져요. 그래서 HTTP/3가 나왔어요.
 
 > [!bug] 🙅 흔한 오해: "요청에 `timeout`을 걸면 응답 전체에 시간 제한이 걸린다"
-> **사실**: JDK 25까지는 응답 헤더까지만이에요(실측 1.5초 대기). 본문까지는 JDK 26부터예요.
+> **사실**: JDK 25까지는 응답 헤더까지만이에요(실측 1.5초 대기). 본문까지는 JDK 26부터예요(실측 0.3초에 예외).
+
+> [!bug] 🙅 흔한 오해: "`HTTP_3_URI_ONLY`를 옵션으로 줬으니 HTTP/3로 갔을 것이다"
+> **사실**: 버전을 `HTTP_3`로 고르지 않으면 발견 방식 옵션은 조용히 무시돼요. 실측에서 세 번 다 HTTP/2였어요. 무엇으로 오갔는지는 `response.version()`이 알려 줘요.
 
 ### 🏭 20년차 실무 노트
 
@@ -348,4 +382,5 @@ JDK 클라이언트는 연결이 맺어지기 전 실패(예: 풀에서 꺼낸 �
 ### 🔗 근거
 
 - 실행 확인(JDK 25.0.4.1, 리눅스 6.18): `HttpLab.java`(① `HttpURLConnection`의 기본 시간 제한·404 `FileNotFoundException`·본문 소비에 따른 연결 수, ② `HttpClient` 기본값·404·302와 `Redirect.NORMAL`, ③ 날것의 요청 헤더 — h2c 업그레이드와 HTTP/1.1, ④ 연결 재사용 10 → 1, 동시 10 → 10, 클라이언트 매번 생성 5 → 5, ⑤ `H2Mini`로 본 TLS 1.3·ALPN `h2`·연결 서문·SETTINGS·WINDOW_UPDATE·스트림 1·3·5·7·HPACK 43/42바이트·TCP 연결 1개, ⑥ `HttpConnectTimeoutException`·`HttpTimeoutException`·본문 지연은 시간 제한 밖, ⑦ 순차 5개 약 1.04초 vs `sendAsync`·가상 스레드 50개 약 0.26~0.31초; 세 번 실행해 포트·시간·스트림 배정 말고는 같음), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint` 동일)
+- 실행 확인(2026-12-23, HTTP/3와 새 `timeout`): JDK 26.0.2.1·27.0.1.1(conda-forge 빌드), Caddy 2(도커 `caddy:2-alpine`, `tls internal`), `http3/Http3Lab.java`(⑧~⑩, 26에서 두 번·27에서 한 번, 시간 말고는 같음), `http3/TimeoutBody.java`(JDK 25.0.5.1·26·27)
 - RFC 9110(HTTP 의미), RFC 9112(HTTP/1.1), RFC 9113(HTTP/2), RFC 7541(HPACK), RFC 7301(ALPN), RFC 9114(HTTP/3), RFC 9000(QUIC), JEP 110·321·517, `java.net.http` 모듈 문서(JDK 25: `jdk.httpclient.keepalive.timeout` 기본 30초, `connectionPoolSize` 0, 제한된 헤더 목록, `redirects.retrylimit` 5), inside.java "HTTP Client Updates in Java 26"(2026-03-04: HTTP/3 사용법과 발견 방식, `timeout` 범위 변경, `ofFileChannel`)

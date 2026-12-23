@@ -348,4 +348,4 @@ OpenTelemetry 자바 에이전트, 네이버의 Pinpoint, Scouter, 상용 APM은
 
 - 실행 확인(JDK 25.0.4.1, 리눅스 6.18 x86_64): `AgentLab.java`(에이전트 JAR 매니페스트, ① `-javaagent` 출력·변환 바이트 수·변환기 통과 클래스 수, ② 동적 로딩 경고 4줄·재변환 두 번(원본 1151바이트)·메서드 추가 거부 문구·`getObjectSize`, ③ `+EnableDynamicAgentLoading` 경고 없음, ③' `-EnableDynamicAgentLoading`의 `AgentLoadException` 문구, ④ `Can not attach to current VM`), `-Djdk.instrument.traceUsage`의 출력 형식, 시작 시간 비교 세 번(에이전트 없음·변환 없음·변환), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint` 동일)
 - `java.lang.instrument` 패키지 문서(JDK 25: 매니페스트 속성, `retransformClasses`의 제약, 변환기 사슬), `com.sun.tools.attach` API 문서, [JEP 451 — Prepare to Disallow the Dynamic Loading of Agents](https://openjdk.org/jeps/451), JEP 261(9의 `allowAttachSelf`)
-- Mockito의 자기 붙기 안내 문구와 `-javaagent` 권장은 Mockito 5 문서·실행 메시지에 따름(이 환경에서 실행하지 않음)
+- Mockito의 자기 붙기 안내 문구와 `-javaagent`로 경고가 사라지는 것은 21-06에서 실제로 실행해 확인(Mockito 5.25.0, JDK 25.0.5.1), 빌드 설정 권장은 Mockito 5 문서

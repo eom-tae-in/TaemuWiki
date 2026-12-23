@@ -4,7 +4,7 @@ import java.util.function.*;
 
 /**
  * 17-09 마이크로벤치마크와 JMH — 순진한 벤치마크가 거짓말하는 이유를 하나씩 재고, JMH가 하는 일(포크·데우기·반복·블랙홀·통계)을
- * 직접 만든 작은 하니스로 흉내 내요. (이 환경에선 Maven 저장소에 닿지 않아 JMH 자체는 돌리지 않았어요.)
+ * 직접 만든 작은 하니스로 흉내 내요. (진짜 JMH는 real/ 에 있어요.)
  *   javac -d out BenchLab.java && java -Dstdout.encoding=UTF-8 -cp out BenchLab
  */
 public class BenchLab {

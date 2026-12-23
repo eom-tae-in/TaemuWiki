@@ -15,7 +15,7 @@ tags: [java/ecosystem, java/bytecode, level/2]
 
 > [!abstract] 🧭 이 노트의 자리
 > **앞에서**(26-06) 여러 언어가 같은 JVM을 나눠 쓰는 걸 봤어요. 안드로이드는 그 반대예요. **자바(와 Kotlin) 문법으로 쓰지만, 클래스 파일을 그대로 돌리지 않고 DEX라는 다른 형식으로 바꿔 ART라는 다른 런타임에서** 돌려요. 그래서 "자바 21의 이 API를 안드로이드에서 쓸 수 있나?"는 JDK가 아니라 **안드로이드의 API 레벨과 빌드 도구의 디슈가링**이 정해요. 이 노트로 26장을 마쳐요.
-> **이 노트**에서는 안드로이드 도구를 받을 수 없는 환경이라, 같은 문제를 JDK로 재 봤어요. `javac --release N`은 그 버전에 없는 API를 컴파일에서 막았어요(`List.of`는 9부터, `getFirst`는 21부터, `IO.println`은 25부터). 람다·문자열 연결·record·패턴 `switch`는 클래스 파일 안에서 **`LambdaMetafactory`·`StringConcatFactory`·`ObjectMethods`·`SwitchBootstraps`**를 실행 중에 부르도록 컴파일됐어요. 옛 안드로이드에 없던 이런 클래스를 빌드 도구가 지워 주는 일이 디슈가링이에요. `java.util`의 클래스 파일 485개는 상수 풀 문자열의 **78%가 중복**이었어요. DEX가 앱 전체의 문자열 표를 하나로 합치는 이유예요.
+> **이 노트**에서는 먼저 같은 문제를 JDK로 재 보고, 더 깊이에서 안드로이드의 진짜 도구 **D8·R8**로 DEX를 만들어 확인해요. `javac --release N`은 그 버전에 없는 API를 컴파일에서 막았어요(`List.of`는 9부터, `getFirst`는 21부터, `IO.println`은 25부터). 람다·문자열 연결·record·패턴 `switch`는 클래스 파일 안에서 **`LambdaMetafactory`·`StringConcatFactory`·`ObjectMethods`·`SwitchBootstraps`를** 실행 중에 부르도록 컴파일됐어요. 옛 안드로이드에 없던 이런 클래스를 빌드 도구가 지워 주는 일이 디슈가링이에요. `java.util`의 클래스 파일 485개는 상수 풀 문자열의 **78%가 중복**이었어요. DEX가 앱 전체의 문자열 표를 하나로 합치는 이유예요.
 > **다음**은 27장, 자바 버전의 역사예요: [[27-01_버전_연대기와_버전_번호_읽는_법|27-01 버전 연대기와 버전 번호 읽는 법]]
 >
 > **본편** 약 25분 · **🔎 더 깊이**는 두 번째 읽을 때 · 난이도 🌿 Lv2
@@ -26,7 +26,7 @@ tags: [java/ecosystem, java/bytecode, level/2]
 
 > [!tip] 🏭 자바 공장 비유 — 같은 설계도, 다른 공장
 > - **JVM 공장** = 클래스 파일(설계도)을 받아 그대로 만드는 본사 공장.
-> - **안드로이드 공장(ART)** = 휴대폰 안의 **작은 현지 공장**. 본사 설계도를 그대로 받지 않고, **현지 규격 도면(DEX)**으로 다시 그려서 받아요. 도면 여러 장의 공통 부품 목록(상수 풀)을 하나로 합쳐 짐을 줄이고(③), 작업 방식도 "작업대 위에 쌓기"(스택)가 아니라 "번호 붙은 선반에서 바로"(레지스터)예요(④).
+> - **안드로이드 공장(ART)** = 휴대폰 안의 **작은 현지 공장**. 본사 설계도를 그대로 받지 않고, **현지 규격 도면(DEX)으로** 다시 그려서 받아요. 도면 여러 장의 공통 부품 목록(상수 풀)을 하나로 합쳐 짐을 줄이고(③), 작업 방식도 "작업대 위에 쌓기"(스택)가 아니라 "번호 붙은 선반에서 바로"(레지스터)예요(④).
 > - **API 레벨** = 현지 공장이 갖춘 **공구 목록 버전**. 설계도에 `getFirst` 공구가 필요하다고 적혀 있어도, 그 공구가 없는 공장(옛 기기)에서는 만들 수 없어요(①).
 > - **디슈가링** = 현지 공장에 없는 공구를 쓰는 공정을 **있는 공구로 풀어 다시 그려 주는** 도면 변환 담당(②).
 >
@@ -49,7 +49,7 @@ tags: [java/ecosystem, java/bytecode, level/2]
 ```
 
 - **DEX는 앱 전체를 한 파일로.** 클래스 파일은 클래스마다 자기 **상수 풀**(문자열·타입·메서드 이름 표)을 따로 가져요(15-03). `java.util`의 클래스 485개를 재 보니 UTF-8 문자열 40,985개 중 서로 다른 것은 8,957개뿐, **78%가 중복**이었어요(`java/lang/Object`, `Ljava/lang/String;`, `<init>` 같은 것들). DEX는 앱의 모든 클래스를 한 파일에 넣고 문자열·타입·메서드 표를 **하나로 공유**해서 이 중복을 없애요. 저장 공간과 메모리가 빠듯했던 초기 휴대폰을 위한 설계예요. 한 DEX 파일의 메서드 참조가 65,536개를 넘으면 여러 DEX로 나누는(멀티덱스) 제약도 여기서 나와요.
-- **스택 기반 vs 레지스터 기반.** JVM 바이트코드는 피연산자를 **스택에 쌓고** 연산이 꺼내 쓰는 방식이라 `a * b + c`가 명령 6개였어요(15-04). ART의 DEX 바이트코드는 **레지스터 기반**이라 "v0 ← p0 × p1"처럼 피연산자 위치를 명령에 직접 적어 명령 수가 절반 정도예요(위 DEX는 이해를 돕기 위한 손 번역). 명령이 적으면 인터프리터가 명령을 해석하는 횟수가 줄어요. 대신 명령 하나가 길어져요.
+- **스택 기반 vs 레지스터 기반.** JVM 바이트코드는 피연산자를 **스택에 쌓고** 연산이 꺼내 쓰는 방식이라 `a * b + c`가 명령 6개였어요(15-04). ART의 DEX 바이트코드는 **레지스터 기반**이라 "v0 ← p0 × p1"처럼 피연산자 위치를 명령에 직접 적어 명령 수가 절반 정도예요(위 DEX는 이해를 돕기 위한 손 번역인데, 진짜 D8이 만든 것도 명령 3개였어요, ⑤). 명령이 적으면 인터프리터가 명령을 해석하는 횟수가 줄어요. 대신 명령 하나가 길어져요.
 - **ART는 JVM이 아니에요.** Android 5.0(2014)부터 Dalvik VM 대신 ART가 기본이고, 앱을 설치하거나 기기가 쉴 때 `dex2oat`로 미리 기계어로 컴파일하고(AOT), 실행 중에는 JIT과 **사용 프로파일**을 함께 써요. 26-04의 Leyden AOT 캐시가 서버에서 노리는 "미리 해 두기"를 안드로이드는 오래전부터 해 온 셈이에요. 다만 ART는 Java SE 인증을 받은 JVM이 아니라서, `java.lang.invoke`의 일부, `javax.swing`, `java.desktop` 같은 Java SE의 상당 부분이 없거나 달라요.
 - **라이브러리는 OpenJDK 기반으로.** 안드로이드의 표준 라이브러리(libcore)는 처음엔 Apache Harmony 기반이었다가 Android 7.0(2016)부터 OpenJDK 코드 기반으로 바뀌었어요. 2021년 미국 대법원은 Oracle 대 Google 소송에서 Google이 자바 API 선언을 쓴 것을 공정 이용으로 판단했어요.
 
@@ -90,13 +90,14 @@ tags: [java/ecosystem, java/bytecode, level/2]
 
 - **언어 기능은 실행 시간 클래스에 기대요.** 자바의 새 문법 상당수는 클래스 파일 안에서 `invokedynamic`으로 JDK의 부트스트랩 클래스를 부르도록 컴파일돼요(26-06). 실측에서 record의 `equals`·`hashCode`·`toString`은 `ObjectMethods`를, 람다는 `LambdaMetafactory`를, 문자열 연결은 `StringConcatFactory`(JDK 9+)를, 패턴 `switch`는 `SwitchBootstraps`(JDK 21)를 불렀어요. `--release 8`로 컴파일하면 문자열 연결이 옛날처럼 `StringBuilder` 호출로 바뀌었어요. 이 부트스트랩 클래스나 `invokedynamic` 자체가 없는 옛 안드로이드에서 이 클래스 파일을 그대로 돌리면 실패해요.
 - **D8이 풀어 써요(언어 디슈가링).** D8은 DEX로 바꾸면서 람다를 평범한 클래스로, 문자열 연결을 `StringBuilder`로, record·`switch` 패턴 등을 그 기기에서 도는 코드로 **다시 써요**. 그래서 개발자는 새 문법을 쓰고, 결과물은 `minSdk` 기기에서 돌아가요. 언어 문법은 이렇게 비교적 넓게 지원돼요.
+- **작은 API는 D8이 슬쩍 채워 줘요(백포트).** `List.of`, `String.isBlank`, `Math.clamp`처럼 혼자 구현할 수 있는 메서드는, 기기에 없으면 D8이 같은 일을 하는 코드를 앱에 넣고 호출을 그리로 돌려요. `minSdk` 21에서 이런 메서드가 **247개**였어요(⑥). 하지만 목록에 없는 `Stream.toList()`와 `List.getFirst()`는 **호출이 그대로 남아서** 옛 기기에서 터져요. 빌드가 됐다고 안심할 수 없는 이유예요.
 - **API는 따로예요(코어 라이브러리 디슈가링).** 문법과 달리 `java.time.LocalDate` 같은 **API 클래스**는 기기에 없으면 풀어 쓸 수가 없어요. 그래서 AGP는 그 API의 구현을 앱에 함께 넣어 주는 **코어 라이브러리 디슈가링**을 제공해요. AGP 4.0부터 Java 8 API(`java.time`·스트림 일부), AGP 7.4와 `desugar_jdk_libs` 2.0부터 Java 11 API 일부를 옛 기기에서도 쓸 수 있어요. 대신 앱 크기가 늘고, 지원 목록에 없는 API는 여전히 안 돼요.
 - **Kotlin이 기본 언어예요.** Google은 2019년 "Kotlin 우선"을 발표했고, 새 UI 도구 Jetpack Compose도 Kotlin 전용이에요. 비동기는 가상 스레드가 아니라 **Kotlin 코루틴**이 표준이에요(26-06). 자바 코드도 여전히 돌아가고 섞어 쓸 수 있지만, 새 안드로이드 API와 예제는 대부분 Kotlin으로 나와요.
 
 **핵심 정리** — 새 문법은 `invokedynamic`으로 JDK 부트스트랩 클래스에 기댐(실측 `ObjectMethods`·`LambdaMetafactory`·`StringConcatFactory`·`SwitchBootstraps`). D8의 언어 디슈가링이 옛 기기용으로 풀어 쓰고, API는 코어 라이브러리 디슈가링(AGP 4.0 Java 8, AGP 7.4 Java 11 일부)으로 앱에 넣어 줌. 안드로이드의 기본 언어는 Kotlin, 비동기는 코루틴.
 
 > [!example]- 🔮 예측해 보기: 서버 팀이 만든 공용 자바 라이브러리 jar를 안드로이드 앱(`minSdk 26`)에 넣었어요. 빌드는 잘 됐고 최신 폰에서는 잘 도는데, Android 8 기기에서 특정 화면을 열자 `NoSuchMethodError: java.util.List.getFirst`로 앱이 죽었어요. 왜 빌드가 막지 못했을까요? (클릭해서 정답 확인)
-> **정답**: 라이브러리는 JDK 21로 컴파일된 **jar(이미 만들어진 클래스 파일)**이에요. 안드로이드 Lint의 API 레벨 검사는 주로 **앱의 소스**를 보고, D8의 디슈가링은 **언어 기능**을 풀어 쓸 뿐 `List.getFirst()` 같은 **API 호출**을 없애 주진 않아요. 이 API는 Java 21의 `SequencedCollection`에서 왔고, Android 8(API 26)의 libcore에는 없어요. 그래서 그 코드가 처음 실행되는 순간 `NoSuchMethodError`가 났어요(26-01의 "처음 쓸 때 터진다"와 같은 구조). 해결은 ① 공용 라이브러리를 `--release`로 낮춰 컴파일하고(①의 표처럼 컴파일러가 막아 줌), ② 안드로이드에서 쓸 라이브러리라면 안드로이드용 API 검사(예: Animal Sniffer 같은 시그니처 검사, Lint의 라이브러리 검사)를 CI에 넣고, ③ 꼭 필요한 새 API는 버전 확인 뒤에 쓰거나 대체 코드로 바꾸는 거예요.
+> **정답**: 라이브러리는 JDK 21로 컴파일된 **jar(이미 만들어진 클래스 파일)이에요**. 안드로이드 Lint의 API 레벨 검사는 주로 **앱의 소스**를 보고, D8의 디슈가링은 **언어 기능**을 풀어 쓸 뿐 `List.getFirst()` 같은 **API 호출**을 없애 주진 않아요(`List.of`처럼 몇몇 작은 메서드는 D8이 대신 구현을 넣어 주지만, `getFirst`는 그 목록에 없어요, ⑥). 이 API는 Java 21의 `SequencedCollection`에서 왔고, Android 8(API 26)의 libcore에는 없어요. 그래서 그 코드가 처음 실행되는 순간 `NoSuchMethodError`가 났어요(26-01의 "처음 쓸 때 터진다"와 같은 구조). 해결은 ① 공용 라이브러리를 `--release`로 낮춰 컴파일하고(①의 표처럼 컴파일러가 막아 줌), ② 안드로이드에서 쓸 라이브러리라면 안드로이드용 API 검사(예: Animal Sniffer 같은 시그니처 검사, Lint의 라이브러리 검사)를 CI에 넣고, ③ 꼭 필요한 새 API는 버전 확인 뒤에 쓰거나 대체 코드로 바꾸는 거예요.
 > **흔한 오해**: "디슈가링이 있으니 새 자바 기능은 다 옛 기기에서 돈다" — 디슈가링은 **문법**과 **일부 API**만이에요. 목록에 없는 API는 기기의 API 레벨이 정해요.
 > **더 생각해 보기**: 서버와 안드로이드가 함께 쓰는 라이브러리는 어떤 `--release`로 컴파일하는 게 좋을까요? `minSdk`와 공식 표(API 34 = Java 17)를 함께 보고 정해 보세요.
 
@@ -197,19 +198,67 @@ tags: [java/ecosystem, java/bytecode, level/2]
 
 실습 파일: `_examples/26-08/` (`AndroidLab.java` — ① `javac --release` 8·11·17·21·25로 API 6개 컴파일 가능 여부, ② 람다·문자열 연결·record·패턴 `switch` 표본을 컴파일해 ClassFile API로 `invokedynamic` 부트스트랩 목록 뽑기, ③ `jrt:/`의 `java.util` 클래스 파일 상수 풀 중복 측정, ④ 스택 기반 명령 세기; 만든 파일은 `work/`에만 두고 지워요 / 퀴즈 확인 `quiz/Quiz.java`).
 
-> [!warning] 안드로이드 도구는 실행하지 않았어요
-> 이 환경에는 Android SDK·D8·R8·ART가 없고 받을 수도 없어서, DEX와 디슈가링은 공식 문서로 정리하고 같은 원리를 JDK의 `javac --release`·ClassFile API로 재 봤어요. ④의 DEX 명령은 설명을 위해 손으로 옮긴 것이에요.
-
+**진짜 D8·R8**로 만든 실험은 `real/`에 있어요(`DexLab.java` ⑤~⑧, 메이븐 필요. 도구 18MB를 처음 한 번 받아요). 휴대폰이나 에뮬레이터(ART)에서 돌려 보지는 않았고, R8의 결과는 클래스 파일로 받아 JVM에서 실행했어요.
 > [!todo] 🛠️ 실습
 > ```bash
 > cd _examples/26-08
 > java -Dstdout.encoding=UTF-8 AndroidLab.java
 > java quiz/Quiz.java
+> cd real && mvn -q compile exec:exec      # 진짜 D8·R8
 > ```
 > **변형 과제**
 > 1. ①의 표에 `java.time.LocalDate.now()`(8), `String.strip()`(11), `Math.clamp(...)`(21)를 추가하고, 결과가 각 API의 도입 버전과 맞는지 확인해 보세요.
 > 2. ②의 표본에 `enum`과 `switch`(문자열 `case`)를 추가하면 어떤 부트스트랩이나 숨은 도우미가 생기는지 찾아보세요.
-> 3. Android SDK가 있는 컴퓨터라면 `d8`로 같은 클래스 파일을 DEX로 바꾸고 `dexdump -d`로 ④의 메서드를 열어, 손 번역과 비교해 보세요.
+> 3. `real/sample/shop/Sample.java`에 `java.time.LocalDate.now()`나 여러분이 자주 쓰는 새 API를 부르는 메서드를 추가하고, `DexLab`의 ⑥ 표에 이름을 넣어 `minSdk`마다 호출이 남는지 확인해 보세요.
+
+#### 진짜 D8과 R8로 다시
+
+구글이 공개한 R8 도구(D8도 들어 있어요)로 표본 클래스를 DEX로 바꾸고, DEX 파일을 열어 명령을 읽었어요.
+
+```text
+⑤ javac --release 21 → D8 8.13.17(--min-api 26) → 진짜 DEX 명령
+  f                   → [mul-int/2addr, add-int/2addr, return]
+  concat              → [new-instance StringBuilder, invoke-direct StringBuilder.<init>, invoke-virtual StringBuilder.append, const-string :, invoke-virtual StringBuilder.append, invoke-virtual StringBuilder.append, invoke-virtual StringBuilder.toString, move-result-object, return-object]
+  lambda              → [new-instance Sample$$ExternalSyntheticLambda5, invoke-direct Sample$$ExternalSyntheticLambda5.<init>, return-object]
+  recordText          → [invoke-virtual Sample$Circle.toString, move-result-object, return-object]
+  area(패턴 switch)     → [invoke-static Objects.requireNonNull, … 모두 25개 | 부르는 것 [Objects.requireNonNull, Sample$$ExternalSyntheticBackport0.switchDispatch, Sample$Square.side, RuntimeException.<init>, Sample$Circle.r]
+  D8이 만든 클래스까지 → [com/android/tools/r8/RecordTag, Sample$$ExternalSyntheticBackport0, Sample$$ExternalSyntheticLambda5, Sample$Shape, Sample$Circle, Sample$Square, Sample]
+```
+
+- **`a * b + c`는 정말 명령 3개예요.** 곱하고, 더하고, 돌려줘요. JVM의 6개(④)와 비교해 보세요.
+- **`invokedynamic`이 하나도 없어요.** 문자열 연결은 `StringBuilder`로, 람다는 D8이 만든 진짜 클래스 `…Lambda5`로, 패턴 `switch`는 D8이 넣은 `switchDispatch`로 바뀌었어요. record의 부모도 `java.lang.Record` 대신 D8이 넣은 `RecordTag`가 돼요. **언어 디슈가링이 눈에 보이는 순간**이에요.
+
+```text
+⑥ 새 API를 부르는 메서드 — minSdk에 따라 D8이 남기는 호출
+  min-api   listOf           isBlank          clamp            toList           getFirst         백포트 목록 크기
+  21        D8이 넣은 코드   D8이 넣은 코드   D8이 넣은 코드   Stream.toList    List.getFirst    247개
+  26        D8이 넣은 코드   D8이 넣은 코드   D8이 넣은 코드   Stream.toList    List.getFirst    185개
+  34        List.of          String.isBlank   D8이 넣은 코드   Stream.toList    List.getFirst    77개
+```
+
+- **`minSdk`를 올리면 D8이 할 일이 줄어요.** API 34에서는 `List.of`와 `isBlank`가 기기에 있으니 그대로 불러요. `clamp`(Java 21)는 여전히 넣어 줘요.
+- **`toList`와 `getFirst`는 어느 줄에서나 그대로예요.** D8은 "이 기기에 없을 텐데"라고 경고하지도 않았어요. 이걸 잡는 건 Android Lint의 `NewApi` 검사예요.
+
+```text
+⑦ 문자열 표를 하나로 — guava-27.1-android.jar 전체
+  클래스 파일 1,881개, 합계 5,484 KB | 상수 풀 문자열 115,720개(서로 다른 것 21,284개)
+  classes.dex 1개, 1,764 KB | 문자열 표 10,824개, 메서드 참조 17,041개(한 DEX의 한계 65,536개)
+```
+
+- **5.4MB가 1.7MB로 줄었어요.** 클래스 1,881개가 따로 들고 있던 문자열 11만 개가 표 하나 1만 개로 합쳐졌어요. 클래스 파일에는 제네릭 서명처럼 DEX가 버리는 정보도 있어서 서로 다른 문자열 수보다도 적어요.
+
+```text
+⑧ R8 — 구아바에서 Joiner 하나만 쓰는 앱을 줄이면(결과를 클래스 파일로 받아 JVM에서 실행)
+  줄이기 전            앱 + 구아바 2,548 KB, 클래스 1,887개 → a,b | CouponPlugin 찾음 | 스택: shop.App.discount(App.java:14)
+  R8(main만 지키기)    5 KB, 클래스 2개 → a,b | ClassNotFoundException: shop.CouponPlugin | 스택: shop.App.main(r8-map-id-8f1616…:21)
+  Retrace + mapping.txt로 되돌리면 → shop.App.discount(App.java:14) ← shop.App.main(App.java:12)
+  mapping.txt: Joiner는 main 안으로 합쳐지고 사라짐 | neverCalled 남음? false | CouponPlugin 남음? false
+  + CouponPlugin 지키기 5 KB, 클래스 3개 → a,b | CouponPlugin 찾음 | 스택: shop.App.main(r8-map-id-d714ad…:21)
+```
+
+- **2.5MB가 5KB로.** 구아바에서 실제로 닿는 코드만 남기고, `Joiner`는 `main` 안에 합쳐 버렸어요. 결과는 여전히 `a,b`예요.
+- **리플렉션으로만 쓰는 클래스는 사라져요.** `Class.forName`의 이름은 R8에게 그냥 문자열이라, `CouponPlugin`을 지워 버렸고 실행하니 `ClassNotFoundException`이었어요. `-keep` 한 줄로 지키자 돌아왔어요. **R8을 켠 릴리스 빌드에서만 죽는 앱**의 흔한 원인이에요.
+- **`mapping.txt`를 꼭 보관하세요.** 스택에는 `App.main`과 알 수 없는 표시만 남았지만, 매핑 파일로 되돌리자 `App.discount(App.java:14)`가 살아났어요. 배포한 버전마다 이 파일을 남겨 두지 않으면 사용자의 오류 보고를 읽을 수 없어요.
 
 ### 🔬 내부 동작
 
@@ -281,6 +330,7 @@ R8은 앱과 라이브러리 전체를 보고 **쓰지 않는 클래스·메서�
 
 ### 🔗 근거
 
+- 실행 확인(JDK 25.0.5.1, R8/D8 8.13.17, dexlib2 2.5.2, guava 27.1-android): `real/`의 `DexLab.java`(⑤~⑧, 세 번 실행해 같음). ART에서는 실행하지 않음
 - 실행 확인(JDK 25.0.4.1): `AndroidLab.java`(① `--release` 8·11·17·21·25에서 API 6개 컴파일 표, ② `--release 21` 표본의 부트스트랩 4종·`--release 17`의 패턴 `switch` 오류·`--release 8`의 `StringBuilder` 연결, ③ `java.util` 클래스 파일 485개 상수 풀 UTF-8 40,985개 중 서로 다른 8,957개, ④ 스택 기반 명령 6개; 세 번 실행해 같음), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint` 동일)
 - JVM 명세 §4.4(상수 풀)·§4.1(클래스 파일 버전), JEP 247(`--release`), JEP 280(문자열 연결), Dalvik 실행 파일 형식·바이트코드 문서(source.android.com)
 - 2026-10-30 확인: [Android 빌드 번호와 API 레벨](https://source.android.com/docs/setup/reference/build-numbers), [Android의 Java 버전(JDK 표)](https://developer.android.com/build/jdks), [Java 8+ API 디슈가링](https://developer.android.com/studio/write/java8-support), [ART와 Dalvik](https://source.android.com/docs/core/runtime), [Dalvik 바이트코드(레지스터 기반)](https://source.android.com/docs/core/runtime/dalvik-bytecode)

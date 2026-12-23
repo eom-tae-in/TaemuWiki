@@ -3,7 +3,7 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from svg_anim import Anim, C, TEXT, SUB, MUTED  # noqa: E402
 
-W, H = 800, 480
+W, H = 800, 500
 a = Anim(W, H, "재귀와 호출 스택", "factorial(3)의 프레임이 쌓였다가 빠지는 순서",
          "factorial(3)은 n이 1보다 크니 factorial(2)를 부르고, 그 프레임 위에 factorial(1)의 프레임이 쌓여요. "
          "n이 1이면 기저 조건으로 1을 돌려주고 프레임이 빠져요. 그러면 기다리던 factorial(2)가 2×1=2를, factorial(3)이 3×2=6을 "

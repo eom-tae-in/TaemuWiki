@@ -16,7 +16,7 @@ import jdk.jfr.consumer.RecordedEvent;
 import jdk.jfr.consumer.RecordingFile;
 
 /**
- * 27-14 Java 26·27 — 이 컴퓨터엔 JDK 25·21만 있어서, 26·27이 바꾼 것의 "출발점"을 25에서 재요.
+ * 27-14 Java 26·27 — 26·27이 바꾼 것의 "출발점"을 JDK 25·21에서 재요. 26·27에서 달라진 뒤는 After26_27.java가 봐요.
  * ① final 필드를 리플렉션으로 바꾸기(26 JEP 500의 대상), ② 애플릿 API(26 JEP 504로 제거), ③ HttpClient 버전(26 JEP 517 HTTP/3),
  * ④ AOT 캐시와 ZGC(26 JEP 516), ⑤ CPU 1개에서 고르는 GC(27 JEP 523), ⑥ 객체 헤더 기본값(27 JEP 534),
  * ⑦ TLS 키 교환 그룹(27 JEP 527), ⑧ JFR에 남는 비밀번호(27 JEP 536), ⑨ 미리보기 StableValue(26·27에서 Lazy Constants로). 파일은 work/에만 두고 지워요.
@@ -135,7 +135,7 @@ public class Java26_27Lab {
     // ---------- ④ AOT + ZGC ----------
 
     static void aotWithZgc() throws Exception {
-        System.out.println("④ AOT 캐시와 GC — 25에선 GC가 바뀌면 캐시를 못 쓰고, ZGC로 만든 캐시엔 힙 객체가 빠져요(26 JEP 516이 해결)");
+        System.out.println("④ AOT 캐시와 GC — 25에선 GC가 바뀌면 캐시를 못 쓰고, ZGC로 만든 캐시엔 힙 객체가 빠져요(26 JEP 516이 바꾼 것은 ⑭)");
         Path d = W.resolve("aot");
         Files.createDirectories(d.resolve("src"));
         Files.writeString(d.resolve("src/App.java"), """
@@ -185,7 +185,7 @@ public class Java26_27Lab {
                 }
                 """);
         compile(d, d.resolve("Pick.java").toString());
-        String[][] cases = {{"JDK 25 기본(CPU 2개)"}, {"JDK 25 -XX:ActiveProcessorCount=1", "-XX:ActiveProcessorCount=1"},
+        String[][] cases = {{"JDK 25 기본"}, {"JDK 25 -XX:ActiveProcessorCount=1", "-XX:ActiveProcessorCount=1"},
                 {"JDK 25 CPU 1개 + -XX:+UseG1GC(27의 기본)", "-XX:ActiveProcessorCount=1", "-XX:+UseG1GC"}};
         for (String[] c : cases) {
             List<String> cmd = new ArrayList<>(List.of(JAVA, "-Dstdout.encoding=UTF-8", "-Xmx256m"));
@@ -209,14 +209,14 @@ public class Java26_27Lab {
     // ---------- ⑦ TLS ----------
 
     static void tlsGroups() throws Exception {
-        System.out.println("⑦ TLS 1.3 키 교환 그룹 — 27(JEP 527)에서 X25519MLKEM768(하이브리드)이 기본 목록 맨 앞에");
+        System.out.println("⑦ TLS 1.3 키 교환 그룹 — 27(JEP 527)의 X25519MLKEM768(하이브리드)은 25.0.5 업데이트에도 들어왔어요");
         var p = javax.net.ssl.SSLContext.getDefault().getDefaultSSLParameters();
-        System.out.println("  JDK 25 기본 named groups → " + List.of(p.getNamedGroups()));
+        System.out.println("  JDK " + Runtime.version().toString().replaceAll("[+-].*", "") + " 기본 named groups → " + List.of(p.getNamedGroups()));
         Path d = W.resolve("tls");
         Files.createDirectories(d);
         Files.writeString(d.resolve("NG.java"), "public class NG { public static void main(String[] a) throws Exception { System.out.print(java.util.List.of(javax.net.ssl.SSLContext.getDefault().getDefaultSSLParameters().getNamedGroups())); } }");
         compile(d, d.resolve("NG.java").toString());
-        System.out.println("  JDK 25 -Djdk.tls.namedGroups=X25519MLKEM768,x25519 → " + run(JAVA, "-Djdk.tls.namedGroups=X25519MLKEM768,x25519", "-cp", d.toString(), "NG").text() + " (모르는 이름은 조용히 빠져요)");
+        System.out.println("  -Djdk.tls.namedGroups=NoSuchGroup,x25519 → " + run(JAVA, "-Djdk.tls.namedGroups=NoSuchGroup,x25519", "-cp", d.toString(), "NG").text() + " (모르는 이름은 조용히 빠져요)");
         System.out.println();
     }
 

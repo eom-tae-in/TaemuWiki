@@ -161,6 +161,23 @@ try (NewResource r = new NewResource(10)) {      // AutoCloseable
 
 `finalize`와 달리 정리 동작이 **원래 객체를 참조하지 않아서 부활이 불가능**하고, `close()`에서 `cleanable.clean()`을 부르면 **딱 한 번만** 실행돼요. 그래도 GC 타이밍에 기대는 건 마찬가지라, Cleaner는 어디까지나 **안전망**이지 주된 정리 방법이 아니에요 → [[16-12_finalize의_문제와_Cleaner|16-12 finalize의 문제와 Cleaner]]
 
+> [!example]- 🔮 예측해 보기: 배열 `clone()`, 둘 다 안전할까? (클릭해서 정답 확인)
+> ```java
+> String[] n1 = {"사과"};
+> String[] n2 = n1.clone();
+> n2[0] = "배";
+>
+> StringBuilder[] s1 = {new StringBuilder("사과")};
+> StringBuilder[] s2 = s1.clone();
+> s2[0].append("즙");
+>
+> System.out.println(n1[0] + " " + s1[0]);
+> ```
+> **정답**: `사과 사과즙`
+> **해설**: `clone()`은 칸을 새로 만들지만 칸에 든 **위치**는 그대로 복사해요. `n2[0] = "배"`는 새 배열의 칸을 바꾼 거라 `n1`은 그대로예요. `s2[0].append(…)`는 두 배열이 **함께 가리키는 객체**를 고친 거라 `s1`에서도 보여요.
+> **흔한 오해**: "배열 `clone()`은 괜찮다고 했으니 완전히 독립이다." 괜찮은 건 기본형이나 `String`처럼 **바뀌지 않는 값**이 들었을 때예요.
+> **더 생각해 보기**: 이 노트의 `Team` 복사 생성자가 `members.clone()`으로 충분했던 것도 `members`가 `String[]`이라서예요. `StringBuilder[]`나 `Date[]`였다면 원소까지 하나씩 복사해야 해요.
+
 **핵심 정리** — `toString`: 항상 재정의(민감 정보 제외, 연관 객체는 ID만). `clone`: 쓰지 말고 복사 생성자·팩터리(배열 `clone`은 OK). `finalize`: 쓰지 말고 `try-with-resources`, 안전망은 `Cleaner`.
 
 ## 5. 📌 한 장 요약

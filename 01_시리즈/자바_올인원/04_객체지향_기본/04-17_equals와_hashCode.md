@@ -134,6 +134,22 @@ static final class Good {
 > - **`double` 필드**: `==`로 비교하면 `NaN`이 자기 자신과 다르고 `-0.0`과 `0.0`이 같다고 나와 계약이 꼬여요. `Double.compare(a, b) == 0`과 `Double.hashCode(d)`를 써요(`record`는 이렇게 해 줘요).
 > - **`BigDecimal`**: `equals`는 **값과 소수 자릿수(scale)** 까지 봐서 `1.0`과 `1.00`이 달라요. 반면 `compareTo`는 값만 봐서 같다고 해요. 그래서 `HashSet`(equals 기준)과 `TreeSet`(compareTo 기준)이 다른 답을 내요 → [[07-13_BigInteger와_BigDecimal|07-13 BigInteger와 BigDecimal]]
 
+> [!example]- 🔮 예측해 보기: `equals(Pt)`라고 쓰면 어디까지 동작할까? (클릭해서 정답 확인)
+> ```java
+> class Pt {
+>     final int x;
+>     Pt(int x) { this.x = x; }
+>     public boolean equals(Pt o) { return o != null && x == o.x; }     // 매개변수가 Object가 아님
+> }
+> Pt p = new Pt(1), q = new Pt(1);
+> Object o = q;
+> System.out.println(p.equals(q) + " " + p.equals(o) + " " + List.of(p).contains(q));
+> ```
+> **정답**: `true false false`
+> **해설**: `equals(Pt)`는 재정의가 아니라 **오버로딩**이에요. 어느 메서드를 부를지는 **컴파일할 때 변수 타입**으로 정해지니, `Pt` 변수를 넘기면 내가 만든 것이, `Object` 변수를 넘기면 `Object.equals`(같은 객체인가)가 불려요. 컬렉션은 언제나 `equals(Object)`를 부르니 `contains`는 `false`예요.
+> **흔한 오해**: "직접 `equals`를 불러 봤더니 `true`니까 잘 만들었다." 단위 테스트에서 `p.equals(q)`만 확인하면 이 버그는 통과해요. `assertEquals(p, q)`나 `Set`에 넣어 보는 테스트가 필요해요.
+> **더 생각해 보기**: `@Override`를 붙였다면 컴파일러가 바로 막아 줬을 거예요. `record`로 만들면 이 실수 자체가 없어져요.
+
 **핵심 정리** — 값 클래스는 `equals`·`hashCode`를 **반드시 함께**, 같은 필드로, `Object` 매개변수로. 가장 쉬운 정답은 `record`. 해시 컬렉션의 키는 불변으로.
 
 ## 6. 📌 한 장 요약
