@@ -114,7 +114,7 @@ scenes:
       - "18-09"
       - "18-10"
     goal: 단계별(컬렉션) vs 원소별(시퀀스) 처리, `take(n)` 변경에 따른 연산 횟수 변화
-    data: trace
+    data: hand
     priority: P1
   - code: V13
     id: core-collection-hierarchy
