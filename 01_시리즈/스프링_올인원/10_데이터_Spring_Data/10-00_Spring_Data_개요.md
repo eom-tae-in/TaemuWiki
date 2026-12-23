@@ -83,7 +83,7 @@ flowchart LR
 | ✅ | [[10-05_동적_쿼리_Specification\|10-05 동적 쿼리]] | 조건이 매번 다른 검색을 Spring Data로 구현하려면? | 🟡 |  |  |
 | ✅ | [[10-06_Auditing과_도메인_이벤트\|10-06 Auditing과 도메인 이벤트]] | 생성일·수정자를 자동으로 채우고, 저장할 때 이벤트를 발행하려면? | 🟡 |  |  |
 | ✅ | [[10-07_커스텀_리포지토리\|10-07 커스텀 리포지토리와 Fragment]] | 자동 생성으로 안 되는 쿼리는 어떻게 추가할까? | 🟡 |  |  |
-| ⬜ | [[10-08_SimpleJpaRepository_내부\|10-08 Spring Data JPA 내부]] | save·findById·deleteById는 내부에서 무엇을 할까? | 🔴 |  |  |
+| ✅ | [[10-08_SimpleJpaRepository_내부\|10-08 Spring Data JPA 내부]] | save·findById·deleteById는 내부에서 무엇을 할까? | 🔴 |  |  |
 | ⬜ | [[10-09_AOT_리포지토리\|10-09 AOT 리포지토리]] | 실행 시점의 리플렉션·쿼리 파싱을 빌드 타임으로 옮기면 무엇이 좋아질까? | 🔴 |  |  |
 
 ## 저장소별 모듈
