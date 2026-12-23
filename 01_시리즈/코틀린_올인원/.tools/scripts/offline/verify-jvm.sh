@@ -2,12 +2,17 @@
 # 보조 검증 (ADR-0004): 기준선 Gradle 빌드를 돌릴 수 없는 환경에서 JVM 동작만 확인한다.
 # Gradle 배포판에 들어 있는 Kotlin 컴파일러를 그대로 사용한다. 기준선 검증을 대신하지 않는다.
 #
+# ⚠️ 2026-12-23부터 쓰지 않는다. 예제가 Kotlin 2.5.0 문법과 kotlinx.coroutines-test를 쓰고, kotlin.test 대체 구현이
+#    예제 테스트를 따라가지 못해 컴파일되지 않는다. 확인은 Gradle로 한다: _examples/gradlew -p _examples verifyAll
+#
 # 사용 (시리즈 폴더에서): .tools/scripts/offline/verify-jvm.sh [--write]
 #   기본(--check): 테스트 실행, 컴파일 실패 기대 검사, 스냅숏·실행 기록 비교
 #   --write      : 스냅숏·실행 기록·기대 출력을 다시 만든다
 #
 # 환경 변수: GRADLE_LIB (기본 /opt/gradle/lib) — kotlin-compiler-embeddable-*.jar가 있는 폴더
 set -euo pipefail
+echo "이 보조 검증은 2026-12-23부터 쓰지 않아요. _examples/gradlew -p _examples verifyAll 을 실행하세요." >&2
+[[ "${OFFLINE_FORCE:-}" == "1" ]] || exit 2
 
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"   # 시리즈 폴더 (01_시리즈/코틀린_올인원)
 MODE="--check"; [[ "${1:-}" == "--write" ]] && MODE="--write"

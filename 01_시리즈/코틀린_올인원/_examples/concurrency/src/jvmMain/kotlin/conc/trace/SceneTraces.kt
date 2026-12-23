@@ -1,0 +1,115 @@
+// 코루틴 장면들의 실행 기록 — 예제를 그대로 실행하면서 로그가 찍힌 줄, 스레드, 가상 시각, Job 상태를 적는다.
+// 예제 코드는 관찰당하는 것을 모른다. 로그 목록(MutableList)만 바꿔 끼운다.
+package conc.trace
+
+import conc.coroutines.planTrip
+import conc.coroutines.planTripSoldOut
+import conc.coroutines.tripReport
+import conc.coroutines.twoBlocking
+import conc.coroutines.twoSuspending
+import kotlinx.coroutines.CoroutineName
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestCoroutineScheduler
+
+private const val SOURCES = "_examples/concurrency/src"
+
+/** 더해지는 순간 "누가 · 무슨 말 · 몇 번째 줄 · 어느 스레드"를 함께 적는 로그. */
+private class LineLog(private val sourceFile: String) : ArrayList<String>() {
+    val events = mutableListOf<Map<String, Any?>>()
+
+    override fun add(element: String): Boolean {
+        val line = Throwable().stackTrace.first { it.fileName == sourceFile }.lineNumber
+        events += linkedMapOf(
+            "text" to element,
+            "line" to line,
+            "thread" to Thread.currentThread().name.substringBefore(" @"),
+        )
+        return super.add(element)
+    }
+}
+
+private fun trace(scene: String, source: String, runs: Map<String, Any?>): Pair<String, String> {
+    val content = linkedMapOf(
+        "scene" to scene,
+        "source" to source,
+        "generator" to "$SOURCES/jvmMain/kotlin/conc/trace/SceneTraces.kt",
+        "verified_with" to linkedMapOf(
+            "kotlin" to KotlinVersion.CURRENT.toString(),
+            "jvm" to System.getProperty("java.specification.version"),
+        ),
+        "runs" to runs,
+    )
+    return ".tools/viz/scenes/$scene/trace.json" to toJson(content) + "\n"
+}
+
+private fun lines(sourceFile: String, block: (MutableList<String>) -> Unit): List<Map<String, Any?>> =
+    LineLog(sourceFile).also(block).events
+
+private fun blockingAndSuspending() = trace(
+    "conc-blocking-vs-suspending", "$SOURCES/jvmMain/kotlin/conc/coroutines/BlockOrSuspend.kt",
+    linkedMapOf(
+        "blocking" to lines("BlockOrSuspend.kt") { twoBlocking(it) },
+        "suspending" to lines("BlockOrSuspend.kt") { twoSuspending(it) },
+    ),
+)
+
+/** 가상 시각을 조금씩 넘기며, 무언가 달라진 순간마다 로그와 Job 트리의 상태를 적는다. */
+@OptIn(ExperimentalCoroutinesApi::class)
+private class JobTreeWatcher(private val sourceFile: String, private val rootName: String) {
+    private val scheduler = TestCoroutineScheduler()
+    private val scope = CoroutineScope(StandardTestDispatcher(scheduler))
+    private val log = LineLog(sourceFile)
+    private val jobs = linkedMapOf<String, Job>()
+    private val depths = mutableMapOf<String, Int>()
+    private val finished = mutableListOf<String>()
+
+    fun watch(stepMillis: Long, untilMillis: Long, block: suspend (MutableList<String>) -> Unit): List<Map<String, Any?>> {
+        val driver = scope.launch { block(log) }
+        val moments = mutableListOf<Map<String, Any?>>()
+        while (scheduler.currentTime <= untilMillis) {
+            val logged = log.events.size
+            val done = finished.size
+            driver.children.forEach { discover(it, rootName, 0) }
+            scheduler.runCurrent()
+            driver.children.forEach { discover(it, rootName, 0) }
+            if (log.events.size > logged || finished.size > done) {
+                moments += linkedMapOf(
+                    "time" to scheduler.currentTime,
+                    "log" to log.events.drop(logged),
+                    "finished" to finished.drop(done),
+                    "jobs" to jobs.map { (name, job) -> linkedMapOf("name" to name, "depth" to depths[name], "state" to stateOf(job)) },
+                )
+            }
+            scheduler.advanceTimeBy(stepMillis)
+        }
+        check(driver.isCompleted) { "$sourceFile: ${untilMillis}ms 안에 끝나지 않았습니다" }
+        return moments
+    }
+
+    private fun discover(job: Job, fallbackName: String, depth: Int) {
+        val name = (job as? CoroutineScope)?.coroutineContext?.get(CoroutineName)?.name ?: fallbackName
+        if (name !in jobs) {
+            jobs[name] = job
+            depths[name] = depth
+            job.invokeOnCompletion { finished += name }
+        }
+        job.children.forEach { discover(it, "$name 안", depth + 1) }
+    }
+
+    /** Job의 toString()은 "이름{상태}@주소" 모양이다. 디버깅용 출력이라 학습용 관찰에만 쓴다. */
+    private fun stateOf(job: Job): String = job.toString().substringAfter('{').substringBefore('}')
+}
+
+private fun jobTree() = trace(
+    "conc-job-tree", "$SOURCES/commonMain/kotlin/conc/coroutines/Structured.kt",
+    linkedMapOf(
+        "waits" to JobTreeWatcher("Structured.kt", "여행").watch(50, 400) { tripReport(it, ::planTrip) },
+        "fails" to JobTreeWatcher("Structured.kt", "여행").watch(50, 400) { tripReport(it, ::planTripSoldOut) },
+    ),
+)
+
+fun sceneTraces(): Map<String, String> = mapOf(blockingAndSuspending(), jobTree())

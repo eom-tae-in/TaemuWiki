@@ -16,6 +16,9 @@ val examplesDir = rootDir
 val legacyClasses = project(":platform-jvm").extensions
     .getByType<SourceSetContainer>()["main"].output.classesDirs
 
+fun libraryJar(prefix: String): String =
+    sourceSets["main"].runtimeClasspath.files.first { it.name.startsWith(prefix) && it.name.endsWith(".jar") }.absolutePath
+
 tasks.register<JavaExec>("verifyCompileErrors") {
     group = "verification"
     description = "src/compileErrors의 각 파일이 표시한 줄에서, 표시한 진단으로만 실패하는지 확인한다"
@@ -25,7 +28,8 @@ tasks.register<JavaExec>("verifyCompileErrors") {
         listOf(
             "--dir", examplesDir.resolve("core/src/compileErrors/kotlin").absolutePath,
             "--dir", examplesDir.resolve("concurrency/src/compileErrors/kotlin").absolutePath,
-            "--stdlib", sourceSets["main"].runtimeClasspath.files.first { it.name.startsWith("kotlin-stdlib-") && it.name.endsWith(".jar") }.absolutePath,
+            "--stdlib", libraryJar("kotlin-stdlib-"),
+            "--library", libraryJar("kotlinx-coroutines-core-jvm-"),
         )
     })
 }
@@ -39,7 +43,8 @@ tasks.register<JavaExec>("writeCompileErrorReport") {
         listOf(
             "--dir", examplesDir.resolve("core/src/compileErrors/kotlin").absolutePath,
             "--dir", examplesDir.resolve("concurrency/src/compileErrors/kotlin").absolutePath,
-            "--stdlib", sourceSets["main"].runtimeClasspath.files.first { it.name.startsWith("kotlin-stdlib-") && it.name.endsWith(".jar") }.absolutePath,
+            "--stdlib", libraryJar("kotlin-stdlib-"),
+            "--library", libraryJar("kotlinx-coroutines-core-jvm-"),
             "--report", examplesDir.resolve("golden/compile-errors.json").absolutePath,
             "--root", examplesDir.parentFile.absolutePath,
         )

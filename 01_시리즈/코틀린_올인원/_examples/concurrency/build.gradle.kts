@@ -9,6 +9,9 @@ kotlin {
         commonMain.dependencies {
             implementation(libs.kotlinx.coroutines.core)
         }
+        jvmMain.dependencies {
+            implementation(libs.kotlinx.coroutines.test)   // 시각화 실행 기록을 가상 시간으로 만든다
+        }
         commonTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)
         }
@@ -17,12 +20,22 @@ kotlin {
 
 val repoRoot = rootDir.parentFile   // 시리즈 폴더
 
-fun JavaExec.traceTask(mode: String) {
+fun JavaExec.jvmMainTask(mainClassName: String) {
     group = "verification"
     val main = kotlin.jvm().compilations.getByName("main")
     classpath(main.output.allOutputs, configurations.getByName("jvmRuntimeClasspath"))
-    mainClass.set("conc.trace.TraceMainKt")
-    args("--root", repoRoot.absolutePath, mode)
+    mainClass.set(mainClassName)
+    args("--root", repoRoot.absolutePath)
+}
+
+fun JavaExec.traceTask(mode: String) {
+    jvmMainTask("conc.trace.TraceMainKt")
+    args(mode)
+}
+
+tasks.register<JavaExec>("measureCost") {
+    description = "스레드·가상 스레드·코루틴의 생성 비용을 재서 시각화 V35의 measure.json을 다시 만든다 (CI에서는 돌리지 않는다)"
+    jvmMainTask("conc.trace.CostMainKt")
 }
 
 tasks.register<JavaExec>("generateTraces") {

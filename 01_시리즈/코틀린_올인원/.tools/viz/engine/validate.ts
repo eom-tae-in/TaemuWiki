@@ -19,6 +19,7 @@ export function validateScene(scene: SceneData): string[] {
       for (const k of Object.keys(st.views ?? {})) if (!layerIds.has(k)) errors.push(`${at}: 알 수 없는 층 ${k}`);
       for (const k of Object.keys(st.captions ?? {})) if (!layerIds.has(k)) errors.push(`${at}: 알 수 없는 층 ${k}`);
       for (const v of [st.view, ...Object.values(st.views ?? {})]) {
+        if (v.type === 'bars' && v.bars.some((b) => !(b.value > 0))) errors.push(`${at}: 0보다 큰 값만 막대로 그릴 수 있습니다`);
         if (v.type !== 'graph') continue;
         const ids = new Set(v.rows.flat().map((n) => n.id));
         for (const e of v.edges) if (!ids.has(e.from) || !ids.has(e.to)) errors.push(`${at}: 없는 상자를 잇는 화살표 ${e.from} → ${e.to}`);

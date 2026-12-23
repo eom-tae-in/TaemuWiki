@@ -1,6 +1,11 @@
 {
   "compiler": "2.5.0",
   "diagnostics": [
+    { "file": "_examples/concurrency/src/compileErrors/kotlin/conc/coroutines/SuspendRules.kt", "line": 14, "name": "ILLEGAL_SUSPEND_FUNCTION_CALL", "message": "Suspend function 'suspend fun temperature(city: String): Int' can only be called from a coroutine or another suspend function." },
+    { "file": "_examples/concurrency/src/compileErrors/kotlin/conc/coroutines/SuspendRules.kt", "line": 21, "name": "NON_LOCAL_SUSPENSION_POINT", "message": "Suspension functions can only be called within coroutine body." },
+    { "file": "_examples/concurrency/src/compileErrors/kotlin/conc/coroutines/SuspendRules.kt", "line": 21, "name": "NON_LOCAL_SUSPENSION_POINT", "message": "Suspension functions can only be called within coroutine body." },
+    { "file": "_examples/concurrency/src/compileErrors/kotlin/conc/coroutines/SuspendRules.kt", "line": 29, "name": "WRONG_MODIFIER_TARGET", "message": "Modifier 'suspend' is not applicable to 'member property without backing field or delegate'." },
+    { "file": "_examples/concurrency/src/compileErrors/kotlin/conc/coroutines/SuspendRules.kt", "line": 36, "name": "DEPRECATION_ERROR", "message": "'fun launch(context: CoroutineContext = ..., start: CoroutineStart = ..., block: suspend CoroutineScope.() -> Unit): Job' is deprecated. 'launch' can not be called without the corresponding coroutine scope. Consider wrapping 'launch' in 'coroutineScope { }', using 'runBlocking { }', or using some other 'CoroutineScope'." },
     { "file": "_examples/concurrency/src/compileErrors/kotlin/conc/internals/SuspensionPointErrors.kt", "line": 16, "name": "NON_LOCAL_SUSPENSION_POINT", "message": "Suspension functions can only be called within coroutine body." },
     { "file": "_examples/concurrency/src/compileErrors/kotlin/conc/internals/SuspensionPointErrors.kt", "line": 27, "name": "SUSPENSION_POINT_INSIDE_CRITICAL_SECTION", "message": "The 'pause' suspension point is inside a critical section." },
     { "file": "_examples/core/src/compileErrors/kotlin/core/basics/BasicTypeRules.kt", "line": 7, "name": "INITIALIZER_TYPE_MISMATCH", "message": "Initializer type mismatch: expected 'Long', actual 'Int'." },

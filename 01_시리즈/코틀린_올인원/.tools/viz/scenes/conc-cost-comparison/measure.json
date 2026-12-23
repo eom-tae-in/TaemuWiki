@@ -1,0 +1,74 @@
+{
+  "scene": "conc-cost-comparison",
+  "generator": "_examples/concurrency/src/jvmMain/kotlin/conc/trace/CostMain.kt",
+  "environment": {
+    "date": "2026-12-23",
+    "os": "Mac OS X 27.2.1 (aarch64)",
+    "processors": 8,
+    "jvm": "21.0.12.1+1-LTS",
+    "kotlin": "2.5.0",
+    "rounds": 5
+  },
+  "rows": [
+    {
+      "kind": "platform",
+      "count": 1000,
+      "startMillis": 39.1,
+      "memoryMegabytes": 88.9
+    },
+    {
+      "kind": "platform",
+      "count": 4000,
+      "startMillis": 254.9,
+      "memoryMegabytes": 203.6
+    },
+    {
+      "kind": "virtual",
+      "count": 1000,
+      "startMillis": 6.4,
+      "memoryMegabytes": 3.5
+    },
+    {
+      "kind": "virtual",
+      "count": 4000,
+      "startMillis": 15.5,
+      "memoryMegabytes": 10.7
+    },
+    {
+      "kind": "virtual",
+      "count": 10000,
+      "startMillis": 28.9,
+      "memoryMegabytes": 22.9
+    },
+    {
+      "kind": "virtual",
+      "count": 100000,
+      "startMillis": 239.8,
+      "memoryMegabytes": 204.7
+    },
+    {
+      "kind": "coroutine",
+      "count": 1000,
+      "startMillis": 14.3,
+      "memoryMegabytes": 3.0
+    },
+    {
+      "kind": "coroutine",
+      "count": 4000,
+      "startMillis": 36.5,
+      "memoryMegabytes": 4.5
+    },
+    {
+      "kind": "coroutine",
+      "count": 10000,
+      "startMillis": 52.1,
+      "memoryMegabytes": 6.2
+    },
+    {
+      "kind": "coroutine",
+      "count": 100000,
+      "startMillis": 159.8,
+      "memoryMegabytes": 39.9
+    }
+  ]
+}

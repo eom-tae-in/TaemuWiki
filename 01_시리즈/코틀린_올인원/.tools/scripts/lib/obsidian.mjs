@@ -65,37 +65,78 @@ export function unwrapWikilink(value) {
 /** 이 노드가 코드·링크 안에 있는지 */
 const SKIP = new Set(['code', 'inlineCode', 'link', 'linkReference', 'html', 'yaml']);
 
+/** 닫히지 않은 채 끝나는 "[[대상|글자…" — 뒤에 `코드`나 **강조**가 이어지는 위키 링크의 앞부분 */
+const OPEN_WIKILINK_RE = /(!?)\[\[([^\[\]|#^\n]+)((?:#|\^)[^\[\]|\n]*)?\\?\|([^\[\]\n]*)$/;
+
+/** `코드`가 섞여 쪼개진 위키 링크의 대상. 없으면 null */
+export function openWikilinkTarget(value) {
+  return value.match(OPEN_WIKILINK_RE)?.[2].trim() ?? null;
+}
+
+const text = (value) => ({ type: 'text', value });
+
+/** 글자 노드 하나를 [글자, 위키 링크, 글자…]로 나눈다 */
+function splitText(value) {
+  const parts = [];
+  let last = 0;
+  for (const w of findWikilinks(value)) {
+    if (w.index > last) parts.push(text(value.slice(last, w.index)));
+    parts.push({ type: 'wikilink', link: w, label: w.alias ? [text(w.alias)] : null });
+    last = w.index + w.raw.length;
+  }
+  if (last < value.length) parts.push(text(value.slice(last)));
+  return parts;
+}
+
+/** 보이는 글자에 `코드`가 섞이면 파서가 링크를 여러 노드로 쪼갠다. 다시 한 덩어리로 묶는다 */
+function joinSplitWikilinks(children) {
+  const out = [];
+  const queue = [...children];
+  while (queue.length > 0) {
+    const node = queue.shift();
+    const open = node.type === 'text' ? node.value.match(OPEN_WIKILINK_RE) : null;
+    const end = open ? queue.findIndex((n) => n.type === 'text' && n.value.includes(']]')) : -1;
+    if (end < 0) { out.push(node); continue; }
+    const closing = queue[end].value;
+    const cut = closing.indexOf(']]');
+    const label = [text(open[4]), ...queue.slice(0, end), text(closing.slice(0, cut))].filter((n) => n.type !== 'text' || n.value);
+    if (open.index > 0) out.push(text(node.value.slice(0, open.index)));
+    out.push({ type: 'wikilink', link: { embed: open[1] === '!', target: open[2].trim(), anchor: open[3] ?? '' }, label });
+    queue.splice(0, end + 1, ...(cut + 2 < closing.length ? [text(closing.slice(cut + 2))] : []));
+  }
+  return out;
+}
+
+const labelHtml = (nodes) => nodes
+  .map((n) => (n.type === 'inlineCode' ? `<code>${escapeHtml(n.value)}</code>` : n.children ? labelHtml(n.children) : escapeHtml(n.value ?? '')))
+  .join('');
+
 /**
  * remark 플러그인: 텍스트 속 [[위키 링크]]를 링크로 바꾼다.
  * resolve(target) → { href } | { missing: true, label? } | { external: true, label? }
  */
 export function remarkWikilinks({ resolve }) {
-  return (tree) => {
-    const visit = (node) => {
-      if (!node.children || SKIP.has(node.type)) return;
-      const next = [];
-      for (const c of node.children) {
-        if (c.type !== 'text' || !c.value.includes('[[')) { visit(c); next.push(c); continue; }
-        let last = 0;
-        for (const w of findWikilinks(c.value)) {
-          if (w.index > last) next.push({ type: 'text', value: c.value.slice(last, w.index) });
-          const label = w.alias || w.target.replace(/^\d\d-\d\d[a-z]?_/, '').replace(/_/g, ' ');
-          const r = resolve(w.target, w);
-          if (r?.href) {
-            next.push({ type: 'link', url: r.href + (w.anchor.startsWith('#') ? '#' + slugAnchor(w.anchor.slice(1)) : ''), children: [{ type: 'text', value: label }] });
-          } else {
-            const cls = r?.external ? 'kai-wikilink kai-wikilink--external' : 'kai-wikilink kai-wikilink--planned';
-            const note = r?.external ? '위키 노트 (사이트에 없음)' : '준비 중';
-            next.push({ type: 'html', value: `<span class="${cls}" title="${note}">${escapeHtml(label)}</span>` });
-          }
-          last = w.index + w.raw.length;
-        }
-        if (last < c.value.length) next.push({ type: 'text', value: c.value.slice(last) });
-      }
-      node.children = next;
-    };
-    visit(tree);
+  const render = ({ link, label }) => {
+    const shown = label ?? [text(link.target.replace(/^\d\d-\d\d[a-z]?_/, '').replace(/_/g, ' '))];
+    const r = resolve(link.target, link);
+    if (r?.href) {
+      return { type: 'link', url: r.href + (link.anchor.startsWith('#') ? '#' + slugAnchor(link.anchor.slice(1)) : ''), children: shown };
+    }
+    const cls = r?.external ? 'kai-wikilink kai-wikilink--external' : 'kai-wikilink kai-wikilink--planned';
+    const note = r?.external ? '위키 노트 (사이트에 없음)' : '준비 중';
+    return { type: 'html', value: `<span class="${cls}" title="${note}">${labelHtml(shown)}</span>` };
   };
+  const visit = (node) => {
+    if (!node.children || SKIP.has(node.type)) return;
+    node.children = joinSplitWikilinks(node.children)
+      .flatMap((c) => (c.type === 'text' ? splitText(c.value) : [c]))
+      .map((c) => {
+        if (c.type === 'wikilink') return render(c);
+        visit(c);
+        return c;
+      });
+  };
+  return visit;
 }
 
 const slugAnchor = (s) => s.trim().toLowerCase().replace(/\s+/g, '-');

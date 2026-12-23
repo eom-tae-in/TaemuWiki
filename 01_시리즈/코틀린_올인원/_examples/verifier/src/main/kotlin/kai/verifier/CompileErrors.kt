@@ -2,7 +2,7 @@
 // 각 파일을 단독으로 컴파일해서, "// ❌ 컴파일 오류(진단 이름)" 표시가 붙은 줄에서만 그 진단의 오류가 나는지 확인한다.
 // 표시가 없는 줄의 오류, 표시했는데 나지 않은 오류, 다른 진단 이름은 모두 실패로 본다.
 //
-// 사용: CompileErrorsKt --dir <compileErrors 폴더> [--dir <폴더> …] --stdlib <kotlin-stdlib.jar>
+// 사용: CompileErrorsKt --dir <compileErrors 폴더> [--dir <폴더> …] --stdlib <kotlin-stdlib.jar> [--library <jar> …]
 package kai.verifier
 
 import org.jetbrains.kotlin.cli.jvm.K2JVMCompiler
@@ -25,14 +25,14 @@ fun expectedDiagnostics(file: File): Set<Diagnostic> =
         EXPECT.find(text)?.let { Diagnostic(index + 1, it.groupValues[1]) }
     }.toSet()
 
-fun compileAndCollectErrors(file: File, stdlib: File): Pair<Set<Diagnostic>, String> {
+fun compileAndCollectErrors(file: File, libraries: List<File>): Pair<Set<Diagnostic>, String> {
     val out = Files.createTempDirectory("kai-compile-errors").toFile()
     val buffer = ByteArrayOutputStream()
     PrintStream(buffer, true, Charsets.UTF_8).use { stream ->
         K2JVMCompiler().exec(
             stream,
             "-no-stdlib", "-no-reflect",
-            "-classpath", stdlib.absolutePath,
+            "-classpath", libraries.joinToString(File.pathSeparator) { it.absolutePath },
             "-Xrender-internal-diagnostic-names",
             "-d", out.absolutePath,
             file.absolutePath,
@@ -56,7 +56,7 @@ fun compileAndCollectErrors(file: File, stdlib: File): Pair<Set<Diagnostic>, Str
 
 fun main(args: Array<String>) {
     val dirs = args.indices.filter { args[it] == "--dir" }.map { File(args[it + 1]) }
-    val stdlib = File(args[args.indexOf("--stdlib") + 1])
+    val libraries = args.indices.filter { args[it] == "--stdlib" || args[it] == "--library" }.map { File(args[it + 1]) }
     val files = dirs.flatMap { dir ->
         dir.walkTopDown().filter { it.isFile && it.extension == "kt" }.map { dir to it }.toList()
     }.sortedBy { it.second.path }
@@ -65,7 +65,7 @@ fun main(args: Array<String>) {
     var failed = 0
     for ((dir, file) in files) {
         val expected = expectedDiagnostics(file)
-        val (actual, output) = compileAndCollectErrors(file, stdlib)
+        val (actual, output) = compileAndCollectErrors(file, libraries)
         val name = file.relativeTo(dir.parentFile.parentFile.parentFile.parentFile).path
         if (expected.isEmpty()) {
             failed++

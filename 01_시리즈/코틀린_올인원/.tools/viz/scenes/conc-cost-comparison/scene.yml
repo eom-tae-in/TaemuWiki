@@ -1,0 +1,20 @@
+id: conc-cost-comparison
+code: V35
+title: 코루틴과 스레드의 생성 비용
+kind: S
+learning_goal: >
+  기다리는 일이 많을 때 스레드, 가상 스레드, 코루틴이 쓰는 메모리와 준비 시간이 얼마나 다른지 실제 측정값으로 비교하고,
+  이 차이가 "기다리는 일"에만 해당한다는 것을 설명할 수 있어요.
+misconceptions:
+  - "코루틴은 스레드보다 계산을 빨리 한다"
+  - "가상 스레드도 스레드이니 만 개를 못 만든다"
+docs: ["24-04"]
+data: measure
+model: observed
+model_note: >
+  Apple M1(코어 8개), macOS, JDK 21에서 잰 값이에요. 설정마다 새 JVM을 띄워 5번 재고 가운데 값을 썼어요. 메모리는 모두가 기다리는
+  순간 프로세스가 실제로 쓴 메모리에서 시작 전 값을 뺀 것이에요. 컴퓨터가 바뀌면 값도 바뀌니 비율로 봐요.
+layers: [language]
+sources: [openjdk:jep-444, kotlin-docs:coroutines-basics, "repo:gradle#:concurrency:measureCost"]
+verified_with: { kotlin: "2.5.0", jdk: "21" }
+priority: P2

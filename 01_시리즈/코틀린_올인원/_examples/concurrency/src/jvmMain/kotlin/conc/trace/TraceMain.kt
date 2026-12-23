@@ -147,7 +147,7 @@ private class MachineSnapshot(
 
 // ---------------------------------------------------------------- 작은 JSON 직렬화기
 
-private fun toJson(value: Any?, indent: String = ""): String = when (value) {
+internal fun toJson(value: Any?, indent: String = ""): String = when (value) {
     null -> "null"
     is String -> buildString {
         append('"')
@@ -195,7 +195,7 @@ fun main(args: Array<String>) {
         "events" to log.events,
     )
 
-    val outputs = mapOf(
+    val outputs = sceneTraces().mapKeys { (path, _) -> File(root, path) } + mapOf(
         File(root, ".tools/viz/scenes/conc-state-machine/trace.json") to toJson(trace) + "\n",
         File(root, "_examples/golden/conc-state-machine-demo.txt") to lines.joinToString("\n") + "\n",
     )
