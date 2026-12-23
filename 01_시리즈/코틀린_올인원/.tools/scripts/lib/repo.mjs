@@ -114,7 +114,10 @@ export function parseMeta(meta) {
   return attrs;
 }
 
-/** 원본 파일에서 영역(// region NAME … // endregion)을 꺼낸다. 영역이 없으면 파일 전체. 경로는 시리즈 폴더 기준 */
+const REGION_START = /^(?:\/\/|#) region (.+)$/;
+const REGION_END = /^(?:\/\/|#) endregion$/;
+
+/** 원본 파일에서 영역(// region NAME … // endregion, toml·yaml은 # region)을 꺼낸다. 영역이 없으면 파일 전체. 경로는 시리즈 폴더 기준 */
 export function extractSnippet(spec) {
   const [file, region] = spec.split('#');
   const p = abs(file);
@@ -125,14 +128,14 @@ export function extractSnippet(spec) {
     body = lines;
     while (body.length && body.at(-1) === '') body = body.slice(0, -1);
   } else {
-    const start = lines.findIndex((l) => l.trim() === `// region ${region}`);
+    const start = lines.findIndex((l) => l.trim().match(REGION_START)?.[1] === region);
     if (start < 0) return { error: `영역이 없습니다: ${spec}` };
     body = [];
     let depth = 0;
     for (let i = start + 1; i < lines.length; i++) {
       const t = lines[i].trim();
-      if (t.startsWith('// region ')) { depth++; continue; }
-      if (t === '// endregion') {
+      if (REGION_START.test(t)) { depth++; continue; }
+      if (REGION_END.test(t)) {
         if (depth === 0) break;
         depth--;
         continue;

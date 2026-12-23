@@ -59,10 +59,16 @@ class DebuggingTest {
         assertFalse("bakeBread" in traceInNewJvm("-ea", "-Dkotlinx.coroutines.stacktrace.recovery=false"))
     }
 
+    /** 멈출 틈도 없이 끝나면 복구를 건너뛰므로, 한 번 멈춘 뒤에 던진다 */
+    private suspend fun failAfterSuspending(failure: Throwable): Nothing = withContext(Dispatchers.Default) {
+        delay(1.milliseconds)
+        throw failure
+    }
+
     @Test
     fun exceptionsWithFieldsAreNotCopied() = runBlocking<Unit> {
-        assertNull(assertFailsWith<SoldOut> { withContext(Dispatchers.Default) { throw SoldOut("라떼") } }.cause)
-        val copied = assertFailsWith<CopyableSoldOut> { withContext(Dispatchers.Default) { throw CopyableSoldOut("라떼") } }
+        assertNull(assertFailsWith<SoldOut> { failAfterSuspending(SoldOut("라떼")) }.cause)
+        val copied = assertFailsWith<CopyableSoldOut> { failAfterSuspending(CopyableSoldOut("라떼")) }
         assertContains(assertNotNull(copied.cause).message!!, "라떼")
     }
 

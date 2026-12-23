@@ -2,9 +2,9 @@
 generated_on: '2026-12-23'
 total: 476
 byStatus:
-  planned: 243
+  planned: 240
   draft: 1
-  review: 232
+  review: 235
   verified: 0
   outdated: 0
 byPhase:
@@ -31,9 +31,9 @@ byPhase:
     outdated: 0
   '3':
     total: 97
-    planned: 11
+    planned: 8
     draft: 0
-    review: 86
+    review: 89
     verified: 0
     outdated: 0
   '4':
@@ -1231,6 +1231,21 @@ written:
     checked_on: '2026-12-24'
   - id: 40-06
     file: 40-06_자바_프로젝트의_코틀린_전환
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 46-02
+    file: 46-02_Gradle_Kotlin_DSL
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 46-03
+    file: 46-03_Gradle_의존성_관리
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 46-04
+    file: 46-04_Kotlin_Gradle_플러그인(KGP)
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'

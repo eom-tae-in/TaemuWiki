@@ -231,7 +231,7 @@ rootProject.name = "first-project"
 | 회사가 Maven을 씀 | 새 프로젝트 화면에서 Maven | 코틀린은 Maven도 지원해요. 팀의 도구에 맞춰요 |
 | 안드로이드·서버 프로젝트 | Android Studio, Spring Initializr 등의 생성기 | 필요한 플러그인과 버전의 짝을 맞춰 줘요 |
 
-생성기로 만든 프로젝트는 만든 날의 버전을 담고 있어요. 이 시리즈의 결과와 맞춰 보고 싶다면 `kotlin("jvm") version`을 `2.5.0`로 바꿔요.
+생성기로 만든 프로젝트는 만든 날의 버전을 담고 있어요. 이 시리즈의 결과와 맞춰 보고 싶다면 `kotlin("jvm") version`을 `2.5.0`으로 바꿔요.
 
 ## 9. 흔한 오해와 실패 사례
 

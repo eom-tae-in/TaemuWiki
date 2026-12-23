@@ -11,5 +11,8 @@ tasks.register("verifyAll") {
         ":concurrency:verifyTraces",
         ":command-line:test",
         gradle.includedBuild("first-project").task(":test"),
+        gradle.includedBuild("gradle-lab").task(":calendar:test"),
+        gradle.includedBuild("gradle-lab").task(":planner:test"),
+        gradle.includedBuild("gradle-lab").task(":app:jar"),
     )
 }
