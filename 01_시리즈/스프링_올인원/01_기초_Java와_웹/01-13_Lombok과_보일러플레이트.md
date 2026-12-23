@@ -127,7 +127,7 @@ flowchart LR
 
 ### 4.3 Record — 언어가 주는 데이터 클래스
 
-`record MenuResponse(String name, int price) {}` 한 줄이면 **private final 필드, 정식 생성자, 접근자 `name()`·`price()`, `equals`·`hashCode`·`toString`**이 생겨요. Lombok과 달리 **자바 언어 문법**이라 도구 설정이 필요 없어요.
+`record MenuResponse(String name, int price) {}` 한 줄이면 **private final 필드, 정식 생성자, 접근자 `name()`·`price()`, `equals`·`hashCode`·`toString`이** 생겨요. Lombok과 달리 **자바 언어 문법**이라 도구 설정이 필요 없어요.
 
 대신 규칙이 엄격해요. JDK 21에서 직접 컴파일해 확인한 제약이에요.
 - 클래스는 **`final`**, 필드도 **`final`** — 상속도 변경도 안 돼요.
@@ -342,7 +342,7 @@ dependencies {
 
 > [!failure] ❌ 오해 2: "`@Data`는 어디에나 붙여도 되는 만능 애노테이션이다"
 > **왜 그렇게 생각하기 쉬울까?** 한 줄로 getter·setter·`equals`·`toString`이 다 생기니 편해요.
-> ✅ **사실**: `@Data`는 **setter와 '모든 필드 기반' `equals`·`hashCode`·`toString`**까지 묶어서 만들어요. 상태가 바뀌고 식별자가 나중에 정해지며 양방향 연관이 있는 **JPA 엔티티**와는 정면으로 부딪혀요(5.3에서 재현). DTO에는 Record가, 엔티티에는 `@Getter` + 필요한 것만이 맞아요.
+> ✅ **사실**: `@Data`는 **setter와 '모든 필드 기반' `equals`·`hashCode`·`toString`까지** 묶어서 만들어요. 상태가 바뀌고 식별자가 나중에 정해지며 양방향 연관이 있는 **JPA 엔티티**와는 정면으로 부딪혀요(5.3에서 재현). DTO에는 Record가, 엔티티에는 `@Getter` + 필요한 것만이 맞아요.
 
 > [!failure] ❌ 오해 3: "Record가 생겼으니 Lombok은 필요 없다"
 > **왜 그렇게 생각하기 쉬울까?** Record가 `@Value`의 역할을 언어 차원에서 해 주니까요.
@@ -465,7 +465,7 @@ public class SettlementService {
 ```
 
 > [!success]- 정답과 해설
-> **`(OrderRepository orderRepository, StockService stockService)`**예요. `orderRepository`는 초기화되지 않은 `final`이라 포함, `clock`은 `final`이지만 **이미 초기화**돼서 제외, `paymentClient`는 `final`도 `@NonNull`도 아니라 제외, `stockService`는 초기화되지 않은 `@NonNull` 필드라 포함돼요. 스프링 관점에서 `paymentClient`는 **주입되지 않고 `null`**로 남아요 — 의존성은 `final`로 선언하세요.
+> **`(OrderRepository orderRepository, StockService stockService)`예요**. `orderRepository`는 초기화되지 않은 `final`이라 포함, `clock`은 `final`이지만 **이미 초기화**돼서 제외, `paymentClient`는 `final`도 `@NonNull`도 아니라 제외, `stockService`는 초기화되지 않은 `@NonNull` 필드라 포함돼요. 스프링 관점에서 `paymentClient`는 **주입되지 않고 `null`로** 남아요 — 의존성은 `final`로 선언하세요.
 
 **문제 2. (버그 찾기)** 아래 엔티티를 `Set<OrderLine>`에 담아 쓰는데, 저장 후 `remove`가 동작하지 않고, 로그를 찍으면 `StackOverflowError`가 나요. 원인 두 가지와 고친 방법은?
 
@@ -479,7 +479,7 @@ public class OrderLine {
 ```
 
 > [!success]- 정답과 해설
-> ① `@Data`의 `hashCode`가 **저장 후 바뀌는 `id`**를 포함해서, 저장 전에 넣은 원소를 `HashSet`이 못 찾아요(5.3 재현). ② `@Data`의 `toString`이 `order` → `lines` → `order` …로 **양방향을 무한히** 돌아요. 고치는 법: `@Data`를 빼고 `@Getter` + `@NoArgsConstructor(access = PROTECTED)`로 바꾸고, `toString`이 필요하면 연관 필드를 `@ToString.Exclude`, `equals`/`hashCode`는 변하지 않는 키로 직접 작성해요(5.2).
+> ① `@Data`의 `hashCode`가 **저장 후 바뀌는 `id`를** 포함해서, 저장 전에 넣은 원소를 `HashSet`이 못 찾아요(5.3 재현). ② `@Data`의 `toString`이 `order` → `lines` → `order` …로 **양방향을 무한히** 돌아요. 고치는 법: `@Data`를 빼고 `@Getter` + `@NoArgsConstructor(access = PROTECTED)`로 바꾸고, `toString`이 필요하면 연관 필드를 `@ToString.Exclude`, `equals`/`hashCode`는 변하지 않는 키로 직접 작성해요(5.2).
 
 **문제 3. (설계 선택)** 다음 각각에 Record · Lombok · MapStruct 중 무엇이 가장 맞을까요? (가) 주문 생성 API의 요청 본문 (나) `Order` JPA 엔티티 (다) `Order` 엔티티 → `OrderResponse` 변환 (라) `cafe.discount.*` 설정 값 묶음
 

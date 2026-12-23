@@ -106,7 +106,7 @@ flowchart LR
 | `getMessage(code, args, locale)` | **`NoSuchMessageException`** | 반드시 있어야 하는 문구 |
 | `getMessage(resolvable, locale)` | 후보 코드를 차례로 → 기본 메시지 → 예외 | 검증 오류(`FieldError`)처럼 **후보 코드가 여럿**일 때 |
 
-`ApplicationContext`도 `MessageSource`를 상속해요. 컨텍스트에 직접 `getMessage`를 부르면, 컨텍스트는 이름이 **`messageSource`**인 빈에게 넘겨요.
+`ApplicationContext`도 `MessageSource`를 상속해요. 컨텍스트에 직접 `getMessage`를 부르면, 컨텍스트는 이름이 **`messageSource`인** 빈에게 넘겨요.
 
 ### 4.2 파일을 찾는 순서 — 그리고 '서버 언어'의 함정
 
@@ -377,7 +377,7 @@ public class ValidationErrorAdvice {
 
 > [!failure] ❌ 오해 3: "메시지를 못 찾으면 코드 문자열이 그대로 나온다"
 > **왜 그렇게 생각하기 쉬울까?** 화면에 메시지 코드가 그대로 찍힌 걸 본 적이 있어서요.
-> ✅ **사실**: `getMessage(code, args, locale)`는 **`NoSuchMessageException`**을 던져요. 코드를 대신 돌려주는 건 `useCodeAsDefaultMessage=true`일 때뿐이고, 자바독은 이를 개발·디버깅용이라고 해요.
+> ✅ **사실**: `getMessage(code, args, locale)`는 **`NoSuchMessageException`을** 던져요. 코드를 대신 돌려주는 건 `useCodeAsDefaultMessage=true`일 때뿐이고, 자바독은 이를 개발·디버깅용이라고 해요.
 
 ---
 
@@ -391,7 +391,7 @@ public class ValidationErrorAdvice {
 > [!warning] ⚠️ 함정 2: 작은따옴표가 사라지거나, 두 개로 찍힌다
 > **증상**: `{0}'s order`가 `Taeins order`로 나와요. `''`로 고쳤더니, 인수 없는 문장 `Today''s special`은 따옴표가 **두 개** 찍혀요.
 > **원인**: 인수가 있으면 `MessageFormat`을 거쳐 `''`가 `'`가 되지만, 없으면 문장을 **그대로** 돌려줘요(4.3).
-> **해결**: `spring.messages.always-use-message-format=true`로 모든 문장을 `MessageFormat`에 통과시키고 **항상 `''`**로 쓰는 규칙이 가장 헷갈리지 않아요.
+> **해결**: `spring.messages.always-use-message-format=true`로 모든 문장을 `MessageFormat`에 통과시키고 **항상 `''`로** 쓰는 규칙이 가장 헷갈리지 않아요.
 
 > [!warning] ⚠️ 함정 3: 순수 스프링 설정에서 한글이 깨진다
 > **증상**: Boot 앱에선 멀쩡하던 한글이, 테스트용 순수 스프링 설정에서는 `í…` 같은 글자로 나와요.
@@ -400,7 +400,7 @@ public class ValidationErrorAdvice {
 
 > [!warning] ⚠️ 함정 4: `@Async` 메일만 서버 언어로 나간다
 > **증상**: 영어로 주문한 손님의 화면은 영어인데, 비동기 영수증 메일은 서버 언어예요.
-> **원인**: `LocaleContextHolder`는 **요청 스레드의 `ThreadLocal`**이에요. `@Async` 작업 스레드에는 값이 없어 JVM 기본 로케일이 나와요([[03-09_비동기와_스케줄링|03-09]]).
+> **원인**: `LocaleContextHolder`는 **요청 스레드의 `ThreadLocal`이에요**. `@Async` 작업 스레드에는 값이 없어 JVM 기본 로케일이 나와요([[03-09_비동기와_스케줄링|03-09]]).
 > **해결**: 비동기 메서드에는 `Locale`을 **파라미터로** 넘기세요. 배치라면 회원의 선호 언어를 저장해 두고 써요.
 
 **베스트 프랙티스**
@@ -514,7 +514,7 @@ public class ValidationErrorAdvice {
 **문제 1. (출력 예측)** Boot 4.1 기본 설정, 서버 JVM 로케일은 `en`이에요. 리소스에는 `messages.properties`(한국어)와 `messages_en.properties`만 있어요. `Accept-Language: ja` 요청에 `order.complete`는 어떤 언어로 나올까요? `spring.messages.fallback-to-system-locale=false`를 넣으면요?
 
 > [!success]- 정답과 해설
-> 기본 설정에서는 **영어**예요. `messages_ja`가 없으니 서버 기본 로케일(`en`) 파일을 찾고, 그게 있어서 기본 파일까지 내려가지 않아요. `false`로 바꾸면 그 단계를 건너뛰어 **기본 파일(한국어)**이 쓰여요(4.2).
+> 기본 설정에서는 **영어**예요. `messages_ja`가 없으니 서버 기본 로케일(`en`) 파일을 찾고, 그게 있어서 기본 파일까지 내려가지 않아요. `false`로 바꾸면 그 단계를 건너뛰어 **기본 파일(한국어)이** 쓰여요(4.2).
 
 **문제 2. (버그 찾기)** Boot 기본 리졸버를 그대로 둔 채 아래 설정을 추가했더니 `/menus?locale=en` 호출이 500 오류가 나요. 왜일까요?
 

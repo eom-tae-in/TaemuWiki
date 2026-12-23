@@ -184,7 +184,7 @@ public class MenuService {
 |---|---|---|---|
 | **메서드** | 정책이 메서드 옆에 보여요 | 빠뜨리기 쉬워요 | 쓰기 메서드, 특별한 정책이 있는 메서드 |
 | **클래스** | 모든 public(·protected·package) 메서드의 기본값 | 트랜잭션이 필요 없는 메서드까지 커넥션을 잡아요 | `@Transactional(readOnly = true)`를 클래스에 두고, 쓰기 메서드에만 `@Transactional`을 덮어쓰는 패턴이 흔해요 |
-| **인터페이스** | 계약에 트랜잭션 정책이 드러나요 | AspectJ 위빙 모드에서는 무시돼요. 구현이 여러 개면 정책이 구현과 떨어져요 | 레퍼런스는 **구체 클래스(의 메서드)**에 붙이기를 권해요 |
+| **인터페이스** | 계약에 트랜잭션 정책이 드러나요 | AspectJ 위빙 모드에서는 무시돼요. 구현이 여러 개면 정책이 구현과 떨어져요 | 레퍼런스는 **구체 클래스(의 메서드)에** 붙이기를 권해요 |
 
 **가시성 규칙** — 프록시 모드에서 트랜잭션이 걸리는 메서드는 이래요.
 
@@ -541,14 +541,14 @@ public class OrderFacade {                                       // ⑤ 트랜�
 > | Spring 6.2 | `@EnableTransactionManagement(rollbackOn = RollbackOn.ALL_EXCEPTIONS)` | 체크 예외도 롤백하는 전역 기본 규칙([[08-08_롤백_규칙과_옵션\|08-08]]) |
 > | Spring 7.0 | JSpecify 널 계약, 코루틴·리액티브 경로 정리 | — |
 >
-> 인터셉터의 **핵심 흐름(시작 → 진행 → 예외면 규칙 판단 → 커밋)**은 1.x부터 같아요. 바뀐 건 "어떻게 선언하느냐"와 "어떤 메서드까지 받아 주느냐"예요.
+> 인터셉터의 **핵심 흐름(시작 → 진행 → 예외면 규칙 판단 → 커밋)은** 1.x부터 같아요. 바뀐 건 "어떻게 선언하느냐"와 "어떤 메서드까지 받아 주느냐"예요.
 
 ---
 
 ## 10. 🧠 기억 고리
 
 > [!summary] 한 장 요약
-> - `@Transactional`은 메모, 일은 **프록시 안의 `TransactionInterceptor`**가 해요: 속성 조회 → `getTransaction` → `proceed` → `commit` / 규칙에 따라 `rollback`.
+> - `@Transactional`은 메모, 일은 **프록시 안의 `TransactionInterceptor`가** 해요: 속성 조회 → `getTransaction` → `proceed` → `commit` / 규칙에 따라 `rollback`.
 > - 부품 셋: `BeanFactoryTransactionAttributeSourceAdvisor`(어디에) · `AnnotationTransactionAttributeSource`(무슨 속성) · `TransactionInterceptor`(무엇을). Boot가 CGLIB 모드로 켜요.
 > - 우선순위: **메서드 > 클래스 > 인터페이스 메서드 > 인터페이스**, 처음 찾은 하나를 **통째로**(합쳐지지 않음).
 > - CGLIB 프록시는 6.0부터 `protected`·package-private도 OK, `private`·`final`·내부 호출은 ❌.
@@ -579,7 +579,7 @@ public class SettlementService implements SettlementApi {
 > [!success]- 정답과 해설
 > - (a) **readOnly=true, timeout=10** — 메서드에 애노테이션이 없으니 ② 클래스 값이에요.
 > - (b) **readOnly=false, timeout=3** — ① 메서드 애노테이션이 통째로 이겨요. 클래스의 readOnly는 합쳐지지 않아요.
-> - (c) **readOnly=true, timeout=10** — 찾는 순서가 ① 구현 메서드(없음) → ② **구현 클래스(있음)**라서 인터페이스 메서드(③)까지 가지 않아요. 인터페이스의 `timeout = 1`은 무시돼요.
+> - (c) **readOnly=true, timeout=10** — 찾는 순서가 ① 구현 메서드(없음) → ② **구현 클래스(있음)라서** 인터페이스 메서드(③)까지 가지 않아요. 인터페이스의 `timeout = 1`은 무시돼요.
 
 **문제 2. (버그 찾기)** 정산 마감 시 `close()`가 중간에 실패하면 이미 처리된 날짜가 롤백되지 않아요. 원인은?
 
@@ -601,7 +601,7 @@ public class SettlementService {
 ```
 
 > [!success]- 정답과 해설
-> 두 가지가 겹쳤어요. ① `settle()`이 **`private`**이라 CGLIB 프록시가 가로챌 수 없어요(6.0의 완화도 `private`은 제외). ② 설령 public이어도 `close()`가 `this.settle()`로 **내부 호출**하니 프록시를 지나지 않아요. 결과적으로 트랜잭션이 전혀 없어서 각 SQL이 자동 커밋돼요.
+> 두 가지가 겹쳤어요. ① `settle()`이 **`private`이라** CGLIB 프록시가 가로챌 수 없어요(6.0의 완화도 `private`은 제외). ② 설령 public이어도 `close()`가 `this.settle()`로 **내부 호출**하니 프록시를 지나지 않아요. 결과적으로 트랜잭션이 전혀 없어서 각 SQL이 자동 커밋돼요.
 > 의도에 따라 고쳐요.
 > - "모든 날짜를 한 번에 성공/실패": `close()`에 `@Transactional`을 붙여요.
 > - "날짜별로 독립 커밋": `settle()`을 **다른 빈**(`DailySettlementService`)의 public 메서드로 옮기고 `@Transactional`을 붙여요. 대량이라면 Spring Batch의 청크가 더 맞아요([[18-00_Spring_Batch_개요|18]]).
@@ -609,7 +609,7 @@ public class SettlementService {
 **문제 3. (설계 선택)** 팀에서 "`@Transactional`을 인터페이스에 붙이자"는 의견과 "구현 클래스에 붙이자"는 의견이 나왔어요. 프로젝트는 Boot 기본 설정(CGLIB)이고, 앞으로 AspectJ 위빙을 검토 중이에요. 어느 쪽을 고르겠어요?
 
 > [!success]- 정답과 해설
-> **구현 클래스(의 메서드)**에 붙여요. 지금(CGLIB)은 인터페이스 애노테이션도 동작하지만(5.3), ① AspectJ 위빙 모드는 인터페이스의 애노테이션을 상속하지 않아 **무시돼요**(자바 애노테이션은 인터페이스에서 상속되지 않음). ② 트랜잭션 정책은 **구현의 성질**(어떤 저장소를 쓰는지, 얼마나 오래 걸리는지)이라 구현 옆에 있는 편이 정확해요. ③ 구현이 여러 개면 각자 다른 정책이 필요할 수 있어요. 레퍼런스도 구체 클래스에 붙이기를 권해요.
+> **구현 클래스(의 메서드)에** 붙여요. 지금(CGLIB)은 인터페이스 애노테이션도 동작하지만(5.3), ① AspectJ 위빙 모드는 인터페이스의 애노테이션을 상속하지 않아 **무시돼요**(자바 애노테이션은 인터페이스에서 상속되지 않음). ② 트랜잭션 정책은 **구현의 성질**(어떤 저장소를 쓰는지, 얼마나 오래 걸리는지)이라 구현 옆에 있는 편이 정확해요. ③ 구현이 여러 개면 각자 다른 정책이 필요할 수 있어요. 레퍼런스도 구체 클래스에 붙이기를 권해요.
 
 ---
 

@@ -28,7 +28,7 @@ tags: [spring, spring/core]
 
 > **한 줄 요약**: `@EnableXxx`는 그 자체로는 아무 일도 하지 않는 애노테이션이고, 몸통에 달린 **`@Import` 한 줄**이 설정 클래스 · 선택기 · 등록기를 불러와 **후처리기와 인프라 빈을 등록**하는 게 정체예요.
 
-🗺 **지금 어디쯤?** `스프링 코어` › `02 IoC 컨테이너` › **@Import와 @Enable*** — 앞 장에서 `@Async` · `@Scheduled` 같은 기능이 BPP라는 플러그인으로 컨테이너에 끼어드는 걸 봤어요. 이 장은 그 플러그인을 **한 줄로 설치하는 스위치**를 열어 봐요. 다음 장에서는 "조건이 맞을 때만" 설치하는 `@Conditional`을 봐요.
+🗺 **지금 어디쯤?** `스프링 코어` › `02 IoC 컨테이너` › **@Import와 @Enable\*** — 앞 장에서 `@Async` · `@Scheduled` 같은 기능이 BPP라는 플러그인으로 컨테이너에 끼어드는 걸 봤어요. 이 장은 그 플러그인을 **한 줄로 설치하는 스위치**를 열어 봐요. 다음 장에서는 "조건이 맞을 때만" 설치하는 `@Conditional`을 봐요.
 
 ---
 
@@ -66,14 +66,14 @@ public class SchedulingSetup {
 2. **업그레이드에 취약하다** — 프레임워크가 내부 부품을 바꾸면 모든 사용자 설정이 깨져요.
 3. **옵션이 흩어진다** — `proxyTargetClass`, `order` 같은 설정을 어디에 적을지 제각각이에요.
 
-XML 시절에는 `<task:annotation-driven/>` 같은 **네임스페이스 태그**가 이 묶음을 대신 등록했어요. **해결 아이디어**는 그 자바 버전이에요. 프레임워크가 '설치 묶음'을 **설정 클래스로 미리 만들어 두고**, 사용자는 `@Import` 한 줄로 가져와요. 그 `@Import`에 기능 이름을 붙여 포장한 게 **`@EnableXxx`**예요.
+XML 시절에는 `<task:annotation-driven/>` 같은 **네임스페이스 태그**가 이 묶음을 대신 등록했어요. **해결 아이디어**는 그 자바 버전이에요. 프레임워크가 '설치 묶음'을 **설정 클래스로 미리 만들어 두고**, 사용자는 `@Import` 한 줄로 가져와요. 그 `@Import`에 기능 이름을 붙여 포장한 게 **`@EnableXxx`예요**.
 
 ---
 
 ## 3. 🟢 비유로 이해하기
 
 > [!tip] ☕ 카페로 치면
-> `@EnableScheduling`은 본사 매뉴얼의 **"야간 마감 세트 신청서"** 한 장이에요. 매니저(컨테이너)가 신청서를 보면 뒷면에 적힌 **세트 구성표(`@Import`)**를 따라 필요한 담당자를 채용해요.
+> `@EnableScheduling`은 본사 매뉴얼의 **"야간 마감 세트 신청서"** 한 장이에요. 매니저(컨테이너)가 신청서를 보면 뒷면에 적힌 **세트 구성표(`@Import`)를** 따라 필요한 담당자를 채용해요.
 > - **설정 클래스 형태** — 구성표에 "마감 담당 1명"처럼 **고정 목록**이 적혀 있어요.
 > - **ImportSelector** — 구성표 대신 **상담 직원**이 신청서의 체크 항목("프록시 방식? AspectJ 방식?")을 보고 그때그때 목록을 정해 줘요.
 > - **ImportBeanDefinitionRegistrar** — **인사 담당자**가 직접 채용 공고(설계도)를 써서 명부에 올려요. 공고 개수도 마음대로예요.
@@ -201,7 +201,7 @@ try (var context = new AnnotationConfigApplicationContext(AppConfig.class)) {
 ```
 
 ① 선택기는 빈이 아니라서 `@Autowired`를 못 받지만, 생성자로 `Environment`·`BeanFactory`·`ClassLoader`·`ResourceLoader`를 받을 수 있어요.
-② 선택기는 **클래스 이름(문자열)**을 돌려줘요. 클래스패스에 없을 수도 있는 클래스를 로딩 없이 언급할 수 있어요.
+② 선택기는 **클래스 이름(문자열)을** 돌려줘요. 클래스패스에 없을 수도 있는 클래스를 로딩 없이 언급할 수 있어요.
 ③ 등록기는 `BeanDefinitionRegistry`에 설계도를 직접 올려요. 7.0이라면 `BeanRegistrar`로 더 짧게 써요.
 
 출력에서 보이는 규칙이에요.
@@ -381,7 +381,7 @@ public class StockConfig { }
 > else if (candidate.isAssignable(ImportBeanDefinitionRegistrar.class)) { … configClass.addImportBeanDefinitionRegistrar(…); }
 > else { this.importStack.registerImport(…); processConfigurationClass(candidate.asConfigClass(configClass), filter); }
 > ```
-> - 선택기 결과는 **다시 `processImports()`**로 들어가요. 그래서 선택기가 또 다른 선택기나 등록기를 돌려줘도 돼요(`TransactionManagementConfigurationSelector`가 등록기 `AutoProxyRegistrar` + 설정 클래스를 함께 돌려주는 것처럼).
+> - 선택기 결과는 **다시 `processImports()`로** 들어가요. 그래서 선택기가 또 다른 선택기나 등록기를 돌려줘도 돼요(`TransactionManagementConfigurationSelector`가 등록기 `AutoProxyRegistrar` + 설정 클래스를 함께 돌려주는 것처럼).
 > - 등록기는 **보관만** 해요. 실제 호출은 파싱이 다 끝난 뒤 `ConfigurationClassBeanDefinitionReader#loadBeanDefinitionsForConfigurationClass()`가 `@Bean` → `@ImportResource` → 등록기 → `BeanRegistrar` 순서로 해요(5.1 출력 순서의 이유).
 > - `importStack`은 A가 B를, B가 A를 import하는 고리를 감지해 `CircularImportProblem`으로 보고해요.
 >

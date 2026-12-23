@@ -23,7 +23,7 @@ tags: [spring, spring/boot]
 > - Micrometer의 **`MeterRegistry` 퍼사드**와 계측 타입(**Counter · Gauge · Timer · DistributionSummary**)을 골라 쓸 수 있어요
 > - **태그와 카디널리티 폭발**을 이해하고 `MeterFilter`로 막을 수 있어요
 > - Boot가 기본으로 주는 메트릭(JVM · HTTP · Tomcat · 실행기 …)과 **`http.server.requests`의 태그**를 읽을 수 있어요
-> - **Prometheus** 형식으로 내보내고, **`@Timed` · `@Counted` · `@MeterTag`**를 쓸 수 있어요
+> - **Prometheus** 형식으로 내보내고, **`@Timed` · `@Counted` · `@MeterTag`를** 쓸 수 있어요
 >
 > ⏱ 40분 · 난이도 🟡 실무 · 선수 지식: [[16-01_Actuator|16-01 Actuator]] · 📌 기준 Spring Boot 4.1 · Micrometer 1.17 (확인 2026-11-12)
 
@@ -54,7 +54,7 @@ tags: [spring, spring/boot]
 3. **도구를 바꾸려니 코드 전체 수정** — 모니터링 SaaS를 바꾸자 그 회사 SDK 호출을 모든 코드에서 바꿔야 했어요.
 4. **사용자별 방문 수를 메트릭으로** — 태그에 사용자 ID를 넣었다가 메트릭 저장소 비용이 폭증했어요.
 
-Micrometer는 1·2를 **표준 계측기와 분포(히스토그램·분위수)**로, 3을 **벤더 중립 퍼사드**로 풀고, 4는 설계 규칙(카디널리티 관리)으로 막아요.
+Micrometer는 1·2를 **표준 계측기와 분포(히스토그램·분위수)로**, 3을 **벤더 중립 퍼사드**로 풀고, 4는 설계 규칙(카디널리티 관리)으로 막아요.
 
 ---
 
@@ -80,7 +80,7 @@ Micrometer는 1·2를 **표준 계측기와 분포(히스토그램·분위수)**
 |---|---|---|---|
 | 질문 | 얼마나·추세·경보 | 무엇이 일어났나 | 어디서 느렸나·어떤 경로 |
 | 비용 | 낮음(집계) | 높음(사건마다) | 중간(샘플링) |
-| Spring 도구 | Micrometer `MeterRegistry` | SLF4J·Logback([[05-09_로깅|05-09]]) | Micrometer Tracing(16-04) |
+| Spring 도구 | Micrometer `MeterRegistry` | SLF4J·Logback([[05-09_로깅\|05-09]]) | Micrometer Tracing(16-04) |
 | 묶는 법 | 공통 태그(`application`) | `traceId` MDC | `traceId` |
 
 ### 4.2 계측 타입

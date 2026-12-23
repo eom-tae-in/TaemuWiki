@@ -26,7 +26,7 @@ tags: [spring, spring/security]
 >
 > ⏱ 40분 · 난이도 🟡 실무 · 선수 지식: [[14-04_OAuth2_핵심_개념|14-04 OAuth 2.0]], [[14-05_OpenID_Connect|14-05 OIDC]] · 📌 기준 Spring Security 7.1 · Boot 4.1 (확인 2026-11-11)
 
-> **한 줄 요약**: `oauth2Login()` 한 줄이면 **인가 요청 만들기(state·nonce·PKCE) → 콜백에서 코드 교환 → ID 토큰 검증·사용자 정보 조회 → 세션 로그인**까지 전부 해요. 우리가 할 일은 **공급자 등록**(Boot 속성, OIDC면 `issuer-uri` 하나)과 **"이 소셜 사용자를 우리 회원과 어떻게 연결할까"**를 `OAuth2UserService`로 정하는 것이에요.
+> **한 줄 요약**: `oauth2Login()` 한 줄이면 **인가 요청 만들기(state·nonce·PKCE) → 콜백에서 코드 교환 → ID 토큰 검증·사용자 정보 조회 → 세션 로그인**까지 전부 해요. 우리가 할 일은 **공급자 등록**(Boot 속성, OIDC면 `issuer-uri` 하나)과 **"이 소셜 사용자를 우리 회원과 어떻게 연결할까"를** `OAuth2UserService`로 정하는 것이에요.
 
 🗺 **지금 어디쯤?** `시큐리티` › `14 Spring Security ③` › **OAuth2 Login** — [[14-04_OAuth2_핵심_개념|14-04]]·[[14-05_OpenID_Connect|14-05]]에서 손으로 따라간 흐름을 스프링이 자동으로 해요. 다음 장 [[14-07_OAuth2_Client|14-07]]에서는 로그인 말고 **우리 서버가 다른 API를 호출**할 때의 토큰 관리를 봐요.
 
@@ -98,13 +98,13 @@ sequenceDiagram
 ```
 
 1. 로그인이 필요하면 진입점이 `/oauth2/authorization/{registrationId}`로 보내요. 등록이 여럿이면 기본 로그인 페이지가 공급자 목록을 보여 줘요.
-2. **`OAuth2AuthorizationRequestRedirectFilter`**가 인가 요청을 만들고(`DefaultOAuth2AuthorizationRequestResolver`) **세션에 저장**한 뒤(`HttpSessionOAuth2AuthorizationRequestRepository`) 공급자로 보내요. 5.2의 실제 파라미터: `response_type, client_id, scope, state, redirect_uri, nonce, code_challenge, code_challenge_method`.
+2. **`OAuth2AuthorizationRequestRedirectFilter`가** 인가 요청을 만들고(`DefaultOAuth2AuthorizationRequestResolver`) **세션에 저장**한 뒤(`HttpSessionOAuth2AuthorizationRequestRepository`) 공급자로 보내요. 5.2의 실제 파라미터: `response_type, client_id, scope, state, redirect_uri, nonce, code_challenge, code_challenge_method`.
 3. 공급자가 콜백(`/login/oauth2/code/*`)으로 코드를 돌려줘요.
-4. **`OAuth2LoginAuthenticationFilter`**가 세션의 인가 요청을 꺼내 `state`를 비교하고, 백 채널로 코드를 교환하고, OIDC면 **ID 토큰을 검증**(서명·`iss`·`aud`·`nonce`, [[14-05_OpenID_Connect|14-05]] 8절)해요.
-5. **`OAuth2UserService.loadUser()`**가 principal을 만들어요. 여기가 **우리 회원과 연결하는 지점**이에요(4.3).
+4. **`OAuth2LoginAuthenticationFilter`가** 세션의 인가 요청을 꺼내 `state`를 비교하고, 백 채널로 코드를 교환하고, OIDC면 **ID 토큰을 검증**(서명·`iss`·`aud`·`nonce`, [[14-05_OpenID_Connect|14-05]] 8절)해요.
+5. **`OAuth2UserService.loadUser()`가** principal을 만들어요. 여기가 **우리 회원과 연결하는 지점**이에요(4.3).
 6. 인증 결과(`OAuth2AuthenticationToken`)를 세션에 저장하고 원래 요청으로 돌려보내요. 받은 액세스 토큰은 `OAuth2AuthorizedClientRepository`에 보관돼 [[14-07_OAuth2_Client|14-07]]에서 API 호출에 써요.
 
-**7.0의 변화 — PKCE 기본**: `ClientRegistration.ClientSettings`의 `requireProofKey` 기본값이 6.5의 `false`에서 7.x **`true`**로 바뀌어, 기밀 클라이언트(`client_secret_basic`)도 PKCE를 붙여요(5.2). 스프링 인가 서버는 기본으로 PKCE를 **요구**하므로, PKCE를 끈 6.5식 클라이언트는 `[invalid_request] OAuth 2.0 Parameter: code_challenge`로 실패해요(5.3 B).
+**7.0의 변화 — PKCE 기본**: `ClientRegistration.ClientSettings`의 `requireProofKey` 기본값이 6.5의 `false`에서 7.x **`true`로** 바뀌어, 기밀 클라이언트(`client_secret_basic`)도 PKCE를 붙여요(5.2). 스프링 인가 서버는 기본으로 PKCE를 **요구**하므로, PKCE를 끈 6.5식 클라이언트는 `[invalid_request] OAuth 2.0 Parameter: code_challenge`로 실패해요(5.3 B).
 
 ### 4.2 공급자 등록 — Boot 속성
 
@@ -231,7 +231,7 @@ C 쿠키 = [JSESSIONID@localhost]                                               
 
 - **B**: 인가 서버가 PKCE를 요구하는데 클라이언트가 안 보냈어요. 로그인 화면도 거치지 않고 바로 오류로 돌아왔어요(요청 검증이 먼저). 7.x 클라이언트 기본값이면 생기지 않지만, 공급자가 PKCE를 지원하지 않아 끈 경우와 반대 방향의 설정 불일치를 조심해요.
 - **C**: 쿠키는 **포트를 구분하지 않아요**. 인가 서버(`localhost:45023`) 로그인이 `JSESSIONID@localhost`를 **덮어써서**, 콜백 때 클라이언트(`localhost:38415`)가 자기 세션(저장해 둔 인가 요청)을 못 찾았어요. 로컬 개발에서 가장 흔한 오류예요. 해결: 호스트 이름을 다르게(`127.0.0.1` vs `localhost`), 또는 한쪽의 세션 쿠키 이름을 바꿔요(`server.servlet.session.cookie.name`).
-- 두 경우 모두 기본 로그인 페이지엔 **"Invalid credentials"**만 보였어요. 원인을 보려면 `failureHandler`에서 예외 메시지를 로그로 남기거나 `org.springframework.security` 로그를 `TRACE`로 올려요.
+- 두 경우 모두 기본 로그인 페이지엔 **"Invalid credentials"만** 보였어요. 원인을 보려면 `failureHandler`에서 예외 메시지를 로그로 남기거나 `org.springframework.security` 로그를 `TRACE`로 올려요.
 
 ### 5.4 ☕ 카카오 · 네이버 등록 (미실행 — 공급자 문서로 최신값 확인)
 

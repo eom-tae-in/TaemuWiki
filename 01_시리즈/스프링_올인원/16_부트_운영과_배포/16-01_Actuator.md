@@ -20,14 +20,14 @@ tags: [spring, spring/boot]
 >
 > 이 장을 마치면,
 > - Actuator 엔드포인트(health · info · metrics · env · loggers · beans · conditions · mappings · threaddump · heapdump …)가 **무엇을 보여주는지** 말할 수 있어요
-> - **노출(exposure)과 접근(access)**을 구분해 설정하고, 기본값이 **health만 노출**인 이유를 설명할 수 있어요
-> - **관리 포트 분리**와 **민감 정보 마스킹(`show-values`)**으로 운영 엔드포인트를 안전하게 둘 수 있어요
-> - **`@Endpoint`**로 커스텀 엔드포인트를 만들 수 있어요
+> - **노출(exposure)과 접근(access)을** 구분해 설정하고, 기본값이 **health만 노출**인 이유를 설명할 수 있어요
+> - **관리 포트 분리**와 **민감 정보 마스킹(`show-values`)으로** 운영 엔드포인트를 안전하게 둘 수 있어요
+> - **`@Endpoint`로** 커스텀 엔드포인트를 만들 수 있어요
 > - Boot 4.1에서 `/actuator/info`의 **프로세스 정보에 추가된 항목**(가동 시간 · 시작 시각 · 시간대 …)과 인증서 정보를 켤 수 있어요
 >
 > ⏱ 35분 · 난이도 🟡 실무 · 선수 지식: [[05-05_자동_구성의_원리|05-05 자동 구성]], [[05-07_외부_설정과_우선순위|05-07 외부 설정]], [[05-09_로깅|05-09 로깅]] · 📌 기준 Spring Boot 4.1 (확인 2026-11-12)
 
-> **한 줄 요약**: `spring-boot-starter-actuator`를 넣으면 앱 내부 상태를 보는 **엔드포인트 묶음**이 생겨요. 각 엔드포인트는 **접근(access: 끔/읽기 전용/전체)**과 **노출(HTTP·JMX에 내놓을지)**이 따로 정해지고, HTTP 기본 노출은 **`health`뿐**이에요. 더 열 때는 `management.endpoints.web.exposure.include`로 **필요한 것만**, 값은 기본으로 `******`로 가려지며(`show-values=never`), 운영에선 **관리 포트를 분리**하고 보안을 걸어요.
+> **한 줄 요약**: `spring-boot-starter-actuator`를 넣으면 앱 내부 상태를 보는 **엔드포인트 묶음**이 생겨요. 각 엔드포인트는 **접근(access: 끔/읽기 전용/전체)과** **노출(HTTP·JMX에 내놓을지)이** 따로 정해지고, HTTP 기본 노출은 **`health`뿐**이에요. 더 열 때는 `management.endpoints.web.exposure.include`로 **필요한 것만**, 값은 기본으로 `******`로 가려지며(`show-values=never`), 운영에선 **관리 포트를 분리**하고 보안을 걸어요.
 
 🗺 **지금 어디쯤?** `부트` › `16 운영 · 관측성 · 배포` › **Actuator** — 16부의 입구예요. 다음 장 [[16-02_Health와_프로브|16-02]]에서 `health`를, [[16-03_메트릭과_Micrometer|16-03]]에서 `metrics`를 깊게 봐요.
 
@@ -63,7 +63,7 @@ Actuator는 이것들을 **HTTP 엔드포인트로** 제공해요: `env`(적용�
 > [!tip] ☕ 카페로 치면
 > - **Actuator** = 매장 **뒷문의 점검 패널**. 전력 상태(health), 매장 정보(info), 판매 계기판(metrics), 설비 설정표(env), 방송 볼륨(loggers)이 있어요.
 > - **접근(access)** = 패널의 각 스위치에 **덮개**를 씌울지: 아예 잠금(none) · 보기만(read-only) · 조작 가능(unrestricted).
-> - **노출(exposure)** = 그 스위치를 **손님 쪽 창구(HTTP)**에도 내놓을지. 기본은 "전력 상태" 표시등 하나만 밖에 보여요.
+> - **노출(exposure)** = 그 스위치를 **손님 쪽 창구(HTTP)에도** 내놓을지. 기본은 "전력 상태" 표시등 하나만 밖에 보여요.
 > - **관리 포트** = 점검 패널을 **직원 전용 출입문**으로 옮기기.
 > - **마스킹** = 설정표의 금고 비밀번호 칸을 `******`로 가리기.
 >
@@ -77,9 +77,9 @@ Actuator는 이것들을 **HTTP 엔드포인트로** 제공해요: `env`(적용�
 
 | ID | 보여주는 것 | 비고 |
 |---|---|---|
-| `health` | 상태(UP/DOWN), 그룹(liveness·readiness) | 기본 노출, [[16-02_Health와_프로브|16-02]] |
+| `health` | 상태(UP/DOWN), 그룹(liveness·readiness) | 기본 노출, [[16-02_Health와_프로브\|16-02]] |
 | `info` | 빌드·git·자바·OS·**프로세스**·SSL 인증서·`info.*` 속성 | 기여자별로 켬(4.4) |
-| `metrics` | Micrometer 계측값 | [[16-03_메트릭과_Micrometer|16-03]] |
+| `metrics` | Micrometer 계측값 | [[16-03_메트릭과_Micrometer\|16-03]] |
 | `env` | 적용된 설정 값과 **출처(property source)** | 값은 기본 마스킹 |
 | `configprops` | `@ConfigurationProperties` 빈의 값 | 값은 기본 마스킹 |
 | `loggers` | 로거 레벨 조회 · **실행 중 변경** | `POST` |
@@ -318,7 +318,7 @@ info:
 
 > [!info]- 🔬 소스로 확인 1 — 기본값들 (펼치기)
 > - `spring-boot-actuator-autoconfigure` 4.1.1 설정 메타데이터: `management.endpoints.web.exposure.include` 기본 `["health"]`, `management.endpoint.env.show-values`·`configprops.show-values` 기본 `never`, `management.info.process/java/os/ssl/env.enabled` 기본 `false`, `management.info.build/git/defaults.enabled` 기본 `true`.
-> - `HeapDumpWebEndpoint`·`ShutdownEndpoint`: `@WebEndpoint(id = "heapdump", defaultAccess = Access.NONE)`, `@Endpoint(id = "shutdown", defaultAccess = Access.NONE)`. 3.4.0의 `HeapDumpWebEndpoint`에는 `defaultAccess`가 없고(기본 허용), **3.5.0부터 `NONE`**이에요.
+> - `HeapDumpWebEndpoint`·`ShutdownEndpoint`: `@WebEndpoint(id = "heapdump", defaultAccess = Access.NONE)`, `@Endpoint(id = "shutdown", defaultAccess = Access.NONE)`. 3.4.0의 `HeapDumpWebEndpoint`에는 `defaultAccess`가 없고(기본 허용), **3.5.0부터 `NONE`이에요**.
 >
 > 📁 `spring-boot-actuator` 3.4.0 · 3.5.0 · 4.0.0 · 4.1.1 jar 바이트코드, `spring-boot-actuator-autoconfigure` 4.1.1 메타데이터
 

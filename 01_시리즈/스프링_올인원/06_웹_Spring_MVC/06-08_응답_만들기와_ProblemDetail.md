@@ -152,7 +152,7 @@ flowchart LR
 ```
 
 1. 예외가 `ErrorResponse`면 상태와 본문 재료는 이미 예외 안에 있어요.
-2. `ResponseEntityExceptionHandler`를 상속한 `@ControllerAdvice`가 있으면 메시지 코드로 문구를 고쳐 problem+json으로 써요. Boot는 **`spring.mvc.problemdetails.enabled=true`**일 때 이 처리기를 등록해요(기본값 `false`).
+2. `ResponseEntityExceptionHandler`를 상속한 `@ControllerAdvice`가 있으면 메시지 코드로 문구를 고쳐 problem+json으로 써요. Boot는 **`spring.mvc.problemdetails.enabled=true`일** 때 이 처리기를 등록해요(기본값 `false`).
 3. 없으면 상태 코드만 서블릿 오류로 넘어가고 Boot `/error`가 옛 형식 본문을 만들어요.
 4. `ProblemDetail`을 직접 반환하면 늘 problem+json이지만 메시지 코드 번역은 없어요(6장 오해 2).
 
@@ -160,7 +160,7 @@ flowchart LR
 
 ### 4.4 메시지 코드로 문구 바꾸기 · 번역하기
 
-`ErrorResponse`는 예외 클래스의 **전체 이름(FQCN)**으로 메시지 코드 세 개를 내놓아요.
+`ErrorResponse`는 예외 클래스의 **전체 이름(FQCN)으로** 메시지 코드 세 개를 내놓아요.
 
 | 필드 | 메시지 코드 | 인자 |
 |---|---|---|

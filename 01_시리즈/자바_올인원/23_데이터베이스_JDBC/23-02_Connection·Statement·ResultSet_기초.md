@@ -7,7 +7,7 @@ since: "JDK 1.1 (JDBC 1.0)"
 checked_jdk: 25
 status: review
 prereq: ["[[23-01_JDBC_아키텍처]]", "[[06-06_try-with-resources]]"]
-aliases: [Connection, Statement, ResultSet, execute, executeQuery, executeUpdate, 업데이트 개수, getGeneratedKeys, RETURN_GENERATED_KEYS, 커서, next, wasNull, getObject, ResultSetMetaData, 자료형 대응, SQLException, SQLState, SQLIntegrityConstraintViolationException, SQLSyntaxErrorException, 닫는 순서, TYPE_FORWARD_ONLY, TYPE_SCROLL_INSENSITIVE, NULL]
+aliases: [Connection, Statement, ResultSet, execute, executeQuery, executeUpdate, 업데이트 개수, getGeneratedKeys, RETURN_GENERATED_KEYS, 커서, next, wasNull, getObject, ResultSetMetaData, 자료형 대응, SQLException, SQLState, SQLIntegrityConstraintViolationException, SQLSyntaxErrorException, 닫는 순서, TYPE_FORWARD_ONLY, TYPE_SCROLL_INSENSITIVE, "NULL"]
 tags: [java/jdbc, level/2, interview]
 ---
 

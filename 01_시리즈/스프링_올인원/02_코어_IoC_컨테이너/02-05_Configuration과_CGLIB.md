@@ -77,7 +77,7 @@ public class AppConfig {
 >
 > 결과적으로 할인 담당은 한 명이고, 주문 담당과 메뉴판 담당은 **같은 사람**과 일해요.
 >
-> **비유와 실제가 다른 점**: 실제로는 지시서 '사본'이 아니라 바이트코드로 만든 **자식 클래스**(`AppConfig$$SpringCGLIB$$0`)예요. 비서가 "매니저가 직접 부르는 중인지"를 아는 방법은 직감이 아니라 **스레드에 붙여 둔 표시**(`ThreadLocal`)이고, 명부를 찾는 기준은 **빈 이름(= 메서드 이름)**이에요.
+> **비유와 실제가 다른 점**: 실제로는 지시서 '사본'이 아니라 바이트코드로 만든 **자식 클래스**(`AppConfig$$SpringCGLIB$$0`)예요. 비서가 "매니저가 직접 부르는 중인지"를 아는 방법은 직감이 아니라 **스레드에 붙여 둔 표시**(`ThreadLocal`)이고, 명부를 찾는 기준은 **빈 이름(= 메서드 이름)이에요**.
 
 ---
 
@@ -88,10 +88,10 @@ public class AppConfig {
 그림의 순서를 따라가 볼게요.
 
 1. **자식 클래스로 바꿔 등록** — 컨테이너가 시작되면(`refresh()`) 빈을 만들기 전에 `ConfigurationClassPostProcessor`가 `AppConfig` 빈 설계도의 클래스를 CGLIB로 만든 `AppConfig$$SpringCGLIB$$0`으로 **교체**해요. 이 자식 클래스는 모든 `@Bean` 메서드를 덮어쓰고, 호출이 오면 `BeanMethodInterceptor`에게 넘겨요.
-2. **컨테이너가 `discountPolicy()`를 호출** — 빈을 만들 차례가 되면 컨테이너가 팩토리 메서드 `discountPolicy()`를 불러요. 인터셉터는 "**컨테이너가 이 빈을 만들려고 부른 호출**"임을 확인하고 부모의 진짜 메서드를 실행해요(`super.discountPolicy()`). `FixedDiscountPolicy` #1이 만들어져 싱글톤 저장소에 들어가요.
+2. **컨테이너가 `discountPolicy()`를 호출** — 빈을 만들 차례가 되면 컨테이너가 팩토리 메서드 `discountPolicy()`를 불러요. 인터셉터는 "**컨테이너가 이 빈을 만들려고 부른 호출**"임을 확인하고 부모의 진짜 메서드를 실행해요(`super.discountPolicy()`). `FixedDiscountPolicy` \#1이 만들어져 싱글톤 저장소에 들어가요.
 3. **컨테이너가 `orderService()`를 호출** — 이것도 컨테이너의 호출이라 진짜 메서드가 실행돼요. 그런데 진짜 메서드 **안에서** `discountPolicy()`를 다시 불러요.
 4. **인터셉터가 가로챔** — 이번 `discountPolicy()` 호출은 컨테이너가 `discountPolicy` 빈을 만들려고 부른 게 아니에요(지금 컨테이너가 만드는 중인 건 `orderService`예요). 그래서 인터셉터는 진짜 메서드를 실행하지 않고 `beanFactory.getBean("discountPolicy")`로 **컨테이너에 물어봐요**.
-5. **같은 객체 반환** — 컨테이너에는 이미 #1이 있으니 그걸 돌려줘요. `new FixedDiscountPolicy()`는 **딱 한 번** 실행되고, `OrderService`와 컨테이너가 **같은 객체**를 공유해요. 이렇게 CGLIB 처리가 적용된 설정을 **full 모드**라고 불러요.
+5. **같은 객체 반환** — 컨테이너에는 이미 \#1이 있으니 그걸 돌려줘요. `new FixedDiscountPolicy()`는 **딱 한 번** 실행되고, `OrderService`와 컨테이너가 **같은 객체**를 공유해요. 이렇게 CGLIB 처리가 적용된 설정을 **full 모드**라고 불러요.
 
 > [!info]- 💡 잠깐, `orderService`가 `discountPolicy`보다 먼저 만들어지면요?
 > 결과는 같아요. 4번의 `getBean("discountPolicy")` 시점에 빈이 없으면 컨테이너가 그 자리에서 만들기 시작하고, '지금 `discountPolicy` 팩토리 메서드를 부르는 중'이라고 표시한 뒤 호출하므로 인터셉터는 진짜 메서드를 실행해요. 어느 순서든 **진짜 메서드는 컨테이너가 부를 때만** 실행돼요.
@@ -121,7 +121,7 @@ Spring Boot의 자동 구성 클래스에 붙는 `@AutoConfiguration`은 이렇�
 public @interface AutoConfiguration { ... }
 ```
 
-자바독에도 "자동 구성 클래스는 `proxyBeanMethods`가 **항상 `false`**인 `@Configuration`"이라고 적혀 있어요. 이유는 세 가지예요.
+자바독에도 "자동 구성 클래스는 `proxyBeanMethods`가 **항상 `false`인** `@Configuration`"이라고 적혀 있어요. 이유는 세 가지예요.
 
 - **시작 시간과 메모리** — 자동 구성 클래스는 수백 개예요. 그 전부에 자식 클래스를 생성하지 않으면 시작이 빨라지고 메모리를 덜 써요. Boot 2.2 릴리스 노트에 "`proxyBeanMethods=false`를 써서 시작 시간과 메모리 사용을 줄였다"고 적혀 있어요.
 - **제약이 사라짐** — CGLIB이 필요 없으니 클래스를 `final`로 선언할 수 있어요. 실제로 Boot 4.1의 `DataSourceAutoConfiguration`, `PropertyPlaceholderAutoConfiguration`은 `public final class`예요.
@@ -325,7 +325,7 @@ public class DiscountConfig {
 
 ### 5.4 4단계 — `static @Bean`이 필요한 경우
 
-`PropertySourcesPlaceholderConfigurer`처럼 **`BeanFactoryPostProcessor`를 반환하는 `@Bean`**은 `static`으로 선언해요.
+`PropertySourcesPlaceholderConfigurer`처럼 **`BeanFactoryPostProcessor`를 반환하는 `@Bean`은** `static`으로 선언해요.
 
 ```java
 @Configuration
@@ -465,7 +465,7 @@ public class CafePropertyConfig {
 > 📁 `spring-context/.../annotation/ConfigurationClassUtils.java`, `.../annotation/ConfigurationClass.java`, `.../annotation/BeanMethod.java`
 
 > [!info]- 🔬 설계 의도 — 왜 '상속'으로 풀었고, AOT에서는 어떻게 할까 (펼치기)
-> - **JavaConfig의 약속**: `@Bean` 자바독은 빈 메서드 간 참조가 `getBean()`처럼 "스코프와 AOP 의미를 존중하도록 보장된다"고 해요. 인터페이스 없는 클래스의 메서드 호출을 가로채는 방법이 **상속(CGLIB)**이고, 그 대가가 `final`·`private` 금지예요.
+> - **JavaConfig의 약속**: `@Bean` 자바독은 빈 메서드 간 참조가 `getBean()`처럼 "스코프와 AOP 의미를 존중하도록 보장된다"고 해요. 인터페이스 없는 클래스의 메서드 호출을 가로채는 방법이 **상속(CGLIB)이고**, 그 대가가 `final`·`private` 금지예요.
 > - **내부 호출도 잡힘**: 일반 AOP 프록시는 `this.method()` 내부 호출을 못 잡지만([[04-06_프록시의_한계와_함정|04-06]]), 여기서는 객체 자체가 자식 클래스 인스턴스라 내부 호출도 덮어쓴 메서드로 가요.
 > - **AOT**: `ConfigurationClassPostProcessor.processAheadOfTime()`이 full 설정 클래스용 코드를 빌드 시점에 만들어요. `SpringNamingPolicy` 자바독은 6.0부터 해시 대신 카운터(`$$SpringCGLIB$$0`)를 쓰는 이유를 "미리 생성된 프록시 클래스를 클래스패스에서 확실히 찾기 위해"라고 설명해요. 자세히: [[16-07_AOT와_네이티브_이미지|16-07]]
 
@@ -492,7 +492,7 @@ public class CafePropertyConfig {
 
 > [!summary] 한 장 요약
 > - `@Configuration` 클래스는 `refresh()` 초반에 `ConfigurationClassPostProcessor`가 **설계도의 클래스를 CGLIB 자식 클래스로 교체**해요.
-> - 자식 클래스의 `BeanMethodInterceptor`는 **컨테이너가 부른 호출이면 진짜 메서드, 내 코드가 부른 호출이면 `getBean()`**으로 처리해요. 그래서 두 번 불러도 같은 객체예요.
+> - 자식 클래스의 `BeanMethodInterceptor`는 **컨테이너가 부른 호출이면 진짜 메서드, 내 코드가 부른 호출이면 `getBean()`으로** 처리해요. 그래서 두 번 불러도 같은 객체예요.
 > - **lite 모드**(`proxyBeanMethods = false`, `@Component` 안의 `@Bean`)는 가로채기가 없어요. 빈은 여전히 싱글톤이지만 직접 호출은 새 객체를 만들어요 → **파라미터로 받으세요**.
 > - BFPP·BPP를 반환하는 `@Bean`은 **`static`**.
 > - 🔑 **한 문장 암기**: "**@Bean을 직접 부르면 full은 컨테이너에 묻고, lite는 new 한다.**"
@@ -517,7 +517,7 @@ public class CafeBeans {
 ```
 
 > [!success]- 정답과 해설
-> `new`가 **두 번** 출력되고, 마지막 비교는 **`false`**예요. `@Component` 클래스 안의 `@Bean`은 **lite 모드**라 가로채기가 없어요. 컨테이너가 `counter` 빈을 만들 때 한 번, `register()` 안의 직접 호출에서 한 번 `new`가 실행되고, `Register`는 컨테이너의 `counter` 빈이 아닌 다른 객체를 들고 있어요. 고치려면 `register(Counter counter)`처럼 파라미터로 받거나, 클래스를 `@Configuration`으로 바꾸세요.
+> `new`가 **두 번** 출력되고, 마지막 비교는 **`false`예요**. `@Component` 클래스 안의 `@Bean`은 **lite 모드**라 가로채기가 없어요. 컨테이너가 `counter` 빈을 만들 때 한 번, `register()` 안의 직접 호출에서 한 번 `new`가 실행되고, `Register`는 컨테이너의 `counter` 빈이 아닌 다른 객체를 들고 있어요. 고치려면 `register(Counter counter)`처럼 파라미터로 받거나, 클래스를 `@Configuration`으로 바꾸세요.
 
 **문제 2. (버그 찾기)** 아래 설정에서 `cafe.discount.rate=20`을 줬는데 로그에 `정률 할인 0%`가 찍혀요. 원인과 해결은?
 
@@ -540,7 +540,7 @@ public class CafePropertyConfig {
 ```
 
 > [!success]- 정답과 해설
-> `placeholderConfigurer()`가 BFPP를 반환하는데 `static`이 아니에요. BFPP를 만들려고 `CafePropertyConfig` 인스턴스가 BFPP 단계에서 너무 일찍 생성됐고, 그때는 `@Value`를 처리할 `AutowiredAnnotationBeanPostProcessor`가 아직 등록 전이라 `rate`가 `0`으로 남았어요. 메서드를 **`public static`**으로 바꾸면 돼요. (Boot를 쓴다면 이 빈은 `PropertyPlaceholderAutoConfiguration`이 이미 등록해 주므로 지워도 돼요.)
+> `placeholderConfigurer()`가 BFPP를 반환하는데 `static`이 아니에요. BFPP를 만들려고 `CafePropertyConfig` 인스턴스가 BFPP 단계에서 너무 일찍 생성됐고, 그때는 `@Value`를 처리할 `AutowiredAnnotationBeanPostProcessor`가 아직 등록 전이라 `rate`가 `0`으로 남았어요. 메서드를 **`public static`으로** 바꾸면 돼요. (Boot를 쓴다면 이 빈은 `PropertyPlaceholderAutoConfiguration`이 이미 등록해 주므로 지워도 돼요.)
 
 ---
 

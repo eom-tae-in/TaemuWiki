@@ -107,7 +107,7 @@ Parallel, 한도 끔 OOM: Java heap space            · 3.3초 · 그중 GC 3.1�
 
 Parallel GC는 "최근 GC가 시간의 98%(`GCTimeLimit`)를 쓰고도 힙의 2%(`GCHeapFreeLimit`) 미만만 되찾는" 상태가 이어지면, 정말 꽉 차기 **전에** 이 OOM을 던져요. 같은 조건에서 한도를 끄자(`-XX:-UseGCOverheadLimit`) 거의 3배 오래 GC만 하다가 결국 `Java heap space`로 끝났어요. 이 OOM의 목적은 **"GC만 하며 거의 멈춘 채로 사는"** 상태를 끊는 거예요. 응답은 없는데 프로세스는 살아 있어 헬스 체크도 애매한 상태가 가장 나쁘니까요.
 
-G1도 JDK 25 소스에 같은 검사가 있지만(`G1CollectedHeap::update_gc_overhead_counter` — 장기 정지 시간 비율 98% 이상이고 빈 영역 2% 미만인 GC가 연속될 때), 이 실험에서는 정지 비율이 그만큼 높아지기 전에 `Java heap space`로 끝났어요(06-14). 진단은 `Java heap space`의 누수 쪽과 같아요. 메시지가 무엇이든 **"GC 뒤에도 거의 꽉 참"**이 핵심이에요.
+G1도 JDK 25 소스에 같은 검사가 있지만(`G1CollectedHeap::update_gc_overhead_counter` — 장기 정지 시간 비율 98% 이상이고 빈 영역 2% 미만인 GC가 연속될 때), 이 실험에서는 정지 비율이 그만큼 높아지기 전에 `Java heap space`로 끝났어요(06-14). 진단은 `Java heap space`의 누수 쪽과 같아요. 메시지가 무엇이든 **"GC 뒤에도 거의 꽉 참"이** 핵심이에요.
 
 **핵심 정리** — `GC overhead limit exceeded`는 GC가 시간 98%를 쓰고도 2% 미만을 되찾는 상태가 이어질 때 미리 던지는 OOM이에요(실측 Parallel만, 끄면 3배 오래 버티다 결국 OOM). 진단은 힙 누수·과소 힙과 같아요.
 

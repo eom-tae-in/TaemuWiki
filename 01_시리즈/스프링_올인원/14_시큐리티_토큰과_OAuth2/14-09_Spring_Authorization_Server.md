@@ -26,7 +26,7 @@ tags: [spring, spring/security]
 >
 > ⏱ 45분 · 난이도 🔴 심화 · 선수 지식: [[14-04_OAuth2_핵심_개념|14-04 OAuth 2.0]], [[14-05_OpenID_Connect|14-05 OIDC]], [[14-08_OAuth2_Resource_Server|14-08 리소스 서버]] · 📌 기준 Spring Security 7.1 · Boot 4.1 (확인 2026-11-11)
 
-> **한 줄 요약**: Spring Authorization Server(SAS)는 스프링 시큐리티 위에 **OAuth 2.1·OIDC 인가 서버**를 조립하는 프레임워크예요. 7.0부터 **스프링 시큐리티의 한 모듈**(`spring-security-oauth2-authorization-server`)이 되었어요. **클라이언트(`RegisteredClient`) · 인가 기록(`OAuth2AuthorizationService`) · 동의 · 서명 키(`JWKSource`)**를 빈으로 주면 인가·토큰·JWK·조회·폐기·UserInfo 엔드포인트가 생기고, 토큰 내용은 `OAuth2TokenCustomizer`로 바꿔요. **"완제품"이 아니라 "부품 상자"**라서, 로그인 화면·회원 관리·관리 콘솔은 우리가 만들어요.
+> **한 줄 요약**: Spring Authorization Server(SAS)는 스프링 시큐리티 위에 **OAuth 2.1·OIDC 인가 서버**를 조립하는 프레임워크예요. 7.0부터 **스프링 시큐리티의 한 모듈**(`spring-security-oauth2-authorization-server`)이 되었어요. **클라이언트(`RegisteredClient`) · 인가 기록(`OAuth2AuthorizationService`) · 동의 · 서명 키(`JWKSource`)를** 빈으로 주면 인가·토큰·JWK·조회·폐기·UserInfo 엔드포인트가 생기고, 토큰 내용은 `OAuth2TokenCustomizer`로 바꿔요. **"완제품"이 아니라 "부품 상자"라서**, 로그인 화면·회원 관리·관리 콘솔은 우리가 만들어요.
 
 🗺 **지금 어디쯤?** `시큐리티` › `14 Spring Security ③` › **Spring Authorization Server** — [[14-04_OAuth2_핵심_개념|14-04]]~[[14-08_OAuth2_Resource_Server|14-08]]의 실험에서 계속 써 온 그 인가 서버를 이번엔 **직접 조립**해요. 다음 장 [[14-10_패스워드리스_인증|14-10]]은 그 로그인 화면에 붙일 패스키·일회용 토큰이에요.
 
@@ -293,7 +293,7 @@ A2 갱신 1회                  = 500 Internal Server Error
    (of type `tools.jackson.databind.jsontype.BasicPolymorphicTypeValidator`) denied resolution
 ```
 
-발급(A)은 성공했는데 **기록을 DB에서 다시 읽는 갱신(A2)**에서 터졌어요. 7.x의 JSON 저장은 Jackson 3의 다형성 타입 검증기로 **허용된 타입만** 되살려서, JDK 내부 불변 컬렉션 타입은 거부돼요([[13-13_시큐리티_6에서_7_마이그레이션|13-13]]의 Jackson 3 전환과 같은 줄기). 클레임 값은 `String`, `ArrayList`, `HashMap`, `Long` 같은 평범한 타입으로 넣어요.
+발급(A)은 성공했는데 **기록을 DB에서 다시 읽는 갱신(A2)에서** 터졌어요. 7.x의 JSON 저장은 Jackson 3의 다형성 타입 검증기로 **허용된 타입만** 되살려서, JDK 내부 불변 컬렉션 타입은 거부돼요([[13-13_시큐리티_6에서_7_마이그레이션|13-13]]의 Jackson 3 전환과 같은 줄기). 클레임 값은 `String`, `ArrayList`, `HashMap`, `Long` 같은 평범한 타입으로 넣어요.
 
 > [!example] 🧪 직접 해보기
 > 1. 5.1의 `JWKSource` 빈을 지우고(Boot가 키를 생성) 인가 서버를 재시작해 보세요. 재시작 전 토큰을 [[14-08_OAuth2_Resource_Server|14-08]]의 리소스 서버에 보내면 `no matching key(s) found`로 401이에요.
@@ -407,7 +407,7 @@ A2 갱신 1회                  = 500 Internal Server Error
 
 > [!success]- 정답과 해설
 > (a) 첫 번째 200(새 갱신 토큰), 두 번째 **400 `invalid_grant`** — 회전(`reuseRefreshTokens(false)`)으로 옛 토큰이 무효예요(A3).
-> (b) RFC 8628에 따르면 TV의 폴링은 **`access_denied`**를 받아요(사용자 거부 → 더 기다릴 필요 없음). 이 부분은 실행으로 확인하지 못했어요. 실험에서 같은 클라이언트·스코프로 두 번째 기기 흐름을 시작했더니, 첫 번째 동의가 `oauth2_authorization_consent`에 **저장돼 있어서** 휴대폰에서 코드를 확인하는 순간 동의 화면 없이 바로 승인되고 TV가 토큰을 받았거든요. 동의 기록도 운영에서 관리할 데이터라는 뜻이에요.
+> (b) RFC 8628에 따르면 TV의 폴링은 **`access_denied`를** 받아요(사용자 거부 → 더 기다릴 필요 없음). 이 부분은 실행으로 확인하지 못했어요. 실험에서 같은 클라이언트·스코프로 두 번째 기기 흐름을 시작했더니, 첫 번째 동의가 `oauth2_authorization_consent`에 **저장돼 있어서** 휴대폰에서 코드를 확인하는 순간 동의 화면 없이 바로 승인되고 TV가 토큰을 받았거든요. 동의 기록도 운영에서 관리할 데이터라는 뜻이에요.
 > (c) **403** — 등록 엔드포인트는 `client.create` 스코프의 초기 액세스 토큰을 요구해요. 실행 확인: `registrar`가 스코프를 생략하고 받은 토큰(스코프 없음)으로 등록하자 403이었어요.
 
 **문제 2. (버그 찾기)** 운영 배포한 인가 서버 설정이에요. 문제 세 가지는?

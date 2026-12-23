@@ -79,7 +79,7 @@ scale은 **음수**일 수도 있어요. `1E+3`은 `1 × 10³`이에요. `precis
 - ② **`new BigDecimal(double)`을 쓰지 마세요.** `double`로 바뀌는 순간 이미 오차가 들어가 있고, 생성자는 그 오차까지 **정확히** 옮겨요. 문자열 생성자 `new BigDecimal("0.1")`이나, `double`밖에 없다면 `BigDecimal.valueOf(0.1)`(내부적으로 `Double.toString`을 거쳐 `"0.1"`)을 쓰세요.
 - ④ **`equals`는 scale까지 비교**해요. `2.0`과 `2.00`은 다른 값으로 보고, `HashSet`·`HashMap`에 둘 다 들어가요. `compareTo`는 값만 비교해서 `TreeSet`에는 하나만 남아요. 같은 데이터가 컬렉션 종류에 따라 다르게 동작하는 거예요(04-17의 "`equals`와 `compareTo`의 일관성"을 일부러 어긴 클래스예요).
   - 값 비교는 **`compareTo(…) == 0`**, 키로 쓸 땐 **`stripTrailingZeros()`로 정규화**하거나 scale을 고정(`setScale(2)`)해서 넣으세요.
-- ⑤ `toString()`은 지수 표기(`1E+2`, `1E-7`)를 쓸 수 있어요. 화면이나 파일에는 **`toPlainString()`**을 쓰세요(07-09의 실무 사고에서도 이걸 썼어요).
+- ⑤ `toString()`은 지수 표기(`1E+2`, `1E-7`)를 쓸 수 있어요. 화면이나 파일에는 **`toPlainString()`을** 쓰세요(07-09의 실무 사고에서도 이걸 썼어요).
 - ⑥ 불변이라 `add`의 결과를 받아야 해요. `price = price.add(…)`.
 
 > [!example]- 🔮 예측해 보기: 출력은? (클릭해서 정답 확인)

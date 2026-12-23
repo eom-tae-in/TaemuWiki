@@ -7,7 +7,7 @@ since: "1.2"
 checked_jdk: 25
 status: review
 prereq: ["[[13-13_스레드_안전_설계_전략]]", "[[13-02_스레드_만들기]]"]
-aliases: [ThreadLocal, 스레드 로컬, ThreadLocalMap, InheritableThreadLocal, ScopedValue, 스코프 값, 범위 값, ThreadLocal 메모리 누수, ThreadLocal remove, 0x61c88647, 피보나치 해싱, 약한 참조 키, stale entry, 요청 문맥, MDC, SecurityContextHolder, 스레드 풀 정보 누수, 가상 스레드 ThreadLocal, JEP 506]
+aliases: [ThreadLocal, 스레드 로컬, ThreadLocalMap, InheritableThreadLocal, ScopedValue, 스코프 값, 범위 값, ThreadLocal 메모리 누수, ThreadLocal remove, "0x61c88647", 피보나치 해싱, 약한 참조 키, stale entry, 요청 문맥, MDC, SecurityContextHolder, 스레드 풀 정보 누수, 가상 스레드 ThreadLocal, JEP 506]
 tags: [java/concurrency, level/3, interview]
 ---
 
@@ -57,7 +57,7 @@ BUF.set(new StringBuilder());     // 이 스레드의 값을 바꿈
 BUF.remove();                     // 이 스레드의 칸을 지움 → 다음 get()은 다시 초깃값
 ```
 
-스레드 X, Y, `main`이 같은 `BUF`를 썼더니 각자 `"XXX"`, `"YYY"`, `"mmm"`을 담은 서로 다른 `StringBuilder`를 받았어요(실습 ①). `ThreadLocal` 변수는 보통 **`private static final`**로 둬요. 열쇠는 하나면 충분하고, 값은 어차피 스레드마다 따로니까요.
+스레드 X, Y, `main`이 같은 `BUF`를 썼더니 각자 `"XXX"`, `"YYY"`, `"mmm"`을 담은 서로 다른 `StringBuilder`를 받았어요(실습 ①). `ThreadLocal` 변수는 보통 **`private static final`로** 둬요. 열쇠는 하나면 충분하고, 값은 어차피 스레드마다 따로니까요.
 
 쓰임새는 크게 두 가지예요.
 
@@ -101,7 +101,7 @@ ThreadLocal 참조를 버리고 GC: 키 수거됨? true · 살아 있는 항목 
 새 ThreadLocal 20개를 더 set한 뒤:   표 길이 64, 키 없는 항목 0 · 힙 1.6 MiB
 ```
 
-열쇠는 수거됐지만 32 MiB는 **"열쇠 없는 칸"**에 그대로 남았어요. 아무도 꺼낼 수 없는 값이 `Thread → threadLocals → 표 → 칸 → 값`으로 강하게 붙잡혀 있는 거예요. 이 칸은 나중에 같은 지도의 `set`·`get`·`remove`가 그 근처를 지나가거나, 표를 키울 때(`rehash`) 치워져요. 다른 열쇠로 한 번 쓴 정도로는 안 치워졌고, 20개를 더 넣어 표가 64칸으로 커질 때 비로소 치워졌어요. **언제 치워질지 알 수 없다**는 게 핵심이에요.
+열쇠는 수거됐지만 32 MiB는 **"열쇠 없는 칸"에** 그대로 남았어요. 아무도 꺼낼 수 없는 값이 `Thread → threadLocals → 표 → 칸 → 값`으로 강하게 붙잡혀 있는 거예요. 이 칸은 나중에 같은 지도의 `set`·`get`·`remove`가 그 근처를 지나가거나, 표를 키울 때(`rehash`) 치워져요. 다른 열쇠로 한 번 쓴 정도로는 안 치워졌고, 20개를 더 넣어 표가 64칸으로 커질 때 비로소 치워졌어요. **언제 치워질지 알 수 없다**는 게 핵심이에요.
 
 **핵심 정리** — 값은 각 `Thread`의 `threadLocals`(`ThreadLocalMap`)에 `ThreadLocal`을 열쇠로 들어간다. 표는 16칸·선형 탐사·해시 증가분 `0x61c88647`(8개가 6 13 4 11 2 9 0 7로 퍼짐). 칸은 열쇠를 약하게, 값을 강하게 잡아서, 열쇠를 버려도 값 32 MiB가 남았고 표를 키울 때에야 치워졌다.
 
@@ -293,7 +293,7 @@ JDK 25 `ThreadLocal.ThreadLocalMap.set`의 흐름을 줄이면 이래요.
 4. 빈 칸을 만나면 새 칸을 넣고, `cleanSomeSlots(i, size)`로 log₂(크기)개 정도의 칸만 훑어 열쇠 없는 칸을 찾아 치워요.
 5. 아무것도 못 치웠고 크기가 문턱(길이의 2/3)을 넘으면 `rehash()`: 표 전체에서 열쇠 없는 칸을 치우고(`expungeStaleEntries`), 그래도 문턱의 3/4 이상이면 두 배로 키워요.
 
-`get`도 탐사 중에 열쇠 없는 칸을 만나면 `expungeStaleEntry`로 치워요. 즉 정리는 **"그 근처를 지나갈 때"와 "표가 꽉 찰 때"**만 일어나요. 실습 ②에서 다른 열쇠로 `set`·`get` 한 번은 열쇠 없는 칸(6번)을 지나가지 않아 그대로였고, 20개를 더 넣어 `rehash`가 일어나자 치워졌어요. 별도의 청소 스레드나 `ReferenceQueue`를 쓰지 않는 건, `ThreadLocal`이 매우 자주 불리는 경로라 오버헤드를 최소로 하려는 설계예요.
+`get`도 탐사 중에 열쇠 없는 칸을 만나면 `expungeStaleEntry`로 치워요. 즉 정리는 **"그 근처를 지나갈 때"와 "표가 꽉 찰 때"만** 일어나요. 실습 ②에서 다른 열쇠로 `set`·`get` 한 번은 열쇠 없는 칸(6번)을 지나가지 않아 그대로였고, 20개를 더 넣어 `rehash`가 일어나자 치워졌어요. 별도의 청소 스레드나 `ReferenceQueue`를 쓰지 않는 건, `ThreadLocal`이 매우 자주 불리는 경로라 오버헤드를 최소로 하려는 설계예요.
 
 #### `ScopedValue`가 빠른 이유
 

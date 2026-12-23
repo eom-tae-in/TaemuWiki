@@ -22,11 +22,11 @@ tags: [spring, spring/reactive]
 > - 리액티브에서 **ThreadLocal이 사라지고 새는** 두 가지 문제를 실행 결과로 보여줄 수 있어요
 > - **Reactor Context**를 `contextWrite`로 쓰고 `deferContextual`로 읽으며, **"아래에서 쓰고 위에서 읽는다"** 규칙을 설명할 수 있어요
 > - Micrometer **context-propagation** 라이브러리로 Context ↔ ThreadLocal(MDC)을 잇는 방법과 `contextCapture` · `Hooks.enableAutomaticContextPropagation`의 차이를 알아요
-> - Spring Boot의 **`spring.reactor.context-propagation=auto`**로 WebFlux 로그에 추적 ID를 붙일 수 있어요
+> - Spring Boot의 **`spring.reactor.context-propagation=auto`로** WebFlux 로그에 추적 ID를 붙일 수 있어요
 >
 > ⏱ 40분 · 난이도 🔴 심화 · 선수 지식: [[15-05_스케줄러와_스레드|15-05 스케줄러]], [[15-02_Reactive_Streams와_배압|15-02 구독 흐름]] · 📌 기준 Reactor 3.8 · Boot 4.1 (확인 2026-11-11)
 
-> **한 줄 요약**: 리액티브 파이프라인은 단계마다 **스레드가 바뀌어서** ThreadLocal에 넣은 값이 안 보이고, 공용 워커에 남은 값은 **다음 요청에 새요**. 대신 **구독자 쪽에 붙는 불변 맵인 Reactor `Context`**를 써요. **`contextWrite`로 아래(구독자 쪽)에서 쓰고, `deferContextual`로 위에서 읽어요.** 로깅 MDC처럼 꼭 ThreadLocal이 필요한 라이브러리는 **context-propagation**이 Context 값을 ThreadLocal로 **복원**해 주고, Boot에서는 `spring.reactor.context-propagation=auto`로 켜요.
+> **한 줄 요약**: 리액티브 파이프라인은 단계마다 **스레드가 바뀌어서** ThreadLocal에 넣은 값이 안 보이고, 공용 워커에 남은 값은 **다음 요청에 새요**. 대신 **구독자 쪽에 붙는 불변 맵인 Reactor `Context`를** 써요. **`contextWrite`로 아래(구독자 쪽)에서 쓰고, `deferContextual`로 위에서 읽어요.** 로깅 MDC처럼 꼭 ThreadLocal이 필요한 라이브러리는 **context-propagation**이 Context 값을 ThreadLocal로 **복원**해 주고, Boot에서는 `spring.reactor.context-propagation=auto`로 켜요.
 
 🗺 **지금 어디쯤?** `리액티브` › `15 리액티브` › **Context와 컨텍스트 전파** — [[15-05_스케줄러와_스레드|15-05]]에서 스레드가 바뀌는 걸 봤죠. 이 장은 그래도 값을 전달하는 법이에요. 다음 장 [[15-08_리액티브_테스트와_디버깅|15-08]]에서 Context를 넣어 테스트해요.
 
@@ -97,7 +97,7 @@ flowchart BT
   R -. "데이터는 아래로" .-> P -.-> W
 ```
 
-`subscribe()`는 **구독자 → 소스 방향(아래 → 위)**으로 올라가고, Context는 이 **구독 신호에 실려** 올라가요. 그래서:
+`subscribe()`는 **구독자 → 소스 방향(아래 → 위)으로** 올라가고, Context는 이 **구독 신호에 실려** 올라가요. 그래서:
 
 | 규칙 | 5.2 |
 |---|---|
@@ -111,7 +111,7 @@ flowchart BT
 
 읽는 법: `Mono.deferContextual(ctx -> …)`, `Flux.deferContextual`, 연산자 안에선 `transformDeferredContextual((흐름, ctx) -> …)`. 쓰는 법: `contextWrite(Context.of(…))`, 기존 값을 바꾸려면 `contextWrite(ctx -> ctx.put(…))`.
 
-**누가 쓰나**: WebFlux에서는 보통 **`WebFilter`**가 `chain.filter(exchange).contextWrite(…)`로 써요. Spring Security의 `ReactiveSecurityContextHolder`도 같은 방식으로 인증 정보를 Context에 둬요([[15-14_리액티브_보안|15-14]]).
+**누가 쓰나**: WebFlux에서는 보통 **`WebFilter`가** `chain.filter(exchange).contextWrite(…)`로 써요. Spring Security의 `ReactiveSecurityContextHolder`도 같은 방식으로 인증 정보를 Context에 둬요([[15-14_리액티브_보안|15-14]]).
 
 ### 4.3 그래도 ThreadLocal이 필요하면 — context-propagation
 
@@ -326,7 +326,7 @@ W2 spring.reactor.context-propagation=auto          = Context=req-42 / map 안 M
 > | 시기 | 변화 | 의미 |
 > |---|---|---|
 > | Reactor 3.1 (2017) | Context 도입: `subscriberContext(…)`로 쓰고 읽기 | |
-> | 3.4 (2020) | **`contextWrite` · `deferContextual` · `ContextView`**로 분리, `subscriberContext` deprecated | 쓰기/읽기 API 구분 |
+> | 3.4 (2020) | **`contextWrite` · `deferContextual` · `ContextView`로** 분리, `subscriberContext` deprecated | 쓰기/읽기 API 구분 |
 > | 3.5.0 (2022) | `subscriberContext` 제거, **`contextCapture()`** 추가(context-propagation 연동) | ThreadLocal → Context 캡처 |
 > | 3.5.3 (2023) | **`Hooks.enableAutomaticContextPropagation()`** | 모든 연산자에서 ThreadLocal 복원 |
 > | Spring Boot 3.2 (2023) | `spring.reactor.context-propagation=limited\|auto` | |

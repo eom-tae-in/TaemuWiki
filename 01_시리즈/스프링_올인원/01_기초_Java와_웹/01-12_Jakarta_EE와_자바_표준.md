@@ -26,7 +26,7 @@ tags: [spring, spring/foundation]
 >
 > ⏱ 25분 · 난이도 🟢 입문 · 선수 지식: [[01-10_서블릿과_서블릿_컨테이너|01-10 서블릿]], [[01-11_빌드_도구_Gradle_Maven|01-11 빌드 도구]] (몰라도 읽을 수 있어요) · 📌 기준 Jakarta EE 11 · Spring Framework 7.0 · Boot 4.1 (확인 2026-10-22)
 
-> **한 줄 요약**: JPA · Validation · Servlet은 **Jakarta EE라는 표준(명세)**이고, Hibernate · Tomcat 같은 **구현체**가 그 표준을 실제로 동작시키며, 스프링은 표준을 **골라 감싸 쓰는** 쪽이에요. Java EE가 Eclipse 재단으로 옮겨 가며 패키지가 `jakarta.*`로 바뀌었고, Spring 7 · Boot 4는 **Jakarta EE 11**이 기준이에요.
+> **한 줄 요약**: JPA · Validation · Servlet은 **Jakarta EE라는 표준(명세)이고**, Hibernate · Tomcat 같은 **구현체**가 그 표준을 실제로 동작시키며, 스프링은 표준을 **골라 감싸 쓰는** 쪽이에요. Java EE가 Eclipse 재단으로 옮겨 가며 패키지가 `jakarta.*`로 바뀌었고, Spring 7 · Boot 4는 **Jakarta EE 11**이 기준이에요.
 
 🗺 **지금 어디쯤?** `기초` › `01 Java·웹 기초` › **Jakarta EE** — 앞 장에서 jar가 빌드 도구로 들어오는 길을 봤어요. 이 장에서는 그 jar 중 `jakarta.*` 패키지가 **누구의 약속**인지 보고, 다음 장에서는 그 약속 위에서 코드를 줄여 주는 Lombok · MapStruct · Record를 봐요.
 
@@ -62,7 +62,7 @@ session.saveObject(menu);
 1. **제품을 바꾸면 코드를 다시 써야 해요** — ORM을 B 제품으로 바꾸는 순간, 저장 코드 전체가 바뀌어요. 웹 서버도 마찬가지예요. 서버마다 요청을 받는 API가 다르면 서버를 바꿀 때 컨트롤러를 다 고쳐야 해요.
 2. **배운 지식이 이전되지 않아요** — 회사마다 쓰는 제품이 다르면, 개발자는 이직할 때마다 새 API를 배워야 해요.
 
-**해결 아이디어**: 업계가 **공통 약속(명세)**을 정하고, 제품들은 그 약속을 **구현**해요. 내 코드는 약속(`jakarta.persistence.EntityManager`, `@Entity`)만 보고, 밑에서는 Hibernate든 다른 구현체든 돌아가요. 서블릿 명세 덕분에 같은 서블릿 코드가 Tomcat에서도 Jetty에서도 돌아가요.
+**해결 아이디어**: 업계가 **공통 약속(명세)을** 정하고, 제품들은 그 약속을 **구현**해요. 내 코드는 약속(`jakarta.persistence.EntityManager`, `@Entity`)만 보고, 밑에서는 Hibernate든 다른 구현체든 돌아가요. 서블릿 명세 덕분에 같은 서블릿 코드가 Tomcat에서도 Jetty에서도 돌아가요.
 
 ---
 
@@ -130,7 +130,7 @@ session.saveObject(menu);
 
 > "While some consider Java EE and its modern-day successor Jakarta EE to be in competition with Spring, they are in fact complementary. The Spring programming model does not embrace the Jakarta EE platform specification; rather, it integrates with carefully selected individual specifications…"
 
-즉 스프링은 **Jakarta EE 플랫폼 전체(애플리케이션 서버)**를 요구하지 않고, Servlet · JPA · Validation 같은 **개별 명세를 골라** 써요. 그리고 쓸 때 대개 **한 겹 감싸요**.
+즉 스프링은 **Jakarta EE 플랫폼 전체(애플리케이션 서버)를** 요구하지 않고, Servlet · JPA · Validation 같은 **개별 명세를 골라** 써요. 그리고 쓸 때 대개 **한 겹 감싸요**.
 
 | 표준 | 스프링이 감싸는 방식 | 효과 |
 |---|---|---|
@@ -417,7 +417,7 @@ public class MenuCacheWarmer {
 > ↳ **꼬리 질문**: `javax.sql.DataSource`도 바꿔야 하나요? → 아닙니다. Java SE에 속한 `javax` 패키지는 그대로입니다. 바뀐 건 Java EE 명세 패키지뿐입니다.
 
 > [!question]- Q. 스프링은 Jakarta EE와 경쟁 관계인가요?
-> 공식 레퍼런스는 둘을 **상호 보완적(complementary)**이라고 설명합니다. 스프링은 Jakarta EE 플랫폼 전체를 요구하지 않고 Servlet · JPA · Validation 같은 **개별 명세를 골라 통합**합니다. 그리고 `DispatcherServlet`, `JpaTransactionManager`, `LocalValidatorFactoryBean`처럼 표준을 한 겹 감싸 일관된 사용 방식을 제공합니다.
+> 공식 레퍼런스는 둘을 **상호 보완적(complementary)이라고** 설명합니다. 스프링은 Jakarta EE 플랫폼 전체를 요구하지 않고 Servlet · JPA · Validation 같은 **개별 명세를 골라 통합**합니다. 그리고 `DispatcherServlet`, `JpaTransactionManager`, `LocalValidatorFactoryBean`처럼 표준을 한 겹 감싸 일관된 사용 방식을 제공합니다.
 
 > [!question]- Q. Spring Framework 7 / Boot 4의 Jakarta EE 기준은 무엇인가요?
 > Jakarta EE 11입니다. Framework 7.0 릴리스 노트 기준으로 Servlet 6.1(Tomcat 11, Jetty 12.1), JPA 3.2(Hibernate ORM 7.1/7.2), Bean Validation 3.1(Hibernate Validator 9.0/9.1), WebSocket 2.2가 최소 버전이고, `javax.annotation` · `javax.inject` 애노테이션 지원은 끝났습니다.
