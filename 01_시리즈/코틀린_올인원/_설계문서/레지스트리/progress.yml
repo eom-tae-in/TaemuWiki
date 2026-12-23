@@ -2,9 +2,9 @@
 generated_on: '2026-12-23'
 total: 476
 byStatus:
-  planned: 252
+  planned: 249
   draft: 1
-  review: 223
+  review: 226
   verified: 0
   outdated: 0
 byPhase:
@@ -31,9 +31,9 @@ byPhase:
     outdated: 0
   '3':
     total: 97
-    planned: 20
+    planned: 17
     draft: 0
-    review: 77
+    review: 80
     verified: 0
     outdated: 0
   '4':
@@ -1186,6 +1186,21 @@ written:
     checked_on: '2026-12-24'
   - id: 34-99
     file: 34-99_코루틴_실전_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 39-01
+    file: 39-01_플랫폼별_컴파일_파이프라인
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 39-02
+    file: 39-02_언어_보장과_플랫폼_차이
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 39-03
+    file: 39-03_목표별_플랫폼_선택
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
