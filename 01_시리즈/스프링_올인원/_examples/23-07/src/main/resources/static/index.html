@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Spring Café</title>
+<h1>☕ Spring Café</h1>
+<p id="who"><a href="/login">로그인</a></p>
+<ul id="menus"></ul>
+<h2>내 주문</h2>
+<ul id="orders"></ul>
+
+<script type="module">
+let accessToken = null;                                       // 메모리에만 둬요. 새로고침하면 다시 받아요
+
+const cookie = name => document.cookie.split('; ').find(c => c.startsWith(name + '='))?.split('=')[1];
+
+async function renew() {                                      // 세션이 살아 있으면 새 출입증을 받아요
+    const response = await fetch('/auth/token', { method: 'POST', headers: { 'X-XSRF-TOKEN': cookie('XSRF-TOKEN') ?? '' } });
+    accessToken = response.ok ? (await response.json()).accessToken : null;
+    return response.ok;
+}
+
+async function api(path, options = {}, retry = true) {
+    const headers = { 'Content-Type': 'application/json', ...(accessToken && { Authorization: `Bearer ${accessToken}` }) };
+    const response = await fetch(path, { ...options, headers });
+    if (response.status === 401 && retry && await renew()) return api(path, options, false);
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.detail);
+    return body;
+}
+
+const item = (text, label, onclick) => {
+    const li = document.createElement('li');
+    li.append(text + ' ', Object.assign(document.createElement('button'), { textContent: label, onclick }));
+    return li;                                                // textContent와 append는 글자를 태그로 읽지 않아요
+};
+
+async function showOrders() {
+    const { orders } = await api('/api/orders');
+    document.querySelector('#orders').replaceChildren(...orders.map(o =>
+        item(`${o.id}번 ${o.lines.map(l => l.menuName).join(', ')} ${o.finalPrice}원 ${o.status}`, '취소',
+            () => api(`/api/orders/${o.id}/cancel`, { method: 'POST' }).then(showOrders, e => alert(e.message)))));
+}
+
+const menus = await api('/api/menus');
+document.querySelector('#menus').replaceChildren(...menus.map(m => item(`${m.name} ${m.price}원`, '주문',
+    () => api('/api/orders', { method: 'POST', body: JSON.stringify({ lines: [{ menuId: m.id, quantity: 1 }] }) })
+        .then(showOrders, e => alert(e.message)))));
+
+if (await renew()) {
+    const me = await api('/api/members/me');
+    document.querySelector('#who').textContent = `${me.name}님 (${me.grade})`;
+    await showOrders();
+}
+</script>
+</html>
