@@ -207,6 +207,21 @@ sources:
   kotlin-foundation:structure:       { url: "https://kotlinfoundation.org/structure/", kind: docs, checked: 2026-12-23 }
   kotlin-foundation:language-committee: { url: "https://kotlinfoundation.org/language-committee-guidelines/", kind: docs, checked: 2026-12-23 }
 
+  # 동시성 기초
+  kotlin-docs:async-programming:    { url: "https://kotlinlang.org/docs/async-programming.html", kind: docs, checked: 2026-12-23, note: "2.5 문서에서 내용이 새로 쓰임(알림 앱 예제)" }
+  kotlin-docs:shared-mutable-state: { url: "https://kotlinlang.org/docs/shared-mutable-state-and-concurrency.html", kind: docs, checked: 2026-12-23 }
+  kotlin-api:kotlin.concurrent.thread: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.concurrent/thread.html", kind: api, checked: 2026-12-23 }
+  java-api:Thread:                  { url: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html", kind: api, checked: 2026-12-23, note: "JDK 21" }
+  java-api:Thread.State:            { url: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.State.html", kind: api, checked: 2026-12-23, note: "JDK 21" }
+  java-api:ThreadPoolExecutor:      { url: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html", kind: api, checked: 2026-12-23, note: "JDK 21" }
+  java-api:Executors:               { url: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Executors.html", kind: api, checked: 2026-12-23, note: "JDK 21" }
+  java-api:CompletableFuture:       { url: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html", kind: api, checked: 2026-12-23, note: "JDK 21" }
+  java-docs:java-command:           { url: "https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html", kind: docs, checked: 2026-12-23, note: "-Xss 기본값" }
+  java-spec:runtime-data-areas:     { url: "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html", kind: spec, checked: 2026-12-23, note: "스레드별 스택, 공유 힙" }
+  java-spec:memory-model:           { url: "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html", kind: spec, checked: 2026-12-23, note: "17.3 sleep 예, 17.4 메모리 모델" }
+  openjdk:jep-444:                  { url: "https://openjdk.org/jeps/444", kind: docs, checked: 2026-12-23, note: "가상 스레드" }
+  mdn:execution-model:              { url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model", kind: docs, checked: 2026-12-23 }
+
   # --- 이 저장소의 검증 산출물 (근거로 인용 가능) ---
   repo:snapshot:                    { url: "examples/platform-jvm/bytecode-snapshots/", kind: repo, note: "javap 스냅숏. 키 뒤에 #파일명" }
   repo:test:                        { url: "examples/", kind: repo, note: "테스트 이름. 키 뒤에 #클래스.함수" }
