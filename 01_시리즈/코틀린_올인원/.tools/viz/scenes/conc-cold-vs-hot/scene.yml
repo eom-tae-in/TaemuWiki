@@ -1,0 +1,19 @@
+id: conc-cold-vs-hot
+code: V37
+title: 콜드와 핫
+kind: T
+learning_goal: >
+  같은 노래 세 곡을 노래 파일(콜드)과 라디오(핫)로 들을 때, 듣는 사람이 언제 오느냐에 따라 누가 무엇을 듣는지, 만드는 일이 몇 번 일어나는지
+  예측할 수 있어요.
+misconceptions:
+  - "흐름을 둘이 수집하면 한 번 만든 값을 나눠 받는다"
+  - "방송이 끝나면 듣던 collect도 끝난다"
+docs: ["30-01"]
+data: trace
+model: observed
+model_note: >
+  두 함수를 가상 시각 위에서 실제로 실행한 기록이에요. 시각, 순서, 줄 번호는 기록 그대로예요.
+layers: [language]
+sources: [kotlin-docs:flow, coroutines-api:SharedFlow, repo:test#HotTest]
+verified_with: { kotlin: "2.5.0", jdk: "21" }
+priority: P2

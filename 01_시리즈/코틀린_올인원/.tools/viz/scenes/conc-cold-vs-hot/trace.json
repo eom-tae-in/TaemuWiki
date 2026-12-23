@@ -1,0 +1,129 @@
+{
+  "scene": "conc-cold-vs-hot",
+  "source": "_examples/concurrency/src/commonMain/kotlin/conc/hot/ColdAndHot.kt",
+  "generator": "_examples/concurrency/src/jvmMain/kotlin/conc/trace/SceneTraces.kt",
+  "verified_with": {
+    "kotlin": "2.5.0",
+    "jvm": "21"
+  },
+  "runs": {
+    "file": [
+      {
+        "text": "파일: 봄",
+        "line": 21,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "민지: 봄",
+        "line": 45,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "파일: 여름",
+        "line": 21,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "민지: 여름",
+        "line": 45,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "파일: 봄",
+        "line": 21,
+        "thread": "main",
+        "time": 150
+      },
+      {
+        "text": "준호: 봄",
+        "line": 45,
+        "thread": "main",
+        "time": 150
+      },
+      {
+        "text": "파일: 가을",
+        "line": 21,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "민지: 가을",
+        "line": 45,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "파일: 여름",
+        "line": 21,
+        "thread": "main",
+        "time": 250
+      },
+      {
+        "text": "준호: 여름",
+        "line": 45,
+        "thread": "main",
+        "time": 250
+      },
+      {
+        "text": "파일: 가을",
+        "line": 21,
+        "thread": "main",
+        "time": 350
+      },
+      {
+        "text": "준호: 가을",
+        "line": 45,
+        "thread": "main",
+        "time": 350
+      }
+    ],
+    "radio": [
+      {
+        "text": "방송국: 봄",
+        "line": 35,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "방송국: 여름",
+        "line": 35,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "민지: 여름",
+        "line": 45,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "방송국: 가을",
+        "line": 35,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "민지: 가을",
+        "line": 45,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "준호: 가을",
+        "line": 45,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "방송이 끝났는데 민지는 듣는 중? true",
+        "line": 66,
+        "thread": "main",
+        "time": 300
+      }
+    ]
+  }
+}

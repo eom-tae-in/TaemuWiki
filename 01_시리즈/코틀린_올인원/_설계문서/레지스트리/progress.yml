@@ -1,0 +1,1086 @@
+# 자동 생성 — npm run plan:report. 손으로 고치지 마세요.
+generated_on: '2026-12-23'
+total: 476
+byStatus:
+  planned: 275
+  draft: 1
+  review: 200
+  verified: 0
+  outdated: 0
+byPhase:
+  '0':
+    total: 1
+    planned: 0
+    draft: 1
+    review: 0
+    verified: 0
+    outdated: 0
+  '1':
+    total: 4
+    planned: 0
+    draft: 0
+    review: 4
+    verified: 0
+    outdated: 0
+  '2':
+    total: 142
+    planned: 0
+    draft: 0
+    review: 142
+    verified: 0
+    outdated: 0
+  '3':
+    total: 97
+    planned: 43
+    draft: 0
+    review: 54
+    verified: 0
+    outdated: 0
+  '4':
+    total: 47
+    planned: 47
+    draft: 0
+    review: 0
+    verified: 0
+    outdated: 0
+  '5':
+    total: 59
+    planned: 59
+    draft: 0
+    review: 0
+    verified: 0
+    outdated: 0
+  '6':
+    total: 42
+    planned: 42
+    draft: 0
+    review: 0
+    verified: 0
+    outdated: 0
+  '7':
+    total: 44
+    planned: 44
+    draft: 0
+    review: 0
+    verified: 0
+    outdated: 0
+  '8':
+    total: 14
+    planned: 14
+    draft: 0
+    review: 0
+    verified: 0
+    outdated: 0
+  '9':
+    total: 26
+    planned: 26
+    draft: 0
+    review: 0
+    verified: 0
+    outdated: 0
+written:
+  - id: 00-01
+    file: 00-01_코틀린_올인원_시작하기
+    status: draft
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 00-04
+    file: 00-04_프로그래밍_입문_경로
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 01-01
+    file: 01-01_CPU·메모리·저장장치
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 01-02
+    file: 01-02_비트·바이트와_숫자_표현
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 01-03
+    file: 01-03_문자와_인코딩
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 01-04
+    file: 01-04_소스_코드에서_실행까지
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 02-01
+    file: 02-01_변수와_메모리
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 02-02
+    file: 02-02_값과_참조
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 02-03
+    file: 02-03_객체_수명과_가비지_컬렉션
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 03-01
+    file: 03-01_식과_문
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 03-02
+    file: 03-02_타입_기초
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 03-03
+    file: 03-03_함수와_스코프
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 03-04
+    file: 03-04_자료구조와_시간_복잡도
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 03-05
+    file: 03-05_프로그래밍_패러다임_개요
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 03-06
+    file: 03-06_상태_머신_기초
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 03-07
+    file: 03-07_오류의_종류와_방어적_프로그래밍
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 04-01
+    file: 04-01_프로세스와_스레드
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 04-02
+    file: 04-02_동시성과_병렬성
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 04-03
+    file: 04-03_블로킹·논블로킹과_동기·비동기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 04-04
+    file: 04-04_콜백·퓨처·이벤트_루프
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 04-05
+    file: 04-05_공유_상태와_경쟁_조건
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 04-06
+    file: 04-06_스레드_풀과_스케줄링
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 04-07
+    file: 04-07_선점형과_협력형_멀티태스킹
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 05-01
+    file: 05-01_터미널·경로·환경_변수
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 05-02
+    file: 05-02_Git_기초
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 05-03
+    file: 05-03_빌드와_의존성_기초
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 05-04
+    file: 05-04_오류_메시지와_API_문서_읽기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 07-01
+    file: 07-01_한눈에_보는_코틀린
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 07-02
+    file: 07-02_코틀린의_역사
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 07-03
+    file: 07-03_코틀린의_설계_철학
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 07-04
+    file: 07-04_코틀린이_진화하는_방식
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 07-05
+    file: 07-05_안정성_단계와_opt-in
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 07-06
+    file: 07-06_코틀린_플랫폼_개요
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 08-01
+    file: 08-01_Kotlin_Playground로_시작하기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 08-02
+    file: 08-02_JDK와_IDE_준비
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 08-03
+    file: 08-03_첫_Gradle_프로젝트
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 08-04
+    file: 08-04_명령줄_컴파일과_실행
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 08-05
+    file: 08-05_스크립트와_REPL
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 08-06
+    file: 08-06_예제_저장소와_실습_활용법
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 08-07
+    file: 08-07_공식_문서_찾아_읽기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 09-01
+    file: 09-01_프로그램의_기본_구조
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 09-02
+    file: 09-02_val과_var
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 09-03
+    file: 09-03_기본_타입
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 09-04
+    file: 09-04_문자열_기초
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 09-05
+    file: 09-05_기본_연산자
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 09-06
+    file: 09-06_if와_when
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 09-07
+    file: 09-07_반복문과_범위
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 09-08
+    file: 09-08_return·break·continue와_레이블
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 09-99
+    file: 09-99_기본_문법과_제어_흐름_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 10-01
+    file: 10-01_타입이_하는_일
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 10-02
+    file: 10-02_타입_계층(Any,_Unit,_Nothing)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 10-03
+    file: 10-03_타입_추론
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 10-04
+    file: 10-04_타입_검사와_캐스트
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 10-05
+    file: 10-05_숫자_타입_자세히_보기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 10-06
+    file: 10-06_동등성과_equals·hashCode
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 10-07
+    file: 10-07_타입_별칭(typealias)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 10-99
+    file: 10-99_타입_시스템_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 11-01
+    file: 11-01_null이_문제인_이유
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 11-02
+    file: 11-02_nullable_타입
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 11-03
+    file: 11-03_안전한_호출과_엘비스_연산자
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 11-04
+    file: 11-04_스마트_캐스트
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 11-05
+    file: 11-05_lateinit과_지연_초기화
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 11-06
+    file: 11-06_제네릭과_nullability
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 11-07
+    file: 11-07_플랫폼_타입_미리보기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 11-08
+    file: 11-08_null_설계_판단_기준
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 11-99
+    file: 11-99_null_안전성_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 12-01
+    file: 12-01_함수_선언_기초
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 12-02
+    file: 12-02_기본_인자와_이름_있는_인자
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 12-03
+    file: 12-03_지역_함수·infix·tailrec
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 12-04
+    file: 12-04_함수_타입
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 12-05
+    file: 12-05_람다_표현식
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 12-06
+    file: 12-06_클로저
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 12-07
+    file: 12-07_함수_참조
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 12-08
+    file: 12-08_고차_함수
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 12-09
+    file: 12-09_fun_interface와_SAM_변환
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 12-10
+    file: 12-10_람다와_클로저의_JVM_컴파일(심화)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 12-99
+    file: 12-99_함수와_람다_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 13-01
+    file: 13-01_클래스와_생성자
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 13-02
+    file: 13-02_객체_초기화_순서
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 13-03
+    file: 13-03_가시성_변경자와_모듈
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 13-04
+    file: 13-04_상속과_오버라이드
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 13-05
+    file: 13-05_인터페이스와_기본_구현
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 13-06
+    file: 13-06_data_class
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 13-07
+    file: 13-07_enum_class
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 13-08
+    file: 13-08_sealed_클래스와_닫힌_계층
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 13-09
+    file: 13-09_object와_companion_object
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 13-10
+    file: 13-10_중첩_클래스와_inner_클래스
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 13-11
+    file: 13-11_value_class
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 13-99
+    file: 13-99_클래스와_객체_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 14-01
+    file: 14-01_프로퍼티와_접근자
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 14-02
+    file: 14-02_const와_최상위_프로퍼티
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 14-03
+    file: 14-03_명시적_backing_field
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 14-04
+    file: 14-04_연산자_오버로딩_규약
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 14-05
+    file: 14-05_구조_분해_선언
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 14-06
+    file: 14-06_클래스_위임
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 14-07
+    file: 14-07_위임_프로퍼티
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 14-08
+    file: 14-08_lazy와_표준_위임
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 14-09
+    file: 14-09_provideDelegate로_위임_생성_제어
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 14-99
+    file: 14-99_프로퍼티·규약·위임_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 15-01
+    file: 15-01_제네릭이_필요한_이유
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 15-02
+    file: 15-02_제네릭_클래스와_함수
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 15-03
+    file: 15-03_변성(out과_in)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 15-04
+    file: 15-04_사용_지점_변성과_스타_프로젝션
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 15-05
+    file: 15-05_타입_소거
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 15-06
+    file: 15-06_reified_타입_매개변수
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 15-07
+    file: 15-07_제네릭_API_설계
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 15-99
+    file: 15-99_제네릭_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 16-01
+    file: 16-01_확장_함수
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 16-02
+    file: 16-02_확장_프로퍼티
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 16-03
+    file: 16-03_수신_객체와_this_해석
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 16-04
+    file: 16-04_nullable_수신_객체와_제네릭_확장
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 16-05
+    file: 16-05_수신_객체_지정_람다
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 16-06
+    file: 16-06_스코프_함수
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 16-07
+    file: 16-07_컨텍스트_매개변수
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 16-08
+    file: 16-08_context_receivers_폐기와_이행
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 16-09
+    file: 16-09_확장_함수_API_설계
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 16-99
+    file: 16-99_확장과_수신_객체_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 17-01
+    file: 17-01_람다의_런타임_비용
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 17-02
+    file: 17-02_inline_함수
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 17-03
+    file: 17-03_비지역_반환
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 17-04
+    file: 17-04_noinline과_crossinline
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 17-05
+    file: 17-05_inline_프로퍼티와_@PublishedApi
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 17-06
+    file: 17-06_inline_사용_판단_기준
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 17-99
+    file: 17-99_inline_함수_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 18-01
+    file: 18-01_컬렉션_계층과_읽기_전용
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 18-02
+    file: 18-02_컬렉션_만들기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 18-03
+    file: 18-03_Iterator와_for_루프의_동작
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 18-04
+    file: 18-04_컬렉션_변환_연산
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 18-05
+    file: 18-05_컬렉션_필터링
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 18-06
+    file: 18-06_그룹화와_집계
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 18-07
+    file: 18-07_정렬과_원소_조회
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 18-08
+    file: 18-08_맵과_집합
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 18-09
+    file: 18-09_시퀀스와_지연_평가
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 18-10
+    file: 18-10_시퀀스와_컬렉션_선택_기준
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 18-11
+    file: 18-11_배열과_원시_타입_배열
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 18-12
+    file: 18-12_문자열_처리와_정규식
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 18-99
+    file: 18-99_컬렉션과_데이터_처리_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 19-01
+    file: 19-01_예외_처리_기초
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 19-02
+    file: 19-02_검사_예외가_없는_이유
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 19-03
+    file: 19-03_Nothing과_사전_조건_검사
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 19-04
+    file: 19-04_자원_관리와_use
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 19-05
+    file: 19-05_Result와_runCatching
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 19-06
+    file: 19-06_오류_모델링_선택_기준
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 19-07
+    file: 19-07_예외_처리_안티패턴
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 19-99
+    file: 19-99_예외와_오류_모델링_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 20-01
+    file: 20-01_코틀린의_객체지향
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 20-02
+    file: 20-02_코틀린의_함수형_프로그래밍
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 20-03
+    file: 20-03_대수적_데이터_타입
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 20-04
+    file: 20-04_불변성_전략
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 20-05
+    file: 20-05_패러다임_선택과_혼용
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 20-99
+    file: 20-99_객체지향과_함수형_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 24-01
+    file: 24-01_비동기_프로그래밍의_어려움
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 24-02
+    file: 24-02_코루틴의_멘탈_모델
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 24-03
+    file: 24-03_코루틴의_언어_지원과_라이브러리
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 24-04
+    file: 24-04_코루틴과_다른_비동기_방식_비교
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 25-01
+    file: 25-01_중단_함수(suspend)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 25-02
+    file: 25-02_코루틴_빌더
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 25-03
+    file: 25-03_CoroutineScope와_수명
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 25-04
+    file: 25-04_구조화된_동시성
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 25-05
+    file: 25-05_중단_함수_조합
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 25-99
+    file: 25-99_코루틴_기초_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 26-01
+    file: 26-01_코루틴_컨텍스트
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 26-02
+    file: 26-02_디스패처와_withContext
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 26-03
+    file: 26-03_Job_수명_주기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 26-04
+    file: 26-04_Job_계층과_취소_전파
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 26-05
+    file: 26-05_CoroutineName과_디버그_모드
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 26-06
+    file: 26-06_스레드_로컬과_MDC_전달
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 26-99
+    file: 26-99_컨텍스트·디스패처·Job_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 27-01
+    file: 27-01_협력적_취소
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 27-02
+    file: 27-02_CancellationException_다루기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 27-03
+    file: 27-03_타임아웃과_자원_정리
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 27-04
+    file: 27-04_코루틴_예외_전파
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 27-05
+    file: 27-05_SupervisorJob과_supervisorScope
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 27-06
+    file: 27-06_CoroutineExceptionHandler_동작_조건
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 27-07
+    file: 27-07_코루틴_취소의_함정
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 27-99
+    file: 27-99_취소와_예외_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 28-01
+    file: 28-01_연속_전달_스타일(CPS)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 28-02
+    file: 28-02_중단_함수의_상태_머신
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 28-03
+    file: 28-03_중단과_재개의_동작_원리
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 28-04
+    file: 28-04_kotlin.coroutines_저수준_API
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 28-05
+    file: 28-05_콜백을_중단_함수로_감싸기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 28-06
+    file: 28-06_디스패처_내부_동작
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 28-07
+    file: 28-07_코루틴으로_본_sequence_빌더
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 28-99
+    file: 28-99_코루틴_내부_동작_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 29-01
+    file: 29-01_Flow가_필요한_이유
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 29-02
+    file: 29-02_Flow_기초
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 29-03
+    file: 29-03_Flow_연산자
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 29-04
+    file: 29-04_Flow_컨텍스트와_flowOn
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 29-05
+    file: 29-05_Flow_버퍼링과_배압
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 29-06
+    file: 29-06_Flow_예외_처리와_완료
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 29-07
+    file: 29-07_Flow_취소
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 29-08
+    file: 29-08_callbackFlow와_channelFlow
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 29-99
+    file: 29-99_Flow_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 30-01
+    file: 30-01_콜드_스트림과_핫_스트림
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 30-02
+    file: 30-02_StateFlow
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 30-03
+    file: 30-03_SharedFlow
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 30-04
+    file: 30-04_stateIn과_shareIn
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 30-05
+    file: 30-05_상태와_일회성_이벤트_설계
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 30-99
+    file: 30-99_핫_스트림_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 49-01
+    file: 49-01_테스트_기초
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'
+  - id: 49-02
+    file: 49-02_kotlin.test와_어설션
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-23'

@@ -56,6 +56,9 @@ export function findWikilinks(text) {
   return out;
 }
 
+/** 노트에 끼워 넣은 그림 파일인가 (![[NN-MM_이름.svg]]) */
+export const isFigure = (link) => link.embed && /\.(svg|png|webp)$/i.test(link.target);
+
 /** front matter 값에 쓰인 "[[파일명]]" 하나를 파일명으로 */
 export function unwrapWikilink(value) {
   const m = String(value).match(/^\[\[([^\]|#]+)(?:[|#][^\]]*)?\]\]$/);
@@ -113,12 +116,13 @@ const labelHtml = (nodes) => nodes
 
 /**
  * remark 플러그인: 텍스트 속 [[위키 링크]]를 링크로 바꾼다.
- * resolve(target) → { href } | { missing: true, label? } | { external: true, label? }
+ * resolve(target, link) → { href } | { html } | { missing: true, label? } | { external: true, label? }
  */
 export function remarkWikilinks({ resolve }) {
   const render = ({ link, label }) => {
     const shown = label ?? [text(link.target.replace(/^\d\d-\d\d[a-z]?_/, '').replace(/_/g, ' '))];
     const r = resolve(link.target, link);
+    if (r?.html) return { type: 'html', value: r.html };
     if (r?.href) {
       return { type: 'link', url: r.href + (link.anchor.startsWith('#') ? '#' + slugAnchor(link.anchor.slice(1)) : ''), children: shown };
     }

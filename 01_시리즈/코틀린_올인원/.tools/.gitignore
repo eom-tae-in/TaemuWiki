@@ -6,3 +6,4 @@ viz/scenes/*/fallback/
 site/dist/
 site/.astro/
 site/public/viz/
+site/public/figures/

@@ -1,0 +1,21 @@
+id: conc-state-shared-flow
+code: V25
+title: StateFlow와 SharedFlow
+kind: M
+learning_goal: >
+  전광판(StateFlow)과 대화방(SharedFlow)에 늦게 온 사람이 무엇을 받는지, 같은 값을 두 번 넣으면 몇 번 전해지는지, 느린 사람이 무엇을 건너뛰는지
+  시각과 함께 예측할 수 있어요.
+misconceptions:
+  - "StateFlow에 값을 넣으면 넣은 만큼 전해진다"
+  - "늦게 온 구독자는 어느 쪽이든 아무것도 못 받는다"
+  - "replay는 모두에게 다시 보내는 것이다"
+docs: ["30-02", "30-03"]
+data: trace
+model: observed
+model_note: >
+  네 상황을 가상 시각 위에서 실제로 실행한 기록이에요. 시각, 순서, 줄 번호는 기록 그대로이고, "들고 있는 값" 줄은 코드에서 정한 값(지금 값과
+  replay)으로 그렸어요.
+layers: [language]
+sources: [coroutines-api:StateFlow, coroutines-api:SharedFlow, coroutines-api:MutableSharedFlow-function, repo:test#HotTest]
+verified_with: { kotlin: "2.5.0", jdk: "21" }
+priority: P1

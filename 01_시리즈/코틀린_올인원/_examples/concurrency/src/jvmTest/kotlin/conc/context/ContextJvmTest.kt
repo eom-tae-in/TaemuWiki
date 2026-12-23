@@ -21,10 +21,16 @@ class ContextJvmTest {
     @Test
     fun parallelismLimits() = runBlocking {
         val cores = maxOf(2, Runtime.getRuntime().availableProcessors())
-        assertEquals(cores, mostAtOnce(Dispatchers.Default))
-        assertEquals(maxOf(64, cores), mostAtOnce(Dispatchers.IO))
-        assertEquals(2, mostAtOnce(Dispatchers.Default.limitedParallelism(2), tasks = 20))
-        assertEquals(100, mostAtOnce(Dispatchers.IO.limitedParallelism(100)))
+        assertLimit(cores) { mostAtOnce(Dispatchers.Default) }
+        assertLimit(maxOf(64, cores)) { mostAtOnce(Dispatchers.IO) }
+        assertLimit(2) { mostAtOnce(Dispatchers.Default.limitedParallelism(2), tasks = 20) }
+        assertLimit(100) { mostAtOnce(Dispatchers.IO.limitedParallelism(100)) }
+    }
+
+    /** 컴퓨터가 바쁘면 스레드가 늦게 떠서 한 번에는 한도까지 못 찰 수 있다. 한도를 넘는 일은 한 번도 없어야 한다 */
+    private suspend fun assertLimit(limit: Int, measure: suspend () -> Int) {
+        val measured = List(5) { measure() }
+        assertEquals(limit, measured.max(), "잰 값: $measured")
     }
 
     @Test
