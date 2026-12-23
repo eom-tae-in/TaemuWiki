@@ -168,7 +168,7 @@ expected exactly (in order): [PAID, PAID, PAID] but was: [PAID, CANCELLED, PAID]
 - **단언 없는 `assertThat`.** `assertThat(x)`는 단언 객체를 **만들기만** 해요. 그 뒤에 `.isEqualTo(…)` 같은 메서드를 부르지 않으면 아무것도 검사하지 않고 테스트는 초록불이에요. 리팩터링하다 줄을 지우거나 자동 완성을 덜 써서 흔히 생겨요. 진짜 AssertJ로 해도 똑같이 통과했어요(실측). 대신 AssertJ는 `Assertions` 클래스에 `@CheckReturnValue`를 달아 두어서(3.27.7의 클래스 파일에서 확인), SpotBugs·Error Prone(21-10)이 "반환값을 버렸다"고 경고해 줘요. 정적 분석을 켜 두는 이유예요.
 - **늦게 붙인 `as()`.** 단언은 호출되는 **순간** 판정하고 실패하면 바로 예외를 던져요. 그 뒤에 붙은 `as("주문 상태")`는 실행될 기회조차 없어요(성공했다면 이미 판정이 끝난 뒤라 쓸모가 없고요). `as()`는 반드시 단언 **앞**에 써요.
 - **소프트 단언**은 실패해도 멈추지 않고 모았다가 마지막에 한꺼번에 보고해요. 한 객체의 여러 필드, 응답 하나의 여러 속성을 볼 때 "고치고 돌리고 다음 실패 보고"를 반복하지 않게 해 줘요. JUnit의 `assertAll`(21-04)과 같은 목적이에요. 주의할 점이 하나 있어요. `new SoftAssertions()`를 직접 만들어 쓰면 마지막에 **`assertAll()`을 꼭 불러야** 해요. 빠뜨리면 실패를 모아만 두고 테스트는 통과해요(실측). `assertSoftly(softly -> …)`는 끝에서 알아서 불러 주니 이쪽을 쓰세요. 단, 앞의 단언이 실패하면 뒤가 의미 없는 경우(`isNotNull` 다음 필드 접근)엔 쓰지 마세요.
-- **`extracting`**은 목록에서 비교할 필드만 뽑아요. 객체 전체를 비교하면 실패 메시지에 모든 필드가 쏟아져 나와 무엇이 다른지 찾기 어려워요. 상태만 보면 `CANCELLED` 하나가 바로 보여요.
+- **`extracting`은** 목록에서 비교할 필드만 뽑아요. 객체 전체를 비교하면 실패 메시지에 모든 필드가 쏟아져 나와 무엇이 다른지 찾기 어려워요. 상태만 보면 `CANCELLED` 하나가 바로 보여요.
 
 **핵심 정리** — `assertThat`만 쓰고 단언을 안 부르면 조용히 통과(실측) → 정적 분석으로 막기. `as()`는 단언 앞에(실측). 여러 필드는 소프트 단언(실측 2개 동시 보고), 목록은 `extracting`(실측).
 
@@ -192,7 +192,7 @@ assertThat(id, anyOf(nullValue(), containsString("-1")));
 **핵심 정리** — Hamcrest는 매처를 조합하는 방식(실측), AssertJ는 타입별 메서드를 이어 쓰는 방식. 새 프로젝트는 자동 완성이 되는 AssertJ가 일반적이고, 매처를 받는 API(Mockito 등)엔 Hamcrest가 남아 있어요.
 
 > [!example]- 🔮 예측해 보기: 주문 금액을 확인하는 테스트 `assertThat(order.amount(), is(9000))`이 실패하는데, 메시지가 `Expected: is <9000> but: was <9000L>`이에요. 9000과 9000이 다르다니, 무슨 일일까요? (클릭해서 정답 확인)
-> **정답**: `order.amount()`는 `long`이라 박싱하면 `Long`, `9000`은 `int`라 박싱하면 `Integer`예요. `is(9000)`은 `equals`로 비교하는데 `Long.equals(Integer)`는 **타입이 달라 항상 `false`**예요(07-11). 메시지의 `9000L`의 `L`이 그 힌트예요(퀴즈 2의 6번과 같은 상황). ① `is(9000L)`로 기대값을 `long`으로 쓰거나, ② AssertJ라면 `assertThat(order.amount()).isEqualTo(9000)`처럼 써도 `LongAssert`가 `long`끼리 비교해 줘서 통과해요(실측, AssertJ 3.27.7).
+> **정답**: `order.amount()`는 `long`이라 박싱하면 `Long`, `9000`은 `int`라 박싱하면 `Integer`예요. `is(9000)`은 `equals`로 비교하는데 `Long.equals(Integer)`는 **타입이 달라 항상 `false`예요**(07-11). 메시지의 `9000L`의 `L`이 그 힌트예요(퀴즈 2의 6번과 같은 상황). ① `is(9000L)`로 기대값을 `long`으로 쓰거나, ② AssertJ라면 `assertThat(order.amount()).isEqualTo(9000)`처럼 써도 `LongAssert`가 `long`끼리 비교해 줘서 통과해요(실측, AssertJ 3.27.7).
 > **흔한 오해**: "숫자는 숫자끼리 같으면 같다" — 박싱된 래퍼의 `equals`는 **타입까지** 같아야 해요. `Integer.valueOf(1).equals(Long.valueOf(1))`은 `false`예요.
 > **더 생각해 보기**: 컴파일러가 이걸 왜 못 막았을까요? Hamcrest의 `assertThat(T actual, Matcher<? super T>)`에서 `T`가 `Object`로 추론되면 `Matcher<Integer>`도 들어갈 수 있어요(09장 타입 추론). 타입이 넓어지는 곳에서 이런 실수가 숨어요.
 
