@@ -291,6 +291,6 @@ private final transient long intCompact;        // 정수 부분이 long에 들�
 
 ### 🔗 근거
 
-- 실행 확인(JDK 25.0.4): `Basics.java`(①~⑥), `Rounding.java`(8모드 × 10값), `Divide.java`(①~⑤), `BigInts.java`(①~⑥), `MoneyCost.java`(double 오차 999999.9998389754, long 0~13ms, BigDecimal 128~196ms), `javap -p java.math.BigDecimal`(필드 5개), 예측·퀴즈 코드
+- 실행 확인(JDK 25.0.4): `Basics.java`(①\~⑥), `Rounding.java`(8모드 × 10값), `Divide.java`(①\~⑤), `BigInts.java`(①\~⑥), `MoneyCost.java`(double 오차 999999.9998389754, long 0\~13ms, BigDecimal 128\~196ms), `javap -p java.math.BigDecimal`(필드 5개), 예측·퀴즈 코드
 - `java.math.BigDecimal` Javadoc(클래스 설명의 scale·equals 주의, `BigDecimal(double)`의 "unpredictable" 경고, 연산별 선호 scale 표), `RoundingMode` Javadoc(모드별 예시 표), `BigInteger` Javadoc(`isProbablePrime`, `parallelMultiply` `@since 19`)
 - JSR 13 (Decimal Arithmetic Enhancement) · IEEE 754-2008 십진 반올림

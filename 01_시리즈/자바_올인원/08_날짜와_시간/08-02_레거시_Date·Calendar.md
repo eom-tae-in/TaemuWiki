@@ -300,6 +300,6 @@ private StringBuf format(Date date, StringBuf toAppendTo, FieldDelegate delegate
 
 ### 🔗 근거
 
-- 실행 확인(JDK 25.0.4.1): `DateProblems.java`(①~⑥, 3926년, 기본 시간대별 `toString`, 가변 필드, lenient 3월 2일과 `MONTH: 1 -> 2`, `BuddhistCalendar` 2569, 1582-10-10 → 10-20), `SdfRace.java`(8스레드 × 2만 번, 틀린 결과 31,208~36,215·예외 184~2,349, `DateTimeFormatter` 0건, 3회), `Bridge.java`(①~⑤), 예측·퀴즈 코드
+- 실행 확인(JDK 25.0.4.1): `DateProblems.java`(①\~⑥, 3926년, 기본 시간대별 `toString`, 가변 필드, lenient 3월 2일과 `MONTH: 1 -> 2`, `BuddhistCalendar` 2569, 1582-10-10 → 10-20), `SdfRace.java`(8스레드 × 2만 번, 틀린 결과 31,208\~36,215·예외 184\~2,349, `DateTimeFormatter` 0건, 3회), `Bridge.java`(①\~⑤), 예측·퀴즈 코드
 - JDK 25 소스: `java.text.DateFormat`(`protected Calendar calendar`, `protected NumberFormat numberFormat`, "Date formats are not synchronized"), `java.text.SimpleDateFormat#format`(`calendar.setTime`), `java.util.Date`(`fastTime`, `cdate`)
 - `java.sql.Timestamp` Javadoc(`equals`가 `Date.equals`와 대칭이 아님), `java.util.GregorianCalendar` Javadoc(율리우스력–그레고리력 전환 1582-10-15), JSR 310 · JDBC 4.2

@@ -94,7 +94,7 @@ build.directory=eff/order/target · outputDirectory=eff/order/target/classes · 
 → 23단계 중 플러그인이 붙은 단계 8개. 나머지는 이름만 있는 빈 자리
 ```
 
-- **단계를 부르면 그 앞 단계가 모두 실행돼요.** `mvn package`는 1~17번, `mvn install`은 1~22번이에요. "테스트 건너뛰고 패키징"이 따로 옵션(`-DskipTests`)인 이유예요.
+- **단계를 부르면 그 앞 단계가 모두 실행돼요.** `mvn package`는 1\~17번, `mvn install`은 1\~22번이에요. "테스트 건너뛰고 패키징"이 따로 옵션(`-DskipTests`)인 이유예요.
 - **단계는 빈 자리고, 플러그인의 골(goal)이 붙어야 일을 해요.** 붙어 있는 건 패키징 종류(`jar`·`war`·`pom`)마다 정해져 있고, POM의 `<build><plugins>`로 더 붙일 수 있어요. 예를 들어 코드 생성기를 `generate-sources`에, 통합 테스트(Failsafe)를 `integration-test`·`verify`에 붙여요.
 - 생명주기는 셋이에요. **default**(위 23단계), **clean**(`pre-clean`·`clean`·`post-clean`), **site**(문서 사이트). `mvn clean install`은 clean 생명주기의 `clean`까지 + default의 `install`까지예요.
 - 단계 대신 **골을 직접** 부를 수도 있어요. `mvn dependency:tree`, `mvn help:effective-pom`은 생명주기와 상관없이 그 플러그인의 그 골만 실행해요.

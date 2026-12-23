@@ -337,6 +337,6 @@ int compareTo0(LocalDate otherDate) {
 
 ### 🔗 근거
 
-- 실행 확인(JDK 25.0.4.1): `Basics.java`(①~③), `Calc.java`(①~⑥: 말일 보정, 결합법칙, 결제일 두 방식, `with`·조정기, 자정 넘김), `Compare.java`(①~⑤: `compareTo` −2, 평일 22일, 반열린 구간, 야간 구간), `NoZone.java`(고정 `Clock`으로 세 시간대 비교), 예측·퀴즈 코드
+- 실행 확인(JDK 25.0.4.1): `Basics.java`(①\~③), `Calc.java`(①\~⑥: 말일 보정, 결합법칙, 결제일 두 방식, `with`·조정기, 자정 넘김), `Compare.java`(①\~⑤: `compareTo` −2, 평일 22일, 반열린 구간, 야간 구간), `NoZone.java`(고정 `Clock`으로 세 시간대 비교), 예측·퀴즈 코드
 - JDK 25 소스: `java.time.LocalDate#plusMonths`·`resolvePreviousValid`·`plusDays`·`compareTo0`·`DAYS_PER_CYCLE`
 - `java.time.LocalDate`·`LocalTime`·`LocalDateTime`·`YearMonth`·`MonthDay`·`java.time.temporal.TemporalAdjusters`·`IsoFields` Javadoc

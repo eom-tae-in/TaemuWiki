@@ -15,7 +15,7 @@ tags: [java/ecosystem, java/performance, java/concurrency, level/3, interview]
 
 > [!abstract] 🧭 이 노트의 자리
 > **앞에서**(26-03) Spring이 실행 중에 리플렉션과 프록시로 일한다는 걸 봤어요. 이 노트는 그 Spring Boot가 **최신 JVM 기능**을 어떻게 쓰는지예요. 요청 처리 쪽은 **가상 스레드**(JDK 21)로 스레드 수의 벽을 넘고, 시작 쪽은 **AOT 캐시**(JDK 24·25), **네이티브 이미지**(GraalVM), **CRaC**(체크포인트·복원)로 콜드 스타트를 줄여요. 각각 무엇을 얻고 무엇을 내주는지 비교해요.
-> **이 노트**에서는 톰캣 기본 풀 크기(200)와 가상 스레드에 같은 블로킹 요청 1000개를 맡겼어요. 풀 200은 **281~324ms**에 OS 스레드 **206개**, 가상 스레드는 **76~83ms**에 OS 스레드 **10개**였어요. 그런데 커넥션 풀이 20개뿐이면 둘 다 **약 1초**로 같았어요. `synchronized` 안에서 기다리는 가상 스레드 100개는 JDK 21에서 **2.5초**(캐리어 2개에 고정), JDK 25에서 **64~67ms**였어요. 26-03의 미니 컨테이너(빈 1000개)를 jar로 묶어 AOT 캐시로 시작하니 컨테이너 시간이 **558~672ms → 364~404ms**로 줄었고, 클래스 경로가 **폴더**면 캐시를 아예 만들 수 없었어요(`Cannot have non-empty directory in paths`). 진짜 Spring Boot 4.2.1 앱은 첫 응답까지 그냥 **2.5~3.2초**, AOT 캐시와 Spring AOT를 함께 쓰면 **0.5~0.6초**, 네이티브 이미지와 예열 뒤 CRaC 복원은 **0.06~0.13초**였어요(⑤).
+> **이 노트**에서는 톰캣 기본 풀 크기(200)와 가상 스레드에 같은 블로킹 요청 1000개를 맡겼어요. 풀 200은 **281\~324ms**에 OS 스레드 **206개**, 가상 스레드는 **76\~83ms**에 OS 스레드 **10개**였어요. 그런데 커넥션 풀이 20개뿐이면 둘 다 **약 1초**로 같았어요. `synchronized` 안에서 기다리는 가상 스레드 100개는 JDK 21에서 **2.5초**(캐리어 2개에 고정), JDK 25에서 **64\~67ms**였어요. 26-03의 미니 컨테이너(빈 1000개)를 jar로 묶어 AOT 캐시로 시작하니 컨테이너 시간이 **558\~672ms → 364\~404ms**로 줄었고, 클래스 경로가 **폴더**면 캐시를 아예 만들 수 없었어요(`Cannot have non-empty directory in paths`). 진짜 Spring Boot 4.2.1 앱은 첫 응답까지 그냥 **2.5\~3.2초**, AOT 캐시와 Spring AOT를 함께 쓰면 **0.5\~0.6초**, 네이티브 이미지와 예열 뒤 CRaC 복원은 **0.06\~0.13초**였어요(⑤).
 > **다음**은 가상 스레드와 경쟁해 온 다른 길, 리액티브 프로그래밍이에요: [[26-05_리액티브(Reactor·WebFlux)_vs_가상_스레드|26-05 리액티브(Reactor·WebFlux) vs 가상 스레드]]
 >
 > **본편** 약 35분 · **🔎 더 깊이**는 두 번째 읽을 때 · 난이도 🌳 Lv3
@@ -50,13 +50,13 @@ spring.threads.virtual.enabled=true
 spring.main.keep-alive=true          # 가상 스레드는 데몬이라, 남은 스레드가 모두 가상이면 JVM이 끝나 버릴 수 있어요
 ```
 
-- **왜 빨라지나.** 요청 하나가 50ms 동안 **기다리기만** 해요(DB·외부 API 응답). 풀 200은 한 번에 200개만 기다릴 수 있어 1000개를 다섯 번에 나눠 처리했고(281~324ms), 가상 스레드는 1000개가 **동시에 기다리고** 끝났어요(76~83ms). 가상 스레드가 `sleep`·소켓 읽기·락 대기에서 막히면 JVM이 그 스택을 힙에 떼어 두고 캐리어(플랫폼) 스레드를 다른 가상 스레드에 내줘요(14-15·14-16). 그래서 OS 스레드는 10개(캐리어 2개 + JVM 기본 스레드)로 그대로였어요.
+- **왜 빨라지나.** 요청 하나가 50ms 동안 **기다리기만** 해요(DB·외부 API 응답). 풀 200은 한 번에 200개만 기다릴 수 있어 1000개를 다섯 번에 나눠 처리했고(281\~324ms), 가상 스레드는 1000개가 **동시에 기다리고** 끝났어요(76\~83ms). 가상 스레드가 `sleep`·소켓 읽기·락 대기에서 막히면 JVM이 그 스택을 힙에 떼어 두고 캐리어(플랫폼) 스레드를 다른 가상 스레드에 내줘요(14-15·14-16). 그래서 OS 스레드는 10개(캐리어 2개 + JVM 기본 스레드)로 그대로였어요.
 - **플랫폼 스레드를 1000개 만들면?** 시간은 201~267ms로 풀 200보다 나았지만, OS 스레드가 **1010개**였어요. 스레드마다 스택 메모리(기본 최대 1MB 예약)와 OS 스케줄링 비용이 붙어서, 동시 요청이 수만 개로 늘면 이 방식은 메모리와 문맥 전환에서 먼저 무너져요.
 - **병목이 아래에 있으면 같아요.** 커넥션 풀을 `Semaphore(20)`으로 흉내 내자, 풀 200도 가상 스레드도 400개 × 50ms ÷ 20 = **약 1초**였어요(1007~1053ms). 가상 스레드는 "기다리는 스레드가 비싸다"는 문제만 풀어요. DB 커넥션 수, 외부 API의 처리 한도, CPU는 그대로예요. 오히려 동시 요청이 쉽게 늘어나니, 커넥션 풀 대기 시간 초과나 외부 API 과부하가 **더 빨리** 드러날 수 있어요. 동시 처리 수를 제한하려면 풀 크기 대신 `Semaphore` 같은 명시적인 제한을 둬요.
 - **Spring Boot에서 켜면.** `spring.threads.virtual.enabled=true`(Java 21 이상, 문서는 Java 24 이상을 강하게 권해요)로 켜면 내장 서버의 요청 처리와 Spring의 작업 실행기 등이 가상 스레드를 써요. 문서는 이때 **스레드 풀 설정 속성이 더 이상 효과가 없다**(가상 스레드는 JVM 공용 캐리어 풀에서 돌기 때문)고, 가상 스레드는 데몬이라 `@Scheduled`만 남은 앱은 JVM이 끝날 수 있으니 `spring.main.keep-alive=true`를 권해요.
 - **잘 맞는 곳과 아닌 곳.** 기다림이 대부분인 I/O 중심 서비스(외부 API 호출, DB 조회 위주)에 잘 맞아요. 계산이 대부분인 CPU 중심 작업은 캐리어가 CPU 수만큼이라 이득이 없고, 요청마다 큰 객체를 `ThreadLocal`에 캐시하는 코드는 가상 스레드 수만큼 복제되어 메모리를 먹어요. 그럴 땐 공유 캐시나 `ScopedValue`(JDK 25, 14-18)로 바꿔요.
 
-**핵심 정리** — 기다림이 많은 요청은 가상 스레드로 동시에 기다리게(실측 281~324ms → 76~83ms, OS 스레드 206 → 10). 플랫폼 스레드를 늘리면 OS 스레드가 그만큼(실측 1010개). 병목이 커넥션 풀이면 같음(실측 둘 다 약 1초). Boot는 `spring.threads.virtual.enabled=true` + `spring.main.keep-alive=true`, 풀 크기 설정은 무의미해져요.
+**핵심 정리** — 기다림이 많은 요청은 가상 스레드로 동시에 기다리게(실측 281\~324ms → 76\~83ms, OS 스레드 206 → 10). 플랫폼 스레드를 늘리면 OS 스레드가 그만큼(실측 1010개). 병목이 커넥션 풀이면 같음(실측 둘 다 약 1초). Boot는 `spring.threads.virtual.enabled=true` + `spring.main.keep-alive=true`, 풀 크기 설정은 무의미해져요.
 
 ## 3. 고정(pinning) — JDK 21과 JDK 25의 차이
 
@@ -75,7 +75,7 @@ ex.submit(() -> {
 });
 ```
 
-- **무엇이 고정인가.** JDK 21의 가상 스레드는 `synchronized` 블록(모니터) 안에서 막히면 캐리어 스레드에서 **떨어질 수 없었어요**. 모니터의 소유자 정보가 OS 스레드에 묶여 있었기 때문이에요. 그래서 캐리어 2개가 차례로 붙잡혀, 100개 × 50ms ÷ 2 = **약 2.5초**(2521~2537ms)가 걸렸어요. 같은 코드를 `ReentrantLock`으로 바꾸면 고정이 없어 53~56ms였어요. JDK 21 시절 "가상 스레드를 쓰려면 `synchronized`를 `ReentrantLock`으로 바꾸라"는 조언이 이것 때문이에요.
+- **무엇이 고정인가.** JDK 21의 가상 스레드는 `synchronized` 블록(모니터) 안에서 막히면 캐리어 스레드에서 **떨어질 수 없었어요**. 모니터의 소유자 정보가 OS 스레드에 묶여 있었기 때문이에요. 그래서 캐리어 2개가 차례로 붙잡혀, 100개 × 50ms ÷ 2 = **약 2.5초**(2521\~2537ms)가 걸렸어요. 같은 코드를 `ReentrantLock`으로 바꾸면 고정이 없어 53\~56ms였어요. JDK 21 시절 "가상 스레드를 쓰려면 `synchronized`를 `ReentrantLock`으로 바꾸라"는 조언이 이것 때문이에요.
 - **JDK 24에서 풀렸어요.** JEP 491(JDK 24)이 모니터를 가상 스레드 단위로 다시 구현해서, `synchronized` 안에서 막혀도 캐리어를 내놓아요. JDK 25에서는 같은 코드가 64~67ms였어요. Spring Boot 문서가 가상 스레드에 Java 24 이상을 강하게 권하는 이유이기도 해요. 오래된 JDBC 드라이버나 라이브러리 내부의 `synchronized`까지 고칠 필요가 없어졌으니까요.
 - **아직 남은 고정.** 네이티브 메서드(JNI)나 FFM으로 부른 C 코드가 다시 자바를 불러 그 안에서 막히면 여전히 캐리어를 붙잡아요(15-16·15-17). JEP 491은 `synchronized`와 무관한 경우가 몇 가지 더 남아 있다고 밝혀요. 그리고 고정이 아니어도, 캐리어 수(기본 CPU 수)보다 많은 가상 스레드가 **계산**을 하면 차례를 기다려요. 고정이 의심되면 JFR의 `jdk.VirtualThreadPinned` 이벤트로 찾아요(18장).
 
@@ -101,12 +101,12 @@ java -XX:AOTCache=app.aot      -cp framework.jar:app.jar gen.ManyApp
 java -XX:AOTCacheOutput=app.aot -Dspring.context.exit=onRefresh -jar application.jar
 ```
 
-- **무엇을 저장하나.** 훈련 실행에서 실제로 쓰인 클래스를 **읽고 검증하고 링킹한 상태**로 캐시 파일에 저장하고(JEP 483, JDK 24), JDK 25부터는 한 번의 실행으로 캐시를 만들고(JEP 514), 메서드 프로파일까지 담아 JIT이 더 빨리 최적화하게 해요(JEP 515). 26-03의 미니 컨테이너는 시작마다 클래스 1000개를 로딩하고 리플렉션으로 생성자를 찾는데, 캐시로 그 준비가 줄어 컨테이너 시간이 기본 558~672ms → **364~404ms**, 프로세스 전체가 633~777ms → **431~479ms**로 줄었어요(약 30~40%). 캐시는 17MB였어요.
+- **무엇을 저장하나.** 훈련 실행에서 실제로 쓰인 클래스를 **읽고 검증하고 링킹한 상태**로 캐시 파일에 저장하고(JEP 483, JDK 24), JDK 25부터는 한 번의 실행으로 캐시를 만들고(JEP 514), 메서드 프로파일까지 담아 JIT이 더 빨리 최적화하게 해요(JEP 515). 26-03의 미니 컨테이너는 시작마다 클래스 1000개를 로딩하고 리플렉션으로 생성자를 찾는데, 캐시로 그 준비가 줄어 컨테이너 시간이 기본 558\~672ms → **364\~404ms**, 프로세스 전체가 633\~777ms → **431\~479ms**로 줄었어요(약 30\~40%). 캐시는 17MB였어요.
 - **조건이 까다로워요.** 클래스 경로에 **비어 있지 않은 폴더**가 있으면 캐시를 만들 수조차 없었어요(`Cannot have non-empty directory in paths`). IDE나 `mvn spring-boot:run`처럼 `target/classes` 폴더로 실행하는 방식은 안 되고, jar로 묶어야 해요. Spring 문서는 여기에 더해 **같은 JVM**, **같은 클래스 경로를 같은 순서로**(뒤에 덧붙이는 건 가능하지만 캐시되지 않음), **jar 타임스탬프 유지**를 조건으로 들고, `-Xlog:class+load`로 `source: shared objects file`이 찍히는지 확인하라고 해요. 조건이 어긋나면 JVM은 경고하고 캐시 없이 시작해요(앱은 돌지만 빨라지지 않음).
 - **CDS를 꺼도 차이가 작았던 이유.** 26-01의 작은 HTTP 서버와 달리, 이 앱은 **앱 클래스**(1000개 빈 + 미니 컨테이너)가 대부분이라 JDK 클래스만 담은 기본 CDS의 효과가 작았어요(기본과 CDS 끔이 비슷). 앱 클래스까지 담는 AOT 캐시가 큰 차이를 냈어요.
 - **Spring Boot의 쪽.** Boot 3.3부터 CDS를, 이후 AOT 캐시를 공식 지원하고, Boot 4.1 문서는 Java 25 이상에서 `-XX:AOTCacheOutput`과 `-Dspring.context.exit=onRefresh`를 안내해요. `onRefresh`는 "모든 싱글톤을 만들고, 아직 생명주기(서버 시작)는 시작하기 전"에 끝내라는 뜻이라 26-03의 미니 컨테이너가 컨테이너를 다 만들고 끝나는 것과 같은 지점이에요. Spring 문서는 JEP 515의 프로파일까지 살리려면 `onRefresh` 대신 **운영과 비슷한 일을 조금 해 본** 훈련 실행으로 캐시를 만들라고 권해요.
 
-**핵심 정리** — AOT 캐시 = 훈련 실행에서 쓰인 클래스를 로딩·링킹된 상태로 저장(JEP 483·514, 프로파일은 515). 실측 컨테이너 558~672ms → 364~404ms. 클래스 경로는 jar만(실측: 폴더면 생성 실패), 같은 JVM·같은 순서·타임스탬프 유지. Spring은 `-Dspring.context.exit=onRefresh` 훈련을 안내해요.
+**핵심 정리** — AOT 캐시 = 훈련 실행에서 쓰인 클래스를 로딩·링킹된 상태로 저장(JEP 483·514, 프로파일은 515). 실측 컨테이너 558\~672ms → 364\~404ms. 클래스 경로는 jar만(실측: 폴더면 생성 실패), 같은 JVM·같은 순서·타임스탬프 유지. Spring은 `-Dspring.context.exit=onRefresh` 훈련을 안내해요.
 
 ## 5. 시작 시간 ② — 네이티브 이미지와 CRaC
 
@@ -142,11 +142,11 @@ java -XX:CRaCRestoreFrom=cr                                                     
 jcmd <pid> JDK.checkpoint                                                           # onRefresh 대신, 요청을 처리해 데운 앱을 원하는 순간에 얼리기
 ```
 
-- **네이티브 이미지는 "닫힌 세계".** GraalVM의 `native-image`는 빌드할 때 `main`에서 도달할 수 있는 코드만 골라 **기계어 실행 파일**로 미리 컴파일하고, 클래스 초기화 일부와 힙 일부까지 이미지에 담아요(17-08). 그래서 첫 응답이 59~128ms, 메모리가 91MB로 가장 가벼웠지만(그냥 JVM은 2.5~3.2초, 200MB 안팎), 빌드가 **2분 38초** 걸렸고(메모리도 2.7GB까지 썼어요), 실행 중에 새 클래스를 로딩할 수 없으며, 리플렉션·동적 프록시·리소스는 빌드 시점에 **미리 알려 줘야** 해요. 26-03에서 본 Spring의 방식(실행 중 스캔·리플렉션·프록시 생성)과 정면으로 부딪치는 부분이라, Spring Boot 3부터 **Spring AOT**가 빌드 시점에 빈 정의를 만드는 자바 코드와 리플렉션 "힌트"(`RuntimeHints`)를 생성해 이 간극을 메워요. 프로필(`@Profile`)이나 조건(`@ConditionalOnProperty`)도 빌드할 때 **한 번 정해지는** 제약이 생겨요.
-- **CRaC는 "얼렸다가 녹이기".** CRaC(Coordinated Restore at Checkpoint)는 OpenJDK 프로젝트로, 예열까지 끝난 JVM 프로세스의 메모리 상태를 파일로 저장했다가 복원해요. JIT이 데운 코드까지 그대로라 시작 직후부터 빨라요. **언제 얼리느냐**가 중요해서, 컨텍스트만 만들고 얼리면(`onRefresh`) 첫 응답이 350~376ms, 요청 3,000개로 데운 뒤 얼리면 **59~64ms**였고 다음 요청 300개도 절반 시간에 끝났어요. 하지만 열린 소켓·파일, 커넥션 풀, 난수 시드, 비밀 값처럼 **복원되면 안 되거나 다시 열어야 하는 자원**은 앱이 체크포인트 전에 닫고 복원 뒤에 다시 열어야 해요. Spring Framework 6.1·Boot 3.2부터 생명주기에 맞춰 이를 지원하고(`-Dspring.context.checkpoint=onRefresh`), Linux에서만 동작해요. JDK 표준 기능이 아니라 Azul Zulu(17·21·25 등), BellSoft Liberica(17·21) 같은 CRaC 지원 배포판이 필요해요(실측: 이 OpenJDK는 옵션 자체를 몰라요).
+- **네이티브 이미지는 "닫힌 세계".** GraalVM의 `native-image`는 빌드할 때 `main`에서 도달할 수 있는 코드만 골라 **기계어 실행 파일**로 미리 컴파일하고, 클래스 초기화 일부와 힙 일부까지 이미지에 담아요(17-08). 그래서 첫 응답이 59\~128ms, 메모리가 91MB로 가장 가벼웠지만(그냥 JVM은 2.5\~3.2초, 200MB 안팎), 빌드가 **2분 38초** 걸렸고(메모리도 2.7GB까지 썼어요), 실행 중에 새 클래스를 로딩할 수 없으며, 리플렉션·동적 프록시·리소스는 빌드 시점에 **미리 알려 줘야** 해요. 26-03에서 본 Spring의 방식(실행 중 스캔·리플렉션·프록시 생성)과 정면으로 부딪치는 부분이라, Spring Boot 3부터 **Spring AOT**가 빌드 시점에 빈 정의를 만드는 자바 코드와 리플렉션 "힌트"(`RuntimeHints`)를 생성해 이 간극을 메워요. 프로필(`@Profile`)이나 조건(`@ConditionalOnProperty`)도 빌드할 때 **한 번 정해지는** 제약이 생겨요.
+- **CRaC는 "얼렸다가 녹이기".** CRaC(Coordinated Restore at Checkpoint)는 OpenJDK 프로젝트로, 예열까지 끝난 JVM 프로세스의 메모리 상태를 파일로 저장했다가 복원해요. JIT이 데운 코드까지 그대로라 시작 직후부터 빨라요. **언제 얼리느냐**가 중요해서, 컨텍스트만 만들고 얼리면(`onRefresh`) 첫 응답이 350\~376ms, 요청 3,000개로 데운 뒤 얼리면 **59\~64ms**였고 다음 요청 300개도 절반 시간에 끝났어요. 하지만 열린 소켓·파일, 커넥션 풀, 난수 시드, 비밀 값처럼 **복원되면 안 되거나 다시 열어야 하는 자원**은 앱이 체크포인트 전에 닫고 복원 뒤에 다시 열어야 해요. Spring Framework 6.1·Boot 3.2부터 생명주기에 맞춰 이를 지원하고(`-Dspring.context.checkpoint=onRefresh`), Linux에서만 동작해요. JDK 표준 기능이 아니라 Azul Zulu(17·21·25 등), BellSoft Liberica(17·21) 같은 CRaC 지원 배포판이 필요해요(실측: 이 OpenJDK는 옵션 자체를 몰라요).
 - **GraalVM의 위치 변화.** Oracle은 2025년 9월, GraalVM for JDK 24를 끝으로 Java SE 구독에 포함된 GraalVM을 정리하고 Native Image를 Java SE 제품 고객용으로는 중단한다고 밝혔어요. GraalVM 25(JDK 25 기반)는 계속 업데이트되지만, "JDK에 표준으로 들어오는" 시작 시간 개선은 Leyden의 AOT 캐시 쪽이에요(JDK 26 JEP 516, AOT 코드 컴파일 JEP 544는 후보 단계).
 
-**핵심 정리** — 네이티브 이미지: 빌드 시점 닫힌 세계 → 아주 빠른 시작(실측 59~128ms)·적은 메모리(91MB), 대신 긴 빌드(2분 38초)·동적 기능 제약 → Spring AOT가 코드·힌트 생성. CRaC: 예열된 프로세스를 저장·복원(실측 59~64ms), 자원 재연결 필요, Linux·지원 JDK 전용(우분투 OpenJDK엔 없음). 표준 JDK의 방향은 Leyden AOT 캐시.
+**핵심 정리** — 네이티브 이미지: 빌드 시점 닫힌 세계 → 아주 빠른 시작(실측 59\~128ms)·적은 메모리(91MB), 대신 긴 빌드(2분 38초)·동적 기능 제약 → Spring AOT가 코드·힌트 생성. CRaC: 예열된 프로세스를 저장·복원(실측 59\~64ms), 자원 재연결 필요, Linux·지원 JDK 전용(우분투 OpenJDK엔 없음). 표준 JDK의 방향은 Leyden AOT 캐시.
 
 ## 6. 무엇을 고를까
 
@@ -172,7 +172,7 @@ jcmd <pid> JDK.checkpoint                                                       
 
 > [!success] 📌 한 장 요약 — 복습할 땐 이것만
 > 1. `spring.threads.virtual.enabled=true`(Java 21+, 24+ 권장) + `spring.main.keep-alive=true`, 풀 크기 설정은 무의미해짐
-> 2. 기다림이 많은 요청은 가상 스레드로(실측 281~324ms → 76~83ms, OS 스레드 206 → 10)
+> 2. 기다림이 많은 요청은 가상 스레드로(실측 281\~324ms → 76\~83ms, OS 스레드 206 → 10)
 > 3. 커넥션 풀·외부 API가 병목이면 같음(실측 둘 다 약 1초) → 명시적 동시 처리 제한
 > 4. JDK 21 `synchronized` 고정(실측 2.5초) → JDK 24 JEP 491로 해결(실측 65ms), 네이티브 호출 고정은 남음
 > 5. AOT 캐시: 훈련 실행 → 로딩·링킹 상태 저장(실측 30~40% 단축), jar 클래스 경로만(실측 폴더면 실패)
@@ -274,7 +274,7 @@ jcmd <pid> JDK.checkpoint                                                       
 
 - **jar만 풀어도 조금.** 실행 가능한 jar(jar 안의 jar)를 `jarmode=tools extract`로 풀면 첫 응답이 조금 줄었지만 범위가 겹쳤어요. 푸는 진짜 이유는 AOT 캐시예요. 캐시는 평범한 jar들로 된 클래스 경로를 원하거든요.
 - **Spring AOT는 JVM에서도 효과가 있어요.** 빈 정의를 만드는 코드를 빌드 때 만들어 두니(`-Dspring.aot.enabled=true`) 스캔과 조건 평가가 빠져 1.2~1.5초가 됐어요.
-- **훈련은 운영처럼.** `onRefresh`에서 끝낸 훈련은 0.9초, 요청 3,000개를 처리한 훈련은 0.7~1.0초였어요. 요청까지 해 본 훈련은 컨트롤러·JSON 변환 클래스와 프로파일(JEP 515)까지 담아요. 둘을 합친 **AOT 캐시 + Spring AOT가 0.5~0.6초**로, 표준 JDK만으로 얻은 가장 좋은 값이에요.
+- **훈련은 운영처럼.** `onRefresh`에서 끝낸 훈련은 0.9초, 요청 3,000개를 처리한 훈련은 0.7\~1.0초였어요. 요청까지 해 본 훈련은 컨트롤러·JSON 변환 클래스와 프로파일(JEP 515)까지 담아요. 둘을 합친 **AOT 캐시 + Spring AOT가 0.5\~0.6초**로, 표준 JDK만으로 얻은 가장 좋은 값이에요.
 - **네이티브와 CRaC는 한 자릿수가 달라요.** 둘 다 0.1초 안팎이에요. 네이티브는 메모리가 절반(91MB)이고, CRaC는 앱과 같은 JVM이라 예열 뒤에도 C2가 계속 최적화해요. 대신 체크포인트 파일이 129MB예요.
 - **여기서 재지 않은 것.** 앱이 아주 작아서 최고 처리량 비교는 하지 않았어요. 이 표는 "시작"만 말해 줘요.
 
@@ -361,6 +361,6 @@ Spring AOT는 빌드 시점에 애플리케이션 컨텍스트를 **실행하지
 ### 🔗 근거
 
 - 실행 확인(JDK 25.0.5.1, Spring Boot 4.2.1, CPU 4개): `real/StartLab.java`(⑤ 시작 방식 9가지, ⑥ 가상 스레드 스위치와 keep-alive; 두 번 실행해 순서와 크기가 같았고 표는 두 번째 결과), `real/build-native.sh`(Liberica NIK 25.0.5.1, 86,227개 메서드, 실행 파일 83MB), CRaC는 Azul Zulu 25.0.5.1.1의 `warp` 엔진
-- 실행 확인(JDK 25.0.4.1, JDK 21 비교): `ModernJvmLab.java`(① 풀 200 281~324ms·OS 스레드 206개, 가상 스레드 76~83ms·10개, 풀 1000 201~267ms·1010개, `Semaphore(20)` 둘 다 1007~1053ms; ② JDK 21 `synchronized` 2521~2537ms vs JDK 25 64~67ms, `ReentrantLock` 53~56ms; ③ AOT 캐시 컨테이너 기본 558~672ms → 364~404ms, 프로세스 633~777ms → 431~479ms, 훈련 1950~2254ms·17MB, 폴더 클래스 경로 오류; ④ CRaC 옵션 없음·`native-image` 없음; 네 번 실행), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint` 동일)
+- 실행 확인(JDK 25.0.4.1, JDK 21 비교): `ModernJvmLab.java`(① 풀 200 281\~324ms·OS 스레드 206개, 가상 스레드 76\~83ms·10개, 풀 1000 201\~267ms·1010개, `Semaphore(20)` 둘 다 1007\~1053ms; ② JDK 21 `synchronized` 2521\~2537ms vs JDK 25 64\~67ms, `ReentrantLock` 53\~56ms; ③ AOT 캐시 컨테이너 기본 558\~672ms → 364\~404ms, 프로세스 633\~777ms → 431\~479ms, 훈련 1950\~2254ms·17MB, 폴더 클래스 경로 오류; ④ CRaC 옵션 없음·`native-image` 없음; 네 번 실행), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint` 동일)
 - JEP 444(가상 스레드), 491(고정 없는 `synchronized`), 483·514·515(AOT 캐시), 506(Scoped Values), 516(JDK 26) — openjdk.org/jeps
 - 2026-10-30 확인: [Spring Boot — 가상 스레드와 keep-alive](https://docs.spring.io/spring-boot/reference/features/spring-application.html), [Spring Boot AOT 캐시](https://docs.spring.io/spring-boot/reference/packaging/aot-cache.html), [Spring Framework AOT 캐시](https://docs.spring.io/spring-framework/reference/integration/aot-cache.html), [Spring Framework CRaC(체크포인트·복원)](https://docs.spring.io/spring-framework/reference/7.0/integration/checkpoint-restore.html), [OpenJDK CRaC 프로젝트](https://openjdk.org/projects/crac/), [Azul CRaC 지원 표](https://docs.azul.com/crac/azul-zulu-zing-crac-compared), [Liberica CRaC](https://bell-sw.com/libericajdk-with-crac/), [GraalVM 릴리스 달력](https://www.graalvm.org/release-calendar/), [Oracle: GraalVM을 Java 일정에서 분리](https://blogs.oracle.com/java/post/detaching-graalvm-from-the-java-ecosystem-train), [JDK 26 출시(JEP 516)](https://infoq.com/news/2026/03/java26-released)

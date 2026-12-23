@@ -264,5 +264,5 @@ default E getFirst() {
 ### 🔗 근거
 
 - 실행 확인(JDK 25): `SeqDemo.java`(①~⑧), 퀴즈 1(`[9, 1, 2] [2, 1, 9]`), 퀴즈 2(`{a=10, c=3, b=20} a`)
-- JDK 25 소스: `java.util.SequencedCollection`(디폴트 `addFirst`~`removeLast`, 추상 `reversed()`), `SequencedMap`(`firstEntry`~`sequencedEntrySet`), `List.getFirst`(빈 리스트면 `NoSuchElementException`), `LinkedList.reversed()`의 반환형 `LinkedList<E>`, `TreeSet.addFirst`의 `UnsupportedOperationException`
+- JDK 25 소스: `java.util.SequencedCollection`(디폴트 `addFirst`\~`removeLast`, 추상 `reversed()`), `SequencedMap`(`firstEntry`\~`sequencedEntrySet`), `List.getFirst`(빈 리스트면 `NoSuchElementException`), `LinkedList.reversed()`의 반환형 `LinkedList<E>`, `TreeSet.addFirst`의 `UnsupportedOperationException`
 - JEP 431(Sequenced Collections) · [Jake Wharton, "Kotlin's JDK release compatibility flag"](https://jakewharton.com/kotlins-jdk-release-compatibility-flag/)

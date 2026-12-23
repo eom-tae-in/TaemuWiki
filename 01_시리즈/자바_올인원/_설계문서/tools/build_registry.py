@@ -36,7 +36,7 @@ def slug(title: str) -> str:
 
 
 def main():
-    text = SPEC.read_text(encoding="utf-8")
+    text = SPEC.read_text(encoding="utf-8").replace("\\~", "~")      # escape_tilde.py가 바꾼 물결표 되돌리기
     notes = []
     part_titles = {}
     for m in re.finditer(r"^#### `(\d\d)_[^`]+` — (.+)$|^#### `(\d\d)_[^`]+`(.*)$", text, re.M):
