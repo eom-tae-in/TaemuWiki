@@ -1,4 +1,6 @@
 // Result와 runCatching (노트 19-05_Result와_runCatching)
+@file:Suppress("RETURN_VALUE_NOT_USED") // 결과를 버리는 모습을 일부러 보여 주는 예제
+
 package core.failures
 
 import kotlin.coroutines.cancellation.CancellationException

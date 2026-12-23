@@ -1,4 +1,6 @@
 // 노트: 09-05_기본_연산자
+@file:Suppress("RETURN_VALUE_NOT_USED") // 결과를 버리는 모습을 일부러 보여 주는 예제
+
 package core.basics
 
 // region division

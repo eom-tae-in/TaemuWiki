@@ -25,7 +25,7 @@ sources:
   - kotlin-docs:evolution-principles
   - kotlin-docs:whatsnew25
   - kotlin-api:kotlin.RequiresOptIn
-checked_kotlin: "2.4.21"
+checked_kotlin: "2.5.0"
 checked_on: 2026-12-23
 status: review
 tags: [kotlin/intro]
@@ -165,7 +165,7 @@ fun recommendOr(history: List<String>, default: String): String =
 | 파일 하나 | 파일 맨 위에 `@file:OptIn(표식::class)` | 한 파일에서 여러 번 쓸 때 |
 | 모듈 전체 | Gradle의 `compilerOptions { optIn.add("표식의 전체 이름") }` | 그 라이브러리를 온 곳에서 쓸 때 |
 
-**언어 기능은 방법이 달라요.** 새 문법에는 어노테이션을 붙일 자리가 없으니 **컴파일러 옵션**으로 켜요. 2.4.0에 실험 기능으로 들어온 컬렉션 리터럴을 2.4.21에서 옵션 없이 쓰면 이런 메시지가 나와요.
+**언어 기능은 방법이 달라요.** 새 문법에는 어노테이션을 붙일 자리가 없으니 **컴파일러 옵션**으로 켜요. 2.4.0에 실험 기능으로 들어온 컬렉션 리터럴을 2.5.0에서 옵션 없이 쓰면 이런 메시지가 나와요.
 
 ```text
 e: …/Main.kt:2:32 The feature "collection literals" is experimental and should be enabled explicitly.
@@ -174,7 +174,7 @@ This can be done by supplying the compiler argument '-Xcollection-literals', but
 
 메시지가 켜는 방법과 위험(안정성을 보장하지 않음)을 함께 알려 줘요. `-Xcollection-literals`를 더하면 `val colors: List<String> = ["빨강", "파랑"]`이 컴파일되고 `[빨강, 파랑]`이 출력돼요. **`-X`로 시작하는 옵션**은 옵션 자체도 바뀔 수 있다는 표시예요.
 
-반대로 이미 안정된 문법인데 안 된다면 **언어 버전**이 낮은 거예요. 이때는 `The feature … is only available since language version 2.2`처럼 나와요. 켜는 것이 아니라 버전을 올려야 해요([[07-04_코틀린이_진화하는_방식|앞 노트]] 6절).
+반대로 이미 안정된 문법인데 안 된다면 **언어 버전**이 낮은 거예요. 이때는 `The feature … is only available since language version 2.5`처럼 나와요. 켜는 것이 아니라 버전을 올려야 해요([[07-04_코틀린이_진화하는_방식|앞 노트]] 6절).
 
 ## 7. 다른 개념과의 관계
 
@@ -220,7 +220,7 @@ This can be done by supplying the compiler argument '-Xcollection-literals', but
 
 **오해 3 — "실험적이면 버그투성이다."** 단계는 **품질**이 아니라 **바뀔 가능성**을 말해요. 잘 돌아가지만 이름이 바뀔지 모르는 것도 실험적이에요.
 
-**오해 4 — "한번 확인했으니 계속 그렇다."** 단계는 바뀌어요. Kotlin/Wasm은 2.4.21에서는 베타이고 2.5.0부터 안정이에요. 그래서 이 시리즈는 단계를 적을 때 **버전을 함께** 적어요.
+**오해 4 — "한번 확인했으니 계속 그렇다."** 단계는 바뀌어요. Kotlin/Wasm은 2.4.21까지 베타였고 2.5.0부터 안정이에요. 그래서 이 시리즈는 단계를 적을 때 **버전을 함께** 적어요.
 
 > [!warning] ⚠️ 함정
 > **모듈 전체에 opt-in을 걸면 경고등을 떼어 낸 것과 같아요.** 오류가 귀찮아서 Gradle에 `optIn.add(…)`를 넣으면 그 표식이 붙은 것은 어디서 쓰든 조용해져요. 나중에 동료가 실험 함수를 새로 써도 아무도 몰라요. 여러 표식을 한꺼번에 넣는 것은 더 위험해요. 함수 단위로 시작하고, 넓힐 때는 표식을 하나씩, 이유와 함께 넣어요.

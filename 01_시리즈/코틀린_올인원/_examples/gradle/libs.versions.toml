@@ -1,9 +1,9 @@
 # 버전 카탈로그 — meta/versions.yml과 값이 같아야 합니다 (npm run check: versions)
 [versions]
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 kotlinx-coroutines = "1.11.0"
-kotlinx-serialization = "1.12.0"
-kotlinx-datetime = "0.8.0"
+kotlinx-serialization = "1.13.0"
+kotlinx-datetime = "0.9.1"
 junit = "6.0.3"
 jdk = "21"
 

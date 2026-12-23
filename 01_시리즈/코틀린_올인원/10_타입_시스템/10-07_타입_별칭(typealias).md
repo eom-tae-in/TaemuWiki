@@ -23,7 +23,7 @@ sources:
   - kotlin-docs:type-aliases
   - kotlin-docs:whatsnew22
   - kotlin-docs:whatsnew23
-checked_kotlin: "2.4.21"
+checked_kotlin: "2.5.0"
 checked_on: 2026-12-23
 status: review
 tags: [kotlin/types]
@@ -181,8 +181,8 @@ fun frontRow(): SeatMap.Row = listOf(true, false, false)
 > [!note] 🕰️ Kotlin 2.3.0부터 — [중첩 타입 별칭](https://kotlinlang.org/docs/whatsnew23.html)
 > 2.2.0에 베타로 들어와 2.3.0에서 안정 기능이 됐어요. 바깥 클래스의 타입 매개변수는 쓸 수 없고, 멀티플랫폼의 `expect`/`actual` 선언에서도 지원하지 않아요.
 
-> [!note] 🧪 Kotlin 2.4.21에서 — [지역 타입 별칭](https://kotlinlang.org/docs/type-aliases.html)
-> 함수 안의 별칭은 기본으로 막혀 있어요. 2.4.21의 컴파일러는 `-Xlocal-type-aliases` 옵션으로 켜는 실험 기능이라고 알려 줘요. 안정성을 보장하지 않으니 배우는 단계에서는 쓰지 않아요.
+> [!note] 🧪 Kotlin 2.5.0에서 — [지역 타입 별칭](https://kotlinlang.org/docs/type-aliases.html)
+> 함수 안의 별칭은 기본으로 막혀 있어요. 2.5.0의 컴파일러는 `-Xlocal-type-aliases` 옵션으로 켜는 실험 기능이라고 알려 줘요. 안정성을 보장하지 않으니 배우는 단계에서는 쓰지 않아요.
 
 ## 7. 다른 개념과의 관계
 

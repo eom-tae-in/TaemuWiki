@@ -23,7 +23,7 @@ examples:
 sources:
   - kotlin-docs:null-safety
   - kotlin-spec:type-system
-checked_kotlin: "2.4.21"
+checked_kotlin: "2.5.0"
 checked_on: 2026-12-23
 status: review
 tags: [kotlin/null-safety]
@@ -121,12 +121,12 @@ fun nullableRules(name: String?, count: Int?, agreed: Boolean?, names: List<Stri
 
 | 줄 | 메시지 | 뜻 |
 |---|---|---|
-| `name.length` | `Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'String?'.` | 없을 수 있는 것의 길이는 물을 수 없어요 |
-| `count + 1` | `Operator call is prohibited on a nullable receiver of type 'Int?'. …` | 없을 수 있는 수는 더할 수 없어요 |
+| `name.length` | `Unsafe call on receiver of nullable type 'String?'. Consider using a safe call '?.' or non-null asserted call '!!.'.` | 없을 수 있는 것의 길이는 물을 수 없어요 |
+| `count + 1` | `Unsafe operator call on receiver of nullable type 'Int?'. …` | 없을 수 있는 수는 더할 수 없어요 |
 | `sure: String = name` | `Initializer type mismatch: expected 'String', actual 'String?'.` | 선택 칸을 필수 칸에 옮길 수 없어요 |
 | `nothing: String = null` | `Null cannot be a value of a non-null type 'String'.` | 필수 칸은 비울 수 없어요 |
 | `if (agreed)` | `Condition type mismatch: inferred type is 'Boolean?' but 'Boolean' was expected.` | "모름"은 조건이 될 수 없어요 |
-| `for (each in names)` | `Non-nullable value required to call an 'iterator()' method in a for-loop.` | 목록이 없을 수 있으면 돌 수 없어요 |
+| `for (each in names)` | `Method 'iterator()' cannot be called on receiver of nullable type 'List<String>?' in a for-loop.` | 목록이 없을 수 있으면 돌 수 없어요 |
 
 첫 메시지는 코틀린을 배우며 가장 자주 만나요. `?.`나 `!!.`를 쓰라고 **방법 두 가지만** 알려 주지만, 가장 먼저 할 질문은 "여기가 정말 없을 수 있는 자리인가?"예요.
 

@@ -24,7 +24,7 @@ sources:
   - kotlin-spec:type-system
   - kotlin-spec:built-in-types
   - kotlin-docs:exceptions
-checked_kotlin: "2.4.21"
+checked_kotlin: "2.5.0"
 checked_on: 2026-12-23
 status: review
 tags: [kotlin/types]
@@ -231,7 +231,7 @@ fun commonSupertypes(flag: Boolean): List<String> {
 
 `null`의 타입은 `Nothing?`예요. `Int`와 `Nothing?`를 함께 담는 가장 가까운 자리가 `Int?`라서 둘째 줄이 그렇게 돼요. 마지막 줄의 타입은 `Int`와 `String`이 함께 가진 성질(비교할 수 있음 등)을 모은 것인데, 그대로 쓰는 일은 거의 없어요. 이런 타입이 보이면 두 갈래가 정말 한 변수에 담겨야 하는지 다시 생각해요.
 
-> [!info] ⚙️ 구현 세부 · Kotlin 2.4.21 — 근거: `_examples/core/src/commonMain/kotlin/core/types/TypeHierarchy.kt`를 JVM 21 대상으로 컴파일한 결과
+> [!info] ⚙️ 구현 세부 · Kotlin 2.5.0 — 근거: `_examples/core/src/commonMain/kotlin/core/types/TypeHierarchy.kt`를 JVM 21 대상으로 컴파일한 결과
 > JVM에서 `Any`는 `java.lang.Object`로, `Unit`을 돌려주는 함수는 대개 `void` 메서드로, `Nothing`을 돌려주는 함수는 `Void`를 돌려주는 메서드로 번역돼요. 타입의 뜻은 코틀린의 것이고, 플랫폼에는 가장 가까운 모양으로 담겨요.
 
 ## 7. 다른 개념과의 관계
@@ -272,7 +272,7 @@ fun hierarchyRules(names: MutableList<String>, maybe: Any?) {
 셋째 오류를 봐요. `Int`가 담는 수는 `Long`에 다 들어가지만, 코틀린은 두 타입을 **나란히** 놓았어요. 위아래 관계가 아니라서 변환을 적어야 해요.
 
 > [!warning] ⚠️ 함정
-> **`Nothing`을 돌려주는 함수 뒤의 코드는 실행되지 않아요.** `fail("…")` 다음 줄에 정리하는 코드를 적어도 Kotlin 2.4.21은 기본 설정에서 아무 말도 하지 않아요. 추가 검사를 켜는 `-Wextra` 옵션을 줘야 `unreachable code`라는 경고가 나와요. 정리가 필요하면 `try`–`finally`나 `use`를 써요.
+> **`Nothing`을 돌려주는 함수 뒤의 코드는 실행되지 않아요.** `fail("…")` 다음 줄에 정리하는 코드를 적어도 Kotlin 2.5.0은 기본 설정에서 아무 말도 하지 않아요. 추가 검사를 켜는 `-Wextra` 옵션을 줘야 `unreachable code`라는 경고가 나와요. 정리가 필요하면 `try`–`finally`나 `use`를 써요.
 
 ## 10. 주의점 — 성능·안전성·유지보수
 

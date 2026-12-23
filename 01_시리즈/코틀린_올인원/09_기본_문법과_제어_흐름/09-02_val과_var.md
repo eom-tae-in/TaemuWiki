@@ -25,7 +25,7 @@ sources:
   - kotlin-docs:properties
   - kotlin-docs:coding-conventions
   - kotlin-spec:declarations
-checked_kotlin: "2.4.21"
+checked_kotlin: "2.5.0"
 checked_on: 2026-12-23
 status: review
 tags: [kotlin/basics]
@@ -282,7 +282,7 @@ fun valRules(total: Int) {
 ```
 
 > [!warning] ⚠️ 함정
-> **안쪽에서 같은 이름을 다시 선언하면 바깥의 값은 그대로예요.** `var total = 0` 아래의 `if { val total = 100 }`은 바깥의 `total`을 바꾸는 것이 아니라, 중괄호 안에서만 사는 **새 이름**을 만들어요. Kotlin 2.4.21의 컴파일러는 이 모양에 경고도 하지 않아서 눈으로 찾아야 해요. 값을 바꾸려던 것이면 `val`을 지워요.
+> **안쪽에서 같은 이름을 다시 선언하면 바깥의 값은 그대로예요.** `var total = 0` 아래의 `if { val total = 100 }`은 바깥의 `total`을 바꾸는 것이 아니라, 중괄호 안에서만 사는 **새 이름**을 만들어요. Kotlin 2.5.0의 컴파일러는 이 모양에 경고도 하지 않아서 눈으로 찾아야 해요. 값을 바꾸려던 것이면 `val`을 지워요.
 
 ## 10. 주의점 — 성능·안전성·유지보수
 

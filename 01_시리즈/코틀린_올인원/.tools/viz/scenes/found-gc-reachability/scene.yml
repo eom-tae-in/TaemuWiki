@@ -17,5 +17,5 @@ model_note: >
   ReachabilityTest가 확인해요. 실제 GC가 언제, 어떤 알고리즘으로 정리하는지는 플랫폼과 구현마다 달라요.
 layers: [language]
 sources: [kotlin-docs:native-memory-manager, repo:test#ReachabilityTest]
-verified_with: { kotlin: "2.4.21" }
+verified_with: { kotlin: "2.5.0" }
 priority: P2

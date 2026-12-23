@@ -21,7 +21,7 @@ sources:
   - kotlin-docs:properties
   - kotlin-docs:whatsnew23
   - kotlin-docs:whatsnew24
-checked_kotlin: "2.4.21"
+checked_kotlin: "2.5.0"
 checked_on: 2026-12-23
 status: review
 tags: [kotlin/properties]

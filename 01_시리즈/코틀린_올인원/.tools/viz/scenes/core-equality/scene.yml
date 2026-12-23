@@ -17,5 +17,5 @@ model_note: >
   결과는 TypesJvmTest가 JVM 21에서 확인해요. 다른 플랫폼에서는 숫자를 감싸는 방식이 달라요.
 layers: [language, jvm]
 sources: [kotlin-docs:equality, repo:test#EqualityTest, repo:test#TypesJvmTest]
-verified_with: { kotlin: "2.4.21" }
+verified_with: { kotlin: "2.5.0" }
 priority: P2

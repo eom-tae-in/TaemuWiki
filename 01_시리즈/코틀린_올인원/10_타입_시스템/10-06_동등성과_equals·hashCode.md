@@ -26,7 +26,7 @@ sources:
   - kotlin-spec:built-in-types
   - kotlin-docs:numbers
   - kotlin-docs:data-classes
-checked_kotlin: "2.4.21"
+checked_kotlin: "2.5.0"
 checked_on: 2026-12-23
 status: review
 tags: [kotlin/types]
@@ -252,7 +252,7 @@ fun arrays(): List<Boolean> {
 }
 ```
 
-결과는 `[false, true, true]`예요. 배열은 `contentEquals`로 비교해요. `data class`에 배열 프로퍼티를 넣으면 이 문제가 따라 들어와요.
+결과는 `[false, true, true]`예요. 배열은 `contentEquals`로 비교해요. 컴파일러도 `a == b`에 `'==' on arrays compares only references`라는 경고를 내요. `data class`에 배열 프로퍼티를 넣으면 이 문제가 따라 들어와요.
 
 **오해 3 — "목록의 종류가 다르면 다르다."** 목록끼리는 **원소와 순서**를, 집합끼리는 **원소**만 봐요.
 

@@ -21,7 +21,7 @@ examples:
 sources:
   - kotlin-docs:properties
   - kotlin-docs:whatsnew24
-checked_kotlin: "2.4.21"
+checked_kotlin: "2.5.0"
 checked_on: 2026-12-23
 status: review
 tags: [kotlin/properties]
@@ -99,7 +99,7 @@ fun priceOf(menu: String): Int = if (menu == "라테") 4_500 else 4_000
 
 ```kotlin title="ConstRules.kt" snippet="_examples/core/src/compileErrors/kotlin/core/delegation/ConstRules.kt#const-rules"
 const val NAMES = listOf("가") // ❌ 컴파일 오류(TYPE_CANT_BE_USED_FOR_CONST_VAL)
-const val TRIMMED = " 코틀린 ".trim() // ❌ 컴파일 오류(CONST_VAL_WITH_NON_CONST_INITIALIZER)
+const val HOW_MANY = listOf("가").size // ❌ 컴파일 오류(CONST_VAL_WITH_NON_CONST_INITIALIZER)
 const val NOW: Int get() = 3 // ❌ 컴파일 오류(CONST_VAL_WITH_GETTER)
 
 class Settings {
@@ -115,13 +115,22 @@ fun old() {}
 | 자리 | 메시지 |
 |---|---|
 | `NAMES` | `Const 'val' has type 'List<String>'. Only primitive types and 'String' are allowed.` |
-| `TRIMMED` | `Const 'val' initializer must be a constant value.` |
+| `HOW_MANY` | `Const 'val' initializer must be a constant value.` |
 | `NOW` | `Const 'val' cannot have a getter.` |
 | `Settings.MAX` | `Const 'val' is only allowed on top level, in named objects, in companion objects or companion blocks.` |
 | `@Deprecated(message)` | `Only 'const val' can be used in constant expressions.` |
 
-> [!note] 🧪 실험 기능 (Kotlin 2.4.0부터 옵션 필요)
-> 공식 문서의 예에는 `const val APP_NAME = " Kotlin App ".trim()`과 부호 없는 수의 곱셈이 나와요. Kotlin 2.4.21에서 그대로 컴파일하면 위의 `TRIMMED`처럼 오류예요. 이 기능은 `-Xintrinsic-const-evaluation` 옵션을 켜야 쓸 수 있는 실험 기능이에요([Kotlin 2.4.0의 새 기능](https://kotlinlang.org/docs/whatsnew24.html#improved-compile-time-constants)).
+**함수를 부르면 다 안 되는 것은 아니에요.** 컴파일러가 대신 계산해 줄 수 있는 함수가 정해져 있어요. 글자를 다듬는 `trim()`, `uppercase()`, `lowercase()`가 그래요.
+
+```kotlin title="ConstAndTopLevel.kt" snippet="_examples/core/src/commonMain/kotlin/core/delegation/ConstAndTopLevel.kt#const-functions"
+const val APP_NAME = "  코틀린 가계부 ".trim()
+const val LOG_TAG = "ledger".uppercase()
+```
+
+`listOf("가").size`나 `"가".repeat(3)`은 그 목록에 없어서 `HOW_MANY`처럼 오류예요. 직접 만든 함수도 안 돼요.
+
+> [!note] 🕰️ Kotlin 2.5.0부터 — [개선된 컴파일 타임 상수](https://kotlinlang.org/docs/whatsnew25.html)
+> 2.4에서는 같은 `trim()`이 `Const 'val' initializer must be a constant value.` 오류였고, `-Xintrinsic-const-evaluation` 옵션을 켜야 쓸 수 있는 [실험 기능](https://kotlinlang.org/docs/whatsnew24.html#improved-compile-time-constants)이었어요.
 
 **③ 최상위 프로퍼티예요.**
 

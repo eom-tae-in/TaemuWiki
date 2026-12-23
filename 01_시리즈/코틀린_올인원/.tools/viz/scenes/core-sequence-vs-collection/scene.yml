@@ -17,5 +17,5 @@ model_note: >
   중간 목록과 "지나가는 원소" 상자는 이해하기 쉽게 그린 거예요.
 layers: [language]
 sources: [kotlin-docs:sequences, repo:test#CollectionsTest]
-verified_with: { kotlin: "2.4.21", jdk: "21" }
+verified_with: { kotlin: "2.5.0", jdk: "21" }
 priority: P1

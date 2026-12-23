@@ -23,7 +23,7 @@ sources:
   - kotlin-docs:generics
   - kotlin-docs:null-safety
   - kotlin-docs:map-operations
-checked_kotlin: "2.4.21"
+checked_kotlin: "2.5.0"
 checked_on: 2026-12-23
 status: review
 tags: [kotlin/null-safety]

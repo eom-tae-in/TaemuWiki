@@ -1,4 +1,6 @@
 // Iterator와 for 루프의 동작 (노트 18-03_Iterator와_for_루프의_동작)
+@file:Suppress("RETURN_VALUE_NOT_USED") // 결과를 버리는 모습을 일부러 보여 주는 예제
+
 package core.collections
 
 // region smallest

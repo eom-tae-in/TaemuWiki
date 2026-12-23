@@ -119,12 +119,12 @@ function resultsScenario(): Scenario {
       },
     },
     {
-      caption: 'share(10, 0)은 JVM·Wasm·네이티브에서 예외를 던지지만, Kotlin 2.4.21의 JavaScript에서는 0이 나와요. 나누는 수가 0인지 먼저 확인하면 어느 플랫폼에서나 같은 동작이 돼요.',
+      caption: 'share(10, 0)은 JVM·Wasm·네이티브에서 예외를 던지지만, Kotlin 2.5.0의 JavaScript에서는 0이 나와요. 나누는 수가 0인지 먼저 확인하면 어느 플랫폼에서나 같은 동작이 돼요.',
       highlights: [hl(platform, 'fun share')], view: view('share(10, 0)', 'ArithmeticException', '0'),
       predict: {
         question: '정수를 0으로 나누면 네 플랫폼에서 다 예외가 날까요?',
         options: ['다 예외가 나요', 'JavaScript에서는 예외 없이 값이 나와요'], answer: 1,
-        explain: 'JavaScript의 나눗셈은 0으로 나눠도 멈추지 않아요. 2.4.21이 만든 코드는 total / people | 0이라서 0이 돼요. 2.5.0에는 JavaScript에서도 예외를 던지게 하는 검사가 실험 기능으로 들어왔어요.',
+        explain: 'JavaScript의 나눗셈은 0으로 나눠도 멈추지 않아요. 기본 설정으로 만든 코드는 total / people | 0이라서 0이 돼요. 2.5.0에는 JavaScript에서도 예외를 던지게 하는 검사가 실험 기능으로 들어왔어요.',
       },
     },
     {

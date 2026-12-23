@@ -1,4 +1,6 @@
 // 컬렉션 필터링 (노트 18-05_컬렉션_필터링)
+@file:Suppress("RETURN_VALUE_NOT_USED") // 결과를 버리는 모습을 일부러 보여 주는 예제
+
 package core.collections
 
 // region smallest

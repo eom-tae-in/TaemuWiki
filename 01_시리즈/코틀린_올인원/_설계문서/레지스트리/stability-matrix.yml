@@ -2,8 +2,8 @@
 # level: stable | beta | alpha | experimental | preview | design | deprecated | removed
 # 확인일과 근거(src: meta/sources.yml의 키)를 반드시 적습니다. 출처 간 불일치는 meta/design/06 §5.
 
-checked_on: 2026-10-22
-baseline: 2.4.21
+checked_on: 2026-12-23
+baseline: 2.5.0
 
 language:
   smart-casts:            { level: stable, since: "1.0", note: "K2(2.0.0)에서 적용 범위 확대", src: kotlin-docs:whatsnew20 }
@@ -17,18 +17,18 @@ language:
   context-receivers:      { level: removed, since: "2.3.20", note: "2.0.20 경고 → 2.3.20 미지원", src: kotlin-docs:whatsnew2320 }
   explicit-backing-fields: { level: stable, since: "2.4.0", src: kotlin-docs:whatsnew24 }
   annotation-all-target:  { level: stable, since: "2.4.0", src: kotlin-docs:whatsnew24 }
-  unused-return-value-checker: { level: experimental, since: "2.3.0", note: "2.5.0-Beta2에서 안정·기본 활성화 예고", src: kotlin-docs:unused-return-value-checker }
-  name-based-destructuring: { level: experimental, since: "2.3.20", note: "2.5.0-Beta2에서 구문 모드 안정 예고", src: kotlin-docs:whatsnew2320 }
+  unused-return-value-checker: { level: stable, since: "2.5.0", note: "2.3.0 실험적. 2.5.0부터 check 모드가 기본", src: kotlin-docs:whatsnew25 }
+  name-based-destructuring: { level: stable, since: "2.5.0", note: "2.3.20 실험적. 2.5.0부터 only-syntax 모드가 기본", src: kotlin-docs:whatsnew25 }
   collection-literals:    { level: experimental, since: "2.4.0", src: kotlin-docs:whatsnew24 }
   context-sensitive-resolution: { level: experimental, since: "2.2.0", src: kotlin-docs:whatsnew22 }
   explicit-context-arguments: { level: experimental, since: "2.4.0", src: kotlin-docs:whatsnew24 }
-  companion-blocks:       { level: experimental, since: "2.5.0-Beta2", src: kotlin-docs:whatsnew-eap }
-  full-value-classes:     { level: experimental, since: "2.5.0-Beta2", src: kotlin-docs:whatsnew-eap }
+  companion-blocks:       { level: experimental, since: "2.5.0", src: kotlin-docs:whatsnew25 }
+  full-value-classes:     { level: experimental, since: "2.5.0", src: kotlin-docs:whatsnew25 }
   rich-errors:            { level: design, note: "구현 없음", src: keep:rich-errors }
   value-classes-single-field: { level: stable, since: "1.5.0", src: kotlin-docs:inline-classes }
   jvm-expose-boxed:       { level: experimental, since: "2.2.0", src: kotlin-docs:whatsnew22 }
-  improved-compile-time-constants: { level: experimental, since: "2.4.0", note: "2.5.0-Beta2 안정 예고", src: kotlin-docs:whatsnew24 }
-  introduced-at:          { level: experimental, since: "2.4.0", note: "2.5.0-Beta2 안정 예고", src: kotlin-docs:whatsnew24 }
+  improved-compile-time-constants: { level: stable, since: "2.5.0", note: "2.4.0 실험적", src: kotlin-docs:whatsnew25 }
+  introduced-at:          { level: stable, since: "2.5.0", note: "2.4.0 실험적", src: kotlin-docs:whatsnew25 }
   lambdas-invokedynamic-jvm: { level: stable, since: "2.0.0", note: "JVM 기본 람다 생성 방식. -Xlambdas=class로 이전 방식", src: kotlin-docs:whatsnew20 }
 
 stdlib:
@@ -42,10 +42,10 @@ components:
   kotlin-jvm:             { level: stable, since: "1.0", src: kotlin-docs:components-stability }
   kotlin-js:              { level: stable, since: "1.3", src: kotlin-docs:components-stability }
   kotlin-native:          { level: stable, since: "1.9.0", src: kotlin-docs:components-stability }
-  kotlin-wasm:            { level: beta, since: "2.2.20", src: kotlin-docs:components-stability }
+  kotlin-wasm:            { level: stable, since: "2.5.0", note: "JavaScript 상호운용, 컴포넌트 모델, @WasmImport·@WasmExport는 제외", src: kotlin-docs:components-stability }
   kotlin-multiplatform:   { level: stable, since: "1.9.20", src: kotlin-docs:components-stability }
   expect-actual-classes:  { level: beta, src: kmp-docs:expect-actual }
-  swift-export:           { level: alpha, since: "2.4.0", note: "2.5.0-Beta2에서 Beta 예고", src: kotlin-docs:native-swift-export }
+  swift-export:           { level: beta, since: "2.5.0", src: kotlin-docs:components-stability }
   kotlin-reflect:         { level: beta, src: kotlin-docs:components-stability }
   kotlinx-coroutines:     { level: stable, src: kotlin-docs:components-stability }
   kotlinx-serialization:  { level: stable, note: "JSON 외 형식은 실험적", src: kotlin-docs:components-stability }

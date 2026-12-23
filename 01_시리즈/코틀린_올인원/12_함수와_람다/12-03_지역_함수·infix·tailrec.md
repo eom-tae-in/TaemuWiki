@@ -21,7 +21,7 @@ examples:
   - _examples/core/src/compileErrors/kotlin/core/functions/InfixTailrecRules.kt
 sources:
   - kotlin-docs:functions
-checked_kotlin: "2.4.21"
+checked_kotlin: "2.5.0"
 checked_on: 2026-12-23
 status: review
 tags: [kotlin/functions]
@@ -183,10 +183,6 @@ warning: recursive call is not a tail call.
 ```kotlin title="InfixTailrecRules.kt" snippet="_examples/core/src/compileErrors/kotlin/core/functions/InfixTailrecRules.kt#infix-tailrec-rules"
 infix fun join(a: String): String = a // ❌ 컴파일 오류(INAPPLICABLE_INFIX_MODIFIER)
 
-open class Counter {
-    tailrec open fun down(n: Int): Int = if (n == 0) 0 else down(n - 1) // ❌ 컴파일 오류(TAILREC_ON_VIRTUAL_MEMBER_ERROR)
-}
-
 fun outer(): Int {
     fun helper(): Int = 1
     return helper()
@@ -195,7 +191,13 @@ fun outer(): Int {
 fun other(): Int = helper() // ❌ 컴파일 오류(UNRESOLVED_REFERENCE)
 ```
 
-`open` 함수에 못 붙이는 이유는, 하위 클래스가 오버라이드하면 "자기를 부른다"가 더는 사실이 아닐 수 있기 때문이에요(`Tailrec is prohibited on open members.`).
+```kotlin title="TailrecOpenRules.kt" snippet="_examples/core/src/compileErrors/kotlin/core/functions/TailrecOpenRules.kt#tailrec-open-rules"
+open class Counter {
+    tailrec open fun down(n: Int): Int = if (n == 0) 0 else down(n - 1) // ❌ 컴파일 오류(TAILREC_ON_VIRTUAL_MEMBER_ERROR)
+}
+```
+
+`open` 함수에 `tailrec`을 못 붙이는 이유는, 하위 클래스가 오버라이드하면 "자기를 부른다"가 더는 사실이 아닐 수 있기 때문이에요(`Tailrec is prohibited on open and abstract members.`).
 
 ## 7. 다른 개념과의 관계
 

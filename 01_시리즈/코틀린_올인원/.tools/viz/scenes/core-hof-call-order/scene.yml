@@ -17,5 +17,5 @@ model_note: >
   이해를 돕는 개념 모델이라, 컴파일러가 실제로 만드는 객체와는 모양이 다를 수 있어요.
 layers: [language]
 sources: [kotlin-docs:lambdas, repo:test#FunctionsTest]
-verified_with: { kotlin: "2.4.21", jdk: "21" }
+verified_with: { kotlin: "2.5.0", jdk: "21" }
 priority: P2

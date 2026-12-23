@@ -4,7 +4,7 @@ plugins {
 }
 
 val kotlinVersion = libs.versions.kotlin.get()
-val compilerDistribution: Configuration by configurations.creating {
+val compilerDistribution: Configuration = configurations.create("compilerDistribution") {
     isCanBeConsumed = false
     // 배포판에는 embeddable 판이 없다. 함께 두면 같은 이름의 클래스가 부딪친다
     exclude(module = "kotlin-scripting-compiler-embeddable")

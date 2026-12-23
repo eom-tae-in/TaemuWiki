@@ -17,5 +17,5 @@ model_note: >
   날아가는 예외를 상자로 그린 것은 이해하기 쉽게 하려는 거예요.
 layers: [language]
 sources: [kotlin-docs:exceptions, repo:test#FailuresTest]
-verified_with: { kotlin: "2.4.21", jdk: "21" }
+verified_with: { kotlin: "2.5.0", jdk: "21" }
 priority: P3

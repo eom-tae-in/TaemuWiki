@@ -26,7 +26,7 @@ sources:
   - kotlin-docs:coding-conventions
   - kotlin-spec:expressions
   - keep:guards
-checked_kotlin: "2.4.21"
+checked_kotlin: "2.5.0"
 checked_on: 2026-12-23
 status: review
 tags: [kotlin/basics]
@@ -209,7 +209,7 @@ fun editMenu(role: Role): String {
 > [!note] 🕰️ Kotlin 2.3.0부터 — [데이터 흐름 기반 완전성 검사](https://kotlinlang.org/docs/whatsnew23.html)
 > 2.2의 언어 규칙으로 번역하면 같은 코드에서 `GUEST` 갈래가 없다는 오류가 나요. 그때는 도달하지 않는 갈래를 적거나 `else`를 써야 했어요.
 
-> [!info] ⚙️ 구현 세부 · Kotlin 2.4.21 — 근거: `_examples/core/src/commonMain/kotlin/core/basics/Branches.kt`를 JVM 21 대상으로 컴파일한 결과
+> [!info] ⚙️ 구현 세부 · Kotlin 2.5.0 — 근거: `_examples/core/src/commonMain/kotlin/core/basics/Branches.kt`를 JVM 21 대상으로 컴파일한 결과
 > `homeMenu`는 번호표를 보고 한 번에 건너뛰는 명령(`tableswitch`)으로, `season`은 비교를 차례로 하는 명령으로 번역돼요. 어느 쪽이든 "위에서부터 처음 맞는 갈래"라는 결과는 같아요.
 
 ## 7. 다른 개념과의 관계
