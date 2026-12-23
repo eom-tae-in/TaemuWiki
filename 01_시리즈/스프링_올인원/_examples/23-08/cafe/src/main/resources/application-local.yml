@@ -1,0 +1,26 @@
+spring:
+  flyway:
+    locations: classpath:db/migration, classpath:db/sample      # 연습용 데이터까지
+
+cafe:
+  jwt:
+    private-key: file:../keys/local.pem      # ../keys.sh가 만들어요. 저장소에는 올리지 않아요
+
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false
+
+springdoc:
+  api-docs:
+    enabled: true
+
+logging:
+  level:
+    org.hibernate.SQL: debug
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0

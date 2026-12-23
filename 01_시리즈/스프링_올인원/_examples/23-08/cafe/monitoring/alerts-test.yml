@@ -1,0 +1,27 @@
+# promtool test rules alerts-test.yml
+rule_files: [ alerts.yml ]
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - { series: 'cafe_dead_letters_total{instance="a"}', values: '0 0 0 1 1 1 1' }
+      - { series: 'cafe_outbox_lag_seconds{instance="a"}', values: '0 30 70 130 190 250 310' }
+      - { series: 'payment_lag_seconds{instance="a"}', values: '0 30 70 130 190 250 310' }
+      - { series: 'cafe_settlement_age_days{instance="a"}', values: '1x60 2x400' }
+    alert_rule_test:
+      - { eval_time: 2m, alertname: 못읽은편지가있어요, exp_alerts: [] }
+      - eval_time: 4m
+        alertname: 못읽은편지가있어요
+        exp_alerts: [ { exp_annotations: { summary: "세 번 더 해도 안 된 편지가 orders-dlt에 있어요", next: "편지의 예외 헤더를 보고, 고친 뒤 다시 보내요" } } ]
+      - { eval_time: 3m, alertname: 편지가쌓여요, exp_alerts: [] }
+      - eval_time: 5m
+        alertname: 편지가쌓여요
+        exp_alerts: [ { exp_annotations: { summary: "포인트와 알림이 1분 넘게 늦어요", next: "카프카가 살아 있는지부터 봐요" } } ]
+      - { eval_time: 3m, alertname: 결제가밀려요, exp_alerts: [] }
+      - eval_time: 5m
+        alertname: 결제가밀려요
+        exp_alerts: [ { exp_annotations: { summary: "1분 넘게 못 끝낸 결제나 환불이 있어요", next: "카드사 회로가 열렸는지 결제 로그에서 봐요" } } ]
+      - { eval_time: 6h, alertname: 정산이안끝났어요, exp_alerts: [] }
+      - eval_time: 7h30m
+        alertname: 정산이안끝났어요
+        exp_alerts: [ { exp_annotations: { summary: "아침 6시까지 어제 정산이 안 끝났어요", next: "BATCH_JOB_EXECUTION에서 마지막 실행의 상태를 봐요" } } ]
