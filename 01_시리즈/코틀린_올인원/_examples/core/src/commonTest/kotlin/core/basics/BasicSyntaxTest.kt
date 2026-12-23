@@ -350,3 +350,19 @@ class JumpsTest {
     @Test
     fun continueInDoWhileStillChecksTheCondition() = assertEquals(3, roundsWithContinue())
 }
+
+class ReviewQuizTest {
+    @Test
+    fun answers() {
+        assertEquals("3개, 평균 1333원", quizMixed())
+        assertEquals(listOf("짝수", "짝수", "홀수", "음수"), listOf(12, -4, 7, -3).map { quizOrder(it) })
+        assertEquals("10 4", quizLoop())
+    }
+
+    @Test
+    fun report() {
+        val sales = listOf(Sale("라테", 4_500, 2), Sale("쿠키", 2_000, 0), Sale("케이크", 6_000, 1))
+        assertEquals("1. 라테 9000원\n3. 케이크 6000원\n합계 15000원, 절반 넘음", salesReport(sales, goal = 20_000))
+        assertEquals("합계 0원, 더 힘내요", salesReport(emptyList(), goal = 100))
+    }
+}
