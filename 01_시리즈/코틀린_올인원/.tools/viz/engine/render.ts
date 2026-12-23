@@ -75,7 +75,7 @@ const LANE_STATE: Record<LanesView['lanes'][number]['state'], string> = {
 
 function renderLanes(v: LanesView): string {
   const lanes = v.lanes
-    .map((l) => `<div class="lane lane-${l.state}"><div class="lane-name">${esc(l.label)}</div><div class="lane-state">${LANE_STATE[l.state]}</div>${l.note ? `<div class="lane-note">${esc(l.note)}</div>` : ''}</div>`)
+    .map((l) => `<div class="lane lane-${l.state}"><div class="lane-name">${esc(l.label)}</div><div class="lane-state">${esc(l.stateText ?? LANE_STATE[l.state])}</div>${l.note ? `<div class="lane-note">${esc(l.note)}</div>` : ''}</div>`)
     .join('');
   const log = v.log.length
     ? `<ol class="log">${v.log.map((x) => `<li class="log-${esc(x.actor)}${x.fresh ? ' fresh' : ''}">${esc(x.text)}</li>`).join('')}</ol>`
@@ -108,7 +108,7 @@ export function viewToMarkdown(v: View): string {
       return `호출 스택:\n${f || '- (없음)'}\n\n함수 밖에 남는 것:\n${h || '- (없음)'}`;
     }
     case 'lanes': {
-      const l = v.lanes.map((x) => `- ${x.label}: ${LANE_STATE[x.state]}${x.note ? ` (${x.note})` : ''}`).join('\n');
+      const l = v.lanes.map((x) => `- ${x.label}: ${x.stateText ?? LANE_STATE[x.state]}${x.note ? ` (${x.note})` : ''}`).join('\n');
       const m = v.machine ? `\n\n${v.machine.title}: ${v.machine.fields.map((f) => `\`${f.name}\`=${f.value}`).join(', ')}` : '';
       return `${l}${m}`;
     }
