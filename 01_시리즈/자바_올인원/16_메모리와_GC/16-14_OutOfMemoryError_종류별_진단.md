@@ -156,12 +156,24 @@ FFM API(`Arena`)나 `Unsafe`로 네이티브 메모리를 직접 잡을 때 OS�
 컨테이너(쿠버네티스, 도커)의 메모리 한도는 **프로세스 전체**에 걸려요. 힙 + Metaspace + 코드 캐시 + 스레드 스택 + 다이렉트 버퍼 + GC 자료구조 + 네이티브 라이브러리를 합친 RSS가 한도를 넘으면, 리눅스 커널이 프로세스를 `SIGKILL`로 죽여요. 자바는 아무것도 할 수 없어요.
 
 - 자바 예외 없음, 힙 덤프 없음, `ExitOnOutOfMemoryError`·`OnOutOfMemoryError`도 안 돌아요.
-- 종료 코드는 137(128 + 9), 쿠버네티스 파드 상태는 `OOMKilled`, 노드의 커널 로그(`dmesg`)에 `Out of memory: Killed process …`가 남아요.
+- 종료 코드는 137(128 + 9), 쿠버네티스 파드 상태는 `OOMKilled`, 노드의 커널 로그(`dmesg`)에 `Memory cgroup out of memory: Killed process …`가 남아요(노드 전체의 메모리가 바닥난 경우는 앞의 `Memory cgroup` 없이 `Out of memory: Killed process …`).
 - 흔한 원인은 `-Xmx`를 컨테이너 한도와 같게 잡은 것이에요. 힙 밖 메모리(16-18에서 실측)가 들어갈 자리가 없어요. 컨테이너에서는 `-XX:MaxRAMPercentage`로 한도의 일부(보통 50~75%)만 힙에 주는 게 정석이에요(17-13).
 
-(이 경우는 컨테이너 권한이 필요해 이 노트에서 직접 재현하지 않았어요. 6절의 `ulimit` 실험은 커널 OOM Kill이 아니라 할당 실패를 보여 준 거예요.)
+한도 256 MiB짜리 도커 컨테이너에서 직접 죽여 봤어요(실습 ⑨). 세 번 모두 `HeapDumpOnOutOfMemoryError`와 `ExitOnOutOfMemoryError`를 켰어요.
 
-**핵심 정리** — 컨테이너 한도를 넘으면 커널이 프로세스를 죽여 자바 예외도 덤프도 없어요(종료 코드 137, `OOMKilled`). 힙을 한도에 꽉 맞추지 말고 힙 밖 메모리 자리를 남겨요.
+```text
+힙 50%(123 MiB), 힙에 200 MiB 필요              종료 코드   3 · OOMKilled=false · 덤프 1개 · "java.lang.OutOfMemoryError: Java heap space"
+힙 90%(224 MiB), 힙 180 + 다이렉트 80 MiB       종료 코드 137 · OOMKilled=true  · 덤프 0개 · (마지막 줄 "힙 180 MiB 잡음"에서 끊김)
+힙 50%(123 MiB), 힙 100 + 다이렉트 80 MiB       종료 코드   0 · OOMKilled=false · 끝까지 실행
+
+dmesg: Memory cgroup out of memory: Killed process 27993 (java) … anon-rss:260464kB, file-rss:24180kB …
+```
+
+첫 줄은 자바가 스스로 포기해서 메시지와 덤프를 남겼어요. 둘째 줄은 옵션을 똑같이 켰는데도 **아무 말 없이 끊겼어요.** 힙 180 MiB는 자기 최대치(224 MiB) 안이라 자바가 보기엔 문제가 없었고, 힙 밖까지 더한 합이 256 MiB에 닿은 순간 커널이 죽였어요. 힙 비율을 50%로 낮춘 셋째 줄은 같은 다이렉트 80 MiB를 쓰고도 살았어요.
+
+6절의 `ulimit` 실험은 이것과 달라요. 그때는 할당 요청이 거절돼서 자바가 예외를 던질 수 있었어요.
+
+**핵심 정리** — 컨테이너 한도를 넘으면 커널이 프로세스를 죽여, 덤프 옵션을 켜도 자바 예외도 덤프도 없어요(실측: 종료 코드 137, `OOMKilled=true`, 덤프 0개). 힙을 한도에 꽉 맞추지 말고 힙 밖 메모리 자리를 남겨요.
 
 ## 8. 증거를 남기는 설정
 
@@ -263,7 +275,7 @@ Unable to allocate (FFM)  없음                         반응 안 함 — catc
 
 ### 🛠️ 직접 해보기
 
-실습 파일: `_examples/16-14/` (`OomDiag.java` — ① 누수 vs 한 방, ② 누가 맞나, ③ GC overhead, ④ Metaspace, ⑤ 다이렉트, ⑥ 스레드, ⑦ 네이티브, ⑧ 덤프·옵션, 퀴즈 확인 `quiz/Quiz.java`). ⑥⑦은 `bash`의 `ulimit -v`를 써요(리눅스·맥).
+실습 파일: `_examples/16-14/` (`OomDiag.java` — ① 누수 vs 한 방, ② 누가 맞나, ③ GC overhead, ④ Metaspace, ⑤ 다이렉트, ⑥ 스레드, ⑦ 네이티브, ⑧ 덤프·옵션 / `OomKill.java`·`oomkill.sh` — ⑨ 커널 OOM Kill / 퀴즈 확인 `quiz/Quiz.java`). ⑥⑦은 `bash`의 `ulimit -v`를 써요(리눅스·맥). ⑨는 도커가 필요해요.
 
 > [!todo] 🛠️ 실습
 > ```bash
@@ -271,6 +283,7 @@ Unable to allocate (FFM)  없음                         반응 안 함 — catc
 > javac -d out OomDiag.java && java -Dstdout.encoding=UTF-8 -cp out OomDiag          # 약 2분
 > java -Xmx64m -Xlog:gc,gc+ergo -XX:+ExitOnOutOfMemoryError -Dstdout.encoding=UTF-8 -cp out OomDiag leak
 > java -XX:MaxMetaspaceSize=32m -Xlog:class+load:file=cl.log -Dstdout.encoding=UTF-8 -cp out OomDiag meta
+> sh oomkill.sh                                                                      # ⑨ 도커 필요
 > ```
 > **변형 과제**
 > 1. ①-2의 80 MiB를 40 MiB로 바꾸면 OOM이 나나요? 30 MiB면? G1의 영역 크기(16-08)로 결과를 설명해 보세요.
@@ -343,5 +356,6 @@ HotSpot은 힙·Metaspace 할당 실패를 `report_java_out_of_memory`로 보고
 ### 🔗 근거
 
 - 실행 확인(JDK 25.0.4, 리눅스 6.18 x86_64, 2 CPU): `OomDiag.java`(① `59M->59M(64M)` vs `11M->11M(64M)`·`gc+ergo` 순서·64 KiB 배열 935\~937개, ② 5번 중 범인 1·worker 2·logger 1·둘 다 1, ③ Parallel `GC overhead limit exceeded` 1.2\~1.3초 · G1·Serial·ZGC·한도 끈 Parallel은 `Java heap space`, ④ Metaspace 3,229개 · Compressed class space 8,061개(8m → 16m 조정 경고), ⑤ 1,000개 OK vs 16개째 OOM, ⑥ `ulimit -v 3000000`에서 스레드 9개 뒤 OOM과 `pthread_create failed (EAGAIN)` 경고, ⑦ `Unable to allocate 4294967296 bytes`, ⑧ 덤프 남음/없음·`ExitOnOutOfMemoryError` 종료 코드 3/0 표 · 같은 `ulimit`에서도 힙 OOM 덤프는 생성됨 확인 · `OnOutOfMemoryError` 실행), 퀴즈 2(`OK / Java / Cannot / Requested / OK`, 기본 세 번 + Serial·Parallel·ZGC)
+- 실행 확인(2026-12-23, `eclipse-temurin:25-jdk`, 도커 29.10.1, 리눅스 6.18 cgroup v1): `oomkill.sh`(⑨, 두 번 실행해 종료 코드·`OOMKilled`·덤프 수 같음, `dmesg`의 커널 로그)
 - ⚙️ HotSpot 소스(jdk25u): `gc/g1/g1CollectedHeap.cpp`(`update_gc_overhead_counter`, `satisfy_failed_allocation_helper`의 full compaction → maximal compaction), JDK 소스 `java/nio/Bits.java`(`waitForReferenceProcessing`, `System.gc()`, `MAX_SLEEPS = 9`)
 - Oracle "Troubleshooting Guide — Understand the OutOfMemoryError Exception", `-XX:+PrintFlagsFinal`(`UseGCOverheadLimit=true`, `GCTimeLimit=98`, `GCHeapFreeLimit=2`, `CompressedClassSpaceSize=1073741824`), JEP 122, JEP 454
