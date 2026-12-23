@@ -56,5 +56,5 @@ test('상태 머신: 단계 수는 실행 기록의 사건 수와 같고, 출력
   const last = steps.at(-1)!.view;
   assert.equal(last.type, 'lanes');
   const golden = read('_examples/golden/conc-state-machine-demo.txt').trim().split('\n');
-  assert.deepEqual(last.type === 'lanes' ? last.log.map((x) => x.text) : [], golden);
+  assert.deepEqual(last.type === 'lanes' ? last.log?.map((x) => x.text) : [], golden);
 });

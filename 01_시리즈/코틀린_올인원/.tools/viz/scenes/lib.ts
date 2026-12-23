@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
-import type { CodeBlock, Highlight, HighlightKind } from '../engine/types.ts';
+import type { CodeBlock, Highlight, HighlightKind, LanesView, Scenario, Step } from '../engine/types.ts';
 
 // ROOT = 시리즈 폴더(01_시리즈/코틀린_올인원). 장면 코드는 _examples/, 장면 정의는 .tools/viz/scenes/에 있다.
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -49,6 +49,34 @@ export function compileDiagnostics(): { compiler: string; diagnostics: CompileDi
 export function diagnosticAt(file: string, line: number) {
   const report = compileDiagnostics();
   const d = report.diagnostics.find((x) => x.file === file && x.line === line);
-  if (!d) throw new Error(`${file}:${line}에 기록된 진단이 없습니다 — .tools/scripts/offline/verify-jvm.sh --write 또는 Gradle 보고서를 다시 만드세요`);
+  if (!d) throw new Error(`${file}:${line}에 기록된 진단이 없습니다 — Gradle 작업 :verifier:writeCompileErrorReport로 보고서를 다시 만드세요`);
   return { name: d.name, message: d.message, compiler: report.compiler };
+}
+
+export interface LogEntry { text: string; line: number; thread: string }
+export type Lane = LanesView['lanes'][number];
+
+/** 로그 한 줄에 붙이는 설명. held는 그 순간 멈춰 있는 줄(코드 조각 안의 글자) */
+export interface LogPlan { text: string; caption: string; lanes: Lane[]; held?: string; predict?: Step['predict'] }
+
+/** 실제 실행에서 남긴 로그를 한 줄에 한 단계씩 보인다. 기록과 설명의 순서가 다르면 빌드를 실패시킨다 */
+export function logScenario(input: { id: string; label: string; note?: string; code: CodeBlock; more?: CodeBlock[]; entries: LogEntry[]; plans: LogPlan[] }): Scenario {
+  const { id, label, note, code, more = [], entries, plans } = input;
+  if (entries.length !== plans.length) throw new Error(`${id}: 기록 ${entries.length}개와 설명 ${plans.length}개의 수가 다릅니다`);
+  const steps = plans.map((plan, i): Step => {
+    const entry = entries[i];
+    if (entry.text !== plan.text) throw new Error(`${id} ${i + 1}번째 기록이 "${entry.text}"인데 설명은 "${plan.text}"입니다`);
+    return {
+      caption: plan.caption,
+      highlights: [{ file: code.file, line: entry.line, kind: 'active' }, ...(plan.held ? [hl(code, plan.held, 'suspended')] : [])],
+      view: {
+        type: 'lanes',
+        lanes: plan.lanes,
+        logTitle: 'log',
+        log: entries.slice(0, i + 1).map((e, k) => ({ actor: e.text.split(':')[0], text: e.text, fresh: k === i })),
+      },
+      predict: plan.predict,
+    };
+  });
+  return { id, label, note, code: [code, ...more], steps };
 }

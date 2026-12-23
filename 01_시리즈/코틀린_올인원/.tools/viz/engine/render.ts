@@ -77,13 +77,15 @@ function renderLanes(v: LanesView): string {
   const lanes = v.lanes
     .map((l) => `<div class="lane lane-${l.state}"><div class="lane-name">${esc(l.label)}</div><div class="lane-state">${esc(l.stateText ?? LANE_STATE[l.state])}</div>${l.note ? `<div class="lane-note">${esc(l.note)}</div>` : ''}</div>`)
     .join('');
-  const log = v.log.length
+  const title = esc(v.logTitle ?? '출력');
+  const entries = v.log?.length
     ? `<ol class="log">${v.log.map((x) => `<li class="log-${esc(x.actor)}${x.fresh ? ' fresh' : ''}">${esc(x.text)}</li>`).join('')}</ol>`
     : `<p class="empty">(아직 없음)</p>`;
+  const log = v.log ? `<section aria-label="${title}"><h4>${title}</h4>${entries}</section>` : '';
   const m = v.machine
     ? `<div class="machine"><h4>${esc(v.machine.title)}</h4><dl>${v.machine.fields.map((f) => `<div class="${f.changed ? 'changed' : ''}"><dt><code>${esc(f.name)}</code></dt><dd><code>${esc(f.value)}</code></dd></div>`).join('')}</dl>${v.machine.chain?.length ? `<p class="chain">continuation 사슬: ${v.machine.chain.map((c) => `<code>${esc(c)}</code>`).join(' → ')}</p>` : ''}${v.machine.note ? `<p class="note">${esc(v.machine.note)}</p>` : ''}</div>`
     : '';
-  return `<div class="lanes">${lanes}</div><div class="lanes-detail"><section aria-label="${esc(v.logTitle ?? '출력')}"><h4>${esc(v.logTitle ?? '출력')}</h4>${log}</section>${m}</div>`;
+  return `<div class="lanes">${lanes}</div><div class="lanes-detail">${log}${m}</div>`;
 }
 
 const NODE_MARK: Record<NonNullable<GraphView['rows'][number][number]['state']>, string> = { active: '▶ ', path: '· ', target: '✓ ', blocked: '✕ ' };

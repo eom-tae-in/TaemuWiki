@@ -1,35 +1,17 @@
 // V16 블로킹 vs 중단 — trace.json의 로그 순서를 따라가며 스레드와 두 코루틴의 상태를 보인다.
-import type { LanesView, SceneData, Scenario, Step } from '../../engine/types.ts';
-import { codeBlock, readJson, readSceneYml } from '../lib.ts';
+import type { SceneData } from '../../engine/types.ts';
+import { codeBlock, logScenario, readJson, readSceneYml, type Lane, type LogEntry, type LogPlan } from '../lib.ts';
 
-interface Entry { text: string; line: number; thread: string }
-interface Trace { source: string; runs: { blocking: Entry[]; suspending: Entry[] } }
-type Lane = LanesView['lanes'][number];
+interface Trace { source: string; runs: { blocking: LogEntry[]; suspending: LogEntry[] } }
 
 const lane = (id: string, state: Lane['state'], stateText: string, note?: string): Lane => ({ id, label: id === 'main' ? '스레드 main' : `${id} 코루틴`, state, stateText, note });
-
-interface Plan { text: string; caption: string; lanes: Lane[]; held?: string; predict?: Step['predict'] }
 
 export function build(): SceneData {
   const y = readSceneYml('conc-blocking-vs-suspending');
   const trace = readJson<Trace>('.tools/viz/scenes/conc-blocking-vs-suspending/trace.json');
 
-  const scenario = (id: 'blocking' | 'suspending', label: string, note: string, plans: Plan[]): Scenario => {
-    const code = codeBlock(trace.source, id);
-    const entries = trace.runs[id];
-    if (entries.length !== plans.length) throw new Error(`${id}: 기록 ${entries.length}개와 설명 ${plans.length}개의 수가 다릅니다`);
-    const steps = plans.map((plan, i): Step => {
-      if (entries[i].text !== plan.text) throw new Error(`${id} ${i + 1}번째 기록이 "${entries[i].text}"인데 설명은 "${plan.text}"입니다`);
-      const heldLine = plan.held ? code.startLine + code.lines.findIndex((l) => l.includes(plan.held!)) : undefined;
-      return {
-        caption: plan.caption,
-        highlights: [{ file: code.file, line: entries[i].line, kind: 'active' }, ...(heldLine ? [{ file: code.file, line: heldLine, kind: 'suspended' as const }] : [])],
-        view: { type: 'lanes', lanes: plan.lanes, logTitle: 'log', log: entries.slice(0, i + 1).map((e, k) => ({ actor: e.text.slice(0, 2), text: e.text, fresh: k === i })) },
-        predict: plan.predict,
-      };
-    });
-    return { id, label, note, code: [code], steps };
-  };
+  const scenario = (id: 'blocking' | 'suspending', label: string, note: string, plans: LogPlan[]) =>
+    logScenario({ id, label, note, code: codeBlock(trace.source, id), entries: trace.runs[id], plans });
 
   const scenarios = [
     scenario('blocking', '① Thread.sleep: 스레드째 멈춰요', '끝나기까지 200 + 100 = 300ms예요. 두 일이 한 줄로 섰어요.', [

@@ -2,6 +2,9 @@
 // 예제 코드는 관찰당하는 것을 모른다. 로그 목록(MutableList)만 바꿔 끼운다.
 package conc.trace
 
+import conc.context.cancelSoupOnly
+import conc.context.shrinkOffScreen
+import conc.context.shrinkOnScreen
 import conc.coroutines.planTrip
 import conc.coroutines.planTripSoldOut
 import conc.coroutines.tripReport
@@ -76,7 +79,7 @@ private class JobTreeWatcher(private val sourceFile: String, private val rootNam
             driver.children.forEach { discover(it, rootName, 0) }
             scheduler.runCurrent()
             driver.children.forEach { discover(it, rootName, 0) }
-            if (log.events.size > logged || finished.size > done) {
+            if (moments.isEmpty() || log.events.size > logged || finished.size > done) {
                 moments += linkedMapOf(
                     "time" to scheduler.currentTime,
                     "log" to log.events.drop(logged),
@@ -104,12 +107,21 @@ private class JobTreeWatcher(private val sourceFile: String, private val rootNam
     private fun stateOf(job: Job): String = job.toString().substringAfter('{').substringBefore('}')
 }
 
+private fun dispatchers() = trace(
+    "conc-dispatchers", "$SOURCES/jvmMain/kotlin/conc/context/Threads.kt",
+    linkedMapOf(
+        "on-screen" to lines("Threads.kt") { shrinkOnScreen(it) },
+        "off-screen" to lines("Threads.kt") { shrinkOffScreen(it) },
+    ),
+)
+
 private fun jobTree() = trace(
     "conc-job-tree", "$SOURCES/commonMain/kotlin/conc/coroutines/Structured.kt",
     linkedMapOf(
         "waits" to JobTreeWatcher("Structured.kt", "여행").watch(50, 400) { tripReport(it, ::planTrip) },
         "fails" to JobTreeWatcher("Structured.kt", "여행").watch(50, 400) { tripReport(it, ::planTripSoldOut) },
+        "cancels-part" to JobTreeWatcher("JobTree.kt", "부른 곳").watch(50, 400) { cancelSoupOnly(it) },
     ),
 )
 
-fun sceneTraces(): Map<String, String> = mapOf(blockingAndSuspending(), jobTree())
+fun sceneTraces(): Map<String, String> = mapOf(blockingAndSuspending(), dispatchers(), jobTree())

@@ -6,7 +6,7 @@ const SRC = '_examples/core/src/commonMain/kotlin/core/intro/PlatformLayers.kt';
 
 type Lane = LanesView['lanes'][number];
 type LaneState = Lane['state'];
-type LogLine = LanesView['log'][number];
+type LogLine = NonNullable<LanesView['log']>[number];
 
 const PLATFORMS = ['jvm', 'js', 'wasm', 'native'] as const;
 type Platform = (typeof PLATFORMS)[number];
