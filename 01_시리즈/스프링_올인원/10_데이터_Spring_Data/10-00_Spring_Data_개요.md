@@ -93,7 +93,7 @@ flowchart LR
 | ✅ | [[10-10_Spring_Data_JDBC\|10-10 Spring Data JDBC]] | JPA 없이 단순하게 객체를 저장하는 방식은? | 🟡 |  |  |
 | ✅ | [[10-11_Spring_Data_Redis\|10-11 Spring Data Redis]] | 캐시·세션·랭킹·분산 락에 Redis를 어떻게 쓸까? | 🟡 |  |  |
 | ✅ | [[10-12_Spring_Data_MongoDB\|10-12 Spring Data MongoDB]] | 문서 DB를 스프링으로 다루려면? | 🟡 |  |  |
-| ⬜ | [[10-13_Spring_Data_Elasticsearch\|10-13 Spring Data Elasticsearch]] | 검색 엔진을 스프링과 연동하려면? | 🟡 |  |  |
+| ✅ | [[10-13_Spring_Data_Elasticsearch\|10-13 Spring Data Elasticsearch]] | 검색 엔진을 스프링과 연동하려면? | 🟡 |  |  |
 | ⬜ | [[10-14_Spring_Data_R2DBC\|10-14 Spring Data R2DBC (리액티브 관계형)]] | 논블로킹으로 RDB를 쓰려면? | 🔴 |  |  |
 | ⬜ | [[10-15_기타_저장소_지도\|10-15 그 밖의 저장소]] | 그 밖의 Spring Data 모듈은 언제 쓸까? | 🟢 |  |  |
 | ⬜ | [[10-16_Spring_Data_REST\|10-16 Spring Data REST]] | 리포지토리를 그대로 REST API로 노출하면? | 🟢 |  |  |

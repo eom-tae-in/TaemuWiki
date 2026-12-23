@@ -269,7 +269,7 @@ public void transfer() { template.insert(a); template.insert(b); throw new Illeg
 > ✅ 여러 문서 트랜잭션을 지원해요. 다만 자주 필요하다면 문서를 잘못 나눈 신호일 수 있어요. 한 장이면 트랜잭션 없이도 원자적이에요.
 
 > [!failure] ❌ 오해 3: "`@DBRef`는 JPA의 연관관계와 같다"
-> ✅ 조인이 아니라 **따로 조회**예요. 글 3개를 읽자 작성자 조회가 3번 더 나갔어요(실행 확인). 번호만 저장하고 필요할 때 `findAllById`로 한 번에 가져오는 편이 낫습니다. 게으르게 읽는 `@DocumentReference(lazy = true)`도 건드리는 순간 하나씩 나가요.
+> ✅ 조인이 아니라 **따로 조회**예요. 글 3개를 읽자 작성자 조회가 3번 더 나갔어요(실행 확인). 번호만 저장하고 필요할 때 `findAllById`로 한 번에 가져오는 편이 나아요. 게으르게 읽는 `@DocumentReference(lazy = true)`도 건드리는 순간 하나씩 나가요.
 
 > [!failure] ❌ 오해 4: "관계형 DB보다 빠르다"
 > ✅ 한 덩어리를 통째로 읽는 일에는 유리해요. 여러 조건으로 묶고 합치는 보고서에는 관계형이 편하고 빠를 때가 많아요. PostgreSQL의 `jsonb`로 충분한 경우도 많고요.
