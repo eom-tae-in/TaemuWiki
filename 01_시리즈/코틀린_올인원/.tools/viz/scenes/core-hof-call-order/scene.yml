@@ -1,0 +1,21 @@
+id: core-hof-call-order
+code: V05
+title: 고차 함수에서 람다가 실행되는 시점
+kind: T
+learning_goal: >
+  람다를 넘기는 것과 부르는 것이 다른 일이라는 것, 그리고 람다의 본문은 그것을 부른 함수의
+  프레임 위에서 실행된다는 것을 호출 스택으로 설명할 수 있어요.
+misconceptions:
+  - "람다를 넘기는 순간 본문이 실행된다"
+  - "람다는 언제나 넘긴 함수가 끝나기 전에 실행된다"
+  - "람다 안의 코드는 그것을 쓴 함수의 프레임에서 실행된다"
+docs: ["12-08"]
+data: hand
+model: concept
+model_note: >
+  호출 순서와 기록은 실제로 실행해 테스트로 확인한 결과예요(FunctionsTest.higherOrder). 프레임과 상자 그림은
+  이해를 돕는 개념 모델이라, 컴파일러가 실제로 만드는 객체와는 모양이 다를 수 있어요.
+layers: [language]
+sources: [kotlin-docs:lambdas, repo:test#FunctionsTest]
+verified_with: { kotlin: "2.4.21", jdk: "21" }
+priority: P2

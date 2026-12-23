@@ -1,6 +1,6 @@
 // TaemuWiki 이전(ADR-0007)용 일회성 변환: 노트 안의 설계 키 링크를 파일 이름 링크로 바꾼다.
 //   [[@core.functions.closures|클로저]] → [[12-06_클로저|클로저]]
-//   [[@exercise]] → 그 파트의 실습 노트 (예: [[실습_12_클로저]])
+//   [[@exercise]] → 그 파트의 실습 노트 (예: [[실습_12_함수와_람다]])
 // 장 개요 키(예: core.null-safety)는 파트 지도로 바꾼다. 시각화 장면·계획의 docs 키도 노트 id로 바꾼다.
 // 사용: node migrate/resolve-keys.mjs <파일>...   |   node migrate/resolve-keys.mjs --viz
 import fs from 'node:fs';
