@@ -182,6 +182,10 @@ sources:
   kotlin-api:SequenceScope: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.sequences/-sequence-scope/", kind: api, checked: 2026-12-23 }
   kotlin-stdlib:ContinuationImpl: { url: "https://github.com/JetBrains/kotlin/blob/v2.5.0/libraries/stdlib/jvm/src/kotlin/coroutines/jvm/internal/ContinuationImpl.kt", kind: repo, checked: 2026-12-23 }
   kotlin-stdlib:SequenceBuilder: { url: "https://github.com/JetBrains/kotlin/blob/v2.5.0/libraries/stdlib/src/kotlin/collections/SequenceBuilder.kt", kind: repo, checked: 2026-12-23 }
+  kotlin-stdlib:Intrinsics: { url: "https://github.com/JetBrains/kotlin/blob/v2.5.0/libraries/stdlib/jvm/runtime/kotlin/jvm/internal/Intrinsics.java", kind: repo, checked: 2026-12-24 }
+  kotlin-stdlib:TypeIntrinsics: { url: "https://github.com/JetBrains/kotlin/blob/v2.5.0/libraries/stdlib/jvm/runtime/kotlin/jvm/internal/TypeIntrinsics.java", kind: repo, checked: 2026-12-24 }
+  kotlin-stdlib:LazyJVM: { url: "https://github.com/JetBrains/kotlin/blob/v2.5.0/libraries/stdlib/jvm/src/kotlin/util/LazyJVM.kt", kind: repo, checked: 2026-12-24 }
+  kotlin-docs:whatsnew14: { url: "https://kotlinlang.org/docs/whatsnew14.html", kind: docs, checked: 2026-12-24 }
   kotlin-api:kotlin.concurrent.atomics: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.concurrent.atomics/", kind: api, checked: 2026-10-22 }
 
   # --- 라이브러리 저장소 ---

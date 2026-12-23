@@ -1,0 +1,235 @@
+# 바이트코드 스냅숏: inline-shapes
+# Kotlin 2.5.0 · JDK 21 · javap -c -p · 클래스패스 집합: default
+# 생성: _examples/verifier (BytecodeSnapshots.kt). 손으로 고치지 마세요. 상수 풀 번호는 #_로 정규화했습니다.
+
+Compiled from "InlineShapes.kt"
+// region InlineShapesKt.header
+public final class interop.compiled.InlineShapesKt {
+// endregion
+// region InlineShapesKt.repeatPlain
+  public static final void repeatPlain(int, kotlin.jvm.functions.Function1<? super java.lang.Integer, kotlin.Unit>);
+    Code:
+       0: aload_1
+       1: ldc           #_ // String action
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: iconst_0
+       7: istore_2
+       8: iload_2
+       9: iload_0
+      10: if_icmpge     30
+      13: aload_1
+      14: iload_2
+      15: invokestatic  #_ // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      18: invokeinterface #_ // InterfaceMethod kotlin/jvm/functions/Function1.invoke:(Ljava/lang/Object;)Ljava/lang/Object;
+      23: pop
+      24: iinc          2, 1
+      27: goto          8
+      30: return
+
+// endregion
+// region InlineShapesKt.repeatInlined
+  public static final void repeatInlined(int, kotlin.jvm.functions.Function1<? super java.lang.Integer, kotlin.Unit>);
+    Code:
+       0: aload_1
+       1: ldc           #_ // String action
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: iconst_0
+       7: istore_2
+       8: iconst_0
+       9: istore_3
+      10: iload_3
+      11: iload_0
+      12: if_icmpge     32
+      15: aload_1
+      16: iload_3
+      17: invokestatic  #_ // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      20: invokeinterface #_ // InterfaceMethod kotlin/jvm/functions/Function1.invoke:(Ljava/lang/Object;)Ljava/lang/Object;
+      25: pop
+      26: iinc          3, 1
+      29: goto          10
+      32: return
+
+// endregion
+// region InlineShapesKt.sumPlain
+  public static final int sumPlain(int);
+    Code:
+       0: new           #_ // class kotlin/jvm/internal/Ref$IntRef
+       3: dup
+       4: invokespecial #_ // Method kotlin/jvm/internal/Ref$IntRef."<init>":()V
+       7: astore_1
+       8: iload_0
+       9: aload_1
+      10: invokedynamic #_ // InvokeDynamic #_:invoke:(Lkotlin/jvm/internal/Ref$IntRef;)Lkotlin/jvm/functions/Function1;
+      15: invokestatic  #_ // Method repeatPlain:(ILkotlin/jvm/functions/Function1;)V
+      18: aload_1
+      19: getfield      #_ // Field kotlin/jvm/internal/Ref$IntRef.element:I
+      22: ireturn
+
+// endregion
+// region InlineShapesKt.sumInlined
+  public static final int sumInlined(int);
+    Code:
+       0: iconst_0
+       1: istore_1
+       2: iload_0
+       3: istore_2
+       4: iconst_0
+       5: istore_3
+       6: iconst_0
+       7: istore        4
+       9: iload         4
+      11: iload_2
+      12: if_icmpge     33
+      15: iload         4
+      17: istore        5
+      19: iconst_0
+      20: istore        6
+      22: iload_1
+      23: iload         5
+      25: iadd
+      26: istore_1
+      27: iinc          4, 1
+      30: goto          9
+      33: nop
+      34: iload_1
+      35: ireturn
+
+// endregion
+// region InlineShapesKt.isA
+  public static final <T> boolean isA(java.lang.Object);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String <this>
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: iconst_0
+       7: istore_1
+       8: aload_0
+       9: iconst_3
+      10: ldc           #_ // String T
+      12: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.reifiedOperationMarker:(ILjava/lang/String;)V
+      15: instanceof    #_ // class java/lang/Object
+      18: ireturn
+
+// endregion
+// region InlineShapesKt.isText
+  public static final boolean isText(java.lang.Object);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String value
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: astore_1
+       8: iconst_0
+       9: istore_2
+      10: aload_1
+      11: instanceof    #_ // class java/lang/String
+      14: ireturn
+
+// endregion
+// region InlineShapesKt.labeled
+  public static final <T> T labeled(java.lang.String, kotlin.jvm.functions.Function0<? extends T>);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String name
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_1
+       7: ldc           #_ // String block
+       9: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+      12: iconst_0
+      13: istore_2
+      14: aload_0
+      15: checkcast     #_ // class java/lang/CharSequence
+      18: invokeinterface #_ // InterfaceMethod java/lang/CharSequence.length:()I
+      23: ifle          30
+      26: iconst_1
+      27: goto          31
+      30: iconst_0
+      31: ifne          51
+      34: iconst_0
+      35: istore_3
+      36: ldc           #_ // String 이름이 비었어요
+      38: astore_3
+      39: new           #_ // class java/lang/IllegalStateException
+      42: dup
+      43: aload_3
+      44: invokevirtual #_ // Method java/lang/Object.toString:()Ljava/lang/String;
+      47: invokespecial #_ // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+      50: athrow
+      51: aload_1
+      52: invokeinterface #_ // InterfaceMethod kotlin/jvm/functions/Function0.invoke:()Ljava/lang/Object;
+      57: areturn
+
+// endregion
+// region InlineShapesKt.crashInside
+  public static final int crashInside();
+    Code:
+       0: ldc           #_ // String
+       2: astore_0
+       3: iconst_0
+       4: istore_1
+       5: aload_0
+       6: checkcast     #_ // class java/lang/CharSequence
+       9: invokeinterface #_ // InterfaceMethod java/lang/CharSequence.length:()I
+      14: ifle          20
+      17: goto          37
+      20: iconst_0
+      21: istore_2
+      22: ldc           #_ // String 이름이 비었어요
+      24: astore_2
+      25: new           #_ // class java/lang/IllegalStateException
+      28: dup
+      29: aload_2
+      30: invokevirtual #_ // Method java/lang/Object.toString:()Ljava/lang/String;
+      33: invokespecial #_ // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+      36: athrow
+      37: iconst_0
+      38: istore_3
+      39: iconst_1
+      40: nop
+      41: ireturn
+
+// endregion
+// region InlineShapesKt.crashInLambda
+  public static final int crashInLambda();
+    Code:
+       0: ldc           #_ // String 계산
+       2: astore_0
+       3: iconst_0
+       4: istore_1
+       5: aload_0
+       6: checkcast     #_ // class java/lang/CharSequence
+       9: invokeinterface #_ // InterfaceMethod java/lang/CharSequence.length:()I
+      14: ifle          20
+      17: goto          37
+      20: iconst_0
+      21: istore_2
+      22: ldc           #_ // String 이름이 비었어요
+      24: astore_2
+      25: new           #_ // class java/lang/IllegalStateException
+      28: dup
+      29: aload_2
+      30: invokevirtual #_ // Method java/lang/Object.toString:()Ljava/lang/String;
+      33: invokespecial #_ // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+      36: athrow
+      37: iconst_0
+      38: istore_3
+      39: ldc           #_ // String 열
+      41: invokestatic  #_ // Method java/lang/Integer.parseInt:(Ljava/lang/String;)I
+      44: nop
+      45: nop
+      46: ireturn
+
+// endregion
+// region InlineShapesKt.sumPlain$lambda$0
+  private static final kotlin.Unit sumPlain$lambda$0(kotlin.jvm.internal.Ref$IntRef, int);
+    Code:
+       0: aload_0
+       1: aload_0
+       2: getfield      #_ // Field kotlin/jvm/internal/Ref$IntRef.element:I
+       5: iload_1
+       6: iadd
+       7: putfield      #_ // Field kotlin/jvm/internal/Ref$IntRef.element:I
+      10: getstatic     #_ // Field kotlin/Unit.INSTANCE:Lkotlin/Unit;
+      13: areturn
+// endregion
+}

@@ -1,0 +1,246 @@
+# 바이트코드 스냅숏: delegate-shapes
+# Kotlin 2.5.0 · JDK 21 · javap -c -p · 클래스패스 집합: default
+# 생성: _examples/verifier (BytecodeSnapshots.kt). 손으로 고치지 마세요. 상수 풀 번호는 #_로 정규화했습니다.
+
+Compiled from "DelegateShapes.kt"
+// region Profile.header
+public final class interop.compiled.Profile {
+  static final kotlin.reflect.KProperty<java.lang.Object>[] $$delegatedProperties;
+
+  private final interop.compiled.Logged nickname$delegate;
+
+// endregion
+// region Profile.<init>
+  public interop.compiled.Profile();
+    Code:
+       0: aload_0
+       1: invokespecial #_ // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: new           #_ // class interop/compiled/Logged
+       8: dup
+       9: ldc           #_ // String 손님
+      11: invokespecial #_ // Method interop/compiled/Logged."<init>":(Ljava/lang/String;)V
+      14: putfield      #_ // Field nickname$delegate:Linterop/compiled/Logged;
+      17: return
+
+// endregion
+// region Profile.getNickname
+  public final java.lang.String getNickname();
+    Code:
+       0: aload_0
+       1: getfield      #_ // Field nickname$delegate:Linterop/compiled/Logged;
+       4: aload_0
+       5: getstatic     #_ // Field $$delegatedProperties:[Lkotlin/reflect/KProperty;
+       8: iconst_0
+       9: aaload
+      10: invokevirtual #_ // Method interop/compiled/Logged.getValue:(Ljava/lang/Object;Lkotlin/reflect/KProperty;)Ljava/lang/String;
+      13: areturn
+
+// endregion
+// region Profile.setNickname
+  public final void setNickname(java.lang.String);
+    Code:
+       0: aload_1
+       1: ldc           #_ // String <set-?>
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: getfield      #_ // Field nickname$delegate:Linterop/compiled/Logged;
+      10: aload_0
+      11: getstatic     #_ // Field $$delegatedProperties:[Lkotlin/reflect/KProperty;
+      14: iconst_0
+      15: aaload
+      16: aload_1
+      17: invokevirtual #_ // Method interop/compiled/Logged.setValue:(Ljava/lang/Object;Lkotlin/reflect/KProperty;Ljava/lang/String;)V
+      20: return
+
+// endregion
+// region Profile.<clinit>
+  static {};
+    Code:
+       0: iconst_1
+       1: anewarray     #_ // class kotlin/reflect/KProperty
+       4: astore_0
+       5: aload_0
+       6: iconst_0
+       7: new           #_ // class kotlin/jvm/internal/MutablePropertyReference1Impl
+      10: dup
+      11: ldc           #_ // class interop/compiled/Profile
+      13: ldc           #_ // String nickname
+      15: ldc           #_ // String getNickname()Ljava/lang/String;
+      17: iconst_0
+      18: invokespecial #_ // Method kotlin/jvm/internal/MutablePropertyReference1Impl."<init>":(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;I)V
+      21: aastore
+      22: aload_0
+      23: putstatic     #_ // Field $$delegatedProperties:[Lkotlin/reflect/KProperty;
+      26: return
+// endregion
+}
+Compiled from "DelegateShapes.kt"
+// region Report.header
+public final class interop.compiled.Report {
+  private final kotlin.Lazy body$delegate;
+
+// endregion
+// region Report.<init>
+  public interop.compiled.Report();
+    Code:
+       0: aload_0
+       1: invokespecial #_ // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: invokedynamic #_ // InvokeDynamic #_:invoke:()Lkotlin/jvm/functions/Function0;
+      10: invokestatic  #_ // Method kotlin/LazyKt.lazy:(Lkotlin/jvm/functions/Function0;)Lkotlin/Lazy;
+      13: putfield      #_ // Field body$delegate:Lkotlin/Lazy;
+      16: return
+
+// endregion
+// region Report.getBody
+  public final java.lang.String getBody();
+    Code:
+       0: aload_0
+       1: getfield      #_ // Field body$delegate:Lkotlin/Lazy;
+       4: astore_1
+       5: aload_1
+       6: invokeinterface #_ // InterfaceMethod kotlin/Lazy.getValue:()Ljava/lang/Object;
+      11: checkcast     #_ // class java/lang/String
+      14: areturn
+
+// endregion
+// region Report.body_delegate$lambda$0
+  private static final java.lang.String body_delegate$lambda$0();
+    Code:
+       0: ldc           #_ // String 본문
+       2: areturn
+// endregion
+}
+Compiled from "DelegateShapes.kt"
+// region Settings.header
+public final class interop.compiled.Settings {
+  private int fontSize;
+
+// endregion
+// region Settings.<init>
+  public interop.compiled.Settings(int);
+    Code:
+       0: aload_0
+       1: invokespecial #_ // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iload_1
+       6: putfield      #_ // Field fontSize:I
+       9: nop
+      10: return
+
+// endregion
+// region Settings.getFontSize
+  public final int getFontSize();
+    Code:
+       0: aload_0
+       1: getfield      #_ // Field fontSize:I
+       4: ireturn
+
+// endregion
+// region Settings.setFontSize
+  public final void setFontSize(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #_ // Field fontSize:I
+       5: return
+
+// endregion
+// region Settings.getSize
+  public final int getSize();
+    Code:
+       0: aload_0
+       1: getfield      #_ // Field fontSize:I
+       4: ireturn
+
+// endregion
+// region Settings.setSize
+  public final void setSize(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #_ // Field fontSize:I
+       5: return
+
+// endregion
+// region Settings.getSize$annotations
+  public static void getSize$annotations();
+    Code:
+       0: return
+
+// endregion
+// region Settings.getSize$delegate
+  private static java.lang.Object getSize$delegate(interop.compiled.Settings);
+    Code:
+       0: new           #_ // class kotlin/jvm/internal/MutablePropertyReference0Impl
+       3: dup
+       4: aload_0
+       5: ldc           #_ // class interop/compiled/Settings
+       7: ldc           #_ // String fontSize
+       9: ldc           #_ // String getFontSize()I
+      11: iconst_0
+      12: invokespecial #_ // Method kotlin/jvm/internal/MutablePropertyReference0Impl."<init>":(Ljava/lang/Object;Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;I)V
+      15: areturn
+// endregion
+}
+Compiled from "DelegateShapes.kt"
+// region Row.header
+public final class interop.compiled.Row {
+  static final kotlin.reflect.KProperty<java.lang.Object>[] $$delegatedProperties;
+
+  private final java.util.Map title$delegate;
+
+// endregion
+// region Row.<init>
+  public interop.compiled.Row(java.util.Map<java.lang.String, ? extends java.lang.Object>);
+    Code:
+       0: aload_1
+       1: ldc           #_ // String values
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: invokespecial #_ // Method java/lang/Object."<init>":()V
+      10: aload_0
+      11: aload_1
+      12: putfield      #_ // Field title$delegate:Ljava/util/Map;
+      15: return
+
+// endregion
+// region Row.getTitle
+  public final java.lang.String getTitle();
+    Code:
+       0: aload_0
+       1: getfield      #_ // Field title$delegate:Ljava/util/Map;
+       4: astore_1
+       5: getstatic     #_ // Field $$delegatedProperties:[Lkotlin/reflect/KProperty;
+       8: iconst_0
+       9: aaload
+      10: aload_1
+      11: swap
+      12: invokeinterface #_ // InterfaceMethod kotlin/reflect/KProperty.getName:()Ljava/lang/String;
+      17: invokestatic  #_ // Method kotlin/collections/MapsKt.getOrImplicitDefaultNullable:(Ljava/util/Map;Ljava/lang/Object;)Ljava/lang/Object;
+      20: checkcast     #_ // class java/lang/String
+      23: areturn
+
+// endregion
+// region Row.<clinit>
+  static {};
+    Code:
+       0: iconst_1
+       1: anewarray     #_ // class kotlin/reflect/KProperty
+       4: astore_0
+       5: aload_0
+       6: iconst_0
+       7: new           #_ // class kotlin/jvm/internal/PropertyReference1Impl
+      10: dup
+      11: ldc           #_ // class interop/compiled/Row
+      13: ldc           #_ // String title
+      15: ldc           #_ // String getTitle()Ljava/lang/String;
+      17: iconst_0
+      18: invokespecial #_ // Method kotlin/jvm/internal/PropertyReference1Impl."<init>":(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;I)V
+      21: aastore
+      22: aload_0
+      23: putstatic     #_ // Field $$delegatedProperties:[Lkotlin/reflect/KProperty;
+      26: return
+// endregion
+}

@@ -215,6 +215,23 @@
     { "file": "_examples/core/src/compileErrors/kotlin/core/types/ValueClassRules.kt", "line": 15, "name": "ARGUMENT_TYPE_MISMATCH", "message": "Argument type mismatch: actual type is 'TicketId', but 'BuyerId' was expected." },
     { "file": "_examples/core/src/compileErrors/kotlin/core/types/ValueClassRules.kt", "line": 16, "name": "ARGUMENT_TYPE_MISMATCH", "message": "Argument type mismatch: actual type is 'BuyerId', but 'TicketId' was expected." },
     { "file": "_examples/core/src/compileErrors/kotlin/core/types/WhatTypesDoRules.kt", "line": 10, "name": "ARGUMENT_TYPE_MISMATCH", "message": "Argument type mismatch: actual type is 'Int', but 'Wallet' was expected." },
-    { "file": "_examples/core/src/compileErrors/kotlin/core/types/WhatTypesDoRules.kt", "line": 10, "name": "ARGUMENT_TYPE_MISMATCH", "message": "Argument type mismatch: actual type is 'Wallet', but 'Int' was expected." }
+    { "file": "_examples/core/src/compileErrors/kotlin/core/types/WhatTypesDoRules.kt", "line": 10, "name": "ARGUMENT_TYPE_MISMATCH", "message": "Argument type mismatch: actual type is 'Wallet', but 'Int' was expected." },
+    { "file": "_examples/java-interop/src/compileErrors/kotlin/interop/JavaHabits.kt", "line": 6, "name": "RETURN_TYPE_MISMATCH", "message": "Return type mismatch: expected 'Long', actual 'Int'." },
+    { "file": "_examples/java-interop/src/compileErrors/kotlin/interop/JavaHabits.kt", "line": 13, "name": "FINAL_SUPERTYPE", "message": "This type is final, so it cannot be extended." },
+    { "file": "_examples/java-interop/src/compileErrors/kotlin/interop/JavaHabits.kt", "line": 19, "name": "INACCESSIBLE_OUTER_CLASS_RECEIVER", "message": "Outer class 'class Cafe : Any' of non-inner class cannot be used as receiver." },
+    { "file": "_examples/java-interop/src/compileErrors/kotlin/interop/JavaHabits.kt", "line": 29, "name": "INVISIBLE_REFERENCE", "message": "Cannot access 'val code: String': it is protected in 'interop.errors.Safe'." },
+    { "file": "_examples/java-interop/src/compileErrors/kotlin/interop/JavaHabits.kt", "line": 34, "name": "RETURN_TYPE_MISMATCH", "message": "Return type mismatch: expected 'Array<Any>', actual 'Array<Int>'." },
+    { "file": "_examples/java-interop/src/compileErrors/kotlin/interop/JavaHabits.kt", "line": 41, "name": "ASSIGNMENT_IN_EXPRESSION_CONTEXT", "message": "Only expressions are allowed in this context." },
+    { "file": "_examples/java-interop/src/compileErrors/kotlin/interop/NullnessRules.kt", "line": 7, "name": "UNSAFE_CALL", "message": "Unsafe call on receiver of nullable type 'String?'. Consider using a safe call '?.' or non-null asserted call '!!.'." },
+    { "file": "_examples/java-interop/src/compileErrors/kotlin/interop/NullnessRules.kt", "line": 9, "name": "RETURN_TYPE_MISMATCH", "message": "Return type mismatch: expected 'String', actual 'String?'." },
+    { "file": "_examples/java-interop/src/compileErrors/kotlin/interop/TypeNames.kt", "line": 11, "name": "INITIALIZER_TYPE_MISMATCH", "message": "Initializer type mismatch: expected 'Nothing', actual 'String!'." },
+    { "file": "_examples/java-interop/src/compileErrors/kotlin/interop/TypeNames.kt", "line": 18, "name": "INITIALIZER_TYPE_MISMATCH", "message": "Initializer type mismatch: expected 'Nothing', actual 'Named & Priced'." },
+    { "file": "_examples/java-interop/src/compileErrors/kotlin/interop/TypeNames.kt", "line": 25, "name": "INITIALIZER_TYPE_MISMATCH", "message": "Initializer type mismatch: expected 'Nothing', actual 'T (of fun <T> notNull) & Any'." },
+    { "file": "_examples/java-interop/src/compileErrors/kotlin/interop/TypeNames.kt", "line": 31, "name": "INITIALIZER_TYPE_MISMATCH", "message": "Initializer type mismatch: expected 'Nothing', actual 'List<Int>'." },
+    { "file": "_examples/java-interop/src/compileErrors/kotlin/interop/TypeNames.kt", "line": 32, "name": "INITIALIZER_TYPE_MISMATCH", "message": "Initializer type mismatch: expected 'Nothing', actual 'List<Long>'." },
+    { "file": "_examples/java-interop/src/compileErrors/kotlin/interop/TypeNames.kt", "line": 33, "name": "INITIALIZER_TYPE_MISMATCH", "message": "Initializer type mismatch: expected 'Nothing', actual 'List<Byte>'." },
+    { "file": "_examples/java-interop/src/compileErrors/kotlin/interop/TypeNames.kt", "line": 39, "name": "INITIALIZER_TYPE_MISMATCH", "message": "Initializer type mismatch: expected 'Long', actual 'Int'." },
+    { "file": "_examples/java-interop/src/compileErrors/kotlin/interop/TypeNames.kt", "line": 40, "name": "INITIALIZER_TYPE_MISMATCH", "message": "Initializer type mismatch: expected 'Byte', actual 'Int'." },
+    { "file": "_examples/java-interop/src/compileErrors/kotlin/interop/TypeNames.kt", "line": 41, "name": "EQUALITY_NOT_APPLICABLE", "message": "Operator '==' cannot be applied to 'Long' and 'Int'." }
   ]
 }
