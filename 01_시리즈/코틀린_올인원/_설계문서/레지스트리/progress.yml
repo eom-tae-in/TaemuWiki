@@ -2,9 +2,9 @@
 generated_on: '2026-12-23'
 total: 476
 byStatus:
-  planned: 240
+  planned: 235
   draft: 1
-  review: 235
+  review: 240
   verified: 0
   outdated: 0
 byPhase:
@@ -31,9 +31,9 @@ byPhase:
     outdated: 0
   '3':
     total: 97
-    planned: 8
+    planned: 3
     draft: 0
-    review: 89
+    review: 94
     verified: 0
     outdated: 0
   '4':
@@ -1259,3 +1259,28 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-23'
+  - id: 62-04
+    file: 62-04_Default_디스패처에서의_블로킹_호출
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 62-05
+    file: 62-05_GlobalScope로_인한_코루틴_누수
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 62-06
+    file: 62-06_runCatching이_취소를_삼키는_문제
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 62-07
+    file: 62-07_StateFlow가_반복_이벤트를_버리는_문제
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 62-08
+    file: 62-08_SupervisorJob을_인자로_넘기는_실수
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
