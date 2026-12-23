@@ -1,0 +1,20 @@
+id: core-extension-dispatch
+code: V07
+title: 확장 함수의 정적 해석
+kind: M
+learning_goal: >
+  확장 함수는 변수의 선언된 타입으로, 멤버 함수는 실제 객체로 골라진다는 것을 예측하고,
+  이름과 인자가 같으면 멤버가 이긴다는 것을 설명할 수 있어요.
+misconceptions:
+  - "확장 함수도 실제 객체의 타입에 맞는 것이 불린다"
+  - "확장 함수로 멤버 함수를 바꿀 수 있다"
+docs: ["16-01"]
+data: hand
+model: observed
+model_note: >
+  고른 함수와 결과는 실제로 실행해 테스트로 확인한 것이에요(ExtensionsTest).
+  "컴파일할 때"와 "실행할 때"의 표는 고르는 과정을 이해하기 쉽게 정리한 거예요.
+layers: [language]
+sources: [kotlin-docs:extensions, repo:test#ExtensionsTest]
+verified_with: { kotlin: "2.4.21", jdk: "21" }
+priority: P2
