@@ -1,0 +1,21 @@
+id: conc-race-and-mutex
+code: V27
+title: 경쟁 조건과 Mutex
+kind: M
+learning_goal: >
+  value++가 읽기·더하기·쓰기 세 단계라는 것을 알고, 두 흐름이 겹치는 순서를 바꿔 가며 언제 더한 것이 사라지는지 예측하고,
+  락이 그 사이에 끼어드는 것을 막는 까닭을 설명할 수 있어요.
+misconceptions:
+  - "value++는 한 줄이니 한 번에 실행된다"
+  - "테스트에서 맞게 나왔으니 안전하다"
+  - "락을 걸면 다른 스레드가 멈춘다"
+docs: ["04-05"]
+data: hand
+model: concept
+model_note: >
+  시나리오를 고르는 것은 "운영체제가 언제 바꿀지"를 대신 정하는 일이에요. 단계는 손으로 나눈 개념 모델이고, 읽기·더하기·쓰기로 나뉜다는
+  근거는 VisitorCounter.increment의 바이트코드(getfield, iadd, putfield)예요. 사라지는 덧셈은 ThreadBasicsTest가 순서를 고정해 재현해요.
+layers: [language]
+sources: [java-spec:memory-model, repo:test#ThreadBasicsTest.sharedStateNeedsRules]
+verified_with: { kotlin: "2.5.0", jdk: "21" }
+priority: P1

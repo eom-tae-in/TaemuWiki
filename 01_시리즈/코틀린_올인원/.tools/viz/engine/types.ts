@@ -36,6 +36,7 @@ export interface LanesView {
   type: 'lanes';
   lanes: { id: string; label: string; state: 'running' | 'idle' | 'waiting' | 'suspended' | 'done'; stateText?: string; note?: string }[];   // stateText: 상태 이름 대신 보일 글자
   log: { actor: string; text: string; fresh?: boolean }[];
+  logTitle?: string;       // 기록 칸의 제목. 없으면 '출력'
   machine?: { title: string; fields: { name: string; value: string; changed?: boolean }[]; chain?: string[]; note?: string };
 }
 
