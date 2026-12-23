@@ -382,6 +382,19 @@ sources:
   kotlin-docs:lincheck-kmp: { url: "https://kotlinlang.org/docs/lincheck-kmp.html", kind: docs, checked: 2026-12-24 }
   repo:lincheck-4.0: { url: "https://github.com/JetBrains/lincheck/releases/tag/lincheck-4.0", kind: repo, checked: 2026-12-24, note: "느슨한 자바 메모리 모델, 새 설정 API" }
 
+  # 코루틴 실전 (34)
+  coroutines-api:future: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.future/future.html", kind: api, checked: 2026-12-24 }
+  coroutines-api:promise: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/promise.html", kind: api, checked: 2026-12-24 }
+  coroutines-api:Publisher.asFlow: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-reactive/kotlinx.coroutines.reactive/as-flow.html", kind: api, checked: 2026-12-24 }
+  coroutines-api:reactor-module: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-reactor/", kind: api, checked: 2026-12-24, note: "mono·flux·ReactorContext" }
+  coroutines-api:rx3-module: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-rx3/", kind: api, checked: 2026-12-24 }
+  reactor-docs:context: { url: "https://projectreactor.io/docs/core/release/reference/advancedFeatures/context.html", kind: docs, checked: 2026-12-24 }
+  android-docs:coroutines-best-practices: { url: "https://developer.android.com/kotlin/coroutines/coroutines-best-practices", kind: docs, checked: 2026-12-24 }
+  android-docs:lifecycle-coroutines: { url: "https://developer.android.com/topic/libraries/architecture/coroutines", kind: docs, checked: 2026-12-24, note: "viewModelScope·LaunchedEffect·collectAsStateWithLifecycle" }
+  kotlin-docs:native-objc-interop: { url: "https://kotlinlang.org/docs/native-objc-interop.html", kind: docs, checked: 2026-12-24 }
+  repo:ktor-application: { url: "https://github.com/ktorio/ktor/blob/3.6.3/ktor-server/ktor-server-core/common/src/io/ktor/server/application/Application.kt", kind: repo, checked: 2026-12-24, note: "Application은 CoroutineScope" }
+  spring-docs:coroutines: { url: "https://docs.spring.io/spring-framework/reference/languages/kotlin/coroutines.html", kind: docs, checked: 2026-12-24 }
+
   # --- 이 저장소의 검증 산출물 (근거로 인용 가능) ---
   repo:snapshot:                    { url: "examples/platform-jvm/bytecode-snapshots/", kind: repo, note: "javap 스냅숏. 키 뒤에 #파일명" }
   repo:test:                        { url: "examples/", kind: repo, note: "테스트 이름. 키 뒤에 #클래스.함수" }

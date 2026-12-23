@@ -13,6 +13,8 @@ kotlin {
             implementation(libs.kotlinx.coroutines.test)   // 시각화 실행 기록을 가상 시간으로 만든다
             implementation(libs.kotlinx.coroutines.slf4j)
             implementation(libs.slf4j.jdk14)   // MDC가 실제로 값을 담는 구현
+            implementation(libs.kotlinx.coroutines.reactor)
+            implementation(libs.reactor.core)
         }
         commonTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)
