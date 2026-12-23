@@ -92,9 +92,9 @@ def obj(x, y, label, sub, color="orange"):
             a.text(x + 12, y + 34, sub, size=10.5, color=SUB))
 N1X, N1Y, N2Y = 440, 270, 330
 a.add(obj(N1X, N1Y, "Integer(128)", "c가 만든 새 객체"), show=[3, 4, 5, 6])
-a.add(a.badge(N1X + 116, N1Y - 8, "새 객체", "yellow", size=10.5), show=[3])
+a.add(a.badge(N1X + 116, N1Y - 8, "새 객체", "yellow", size=12), show=[3])
 a.add(obj(N1X, N2Y, "Integer(128)", "d가 만든 또 다른 객체"), show=[4, 5, 6])
-a.add(a.badge(N1X + 116, N2Y - 8, "새 객체", "yellow", size=10.5), show=[4])
+a.add(a.badge(N1X + 116, N2Y - 8, "새 객체", "yellow", size=12), show=[4])
 a.add(a.text(N1X + 180, N1Y + 50, "== → false", size=11.5, weight="700", color=C["red"][0]) +
       a.text(N1X + 180, N1Y + 68, "equals → true", size=11.5, weight="700", color=C["green"][0]), show=[4])
 a.add(a.path_arrow(f"M {N1X + 170} {N1Y + 30} C {N1X + 250} {N1Y + 90}, {N1X + 200} {vy(4) + 10}, {VX + VW + 4} {vy(4) + 10}", "green", sw=1.4, dash="4 3") +
@@ -118,7 +118,9 @@ a.add(ref(2, 400, CX - 2, CY + 86, "green"), show=[7])
 a.add(ref(3, 406, CX - 2, CY + 98, "green"), show=[7])
 a.add(a.text(CX + 12, CY + CH + 18, "a·b → 127 객체 하나", size=11, color=C["blue"][0], weight="700"), show=[2])
 a.add(a.text(CX + 12, CY + CH + 18, "a·b → 127,  c·d → 128 객체 하나", size=11, color=C["green"][0], weight="700"), show=[7])
-a.add(a.text(426, 470, "옵션은 Integer에만 — Long·Short는 -128~127, Byte는 전부, Character는 0~127 캐시", size=9.5, color=SUB), show=[7])
+a.add(a.text(CX + 12, 440, "이 옵션은 Integer에만 들어요", size=12, color=SUB, weight="700")
+      + a.text(CX + 12, 460, "Long·Short는 늘 -128~127, Byte는 전부,", size=12, color=SUB)
+      + a.text(CX + 12, 478, "Character는 0~127만 캐시해요", size=12, color=SUB), show=[7])
 
 out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("07-11_boxing-cache.svg")
 out.write_text(a.render(), encoding="utf-8")

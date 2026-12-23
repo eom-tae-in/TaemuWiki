@@ -278,6 +278,7 @@ Epsilon은 TLAB(15-15)과 힙 전체에 대한 포인터 밀기만 해요. 장�
 | 24 | 세대별 Shenandoah(실험) | JEP 404 |
 | 25 | 세대별 Shenandoah 정식 | JEP 521 |
 | 27 | 모든 환경에서 G1이 기본 | JEP 523 |
+| 28 (2027-03 예정) | Shenandoah의 기본 모드가 세대별(`generational`)로 바뀜. 세대 없는 모드는 사용 중단 예고가 붙고, 나중에 없앨 계획이에요 | JEP 535 |
 
 Shenandoah는 OpenJDK에 들어 있지만 **Oracle JDK 배포판에는 포함되지 않아요.** Red Hat, Eclipse Temurin, Amazon Corretto, Azul Zulu, 리눅스 배포판의 OpenJDK 등에는 들어 있으니, 쓰려면 배포판을 확인하세요(`java -XX:+UseShenandoahGC -version`).
 

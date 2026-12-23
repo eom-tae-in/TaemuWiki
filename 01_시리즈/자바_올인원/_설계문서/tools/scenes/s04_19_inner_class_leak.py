@@ -90,19 +90,19 @@ a.add(var_screen() + var_list() + screen_obj(SX, SY) + arrow_screen_var() + hand
       a.text(HX + 40, HY - 14, "컴파일러가 몰래 넣은 참조", size=11.5, color=C["red"][0], weight="700"), show=[2])
 a.add(var_screen() + var_list(hl=True) + screen_obj(SX, SY) + arrow_screen_var() + handler(HX, HY) + arrow_this0() + arrow_list_handler(), show=[3])
 a.add(var_screen(null=True, hl=True) + var_list() + screen_obj(SX, SY, state="leak") + handler(HX, HY) + arrow_this0() + arrow_list_handler() +
-      a.badge(SX + 6, SY + 130, "아직 닿을 수 있음!", "red", size=11.5), show=[4])
+      a.badge(SX + 6, SY + 130, "아직 닿을 수 있음!", "red", size=12), show=[4])
 a.add(var_screen(null=True) + var_list() + screen_obj(SX, SY, state="leak") + handler(HX, HY) + arrow_this0() + arrow_list_handler() +
-      a.badge(SX + 6, SY + 130, "GC 후에도 살아남음 (10MB)", "red", size=11.5), show=[5])
+      a.badge(SX + 6, SY + 130, "GC 후에도 살아남음 (10MB)", "red", size=12), show=[5])
 # ⑥ 쌓이는 모습
 stack = ""
 for i in range(3):
     stack += screen_obj(SX + i * 8, SY + i * 52, w=230, state="leak", label=f"Screen #{i + 1}", small=True)
 a.add(var_screen(null=True) + var_list(n="핸들러 20개 = 화면 20개 붙잡음") + stack + handler(HX, HY) + arrow_this0() + arrow_list_handler() +
-      a.badge(SX + 6, 420, "열고 닫을 때마다 +10MB", "red", size=11.5), show=[6])
+      a.badge(SX + 6, 420, "열고 닫을 때마다 +10MB", "red", size=12), show=[6])
 a.add(var_screen() + var_list() + screen_obj(SX, SY) + arrow_screen_var() + handler(HX, HY, inner=False, hl=True) + arrow_list_handler() +
-      a.badge(HX, HY + 64, "this$0 없음", "green", size=11.5), show=[7])
+      a.badge(HX, HY + 64, "this$0 없음", "green", size=12), show=[7])
 a.add(var_screen(null=True) + var_list() + screen_obj(SX, SY, state="gone", label="Screen 객체 (회수됨)") + handler(HX, HY, inner=False) + arrow_list_handler() +
-      a.badge(SX + 6, SY + 130, "GC가 회수 → +0 MB", "green", size=11.5), show=[8])
+      a.badge(SX + 6, SY + 130, "GC가 회수 → +0 MB", "green", size=12), show=[8])
 
 out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("04-19_inner-class-leak.svg")
 out.write_text(a.render(), encoding="utf-8")

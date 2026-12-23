@@ -89,7 +89,7 @@ for ox in (44, 436):
           + a.text(ox + 237, 174, "울타리: 버퍼 비우기", size=10.5, anchor="middle", weight="700", color=C["green"][0]), show=[5])
 mono(340, 205, "→ 0", [5], color=C["green"][0], anchor="end")
 mono(732, 205, "→ 1", [5], color=C["green"][0], anchor="end")
-a.add(a.badge(540, 346, "적어도 한쪽은 1 → (0, 0) 불가능", "green", size=11.5), show=[5])
+a.add(a.badge(540, 346, "적어도 한쪽은 1 → (0, 0) 불가능", "green", size=12), show=[5])
 
 strip("스레드1 { x = 1; r1 = y; }      스레드2 { y = 1; r2 = x; }      처음엔 x = y = 0", [1, 2, 3, 4], size=12)
 note(["코드 순서대로 번갈아 실행된다면 어떤 순서든 적어도 한쪽은 상대가 쓴 1을 봐야 해요",

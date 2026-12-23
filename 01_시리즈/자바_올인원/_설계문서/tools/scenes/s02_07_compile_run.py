@@ -32,11 +32,11 @@ def tree(x, y, rows, show, color_of=None):
 a.static(a.panel(24, 62, 240, 190, "src/  (소스, 사람이 씀)"))
 tree(40, 92, [(0, "com/", "dir"), (1, "example/", "dir"), (2, "App.java", "f"), (2, "Greeter.java", "f")],
      None, lambda l: "gray")
-a.add(a.text(40, 236, "package com.example;  ← 폴더와 같아야 해요", size=10.5, color=MUTED), show=[1])
+a.add(a.text(40, 236, "package com.example;  ← 폴더와 같게", size=12, color=MUTED), show=[1])
 
 # javac
-a.static(a.box(286, 136, 92, 40, "purple", "javac -d out", size=11.5, bold=True))
-a.add(a.arrow(264, 156, 284, 156, "purple") + a.arrow(378, 156, 404, 156, "purple"), show=[2, 3, 4, 5])
+a.static(a.box(283, 136, 98, 40, "purple", "javac -d out", size=12, bold=True))
+a.add(a.arrow(264, 156, 281, 156, "purple") + a.arrow(382, 156, 404, 156, "purple"), show=[2, 3, 4, 5])
 
 # B: 클래스 파일 폴더
 a.static(a.panel(406, 62, 370, 190, "out/  (클래스 파일, javac가 만듦)"))
@@ -67,7 +67,7 @@ a.add(a.rect(44, 312, 300, 136, "#FFFFFF", C["blue"][0], rx=9, sw=1.6) +
       a.text(58, 352, "소스를 읽어 바로 컴파일", size=12, color=SUB), show=[6])
 a.add(a.text(58, 378, "불러온 클래스:", size=12, color=SUB), show=[3, 4, 5, 6])
 a.add(a.box(156, 364, 120, 24, "green", "com.example.App", size=11.5, bold=True), show=[3, 4, 5, 6])
-a.add(a.box(156, 394, 140, 24, "green", "com.example.Greeter", size=11.5, bold=True), show=[4, 6])
+a.add(a.box(156, 394, 150, 24, "green", "com.example.Greeter", size=12, bold=True), show=[4, 6])
 # 찾으러 가는 화살표
 a.add(a.path_arrow("M 290 376 C 380 376, 380 160, 436 160", "blue", sw=1.6, dash="5 3"), show=[3])
 a.add(a.path_arrow("M 300 406 C 400 406, 380 188, 436 188", "blue", sw=1.6, dash="5 3"), show=[4])

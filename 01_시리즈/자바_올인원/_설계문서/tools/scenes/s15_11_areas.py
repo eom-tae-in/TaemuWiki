@@ -50,7 +50,7 @@ for k, t in enumerate(["main", "worker-1", "worker-2"]):
           + a.rect(x + 8, 168, 92, 30, fill, line, rx=5, sw=1.1) + a.text(x + 54, 188, "PC", size=11.5, anchor="middle", weight="700", color=line)
           + a.rect(x + 8, 206, 92, 108, fill, line, rx=5, sw=1.1) + a.text(x + 54, 224, "JVM 스택", size=11.5, anchor="middle", weight="700", color=line), show=[1])
     for f in range(3):
-        a.add(a.rect(x + 16, 290 - f * 20, 76, 16, "#FFFFFF", line, rx=3, sw=1) + a.text(x + 54, 302 - f * 20, "프레임", size=9.5, anchor="middle", color=SUB), show=[1])
+        a.add(a.rect(x + 16, 290 - f * 20, 76, 17, "#FFFFFF", line, rx=3, sw=1) + a.text(x + 54, 302.7 - f * 20, "프레임", size=12, anchor="middle", color=SUB), show=[1])
     a.add(a.rect(x + 8, 322, 92, 44, C["gray"][1], C["gray"][0], rx=5, sw=1.1) + a.text(x + 54, 341, "네이티브", size=10.5, anchor="middle", weight="700", color=MUTED)
           + a.text(x + 54, 357, "메서드 스택", size=10.5, anchor="middle", weight="700", color=MUTED), show=[1])
 a.add(a.text(408, 128, "모든 스레드가 함께 (JVM이 시작할 때 만듦)", size=12, weight="700", color=C["orange"][0]), show=[1])

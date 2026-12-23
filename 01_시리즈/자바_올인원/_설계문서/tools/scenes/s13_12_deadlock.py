@@ -146,7 +146,7 @@ for i in range(5):
         want = fpos((i - 1) % 5, RF + 6)
         a.add(a.arrow(px + (want[0] - px) * 0.32, py + (want[1] - py) * 0.32, want[0] + (px - want[0]) * 0.25, want[1] + (py - want[1]) * 0.25, "red", sw=2, dash="5 3"), show=[5])
     thread(px, py, f"P{i}", "green" if i in eat else "blue", [5], r=22)
-a.add(a.badge(436, 116, "P0: 포크 두 개 — 식사 중", "green", size=11.5), show=[5])
+a.add(a.badge(436, 116, "P0: 포크 두 개 — 식사 중", "green", size=12), show=[5])
 a.add(a.text(60, 140, "모두 '왼쪽'을 쥐고", size=12.5, weight="700", color=C["green"][0])
       + a.text(60, 162, "'오른쪽'을 기다림", size=12.5, weight="700", color=C["red"][0])
       + a.text(60, 196, "실측: 5 ms 만에", size=12.5, color=SUB)

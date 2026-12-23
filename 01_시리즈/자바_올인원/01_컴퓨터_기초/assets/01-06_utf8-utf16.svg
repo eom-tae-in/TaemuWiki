@@ -2,13 +2,13 @@
 <rect x="0.75" y="0.75" width="798.5" height="538.5" rx="16" fill="#FBFAF7" stroke="#E7E3DA" stroke-width="1.5"/><text x="28" y="40" font-size="20" fill="#1F2328" text-anchor="start" font-weight="700">글자 → 번호 → 바이트</text><text x="772" y="40" font-size="13" fill="#6B7280" text-anchor="end">UTF-8과 UTF-16(자바 char)</text>
 <rect x="24" y="62" width="240" height="236" rx="10" fill="#FFFFFF" stroke="#D6D2C8" stroke-width="1.5"/>
 <text x="144.0" y="120" font-size="46" fill="#1F2328" text-anchor="middle" font-weight="700">A</text>
-<rect x="104.0" y="136" width="62.4" height="23" rx="11.5" fill="#FFF3BF" stroke="#F59F00" stroke-width="1.2"/><text x="135.2" y="152.5" font-size="13" fill="#1F2328" text-anchor="middle" font-weight="700">U+0041</text>
+<rect x="104.0" y="136" width="60.8" height="23" rx="11.5" fill="#FFF3BF" stroke="#F59F00" stroke-width="1.2"/><text x="134.4" y="152.5" font-size="13" fill="#1F2328" text-anchor="middle" font-weight="700">U+0041</text>
 <rect x="280" y="62" width="240" height="236" rx="10" fill="#FFFFFF" stroke="#D6D2C8" stroke-width="1.5"/>
 <text x="400.0" y="120" font-size="46" fill="#1F2328" text-anchor="middle" font-weight="700">가</text>
-<rect x="360.0" y="136" width="62.4" height="23" rx="11.5" fill="#FFF3BF" stroke="#F59F00" stroke-width="1.2"/><text x="391.2" y="152.5" font-size="13" fill="#1F2328" text-anchor="middle" font-weight="700">U+AC00</text>
+<rect x="360.0" y="136" width="60.8" height="23" rx="11.5" fill="#FFF3BF" stroke="#F59F00" stroke-width="1.2"/><text x="390.4" y="152.5" font-size="13" fill="#1F2328" text-anchor="middle" font-weight="700">U+AC00</text>
 <rect x="536" y="62" width="240" height="236" rx="10" fill="#FFFFFF" stroke="#D6D2C8" stroke-width="1.5"/>
 <text x="656.0" y="120" font-size="46" fill="#1F2328" text-anchor="middle" font-weight="700">😀</text>
-<rect x="616.0" y="136" width="70.4" height="23" rx="11.5" fill="#FFF3BF" stroke="#F59F00" stroke-width="1.2"/><text x="651.2" y="152.5" font-size="13" fill="#1F2328" text-anchor="middle" font-weight="700">U+1F600</text>
+<rect x="616.0" y="136" width="68.6" height="23" rx="11.5" fill="#FFF3BF" stroke="#F59F00" stroke-width="1.2"/><text x="650.3" y="152.5" font-size="13" fill="#1F2328" text-anchor="middle" font-weight="700">U+1F600</text>
 <rect x="24" y="310" width="752" height="160" rx="10" fill="#FFFFFF" stroke="#D6D2C8" stroke-width="1.5"/>
 <rect x="24" y="490" width="752" height="32" rx="8" fill="#FFF3BF" stroke="#F59F00" stroke-width="1.2"/>
 <circle cx="704" cy="506" r="4" fill="#E7E3DA"/>

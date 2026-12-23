@@ -58,7 +58,7 @@ a.add(a.arrow(408, 390, 616, 294, "orange", sw=1.6, dash="4 3"), show=[5])
 a.add(a.text(680, 326, "🧹 GC 루트에서 닿지 않음", size=11, color=C["red"][0], anchor="middle", weight="700"), show=[6])
 a.add(a.text(680, 342, "→ 정리반(GC)이 치워요", size=11, color=C["red"][0], anchor="middle", weight="700"), show=[6])
 # JIT
-a.add(a.badge(272, 268, "⚡ 숙련공 JIT", color="yellow", size=11.5), show=[6])
+a.add(a.badge(272, 268, "⚡ 숙련공 JIT", color="yellow", size=12), show=[6])
 a.add(a.text(337, 310, "자주 하는 일은 외워서", size=10.5, color=SUB, anchor="middle"), show=[6])
 a.add(a.text(337, 324, "기계어로 바로 처리", size=10.5, color=SUB, anchor="middle"), show=[6])
 a.add(a.text(122, 386, "색의 뜻 (정리본 전체 공통)", size=11, color=TEXT, anchor="middle", weight="700"), show=[6])

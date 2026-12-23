@@ -78,10 +78,10 @@ a.add(a.panel(24, 104, 752, 290), show=ALL)
 # 장면 1: 직접 호출
 obj(44, 150, 150, 70, "blue", "호출자", ["컨트롤러 등", "api.place(\"책\")"], [1])
 a.add(a.rect(300, 124, 300, 196, C["orange"][1], C["orange"][0], rx=10, sw=1.5) + a.text(450, 146, "OrderService (진짜 객체)", size=12, anchor="middle", weight="700", color=C["orange"][0]), show=[1])
-code_box(316, 160, 268, 70, "@Tx place(item)", ["log(\"place 본문\");", "return \"주문(\"+item+\")+\" + audit(item);"], [1], "orange", lh=18, size=10.4)
-code_box(316, 240, 268, 66, "@Tx audit(item)", ["log(\"audit 본문\"); return \"감사\";"], [1], "orange", lh=18, size=10.4)
-a.add(a.arrow(194, 185, 312, 190, "blue", sw=2) + a.path_arrow("M 584 214 C 640 222 640 262 588 270", "orange", sw=1.8)
-      + a.text(646, 246, "this.audit()", size=10.4, color=C["orange"][0], mono=True, weight="700"), show=[1])
+code_box(316, 156, 268, 86, "@Tx place(item)", ["log(\"place 본문\");", "return \"주문(\" + item + \")+\"", "       + audit(item);"], [1], "orange", lh=17, size=12)
+code_box(316, 250, 268, 62, "@Tx audit(item)", ["log(\"audit 본문\"); return \"감사\";"], [1], "orange", lh=18, size=10.4)
+a.add(a.arrow(194, 185, 312, 190, "blue", sw=2) + a.path_arrow("M 584 228 C 640 234 640 274 588 282", "orange", sw=1.8)
+      + a.text(646, 258, "this.audit()", size=10.4, color=C["orange"][0], mono=True, weight="700"), show=[1])
 a.add(a.text(44, 350, "@Tx는 '여기 트랜잭션이 필요해요'라는 표시일 뿐이에요. 누가 읽어 주지 않으면 아무 일도 안 일어나요(19-03).", size=11, color=TEXT)
       + a.text(44, 374, "기록: [place 본문, audit 본문] — 트랜잭션 시작·커밋은 어디에도 없어요", size=11, color=MUTED, mono=False), show=[1])
 strip("OrderApi api = new OrderService();  api.place(\"책\");", [1])
@@ -117,7 +117,7 @@ code_box(44, 118, 404, 266, "javap -p -c jdk/proxy1/$Proxy0.class (요약)", [
     "    // 선언 안 한 검사 예외는 UndeclaredThrowable…로",
     "  // equals·hashCode·toString·audit·hello도 같은 모양",
 ], [3], "purple", hl=[4, 5, 6], lh=21, size=10.5)
-rows(464, 118, 292, [("Method 필드 m0~m5: 메서드 6개(Object 3 + OrderApi 3)", "purple"),
+rows(464, 118, 292, [("Method 필드 m0~m5 = Object 3개 + OrderApi 3개", "purple"),
                      ("hashCode → (Integer) 결과 .intValue()", "purple"),
                      ("처리기가 null을 주면 hashCode → NPE", "red"),
                      ("toString() → 처리기 결과 그대로(null)", "red"),
@@ -150,7 +150,7 @@ a.add(a.rect(44, 118, 300, 120, C["orange"][1], C["orange"][0], rx=10, sw=1.5) +
       + mono(60, 166, "public OrderService() { … }", size=10.4) + mono(60, 186, "@Tx public String place(…)", size=10.4)
       + mono(60, 206, "@Tx public String audit(…)", size=10.4) + mono(60, 226, "public final String id()", size=10.4, color=C["red"][0], weight="700"), show=[5])
 a.add(a.path_arrow("M 194 254 L 194 242", "purple", sw=2) + a.text(206, 252, "extends (상속)", size=10.4, color=C["purple"][0], weight="700"), show=[5])
-code_box(44, 258, 300, 126, "OrderService$$Proxy (실행 중에 생성)", ["public String place(String s) {", "  before(\"place\"); r = …; after(…);", "}", "// audit도 덮어씀 · id()는 final→못 덮음"], [5], "purple", hl=[1], lh=19, size=10.3)
+code_box(44, 258, 300, 126, "OrderService$$Proxy (실행 중에 생성)", ["public String place(String s) {", "  before(\"place\"); r = …; after(…);", "}", "// audit도 덮어씀 · id()는 final→못 덮음"], [5], "purple", hl=[1], lh=20, size=10.3)
 rows(364, 118, 392, [("instanceof OrderService true — 클래스 타입으로 주입 가능", "green"),
                      ("인터페이스가 없어도 됨 (CGLIB·ByteBuddy)", "green"),
                      ("final 클래스 → 상속 불가 → 프록시 못 만듦", "red"),
@@ -189,10 +189,9 @@ a.add(a.rect(420, 118, 336, 210, "#FFFFFF", C["gray"][0], rx=8, sw=1.2) + a.text
 out = ""
 for k, (nm, v, lab, col) in enumerate(BARS):
     y = 156 + k * 42
-    wbar = 3 if v == 0 else min(300, v * 15)
+    wbar = 3 if v == 0 else min(248, v * 15)
     out += a.text(434, y + 10, nm, size=10.4, color=TEXT) + a.rect(434, y + 16, wbar, 12, C[col][0], None, rx=3)
-    out += (a.text(434 + wbar - 6, y + 26, lab, size=10.2, color="#FFFFFF", weight="700", anchor="end") if wbar >= 300
-            else a.text(440 + wbar, y + 26, lab, size=10.2, color=C[col][0], weight="700"))
+    out += a.text(440 + wbar, y + 26, lab, size=12, color=C[col][0], weight="700")
 out += a.text(434, 322, "막대 길이는 대략 · 마지막 막대는 잘림", size=9.6, color=MUTED)
 a.add(out, show=[7])
 a.add(a.text(44, 350, "처리기에서 Method·어노테이션 조회는 처음 한 번만(캐시) 하세요. 스프링도 메서드별로 결정을 캐시해요.", size=10.8, color=TEXT)

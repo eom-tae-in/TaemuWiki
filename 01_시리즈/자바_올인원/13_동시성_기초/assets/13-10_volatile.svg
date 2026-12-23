@@ -30,7 +30,7 @@
 <g class="k2"><path d="M 730 158 C 762 170, 762 186, 734 194" fill="none" stroke="#2B8A3E" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ar-green)"/></g>
 <g class="k2"><circle cx="760" cy="176" r="10" fill="#2B8A3E"/><text x="760" y="180.5" font-size="12" fill="#FFFFFF" text-anchor="middle" font-weight="700">✓</text></g>
 <g class="k3"><line x1="312" y1="262" x2="468" y2="216" stroke="#2B8A3E" stroke-width="2.8" marker-end="url(#ar-green)"/></g>
-<g class="k3"><rect x="338" y="178" width="113.8" height="21.5" rx="10.75" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.2"/><text x="394.9" y="193.18" font-size="12" fill="#1F2328" text-anchor="middle" font-weight="700">happens-before</text></g>
+<g class="k3"><rect x="338" y="178" width="114.8" height="22" rx="11.0" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.2"/><text x="395.4" y="193.5" font-size="12" fill="#1F2328" text-anchor="middle" font-weight="700">happens-before</text></g>
 <g class="k3"><rect x="60" y="144" width="250" height="30" rx="7" fill="none" stroke="#2B8A3E" stroke-width="2.6"/></g>
 <g class="k3"><rect x="60" y="186" width="250" height="30" rx="7" fill="none" stroke="#2B8A3E" stroke-width="2.6"/></g>
 <g class="k3"><rect x="472" y="270" width="250" height="30" rx="7" fill="none" stroke="#2B8A3E" stroke-width="2.6"/></g>

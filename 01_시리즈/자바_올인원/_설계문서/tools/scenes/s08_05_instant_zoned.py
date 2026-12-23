@@ -67,7 +67,7 @@ for x, zone, t, d, off, note, sc in CLOCKS:
     g += a.text(x + 14, CL_Y + 22, zone, size=12.5, weight="700", mono=True)
     g += a.text(x + 14, CL_Y + 64, t, size=30, weight="700", mono=True)
     g += a.text(x + 112, CL_Y + 56, d, size=11.5, mono=True, color=SUB)
-    g += a.badge(x + 112, CL_Y + 64, off, color="gray", size=11)
+    g += a.badge(x + 112, CL_Y + 64, off, color="gray", size=12)
     g += a.text(x + 14, CL_Y + 104, note, size=11, color=SUB)
     g += a.arrow(DOT_X, TL_Y + 50, x + CL_W / 2, CL_Y - 4, color="yellow", sw=1.6)
     a.add(g, show=sc)
@@ -114,7 +114,7 @@ for y, name, cells, note in ROWS:
         p4 += cell(cx, y, w, label, value, col)
         cx += w + 10
     p4 += a.text(178, y + 72, note, size=11.5, color=SUB)
-p4 += a.badge(612, 252, "📖 tzdb 규칙", color="purple", size=11)
+p4 += a.badge(612, 252, "📖 tzdb 규칙", color="purple", size=12)
 p4 += a.path_arrow("M 700 300 C 704 288 700 278 690 276", color="purple", sw=1.4)
 p4 += a.rect(24, 402, 752, 66, C["yellow"][1], C["yellow"][0], rx=8, sw=1.2)
 p4 += a.text(40, 428, "ZonedDateTime이 오프셋까지 들고 있는 이유: 두 번 오는 01:30(overlap) 중", size=12, weight="700")

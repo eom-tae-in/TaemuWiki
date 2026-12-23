@@ -70,7 +70,7 @@ tags: [java/ecosystem, java/bytecode, level/2]
 
 - **`--release`는 서버 자바의 API 레벨이에요.** `javac --release 11`은 JDK 25로 컴파일하더라도 **JDK 11의 공개 API 목록**만 보고 검사해요. 그래서 `Stream.toList()`(16)·`List.getFirst()`(21)·`IO.println`(25)이 11에서는 컴파일 오류였어요(20-09). 라이브러리를 "JDK 11 이상에서 도는" jar로 만들 때 꼭 써요. `-source`/`-target`만 쓰면 새 API를 써도 컴파일이 돼 버려서, 옛 JDK에서 `NoSuchMethodError`로 터져요.
 - **안드로이드는 같은 일을 API 레벨로 해요.** 안드로이드 버전마다 **API 레벨** 번호가 있어요(Android 16 = API 36, Android 17 = API 37). 앱은 세 숫자를 정해요. `compileSdk`(어떤 API 목록으로 컴파일할지), `minSdk`(지원할 가장 오래된 기기), `targetSdk`(어떤 버전의 동작 규칙에 맞췄는지). `minSdk`보다 새 API를 그냥 부르면 Android Lint가 경고하고(NewApi), 옛 기기에서는 실행 중에 `NoSuchMethodError`가 나요. 새 API는 `if (Build.VERSION.SDK_INT >= 35) { … }`처럼 버전을 확인하고 써요.
-- **자바 버전과 API 레벨의 관계.** 안드로이드 공식 문서의 표는 Android 14(API 34)에서 **Java 17 코어 라이브러리**까지 적어 두었어요. 즉 `Stream.toList()` 같은 Java 17 API를 **그대로** 쓰려면 기기가 API 34 이상이어야 해요. 그 아래 기기를 지원하면서 새 API를 쓰고 싶으면 다음 절의 코어 라이브러리 디슈가링을 써요. Java 21 API의 공식 지원 범위는 이 노트를 쓴 시점(2026-10)에 공식 문서로 확인하지 못했어요.
+- **자바 버전과 API 레벨의 관계.** 안드로이드 공식 문서의 표는 Android 14(API 34)에서 **Java 17 코어 라이브러리**까지 적어 두었어요. 즉 `Stream.toList()` 같은 Java 17 API를 **그대로** 쓰려면 기기가 API 34 이상이어야 해요. 그 아래 기기를 지원하면서 새 API를 쓰고 싶으면 다음 절의 코어 라이브러리 디슈가링을 써요. Java 21 API는 이 표에 아직 줄이 없어요(2026-12 기준). 그래서 직접 돌려 봤더니 Android 16(API 36)에는 `List.getFirst`·`reversed`가 있었지만 `StringBuilder.repeat`와 가상 스레드는 없었어요(실측, 🔎 더 깊이 ⑨). "Java 21이 된다"가 아니라 **메서드 하나하나를 확인**해야 하는 단계예요.
 - **빌드 도구의 JDK.** 안드로이드 Gradle 플러그인(AGP) 8.x는 빌드를 돌릴 **JDK 17**을 요구해요. 빌드에 쓰는 JDK(도구 실행용)와 앱이 기기에서 쓸 수 있는 자바 API(API 레벨)는 별개의 이야기예요.
 
 **핵심 정리** — `javac --release N` = 그 버전의 API만(실측 `getFirst` 21, `IO.println` 25). 안드로이드는 API 레벨(Android 17 = 37)과 `compileSdk`·`minSdk`·`targetSdk`로 같은 일을 하고, 새 API는 `SDK_INT` 확인. 공식 표: API 34 = Java 17 코어 라이브러리. 빌드용 JDK(AGP 8은 17)와 기기 API는 별개.
@@ -196,15 +196,17 @@ tags: [java/ecosystem, java/bytecode, level/2]
 
 ### 🛠️ 직접 해보기
 
-실습 파일: `_examples/26-08/` (`AndroidLab.java` — ① `javac --release` 8·11·17·21·25로 API 6개 컴파일 가능 여부, ② 람다·문자열 연결·record·패턴 `switch` 표본을 컴파일해 ClassFile API로 `invokedynamic` 부트스트랩 목록 뽑기, ③ `jrt:/`의 `java.util` 클래스 파일 상수 풀 중복 측정, ④ 스택 기반 명령 세기; 만든 파일은 `work/`에만 두고 지워요 / 퀴즈 확인 `quiz/Quiz.java`).
+실습 파일: `_examples/26-08/` (`AndroidLab.java` — ① `javac --release` 8·11·17·21·25로 API 6개 컴파일 가능 여부, ② 람다·문자열 연결·record·패턴 `switch` 표본을 컴파일해 ClassFile API로 `invokedynamic` 부트스트랩 목록 뽑기, ③ `jrt:/`의 `java.util` 클래스 파일 상수 풀 중복 측정, ④ 스택 기반 명령 세기; 만든 파일은 `work/`에만 두고 지워요 / `real/` — D8·R8로 진짜 DEX 만들기, `real/art/` — 안드로이드 8.1·14·16의 ART에서 돌리기(도커 필요) / 퀴즈 확인 `quiz/Quiz.java`).
 
-**진짜 D8·R8**로 만든 실험은 `real/`에 있어요(`DexLab.java` ⑤~⑧, 메이븐 필요. 도구 18MB를 처음 한 번 받아요). 휴대폰이나 에뮬레이터(ART)에서 돌려 보지는 않았고, R8의 결과는 클래스 파일로 받아 JVM에서 실행했어요.
+**진짜 D8·R8**로 만든 실험은 `real/`에 있어요(`DexLab.java` ⑤~⑧, 메이븐 필요. 도구 18MB를 처음 한 번 받아요). R8의 결과는 클래스 파일로 받아 JVM에서 실행했어요. DEX를 **진짜 ART**에서 돌리는 실험은 `real/art/`에 따로 있어요(⑨, 리눅스와 도커 필요).
+
 > [!todo] 🛠️ 실습
 > ```bash
 > cd _examples/26-08
 > java -Dstdout.encoding=UTF-8 AndroidLab.java
 > java quiz/Quiz.java
 > cd real && mvn -q compile exec:exec      # 진짜 D8·R8
+> bash art/art.sh                           # 진짜 ART(안드로이드 8.1·14·16), 도커 필요
 > ```
 > **변형 과제**
 > 1. ①의 표에 `java.time.LocalDate.now()`(8), `String.strip()`(11), `Math.clamp(...)`(21)를 추가하고, 결과가 각 API의 도입 버전과 맞는지 확인해 보세요.
@@ -259,6 +261,27 @@ tags: [java/ecosystem, java/bytecode, level/2]
 - **2.5MB가 5KB로.** 구아바에서 실제로 닿는 코드만 남기고, `Joiner`는 `main` 안에 합쳐 버렸어요. 결과는 여전히 `a,b`예요.
 - **리플렉션으로만 쓰는 클래스는 사라져요.** `Class.forName`의 이름은 R8에게 그냥 문자열이라, `CouponPlugin`을 지워 버렸고 실행하니 `ClassNotFoundException`이었어요. `-keep` 한 줄로 지키자 돌아왔어요. **R8을 켠 릴리스 빌드에서만 죽는 앱**의 흔한 원인이에요.
 - **`mapping.txt`를 꼭 보관하세요.** 스택에는 `App.main`과 알 수 없는 표시만 남았지만, 매핑 파일로 되돌리자 `App.discount(App.java:14)`가 살아났어요. 배포한 버전마다 이 파일을 남겨 두지 않으면 사용자의 오류 보고를 읽을 수 없어요.
+
+```text
+⑨ 진짜 ART에서 — 안드로이드 시스템 이미지에서 실행기(dalvikvm)만 꺼내 같은 앱을 실행
+                                  Android 8.1 (API 27)     Android 14 (API 34)      Android 16 (API 36)
+  java.vm.name                    Dalvik 2.1.0             Dalvik 2.1.0             Dalvik 2.1.0
+  record의 부모                   …tools.r8.RecordTag      …tools.r8.RecordTag      java.lang.Record
+  패턴 switch, 람다               됨                       됨                       됨
+  List.of(9), isBlank(11)         됨(D8이 넣은 코드)       됨                       됨
+  Math.clamp(21)                  됨(D8이 넣은 코드)       됨(D8이 넣은 코드)       됨
+  Stream.toList(16)               NoSuchMethodError        됨                       됨
+  List.getFirst, reversed(21)     NoSuchMethodError        NoSuchMethodError        됨
+  StringBuilder.repeat(21)        NoSuchMethodError        NoSuchMethodError        NoSuchMethodError
+  Thread.ofVirtual(21)            NoSuchMethodError        NoSuchMethodError        NoSuchMethodError
+  java.net.http.HttpClient(11)    ClassNotFoundException   ClassNotFoundException   ClassNotFoundException
+  java.lang.management(5)         ClassNotFoundException   ClassNotFoundException   ClassNotFoundException
+```
+
+- **언어 기능은 8.1에서도 모두 돌아요.** record도, 패턴 `switch`도, 람다도요. 디슈가링이 약속대로 일하는 거예요. record의 부모가 진짜 `java.lang.Record`가 되는 건 `minSdk`를 새 기기로 올렸을 때(여기서는 36)였어요.
+- **공식 표가 맞았어요.** Java 17까지의 `Stream.toList()`가 Android 14부터 됐어요. 예측해 보기에서 앱을 죽인 `getFirst`는 14에서도 죽고, 16에서야 살아났어요.
+- **번호로 어림하면 안 돼요.** 같은 Java 21 API인데 16에서 `getFirst`는 되고 `StringBuilder.repeat`는 안 됐어요. libcore는 OpenJDK를 버전째 가져오는 게 아니라 필요한 것을 골라 옮기거든요.
+- **끝까지 없는 것도 있어요.** `java.net.http.HttpClient`와 `java.lang.management`는 어느 버전에도 없어요. 가상 스레드도요. 서버용 라이브러리를 안드로이드로 가져올 때 가장 먼저 확인할 목록이에요.
 
 ### 🔬 내부 동작
 
@@ -330,7 +353,9 @@ R8은 앱과 라이브러리 전체를 보고 **쓰지 않는 클래스·메서�
 
 ### 🔗 근거
 
-- 실행 확인(JDK 25.0.5.1, R8/D8 8.13.17, dexlib2 2.5.2, guava 27.1-android): `real/`의 `DexLab.java`(⑤~⑧, 세 번 실행해 같음). ART에서는 실행하지 않음
+- 실행 확인(JDK 25.0.5.1, R8/D8 8.13.17, dexlib2 2.5.2, guava 27.1-android): `real/`의 `DexLab.java`(⑤~⑧, 세 번 실행해 같음)
+- 실행 확인(2026-12-23, `redroid/redroid` 8.1.0·14.0.0·16.0.0 이미지의 `dalvikvm64`, D8 8.13.17): `real/art/`의 `OnArt.java`(⑨, 두 번 실행해 같음). 화면이 있는 앱이나 실제 휴대폰에서는 실행하지 않음
+- Android Developers, [Java versions in Android builds](https://developer.android.com/build/jdks)(API 레벨별 Java 코어 라이브러리 표, 2026-12-21 갱신본에도 Java 21 줄은 없음)
 - 실행 확인(JDK 25.0.4.1): `AndroidLab.java`(① `--release` 8·11·17·21·25에서 API 6개 컴파일 표, ② `--release 21` 표본의 부트스트랩 4종·`--release 17`의 패턴 `switch` 오류·`--release 8`의 `StringBuilder` 연결, ③ `java.util` 클래스 파일 485개 상수 풀 UTF-8 40,985개 중 서로 다른 8,957개, ④ 스택 기반 명령 6개; 세 번 실행해 같음), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint` 동일)
 - JVM 명세 §4.4(상수 풀)·§4.1(클래스 파일 버전), JEP 247(`--release`), JEP 280(문자열 연결), Dalvik 실행 파일 형식·바이트코드 문서(source.android.com)
 - 2026-10-30 확인: [Android 빌드 번호와 API 레벨](https://source.android.com/docs/setup/reference/build-numbers), [Android의 Java 버전(JDK 표)](https://developer.android.com/build/jdks), [Java 8+ API 디슈가링](https://developer.android.com/studio/write/java8-support), [ART와 Dalvik](https://source.android.com/docs/core/runtime), [Dalvik 바이트코드(레지스터 기반)](https://source.android.com/docs/core/runtime/dalvik-bytecode)

@@ -81,9 +81,9 @@ PX, PY = 440, 164      # 풀의 "java"
 KX, KY = 440, 232      # 풀의 "kotlin"
 NX, NY = 440, 330      # new String
 a.add(sobj(PX, PY, 'String "java"', "풀의 대표 객체"), show=[1, 2, 3, 4, 5, 6, 7])
-a.add(a.badge(PX + 128, PY - 8, "대표 객체", "yellow", size=10.5), show=[1])
+a.add(a.badge(PX + 128, PY - 8, "대표 객체", "yellow", size=12), show=[1])
 a.add(sobj(NX, NY, 'String "java"', "new로 만든 별개 객체"), show=[3, 4, 5, 6, 7])
-a.add(a.badge(NX + 128, NY - 8, "새 객체", "yellow", size=10.5), show=[3])
+a.add(a.badge(NX + 128, NY - 8, "새 객체", "yellow", size=12), show=[3])
 a.add(sobj(KX, KY, 'String "kotlin"', "실행 중 생성 → intern으로 등록"), show=[6])
 a.add(sobj(KX, KY, 'String "kotlin"', "아무도 안 씀 → GC가 치움", "gray", dash="5 4"), show=[7])
 a.add(a.text(KX + 172, KY + 28, "✗", size=18, weight="700", color=C["red"][0], anchor="end"), show=[7])

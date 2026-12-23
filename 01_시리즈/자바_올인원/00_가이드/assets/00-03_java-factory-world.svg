@@ -40,7 +40,7 @@
 <g class="k7"><line x1="408" y1="390" x2="616" y2="294" stroke="#E8590C" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ar-orange)"/></g>
 <g class="k8"><text x="680" y="326.36" font-size="12" fill="#E03131" text-anchor="middle" font-weight="700">🧹 GC 루트에서 닿지 않음</text></g>
 <g class="k8"><text x="680" y="342.36" font-size="12" fill="#E03131" text-anchor="middle" font-weight="700">→ 정리반(GC)이 치워요</text></g>
-<g class="k8"><rect x="272" y="268" width="78.2" height="21.5" rx="10.75" fill="#FFF3BF" stroke="#F59F00" stroke-width="1.2"/><text x="311.1" y="283.0" font-size="11.5" fill="#1F2328" text-anchor="middle" font-weight="700">⚡ 숙련공 JIT</text></g>
+<g class="k8"><rect x="272" y="268" width="91.0" height="22" rx="11.0" fill="#FFF3BF" stroke="#F59F00" stroke-width="1.2"/><text x="317.5" y="283.5" font-size="12" fill="#1F2328" text-anchor="middle" font-weight="700">⚡ 숙련공 JIT</text></g>
 <g class="k8"><text x="337" y="310.54" font-size="12" fill="#4B5563" text-anchor="middle">자주 하는 일은 외워서</text></g>
 <g class="k8"><text x="337" y="324.54" font-size="12" fill="#4B5563" text-anchor="middle">기계어로 바로 처리</text></g>
 <g class="k8"><text x="122" y="386.36" font-size="12" fill="#1F2328" text-anchor="middle" font-weight="700">색의 뜻 (정리본 전체 공통)</text></g>

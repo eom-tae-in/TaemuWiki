@@ -47,7 +47,7 @@
 <g class="k14"><text x="472" y="196.36" font-size="12" fill="#6B7280" text-anchor="start">최대 64MB(-Xmx64m)를 예약만 해 둬요</text></g>
 <g class="k1"><text x="472" y="216.36" font-size="12" fill="#6B7280" text-anchor="start">(01-09: 예약 ≠ 실제 RAM)</text></g>
 <g class="k4"><rect x="476" y="212" width="120" height="26" rx="7" fill="#FFF0E6" stroke="#E8590C" stroke-width="1.5"/><text x="536.0" y="229.32" font-size="12" fill="#1F2328" text-anchor="middle" class="m">Class 객체: Life</text></g>
-<g class="k2"><text x="602" y="230.18" font-size="10.5" fill="#4B5563" text-anchor="start">← static calls는 여기(⚙️ HotSpot)</text></g>
+<g class="k2"><text x="602" y="223" font-size="12" fill="#4B5563" text-anchor="start">← static calls는 여기에</text><text x="616" y="239" font-size="12" fill="#4B5563" text-anchor="start">(⚙️ HotSpot 기준)</text></g>
 <g class="k15"><rect x="620" y="300" width="92" height="26" rx="7" fill="#FFF0E6" stroke="#E8590C" stroke-width="1.5"/><text x="666.0" y="317.32" font-size="12" fill="#1F2328" text-anchor="middle" font-weight="700" class="m">Item(1)</text></g>
 <g class="k15"><path d="M 388 412 C 448 412, 580 330, 618 316" fill="none" stroke="#2F6FEB" stroke-width="1.4" marker-end="url(#ar-blue)"/></g>
 <g class="k15"><path d="M 388 326 C 438 326, 580 312, 618 310" fill="none" stroke="#2F6FEB" stroke-width="1.4" marker-end="url(#ar-blue)"/></g>

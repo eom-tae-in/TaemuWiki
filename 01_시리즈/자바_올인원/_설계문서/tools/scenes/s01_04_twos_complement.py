@@ -60,11 +60,11 @@ a.add(a.text(CX, CY + R + 48, "맨 앞 비트 0 → 오른쪽 · 1 → 왼쪽", 
 
 # 위쪽 이음새(매끄러움)와 아래쪽 절벽
 tx, ty = pt(0, R)
-a.add(a.badge(tx + 30, ty - 40, "매끄러움 ✓", color="green", size=11), show=[4, 7])
+a.add(a.badge(tx + 30, ty - 40, "매끄러움 ✓", color="green", size=12), show=[4, 7])
 bx, by = pt(128, R)
 a.add(f'<line x1="{bx}" y1="{by - 26}" x2="{bx}" y2="{by + 12}" stroke="{C["red"][0]}" stroke-width="3" stroke-dasharray="4 3"/>',
       show=[6, 7])
-a.add(a.badge(bx - 132, by - 6, "절벽 ⚠", color="red", size=11), show=[6, 7])
+a.add(a.badge(bx - 132, by - 6, "절벽 ⚠", color="red", size=12), show=[6, 7])
 
 # 움직이는 점
 def dot(v, color="yellow"):

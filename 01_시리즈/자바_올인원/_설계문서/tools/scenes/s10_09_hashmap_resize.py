@@ -65,9 +65,9 @@ for key, b6, hi in NODES:
     d = (nx - x, ny - y)
     a.add(node(x, y, key, b6, hi), pos={4: d, 5: d})
     a.add(bit_hl(x, y, hi), show=[3, 4], pos={4: d})
-    tag = ("hi → +16" if hi else "lo → 그대로")
+    tag = ("hi +16" if hi else "lo 유지")
     col = "yellow" if hi else "gray"
-    a.add(a.badge(x + 2, y + NH + 4, tag, color=col, size=10.5), show=[3])
+    a.add(a.badge(x + 2, y + NH + 4, tag, color=col, size=12), show=[3])
 
 # 옛 체인 화살표
 a.add(f'<circle cx="{OLD_CELL_X + 15}" cy="{124 + 20}" r="3.5" fill="{C["orange"][0]}"/>'
@@ -88,7 +88,7 @@ a.add(a.badge(40, 270, "size 13 > threshold 12", color="red", size=12), show=[1]
 a.add(a.text(40, 312, "임계값 = 칸 수 × 0.75 = 16 × 0.75 = 12", size=12, color=SUB), show=[1, 2])
 a.add(a.text(40, 334, "13번째 put이 끝나는 순간 resize()가 불려요", size=12, color=SUB), show=[1])
 # 장면 ②: 새 배열
-a.add(a.badge(560, 92, "threshold 24", color="green", size=11.5), show=[2, 3])
+a.add(a.badge(560, 92, "threshold 24", color="green", size=12), show=[2, 3])
 a.add(a.text(40, 334, "새 배열 = 칸 32개, 임계값 24", size=12, color=SUB), show=[2])
 # 장면 ③: 비트 확인 설명
 a.add(a.text(40, 290, "인덱스 = hash & (n − 1)", size=12.5, weight="700"), show=[3])
