@@ -45,6 +45,15 @@ sources:
   kotlin-docs:whatsnew2420:         { url: "https://kotlinlang.org/docs/whatsnew2420.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:whatsnew-eap:         { url: "https://kotlinlang.org/docs/whatsnew-eap.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:faq:                  { url: "https://kotlinlang.org/docs/faq.html", kind: docs, checked: 2026-11-05 }
+  kotlin-docs:evolution-principles:  { url: "https://kotlinlang.org/docs/kotlin-evolution-principles.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:language-features-and-proposals: { url: "https://kotlinlang.org/docs/kotlin-language-features-and-proposals.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:compatibility-guide-24: { url: "https://kotlinlang.org/docs/compatibility-guide-24.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:whatsnew25:            { url: "https://kotlinlang.org/docs/whatsnew25.html", kind: docs, checked: 2026-12-23, note: "2.5.0은 2026-12-02 출시. 기준선은 2.4.21" }
+  kotlin-docs:opt-in-requirements:   { url: "https://kotlinlang.org/docs/opt-in-requirements.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:comparison-to-java:    { url: "https://kotlinlang.org/docs/comparison-to-java.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:server-overview:       { url: "https://kotlinlang.org/docs/server-overview.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:android-overview:      { url: "https://kotlinlang.org/docs/android-overview.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:data-analysis-libraries: { url: "https://kotlinlang.org/docs/data-analysis-libraries.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:gradle-configure-project: { url: "https://kotlinlang.org/docs/gradle-configure-project.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:command-line:         { url: "https://kotlinlang.org/docs/command-line.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:native-overview:      { url: "https://kotlinlang.org/docs/native-overview.html", kind: docs, checked: 2026-11-05 }
@@ -53,6 +62,7 @@ sources:
   kotlin-docs:wasm-overview:        { url: "https://kotlinlang.org/docs/wasm-overview.html", kind: docs, checked: 2026-11-05 }
   kmp-docs:expect-actual:           { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-expect-actual.html", kind: docs, checked: 2026-10-22 }
   kmp-docs:supported-platforms:     { url: "https://kotlinlang.org/docs/multiplatform/supported-platforms.html", kind: docs, checked: 2026-10-22 }
+  kmp-docs:kmp-overview:             { url: "https://kotlinlang.org/docs/multiplatform/kmp-overview.html", kind: docs, checked: 2026-12-23 }
   kmp-docs:kotlin-toolchain:        { url: "https://kotlinlang.org/docs/multiplatform/kotlin-toolchain.html", kind: docs, checked: 2026-10-22 }
 
   # --- 명세·설계 ---
@@ -63,11 +73,14 @@ sources:
   kotlin-spec:declarations:         { url: "https://kotlinlang.org/spec/declarations.html", kind: spec, checked: 2026-10-22 }
   keep:coroutines:                  { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0164-coroutines.md", kind: keep, checked: 2026-10-23 }
   keep:rich-errors:                 { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0441-rich-errors-motivation.md", kind: keep, checked: 2026-10-22 }
+  keep:repository:                   { url: "https://github.com/Kotlin/KEEP", kind: keep, checked: 2026-12-23 }
 
   # --- API ---
   kotlin-api:kotlin.text:           { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/", kind: api, checked: 2026-11-05 }
   kotlin-api:kotlin.text.toInt:     { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/to-int.html", kind: api, checked: 2026-12-23 }
   kotlin-api:kotlin.collections.first: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/first.html", kind: api, checked: 2026-12-23 }
+  kotlin-api:kotlin.Deprecated:      { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-deprecated/", kind: api, checked: 2026-12-23 }
+  kotlin-api:kotlin.RequiresOptIn:   { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-requires-opt-in/", kind: api, checked: 2026-12-23 }
   kotlin-api:kotlin.coroutines:     { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/", kind: api, checked: 2026-10-22 }
   kotlin-api:kotlin.coroutines.intrinsics: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines.intrinsics/", kind: api, checked: 2026-10-22 }
   kotlin-api:kotlin.concurrent.atomics: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.concurrent.atomics/", kind: api, checked: 2026-10-22 }
@@ -85,6 +98,21 @@ sources:
   gradle-docs:incremental-build:    { url: "https://docs.gradle.org/current/userguide/incremental_build.html", kind: docs, checked: 2026-12-23 }
   semver:spec:                      { url: "https://semver.org/", kind: docs, checked: 2026-12-23, note: "2.0.0" }
   maven-central:consume:            { url: "https://central.sonatype.org/consume/", kind: docs, checked: 2026-12-23 }
+
+  # 코틀린의 역사와 운영
+  jetbrains-blog:hello-world-2011:   { url: "https://blog.jetbrains.com/kotlin/2011/07/hello-world-2/", kind: blog, checked: 2026-12-23 }
+  jetbrains-blog:why-kotlin-2011:    { url: "https://blog.jetbrains.com/kotlin/2011/08/why-jetbrains-needs-kotlin/", kind: blog, checked: 2026-12-23 }
+  jetbrains-blog:open-source-2012:  { url: "https://blog.jetbrains.com/kotlin/2012/02/kotlin-goes-open-source-2/", kind: blog, checked: 2026-12-23 }
+  jetbrains-blog:kotlin-1-0:         { url: "https://blog.jetbrains.com/kotlin/2016/02/kotlin-1-0-released-pragmatic-language-for-jvm-and-android/", kind: blog, checked: 2026-12-23 }
+  jetbrains-blog:kotlin-1-1:        { url: "https://blog.jetbrains.com/kotlin/2017/03/kotlin-1-1/", kind: blog, checked: 2026-12-23 }
+  jetbrains-blog:android-official-2017: { url: "https://blog.jetbrains.com/kotlin/2017/05/kotlin-on-android-now-official/", kind: blog, checked: 2026-12-23 }
+  jetbrains-blog:kotlin-1-3:         { url: "https://blog.jetbrains.com/kotlin/2018/10/kotlin-1-3/", kind: blog, checked: 2026-12-23 }
+  jetbrains-blog:kmp-stable-2023:    { url: "https://blog.jetbrains.com/kotlin/2023/11/kotlin-multiplatform-stable/", kind: blog, checked: 2026-12-23 }
+  jetbrains-blog:kotlin-2-0:         { url: "https://blog.jetbrains.com/kotlin/2024/05/celebrating-kotlin-2-0-fast-smart-and-multiplatform/", kind: blog, checked: 2026-12-23 }
+  android-blog:io-2019:              { url: "https://android-developers.googleblog.com/2019/05/google-io-2019-empowering-developers-to-build-experiences-on-Android-Play.html", kind: blog, checked: 2026-12-23 }
+  android-docs:kotlin-first:         { url: "https://developer.android.com/kotlin/first", kind: docs, checked: 2026-12-23 }
+  kotlin-foundation:structure:       { url: "https://kotlinfoundation.org/structure/", kind: docs, checked: 2026-12-23 }
+  kotlin-foundation:language-committee: { url: "https://kotlinfoundation.org/language-committee-guidelines/", kind: docs, checked: 2026-12-23 }
 
   # --- 이 저장소의 검증 산출물 (근거로 인용 가능) ---
   repo:snapshot:                    { url: "examples/platform-jvm/bytecode-snapshots/", kind: repo, note: "javap 스냅숏. 키 뒤에 #파일명" }
