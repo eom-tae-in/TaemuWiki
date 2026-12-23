@@ -6,14 +6,14 @@ track: "웹"
 type: chapter
 level: 실무
 status: 완료
-animation: 계획
+animation: 완료
 star: false
 verified: 2026-11-05
 versions: "Spring Framework 7.0 · Spring Boot 4.1 (예제는 Boot 4.1.1 · JDK 21에서 실행 확인)"
 tags: [spring, spring/web]
 ---
 
-# 06-18. WebSocket과 STOMP
+# 06-18. WebSocket과 STOMP 🎬
 
 > [!abstract] 이 장에서 얻는 것
 > 🎯 **이 장이 답하는 질문**: 실시간 양방향 통신(채팅·주문 알림)을 스프링으로 만들려면?
@@ -83,8 +83,7 @@ tags: [spring, spring/web]
 
 ## 4. 🟢 핵심 개념과 동작 원리
 
-> [!todo] 🎬 애니메이션 계획 — `06-18-stomp-broadcast.svg`
-> 클라이언트들이 브로커의 토픽을 구독하고, 한 메시지가 구독자 모두에게 퍼지는 장면이에요. 아래 단계 설명이 그림의 각 장면과 1:1로 대응해요.
+![[06-18-stomp-broadcast.svg]]
 
 5.2의 실행을 따라가요. 전광판·손님(taein)·바리스타가 접속해 있어요.
 
