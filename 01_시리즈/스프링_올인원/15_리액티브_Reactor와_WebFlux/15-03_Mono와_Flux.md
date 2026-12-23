@@ -6,14 +6,14 @@ track: "리액티브"
 type: chapter
 level: 실무
 status: 완료
-animation: 계획
+animation: 완료
 star: false
 verified: 2026-11-11
 versions: "Reactor 3.8 · Spring Boot 4.1"
 tags: [spring, spring/reactive]
 ---
 
-# 15-03. Project Reactor — Mono와 Flux
+# 15-03. Project Reactor — Mono와 Flux 🎬
 
 > [!abstract] 이 장에서 얻는 것
 > 🎯 **이 장이 답하는 질문**: '구독하기 전엔 아무 일도 일어나지 않는다'는 건 무슨 뜻일까?
@@ -88,8 +88,12 @@ tags: [spring, spring/reactive]
 
 ### 4.2 조립 vs 구독
 
-> [!todo] 🎬 애니메이션 계획 — `15-03-assembly-subscribe.svg`
-> 왼쪽에서 `Flux.just` → `map` → `filter` 블록이 레고처럼 하나씩 끼워지는데 구슬(데이터)은 전혀 움직이지 않는 조립 장면(캡션 "조립: 아무 일도 없음"). 이어서 오른쪽 끝에서 `subscribe()` 스위치를 켜면, 구독 신호가 **오른쪽 → 왼쪽**으로 거슬러 올라가 소스에 닿고(`onSubscribe`, `request`), 그제야 구슬이 **왼쪽 → 오른쪽**으로 흘러나오는 장면. 아직 제작 전이라 아래 결과와 설명으로 대신해요.
+![[15-03-assembly-subscribe.svg]]
+
+1. **조립** — 연산자를 이어 붙이는 동안엔 객체만 생겨요. 로그의 첫 줄은 "조립 끝"이에요.
+2. **구독** — `subscribe()`를 부르면 신호가 아래에서 위로 거슬러 올라가 소스에 닿아요.
+3. **첫 원소** — 아메리카노가 `map`을 지나 구독자까지 끝까지 가요.
+4. **다음 원소** — 그다음에 라떼가 출발해요. 아래 코드의 실제 로그와 순서가 같아요.
 
 ```java
 Flux<String> pipeline = Flux.just("아메리카노", "라떼")

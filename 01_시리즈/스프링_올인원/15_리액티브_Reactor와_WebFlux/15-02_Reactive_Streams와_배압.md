@@ -6,14 +6,14 @@ track: "리액티브"
 type: chapter
 level: 실무
 status: 완료
-animation: 계획
+animation: 완료
 star: true
 verified: 2026-11-11
 versions: "Reactive Streams 1.0.4 · JDK 21 Flow · Reactor 3.8"
 tags: [spring, spring/reactive]
 ---
 
-# 15-02. Reactive Streams 명세와 배압(Backpressure)
+# 15-02. Reactive Streams 명세와 배압(Backpressure) 🎬
 
 > [!abstract] 이 장에서 얻는 것
 > 🎯 **이 장이 답하는 질문**: 생산자가 너무 빠르면 소비자는 어떻게 버틸까?
@@ -90,8 +90,12 @@ public interface Processor<T, R> extends Subscriber<T>, Publisher<R> { }
 
 ### 4.2 신호의 순서
 
-> [!todo] 🎬 애니메이션 계획 — `15-02-request-n.svg`
-> 왼쪽 발행자, 오른쪽 구독자. ① 구독자가 `subscribe` → 발행자가 `onSubscribe(Subscription)`를 건넴 → ② 구독자가 `request(3)` 깃발을 올리면 발행자에서 구슬 3개만 굴러오고 멈춤 → ③ 구독자가 구슬을 처리한 뒤 `request(2)` → 구슬 2개 → ④ `cancel()`로 흐름이 끊기거나, 발행자가 끝나면 `onComplete` 깃발. 발행자 쪽 구슬 상자에 구슬이 더 있어도 요청 없이는 나오지 않는 걸 강조. 아직 제작 전이라 아래 시퀀스와 설명으로 대신해요.
+![[15-02-request-n.svg]]
+
+1. **구독** — 구독자가 `subscribe`하면 발행자가 `onSubscribe`로 `Subscription`(요청·취소 리모컨)을 건네요.
+2. **`request(3)`** — 딱 3개만 오고 멈춰요. 발행자 상자에 더 있어도 요청이 없으면 나오지 않아요.
+3. **`request(2)`** — 처리한 뒤 2개를 더 달라고 하면 2개가 더 와요.
+4. **끝** — 구독자가 `cancel()`로 끊거나, 발행자가 다 보내고 `onComplete`를 알려요.
 
 ```mermaid
 sequenceDiagram
