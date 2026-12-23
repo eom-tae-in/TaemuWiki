@@ -9,7 +9,7 @@ misconceptions:
   - "value++는 한 줄이니 한 번에 실행된다"
   - "테스트에서 맞게 나왔으니 안전하다"
   - "락을 걸면 다른 스레드가 멈춘다"
-docs: ["04-05"]
+docs: ["04-05", "32-01", "32-03"]
 data: hand
 model: concept
 model_note: >

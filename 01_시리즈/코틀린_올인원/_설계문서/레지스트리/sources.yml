@@ -345,6 +345,21 @@ sources:
   mdn:async-function:               { url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function", kind: docs, checked: 2026-12-23 }
   mdn:execution-model:              { url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model", kind: docs, checked: 2026-12-23 }
 
+  # 공유 상태와 동기화
+  kotlin-spec:concurrency: { url: "https://kotlinlang.org/spec/concurrency.html", kind: spec, checked: 2026-12-24, note: "동시 실행의 의미를 정하지 않고 플랫폼 문서로 넘긴다" }
+  kotlin-docs:native-migration-guide: { url: "https://kotlinlang.org/docs/native-migration-guide.html", kind: docs, checked: 2026-12-24, note: "얼리기(freeze) 없이 스레드끼리 객체를 나눈다. Dispatchers.Default의 바탕" }
+  kotlin-api:AtomicInt: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.concurrent.atomics/-atomic-int/", kind: api, checked: 2026-12-24 }
+  kotlin-api:AtomicReference: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.concurrent.atomics/-atomic-reference/", kind: api, checked: 2026-12-24 }
+  kotlin-api:kotlin.concurrent.Volatile: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.concurrent/-volatile/", kind: api, checked: 2026-12-24, note: "JVM과 Native에서 효과가 있다" }
+  kotlin-docs:whatsnew2120: { url: "https://kotlinlang.org/docs/whatsnew2120.html", kind: docs, checked: 2026-12-24, note: "공통 원자적 타입 도입" }
+  java-api:atomic-package: { url: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/package-summary.html", kind: api, checked: 2026-12-24, note: "JDK 21" }
+  repo:kotlinx-atomicfu: { url: "https://github.com/Kotlin/kotlinx-atomicfu", kind: repo, checked: 2026-12-24, note: "0.33.0, 베타" }
+  coroutines-api:Mutex: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.sync/-mutex/", kind: api, checked: 2026-12-24 }
+  coroutines-api:Mutex-withLock: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.sync/with-lock.html", kind: api, checked: 2026-12-24 }
+  coroutines-api:Semaphore: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.sync/-semaphore/", kind: api, checked: 2026-12-24 }
+  coroutines-api:actor: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.channels/actor.html", kind: api, checked: 2026-12-24, note: "ObsoleteCoroutinesApi, JVM" }
+  kotlinx-coroutines:issue-4251: { url: "https://github.com/Kotlin/kotlinx.coroutines/issues/4251", kind: repo, checked: 2026-12-24, note: "한 코루틴 안의 먼저 일어남 관계를 안내서에 적자는 관리자의 글" }
+
   # --- 이 저장소의 검증 산출물 (근거로 인용 가능) ---
   repo:snapshot:                    { url: "examples/platform-jvm/bytecode-snapshots/", kind: repo, note: "javap 스냅숏. 키 뒤에 #파일명" }
   repo:test:                        { url: "examples/", kind: repo, note: "테스트 이름. 키 뒤에 #클래스.함수" }
