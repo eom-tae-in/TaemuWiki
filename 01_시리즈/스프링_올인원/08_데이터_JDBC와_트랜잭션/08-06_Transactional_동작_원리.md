@@ -6,14 +6,14 @@ track: "데이터"
 type: chapter
 level: 실무
 status: 완료
-animation: 계획
+animation: 완료
 star: true
 verified: 2026-11-05
 versions: "Spring Framework 7.0 · Spring Boot 4.1 (예제는 Boot 4.1.1 · H2 2.4 · JDK 21에서 실행 확인)"
 tags: [spring, spring/data]
 ---
 
-# 08-06. @Transactional 동작 원리
+# 08-06. @Transactional 동작 원리 🎬
 
 > [!abstract] 이 장에서 얻는 것
 > 🎯 **이 장이 답하는 질문**: 애노테이션 하나로 begin·commit·rollback이 어떻게 자동으로 될까?
@@ -105,8 +105,7 @@ public class OrderService {
 
 ### 4.1 호출 한 번의 여정
 
-> [!todo] 🎬 애니메이션 예정 — `08-06-transactional-proxy.svg`
-> 호출이 트랜잭션 프록시로 들어가 begin → 실제 메서드 → commit(또는 예외 시 rollback)으로 빠져나오는 장면. 아래 단계 설명이 같은 내용을 글로 담고 있어요.
+![[08-06-transactional-proxy.svg]]
 
 1. **프록시가 받기** — 컨트롤러가 주입받은 `OrderService`는 사실 `OrderService$$SpringCGLIB$$0`(프록시)예요. `order()` 호출이 프록시로 들어와요.
 2. **속성 찾기** — 프록시의 `TransactionInterceptor`가 `AnnotationTransactionAttributeSource`에게 "이 메서드의 트랜잭션 속성은?"을 물어요. `@Transactional`을 찾아 `PROPAGATION_REQUIRED, ISOLATION_DEFAULT` 같은 속성을 돌려받아요(캐시돼요).
