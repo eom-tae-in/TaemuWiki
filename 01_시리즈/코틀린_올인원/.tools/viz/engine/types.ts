@@ -17,9 +17,12 @@ export interface Highlight {
   kind: HighlightKind;
 }
 
-/** 타입 지식 보기: "이 줄에서 컴파일러가 아는 타입" */
+/** 타입 지식 보기: "이 줄에서 컴파일러가 아는 타입". 다른 표로 쓸 때는 caption·columns·changedLabel로 글자를 바꾼다. */
 export interface TypesView {
   type: 'types';
+  caption?: string;
+  columns?: [string, string, string];
+  changedLabel?: string;   // 달라진 줄에 붙는 표시. 없으면 '좁혀짐'
   rows: { name: string; type: string; note?: string; changed?: boolean }[];
   diagnostic?: { name: string; message: string; compiler: string };
 }

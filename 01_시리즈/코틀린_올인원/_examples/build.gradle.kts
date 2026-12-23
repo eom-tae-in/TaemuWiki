@@ -5,6 +5,7 @@ tasks.register("verifyAll") {
     dependsOn(
         ":core:allTests",
         ":concurrency:allTests",
+        ":java-interop:test",
         ":verifier:verifyCompileErrors",
         ":verifier:verifyBytecodeSnapshots",
         ":concurrency:verifyTraces",

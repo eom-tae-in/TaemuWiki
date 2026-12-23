@@ -8,6 +8,7 @@ junit = "6.0.3"
 slf4j = "2.0.20"
 lincheck = "4.0"
 reactor = "3.9.1"
+jspecify = "1.0.1"
 jdk = "21"
 
 [libraries]
@@ -19,6 +20,7 @@ slf4j-jdk14 = { module = "org.slf4j:slf4j-jdk14", version.ref = "slf4j" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-debug = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-debug", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-reactor = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-reactor", version.ref = "kotlinx-coroutines" }
+jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
 reactor-core = { module = "io.projectreactor:reactor-core", version.ref = "reactor" }
 lincheck = { module = "org.jetbrains.lincheck:lincheck", version.ref = "lincheck" }
 

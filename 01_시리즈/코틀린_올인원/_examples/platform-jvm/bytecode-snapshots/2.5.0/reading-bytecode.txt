@@ -1,0 +1,55 @@
+# 바이트코드 스냅숏: reading-bytecode
+# Kotlin 2.5.0 · JDK 21 · javap -c -p · 클래스패스 집합: default
+# 생성: _examples/verifier (BytecodeSnapshots.kt). 손으로 고치지 마세요. 상수 풀 번호는 #_로 정규화했습니다.
+
+Compiled from "Reading.kt"
+// region ReadingKt.header
+public final class interop.jvm.ReadingKt {
+// endregion
+// region ReadingKt.greet
+  public static final java.lang.String greet(java.lang.String);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String name
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: invokedynamic #_ // InvokeDynamic #_:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      12: areturn
+
+// endregion
+// region ReadingKt.sumTo
+  public static final int sumTo(int);
+    Code:
+       0: iconst_0
+       1: istore_1
+       2: iconst_1
+       3: istore_2
+       4: iload_2
+       5: iload_0
+       6: if_icmpgt     24
+       9: iload_1
+      10: iload_2
+      11: iadd
+      12: istore_1
+      13: iload_2
+      14: iload_0
+      15: if_icmpeq     24
+      18: iinc          2, 1
+      21: goto          9
+      24: iload_1
+      25: ireturn
+
+// endregion
+// region ReadingKt.lengthOf
+  public static final int lengthOf(java.lang.String);
+    Code:
+       0: aload_0
+       1: dup
+       2: ifnull        11
+       5: invokevirtual #_ // Method java/lang/String.length:()I
+       8: goto          13
+      11: pop
+      12: iconst_0
+      13: ireturn
+// endregion
+}

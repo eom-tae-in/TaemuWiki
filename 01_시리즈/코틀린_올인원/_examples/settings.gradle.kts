@@ -26,6 +26,7 @@ include(
     "core",          // 언어 핵심 예제 (멀티플랫폼: JVM·JS·Wasm·Native)
     "concurrency",   // 코루틴·동시성 예제 + 시각화 실행 기록 생성기
     "platform-jvm",  // JVM 전용 비교 컴파일(예: -Xlambdas=class)과 바이트코드 스냅숏
+    "java-interop",  // 자바와 코틀린을 한 모듈에 섞은 예제 (40 파트)
     "verifier",      // 컴파일 실패 기대·바이트코드 스냅숏 검사 도구
     "command-line",  // 명령줄 컴파일·스크립트 예제 (08-04, 08-05)
 )

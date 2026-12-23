@@ -1,0 +1,20 @@
+id: plat-kotlin-from-java
+code: V39
+title: 코틀린 선언이 자바에서 보이는 모습
+kind: D
+learning_goal: >
+  최상위 함수, 프로퍼티, companion이 자바에서 어떤 이름으로 보이는지 예측하고,
+  @file:JvmName, @JvmOverloads, @JvmStatic, @JvmField가 무엇을 바꾸는지 설명할 수 있어요.
+misconceptions:
+  - "기본 인자는 자바에서도 그냥 뺄 수 있다"
+  - "@JvmStatic을 붙이면 Companion이 없어진다"
+docs: ["40-05", "40-03"]
+data: hand
+model: observed
+model_note: >
+  표의 이름과 모양은 컴파일한 클래스를 javap로 본 것과 같아요(바이트코드 스냅숏 kotlin-for-java).
+  자바에서 부른 결과는 JavaClientTest로 확인했어요. 표는 자바에서 쓸 수 있는 것만 골라 적었어요.
+layers: [platform]
+sources: [kotlin-docs:java-to-kotlin-interop, repo:snapshot#kotlin-for-java.txt, repo:test#JavaClientTest]
+verified_with: { kotlin: "2.5.0", jdk: "21" }
+priority: P2

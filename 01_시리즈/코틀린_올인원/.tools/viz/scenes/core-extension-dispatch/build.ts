@@ -7,6 +7,9 @@ const SRC = '_examples/core/src/commonMain/kotlin/core/extensions/ExtensionFunct
 
 const table = (declared: string, actual: string, chosen: string, result: string): TypesView => ({
   type: 'types',
+  caption: '이 줄에서 고른 함수',
+  columns: ['무엇', '값', '언제 아나'],
+  changedLabel: '정해짐',
   rows: [
     { name: '선언된 타입', type: declared, note: '컴파일할 때 아는 것' },
     { name: '실제 객체', type: actual, note: '실행할 때 아는 것' },
