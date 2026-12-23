@@ -243,7 +243,7 @@ PostgreSQL에서 10만 건을 읽어 쓰는 시간이에요. 오른쪽 열은 JD
 
 > [!warning] ⚠️ 함정 4: JPA로 읽고 쓰는데 뒤로 갈수록 느려진다
 > **증상**: 처음 10만 건은 빠른데 점점 느려져요.
-> **원인**: 하나의 영속성 컨텍스트에 엔티티가 계속 쌓이면 변경 감지가 무거워져요. 자체 리더나 Tasklet에서 자주 생겨요([[09-19_Querydsl과_동적_쿼리|09-19]]).
+> **원인**: 하나의 영속성 컨텍스트에 엔티티가 계속 쌓이면 변경 감지가 무거워져요. 자체 리더나 Tasklet에서 자주 생겨요([[09-18_대량_처리_성능|09-18]]).
 > **해결**: 청크마다 `clear()`하거나, 읽기는 JDBC로 바꿔요.
 
 **베스트 프랙티스**
@@ -382,10 +382,10 @@ PostgreSQL에서 10만 건을 읽어 쓰는 시간이에요. 오른쪽 열은 JD
 
 ## 📚 참고 자료
 
-- [Chunk-oriented Processing](https://docs.spring.io/spring-batch/reference/step/chunk-oriented-processing.html) · [The Commit Interval](https://docs.spring.io/spring-batch/reference/step/chunk-oriented-processing/commit-interval.html) · [What's New in 6.0](https://docs.spring.io/spring-batch/reference/6.0/whatsnew.html)
+- [Chunk-oriented Processing](https://docs.spring.io/spring-batch/reference/step/chunk-oriented-processing.html) · [The Commit Interval](https://docs.spring.io/spring-batch/reference/step/chunk-oriented-processing/commit-interval.html) · [What's New in 6.0](https://github.com/spring-projects/spring-batch/blob/v6.0.0/spring-batch-docs/modules/ROOT/pages/whatsnew.adoc)
 - 소스 대조: `spring-batch-core` 6.1.1 — `ChunkOrientedStep`, `ChunkOrientedStepBuilder`, `StepBuilder`
 - 실행 확인(`c1`): 호출 순서, 실패와 재시작, 트랜잭션 관리자 생략, 200만 건 메모리(H2) · 청크 크기별 시간(로컬 PostgreSQL 16, 10만 건, 앞선 한 바퀴로 데운 뒤 한 번씩 잰 값이라 경향만 보세요)
-- 함정 4는 09-19의 실험을 참고했고 이 장에서 다시 재지는 않았어요
+- 함정 4는 09-18의 실험을 참고했고 이 장에서 다시 재지는 않았어요
 
 ---
 

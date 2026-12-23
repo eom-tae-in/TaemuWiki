@@ -1,6 +1,6 @@
 ---
 id: "18-02"
-title: "Job · Step · 메타데이터 깊이 보기"
+title: "Job · Step · JobParameters · 실행 컨텍스트"
 part: "18 Spring Batch와 스케줄링"
 track: "메시징·배치"
 type: chapter
@@ -13,7 +13,7 @@ versions: "Spring Batch 6.1 · Spring Boot 4.2 (예제는 Boot 4.2.1 · Batch 6.
 tags: [spring, spring/batch]
 ---
 
-# 18-02. Job · Step · 메타데이터 깊이 보기
+# 18-02. Job · Step · JobParameters · 실행 컨텍스트
 
 > [!abstract] 이 장에서 얻는 것
 > 🎯 **이 장이 답하는 질문**: 같은 Job을 두 번 실행하면 무슨 일이 생길까?
