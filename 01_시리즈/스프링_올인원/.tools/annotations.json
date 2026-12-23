@@ -262,6 +262,8 @@
  "JdbcTest": "`JdbcClient` 등 JDBC 관련 빈만 띄우는 슬라이스 테스트 (Boot 테스트)",
  "JdbcTypeCode": "속성을 저장할 JDBC 타입 코드를 지정 — JSON 컬럼 등 (Hibernate)",
  "JmsListener": "JMS 큐나 토픽의 메시지를 받을 메서드 지정 (Spring JMS)",
+ "JobParameter": "Job 파라미터 값을 @StepScope·@JobScope 빈의 필드·매개변수에 주입 (Spring Batch 6.1+)",
+ "JobScope": "빈을 Job 실행마다 새로 만들어 실행 시점의 Job 파라미터를 늦게 주입 (Spring Batch)",
  "JoinColumn": "연관관계의 외래 키 컬럼을 지정 (JPA)",
  "JoinTable": "연관관계를 저장할 조인 테이블을 지정 (JPA)",
  "JooqTest": "jOOQ 관련 빈만 띄우는 슬라이스 테스트 (Boot 테스트)",
