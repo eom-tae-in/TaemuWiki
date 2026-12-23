@@ -266,7 +266,9 @@ If you want to disable this check, just set the property
 | `spring-cloud-starter-loadbalancer`에만 `5.0.6`을 적음 | ✅ 뜸 | 실제 코드는 5.1.1. 적은 버전이 **아무 일도 안 함** |
 | 트레인 없이 `spring-cloud-function-context` `5.0.6`만 사용 | ✅ 뜸 | 이 부품엔 검사기가 없어 아무도 안 알려 줌 |
 
-첫 줄이 가장 위험해요. 배포도 되고 헬스 체크도 초록인데 결제를 부르는 순간 터져요. 5.0에서는 딸려 오던 `reactor-extra`라는 라이브러리를 5.1 묶음은 더 이상 데려오지 않거든요. 둘째 줄이 되는 까닭은 4.3.2가 그 라이브러리를 스스로 데려와서고요. 규칙이 아니라 운이에요.
+첫 줄이 가장 위험해요. 시작 로그는 멀쩡한데 결제를 부르는 순간 터져요. 까닭을 따라가 보니 이랬어요. 5.0.6은 서버 목록을 잠깐 기억해 두려고 `reactor-extra` 3.6의 `CacheFlux`를 써요. 그런데 Boot 4.2가 `reactor-extra`를 3.7로 올렸고, 3.7에는 그 클래스가 **없어요**. 파일은 있는데 안의 부품이 사라진 거죠.
+
+둘째 줄은 더 오래된 버전인데 왜 될까요? 기억해 두는 기능이 아예 안 켜져서 그 클래스를 부를 일이 없었어요(`LoadBalancerCacheManager not available` 경고가 남아요). 규칙이 아니라 운이에요.
 
 ---
 
@@ -370,7 +372,7 @@ If you want to disable this check, just set the property
 > - 🔑 **한 문장 암기**: "**부품은 골라서, 버전은 상자째로.**"
 
 🔗 **연결 고리**
-- 이 장이 기대는 개념: [[20-01_모놀리스_vs_마이크로서비스|20-01 모놀리스 vs 마이크로서비스]], [[04-03_스프링_AOP_구조|04-03 스타터와 BOM]]
+- 이 장이 기대는 개념: [[20-01_모놀리스_vs_마이크로서비스|20-01 모놀리스 vs 마이크로서비스]], [[05-03_스타터와_의존성_관리|05-03 스타터와 의존성 관리]]
 - 이 장과 이어지는 개념: [[20-03_Spring_Cloud_Config|20-03 Spring Cloud Config]], [[20-12_Spring_Cloud_Kubernetes|20-12 Spring Cloud Kubernetes]], [[22-09_버전_업그레이드_전략|22-09 버전 업그레이드 전략]]
 
 ---
@@ -390,7 +392,7 @@ If you want to disable this check, just set the property
 **문제 3. (디버깅)** 배포는 잘 됐는데 결제를 처음 부른 순간 `NoClassDefFoundError: reactor/cache/CacheFlux`가 났어요. 어디를 볼까요?
 
 > [!success]- 정답과 해설
-> **`mvn dependency:tree | grep spring-cloud`**로 부품 버전이 트레인과 같은지 봐요. 어딘가에서 `spring-cloud-loadbalancer`만 옛 버전으로 고정됐을 가능성이 커요. `reactor-extra`를 추가해서 막고 싶어지지만, 그건 증상만 가리는 거예요. 고정한 버전을 지우고 트레인에 맡기세요.
+> **`mvn dependency:tree | grep spring-cloud`**로 부품 버전이 트레인과 같은지 봐요. 어딘가에서 `spring-cloud-loadbalancer`만 옛 버전으로 고정됐을 가능성이 커요. `reactor-extra`를 옛 버전으로 내려서 막고 싶어지지만, 그러면 어긋난 부품이 하나 더 늘 뿐이에요. 고정한 버전을 지우고 트레인에 맡기세요.
 
 ---
 
