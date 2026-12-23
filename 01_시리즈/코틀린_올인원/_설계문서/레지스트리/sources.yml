@@ -402,6 +402,16 @@ sources:
   kotlin-docs:web-overview: { url: "https://kotlinlang.org/docs/web-overview.html", kind: docs, checked: 2026-12-24, note: "JS와 Wasm 고르기 표" }
   kotlin-docs:native-target-support: { url: "https://kotlinlang.org/docs/native-target-support.html", kind: docs, checked: 2026-12-24, note: "타깃 등급과 빌드할 수 있는 컴퓨터" }
   android-docs:d8: { url: "https://developer.android.com/tools/d8", kind: docs, checked: 2026-12-24, note: "바이트코드를 DEX로" }
+  # 코틀린과 자바 (40)
+  java-spec:loading: { url: "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html", kind: spec, checked: 2026-12-24, note: "클래스 읽기, 연결, 초기화" }
+  java-docs:hotspot-overview: { url: "https://docs.oracle.com/en/java/javase/21/vm/java-virtual-machine-technology-overview.html", kind: docs, checked: 2026-12-24, note: "인터프리터와 자주 쓰는 코드의 컴파일" }
+  java-docs:javap: { url: "https://docs.oracle.com/en/java/javase/21/docs/specs/man/javap.html", kind: docs, checked: 2026-12-24 }
+  jspecify:user-guide: { url: "https://jspecify.dev/docs/user-guide/", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:whatsnew21: { url: "https://kotlinlang.org/docs/whatsnew21.html", kind: docs, checked: 2026-12-24, note: "JSpecify 기본 엄격" }
+  kotlin-docs:jvm-records: { url: "https://kotlinlang.org/docs/jvm-records.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:mixing-java-kotlin: { url: "https://kotlinlang.org/docs/mixing-java-kotlin-intellij.html", kind: docs, checked: 2026-12-24, note: "자바 프로젝트에 코틀린 더하기, J2K" }
+  kotlin-docs:lombok-plugin: { url: "https://kotlinlang.org/docs/lombok.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:all-open-plugin: { url: "https://kotlinlang.org/docs/all-open-plugin.html", kind: docs, checked: 2026-12-24 }
 
 
   # --- 이 저장소의 검증 산출물 (근거로 인용 가능) ---

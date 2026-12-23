@@ -31,16 +31,19 @@ export function renderCode(blocks: CodeBlock[], highlights: Highlight[]): string
     .join('');
 }
 
+const TYPES_COLUMNS = ['식', '타입', '이유'];
+const typesChangedLabel = (v: TypesView) => v.changedLabel ?? '좁혀짐';
+
 function renderTypes(v: TypesView): string {
   const rows = v.rows
     .map(
-      (r) => `<tr class="${r.changed ? 'changed' : ''}"><th scope="row"><code>${esc(r.name)}</code></th><td><code>${esc(r.type)}</code>${r.changed ? ' <span class="badge">좁혀짐</span>' : ''}</td><td>${esc(r.note ?? '')}</td></tr>`,
+      (r) => `<tr class="${r.changed ? 'changed' : ''}"><th scope="row"><code>${esc(r.name)}</code></th><td><code>${esc(r.type)}</code>${r.changed ? ` <span class="badge">${esc(typesChangedLabel(v))}</span>` : ''}</td><td>${esc(r.note ?? '')}</td></tr>`,
     )
     .join('');
   const diag = v.diagnostic
     ? `<div class="diagnostic" role="note"><strong>✕ 컴파일 오류 <code>${esc(v.diagnostic.name)}</code></strong><p lang="en">${esc(v.diagnostic.message)}</p><small>Kotlin ${esc(v.diagnostic.compiler)} 컴파일러의 실제 메시지</small></div>`
     : '';
-  return `<table class="types"><caption>이 줄에서 컴파일러가 아는 타입</caption><thead><tr><th scope="col">식</th><th scope="col">타입</th><th scope="col">이유</th></tr></thead><tbody>${rows}</tbody></table>${diag}`;
+  return `<table class="types"><caption>${esc(v.caption ?? '이 줄에서 컴파일러가 아는 타입')}</caption><thead><tr>${(v.columns ?? TYPES_COLUMNS).map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>${diag}`;
 }
 
 function renderMemory(v: MemoryView): string {
@@ -145,9 +148,9 @@ export function renderView(v: View): string {
 export function viewToMarkdown(v: View): string {
   switch (v.type) {
     case 'types': {
-      const rows = v.rows.map((r) => `| \`${r.name}\` | \`${r.type}\`${r.changed ? ' (좁혀짐)' : ''} | ${r.note ?? ''} |`).join('\n');
+      const rows = v.rows.map((r) => `| \`${r.name}\` | \`${r.type}\`${r.changed ? ` (${typesChangedLabel(v)})` : ''} | ${r.note ?? ''} |`).join('\n');
       const diag = v.diagnostic ? `\n\n> ✕ 컴파일 오류 \`${v.diagnostic.name}\` (Kotlin ${v.diagnostic.compiler}): ${v.diagnostic.message}` : '';
-      return `| 식 | 타입 | 이유 |\n|---|---|---|\n${rows}${diag}`;
+      return `| ${(v.columns ?? TYPES_COLUMNS).join(' | ')} |\n|---|---|---|\n${rows}${diag}`;
     }
     case 'memory': {
       const f = v.frames.map((x) => `- 프레임 \`${x.name}\`${x.leaving ? ' (반환 → 사라짐)' : ''}: ${x.vars.map((y) => `\`${y.name}\` = ${y.ref ? '→ ' + y.ref : y.value}`).join(', ') || '(없음)'}`).join('\n');

@@ -127,7 +127,7 @@ fun main(args: Array<String>) {
 
 ```kotlin title="build.gradle.kts" snippet="_examples/first-project/build.gradle.kts#plugins"
 plugins {
-    kotlin("jvm") version "2.4.21" // 코틀린 코드를 JVM용으로 컴파일하는 플러그인과 그 버전
+    kotlin("jvm") version "2.5.0" // 코틀린 코드를 JVM용으로 컴파일하는 플러그인과 그 버전
     application                    // run 태스크를 더하는 Gradle 기본 플러그인
 }
 ```

@@ -8,6 +8,8 @@ plugins {
 dependencies {
     implementation(project(":core"))
     implementation(project(":concurrency"))
+    implementation(project(":java-interop"))
+    implementation(libs.jspecify)
     implementation(libs.kotlin.compiler.embeddable)
 }
 
@@ -28,8 +30,11 @@ tasks.register<JavaExec>("verifyCompileErrors") {
         listOf(
             "--dir", examplesDir.resolve("core/src/compileErrors/kotlin").absolutePath,
             "--dir", examplesDir.resolve("concurrency/src/compileErrors/kotlin").absolutePath,
+            "--dir", examplesDir.resolve("java-interop/src/compileErrors/kotlin").absolutePath,
             "--stdlib", libraryJar("kotlin-stdlib-"),
             "--library", libraryJar("kotlinx-coroutines-core-jvm-"),
+            "--library", libraryJar("java-interop"),
+            "--library", libraryJar("jspecify-"),
         )
     })
 }
@@ -43,8 +48,11 @@ tasks.register<JavaExec>("writeCompileErrorReport") {
         listOf(
             "--dir", examplesDir.resolve("core/src/compileErrors/kotlin").absolutePath,
             "--dir", examplesDir.resolve("concurrency/src/compileErrors/kotlin").absolutePath,
+            "--dir", examplesDir.resolve("java-interop/src/compileErrors/kotlin").absolutePath,
             "--stdlib", libraryJar("kotlin-stdlib-"),
             "--library", libraryJar("kotlinx-coroutines-core-jvm-"),
+            "--library", libraryJar("java-interop"),
+            "--library", libraryJar("jspecify-"),
             "--report", examplesDir.resolve("golden/compile-errors.json").absolutePath,
             "--root", examplesDir.parentFile.absolutePath,
         )

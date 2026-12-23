@@ -2,9 +2,9 @@
 generated_on: '2026-12-23'
 total: 476
 byStatus:
-  planned: 249
+  planned: 243
   draft: 1
-  review: 226
+  review: 232
   verified: 0
   outdated: 0
 byPhase:
@@ -31,9 +31,9 @@ byPhase:
     outdated: 0
   '3':
     total: 97
-    planned: 17
+    planned: 11
     draft: 0
-    review: 80
+    review: 86
     verified: 0
     outdated: 0
   '4':
@@ -1201,6 +1201,36 @@ written:
     checked_on: '2026-12-24'
   - id: 39-03
     file: 39-03_목표별_플랫폼_선택
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 40-01
+    file: 40-01_JVM_기초
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 40-02
+    file: 40-02_JVM_바이트코드_읽기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 40-03
+    file: 40-03_코틀린_구성_요소와_JVM_표현
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 40-04
+    file: 40-04_코틀린에서_자바_호출하기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 40-05
+    file: 40-05_자바에서_코틀린_호출하기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 40-06
+    file: 40-06_자바_프로젝트의_코틀린_전환
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
