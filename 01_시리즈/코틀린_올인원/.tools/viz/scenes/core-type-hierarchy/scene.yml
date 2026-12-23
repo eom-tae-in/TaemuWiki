@@ -1,0 +1,21 @@
+id: core-type-hierarchy
+code: V11
+title: 타입 계층 (Any·Nothing·nullable)
+kind: D
+learning_goal: >
+  서브타입 관계를 "위로 갈 수 있는 화살표"로 따라가며, 어떤 값을 어느 자리에 넣을 수 있는지 판단하고,
+  Nothing이 맨 아래에 있어서 throw가 어떤 타입의 자리에도 들어간다는 것을 설명할 수 있어요.
+misconceptions:
+  - "Any에는 null도 담긴다"
+  - "Int는 Long보다 작으니 Long의 서브타입이다"
+  - "Nothing은 null과 같다"
+docs: ["10-02"]
+data: hand
+model: concept
+model_note: >
+  서브타입 관계의 일부만 골라 그린 지도예요. 화살표는 "이 타입의 값을 저 타입의 자리에 쓸 수 있다"는 뜻이고,
+  실제로는 클래스마다 상자가 하나씩 더 있어요. 갈 수 없는 길은 HierarchyRules.kt의 실제 컴파일 오류로 확인했어요.
+layers: [language]
+sources: [kotlin-spec:type-system, repo:test#TypeHierarchyTest, repo:compile-error#HierarchyRules.kt]
+verified_with: { kotlin: "2.4.21" }
+priority: P2

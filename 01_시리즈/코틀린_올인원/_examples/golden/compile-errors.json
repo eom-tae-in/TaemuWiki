@@ -20,6 +20,7 @@
     { "file": "_examples/core/src/compileErrors/kotlin/core/basics/StringRules.kt", "line": 7, "name": "UNRESOLVED_REFERENCE", "message": "Unresolved reference 'price원'." },
     { "file": "_examples/core/src/compileErrors/kotlin/core/basics/StringRules.kt", "line": 10, "name": "NO_SET_METHOD", "message": "No 'set' operator method providing array access." },
     { "file": "_examples/core/src/compileErrors/kotlin/core/basics/StructureRules.kt", "line": 6, "name": "UNINITIALIZED_VARIABLE", "message": "Variable 'shopName' must be initialized." },
+    { "file": "_examples/core/src/compileErrors/kotlin/core/basics/StructureRules.kt", "line": 14, "name": "UNRESOLVED_REFERENCE", "message": "Unresolved reference 'roundToInt' on receiver of type 'Double'." },
     { "file": "_examples/core/src/compileErrors/kotlin/core/basics/ValVarRules.kt", "line": 9, "name": "UNINITIALIZED_VARIABLE", "message": "Variable 'fee' must be initialized." },
     { "file": "_examples/core/src/compileErrors/kotlin/core/basics/ValVarRules.kt", "line": 12, "name": "VAL_REASSIGNMENT", "message": "'val' cannot be reassigned." },
     { "file": "_examples/core/src/compileErrors/kotlin/core/basics/ValVarRules.kt", "line": 15, "name": "ASSIGNMENT_TYPE_MISMATCH", "message": "Assignment type mismatch: actual type is 'String', but 'Int' was expected." },
@@ -45,6 +46,24 @@
     { "file": "_examples/core/src/compileErrors/kotlin/core/nullsafety/CapturedVarNoSmartCast.kt", "line": 10, "name": "SMARTCAST_IMPOSSIBLE", "message": "Smart cast to 'String' is impossible, because 'message' is a local variable that is mutated in a capturing closure." },
     { "file": "_examples/core/src/compileErrors/kotlin/core/nullsafety/CustomGetterNoSmartCast.kt", "line": 12, "name": "SMARTCAST_IMPOSSIBLE", "message": "Smart cast to 'Int' is impossible, because 'face' is a property that has an open or custom getter." },
     { "file": "_examples/core/src/compileErrors/kotlin/core/nullsafety/CustomGetterNoSmartCast.kt", "line": 25, "name": "SMARTCAST_IMPOSSIBLE", "message": "Smart cast to 'String' is impossible, because 'label' is a property that has an open or custom getter." },
-    { "file": "_examples/core/src/compileErrors/kotlin/core/nullsafety/MutablePropertyNoSmartCast.kt", "line": 11, "name": "SMARTCAST_IMPOSSIBLE", "message": "Smart cast to 'String' is impossible, because 'nickname' is a mutable property that could be mutated concurrently." }
+    { "file": "_examples/core/src/compileErrors/kotlin/core/nullsafety/MutablePropertyNoSmartCast.kt", "line": 11, "name": "SMARTCAST_IMPOSSIBLE", "message": "Smart cast to 'String' is impossible, because 'nickname' is a mutable property that could be mutated concurrently." },
+    { "file": "_examples/core/src/compileErrors/kotlin/core/types/AliasRules.kt", "line": 6, "name": "UNSUPPORTED_FEATURE", "message": "The feature \"local type aliases\" is experimental and should be enabled explicitly. This can be done by supplying the compiler argument '-Xlocal-type-aliases', but note that no stability guarantees are provided." },
+    { "file": "_examples/core/src/compileErrors/kotlin/core/types/AliasRules.kt", "line": 10, "name": "UNRESOLVED_REFERENCE", "message": "Unresolved reference 'Node'." },
+    { "file": "_examples/core/src/compileErrors/kotlin/core/types/AliasRules.kt", "line": 15, "name": "EXPOSED_TYPEALIAS_EXPANDED_TYPE", "message": "'public' typealias exposes 'private-in-file' in expanded type 'Hidden'." },
+    { "file": "_examples/core/src/compileErrors/kotlin/core/types/CastRules.kt", "line": 6, "name": "UNRESOLVED_REFERENCE", "message": "Unresolved reference 'length' on receiver of type 'Any'." },
+    { "file": "_examples/core/src/compileErrors/kotlin/core/types/CastRules.kt", "line": 7, "name": "CANNOT_CHECK_FOR_ERASED", "message": "Cannot check for instance of erased type 'List<String>'." },
+    { "file": "_examples/core/src/compileErrors/kotlin/core/types/CastRules.kt", "line": 8, "name": "INITIALIZER_TYPE_MISMATCH", "message": "Initializer type mismatch: expected 'String', actual 'String?'." },
+    { "file": "_examples/core/src/compileErrors/kotlin/core/types/EqualityRules.kt", "line": 6, "name": "EQUALITY_NOT_APPLICABLE", "message": "Operator '==' cannot be applied to 'Int' and 'String'." },
+    { "file": "_examples/core/src/compileErrors/kotlin/core/types/HierarchyRules.kt", "line": 6, "name": "INITIALIZER_TYPE_MISMATCH", "message": "Initializer type mismatch: expected 'Any', actual 'Any?'." },
+    { "file": "_examples/core/src/compileErrors/kotlin/core/types/HierarchyRules.kt", "line": 7, "name": "INITIALIZER_TYPE_MISMATCH", "message": "Initializer type mismatch: expected 'MutableList<Any>', actual 'MutableList<String>'." },
+    { "file": "_examples/core/src/compileErrors/kotlin/core/types/HierarchyRules.kt", "line": 8, "name": "INITIALIZER_TYPE_MISMATCH", "message": "Initializer type mismatch: expected 'Long', actual 'Int'." },
+    { "file": "_examples/core/src/compileErrors/kotlin/core/types/InferenceRules.kt", "line": 6, "name": "CANNOT_INFER_PARAMETER_TYPE", "message": "Cannot infer type for type parameter 'T'. Specify it explicitly." },
+    { "file": "_examples/core/src/compileErrors/kotlin/core/types/InferenceRules.kt", "line": 7, "name": "VARIABLE_WITH_NO_TYPE_NO_INITIALIZER", "message": "This variable must either have an explicit type or be initialized." },
+    { "file": "_examples/core/src/compileErrors/kotlin/core/types/InferenceRules.kt", "line": 8, "name": "UNRESOLVED_REFERENCE", "message": "Unresolved reference 'it'." },
+    { "file": "_examples/core/src/compileErrors/kotlin/core/types/InferenceRules.kt", "line": 10, "name": "ASSIGNMENT_TYPE_MISMATCH", "message": "Assignment type mismatch: actual type is 'Double', but 'Int' was expected." },
+    { "file": "_examples/core/src/compileErrors/kotlin/core/types/ValueClassRules.kt", "line": 15, "name": "ARGUMENT_TYPE_MISMATCH", "message": "Argument type mismatch: actual type is 'TicketId', but 'BuyerId' was expected." },
+    { "file": "_examples/core/src/compileErrors/kotlin/core/types/ValueClassRules.kt", "line": 16, "name": "ARGUMENT_TYPE_MISMATCH", "message": "Argument type mismatch: actual type is 'BuyerId', but 'TicketId' was expected." },
+    { "file": "_examples/core/src/compileErrors/kotlin/core/types/WhatTypesDoRules.kt", "line": 10, "name": "ARGUMENT_TYPE_MISMATCH", "message": "Argument type mismatch: actual type is 'Int', but 'Wallet' was expected." },
+    { "file": "_examples/core/src/compileErrors/kotlin/core/types/WhatTypesDoRules.kt", "line": 10, "name": "ARGUMENT_TYPE_MISMATCH", "message": "Argument type mismatch: actual type is 'Wallet', but 'Int' was expected." }
   ]
 }

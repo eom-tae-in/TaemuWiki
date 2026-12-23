@@ -39,7 +39,16 @@ export interface LanesView {
   machine?: { title: string; fields: { name: string; value: string; changed?: boolean }[]; chain?: string[]; note?: string };
 }
 
-export type View = TypesView | MemoryView | LanesView;
+/** 관계 그래프 보기: 위아래로 놓인 상자와 "위로 갈 수 있는" 화살표. rows[0]이 맨 위다. */
+export interface GraphView {
+  type: 'graph';
+  title: string;
+  rows: { id: string; label: string; x?: number; state?: 'active' | 'path' | 'target' | 'blocked' }[][];   // x: 가로 위치(0~1). 없으면 고르게 나눈다
+  edges: { from: string; to: string; state?: 'path' }[];
+  note?: string;
+}
+
+export type View = TypesView | MemoryView | LanesView | GraphView;
 
 export interface Predict {
   question: string;
