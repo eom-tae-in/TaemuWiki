@@ -414,7 +414,7 @@ public class CafeApplication {
 > | 2009 | Spring 3.0 | `@Configuration` + `@Bean` (Java Config) |
 > | 2016 | Spring 4.3 | **생성자가 하나면 `@Autowired` 생략 가능** |
 > | 2017 | Spring 5.0 | 함수형 빈 등록(`registerBean`) |
-> | 2025 | Spring 7.0 | `BeanRegistrar`로 프로그래매틱 다중 빈 등록 ([[02-04_빈_등록_방법_총정리|02-04]]) |
+> | 2025 | Spring 7.0 | `BeanRegistrar`로 프로그래매틱 다중 빈 등록 ([[02-04_빈_등록_방법_총정리\|02-04]]) |
 >
 > 흐름을 보면 스프링은 **"설정은 점점 줄이고, 코드는 점점 순수하게"** 방향으로 진화해 왔어요. 초기에는 세터 주입이 권장됐지만, 지금 스프링 팀은 필수 의존성에 **생성자 주입**을 권장해요.
 

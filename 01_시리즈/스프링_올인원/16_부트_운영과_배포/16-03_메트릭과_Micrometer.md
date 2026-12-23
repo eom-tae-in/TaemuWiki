@@ -80,7 +80,7 @@ Micrometer는 1·2를 **표준 계측기와 분포(히스토그램·분위수)**
 |---|---|---|---|
 | 질문 | 얼마나·추세·경보 | 무엇이 일어났나 | 어디서 느렸나·어떤 경로 |
 | 비용 | 낮음(집계) | 높음(사건마다) | 중간(샘플링) |
-| Spring 도구 | Micrometer `MeterRegistry` | SLF4J·Logback([[05-09_로깅|05-09]]) | Micrometer Tracing(16-04) |
+| Spring 도구 | Micrometer `MeterRegistry` | SLF4J·Logback([[05-09_로깅\|05-09]]) | Micrometer Tracing(16-04) |
 | 묶는 법 | 공통 태그(`application`) | `traceId` MDC | `traceId` |
 
 ### 4.2 계측 타입

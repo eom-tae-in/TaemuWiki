@@ -40,7 +40,7 @@ tags: [spring, spring/reactive, spring/web]
 | **SSE** | Server-Sent Events. `text/event-stream` 응답으로 서버가 이벤트를 계속 보내는 HTML 표준. 브라우저는 `EventSource` |
 | **WebSocket** | HTTP 업그레이드로 연 **양방향** 메시지 채널(RFC 6455) |
 | **RSocket** | TCP·WebSocket 위의 **리액티브 스트림 프로토콜**. 4가지 상호작용과 `REQUEST_N` 배압 |
-| **`Sinks.Many`** | 코드에서 직접 신호를 밀어 넣는 **핫 발행자**([[15-03_Mono와_Flux|15-03]]). 브로드캐스트에 써요 |
+| **`Sinks.Many`** | 코드에서 직접 신호를 밀어 넣는 **핫 발행자**([[15-03_Mono와_Flux\|15-03]]). 브로드캐스트에 써요 |
 | **하트비트** | 데이터가 없을 때 보내는 빈 신호(주석 이벤트·ping). 연결 유지·끊김 감지용 |
 
 ---

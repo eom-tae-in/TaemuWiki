@@ -120,7 +120,7 @@ return Flux.fromIterable(this.handlerMappings)
 | 매핑 → 실행 | HandlerMapping → HandlerAdapter → (반환값 처리기) | HandlerMapping → HandlerAdapter → **HandlerResultHandler** |
 | 본문 변환 | `HttpMessageConverter`(블로킹 `InputStream`) | **코덱**(`Decoder`/`Encoder`, `Flux<DataBuffer>`) |
 | 예외 처리 | `HandlerExceptionResolver` | `WebExceptionHandler`, `@ExceptionHandler` |
-| 요청 범위 저장 | `RequestContextHolder`(ThreadLocal) | exchange 속성, Reactor Context([[15-07_Context와_컨텍스트_전파|15-07]]) |
+| 요청 범위 저장 | `RequestContextHolder`(ThreadLocal) | exchange 속성, Reactor Context([[15-07_Context와_컨텍스트_전파\|15-07]]) |
 | 서버 | 서블릿 컨테이너 | Netty, Tomcat·Jetty(서블릿/네이티브 어댑터) |
 
 5.2의 요청 흐름: `① WebFilter(first) → ② WebFilter(second) → ③ @GetMapping 메서드 → ④ 반환값 → ⑥ WebFilter(first) 끝 onComplete`. 함수형 라우트(`/fn/menu`)도 **같은 필터 체인**을 지나요. 없는 경로는 `SimpleUrlHandlerMapping`의 정적 리소스 핸들러(`ResourceWebHandler`)가 받았다가 **404**로 끝나요.

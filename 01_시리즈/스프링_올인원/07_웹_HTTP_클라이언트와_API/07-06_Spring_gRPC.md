@@ -399,7 +399,7 @@ try {
 
 > [!warning] ⚠️ 함정 4: 서블릿 모드에서 오류 상태가 `INTERNAL`로 바뀐다
 > **증상**: 5.3처럼 Tomcat 위에서 돌리자 정상 응답·스트리밍은 됐는데, `NOT_FOUND`·`UNKNOWN`·`INVALID_ARGUMENT`가 모두 `INTERNAL / Received unexpected EOS on empty DATA frame from server`로 왔어요. 서버 로그는 `NOT_FOUND`였어요(Tomcat 11.0.24 · grpc-java 1.83.1에서 실행 확인).
-> **원인**: 메시지 없이 오류로 끝나는 응답이 전송 단계에서 어긋난 것으로 보이며, 정확한 원인은 확인 필요예요. `GrpcServlet`은 grpc-java의 `@ExperimentalApi`예요.
+> **원인**: 메시지 없이 오류로 끝나면 grpc-java의 `ServletServerStream#writeTrailers()`는 상태(`grpc-status`)를 트레일러가 아니라 **첫 HEADERS 프레임**에 담아요. 이때 그 프레임이 스트림의 끝(`END_STREAM`)이어야 하는데, Tomcat의 `Stream#writeHeaders()`는 응답이 **이미 닫혔을 때만** 그 표시를 붙여요. 헤더가 먼저 나가면 끝 표시는 뒤따르는 **빈 DATA 프레임**에 실리고, 클라이언트(`Http2ClientStreamTransportState`)는 "트레일러 없이 끝났다"며 받은 상태를 버리고 `INTERNAL`로 바꿔요(grpc-java 1.83.1 · Tomcat 11.0.24 소스로 따라간 설명이고, 프레임을 직접 잡아 보지는 않았어요). `GrpcServlet`은 grpc-java의 `@ExperimentalApi`예요.
 > **해결**: 오류 상태가 계약의 일부라면 Netty 단독을 쓰고, 서블릿 모드는 오류 경로까지 통합 테스트한 뒤 택해요.
 
 **베스트 프랙티스**
@@ -460,7 +460,7 @@ try {
 > | 2025-12 | Spring gRPC 1.0.0 — Boot 4.0용, 자동 구성·스타터도 Spring gRPC가 제공 |
 > | **2026-06** | **Spring gRPC 1.1.0 + Boot 4.1.0** — 자동 구성·스타터가 Boot로(`spring-grpc-core`만 남음), `@GrpcAdvice` 추가, 스텁 스캔 제거, 프로퍼티 정리(`client.channels` → `client.channel`, `address: "*:9090"` → `address` + `port`), 테스트 애노테이션 이름 변경(`@AutoConfigureTestGrpcTransport`, `@LocalGrpcServerPort`), 서블릿 스타터 제거 |
 > | 2026-08 | Boot 4.1.1 — Spring gRPC 1.1.1, grpc-java 1.83.1 (이 장의 기준) |
-> | Boot 4.2 (2026-11 예정) | 4.2.0-RC1: gRPC Java 1.84.1 |
+> | Boot 4.2 (2026-11) | gRPC Java 1.84.1 |
 >
 > 날짜는 Spring gRPC 태그 커밋과 Boot 릴리스 노트 기준이에요. 1.0에서 올리면 스타터 좌표부터 `org.springframework.boot:spring-boot-starter-grpc-*`로 바꿔요.
 
