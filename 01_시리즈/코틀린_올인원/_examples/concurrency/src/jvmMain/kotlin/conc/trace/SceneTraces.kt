@@ -15,6 +15,14 @@ import conc.coroutines.planTripSoldOut
 import conc.coroutines.tripReport
 import conc.coroutines.twoBlocking
 import conc.coroutines.twoSuspending
+import conc.flow.buffered
+import conc.flow.conflated
+import conc.flow.latestOnly
+import conc.flow.leaveScreen
+import conc.flow.plain
+import conc.flow.readOnce
+import conc.flow.readTwice
+import conc.flow.takeTwo
 import kotlinx.coroutines.CoroutineName
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -26,8 +34,8 @@ import kotlinx.coroutines.test.TestCoroutineScheduler
 
 private const val SOURCES = "_examples/concurrency/src"
 
-/** 더해지는 순간 "무슨 말 · 몇 번째 줄 · 어느 스레드"를 함께 적는 로그. */
-private class LineLog(private val sourceFile: String) : ArrayList<String>() {
+/** 더해지는 순간 "무슨 말 · 몇 번째 줄 · 어느 스레드"를 함께 적는 로그. clock이 있으면 가상 시각도 적는다. */
+private class LineLog(private val sourceFile: String, private val clock: (() -> Long)? = null) : ArrayList<String>() {
     val events = mutableListOf<Map<String, Any?>>()
 
     override fun add(element: String): Boolean {
@@ -37,7 +45,7 @@ private class LineLog(private val sourceFile: String) : ArrayList<String>() {
             "text" to element,
             "line" to line,
             "thread" to Thread.currentThread().name.substringBefore(" @"),
-        )
+        ).also { event -> clock?.let { event["time"] = it() } }
         return super.add(element)
     }
 }
@@ -58,6 +66,17 @@ private fun trace(scene: String, source: String, runs: Map<String, Any?>): Pair<
 
 private fun lines(sourceFile: String, block: (MutableList<String>) -> Unit): List<Map<String, Any?>> =
     LineLog(sourceFile).also(block).events
+
+/** 가상 시각 위에서 끝까지 실행하고, 로그마다 시각을 함께 적는다. */
+@OptIn(ExperimentalCoroutinesApi::class)
+private fun timedLines(sourceFile: String, block: suspend (MutableList<String>) -> Unit): List<Map<String, Any?>> {
+    val scheduler = TestCoroutineScheduler()
+    val log = LineLog(sourceFile) { scheduler.currentTime }
+    val job = CoroutineScope(StandardTestDispatcher(scheduler)).launch { block(log) }
+    scheduler.advanceUntilIdle()
+    check(job.isCompleted) { "$sourceFile: 끝나지 않았습니다" }
+    return log.events
+}
 
 private fun blockingAndSuspending() = trace(
     "conc-blocking-vs-suspending", "$SOURCES/jvmMain/kotlin/conc/coroutines/BlockOrSuspend.kt",
@@ -147,5 +166,33 @@ private fun supervisor() = trace(
     ),
 )
 
-fun sceneTraces(): Map<String, String> =
-    mapOf(blockingAndSuspending(), dispatchers(), jobTree(), cooperativeCancellation(), supervisor())
+private fun coldFlow() = trace(
+    "conc-cold-flow", "$SOURCES/commonMain/kotlin/conc/flow/FlowBasics.kt",
+    linkedMapOf(
+        "once" to timedLines("FlowBasics.kt") { readOnce(it) },
+        "twice" to timedLines("FlowBasics.kt") { readTwice(it) },
+    ),
+)
+
+private fun flowBuffering() = trace(
+    "conc-flow-buffering", "$SOURCES/commonMain/kotlin/conc/flow/FlowBuffering.kt",
+    linkedMapOf(
+        "plain" to timedLines("FlowBuffering.kt") { plain(it) },
+        "buffer" to timedLines("FlowBuffering.kt") { buffered(it) },
+        "conflate" to timedLines("FlowBuffering.kt") { conflated(it) },
+        "latest" to timedLines("FlowBuffering.kt") { latestOnly(it) },
+    ),
+)
+
+private fun flowCancellation() = trace(
+    "conc-flow-cancellation", "$SOURCES/commonMain/kotlin/conc/flow/FlowCancelling.kt",
+    linkedMapOf(
+        "take" to timedLines("FlowCancelling.kt") { takeTwo(it) },
+        "leave" to timedLines("FlowCancelling.kt") { leaveScreen(it) },
+    ),
+)
+
+fun sceneTraces(): Map<String, String> = mapOf(
+    blockingAndSuspending(), dispatchers(), jobTree(), cooperativeCancellation(), supervisor(),
+    coldFlow(), flowBuffering(), flowCancellation(),
+)

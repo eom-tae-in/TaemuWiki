@@ -1,0 +1,211 @@
+{
+  "scene": "conc-flow-buffering",
+  "source": "_examples/concurrency/src/commonMain/kotlin/conc/flow/FlowBuffering.kt",
+  "generator": "_examples/concurrency/src/jvmMain/kotlin/conc/trace/SceneTraces.kt",
+  "verified_with": {
+    "kotlin": "2.5.0",
+    "jvm": "21"
+  },
+  "runs": {
+    "plain": [
+      {
+        "text": "카메라: 1 찍음",
+        "line": 19,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "저장: 1 시작",
+        "line": 25,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "저장: 1 끝",
+        "line": 27,
+        "thread": "main",
+        "time": 350
+      },
+      {
+        "text": "카메라: 2 찍음",
+        "line": 19,
+        "thread": "main",
+        "time": 450
+      },
+      {
+        "text": "저장: 2 시작",
+        "line": 25,
+        "thread": "main",
+        "time": 450
+      },
+      {
+        "text": "저장: 2 끝",
+        "line": 27,
+        "thread": "main",
+        "time": 700
+      },
+      {
+        "text": "카메라: 3 찍음",
+        "line": 19,
+        "thread": "main",
+        "time": 800
+      },
+      {
+        "text": "저장: 3 시작",
+        "line": 25,
+        "thread": "main",
+        "time": 800
+      },
+      {
+        "text": "저장: 3 끝",
+        "line": 27,
+        "thread": "main",
+        "time": 1050
+      }
+    ],
+    "buffer": [
+      {
+        "text": "카메라: 1 찍음",
+        "line": 19,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "저장: 1 시작",
+        "line": 25,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "카메라: 2 찍음",
+        "line": 19,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "카메라: 3 찍음",
+        "line": 19,
+        "thread": "main",
+        "time": 300
+      },
+      {
+        "text": "저장: 1 끝",
+        "line": 27,
+        "thread": "main",
+        "time": 350
+      },
+      {
+        "text": "저장: 2 시작",
+        "line": 25,
+        "thread": "main",
+        "time": 350
+      },
+      {
+        "text": "저장: 2 끝",
+        "line": 27,
+        "thread": "main",
+        "time": 600
+      },
+      {
+        "text": "저장: 3 시작",
+        "line": 25,
+        "thread": "main",
+        "time": 600
+      },
+      {
+        "text": "저장: 3 끝",
+        "line": 27,
+        "thread": "main",
+        "time": 850
+      }
+    ],
+    "conflate": [
+      {
+        "text": "카메라: 1 찍음",
+        "line": 19,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "저장: 1 시작",
+        "line": 25,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "카메라: 2 찍음",
+        "line": 19,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "카메라: 3 찍음",
+        "line": 19,
+        "thread": "main",
+        "time": 300
+      },
+      {
+        "text": "저장: 1 끝",
+        "line": 27,
+        "thread": "main",
+        "time": 350
+      },
+      {
+        "text": "저장: 3 시작",
+        "line": 25,
+        "thread": "main",
+        "time": 350
+      },
+      {
+        "text": "저장: 3 끝",
+        "line": 27,
+        "thread": "main",
+        "time": 600
+      }
+    ],
+    "latest": [
+      {
+        "text": "카메라: 1 찍음",
+        "line": 19,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "저장: 1 시작",
+        "line": 25,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "카메라: 2 찍음",
+        "line": 19,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "저장: 2 시작",
+        "line": 25,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "카메라: 3 찍음",
+        "line": 19,
+        "thread": "main",
+        "time": 300
+      },
+      {
+        "text": "저장: 3 시작",
+        "line": 25,
+        "thread": "main",
+        "time": 300
+      },
+      {
+        "text": "저장: 3 끝",
+        "line": 27,
+        "thread": "main",
+        "time": 550
+      }
+    ]
+  }
+}

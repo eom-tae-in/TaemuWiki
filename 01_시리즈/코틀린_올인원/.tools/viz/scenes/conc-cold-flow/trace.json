@@ -1,0 +1,123 @@
+{
+  "scene": "conc-cold-flow",
+  "source": "_examples/concurrency/src/commonMain/kotlin/conc/flow/FlowBasics.kt",
+  "generator": "_examples/concurrency/src/jvmMain/kotlin/conc/trace/SceneTraces.kt",
+  "verified_with": {
+    "kotlin": "2.5.0",
+    "jvm": "21"
+  },
+  "runs": {
+    "once": [
+      {
+        "text": "화면: 흐름을 만듦",
+        "line": 38,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "내려받기: 1쪽",
+        "line": 23,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "다듬기: 1쪽",
+        "line": 30,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "화면: 《1쪽》 보여 줌",
+        "line": 39,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "내려받기: 2쪽",
+        "line": 23,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "다듬기: 2쪽",
+        "line": 30,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "화면: 《2쪽》 보여 줌",
+        "line": 39,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "내려받기: 끝",
+        "line": 26,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "화면: 다음 줄",
+        "line": 40,
+        "thread": "main",
+        "time": 0
+      }
+    ],
+    "twice": [
+      {
+        "text": "내려받기: 1쪽",
+        "line": 23,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "다듬기: 1쪽",
+        "line": 30,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "화면: 첫 쪽은 《1쪽》",
+        "line": 47,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "내려받기: 1쪽",
+        "line": 23,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "다듬기: 1쪽",
+        "line": 30,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "내려받기: 2쪽",
+        "line": 23,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "다듬기: 2쪽",
+        "line": 30,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "내려받기: 끝",
+        "line": 26,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "화면: 모두 2쪽",
+        "line": 48,
+        "thread": "main",
+        "time": 0
+      }
+    ]
+  }
+}

@@ -88,6 +88,28 @@ export function logScenario(input: { id: string; label: string; note?: string; c
   return { id, label, note, code: [code, ...more], steps };
 }
 
+export interface TimedEntry extends LogEntry { time: number }
+
+/** 같은 시각에 찍힌 로그 묶음에 붙이는 설명 */
+export interface TimePlan { time: number; caption: string; lanes: Lane[]; highlights?: Highlight[]; predict?: Step['predict'] }
+
+/** 가상 시각과 함께 남긴 로그를 시각마다 한 단계씩 보인다. 시각이 다르면 빌드를 실패시킨다 */
+export function timedScenario(input: { id: string; label: string; note?: string; code: CodeBlock; more?: CodeBlock[]; entries: TimedEntry[]; plans: TimePlan[] }): Scenario {
+  const { id, label, note, code, more = [], entries, plans } = input;
+  const times = [...new Set(entries.map((e) => e.time))];
+  if (times.join() !== plans.map((p) => p.time).join()) throw new Error(`${id}: 기록의 시각은 ${times}인데 설명의 시각은 ${plans.map((p) => p.time)}입니다`);
+  const steps = plans.map((plan): Step => ({
+    caption: plan.caption,
+    highlights: [...entries.filter((e) => e.time === plan.time).map((e): Highlight => ({ file: code.file, line: e.line, kind: 'active' })), ...(plan.highlights ?? [])],
+    view: {
+      type: 'lanes', lanes: plan.lanes, logTitle: 'log',
+      log: entries.filter((e) => e.time <= plan.time).map((e) => ({ actor: e.text.split(':')[0], text: `${e.time}ms ${e.text}`, fresh: e.time === plan.time })),
+    },
+    predict: plan.predict,
+  }));
+  return { id, label, note, code: [code, ...more], steps };
+}
+
 export interface JobMoment { time: number; log: { text: string; line: number }[]; finished: string[]; jobs: { name: string; depth: number; state: string }[] }
 
 const JOB_STATE: Record<string, { state: Lane['state']; text: string }> = {

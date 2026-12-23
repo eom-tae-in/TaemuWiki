@@ -1,0 +1,21 @@
+id: conc-flow-buffering
+code: V23
+title: Flow 버퍼링 전략 비교
+kind: M
+learning_goal: >
+  사진을 100ms마다 찍고 저장에 250ms가 걸릴 때, 그냥 수집하기·buffer·conflate·collectLatest가 값을 언제 기다리게 하고, 쌓고, 버리고,
+  취소하는지 시각과 함께 비교하고, 상황에 맞는 것을 고를 수 있어요.
+misconceptions:
+  - "Flow는 받는 쪽이 느려도 값을 알아서 쌓아 둔다"
+  - "buffer를 붙이면 저장 하나하나가 빨라진다"
+  - "conflate와 collectLatest는 같은 것이다"
+docs: ["29-05"]
+data: trace
+model: observed
+model_note: >
+  네 함수를 가상 시각 위에서 실제로 실행한 기록이에요. 시각, 순서, 줄 번호는 기록 그대로이고, "대기열" 줄은 기록에서 찍힌 것과
+  저장을 시작한 것의 차이로 그렸어요. 실제 시계에서는 몇 밀리초씩 달라질 수 있어요.
+layers: [language]
+sources: [kotlin-docs:flow, coroutines-api:buffer, coroutines-api:conflate, coroutines-api:collectLatest, repo:test#FlowTest]
+verified_with: { kotlin: "2.5.0", jdk: "21" }
+priority: P1
