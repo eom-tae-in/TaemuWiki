@@ -364,7 +364,7 @@ class PartnerSaleReader extends AbstractItemCountingItemStreamItemReader<Sale> {
 > mode of the connection …
 > ```
 >
-> 커서 리더는 **자기만의 연결**을 열어요(`dataSource.getConnection()`). 청크의 트랜잭션과 다른 연결이라 커밋해도 커서가 닫히지 않아요. 대신 Step 하나가 연결을 **두 개** 써요. 커넥션 풀을 정할 때 기억하세요([[08-03_예외_추상화|08-03]]).
+> 커서 리더는 **자기만의 연결**을 열어요(`dataSource.getConnection()`). 청크의 트랜잭션과 다른 연결이라 커밋해도 커서가 닫히지 않아요. 대신 Step 하나가 연결을 **두 개** 써요. 커넥션 풀을 정할 때 기억하세요([[08-01_JDBC와_커넥션_풀|08-01]]).
 
 > [!info]- 🔬 소스 코드로 확인 4 — 나눠 쓰는 라이터는 왜 열어 주지 않나 (펼치기)
 > ```java
