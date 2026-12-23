@@ -2,9 +2,9 @@
 generated_on: '2026-12-23'
 total: 476
 byStatus:
-  planned: 235
+  planned: 234
   draft: 1
-  review: 240
+  review: 241
   verified: 0
   outdated: 0
 byPhase:
@@ -31,9 +31,9 @@ byPhase:
     outdated: 0
   '3':
     total: 97
-    planned: 3
+    planned: 2
     draft: 0
-    review: 94
+    review: 95
     verified: 0
     outdated: 0
   '4':
@@ -1281,6 +1281,11 @@ written:
     checked_on: '2026-12-24'
   - id: 62-08
     file: 62-08_SupervisorJob을_인자로_넘기는_실수
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 99-03
+    file: 99-03_자바-코틀린_대응표
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'

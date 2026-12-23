@@ -431,3 +431,9 @@ sources:
   repo:test:                        { url: "examples/", kind: repo, note: "테스트 이름. 키 뒤에 #클래스.함수" }
   repo:compile-error:               { url: "examples/core/src/compileErrors/", kind: repo, note: "컴파일 실패 기대 파일. 키 뒤에 #파일명" }
   repo:trace:                       { url: "viz/scenes/", kind: repo, note: "실행 기록. 키 뒤에 #장면 id" }
+
+  # 레퍼런스 (99)
+  kotlin-docs:java-to-kotlin-collections-guide: { url: "https://kotlinlang.org/docs/java-to-kotlin-collections-guide.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:java-to-kotlin-idioms-strings: { url: "https://kotlinlang.org/docs/java-to-kotlin-idioms-strings.html", kind: docs, checked: 2026-12-24 }
+  kotlin-api:kotlin.collections.associateBy: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/associate-by.html", kind: api, checked: 2026-12-24, note: "같은 키면 마지막 것이 남음" }
+  java-api:String: { url: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html", kind: api, checked: 2026-12-24, note: "JDK 21. split은 정규식, 끝의 빈 글은 버림" }
