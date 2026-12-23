@@ -6,14 +6,14 @@ track: "웹"
 type: chapter
 level: 심화
 status: 완료
-animation: 계획
+animation: 완료
 star: false
 verified: 2026-11-05
 versions: "Spring Framework 7.0 · Spring Boot 4.1 (예제는 Boot 4.1.1 · JDK 21에서 실행 확인)"
 tags: [spring, spring/web]
 ---
 
-# 06-05. ArgumentResolver와 ReturnValueHandler — 마법의 정체
+# 06-05. ArgumentResolver와 ReturnValueHandler — 마법의 정체 🎬
 
 > [!abstract] 이 장에서 얻는 것
 > 🎯 **이 장이 답하는 질문**: 컨트롤러 파라미터에 무엇을 선언해도 값이 들어오는 원리는?
@@ -87,8 +87,7 @@ String myOrders(@RequestHeader(name = "X-Member-Id", required = false) Long memb
 
 ## 4. 🟢 핵심 개념과 동작 원리
 
-> [!todo] 🎬 애니메이션 계획 — `06-05-argument-resolvers.svg`
-> 컨트롤러 메서드 시그니처의 파라미터마다 리졸버들이 '이건 내가 처리할게' 하고 손드는 장면. 아래 단계 설명이 그림의 각 장면과 1:1로 대응해요.
+![[06-05-argument-resolvers.svg]]
 
 `order(@LoginMember Member member, @RequestBody OrderRequest request)`가 불리는 과정이에요(5.2에서 실행).
 

@@ -6,14 +6,14 @@ track: "부트"
 type: chapter
 level: 심화
 status: 완료
-animation: 계획
+animation: 완료
 star: false
 verified: 2026-11-05
 versions: "Spring Framework 7.0 · Spring Boot 4.1 (예제는 Boot 4.1.1 · JDK 21에서 실행 확인)"
 tags: [spring, spring/boot]
 ---
 
-# 05-06. SpringApplication.run() 시작 과정 해부
+# 05-06. SpringApplication.run() 시작 과정 해부 🎬
 
 > [!abstract] 이 장에서 얻는 것
 > 🎯 **이 장이 답하는 질문**: main()에서 서버가 뜨기까지 무슨 일이 순서대로 일어날까?
@@ -87,8 +87,7 @@ ctx.getBean(MenuCacheWarmer.class).warmUp();                    // ⑤ 시작 �
 
 ## 4. 🟢 핵심 개념과 동작 원리
 
-> [!todo] 🎬 애니메이션 계획 — `05-06-run-timeline.svg`
-> 시작 타임라인 위로 이벤트가 하나씩 발행되고, 중간에 `refresh()`가 펼쳐지는 장면이에요. 아래 단계 설명이 그림의 각 장면과 1:1로 대응해요.
+![[05-06-run-timeline.svg]]
 
 1. **생성자** — 1차 소스 저장, **웹 타입 추론**, 명부에서 초기화자·리스너 로딩, `main` 클래스 찾기. 이벤트는 아직 없어요.
 2. **Starting** — 시계를 켜고 부트스트랩 컨텍스트와 이벤트 발행자를 준비한 뒤 `ApplicationStartingEvent`.

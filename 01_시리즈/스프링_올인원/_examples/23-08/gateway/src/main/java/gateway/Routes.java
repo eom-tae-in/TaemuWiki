@@ -59,7 +59,7 @@ class Routes {
     @Bean
     @Order(4)
     RouterFunction<ServerResponse> cafe() {
-        return route("cafe").route(path("/**"), http()).before(uri(cafe)).build();
+        return route("cafe").route(path("/**").and(path("/error").negate()), http()).before(uri(cafe)).build();
     }
 
     @Bean
