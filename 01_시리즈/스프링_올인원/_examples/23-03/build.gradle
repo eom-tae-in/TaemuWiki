@@ -16,9 +16,11 @@ repositories {
     mavenCentral()
 }
 
+def boms = org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES
+
 dependencies {
-    implementation platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
-    developmentOnly platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
+    implementation platform(boms)
+    developmentOnly platform(boms)
 
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
     implementation 'org.springframework.boot:spring-boot-starter-validation'

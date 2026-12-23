@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: spring-cafe
+  datasource:
+    url: jdbc:postgresql://localhost:5432/cafe
+    username: cafe
+    password: cafe
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate                  # 표는 Flyway가 만들고, Hibernate는 맞는지만 봐요
+    properties:
+      hibernate.default_batch_fetch_size: 100
+
+cafe:
+  discount:
+    policy: fixed          # fixed(1,000원) 또는 rate(퍼센트)
+
+springdoc:
+  default-produces-media-type: application/json
+
+logging:
+  level:
+    cafe: debug
