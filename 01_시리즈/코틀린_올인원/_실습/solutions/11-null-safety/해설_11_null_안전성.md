@@ -1,13 +1,13 @@
 ---
-title: "해설: 스마트 캐스트 실습"
+title: "해설: null 안전성 실습"
 part: "[[11-00_null_안전성_지도]]"
 type: practice
 tags: [kotlin/null-safety]
 ---
 
-# 해설: 스마트 캐스트 실습
+# 해설: null 안전성 실습
 
-연결 문서: [[11-04_스마트_캐스트|스마트 캐스트]]
+연결 노트: [[11-99_null_안전성_복습|null 안전성 복습]], [[11-04_스마트_캐스트|스마트 캐스트]] · 정답 코드: `_실습/solutions/11-null-safety/src/main/kotlin/exercise/nullsafety/NullSafety.kt`
 
 ## 1. `initial`
 
@@ -34,3 +34,17 @@ tags: [kotlin/null-safety]
 `?.`를 이어 붙이면 중간에 `null`이 나오는 순간 전체가 `null`이 되고, `?: return null`이 그 경우를 끝내요. 그 아래에서 `number`는 `Int`예요. 범위 검사는 `in 1..65535`로 써요.
 
 - **흔한 오답**: `if (text == null) return null` 다음에 `text.trim().toInt()` — 숫자가 아니면 `NumberFormatException`이 나요. 실패할 수 있는 변환에는 `toIntOrNull()`을 써요.
+
+## 5. `averageScore`
+
+`orEmpty()`가 "목록이 없음"을 빈 목록으로 바꾸고, `mapNotNull`이 읽지 못한 것을 버려요. 남은 것이 없으면 null을 돌려줘요. "점수를 모름"과 "평균 0점"은 다른 답이니까요. 테스트의 `listOf("0", null)`이 그 차이를 확인해요.
+
+- **흔한 오답**: `it?.toIntOrNull() ?: 0`으로 채우는 것이에요. 결석한 사람이 0점이 되어 평균이 내려가요.
+- **흔한 오답**: 빈 목록을 확인하지 않는 것이에요. `emptyList<Int>().average()`는 `NaN`이라 예외 없이 이상한 값이 화면까지 가요.
+
+## 6. `signUp`
+
+빠진 칸을 **다 모은 뒤에** 정해요. `"이름".takeIf { name.isEmpty() }`는 비어 있으면 `"이름"`, 아니면 null이고, `listOfNotNull`이 있는 것만 모아요.
+
+- **흔한 오답**: `form.name?.trim()?.takeIf { it.isNotEmpty() } ?: return Missing(listOf("이름"))`을 차례로 쓰는 것이에요. 사용자는 이름을 고친 다음에야 이메일도 빠졌다는 것을 알게 돼요.
+- 결과가 `SignUpResult?`였다면 화면은 "다시 확인해 주세요"밖에 말할 수 없어요. 이유가 필요한 자리에서 null 대신 `sealed`를 쓰는 까닭이에요.

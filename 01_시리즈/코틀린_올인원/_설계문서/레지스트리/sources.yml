@@ -17,6 +17,8 @@ sources:
   kotlin-docs:properties: { url: "https://kotlinlang.org/docs/properties.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:booleans: { url: "https://kotlinlang.org/docs/booleans.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:unsigned-integer-types: { url: "https://kotlinlang.org/docs/unsigned-integer-types.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:java-to-kotlin-nullability-guide: { url: "https://kotlinlang.org/docs/java-to-kotlin-nullability-guide.html", kind: docs, checked: 2026-12-23 }
+  infoq:billion-dollar-mistake: { url: "https://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare/", kind: blog, checked: 2026-12-23 }
   kotlin-docs:returns: { url: "https://kotlinlang.org/docs/returns.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:ranges: { url: "https://kotlinlang.org/docs/ranges.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:coding-conventions: { url: "https://kotlinlang.org/docs/coding-conventions.html", kind: docs, checked: 2026-12-23 }

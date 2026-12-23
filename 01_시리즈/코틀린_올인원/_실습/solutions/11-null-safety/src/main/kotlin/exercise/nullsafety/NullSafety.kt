@@ -1,4 +1,4 @@
-// 정답: 스마트 캐스트 (해설: 해설_11_null_안전성)
+// 정답: null 안전성 (해설: 해설_11_null_안전성)
 package exercise.nullsafety
 
 import kotlin.math.PI
@@ -29,4 +29,23 @@ fun payable(cart: Cart): Int {
 fun parsePort(text: String?): Int? {
     val number = text?.trim()?.toIntOrNull() ?: return null
     return if (number in 1..65535) number else null
+}
+
+fun averageScore(texts: List<String?>?): Double? {
+    val scores = texts.orEmpty().mapNotNull { it?.trim()?.toIntOrNull() }
+    return if (scores.isEmpty()) null else scores.average()
+}
+
+class SignUpForm(val name: String?, val email: String?)
+
+sealed interface SignUpResult {
+    data class Ok(val name: String, val email: String) : SignUpResult
+    data class Missing(val fields: List<String>) : SignUpResult
+}
+
+fun signUp(form: SignUpForm): SignUpResult {
+    val name = form.name?.trim().orEmpty()
+    val email = form.email?.trim().orEmpty()
+    val missing = listOfNotNull("이름".takeIf { name.isEmpty() }, "이메일".takeIf { email.isEmpty() })
+    return if (missing.isEmpty()) SignUpResult.Ok(name, email) else SignUpResult.Missing(missing)
 }
