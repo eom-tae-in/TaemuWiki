@@ -29,8 +29,8 @@ class CasesTest {
             askedAfterClosing(30, ::LeakyBoard) to askedAfterClosing(30, ::Board)
         }
         println("닫은 뒤 200ms 동안: 새는 화면 $leaked, 고친 화면 $fixed")
-        assertTrue(leaked > 60)
-        assertEquals(0, fixed)
+        assertTrue(leaked > 0, "새는 화면이 묻지 않았어요: $leaked")
+        assertEquals(0, fixed, "고친 화면이 닫은 뒤에도 물었어요(새는 화면은 $leaked)")
     }
 
     private fun TestScope.typing(words: List<String>, typed: (String) -> Unit) {

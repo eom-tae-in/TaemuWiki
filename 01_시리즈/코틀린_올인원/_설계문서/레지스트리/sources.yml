@@ -441,3 +441,10 @@ sources:
   kotlin-docs:java-to-kotlin-idioms-strings: { url: "https://kotlinlang.org/docs/java-to-kotlin-idioms-strings.html", kind: docs, checked: 2026-12-24 }
   kotlin-api:kotlin.collections.associateBy: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/associate-by.html", kind: api, checked: 2026-12-24, note: "같은 키면 마지막 것이 남음" }
   java-api:String: { url: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html", kind: api, checked: 2026-12-24, note: "JDK 21. split은 정규식, 끝의 빈 글은 버림" }
+  # --- 21 DSL ---
+  kotlin-docs:type-safe-builders: { url: "https://kotlinlang.org/docs/type-safe-builders.html", kind: docs, checked: 2026-12-24, note: "DslMarker가 듣는 자리" }
+  kotlin-spec:overload-resolution: { url: "https://kotlinlang.org/spec/overload-resolution.html", kind: spec, checked: 2026-12-24, note: "암시적 수신 객체의 우선순위. 명세는 언어 버전 1.9 기준" }
+  keep:dsl-marker: { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0057-scope-control-for-implicit-receivers.md", kind: keep, checked: 2026-12-24 }
+  ktor-docs:server-routing: { url: "https://ktor.io/docs/server-routing.html", kind: docs, checked: 2026-12-24 }
+  repo:ktor-routing: { url: "https://github.com/ktorio/ktor/blob/3.6.3/ktor-server/ktor-server-core/common/src/io/ktor/server/routing/RoutingNode.kt", kind: repo, checked: 2026-12-24, note: "RoutingContext와 Route의 @KtorDsl이 주석 처리됨(KTOR-8809)" }
+  repo:kotlinx-html: { url: "https://github.com/Kotlin/kotlinx.html", kind: repo, checked: 2026-12-24, note: "0.12.0" }
