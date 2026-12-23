@@ -453,7 +453,7 @@ cafe.MenuAdminController#findForAdmin(long) mapped.
 > | 6.0 | Framework 기본 `PathPatternParser`, **트레일링 슬래시 매칭 기본 해제·deprecated**, 타입 `@RequestMapping`만으론 컨트롤러 아님 | 명시적 매핑 |
 > | 6.1 · 6.2 | `RouterFunctionMapping` order 3 → **-1**, 서버 쪽 `@HttpExchange` · `UrlHandlerFilter` | 함수형 먼저, 슬래시 이행 도구 |
 > | **7.0** | 접미사·트레일링 슬래시 옵션, `matchOptionalTrailingSeparator` **삭제**, MVC의 `PathMatcher` deprecated, **앞쪽 `**`**(`/**/pages`) 허용, `version` 속성 | `AntPathMatcher` 졸업 |
-> | **Boot 4.0 / 4.2(예정)** | `ant-path-matcher` deprecated / 속성 제거 | Boot 쪽 마무리 |
+> | **Boot 4.0 / 4.2** | `ant-path-matcher` deprecated / `spring.mvc.pathmatch.matching-strategy` 속성 전체가 deprecated("Path matching is no longer configurable") | Boot 쪽 마무리 |
 > | **7.1 (2026-11 예정)** | RFC 10008 **HTTP `QUERY`**(본문 있는 멱등 조회), `HandlerMappingIntrospector` 제거 | 7.0.9엔 `QUERY` 없음 |
 >
 > 7.1의 `QUERY`는 최소 지원이라 축약형 없이 `@RequestMapping(method = RequestMethod.QUERY, consumes = …)`로 써요(7.1 릴리스 노트 미리보기). `HandlerMappingIntrospector`는 Spring Security가 MVC와 경로 매칭을 맞추던 SPI예요([[13-13_시큐리티_6에서_7_마이그레이션|13-13]]).

@@ -350,7 +350,7 @@ public class PrinterConfig {
 | `@ConfigurationPropertiesSource`, Maven `compile`(모듈을 클래스 폴더로 참조) | `"description": "최대 시도 횟수."`, `"defaultValue": 3` |
 | `@ConfigurationPropertiesSource`, Maven `package`(모듈을 jar로 참조) | 다시 설명·기본값 없음 |
 
-마지막 줄은 jar 안에 JSON이 있는데도 그랬어요(이 환경의 javac·Maven 기준, 원인은 확인 필요). 생성된 JSON을 한 번 열어 확인해요.
+마지막 줄은 jar 안에 JSON이 있는데도 그랬어요. **javac가 jar 속 `META-INF`를 보지 않기** 때문이에요(8절 🔬). 멀티 모듈은 `package` 결과의 JSON을 한 번 열어 확인하고, 빠진 설명은 `additional-spring-configuration-metadata.json`에 적어요.
 
 > [!example] 🧪 직접 해보기
 > 1. 5.2를 `CAFE_PAYMENT_CONNECTTIMEOUT=5s CAFE_PAYMENT_MERCHANTS_GANGNAM_ID=M-999`로 실행하면 `PT5S`, `gangnam.id=M-999`가 나와요(우선순위는 [[05-07_외부_설정과_우선순위|05-07]]).
@@ -441,7 +441,7 @@ public class PrinterConfig {
 > [!info]- 🔬 소스 코드로 확인 4 — 메타데이터 프로세서 (펼치기)
 > - `ConfigurationMetadataAnnotationProcessor`(`@since 1.2.0`)는 `ConfigurationProperties`·`ConfigurationPropertiesSource`·`AutoConfiguration`·`Configuration`과 Actuator 엔드포인트 애노테이션을 처리해요.
 > - 경로는 `MetadataStore` 상수예요: `META-INF/spring-configuration-metadata.json`, 타입별 `META-INF/spring/configuration-metadata/%s.json`, 타입별 추가 `…/configuration-metadata/additional/%s.json`. 4.1.1 레퍼런스의 한 문단은 마지막 경로를 `META-INF/spring/configuration/metadata/…`로 적어 소스와 달라요.
-> - 다른 모듈 타입은 `ConfigurationPropertiesSourceResolver`가 `Filer#getResource(StandardLocation.CLASS_PATH, …)`로 읽어 비어 있는 설명·기본값만 채워요. 5.5의 jar 결과는 이 조회가 실패한 경우로 보여요(확인 필요).
+> - 다른 모듈 타입은 `ConfigurationPropertiesSourceResolver`가 `Filer#getResource(StandardLocation.CLASS_PATH, …)`로 읽어 비어 있는 설명·기본값만 채워요. 5.5의 jar 결과는 이 조회가 실패한 경우예요. javac의 jar 읽기(`JavacFileManager.ArchiveContainer`)는 **자바 식별자로 쓸 수 있는 폴더 이름만** 훑어서(`isValid()` → `SKIP_SUBTREE`) `-`가 든 `META-INF`를 건너뛰어요. 같은 파일을 클래스 폴더, jar의 `META-INF/`, jar의 `metainf/`에 두고 `getResource`를 불러 보니 jar의 `META-INF/`만 `FileNotFoundException`이었어요(JDK 21에서 실행 확인). 예외는 `resolveConfigurationMetadata()`가 삼켜서 경고도 없어요.
 >
 > 📁 `configuration-metadata/spring-boot-configuration-processor/.../ConfigurationMetadataAnnotationProcessor.java`, `.../MetadataStore.java`, `.../ConfigurationPropertiesSourceResolver.java`
 

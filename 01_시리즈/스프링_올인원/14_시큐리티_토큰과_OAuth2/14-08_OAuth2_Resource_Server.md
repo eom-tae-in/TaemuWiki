@@ -72,6 +72,13 @@ tags: [spring, spring/security]
 
 ## 4. 🟢 핵심 개념과 동작 원리
 
+**입구는 하나예요.** JWT든 불투명 토큰이든 `oauth2ResourceServer(...)`를 켜면 **`BearerTokenAuthenticationFilter`**가 체인에 들어가 같은 순서로 일해요.
+
+1. 요청에서 토큰을 꺼내요(`BearerTokenAuthenticationConverter`, 기본은 `Authorization: Bearer …` 헤더만).
+2. 토큰이 **없으면 그냥 통과**시켜요. 거절은 뒤의 인가 필터 몫이라, `permitAll` 경로는 토큰 없이도 열려요. 토큰이 **있는데 틀리면** 그 자리에서 401이에요.
+3. 요청에 맞는 `AuthenticationManager`를 골라 검증을 맡겨요. 이 장의 JWT · 불투명 토큰 · 멀티 테넌시는 전부 **이 매니저만 바꾸는** 설정이에요.
+4. 성공하면 결과를 `SecurityContext`에 넣고 계속 진행해요. 세션이 아니라 **요청 속성**에만 저장하니 요청마다 다시 검증해요.
+
 ### 4.1 JWT 검증 — `issuer-uri` 한 줄이 하는 일
 
 ```mermaid
@@ -278,6 +285,13 @@ AuthorizationManager<RequestAuthorizationContext> activeTokenOnly(OpaqueTokenInt
 
 ## 8. 🔴 깊이 파기 — 내부 구현
 
+> [!info]- 🔬 소스 코드로 확인 0 — 입구 `BearerTokenAuthenticationFilter` (펼치기)
+> - `doFilterInternal()`: `authenticationConverter.convert(request)` → `null`이면 `filterChain.doFilter()`로 통과, 형식이 깨졌으면 곧바로 `BearerTokenAuthenticationEntryPoint#commence()` → 아니면 `authenticationManagerResolver.resolve(request).authenticate(...)`.
+> - 생성자가 `AuthenticationManager` 대신 **`AuthenticationManagerResolver<HttpServletRequest>`**를 받을 수 있어서, 4.3의 멀티 테넌시가 필터를 바꾸지 않고 끼워져요. 7.0부터 토큰 꺼내기는 `AuthenticationConverter`가 맡고 `setBearerTokenResolver()`는 deprecated예요.
+> - 결과가 **DPoP에 묶인 토큰**이면 `invalid_token`으로 거부해요. 소유 증명이 필요한 토큰을 일반 Bearer로 낮춰 쓰는 것을 막으려는 거예요.
+>
+> 📁 `spring-security-oauth2-resource-server/.../web/authentication/BearerTokenAuthenticationFilter.java`
+
 > [!info]- 🔬 소스 코드로 확인 1 — Boot의 디코더·조회기 (펼치기)
 > - `JwtDecoderConfiguration#jwtDecoderByIssuerUri()`는 `new SupplierJwtDecoder(this::supplyJwtDecoder)`를 돌려줘요. 공급자는 `NimbusJwtDecoder.withIssuerLocation(issuer)` → 기본 검증기 + `audiences`가 있으면 대상 검증기를 붙여요.
 > - `OpaqueTokenIntrospectionConfiguration`은 `SpringOpaqueTokenIntrospector`를 만들어요(Boot 4.1.1). Spring Security 7.1의 `RestClientOpaqueTokenIntrospector`(`@since 7.1`, `withIntrospectionUri(...).clientId(...).clientSecret(...)`)는 직접 빈으로 등록해요.
@@ -386,7 +400,7 @@ var resolver = new JwtIssuerAuthenticationManagerResolver(issuer -> {
 
 - [Spring Security Reference — OAuth 2.0 Resource Server: JWT](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html) · [Opaque Token](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/opaque-token.html) · [Multitenancy](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/multitenancy.html) · [Protected Resource Metadata](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/protected-resource-metadata.html) — 7.1.1 태그로 확인 2026-11-11
 - [RFC 7662 — Token Introspection](https://www.rfc-editor.org/rfc/rfc7662) · [RFC 7009 — Token Revocation](https://www.rfc-editor.org/rfc/rfc7009) · [RFC 9728 — Protected Resource Metadata](https://www.rfc-editor.org/rfc/rfc9728) · [RFC 6750 — Bearer Token Usage](https://www.rfc-editor.org/rfc/rfc6750)
-- 소스 대조: `spring-security-oauth2-resource-server` 7.1.1 — `RestClientOpaqueTokenIntrospector`, `JwtIssuerAuthenticationManagerResolver`, `OAuth2ProtectedResourceMetadataFilter` / `spring-security-oauth2-jose` 7.1.1 — `NimbusJwtDecoder`(JWK 캐시) / `spring-boot-security-oauth2-resource-server` 4.1.1 — `JwtDecoderConfiguration`, `OpaqueTokenIntrospectionConfiguration`
+- 소스 대조: `spring-security-oauth2-resource-server` 7.1.1 — `BearerTokenAuthenticationFilter`(2026-12-23 추가), `RestClientOpaqueTokenIntrospector`, `JwtIssuerAuthenticationManagerResolver`, `OAuth2ProtectedResourceMetadataFilter` / `spring-security-oauth2-jose` 7.1.1 — `NimbusJwtDecoder`(JWK 캐시) / `spring-boot-security-oauth2-resource-server` 4.1.1 — `JwtDecoderConfiguration`, `OpaqueTokenIntrospectionConfiguration`
 - 실행 확인: 인가 서버 2대 + 리소스 서버 1대로 지연 디코더(J0), JWT 폐기 후 통과(J2), 불투명 토큰 조회·폐기(O1~O3), 멀티 테넌시(M1~M5), 보호 리소스 메타데이터(P1·P2), 연습 문제 1의 답 — Boot 4.1.1 · Security 7.1.1 · JDK 21. 5.3의 경로별 조회 섞기는 실행하지 않았어요.
 
 ---

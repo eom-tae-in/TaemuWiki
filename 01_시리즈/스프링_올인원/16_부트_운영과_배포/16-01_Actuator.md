@@ -77,9 +77,9 @@ Actuator는 이것들을 **HTTP 엔드포인트로** 제공해요: `env`(적용�
 
 | ID | 보여주는 것 | 비고 |
 |---|---|---|
-| `health` | 상태(UP/DOWN), 그룹(liveness·readiness) | 기본 노출, [[16-02_Health와_프로브|16-02]] |
+| `health` | 상태(UP/DOWN), 그룹(liveness·readiness) | 기본 노출, [[16-02_Health와_프로브\|16-02]] |
 | `info` | 빌드·git·자바·OS·**프로세스**·SSL 인증서·`info.*` 속성 | 기여자별로 켬(4.4) |
-| `metrics` | Micrometer 계측값 | [[16-03_메트릭과_Micrometer|16-03]] |
+| `metrics` | Micrometer 계측값 | [[16-03_메트릭과_Micrometer\|16-03]] |
 | `env` | 적용된 설정 값과 **출처(property source)** | 값은 기본 마스킹 |
 | `configprops` | `@ConfigurationProperties` 빈의 값 | 값은 기본 마스킹 |
 | `loggers` | 로거 레벨 조회 · **실행 중 변경** | `POST` |
