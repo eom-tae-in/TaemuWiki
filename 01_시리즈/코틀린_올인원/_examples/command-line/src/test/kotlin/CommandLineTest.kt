@@ -115,9 +115,12 @@ class CommandLineTest {
     }
 
     @Test
-    fun replMustBeEnabledExplicitly() {
-        val result = kotlinc()
-        assertNotEquals(0, result.exitCode)
-        assertContains(result.output, "Kotlin REPL is deprecated and should be enabled explicitly for now; please use the '-Xrepl' option")
+    fun replIsGone() {
+        val withoutArguments = kotlinc()
+        assertNotEquals(0, withoutArguments.exitCode)
+        assertContains(withoutArguments.output, "error: no source files")
+        val withOption = kotlinc("-Xrepl")
+        assertNotEquals(0, withOption.exitCode)
+        assertContains(withOption.output, "the argument '-Xrepl' was removed in Kotlin 2.5.0. It has no effect.")
     }
 }
