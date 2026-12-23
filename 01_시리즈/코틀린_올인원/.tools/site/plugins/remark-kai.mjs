@@ -9,10 +9,10 @@ import path from 'node:path';
 import { remarkCallouts, remarkWikilinks, escapeHtml, isFigure } from '../../scripts/lib/obsidian.mjs';
 import { notes, ROOT, BASE } from './notes.mjs';
 
-/** 그림의 <title>과 <desc>를 대체 글로 쓴다 */
+/** 그림의 <title>과 <desc>를 대체 글로 쓴다. SVG의 글은 이미 이스케이프돼 있어 속성을 끊는 따옴표만 더 바꾼다 */
 function figureHtml(name, file) {
   const svg = fs.readFileSync(file, 'utf8');
-  const inner = (tag) => svg.match(new RegExp(`<${tag}[^>]*>([^<]*)</${tag}>`))?.[1] ?? '';
+  const inner = (tag) => (svg.match(new RegExp(`<${tag}[^>]*>([^<]*)</${tag}>`))?.[1] ?? '').replaceAll('"', '&quot;');
   return `<img class="kai-figure" src="${BASE}/figures/${encodeURIComponent(name)}" alt="${inner('title')} — ${inner('desc')}" loading="lazy" />`;
 }
 

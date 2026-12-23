@@ -1,0 +1,20 @@
+id: conc-select
+code: V38
+title: 먼저 된 하나 고르기 (select)
+kind: T
+learning_goal: >
+  전화 줄과 방문 줄을 함께 기다릴 때 누가 먼저 응대받는지, 두 서버 중 누구의 답이 골라지는지, 아무도 답하지 않으면 언제 포기하는지 예측할 수 있어요.
+misconceptions:
+  - "select는 먼저 온 손님부터 차례로 응대한다"
+  - "고르지 않은 쪽의 일은 저절로 취소된다"
+  - "select는 준비된 것을 모두 처리한다"
+docs: ["31-04"]
+data: trace
+model: observed
+model_note: >
+  가상 시각 위에서 실제로 실행한 기록이에요. 시각, 순서, 줄 번호는 기록 그대로이고, 줄에 서 있는 사람은 기록에서 왔지만 아직 응대받지 않은
+  사람을 세어 그렸어요.
+layers: [language]
+sources: [coroutines-api:select, coroutines-api:onTimeout, repo:test#SelectTest]
+verified_with: { kotlin: "2.5.0", jdk: "21" }
+priority: P3

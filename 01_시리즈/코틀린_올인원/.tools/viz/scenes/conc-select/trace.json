@@ -1,0 +1,119 @@
+{
+  "scene": "conc-select",
+  "source": "_examples/concurrency/src/commonMain/kotlin/conc/channels/Selecting.kt",
+  "generator": "_examples/concurrency/src/jvmMain/kotlin/conc/trace/SceneTraces.kt",
+  "verified_with": {
+    "kotlin": "2.5.0",
+    "jvm": "21"
+  },
+  "runs": {
+    "desk": [
+      {
+        "text": "옴: 전화 민지",
+        "line": 41,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "응대: 전화 민지",
+        "line": 25,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "옴: 방문 준호",
+        "line": 41,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "옴: 전화 서연",
+        "line": 41,
+        "thread": "main",
+        "time": 250
+      },
+      {
+        "text": "응대: 전화 서연",
+        "line": 25,
+        "thread": "main",
+        "time": 300
+      },
+      {
+        "text": "옴: 방문 지우",
+        "line": 41,
+        "thread": "main",
+        "time": 350
+      },
+      {
+        "text": "옴: 전화 하준",
+        "line": 41,
+        "thread": "main",
+        "time": 450
+      },
+      {
+        "text": "응대: 전화 하준",
+        "line": 25,
+        "thread": "main",
+        "time": 500
+      },
+      {
+        "text": "응대: 방문 준호",
+        "line": 25,
+        "thread": "main",
+        "time": 700
+      },
+      {
+        "text": "응대: 방문 지우",
+        "line": 25,
+        "thread": "main",
+        "time": 900
+      }
+    ],
+    "answer": [
+      {
+        "text": "물어봄: 서울",
+        "line": 63,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "물어봄: 부산",
+        "line": 63,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "답함: 부산",
+        "line": 65,
+        "thread": "main",
+        "time": 120
+      },
+      {
+        "text": "고름: 부산 서버의 답",
+        "line": 56,
+        "thread": "main",
+        "time": 120
+      }
+    ],
+    "timeout": [
+      {
+        "text": "물어봄: 서울",
+        "line": 63,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "물어봄: 부산",
+        "line": 63,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "고름: 답 없음",
+        "line": 56,
+        "thread": "main",
+        "time": 300
+      }
+    ]
+  }
+}

@@ -7,6 +7,9 @@ import conc.cancel.morningApart
 import conc.cancel.morningTogether
 import conc.cancel.openMorning
 import conc.cancel.yielding
+import conc.channels.bakery
+import conc.channels.busyDay
+import conc.channels.firstAnswer
 import conc.context.cancelSoupOnly
 import conc.context.shrinkOffScreen
 import conc.context.shrinkOnScreen
@@ -32,6 +35,7 @@ import kotlinx.coroutines.CoroutineName
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -215,7 +219,27 @@ private fun hotSubscribers() = trace(
     ),
 )
 
+private fun channelCapacity() = trace(
+    "conc-channel", "$SOURCES/commonMain/kotlin/conc/channels/Bakery.kt",
+    linkedMapOf(
+        "rendezvous" to timedLines("Bakery.kt") { bakery(Channel.RENDEZVOUS, it) },
+        "one" to timedLines("Bakery.kt") { bakery(1, it) },
+        "conflated" to timedLines("Bakery.kt") { bakery(Channel.CONFLATED, it) },
+        "unlimited" to timedLines("Bakery.kt") { bakery(Channel.UNLIMITED, it) },
+    ),
+)
+
+private fun selecting() = trace(
+    "conc-select", "$SOURCES/commonMain/kotlin/conc/channels/Selecting.kt",
+    linkedMapOf(
+        "desk" to timedLines("Selecting.kt") { busyDay(it) },
+        "answer" to timedLines("Selecting.kt") { firstAnswer(200, 120, it) },
+        "timeout" to timedLines("Selecting.kt") { firstAnswer(500, 400, it) },
+    ),
+)
+
 fun sceneTraces(): Map<String, String> = mapOf(
     blockingAndSuspending(), dispatchers(), jobTree(), cooperativeCancellation(), supervisor(),
     coldFlow(), flowBuffering(), flowCancellation(), coldAndHot(), hotSubscribers(),
+    channelCapacity(), selecting(),
 )
