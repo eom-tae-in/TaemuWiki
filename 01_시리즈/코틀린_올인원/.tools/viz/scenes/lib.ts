@@ -59,9 +59,12 @@ export type Lane = LanesView['lanes'][number];
 /** 로그 한 줄에 붙이는 설명. held는 그 순간 멈춰 있는 줄(코드 조각 안의 글자) */
 export interface LogPlan { text: string; caption: string; lanes: Lane[]; held?: string; predict?: Step['predict'] }
 
+/** 마지막 로그 뒤에 "더 찍히지 않는다"를 보이는 단계 */
+export interface LogEnding { caption: string; lanes: Lane[]; highlight: Highlight; predict?: Step['predict'] }
+
 /** 실제 실행에서 남긴 로그를 한 줄에 한 단계씩 보인다. 기록과 설명의 순서가 다르면 빌드를 실패시킨다 */
-export function logScenario(input: { id: string; label: string; note?: string; code: CodeBlock; more?: CodeBlock[]; entries: LogEntry[]; plans: LogPlan[] }): Scenario {
-  const { id, label, note, code, more = [], entries, plans } = input;
+export function logScenario(input: { id: string; label: string; note?: string; code: CodeBlock; more?: CodeBlock[]; entries: LogEntry[]; plans: LogPlan[]; ending?: LogEnding }): Scenario {
+  const { id, label, note, code, more = [], entries, plans, ending } = input;
   if (entries.length !== plans.length) throw new Error(`${id}: 기록 ${entries.length}개와 설명 ${plans.length}개의 수가 다릅니다`);
   const steps = plans.map((plan, i): Step => {
     const entry = entries[i];
@@ -78,5 +81,55 @@ export function logScenario(input: { id: string; label: string; note?: string; c
       predict: plan.predict,
     };
   });
+  if (ending) {
+    const log = entries.map((e) => ({ actor: e.text.split(':')[0], text: e.text }));
+    steps.push({ caption: ending.caption, highlights: [ending.highlight], view: { type: 'lanes', lanes: ending.lanes, logTitle: 'log', log }, predict: ending.predict });
+  }
   return { id, label, note, code: [code, ...more], steps };
+}
+
+export interface JobMoment { time: number; log: { text: string; line: number }[]; finished: string[]; jobs: { name: string; depth: number; state: string }[] }
+
+const JOB_STATE: Record<string, { state: Lane['state']; text: string }> = {
+  Active: { state: 'running', text: '진행 중' },
+  Completing: { state: 'waiting', text: '본문은 끝, 자식을 기다림' },
+  Completed: { state: 'done', text: '✓ 끝남' },
+  Cancelling: { state: 'suspended', text: '취소되는 중' },
+  Cancelled: { state: 'done', text: '✕ 취소됨' },
+};
+
+/** 한 순간에 붙이는 설명. extra는 Job 이름마다 붙일 말 */
+export interface JobPlan { time: number; caption: string; extra?: (name: string) => string | undefined; highlights?: Highlight[]; predict?: Step['predict'] }
+
+/** Job 트리의 실제 기록을 순간마다 한 단계씩 보인다. rename은 이름 없는 Job의 표시 이름이고, null이면 감춘다 */
+export function jobTreeScenario(input: { id: string; label: string; note?: string; code: CodeBlock; more?: CodeBlock[]; moments: JobMoment[]; plans: JobPlan[]; rename?: Record<string, string | null> }): Scenario {
+  const { id, label, note, code, more = [], moments, plans, rename = {} } = input;
+  if (moments.length !== plans.length) throw new Error(`${id}: 기록 ${moments.length}개와 설명 ${plans.length}개의 수가 다릅니다`);
+  const blocks = [code, ...more];
+  const inBlocks = (line: number) => blocks.some((b) => b.file === code.file && line >= b.startLine && line < b.startLine + b.lines.length);
+  const log: { text: string; time: number }[] = [];
+  const steps = plans.map((plan, i): Step => {
+    const moment = moments[i];
+    if (moment.time !== plan.time) throw new Error(`${id} ${i + 1}번째 기록은 ${moment.time}ms인데 설명은 ${plan.time}ms입니다`);
+    const before = log.length;
+    log.push(...moment.log.map((l) => ({ text: l.text, time: moment.time })));
+    const visible = moment.jobs.filter((j) => rename[j.name] !== null);
+    const top = Math.min(...visible.map((j) => j.depth));
+    return {
+      caption: plan.caption,
+      highlights: [...moment.log.filter((l) => inBlocks(l.line)).map((l): Highlight => ({ file: code.file, line: l.line, kind: 'active' })), ...(plan.highlights ?? [])],
+      view: {
+        type: 'lanes',
+        lanes: visible.map((j) => {
+          const s = JOB_STATE[j.state];
+          if (!s) throw new Error(`알 수 없는 Job 상태: ${j.state}`);
+          const depth = j.depth - top;
+          return { id: j.name, label: `${'　'.repeat(depth)}${depth ? '└ ' : ''}${rename[j.name] ?? j.name}`, state: s.state, stateText: s.text, note: plan.extra?.(j.name) };
+        }),
+        logTitle: 'log', log: log.map((l, k) => ({ actor: 'log', text: `${l.time}ms ${l.text}`, fresh: k >= before })),
+      },
+      predict: plan.predict,
+    };
+  });
+  return { id, label, note, code: blocks, steps };
 }

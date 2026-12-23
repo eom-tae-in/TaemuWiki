@@ -1,0 +1,20 @@
+id: conc-supervisor
+code: V20
+title: 함께 실패하기와 따로 실패하기
+kind: M
+learning_goal: >
+  같은 자식들을 coroutineScope와 supervisorScope에 넣었을 때, 하나가 실패하면 형제와 부모가 어떻게 되는지, 예외가 부른 곳으로 가는지
+  처리기로 가는지를 비교해서 말할 수 있어요.
+misconceptions:
+  - "CoroutineExceptionHandler를 달아 두면 어디서 난 예외든 처리기로 간다"
+  - "supervisorScope는 예외를 없애 준다"
+docs: ["27-04", "27-05"]
+data: trace
+model: observed
+model_note: >
+  openMorning에 morningTogether와 morningApart를 차례로 넘겨 가상 시간으로 실제로 실행한 기록이에요. 시각, 로그, Job의 상태는 기록
+  그대로예요. 처리기를 다는 withContext의 Job은 그림에서 뺐어요.
+layers: [language]
+sources: [kotlin-docs:coroutines-exception-handling, coroutines-api:supervisorScope, repo:test#CancelTest]
+verified_with: { kotlin: "2.5.0", jdk: "21" }
+priority: P1

@@ -1,0 +1,60 @@
+{
+  "scene": "conc-cooperative-cancellation",
+  "source": "_examples/concurrency/src/commonMain/kotlin/conc/cancel/Cooperative.kt",
+  "generator": "_examples/concurrency/src/jvmMain/kotlin/conc/trace/SceneTraces.kt",
+  "verified_with": {
+    "kotlin": "2.5.0",
+    "jvm": "21"
+  },
+  "runs": {
+    "ignoring": [
+      {
+        "text": "사진 1",
+        "line": 17,
+        "thread": "main"
+      },
+      {
+        "text": "사진 2",
+        "line": 17,
+        "thread": "main"
+      },
+      {
+        "text": "취소됨",
+        "line": 20,
+        "thread": "main"
+      },
+      {
+        "text": "사진 3",
+        "line": 17,
+        "thread": "main"
+      },
+      {
+        "text": "사진 4",
+        "line": 17,
+        "thread": "main"
+      },
+      {
+        "text": "다 정리함",
+        "line": 24,
+        "thread": "main"
+      }
+    ],
+    "yielding": [
+      {
+        "text": "사진 1",
+        "line": 17,
+        "thread": "main"
+      },
+      {
+        "text": "사진 2",
+        "line": 17,
+        "thread": "main"
+      },
+      {
+        "text": "취소됨",
+        "line": 20,
+        "thread": "main"
+      }
+    ]
+  }
+}

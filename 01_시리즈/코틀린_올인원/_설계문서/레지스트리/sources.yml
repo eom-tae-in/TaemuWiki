@@ -66,6 +66,7 @@ sources:
   kotlin-docs:coroutines-basics: { url: "https://kotlinlang.org/docs/coroutines-basics.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:composing-suspending-functions: { url: "https://kotlinlang.org/docs/composing-suspending-functions.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:coroutines-cancellation: { url: "https://kotlinlang.org/docs/coroutines-cancellation.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:coroutines-exception-handling: { url: "https://kotlinlang.org/docs/exception-handling.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:coroutine-context-and-dispatchers: { url: "https://kotlinlang.org/docs/coroutine-context-and-dispatchers.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:debug-coroutines-with-idea: { url: "https://kotlinlang.org/docs/debug-coroutines-with-idea.html", kind: docs, checked: 2026-10-23 }
   kotlin-docs:coroutines-debugging: { url: "https://kotlinlang.org/docs/coroutines-debugging.html", kind: docs, checked: 2026-10-23 }
@@ -197,6 +198,19 @@ sources:
   coroutines-api:ThreadContextElement: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-thread-context-element/", kind: api, checked: 2026-12-23 }
   coroutines-api:asContextElement: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/as-context-element.html", kind: api, checked: 2026-12-23 }
   coroutines-api:MDCContext: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-slf4j/kotlinx.coroutines.slf4j/-m-d-c-context/", kind: api, checked: 2026-12-23 }
+  coroutines-api:ensureActive: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/ensure-active.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:isActive: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/is-active.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:yield: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/yield.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:CancellationException: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-cancellation-exception/", kind: api, checked: 2026-12-23 }
+  coroutines-api:withTimeout: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/with-timeout.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:withTimeoutOrNull: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/with-timeout-or-null.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:NonCancellable: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-non-cancellable/", kind: api, checked: 2026-12-23 }
+  coroutines-api:SupervisorJob: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-supervisor-job.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:supervisorScope: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/supervisor-scope.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:CoroutineExceptionHandler: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-exception-handler/", kind: api, checked: 2026-12-23 }
+  coroutines-api:runInterruptible: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/run-interruptible.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:suspendCancellableCoroutine: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/suspend-cancellable-coroutine.html", kind: api, checked: 2026-12-23 }
+  coroutines-api:coroutineScope-function: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/coroutine-scope.html", kind: api, checked: 2026-12-23 }
   coroutines-api:delay: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/delay.html", kind: api, checked: 2026-12-23 }
   repo:kotlinx.coroutines: { url: "https://github.com/Kotlin/kotlinx.coroutines", kind: repo, checked: 2026-12-23 }
   kotlinx-coroutines:annotations:   { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/common/src/Annotations.kt", kind: repo, checked: 2026-10-22 }
