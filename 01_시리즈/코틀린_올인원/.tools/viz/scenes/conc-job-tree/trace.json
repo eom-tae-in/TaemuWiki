@@ -218,6 +218,115 @@
           }
         ]
       }
+    ],
+    "cancels-part": [
+      {
+        "time": 0,
+        "log": [],
+        "finished": [],
+        "jobs": [
+          {
+            "name": "부른 곳",
+            "depth": 0,
+            "state": "Active"
+          },
+          {
+            "name": "저녁",
+            "depth": 1,
+            "state": "Completing"
+          },
+          {
+            "name": "국",
+            "depth": 2,
+            "state": "Active"
+          },
+          {
+            "name": "육수",
+            "depth": 3,
+            "state": "Active"
+          },
+          {
+            "name": "밥",
+            "depth": 2,
+            "state": "Active"
+          }
+        ]
+      },
+      {
+        "time": 100,
+        "log": [],
+        "finished": ["육수", "국"],
+        "jobs": [
+          {
+            "name": "부른 곳",
+            "depth": 0,
+            "state": "Active"
+          },
+          {
+            "name": "저녁",
+            "depth": 1,
+            "state": "Completing"
+          },
+          {
+            "name": "국",
+            "depth": 2,
+            "state": "Cancelled"
+          },
+          {
+            "name": "육수",
+            "depth": 3,
+            "state": "Cancelled"
+          },
+          {
+            "name": "밥",
+            "depth": 2,
+            "state": "Active"
+          }
+        ]
+      },
+      {
+        "time": 300,
+        "log": [
+          {
+            "text": "밥: 다 됨",
+            "line": 28,
+            "thread": "main"
+          },
+          {
+            "text": "국: - 완료 취소 / 저녁: - 완료 -",
+            "line": 50,
+            "thread": "main"
+          }
+        ],
+        "finished": ["밥", "저녁", "부른 곳"],
+        "jobs": [
+          {
+            "name": "부른 곳",
+            "depth": 0,
+            "state": "Completed"
+          },
+          {
+            "name": "저녁",
+            "depth": 1,
+            "state": "Completed"
+          },
+          {
+            "name": "국",
+            "depth": 2,
+            "state": "Cancelled"
+          },
+          {
+            "name": "육수",
+            "depth": 3,
+            "state": "Cancelled"
+          },
+          {
+            "name": "밥",
+            "depth": 2,
+            "state": "Completed"
+          }
+        ]
+      }
     ]
   }
 }

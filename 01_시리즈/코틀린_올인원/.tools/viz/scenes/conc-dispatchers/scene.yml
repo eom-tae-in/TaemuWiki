@@ -1,0 +1,20 @@
+id: conc-dispatchers
+code: V18
+title: 디스패처와 스레드
+kind: T
+learning_goal: >
+  무거운 계산을 화면 스레드에서 하면 그동안 단추가 눌리지 않고, withContext로 옮기면 화면 스레드가 비었다가 결과를 받아 제자리로
+  돌아온다는 것을 실행 순서와 스레드 이름으로 확인하고 예측할 수 있어요.
+misconceptions:
+  - "suspend 함수나 launch 안에 넣으면 화면이 굳지 않는다"
+  - "withContext로 옮긴 뒤에는 계속 그 스레드에서 돈다"
+docs: ["26-02"]
+data: trace
+model: observed
+model_note: >
+  runBlocking의 스레드를 화면 스레드로 삼아 두 함수를 실제로 실행한 기록이에요. 로그의 순서, 줄 번호, 스레드 이름은 기록 그대로예요.
+  Default의 스레드 번호는 실행마다 달라서 지웠고, 계산은 100ms 동안 스레드를 쓰는 일로 흉내 냈어요.
+layers: [language]
+sources: [coroutines-api:Dispatchers.Default, coroutines-api:withContext, repo:test#ContextJvmTest]
+verified_with: { kotlin: "2.5.0", jdk: "21" }
+priority: P1

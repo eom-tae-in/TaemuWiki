@@ -1,0 +1,45 @@
+{
+  "scene": "conc-dispatchers",
+  "source": "_examples/concurrency/src/jvmMain/kotlin/conc/context/Threads.kt",
+  "generator": "_examples/concurrency/src/jvmMain/kotlin/conc/trace/SceneTraces.kt",
+  "verified_with": {
+    "kotlin": "2.5.0",
+    "jvm": "21"
+  },
+  "runs": {
+    "on-screen": [
+      {
+        "text": "사진: 줄이기 시작",
+        "line": 24,
+        "thread": "main"
+      },
+      {
+        "text": "사진: main에서 줄임",
+        "line": 26,
+        "thread": "main"
+      },
+      {
+        "text": "단추: 눌림",
+        "line": 29,
+        "thread": "main"
+      }
+    ],
+    "off-screen": [
+      {
+        "text": "사진: 줄이기 시작",
+        "line": 37,
+        "thread": "main"
+      },
+      {
+        "text": "단추: 눌림",
+        "line": 42,
+        "thread": "main"
+      },
+      {
+        "text": "사진: DefaultDispatcher에서 줄임",
+        "line": 39,
+        "thread": "main"
+      }
+    ]
+  }
+}
