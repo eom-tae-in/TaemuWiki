@@ -2,9 +2,9 @@
 generated_on: '2026-12-23'
 total: 476
 byStatus:
-  planned: 224
+  planned: 218
   draft: 1
-  review: 251
+  review: 257
   verified: 0
   outdated: 0
 byPhase:
@@ -38,9 +38,9 @@ byPhase:
     outdated: 0
   '4':
     total: 47
-    planned: 39
+    planned: 33
     draft: 0
-    review: 8
+    review: 14
     verified: 0
     outdated: 0
   '5':
@@ -884,6 +884,36 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-23'
+  - id: 21-01
+    file: 21-01_DSL이란_무엇인가
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 21-02
+    file: 21-02_타입_안전한_빌더
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 21-03
+    file: 21-03_@DslMarker로_수신_객체_제한
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 21-04
+    file: 21-04_DSL_설계와_실제_사례
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 21-05
+    file: 21-05_암시적_수신_객체와_이름_해석(심화)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 21-99
+    file: 21-99_DSL과_타입_안전_빌더_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
   - id: 24-01
     file: 24-01_비동기_프로그래밍의_어려움
     status: review

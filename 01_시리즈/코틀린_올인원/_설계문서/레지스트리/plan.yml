@@ -1429,8 +1429,8 @@ docs:
       - jvm
     level: L3
   - id: 22-99
-    file: 22-99_애노테이션·리플렉션·메타프로그래밍_복습
-    title: 애노테이션·리플렉션·메타프로그래밍 복습
+    file: 22-99_어노테이션·리플렉션·메타프로그래밍_복습
+    title: 어노테이션·리플렉션·메타프로그래밍 복습
     key: core.meta.review
     type: review
     phase: 4

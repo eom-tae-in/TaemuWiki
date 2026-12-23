@@ -33,6 +33,7 @@ tasks.register<JavaExec>("verifyCompileErrors") {
             "--dir", examplesDir.resolve("java-interop/src/compileErrors/kotlin").absolutePath,
             "--stdlib", libraryJar("kotlin-stdlib-"),
             "--library", libraryJar("kotlinx-coroutines-core-jvm-"),
+            "--library", libraryJar("core-jvm"),
             "--library", libraryJar("java-interop"),
             "--library", libraryJar("jspecify-"),
         )
@@ -51,6 +52,7 @@ tasks.register<JavaExec>("writeCompileErrorReport") {
             "--dir", examplesDir.resolve("java-interop/src/compileErrors/kotlin").absolutePath,
             "--stdlib", libraryJar("kotlin-stdlib-"),
             "--library", libraryJar("kotlinx-coroutines-core-jvm-"),
+            "--library", libraryJar("core-jvm"),
             "--library", libraryJar("java-interop"),
             "--library", libraryJar("jspecify-"),
             "--report", examplesDir.resolve("golden/compile-errors.json").absolutePath,
