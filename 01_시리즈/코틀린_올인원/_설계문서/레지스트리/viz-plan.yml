@@ -49,7 +49,7 @@ scenes:
     docs:
       - "12-08"
     goal: 람다를 "넘기는 것"과 "호출하는 것"의 차이를 호출 스택으로 설명
-    data: trace
+    data: hand
     priority: P2
   - code: V06
     id: core-inline-expansion
