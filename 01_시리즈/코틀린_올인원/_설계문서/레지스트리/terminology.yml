@@ -59,7 +59,7 @@ terms:
   - { term: 중단, en: suspension }
   - { term: 재개, en: resume, avoid: [리줌] }
   - { term: 컨티뉴에이션, en: continuation, avoid: [연속체, 계속체] }
-  - { term: 컨티뉴에이션 전달 방식, en: continuation-passing style (CPS) }
+  - { term: 연속 전달 스타일, en: continuation-passing style (CPS), avoid: [컨티뉴에이션 전달 방식] }
   - { term: 상태 머신, en: state machine, avoid: [상태 기계] }
   - { term: 인터셉터, en: interceptor }
   - { term: 디스패처, en: dispatcher }
