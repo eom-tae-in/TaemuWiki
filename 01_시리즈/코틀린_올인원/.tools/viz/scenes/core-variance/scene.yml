@@ -1,0 +1,21 @@
+id: core-variance
+code: V10
+title: 변성 할당 검사기
+kind: M
+learning_goal: >
+  Cat이 Animal의 서브타입일 때, 꺼내기만 하는 타입은 같은 방향으로, 넣기만 하는 타입은 반대 방향으로,
+  둘 다 하는 타입은 어느 쪽으로도 대입할 수 없다는 것을 실제 진단과 함께 설명할 수 있어요.
+misconceptions:
+  - "Cat이 Animal이면 MutableList<Cat>도 MutableList<Animal>이다"
+  - "List<Cat>을 List<Animal>에 넣는 것도 위험하다"
+  - "in은 out과 같은 방향으로 대입된다"
+docs: ["15-03"]
+data: compile
+model: mixed
+model_note: >
+  상자와 화살표는 이해하기 쉽게 그린 개념 모델이고, 오류의 이름과 메시지는 컴파일러가 실제로 낸 것이에요.
+  화살표는 "아래의 것을 위의 자리에 넣을 수 있다"는 뜻이에요.
+layers: [language]
+sources: [kotlin-docs:generics, repo:compile-error]
+verified_with: { kotlin: "2.4.21", jdk: "21" }
+priority: P2
