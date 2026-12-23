@@ -97,6 +97,11 @@ sources:
   kotlin-docs:compatibility-guide-24: { url: "https://kotlinlang.org/docs/compatibility-guide-24.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:whatsnew25:            { url: "https://kotlinlang.org/docs/whatsnew25.html", kind: docs, checked: 2026-12-23, note: "2.5.0은 2026-12-02 출시. 지금 기준선" }
   kotlin-docs:compatibility-guide-25: { url: "https://kotlinlang.org/docs/compatibility-guide-25.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:annotations:           { url: "https://kotlinlang.org/docs/annotations.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:metadata-jvm:          { url: "https://kotlinlang.org/docs/metadata-jvm.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:ksp-overview:          { url: "https://kotlinlang.org/docs/ksp-overview.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:compiler-plugins-overview: { url: "https://kotlinlang.org/docs/compiler-plugins-overview.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:custom-compiler-plugins: { url: "https://kotlinlang.org/docs/custom-compiler-plugins.html", kind: docs, checked: 2026-12-24 }
   kotlin-docs:opt-in-requirements:   { url: "https://kotlinlang.org/docs/opt-in-requirements.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:comparison-to-java:    { url: "https://kotlinlang.org/docs/comparison-to-java.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:server-overview:       { url: "https://kotlinlang.org/docs/server-overview.html", kind: docs, checked: 2026-12-23 }
@@ -111,7 +116,6 @@ sources:
   kotlin-docs:jvm-get-started:      { url: "https://kotlinlang.org/docs/jvm-get-started.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:jvm-gradle-project:   { url: "https://kotlinlang.org/docs/get-started-with-jvm-gradle-project.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:custom-script-deps:   { url: "https://kotlinlang.org/docs/custom-script-deps-tutorial.html", kind: docs, checked: 2026-12-23 }
-  kotlin-docs:custom-compiler-plugins: { url: "https://kotlinlang.org/docs/custom-compiler-plugins.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:native-overview:      { url: "https://kotlinlang.org/docs/native-overview.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:native-memory-manager: { url: "https://kotlinlang.org/docs/native-memory-manager.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:js-overview:          { url: "https://kotlinlang.org/docs/js-overview.html", kind: docs, checked: 2026-11-05 }
@@ -142,6 +146,8 @@ sources:
   kotlin-spec:statements:           { url: "https://kotlinlang.org/spec/statements.html", kind: spec, checked: 2026-11-05, note: "명세는 언어 버전 1.9 기준" }
   kotlin-spec:built-in-types:       { url: "https://kotlinlang.org/spec/built-in-types-and-their-semantics.html", kind: spec, checked: 2026-12-23, note: "명세는 언어 버전 1.9 기준" }
   kotlin-spec:declarations:         { url: "https://kotlinlang.org/spec/declarations.html", kind: spec, checked: 2026-10-22 }
+  keep:annotation-targets:          { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0402-annotation-target-in-properties.md", kind: keep, checked: 2026-12-24 }
+  keep:contracts:                   { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0139-kotlin-contracts.md", kind: keep, checked: 2026-12-24 }
   keep:coroutines:                  { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0164-coroutines.md", kind: keep, checked: 2026-10-23 }
   keep:rich-errors:                 { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0441-rich-errors-motivation.md", kind: keep, checked: 2026-12-23 }
   keep:scripting-support:           { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0075-scripting-support.md", kind: keep, checked: 2026-12-23 }
@@ -161,6 +167,8 @@ sources:
   kotlin-api:kotlin.collections.chunked: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/chunked.html", kind: api, checked: 2026-12-23 }
   kotlin-api:kotlin.text.toInt:     { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/to-int.html", kind: api, checked: 2026-12-23 }
   kotlin-api:kotlin.collections.first: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/first.html", kind: api, checked: 2026-12-23 }
+  kotlin-api:kotlin.reflect.KClass: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.reflect/-k-class/", kind: api, checked: 2026-12-24 }
+  kotlin-api:kotlin.contracts: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.contracts/", kind: api, checked: 2026-12-24 }
   kotlin-api:kotlin.Deprecated:      { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-deprecated/", kind: api, checked: 2026-12-23 }
   kotlin-api:kotlin.AutoCloseable: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-auto-closeable/", kind: api, checked: 2026-12-23 }
   kotlin-api:kotlin.use: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/use.html", kind: api, checked: 2026-12-23 }
@@ -283,6 +291,7 @@ sources:
   coroutines-api:selectUnbiased: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.selects/select-unbiased.html", kind: api, checked: 2026-12-23 }
   coroutines-api:onTimeout: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.selects/on-timeout.html", kind: api, checked: 2026-12-23 }
   coroutines-api:consumeAsFlow: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/consume-as-flow.html", kind: api, checked: 2026-12-23 }
+  repo:kotlin-contract-builder: { url: "https://github.com/JetBrains/kotlin/blob/v2.5.0/libraries/stdlib/src/kotlin/contracts/ContractBuilder.kt", kind: repo, checked: 2026-12-24 }
   repo:kotlinx.coroutines: { url: "https://github.com/Kotlin/kotlinx.coroutines", kind: repo, checked: 2026-12-23 }
   kotlinx-coroutines:annotations:   { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/common/src/Annotations.kt", kind: repo, checked: 2026-10-22 }
   kotlinx-coroutines:changes:       { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/master/CHANGES.md", kind: repo, checked: 2026-12-23 }

@@ -2,9 +2,9 @@
 generated_on: '2026-12-23'
 total: 476
 byStatus:
-  planned: 218
+  planned: 210
   draft: 1
-  review: 257
+  review: 265
   verified: 0
   outdated: 0
 byPhase:
@@ -38,9 +38,9 @@ byPhase:
     outdated: 0
   '4':
     total: 47
-    planned: 33
+    planned: 25
     draft: 0
-    review: 14
+    review: 22
     verified: 0
     outdated: 0
   '5':
@@ -911,6 +911,46 @@ written:
     checked_on: '2026-12-24'
   - id: 21-99
     file: 21-99_DSL과_타입_안전_빌더_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 22-01
+    file: 22-01_어노테이션_기초
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 22-02
+    file: 22-02_표준_어노테이션
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 22-03
+    file: 22-03_리플렉션_기초
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 22-04
+    file: 22-04_kotlin-reflect와_전체_리플렉션
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 22-05
+    file: 22-05_계약(contracts)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 22-06
+    file: 22-06_메타프로그래밍_지도
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 22-07
+    file: 22-07_코틀린_메타데이터(심화)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 22-99
+    file: 22-99_어노테이션·리플렉션·메타프로그래밍_복습
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
