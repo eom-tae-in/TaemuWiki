@@ -84,7 +84,13 @@ sources:
 
   # --- 명세·설계 ---
   java-spec:class-file-format:      { url: "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-4.html", kind: spec, checked: 2026-12-23, note: "표 4.1-A 클래스 파일 주 버전" }
+  kotlin-docs:basic-types:          { url: "https://kotlinlang.org/docs/basic-types.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:generics:             { url: "https://kotlinlang.org/docs/generics.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:type-aliases:         { url: "https://kotlinlang.org/docs/type-aliases.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:using-builders-with-builder-inference: { url: "https://kotlinlang.org/docs/using-builders-with-builder-inference.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:js-to-kotlin-interop: { url: "https://kotlinlang.org/docs/js-to-kotlin-interop.html", kind: docs, checked: 2026-12-23 }
   kotlin-spec:home:                 { url: "https://kotlinlang.org/spec/", kind: spec, checked: 2026-12-23, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:type-system:          { url: "https://kotlinlang.org/spec/type-system.html", kind: spec, checked: 2026-12-23, note: "명세는 언어 버전 1.9 기준" }
   kotlin-spec:type-inference:       { url: "https://kotlinlang.org/spec/type-inference.html", kind: spec, checked: 2026-10-23, note: "명세는 언어 버전 1.9 기준" }
   kotlin-spec:coroutines:           { url: "https://kotlinlang.org/spec/asynchronous-programming-with-coroutines.html", kind: spec, checked: 2026-10-23, note: "명세는 언어 버전 1.9 기준" }
   kotlin-spec:expressions:          { url: "https://kotlinlang.org/spec/expressions.html", kind: spec, checked: 2026-11-05, note: "명세는 언어 버전 1.9 기준" }

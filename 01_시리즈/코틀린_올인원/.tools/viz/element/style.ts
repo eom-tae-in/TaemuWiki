@@ -76,6 +76,18 @@ ol.log li.log-coroutine::marker { color: var(--suspended-edge); }
 .machine { border: 1px dashed var(--line); border-radius: 6px; padding: 0.4rem 0.5rem; }
 .machine .changed dd { font-weight: 700; }
 .chain { font-size: 0.75rem; color: var(--muted); overflow-wrap: anywhere; }
+.graph { margin: 0; }
+.graph figcaption { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.3rem; }
+.graph svg { width: 100%; height: auto; max-height: 26rem; }
+.graph text { fill: var(--fg); font: 600 13px var(--__sl-font-mono, ui-monospace, monospace); }
+.graph rect { fill: var(--bg-soft); stroke: var(--line); }
+.graph .edge { stroke: var(--muted); stroke-width: 1.2; opacity: 0.6; }
+.graph .edge-path { stroke: var(--accent); stroke-width: 3; opacity: 1; }
+.graph .tip path { fill: var(--muted); } .graph .tip-path path { fill: var(--accent); }
+.graph .node-active rect { fill: var(--active); stroke: var(--active-edge); stroke-width: 2; }
+.graph .node-path rect { stroke: var(--accent); stroke-width: 2; }
+.graph .node-target rect { fill: var(--suspended); stroke: var(--suspended-edge); stroke-width: 2; }
+.graph .node-blocked rect { fill: var(--error); stroke: var(--error-edge); stroke-width: 2; }
 .caption { margin-top: 0.6rem; padding: 0.5rem 0.6rem; border-radius: 6px; background: var(--bg-soft); min-height: 2.6em; }
 .step-no { font-weight: 700; color: var(--accent); margin-right: 0.3rem; }
 .right { color: var(--suspended-edge); font-weight: 700; } .wrong { color: var(--error-edge); font-weight: 700; }

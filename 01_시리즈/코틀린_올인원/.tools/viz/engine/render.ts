@@ -1,5 +1,5 @@
 // 순수 렌더러: 상태 → HTML 문자열. 같은 함수를 브라우저(웹 컴포넌트)와 Node(정적 대체본 생성)에서 쓴다.
-import type { CodeBlock, Highlight, LanesView, MemoryView, TypesView, View } from './types.ts';
+import type { CodeBlock, GraphView, Highlight, LanesView, MemoryView, TypesView, View } from './types.ts';
 
 export const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -86,11 +86,45 @@ function renderLanes(v: LanesView): string {
   return `<div class="lanes">${lanes}</div><div class="lanes-detail"><section aria-label="출력"><h4>출력</h4>${log}</section>${m}</div>`;
 }
 
+const NODE_MARK: Record<NonNullable<GraphView['rows'][number][number]['state']>, string> = { active: '▶ ', path: '· ', target: '✓ ', blocked: '✕ ' };
+const NODE_STATE: Record<NonNullable<GraphView['rows'][number][number]['state']>, string> = { active: '출발', path: '지나감', target: '닿음', blocked: '갈 수 없음' };
+const textWidth = (s: string) => [...s].reduce((n, c) => n + (c.charCodeAt(0) > 0x2000 ? 13 : 8), 0);
+
+function renderGraph(v: GraphView): string {
+  const rowGap = 62;
+  const boxHeight = 28;
+  const width = 440;
+  const height = v.rows.length * rowGap - (rowGap - boxHeight) + 12;
+  const spot = new Map<string, { x: number; y: number; w: number }>();
+  v.rows.forEach((row, r) => row.forEach((n, i) => {
+    spot.set(n.id, { x: width * (n.x ?? (i + 0.5) / row.length), y: 6 + r * rowGap, w: textWidth((n.state ? NODE_MARK[n.state] : '') + n.label) + 20 });
+  }));
+  const lines = v.edges.map((e) => {
+    const a = spot.get(e.from)!;
+    const b = spot.get(e.to)!;
+    return `<line class="edge${e.state ? ` edge-${e.state}` : ''}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y + boxHeight + 3}" marker-end="url(#${e.state ? 'tip-path' : 'tip'})"/>`;
+  }).join('');
+  const boxes = v.rows.flat().map((n) => {
+    const p = spot.get(n.id)!;
+    return `<g class="node${n.state ? ` node-${n.state}` : ''}"><rect x="${p.x - p.w / 2}" y="${p.y}" width="${p.w}" height="${boxHeight}" rx="6"/><text x="${p.x}" y="${p.y + 19}" text-anchor="middle">${esc((n.state ? NODE_MARK[n.state] : '') + n.label)}</text></g>`;
+  }).join('');
+  const tip = (id: string, size: number) => `<marker id="${id}" class="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="${size}" markerHeight="${size}" orient="auto"><path d="M0 0 L8 4 L0 8 z"/></marker>`;
+  return `<figure class="graph"><figcaption>${esc(v.title)}</figcaption><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(graphText(v))}"><defs>${tip('tip', 7)}${tip('tip-path', 4)}</defs>${lines}${boxes}</svg>${v.note ? `<p class="note">${esc(v.note)}</p>` : ''}</figure>`;
+}
+
+function graphText(v: GraphView): string {
+  const label = new Map(v.rows.flat().map((n) => [n.id, n.label]));
+  const walked = v.edges.filter((e) => e.state === 'path').map((e) => `${label.get(e.from)} → ${label.get(e.to)}`);
+  const marked = v.rows.flat().filter((n) => n.state).map((n) => `${n.label}(${NODE_STATE[n.state!]})`);
+  return [`${v.title}.`, marked.length ? `표시된 상자: ${marked.join(', ')}.` : '', walked.length ? `지나간 화살표: ${walked.join(', ')}.` : ''].filter(Boolean).join(' ');
+}
+
 export function renderView(v: View): string {
   switch (v.type) {
     case 'types': return renderTypes(v);
     case 'memory': return renderMemory(v);
     case 'lanes': return renderLanes(v);
+    case 'graph': return renderGraph(v);
   }
 }
 
@@ -111,6 +145,12 @@ export function viewToMarkdown(v: View): string {
       const l = v.lanes.map((x) => `- ${x.label}: ${x.stateText ?? LANE_STATE[x.state]}${x.note ? ` (${x.note})` : ''}`).join('\n');
       const m = v.machine ? `\n\n${v.machine.title}: ${v.machine.fields.map((f) => `\`${f.name}\`=${f.value}`).join(', ')}` : '';
       return `${l}${m}`;
+    }
+    case 'graph': {
+      const label = new Map(v.rows.flat().map((n) => [n.id, n.label]));
+      const rows = v.rows.map((row) => `- ${row.map((n) => `\`${n.label}\`${n.state ? ` (${NODE_STATE[n.state]})` : ''}`).join(', ')}`).join('\n');
+      const edges = v.edges.map((e) => `\`${label.get(e.from)}\` → \`${label.get(e.to)}\``).join(', ');
+      return `${v.title} (위에서 아래로):\n${rows}\n\n화살표: ${edges}${v.note ? `\n\n${v.note}` : ''}`;
     }
   }
 }

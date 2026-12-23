@@ -18,6 +18,11 @@ export function validateScene(scene: SceneData): string[] {
       }
       for (const k of Object.keys(st.views ?? {})) if (!layerIds.has(k)) errors.push(`${at}: 알 수 없는 층 ${k}`);
       for (const k of Object.keys(st.captions ?? {})) if (!layerIds.has(k)) errors.push(`${at}: 알 수 없는 층 ${k}`);
+      for (const v of [st.view, ...Object.values(st.views ?? {})]) {
+        if (v.type !== 'graph') continue;
+        const ids = new Set(v.rows.flat().map((n) => n.id));
+        for (const e of v.edges) if (!ids.has(e.from) || !ids.has(e.to)) errors.push(`${at}: 없는 상자를 잇는 화살표 ${e.from} → ${e.to}`);
+      }
       if (st.predict) {
         if (i === 0) errors.push(`${at}: 첫 단계에는 예측 질문을 둘 수 없습니다`);
         if (st.predict.answer < 0 || st.predict.answer >= st.predict.options.length) errors.push(`${at}: 예측 정답 번호가 범위 밖입니다`);
