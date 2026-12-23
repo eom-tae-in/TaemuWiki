@@ -43,7 +43,7 @@ sources:
   kotlin-docs:null-safety:          { url: "https://kotlinlang.org/docs/null-safety.html", kind: docs, checked: 2026-10-23 }
   kotlin-docs:functions:            { url: "https://kotlinlang.org/docs/functions.html", kind: docs, checked: 2026-11-11 }
   kotlin-docs:lambdas:              { url: "https://kotlinlang.org/docs/lambdas.html", kind: docs, checked: 2026-10-23 }
-  kotlin-docs:inline-functions:     { url: "https://kotlinlang.org/docs/inline-functions.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:inline-functions:     { url: "https://kotlinlang.org/docs/inline-functions.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:visibility-modifiers: { url: "https://kotlinlang.org/docs/visibility-modifiers.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:delegated-properties: { url: "https://kotlinlang.org/docs/delegated-properties.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:inline-classes:       { url: "https://kotlinlang.org/docs/inline-classes.html", kind: docs, checked: 2026-10-22 }
