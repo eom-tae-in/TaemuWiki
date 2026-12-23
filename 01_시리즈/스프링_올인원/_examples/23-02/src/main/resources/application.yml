@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: spring-cafe
+
+cafe:
+  discount:
+    policy: fixed          # fixed(1,000원) 또는 rate(퍼센트)
+
+logging:
+  level:
+    cafe: debug
+
+springdoc:
+  default-produces-media-type: application/json
