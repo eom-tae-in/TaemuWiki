@@ -6,14 +6,14 @@ track: "리액티브"
 type: chapter
 level: 심화
 status: 완료
-animation: 계획
+animation: 완료
 star: true
 verified: 2026-11-11
 versions: "Spring Framework 7.0 · Spring Boot 4.1 · Reactor Netty 1.3"
 tags: [spring, spring/reactive, spring/web]
 ---
 
-# 15-09. WebFlux 아키텍처
+# 15-09. WebFlux 아키텍처 🎬
 
 > [!abstract] 이 장에서 얻는 것
 > 🎯 **이 장이 답하는 질문**: 요청 하나가 WebFlux 안에서 어떤 길을 지나 응답이 될까? MVC와 무엇이 같고 무엇이 다를까?
@@ -133,8 +133,11 @@ return Flux.fromIterable(this.handlerMappings)
 
 ### 4.4 Netty 이벤트 루프 — 연결은 스레드에 고정된다
 
-> [!todo] 🎬 애니메이션 계획 — `15-09-event-loop-connections.svg`
-> 왼쪽에 연결 6개(손님 테이블), 오른쪽에 이벤트 루프 스레드 4개(`epoll-1`~`4`). 연결이 들어올 때마다 루프에 **차례로 배정**되는 선이 그려지고(1→4, 2→2, 3→3, 4→1, 5→4, 6→2), 각 연결에서 요청 3개가 오면 **항상 같은 루프**가 짧게 깜빡이며 처리해요. 한 루프가 블로킹(빨강)되면 그 루프에 묶인 연결 전부가 멈추는 장면으로 [[15-05_스케줄러와_스레드|15-05]]와 이어져요. 아직 제작 전이라 아래 5.5 결과로 대신해요.
+![[15-09-event-loop-connections.svg]]
+
+1. **배정** — 연결이 들어올 때마다 루프에 돌아가며 배정돼요. 그림의 배정(1→4, 2→2, 3→3, 4→1, 5→4, 6→2)은 5.5에서 실행한 결과예요.
+2. **늘 같은 루프** — 한 연결에서 온 요청은 언제나 그 연결을 맡은 루프가 처리해요.
+3. **블로킹** — 루프 4가 막히면 거기에 배정된 연결 1과 5가 **함께** 멈춰요. 다른 연결은 멀쩡해요.
 
 - Reactor Netty의 I/O 스레드 수는 기본 **`max(CPU 수, 4)`**(`reactor.netty.ioWorkerCount`). CPU 4개인 실험 환경에선 4개(`reactor-http-epoll-1`~`4`). 리눅스에선 epoll 네이티브 전송을 써서 이름이 `epoll`, 아니면 `nio`예요.
 - 새 연결은 루프에 **돌아가며 배정**되고, 그 연결의 모든 I/O 이벤트는 **그 루프 스레드 하나**가 처리해요(5.5: 연결 1의 요청 3개 → 모두 `epoll-4`, 연결 2 → 모두 `epoll-2` …).
