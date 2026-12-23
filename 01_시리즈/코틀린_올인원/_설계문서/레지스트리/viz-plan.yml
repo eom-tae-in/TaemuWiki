@@ -189,7 +189,7 @@ scenes:
     docs:
       - "27-04"
       - "27-05"
-    goal: 실패할 자식을 골라 두 구조의 결과(형제 취소 여부, 부모 상태)를 비교
+    goal: 자식 하나가 실패할 때 두 구조의 결과(형제의 취소 여부, 예외가 가는 곳)를 비교
     data: trace
     priority: P1
   - code: V21
@@ -198,7 +198,7 @@ scenes:
     kind: M
     docs:
       - "27-01"
-    goal: 중단 지점·`ensureActive` 유무에 따라 취소가 반영되는지
+    goal: 중단 지점이나 `ensureActive` 호출이 있는지에 따라 취소가 언제 반영되는지
     data: trace
     priority: P2
   - code: V22

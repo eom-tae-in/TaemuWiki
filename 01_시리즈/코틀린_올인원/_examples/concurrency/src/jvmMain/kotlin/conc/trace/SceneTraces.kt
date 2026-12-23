@@ -2,6 +2,11 @@
 // 예제 코드는 관찰당하는 것을 모른다. 로그 목록(MutableList)만 바꿔 끼운다.
 package conc.trace
 
+import conc.cancel.ignoring
+import conc.cancel.morningApart
+import conc.cancel.morningTogether
+import conc.cancel.openMorning
+import conc.cancel.yielding
 import conc.context.cancelSoupOnly
 import conc.context.shrinkOffScreen
 import conc.context.shrinkOnScreen
@@ -15,17 +20,19 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestCoroutineScheduler
 
 private const val SOURCES = "_examples/concurrency/src"
 
-/** 더해지는 순간 "누가 · 무슨 말 · 몇 번째 줄 · 어느 스레드"를 함께 적는 로그. */
+/** 더해지는 순간 "무슨 말 · 몇 번째 줄 · 어느 스레드"를 함께 적는 로그. */
 private class LineLog(private val sourceFile: String) : ArrayList<String>() {
     val events = mutableListOf<Map<String, Any?>>()
 
     override fun add(element: String): Boolean {
-        val line = Throwable().stackTrace.first { it.fileName == sourceFile }.lineNumber
+        // 라이브러리의 inline 함수(CoroutineExceptionHandler)에 넘긴 람다는 우리 파일 이름이 남지 않는다. 그때는 0
+        val line = Throwable().stackTrace.firstOrNull { it.fileName == sourceFile }?.lineNumber ?: 0
         events += linkedMapOf(
             "text" to element,
             "line" to line,
@@ -124,4 +131,21 @@ private fun jobTree() = trace(
     ),
 )
 
-fun sceneTraces(): Map<String, String> = mapOf(blockingAndSuspending(), dispatchers(), jobTree())
+private fun cooperativeCancellation() = trace(
+    "conc-cooperative-cancellation", "$SOURCES/commonMain/kotlin/conc/cancel/Cooperative.kt",
+    linkedMapOf(
+        "ignoring" to lines("Cooperative.kt") { runBlocking { ignoring(it) } },
+        "yielding" to lines("Cooperative.kt") { runBlocking { yielding(it) } },
+    ),
+)
+
+private fun supervisor() = trace(
+    "conc-supervisor", "$SOURCES/commonMain/kotlin/conc/cancel/Propagation.kt",
+    linkedMapOf(
+        "together" to JobTreeWatcher("Propagation.kt", "부른 곳").watch(50, 400) { openMorning(it, ::morningTogether) },
+        "apart" to JobTreeWatcher("Propagation.kt", "부른 곳").watch(50, 400) { openMorning(it, ::morningApart) },
+    ),
+)
+
+fun sceneTraces(): Map<String, String> =
+    mapOf(blockingAndSuspending(), dispatchers(), jobTree(), cooperativeCancellation(), supervisor())

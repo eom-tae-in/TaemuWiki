@@ -1,0 +1,173 @@
+{
+  "scene": "conc-supervisor",
+  "source": "_examples/concurrency/src/commonMain/kotlin/conc/cancel/Propagation.kt",
+  "generator": "_examples/concurrency/src/jvmMain/kotlin/conc/trace/SceneTraces.kt",
+  "verified_with": {
+    "kotlin": "2.5.0",
+    "jvm": "21"
+  },
+  "runs": {
+    "together": [
+      {
+        "time": 0,
+        "log": [],
+        "finished": [],
+        "jobs": [
+          {
+            "name": "부른 곳",
+            "depth": 0,
+            "state": "Active"
+          },
+          {
+            "name": "부른 곳 안",
+            "depth": 1,
+            "state": "Completing"
+          },
+          {
+            "name": "날씨",
+            "depth": 2,
+            "state": "Active"
+          },
+          {
+            "name": "뉴스",
+            "depth": 2,
+            "state": "Active"
+          }
+        ]
+      },
+      {
+        "time": 100,
+        "log": [
+          {
+            "text": "화면 포기: 날씨 연결 안 됨",
+            "line": 42,
+            "thread": "main"
+          }
+        ],
+        "finished": ["날씨", "뉴스", "부른 곳 안", "부른 곳"],
+        "jobs": [
+          {
+            "name": "부른 곳",
+            "depth": 0,
+            "state": "Cancelled"
+          },
+          {
+            "name": "부른 곳 안",
+            "depth": 1,
+            "state": "Cancelled"
+          },
+          {
+            "name": "날씨",
+            "depth": 2,
+            "state": "Cancelled"
+          },
+          {
+            "name": "뉴스",
+            "depth": 2,
+            "state": "Cancelled"
+          }
+        ]
+      }
+    ],
+    "apart": [
+      {
+        "time": 0,
+        "log": [],
+        "finished": [],
+        "jobs": [
+          {
+            "name": "부른 곳",
+            "depth": 0,
+            "state": "Active"
+          },
+          {
+            "name": "부른 곳 안",
+            "depth": 1,
+            "state": "Completing"
+          },
+          {
+            "name": "날씨",
+            "depth": 2,
+            "state": "Active"
+          },
+          {
+            "name": "뉴스",
+            "depth": 2,
+            "state": "Active"
+          }
+        ]
+      },
+      {
+        "time": 100,
+        "log": [
+          {
+            "text": "처리기: 날씨 연결 안 됨",
+            "line": 0,
+            "thread": "main"
+          }
+        ],
+        "finished": ["날씨"],
+        "jobs": [
+          {
+            "name": "부른 곳",
+            "depth": 0,
+            "state": "Active"
+          },
+          {
+            "name": "부른 곳 안",
+            "depth": 1,
+            "state": "Completing"
+          },
+          {
+            "name": "날씨",
+            "depth": 2,
+            "state": "Cancelled"
+          },
+          {
+            "name": "뉴스",
+            "depth": 2,
+            "state": "Active"
+          }
+        ]
+      },
+      {
+        "time": 200,
+        "log": [
+          {
+            "text": "뉴스: 보여 줌",
+            "line": 26,
+            "thread": "main"
+          },
+          {
+            "text": "화면 완성",
+            "line": 40,
+            "thread": "main"
+          }
+        ],
+        "finished": ["뉴스", "부른 곳 안", "부른 곳"],
+        "jobs": [
+          {
+            "name": "부른 곳",
+            "depth": 0,
+            "state": "Completed"
+          },
+          {
+            "name": "부른 곳 안",
+            "depth": 1,
+            "state": "Completed"
+          },
+          {
+            "name": "날씨",
+            "depth": 2,
+            "state": "Cancelled"
+          },
+          {
+            "name": "뉴스",
+            "depth": 2,
+            "state": "Completed"
+          }
+        ]
+      }
+    ]
+  }
+}
