@@ -37,8 +37,7 @@ for k in range(5):
     S.box(476, y, 118, 44, lab, "쉬는 중", "aux", on=(1, 6), size=12)
     S.box(476, y, 118, 44, lab, "실행 중", "flow", on=(3, 3) if k == 0 else (4, 4), size=12)
     S.box(476, y, 118, 44, lab, "실행 중" if k < 2 else "DB 기다림", "flow" if k < 2 else "bad", on=(5, 6), size=12)
-if True:
-    S.box(476, 164, 118, 44, "exec-2", "쉬는 중", "aux", on=(3, 3), size=12)
+S.box(476, 164, 118, 44, "exec-2", "쉬는 중", "aux", on=(3, 3), size=12)
 for k in range(20):
     S.box(474 + (k % 4) * 31, 108 + (k // 4) * 54, 27, 42, "가상", None, "ok", on=(7, 7), size=10)
 S.panel(632, 76, 144, 320, "DB 커넥션 풀")
