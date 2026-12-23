@@ -22,6 +22,13 @@ sources:
   kotlin-docs:fun-interfaces: { url: "https://kotlinlang.org/docs/fun-interfaces.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:reflection: { url: "https://kotlinlang.org/docs/reflection.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:java-to-kotlin-interop: { url: "https://kotlinlang.org/docs/java-to-kotlin-interop.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:classes: { url: "https://kotlinlang.org/docs/classes.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:inheritance: { url: "https://kotlinlang.org/docs/inheritance.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:interfaces: { url: "https://kotlinlang.org/docs/interfaces.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:enum-classes: { url: "https://kotlinlang.org/docs/enum-classes.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:sealed-classes: { url: "https://kotlinlang.org/docs/sealed-classes.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:object-declarations: { url: "https://kotlinlang.org/docs/object-declarations.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:nested-classes: { url: "https://kotlinlang.org/docs/nested-classes.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:returns: { url: "https://kotlinlang.org/docs/returns.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:ranges: { url: "https://kotlinlang.org/docs/ranges.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:coding-conventions: { url: "https://kotlinlang.org/docs/coding-conventions.html", kind: docs, checked: 2026-12-23 }
