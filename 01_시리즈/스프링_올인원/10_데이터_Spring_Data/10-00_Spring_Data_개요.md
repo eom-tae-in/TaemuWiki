@@ -90,7 +90,7 @@ flowchart LR
 
 | | 장 | 이 장이 답하는 질문 | 난이도 | ⭐ | 🎬 |
 |:-:|---|---|:-:|:-:|:-:|
-| ⬜ | [[10-10_Spring_Data_JDBC\|10-10 Spring Data JDBC]] | JPA 없이 단순하게 객체를 저장하는 방식은? | 🟡 |  |  |
+| ✅ | [[10-10_Spring_Data_JDBC\|10-10 Spring Data JDBC]] | JPA 없이 단순하게 객체를 저장하는 방식은? | 🟡 |  |  |
 | ⬜ | [[10-11_Spring_Data_Redis\|10-11 Spring Data Redis]] | 캐시·세션·랭킹·분산 락에 Redis를 어떻게 쓸까? | 🟡 |  |  |
 | ⬜ | [[10-12_Spring_Data_MongoDB\|10-12 Spring Data MongoDB]] | 문서 DB를 스프링으로 다루려면? | 🟡 |  |  |
 | ⬜ | [[10-13_Spring_Data_Elasticsearch\|10-13 Spring Data Elasticsearch]] | 검색 엔진을 스프링과 연동하려면? | 🟡 |  |  |
