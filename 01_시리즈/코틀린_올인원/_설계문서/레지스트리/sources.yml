@@ -590,3 +590,17 @@ sources:
   openjdk:jep-451: { url: "https://openjdk.org/jeps/451", kind: docs, checked: 2026-12-24, note: "실행 중 에이전트 붙이기 경고(JDK 21)" }
   h2-docs:commands: { url: "https://h2database.com/html/commands.html", kind: docs, checked: 2026-12-24, note: "서드파티. MERGE INTO … KEY" }
   postgres-docs:datetime: { url: "https://www.postgresql.org/docs/current/datatype-datetime.html", kind: docs, checked: 2026-12-24, note: "서드파티. 시각의 자릿수는 0에서 6" }
+  idea-docs:breakpoints: { url: "https://www.jetbrains.com/help/idea/using-breakpoints.html", kind: docs, checked: 2026-12-24, note: "중단점 종류, 조건, 로그 중단점" }
+  idea-docs:stepping: { url: "https://www.jetbrains.com/help/idea/stepping-through-the-program.html", kind: docs, checked: 2026-12-24 }
+  idea-docs:examining-program: { url: "https://www.jetbrains.com/help/idea/examining-suspended-program.html", kind: docs, checked: 2026-12-24, note: "프레임, 식 평가의 부작용" }
+  idea-docs:external-stacktraces: { url: "https://www.jetbrains.com/help/idea/analyzing-external-stacktraces.html", kind: docs, checked: 2026-12-24, note: "ZKM-Unscramble 플러그인과 Ultimate 구독 필요" }
+  repo:idea-kotlin-debugger: { url: "https://github.com/JetBrains/intellij-community/tree/master/plugins/kotlin/jvm-debugger", kind: repo, checked: 2026-12-24, note: "KotlinPositionManager, 인라인 프레임 계산" }
+  oracle-docs:jdk5-release-notes: { url: "https://www.oracle.com/java/technologies/javase/release-notes-introduction.html", kind: docs, checked: 2026-12-24, note: "OmitStackTraceInFastThrow" }
+  kotlin-logging:repo: { url: "https://github.com/oshai/kotlin-logging", kind: repo, checked: 2026-12-24, note: "서드파티. 8.0.7" }
+  kotlin-logging:multiplatform: { url: "https://github.com/oshai/kotlin-logging/wiki/Multiplatform-support", kind: docs, checked: 2026-12-24, note: "서드파티. 플랫폼별 적는 곳" }
+  slf4j-docs:manual: { url: "https://www.slf4j.org/manual.html", kind: docs, checked: 2026-12-24, note: "서드파티. 2.0.x" }
+  logback-docs:encoders: { url: "https://logback.qos.ch/manual/encoders.html", kind: docs, checked: 2026-12-24, note: "서드파티. JsonEncoder. 1.6.10" }
+  kermit-docs:home: { url: "https://kermit.touchlab.co/docs/", kind: docs, checked: 2026-12-24, note: "서드파티. 플랫폼별 기본 LogWriter" }
+  gradle-docs:troubleshooting: { url: "https://docs.gradle.org/current/userguide/troubleshooting.html", kind: docs, checked: 2026-12-24, note: "help로 단계 가르기, 빌드 스캔 공개 범위" }
+  gradle-docs:viewing-dependencies: { url: "https://docs.gradle.org/current/userguide/viewing_debugging_dependencies.html", kind: docs, checked: 2026-12-24, note: "나무의 기호, 고른 까닭" }
+  gradle-docs:logging: { url: "https://docs.gradle.org/current/userguide/logging.html", kind: docs, checked: 2026-12-24, note: "--debug의 민감 정보" }

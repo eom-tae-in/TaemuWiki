@@ -1,0 +1,13 @@
+<!-- region text -->
+<configuration>
+    <appender name="OUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%-5level %logger{0} [%X{orderId}] %msg %kvp%n</pattern>
+        </encoder>
+    </appender>
+    <logger name="shop" level="${SHOP_LEVEL:-INFO}"/>
+    <root level="WARN">
+        <appender-ref ref="OUT"/>
+    </root>
+</configuration>
+<!-- endregion -->
