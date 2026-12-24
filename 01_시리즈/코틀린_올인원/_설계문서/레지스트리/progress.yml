@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 126
+  planned: 124
   draft: 1
-  review: 349
+  review: 351
   verified: 0
   outdated: 0
 byPhase:
@@ -52,9 +52,9 @@ byPhase:
     outdated: 0
   '6':
     total: 42
-    planned: 42
+    planned: 40
     draft: 0
-    review: 0
+    review: 2
     verified: 0
     outdated: 0
   '7':
@@ -1781,6 +1781,16 @@ written:
     checked_on: '2026-12-24'
   - id: 52-03
     file: 52-03_IDE의_스크립팅과_노트북_지원
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 53-06
+    file: 53-06_모듈_경계_설계
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 53-07
+    file: 53-07_코틀린으로_표현하는_아키텍처
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'

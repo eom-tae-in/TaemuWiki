@@ -643,3 +643,7 @@ sources:
   android-docs:studio-intro: { url: "https://developer.android.com/studio/intro", kind: docs, checked: 2026-12-24 }
   android-docs:studio-releases: { url: "https://developer.android.com/studio/releases", kind: docs, checked: 2026-12-24, note: "Rabbit 3 | 2026.2.3 Patch 1" }
   kmp-docs:recommended-ides: { url: "https://kotlinlang.org/docs/multiplatform/recommended-ides.html", kind: docs, checked: 2026-12-24 }
+  android-docs:modularization: { url: "https://developer.android.com/topic/modularization", kind: docs, checked: 2026-12-24, note: "나누는 까닭과 너무 잘게·굵게 나누는 함정" }
+  android-docs:modularization-patterns: { url: "https://developer.android.com/topic/modularization/patterns", kind: docs, checked: 2026-12-24, note: "응집도와 결합도, 데이터·기능·앱 모듈" }
+  android-docs:app-architecture: { url: "https://developer.android.com/topic/architecture", kind: docs, checked: 2026-12-24, note: "UI·도메인·데이터 층. 도메인 층이 데이터 층에 기댄다" }
+  cockburn:hexagonal: { url: "https://alistair.cockburn.us/hexagonal-architecture", kind: book, checked: 2026-12-24, note: "2005년의 원문. 포트와 어댑터" }
