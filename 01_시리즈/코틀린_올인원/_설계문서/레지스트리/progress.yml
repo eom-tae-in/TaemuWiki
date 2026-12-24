@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 151
+  planned: 145
   draft: 1
-  review: 324
+  review: 330
   verified: 0
   outdated: 0
 byPhase:
@@ -45,9 +45,9 @@ byPhase:
     outdated: 0
   '5':
     total: 59
-    planned: 25
+    planned: 19
     draft: 0
-    review: 34
+    review: 40
     verified: 0
     outdated: 0
   '6':
@@ -1646,6 +1646,36 @@ written:
     checked_on: '2026-12-24'
   - id: 47-99
     file: 47-99_컴파일러_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 48-01
+    file: 48-01_코드_생성_방식_비교
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 48-02
+    file: 48-02_KSP와_프로세서_작성
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 48-03
+    file: 48-03_kapt의_동작과_한계
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 48-04
+    file: 48-04_공식_컴파일러_플러그인
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 48-05
+    file: 48-05_컴파일러_플러그인_만들기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 48-99
+    file: 48-99_코드_생성_복습
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
