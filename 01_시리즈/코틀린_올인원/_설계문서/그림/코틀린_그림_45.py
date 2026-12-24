@@ -216,3 +216,54 @@ part.branch(
     note="타깃을 빼면 그 타깃의 손님은 새 판을 받지 못해요.",
     desc="라이브러리에 타깃을 넣을지 미룰지 고르는 갈림길",
 )
+
+house = Figure("시작점은 끝에, 함께 쓰는 것은 가운데에", height=372, desc="서버와 앱 모듈이 core와 shared 모듈에 기대는 방향을 그린 그림")
+house.box(270, 56, 180, 56, "core", "서버와 앱이 함께 쓰는 규칙", "shared")
+house.box(400, 146, 180, 56, "shared", "앱끼리 함께 쓰는 코드", "shared")
+house.box(24, 236, 150, 56, "server", "서버의 main", "main")
+for left, name, job in ((226, "androidApp", "Activity"), (386, "desktopApp", "데스크톱의 main"), (546, "webApp", "웹의 main")):
+    house.box(left, 236, 150, 56, name, job, "main")
+    house.arrow(left + 75, 236, 490 + (left - 386) / 4, 202)
+house.arrow(99, 236, 290, 112)
+house.arrow(470, 146, 400, 112)
+house.note("화살표는 기대는 쪽에서 나가요. 시작점에 기대는 모듈은 없어요.")
+part.save(house, "45-01_modules")
+
+part.compare(
+    "45-01_weight",
+    "실행할 때 따라가는 파일",
+    [
+        ("server", "main", ["jar 20개", "약 10.5MB"]),
+        ("desktopApp", "good", ["jar 4개", "약 1.8MB"]),
+    ],
+    note="한 모듈이었다면 데스크톱 앱도 서버 라이브러리를 데려가요.",
+    desc="서버와 데스크톱 앱의 실행 클래스패스 크기 비교",
+)
+
+part.rows(
+    "45-01_plugins",
+    "모듈마다 켜는 플러그인이 달라요",
+    [
+        ("shared, core", "multiplatform", "shared"),
+        ("+ 안드로이드", "안드로이드 라이브러리용을 하나 더", "shared"),
+        ("androidApp", "com.android.application", "main"),
+        ("desktopApp", "jvm", "main"),
+        ("webApp", "multiplatform", "main"),
+    ],
+    note="멀티플랫폼과 안드로이드 앱은 한 모듈에 못 켜요.",
+    desc="공유 모듈과 앱 모듈마다 켜는 Gradle 플러그인",
+    left=170,
+)
+
+part.branch(
+    "45-01_split",
+    "공유 모듈을 몇 개로 나눌까요?",
+    "누가 함께 쓰나요?",
+    [
+        ("shared 하나", "앱끼리만", "화면까지 공유해요", "good"),
+        ("Logic과 UI로", "화면은 따로", "SwiftUI 앱이 있어요", "main"),
+        ("core를 더해요", "서버도 함께", "모델과 검사 규칙", "plan"),
+    ],
+    note="하나로 시작하고, 받는 쪽이 필요 없는 것을 받게 되면 나눠요.",
+    desc="공유 모듈을 하나로 둘지 나눌지 고르는 갈림길",
+)
