@@ -823,3 +823,7 @@ sources:
   maven-central:snapshots: { url: "https://central.sonatype.org/publish/publish-portal-snapshots/", kind: docs, checked: 2026-12-25 }
   java-spec:binary-compatibility: { url: "https://docs.oracle.com/javase/specs/jls/se21/html/jls-13.html", kind: spec, checked: 2026-12-25, note: "JLS 13장" }
   repo:binary-compatibility-validator: { url: "https://github.com/Kotlin/binary-compatibility-validator", kind: repo, checked: 2026-12-25, note: "0.18.2, 유지보수 모드" }
+  maven-central:gradle: { url: "https://central.sonatype.org/publish/publish-portal-gradle/", kind: docs, checked: 2026-12-25, note: "공식 Gradle 플러그인은 아직 없고 커뮤니티 플러그인 목록이 있어요" }
+  gradle-docs:version-ordering: { url: "https://docs.gradle.org/current/userguide/dependency_versions.html", kind: docs, checked: 2026-12-25, note: "버전 순서 규칙" }
+  keep-a-changelog:spec: { url: "https://keepachangelog.com/en/1.1.0/", kind: docs, checked: 2026-12-25, note: "1.1.0" }
+  repo:kotlinx-knit: { url: "https://github.com/Kotlin/kotlinx-knit", kind: repo, checked: 2026-12-25, note: "0.5.1, 실험적" }

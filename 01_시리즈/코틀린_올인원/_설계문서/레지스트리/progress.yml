@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 56
+  planned: 52
   draft: 1
-  review: 419
+  review: 423
   verified: 0
   outdated: 0
 byPhase:
@@ -66,9 +66,9 @@ byPhase:
     outdated: 0
   '8':
     total: 14
-    planned: 5
+    planned: 1
     draft: 0
-    review: 9
+    review: 13
     verified: 0
     outdated: 0
   '9':
@@ -1941,6 +1941,26 @@ written:
     checked_on: '2026-12-25'
   - id: 54-04
     file: 54-04_코틀린_버전_호환성
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 55-01
+    file: 55-01_라이브러리_프로젝트_구성
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 55-02
+    file: 55-02_Maven_Central_게시
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 55-03
+    file: 55-03_라이브러리_문서와_샘플
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 55-04
+    file: 55-04_버전_정책과_변경_기록
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-25'
