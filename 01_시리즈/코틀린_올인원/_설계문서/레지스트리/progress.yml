@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 181
+  planned: 176
   draft: 1
-  review: 294
+  review: 299
   verified: 0
   outdated: 0
 byPhase:
@@ -45,9 +45,9 @@ byPhase:
     outdated: 0
   '5':
     total: 59
-    planned: 55
+    planned: 50
     draft: 0
-    review: 4
+    review: 9
     verified: 0
     outdated: 0
   '6':
@@ -1376,6 +1376,31 @@ written:
     checked_on: '2026-12-24'
   - id: 34-99
     file: 34-99_코루틴_실전_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 35-01
+    file: 35-01_표준_라이브러리_패키지_지도
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 35-02
+    file: 35-02_kotlin.time과_Duration
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 35-03
+    file: 35-03_난수·UUID·수학·인코딩
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 35-04
+    file: 35-04_표준_라이브러리의_입출력
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 35-05
+    file: 35-05_API_레퍼런스의_버전·플랫폼_표기
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'

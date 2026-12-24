@@ -1,5 +1,5 @@
 # 용어 표준 — 본문에서 쓰는 한국어 용어와 금지 번역어
-# term: 본문에서 쓰는 표기 / en: 영어 원어 / avoid: 쓰지 않는 표기(검사 도구가 오류로 처리)
+# term: 본문에서 쓰는 표기 / en: 영어 원어 / avoid: 쓰지 않는 표기(검사 도구가 오류로 처리) / allow: avoid가 들어 있어도 괜찮은 말
 # 첫 등장 시 "term(en)" 형식으로 병기합니다. (writing-guide §2)
 # 공식 한국어 문서가 없으므로 이 표가 이 프로젝트의 기준입니다. 바꿀 때는 결정 기록을 남깁니다.
 
@@ -14,7 +14,7 @@ terms:
   - { term: 널이 될 수 있는 타입, en: nullable type, avoid: [널러블 타입, 널 허용형] }
   - { term: 널이 될 수 없는 타입, en: non-null type }
   - { term: 플랫폼 타입, en: platform type }
-  - { term: 프로퍼티, en: property, avoid: [속성] }
+  - { term: 프로퍼티, en: property, avoid: [속성], allow: [속성 기반, 속성_기반] }
   - { term: backing field, en: backing field, avoid: [뒷받침하는 필드, 백킹 필드] }
   - { term: 수신 객체, en: receiver, avoid: [리시버 객체] }
   - { term: 확장 함수, en: extension function }

@@ -179,7 +179,7 @@ export function checkDocs() {
       if (n.type !== 'text' || parents.some((p) => p.type === 'yaml')) return;
       const kinds = parents.filter((p) => calloutOf.has(p)).map((p) => calloutOf.get(p));
       const line = n.position?.start.line;
-      for (const term of terms) for (const bad of term.avoid ?? []) if (n.value.includes(bad)) errors.push(`${at(line)} 금지 번역어 "${bad}" → "${term.term}"`);
+      for (const term of terms) for (const bad of term.avoid ?? []) if ((term.allow ?? []).reduce((text, allowed) => text.replaceAll(allowed, ''), n.value).includes(bad)) errors.push(`${at(line)} 금지 번역어 "${bad}" → "${term.term}"`);
       const abs_ = n.value.match(ABSOLUTE);
       if (abs_ && !kinds.includes('spec')) warnings.push(`${at(line)} 단정 표현 "${abs_[1]}" — 📜 명세 콜아웃이나 근거가 붙은 문장에서만 씁니다`);
       for (const sentence of n.value.split(/(?<=[.!?])\s+|\n/)) {
