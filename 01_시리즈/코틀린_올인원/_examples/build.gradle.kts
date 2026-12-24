@@ -51,5 +51,8 @@ tasks.register("verifyAll") {
         gradle.includedBuild("loan-lab").task(":loan:check"),
         gradle.includedBuild("loan-lab").task(":loan-file:check"),
         gradle.includedBuild("loan-lab").task(":app:check"),
+        gradle.includedBuild("ops-lab").task(":slow:check"),
+        gradle.includedBuild("ops-lab").task(":clinic:check"),
+        gradle.includedBuild("ops-lab").task(":upgrade:check"),
     )
 }
