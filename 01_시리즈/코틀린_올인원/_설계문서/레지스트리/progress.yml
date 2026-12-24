@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 25
+  planned: 20
   draft: 0
-  review: 451
+  review: 456
   verified: 0
   outdated: 0
 byPhase:
@@ -59,9 +59,9 @@ byPhase:
     outdated: 0
   '7':
     total: 44
-    planned: 25
+    planned: 20
     draft: 0
-    review: 19
+    review: 24
     verified: 0
     outdated: 0
   '8':
@@ -1686,6 +1686,31 @@ written:
     checked_on: '2026-12-25'
   - id: 44-99
     file: 44-99_멀티플랫폼_개념_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 45-01
+    file: 45-01_멀티플랫폼_프로젝트_구성
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 45-02
+    file: 45-02_코드_공유_전략
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 45-04
+    file: 45-04_멀티플랫폼_테스트
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 45-05
+    file: 45-05_멀티플랫폼_라이브러리_게시
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 45-06
+    file: 45-06_멀티플랫폼의_흔한_함정
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-25'
