@@ -1,0 +1,3 @@
+coroutineScope: 자전거 실패
+약 50ms 뒤에 앎, 0.5초 더 기다린 뒤 끝까지 한 일: []
+supervisorScope: 회원, 광고는 비워 둠

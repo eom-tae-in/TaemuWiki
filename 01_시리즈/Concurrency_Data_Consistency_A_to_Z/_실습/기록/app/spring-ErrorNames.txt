@@ -1,0 +1,20 @@
+[MySQL 8.4]
+  교착               40001/1213   CannotAcquireLockException                 할 일: TRANSIENT
+  직렬화 실패           오류 없음
+  잠금 시간 초과         40001/1205   CannotAcquireLockException                 할 일: TRANSIENT
+  버전 충돌(@Version)  -            ObjectOptimisticLockingFailureException    할 일: LOST
+  유일 제약 위반         23000/1062   DuplicateKeyException                      할 일: LOST
+  외래키 위반           23000/1452   DataIntegrityViolationException            할 일: OTHER
+  연결을 못 빌림         -            CannotCreateTransactionException           할 일: TRANSIENT
+  쓰던 연결이 끊김        -            JpaSystemException                         할 일: UNKNOWN
+  커밋 직전에 연결이 끊김    08S01        RecoverableDataAccessException             할 일: UNKNOWN
+[PostgreSQL 17]
+  교착               40P01        PessimisticLockingFailureException         할 일: TRANSIENT
+  직렬화 실패           40001        CannotAcquireLockException                 할 일: TRANSIENT
+  잠금 시간 초과         55P03        UncategorizedSQLException                  할 일: TRANSIENT
+  버전 충돌(@Version)  -            ObjectOptimisticLockingFailureException    할 일: LOST
+  유일 제약 위반         23505        DuplicateKeyException                      할 일: LOST
+  외래키 위반           23503        DataIntegrityViolationException            할 일: OTHER
+  연결을 못 빌림         -            CannotCreateTransactionException           할 일: TRANSIENT
+  쓰던 연결이 끊김        -            JpaSystemException                         할 일: UNKNOWN
+  커밋 직전에 연결이 끊김    57P01        DataAccessResourceFailureException         할 일: UNKNOWN

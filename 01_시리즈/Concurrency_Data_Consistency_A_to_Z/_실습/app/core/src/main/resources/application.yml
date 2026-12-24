@@ -1,0 +1,35 @@
+moduta:
+  approver: conditional               # conditional, version, locking, blind 가운데 하나
+spring:
+  application.name: moduta
+  main.banner-mode: "off"
+  profiles.default: mysql
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: none          # 표는 _실습/db/의 SQL로만 만들어요
+  datasource:
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 2000        # 연결을 빌릴 때 기다리는 한도(ms)
+server:
+  address: 127.0.0.1                  # 실습은 내 컴퓨터 안에서만 열어요
+logging:
+  level:
+    root: warn
+    org.hibernate.orm.jdbc.error: "off"    # 예상한 제약 오류를 두 번 적지 않아요
+---
+spring:
+  config.activate.on-profile: mysql
+  datasource:
+    url: jdbc:mysql://${MODUTA_DB_HOST:localhost}:33307/moduta?useSSL=false&allowPublicKeyRetrieval=true&connectionTimeZone=UTC
+    username: root
+    password: root                    # 실습용 비밀번호
+    hikari.connection-init-sql: SET SESSION innodb_lock_wait_timeout = 3
+---
+spring:
+  config.activate.on-profile: postgres
+  datasource:
+    url: jdbc:postgresql://${MODUTA_DB_HOST:localhost}:35433/moduta
+    username: moduta
+    password: moduta                  # 실습용 비밀번호
+    hikari.connection-init-sql: SET lock_timeout = '3s'

@@ -1,0 +1,12 @@
+note: 자전거만 바꾸고 서버가 꺼졌어요. 자동 커밋이면 앞 문장은 이미 남아 있어요
+setup: schema.sql
+A: UPDATE bike SET bike_state='HELD', version_no=version_no+1 WHERE tenant_id='A' AND bike_id='B17' AND bike_state='AVAILABLE'
+end: SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+end: SELECT COUNT(*) FROM approval
+end: SELECT b.bike_id, b.version_no, COUNT(a.approval_id) AS matching FROM bike b LEFT JOIN approval a ON a.tenant_id=b.tenant_id AND a.bike_id=b.bike_id AND a.held_version=b.version_no WHERE b.bike_state='HELD' GROUP BY b.tenant_id, b.bike_id, b.version_no HAVING COUNT(a.approval_id) <> 1
+setup: schema.sql
+B: BEGIN
+B: UPDATE bike SET bike_state='HELD', version_no=version_no+1 WHERE tenant_id='A' AND bike_id='B17' AND bike_state='AVAILABLE'
+B: ROLLBACK
+end: SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+end: SELECT COUNT(*) FROM approval

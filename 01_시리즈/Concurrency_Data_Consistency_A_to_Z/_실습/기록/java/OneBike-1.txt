@@ -1,0 +1,3 @@
+CHECK_THEN_SET winners=2 rounds=1
+SHARED_CAS winners=1 rounds=1
+SEPARATE_CAS winners=2 rounds=1

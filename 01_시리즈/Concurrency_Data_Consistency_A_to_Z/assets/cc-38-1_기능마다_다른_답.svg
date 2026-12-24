@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 266" role="img" aria-labelledby="t d" font-family="Pretendard,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif">
+<style id="pretendard">@font-face{font-family:Pretendard;font-weight:400;src:url(data:font/woff2;base64,d09GMk9UVE8AAAW8AAsAAAAACFgAAAVyAAFPGgAAAAAAAAAAAAAAAAAAAAAAAAAADYspGyAcKgZgAIEUATYCJAMiBAYFBgcgG44HAJ4FduPLQaMccjkjkNESaXF7jqCnH1v7PmKaGDLTTZqWioekJeCRxBAynUhIV6+EuyE8TU6d6kblb1ZGZX06E5W3WQ3+v7ry7VnP8x554g0pSy8IVHJHFWKXfKJqT+oPiO3vgCviK/nKSgAq/6HL8R39mPj89GJv/mBrVzqHLdwbEw4waoMk9i+SQMCabcuWUl+ROstJjzEi6KKwmkRKB+04sXChlOdmLrA7v0juitAKJ3TgjtYwp5dK9BsSgzYJL5M/abXBoKXyeSA0X6L5iuawnhm3W8N10bbWKDzswB+dsZrtbY2BnJHYlUr5xFuffLEJTt/lNDR74r1Hv9S/2HxkheGG8znkYrujR0hDh5YN78uoBEDe2zAKX+d5DsKp4d6NdzxUGibZ5U6cXJmV1bUwCaL8oRs+0n/YAy0cQ62TQhViwDhnmE39Phj0xJCuIf/ytgz70+jc6HemvDL117ZEAH78JhFDEwcu8UEjUpjOSW83BjUKGx83/lKeWlnBVmW/VbmJcPVQwP83swYYeSxuZXHzFu19f1ZImEBU1FRiR5rx1SrQ1k/J9l6yOHizgZ9CDvO/J7vLfcRuVDriLtfdXk42kw6AznCcAazFdUuHuh7GIqZA9X2I0zNNETtudSOAVy2xOrOSSTMJWV6flaCWodqfZXVeavOtX23jaXd2tJk466gwp06fbiYK3Rx3WMqpBngtQBnfqRJr65tEvUPQqrHaC5YiPo/Vj7yNp8MvgtckeJtDV3ik17l52xyZbED1HtDTx5pn8eQsA2QtCFsXOrbbXRkT4/0IcZ8O0djtDOw6fYoBVPKoxcsK8mVejjCTLsCkZbpVFpNeFROP+QEfY8SJVaEofbRJWMJ61D/0o4QcDJQEQSamHEUqL91fkD21yCdkfn6TIgpYzdzR31KnCz5fQhfTPoPv+wyEJj0RNh8h30AdTh/C/2P6QYfmCFj6I3S6WPobUeTeBbId+XRgfs6g6VzGUOoMYxToM0DCq6e6H6mJBplgQPUVUM7wvI1bXThhuK7ZXonNKtGWo5zBUHazHzOIYxSjmAEc/ejmDIRydDj1M3EQAOkMIE5AhEEMpQAI8LuGI+AmBKAjtLeUEtVpi2LnBTSWEnVuLM5v8iIz+ZadRH4ivQuz/xKHIO9bDHzNRoRyLhZM+RH0Lg5Cjek4j9M9/rbbP9Ig2vzojW08jd1VPZixHsPVdvCUePTS7Loglo8nGSAzpFRZi0RbFzvMPQWTm91TbAeq1U2i2B6ecjOZ7nHAapIClRkSN3sH6546UXial4mU9jjDlvmwDTfuvOeOO9QwtvIHNbs9UOXz4GrKdg9KIlIsOrpGTJgyY/7KDTGpc5ZlFJTfekVFSSXWEiuMjVph6aAegUMh2wm2Ei80OwlmPFzMMGrFNFCn+vVECyAqoW+HhYUBIiK4lmzuT8hRZ1UwjG0Qr4aAqzPg1cArxJRSJ1UMP1sjtncHBwob1zo/YuGsZptFaa4SbolFJX+zUiLkyTAoITnDYzfIx3mZCHCTJY/a6yITFZxYAf6nFISG4UuUMef5p4eySYUkEvDcau9L701UwVbJricKXHSB+SRN5s4CNkvCsvWxxFdbJSUovDH8/qreF5kJWiL9HQfgrNXmxmQRr30CxrGi5KiyVjafZwliwUvxNeOZR5//4NWtb3S98e/xLR/8eeHcpXduH7zzq6/TIn7z1KvR7e2iSD88NfD7atbKNxZ3L7h/3uape6aMTISQnwca9Bze5/P6gY4l/2m0tafSz4x8ob/NIBT6e+VL8uMJODCWCcf9bWNOCFEaP5M81u2jaSTYf5NZ7oR60q1ZjwLWchEyhB8KdiwISfyt0AQAAA==)}@font-face{font-family:Pretendard;font-weight:700;src:url(data:font/woff2;base64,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)}</style>
+<title id="t">고장마다, 기능마다 답이 달라요</title>
+<desc id="d">지도와 포인트 보기는 고장이 나면 제한, 빌리기는 자물쇠나 원본 DB가 고장이면 거절, 반납은 원본 DB가 없어도 보류로 받고, 포인트 쓰기는 원본 DB가 없을 때만 거절하는 표</desc>
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FFF5F5"/><path d="M0 0V7" stroke="#E03131" stroke-width="1.6" opacity=".45"/></pattern></defs>
+<rect x="1" y="1" width="718" height="264" rx="16" fill="#FBFAF7" stroke="#E7E3DA" stroke-width="1.5"/>
+<rect x="24" y="60" width="122" height="26" fill="#F1F3F5" stroke="#CED4DA"/>
+<rect x="146" y="60" width="134" height="26" fill="#F1F3F5" stroke="#CED4DA"/>
+<rect x="280" y="60" width="134" height="26" fill="#F1F3F5" stroke="#CED4DA"/>
+<rect x="414" y="60" width="134" height="26" fill="#F1F3F5" stroke="#CED4DA"/>
+<rect x="548" y="60" width="148" height="26" fill="#F1F3F5" stroke="#CED4DA"/>
+<rect x="24" y="86" width="122" height="34" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="146" y="86" width="134" height="34" fill="#F3F0FF" stroke="#7048E8"/>
+<rect x="280" y="86" width="134" height="34" fill="#F3F0FF" stroke="#7048E8"/>
+<rect x="414" y="86" width="134" height="34" fill="#EBFBEE" stroke="#2B8A3E"/>
+<rect x="548" y="86" width="148" height="34" fill="#F3F0FF" stroke="#7048E8"/>
+<rect x="24" y="120" width="122" height="34" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="146" y="120" width="134" height="34" fill="#EBFBEE" stroke="#2B8A3E"/>
+<rect x="280" y="120" width="134" height="34" fill="#EBFBEE" stroke="#2B8A3E"/>
+<rect x="414" y="120" width="134" height="34" fill="#FFF5F5" stroke="#E03131"/>
+<rect x="548" y="120" width="148" height="34" fill="#FFF5F5" stroke="#E03131"/>
+<rect x="24" y="154" width="122" height="34" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="146" y="154" width="134" height="34" fill="#EBFBEE" stroke="#2B8A3E"/>
+<rect x="280" y="154" width="134" height="34" fill="#EBFBEE" stroke="#2B8A3E"/>
+<rect x="414" y="154" width="134" height="34" fill="#EBFBEE" stroke="#2B8A3E"/>
+<rect x="548" y="154" width="148" height="34" fill="#E7F0FF" stroke="#2F6FEB"/>
+<rect x="24" y="188" width="122" height="34" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="146" y="188" width="134" height="34" fill="#F3F0FF" stroke="#7048E8"/>
+<rect x="280" y="188" width="134" height="34" fill="#EBFBEE" stroke="#2B8A3E"/>
+<rect x="414" y="188" width="134" height="34" fill="#EBFBEE" stroke="#2B8A3E"/>
+<rect x="548" y="188" width="148" height="34" fill="#F3F0FF" stroke="#7048E8"/>
+<rect x="24" y="222" width="122" height="34" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="146" y="222" width="134" height="34" fill="#EBFBEE" stroke="#2B8A3E"/>
+<rect x="280" y="222" width="134" height="34" fill="#EBFBEE" stroke="#2B8A3E"/>
+<rect x="414" y="222" width="134" height="34" fill="#EBFBEE" stroke="#2B8A3E"/>
+<rect x="548" y="222" width="148" height="34" fill="#FFF5F5" stroke="#E03131"/>
+<text x="24" y="40" font-size="19" fill="#1F2328" text-anchor="start" font-weight="700">고장마다, 기능마다 답이 달라요</text>
+<text x="33" y="78" font-size="13" fill="#4B5563" text-anchor="start" font-weight="700">기능</text>
+<text x="155" y="78" font-size="13" fill="#4B5563" text-anchor="start" font-weight="700">소식이 밀림</text>
+<text x="289" y="78" font-size="13" fill="#4B5563" text-anchor="start" font-weight="700">캐시 고장</text>
+<text x="423" y="78" font-size="13" fill="#4B5563" text-anchor="start" font-weight="700">자물쇠 고장</text>
+<text x="557" y="78" font-size="13" fill="#4B5563" text-anchor="start" font-weight="700">원본 DB 고장</text>
+<text x="33" y="108" font-size="15" fill="#1F2328" text-anchor="start">지도 보기</text>
+<text x="155" y="108" font-size="15" fill="#5532C4" text-anchor="start" font-weight="700">제한</text>
+<text x="289" y="108" font-size="15" fill="#5532C4" text-anchor="start" font-weight="700">제한</text>
+<text x="423" y="108" font-size="15" fill="#23713A" text-anchor="start" font-weight="700">정상</text>
+<text x="557" y="108" font-size="15" fill="#5532C4" text-anchor="start" font-weight="700">제한</text>
+<text x="33" y="142" font-size="15" fill="#1F2328" text-anchor="start">빌리기</text>
+<text x="155" y="142" font-size="15" fill="#23713A" text-anchor="start" font-weight="700">정상</text>
+<text x="289" y="142" font-size="15" fill="#23713A" text-anchor="start" font-weight="700">정상</text>
+<text x="423" y="142" font-size="15" fill="#C92A2A" text-anchor="start" font-weight="700">거절</text>
+<text x="557" y="142" font-size="15" fill="#C92A2A" text-anchor="start" font-weight="700">거절</text>
+<text x="33" y="176" font-size="15" fill="#1F2328" text-anchor="start">반납</text>
+<text x="155" y="176" font-size="15" fill="#23713A" text-anchor="start" font-weight="700">정상</text>
+<text x="289" y="176" font-size="15" fill="#23713A" text-anchor="start" font-weight="700">정상</text>
+<text x="423" y="176" font-size="15" fill="#23713A" text-anchor="start" font-weight="700">정상</text>
+<text x="557" y="176" font-size="15" fill="#1D4FB8" text-anchor="start" font-weight="700">보류</text>
+<text x="33" y="210" font-size="15" fill="#1F2328" text-anchor="start">포인트 보기</text>
+<text x="155" y="210" font-size="15" fill="#5532C4" text-anchor="start" font-weight="700">제한</text>
+<text x="289" y="210" font-size="15" fill="#23713A" text-anchor="start" font-weight="700">정상</text>
+<text x="423" y="210" font-size="15" fill="#23713A" text-anchor="start" font-weight="700">정상</text>
+<text x="557" y="210" font-size="15" fill="#5532C4" text-anchor="start" font-weight="700">제한</text>
+<text x="33" y="244" font-size="15" fill="#1F2328" text-anchor="start">포인트 쓰기</text>
+<text x="155" y="244" font-size="15" fill="#23713A" text-anchor="start" font-weight="700">정상</text>
+<text x="289" y="244" font-size="15" fill="#23713A" text-anchor="start" font-weight="700">정상</text>
+<text x="423" y="244" font-size="15" fill="#23713A" text-anchor="start" font-weight="700">정상</text>
+<text x="557" y="244" font-size="15" fill="#C92A2A" text-anchor="start" font-weight="700">거절</text>
+</svg>

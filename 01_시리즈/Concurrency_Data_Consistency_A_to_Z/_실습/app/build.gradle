@@ -1,0 +1,16 @@
+plugins {
+    id 'org.jetbrains.kotlin.jvm' version "${kotlinVersion}" apply false
+    id 'org.springframework.boot' version "${springBootVersion}" apply false
+}
+
+subprojects {
+    apply plugin: 'java'
+    group = 'moduta'
+    version = '1.0'
+    java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+    repositories { mavenCentral() }
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.compilerArgs << '-parameters'
+    }
+}

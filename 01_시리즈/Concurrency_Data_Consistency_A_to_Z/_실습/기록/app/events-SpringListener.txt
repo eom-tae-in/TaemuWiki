@@ -1,0 +1,4 @@
+[MySQL 8.4]
+  판정 [APPLIED, REPLAY, CONFLICT, SAME_GRANT], 더 온 것 0번, 잔액 1,200, 격리 토픽 1건
+[PostgreSQL 17]
+  판정 [APPLIED, REPLAY, CONFLICT, SAME_GRANT], 더 온 것 0번, 잔액 1,200, 격리 토픽 1건

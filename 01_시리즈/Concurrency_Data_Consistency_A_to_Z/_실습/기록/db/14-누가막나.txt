@@ -1,0 +1,24 @@
+[MySQL 8.4]
+  A  BEGIN
+  A  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR UPDATE  →  7
+  B  BEGIN
+  B  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  7
+  B  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR UPDATE NOWAIT  →  오류 HY000 (3572): Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+  B  ROLLBACK
+  B  SELECT bike_id FROM bike WHERE tenant_id='A' ORDER BY bike_id LIMIT 1 FOR UPDATE SKIP LOCKED  →  B18
+  B  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR UPDATE  →  기다림: A의 잠금
+  A  UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'  →  1행
+  A  COMMIT
+  B  (기다림이 끝남)  →  8
+[PostgreSQL 17]
+  A  BEGIN
+  A  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR UPDATE  →  7
+  B  BEGIN
+  B  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  7
+  B  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR UPDATE NOWAIT  →  오류 55P03: could not obtain lock on row in relation "bike"
+  B  ROLLBACK
+  B  SELECT bike_id FROM bike WHERE tenant_id='A' ORDER BY bike_id LIMIT 1 FOR UPDATE SKIP LOCKED  →  B18
+  B  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR UPDATE  →  기다림: A의 잠금
+  A  UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'  →  1행
+  A  COMMIT
+  B  (기다림이 끝남)  →  8

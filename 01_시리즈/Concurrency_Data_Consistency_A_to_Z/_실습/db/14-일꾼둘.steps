@@ -1,0 +1,9 @@
+note: 일 목록에서 둘이 한 건씩 가져가요
+setup: fleet.sql
+A: BEGIN
+B: BEGIN
+A: SELECT id FROM fleet WHERE bike_state='AVAILABLE' ORDER BY id LIMIT 2 FOR UPDATE SKIP LOCKED
+B: SELECT id FROM fleet WHERE bike_state='AVAILABLE' ORDER BY id LIMIT 2 FOR UPDATE SKIP LOCKED
+A: UPDATE fleet SET bike_state='CHECKED' WHERE id IN (1,2)
+A: COMMIT
+B: ROLLBACK

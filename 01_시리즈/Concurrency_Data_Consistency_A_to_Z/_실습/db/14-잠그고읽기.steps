@@ -1,0 +1,9 @@
+levels: REPEATABLE READ
+note: 먼저 사진을 찍은 뒤 FOR UPDATE로 다시 읽어요
+setup: schema.sql
+A: BEGIN
+A: SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+B: UPDATE bike SET version_no=8 WHERE tenant_id='A' AND bike_id='B17'
+A: SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+A: SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR UPDATE
+A: ROLLBACK

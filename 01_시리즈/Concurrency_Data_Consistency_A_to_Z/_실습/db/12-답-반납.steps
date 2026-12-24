@@ -1,0 +1,12 @@
+note: U1이 빌린 8번을 반납하고 U2가 10번으로 다시 빌렸어요. 늦게 도착한 U1의 반납은 거절돼야 해요
+setup: schema.sql
+setup: UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'
+setup: INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B17',8)
+A: UPDATE bike SET bike_state='AVAILABLE', version_no=version_no+1 WHERE tenant_id='A' AND bike_id='B17' AND bike_state='HELD' AND version_no=8 AND EXISTS (SELECT 1 FROM approval a WHERE a.tenant_id=bike.tenant_id AND a.bike_id=bike.bike_id AND a.held_version=8 AND a.rider_id='U1')
+B: BEGIN
+B: UPDATE bike SET bike_state='HELD', version_no=version_no+1 WHERE tenant_id='A' AND bike_id='B17' AND bike_state='AVAILABLE' AND version_no=9
+B: INSERT INTO approval VALUES ('A','R2','U2','APPROVE','k2','B17',10)
+B: COMMIT
+A: UPDATE bike SET bike_state='AVAILABLE', version_no=version_no+1 WHERE tenant_id='A' AND bike_id='B17' AND bike_state='HELD' AND version_no=8 AND EXISTS (SELECT 1 FROM approval a WHERE a.tenant_id=bike.tenant_id AND a.bike_id=bike.bike_id AND a.held_version=8 AND a.rider_id='U1')
+end: SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+end: SELECT approval_id, held_version FROM approval ORDER BY approval_id

@@ -1,0 +1,4 @@
+상태만 비교: 늦은 요청 성공
+상태와 번호를 한 객체로: 늦은 요청 거절, 지금 Bike[status=AVAILABLE, version=9]
+내용은 같지만 새로 만든 객체로 비교: 거절
+Integer 127로 비교: true, 128로 비교: false

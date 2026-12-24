@@ -1,0 +1,22 @@
+apply plugin: 'org.jetbrains.kotlin.jvm'
+
+kotlin { jvmToolchain(21) }
+
+dependencies {
+    implementation project(':core')
+    implementation testFixtures(project(':core'))
+    implementation platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion}")
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    runtimeOnly 'com.mysql:mysql-connector-j'
+    runtimeOnly 'org.postgresql:postgresql'
+}
+
+// 먼저 _실습에서: docker compose up -d
+// ./gradlew -q :design:go -Pmain=OneOrTwo
+tasks.register('go', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'moduta.' + (project.findProperty('main') ?: 'OneOrTwo')
+    environment.remove('JAVA_TOOL_OPTIONS'); environment.remove('_JAVA_OPTIONS')
+    systemProperty 'moduta.sql', rootProject.file('../db')
+}

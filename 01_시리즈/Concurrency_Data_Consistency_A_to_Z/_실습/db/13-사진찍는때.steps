@@ -1,0 +1,9 @@
+levels: REPEATABLE READ
+note: 사진은 BEGIN이 아니라 첫 조회에서 찍혀요
+setup: schema.sql
+A: BEGIN
+B: UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'
+A: SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+B: UPDATE bike SET bike_state='AVAILABLE', version_no=9 WHERE tenant_id='A' AND bike_id='B17'
+A: SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+A: COMMIT

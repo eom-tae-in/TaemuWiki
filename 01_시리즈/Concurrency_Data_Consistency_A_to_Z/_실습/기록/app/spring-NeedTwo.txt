@@ -1,0 +1,14 @@
+연결 2개, 동시 요청 2건
+[MySQL 8.4]
+  요청 하나: CannotCreateTransactionException (2.1초)
+  다른 하나: CannotCreateTransactionException (2.1초)
+[PostgreSQL 17]
+  요청 하나: CannotCreateTransactionException (2.0초)
+  다른 하나: CannotCreateTransactionException (2.0초)
+연결 3개, 동시 요청 2건
+[MySQL 8.4]
+  요청 하나: 성공 (0.1초)
+  다른 하나: 성공 (0.1초)
+[PostgreSQL 17]
+  요청 하나: 성공 (0.1초)
+  다른 하나: 성공 (0.1초)

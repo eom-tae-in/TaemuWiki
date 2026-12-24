@@ -1,0 +1,24 @@
+[MySQL 8.4]
+  바깥                   main · 트랜잭션 있음 · 연결 1
+    안쪽 REQUIRED        main · 트랜잭션 있음 · 연결 1
+  바깥                   main · 트랜잭션 있음 · 연결 1
+    안쪽 REQUIRES_NEW    main · 트랜잭션 있음 · 연결 2
+  바깥                   main · 트랜잭션 있음 · 연결 1
+    안쪽 NOT_SUPPORTED   main · 트랜잭션 없음 · 연결 2
+  바깥 없이 MANDATORY    IllegalTransactionStateException
+  바깥                   main · 트랜잭션 있음 · 연결 1
+  바깥 안에서 NESTED     NestedTransactionNotSupportedException
+    안쪽 REQUIRES_NEW    main · 트랜잭션 있음 · 연결 2
+  바깥이 실패한 뒤       자전거 B18 사용 가능·7, REQUIRES_NEW로 남긴 기록 1건
+[PostgreSQL 17]
+  바깥                   main · 트랜잭션 있음 · 연결 1
+    안쪽 REQUIRED        main · 트랜잭션 있음 · 연결 1
+  바깥                   main · 트랜잭션 있음 · 연결 1
+    안쪽 REQUIRES_NEW    main · 트랜잭션 있음 · 연결 2
+  바깥                   main · 트랜잭션 있음 · 연결 1
+    안쪽 NOT_SUPPORTED   main · 트랜잭션 없음 · 연결 2
+  바깥 없이 MANDATORY    IllegalTransactionStateException
+  바깥                   main · 트랜잭션 있음 · 연결 1
+  바깥 안에서 NESTED     NestedTransactionNotSupportedException
+    안쪽 REQUIRES_NEW    main · 트랜잭션 있음 · 연결 2
+  바깥이 실패한 뒤       자전거 B18 사용 가능·7, REQUIRES_NEW로 남긴 기록 1건

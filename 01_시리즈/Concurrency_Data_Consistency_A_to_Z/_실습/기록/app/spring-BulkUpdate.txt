@@ -1,0 +1,10 @@
+[MySQL 8.4]
+  벌크 UPDATE 뒤: 손에 든 엔티티 AVAILABLE·7, DB 사용 불가·7
+  em.clear() 뒤 다시 읽으면: HELD·7
+  보통        벌크 뒤 옛 번호 7로 커밋한 A: 성공                 DB 사용 불가·8
+  versioned 벌크 뒤 옛 번호 7로 커밋한 A: RollbackException  DB 사용 불가·8
+[PostgreSQL 17]
+  벌크 UPDATE 뒤: 손에 든 엔티티 AVAILABLE·7, DB 사용 불가·7
+  em.clear() 뒤 다시 읽으면: HELD·7
+  보통        벌크 뒤 옛 번호 7로 커밋한 A: 성공                 DB 사용 불가·8
+  versioned 벌크 뒤 옛 번호 7로 커밋한 A: RollbackException  DB 사용 불가·8

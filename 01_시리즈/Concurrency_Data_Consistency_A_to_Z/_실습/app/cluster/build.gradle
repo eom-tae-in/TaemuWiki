@@ -1,0 +1,25 @@
+apply plugin: 'org.jetbrains.kotlin.jvm'
+
+kotlin { jvmToolchain(21) }
+
+dependencies {
+    implementation project(':core')
+    implementation testFixtures(project(':core'))
+    implementation platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion}")
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'io.lettuce:lettuce-core'              // 25장의 Redis 클라이언트. Spring Boot 4.1.3이 관리하는 버전이에요
+    runtimeOnly 'com.mysql:mysql-connector-j'
+    runtimeOnly 'org.postgresql:postgresql'
+}
+
+// 먼저 _실습에서: docker compose --profile cluster up -d
+// ./gradlew -q :cluster:go -Pmain=TwoServers      서버를 진짜 프로세스로 두 개 띄워요
+tasks.register('go', JavaExec) {
+    dependsOn ':core:bootJar'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'moduta.' + (project.findProperty('main') ?: 'TwoServers')
+    environment.remove('JAVA_TOOL_OPTIONS'); environment.remove('_JAVA_OPTIONS')
+    systemProperty 'moduta.sql', rootProject.file('../db')
+    systemProperty 'moduta.jar', project(':core').file('build/libs/moduta.jar')
+}

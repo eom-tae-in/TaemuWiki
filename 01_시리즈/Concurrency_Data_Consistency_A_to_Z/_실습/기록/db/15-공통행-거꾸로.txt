@@ -1,0 +1,28 @@
+[MySQL 8.4 · READ COMMITTED]
+  A  BEGIN
+  B  BEGIN
+  B  SELECT COUNT(*) FROM station_service WHERE tenant_id='A' AND is_open=1  →  2
+  A  SELECT gate_version FROM service_area WHERE tenant_id='A'  →  0
+  A  SELECT COUNT(*) FROM station_service WHERE tenant_id='A' AND is_open=1  →  2
+  A  UPDATE service_area SET gate_version=gate_version+1 WHERE tenant_id='A' AND gate_version=0  →  1행
+  A  UPDATE station_service SET is_open=0, revision=revision+1 WHERE tenant_id='A' AND station_id='S1' AND is_open=1 AND revision=0  →  1행
+  A  COMMIT
+  B  SELECT gate_version FROM service_area WHERE tenant_id='A'  →  1
+  B  UPDATE service_area SET gate_version=gate_version+1 WHERE tenant_id='A' AND gate_version=1  →  1행
+  B  UPDATE station_service SET is_open=0, revision=revision+1 WHERE tenant_id='A' AND station_id='S2' AND is_open=1 AND revision=0  →  1행
+  B  COMMIT
+  끝 SELECT COUNT(*) FROM station_service WHERE tenant_id='A' AND is_open=1  →  0
+[PostgreSQL 17 · READ COMMITTED]
+  A  BEGIN ISOLATION LEVEL READ COMMITTED
+  B  BEGIN ISOLATION LEVEL READ COMMITTED
+  B  SELECT COUNT(*) FROM station_service WHERE tenant_id='A' AND is_open=1  →  2
+  A  SELECT gate_version FROM service_area WHERE tenant_id='A'  →  0
+  A  SELECT COUNT(*) FROM station_service WHERE tenant_id='A' AND is_open=1  →  2
+  A  UPDATE service_area SET gate_version=gate_version+1 WHERE tenant_id='A' AND gate_version=0  →  1행
+  A  UPDATE station_service SET is_open=0, revision=revision+1 WHERE tenant_id='A' AND station_id='S1' AND is_open=1 AND revision=0  →  1행
+  A  COMMIT
+  B  SELECT gate_version FROM service_area WHERE tenant_id='A'  →  1
+  B  UPDATE service_area SET gate_version=gate_version+1 WHERE tenant_id='A' AND gate_version=1  →  1행
+  B  UPDATE station_service SET is_open=0, revision=revision+1 WHERE tenant_id='A' AND station_id='S2' AND is_open=1 AND revision=0  →  1행
+  B  COMMIT
+  끝 SELECT COUNT(*) FROM station_service WHERE tenant_id='A' AND is_open=1  →  0

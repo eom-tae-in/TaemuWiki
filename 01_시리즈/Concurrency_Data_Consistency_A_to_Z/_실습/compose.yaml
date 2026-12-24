@@ -1,0 +1,95 @@
+# 실습 전용이에요. 운영 주소를 넣지 마세요. 지우기: docker compose --profile cluster --profile events down -v
+#   4~6부: docker compose up -d mysql postgres
+#   7부:   docker compose --profile cluster up -d     (복제본, Redis 셋, etcd 셋까지)
+#   8~10부: docker compose --profile events up -d     (Kafka와 Redis)
+name: concurrency-lab
+services:
+  mysql:
+    image: mysql:8.4
+    command: --character-set-server=utf8mb4 --default-time-zone=+00:00
+    environment:
+      MYSQL_ROOT_PASSWORD: root        # 실습용 비밀번호
+      MYSQL_DATABASE: moduta
+    ports: ["33307:3306"]
+    tmpfs: /var/lib/mysql              # 실습이 끝나면 남기지 않아요
+  postgres:
+    image: postgres:17
+    command: postgres -c max_prepared_transactions=4    # 32장의 2단계 커밋. 기본은 0(꺼짐)이에요
+    environment:
+      POSTGRES_USER: moduta
+      POSTGRES_PASSWORD: moduta        # 실습용 비밀번호
+      POSTGRES_DB: moduta
+    ports: ["35433:5432"]
+    tmpfs: /var/lib/postgresql/data
+    volumes: ["./cluster/allow-replica.sh:/docker-entrypoint-initdb.d/allow-replica.sh:ro"]
+
+  # 24장: 2초 늦게 따라오는 읽기 전용 복제본
+  replica:
+    profiles: [cluster]
+    image: postgres:17
+    user: postgres
+    environment: {PGPASSWORD: moduta}
+    entrypoint: ["bash", "-c"]
+    command:
+      - |
+        # 껐다 켜면 앞의 자료가 남아 있어요. 원본도 새로 시작했으니 지우고 다시 받아요
+        until rm -rf /tmp/data; pg_basebackup -h postgres -U moduta -D /tmp/data -R -X stream -c fast; do sleep 1; done
+        chmod 700 /tmp/data
+        # 복제본의 이 값이 원본보다 작으면 켜지지 않아요
+        exec postgres -D /tmp/data -c recovery_min_apply_delay=2s -c max_prepared_transactions=4
+    ports: ["35434:5432"]
+  # 24장: 셋이 과반으로 정하는 저장소
+  etcd1: &etcd
+    profiles: [cluster]
+    image: gcr.io/etcd-development/etcd:v3.6.5
+    hostname: etcd1
+    environment: &etcd-env
+      ETCD_NAME: etcd1
+      ETCD_INITIAL_ADVERTISE_PEER_URLS: http://etcd1:2380
+      ETCD_LISTEN_PEER_URLS: http://0.0.0.0:2380
+      ETCD_LISTEN_CLIENT_URLS: http://0.0.0.0:2379
+      ETCD_ADVERTISE_CLIENT_URLS: http://0.0.0.0:2379
+      ETCD_INITIAL_CLUSTER: etcd1=http://etcd1:2380,etcd2=http://etcd2:2380,etcd3=http://etcd3:2380
+      ETCD_LOG_LEVEL: error
+  etcd2:
+    <<: *etcd
+    hostname: etcd2
+    environment: {<<: *etcd-env, ETCD_NAME: etcd2, ETCD_INITIAL_ADVERTISE_PEER_URLS: "http://etcd2:2380"}
+  etcd3:
+    <<: *etcd
+    hostname: etcd3
+    environment: {<<: *etcd-env, ETCD_NAME: etcd3, ETCD_INITIAL_ADVERTISE_PEER_URLS: "http://etcd3:2380"}
+  # 25장: 락을 두는 Redis, 그리고 장애 조치를 시험할 원본과 복제본
+  redis:
+    profiles: [cluster, events]
+    image: redis:8
+    command: redis-server --save "" --appendonly no
+    ports: ["36379:6379"]
+  redis-main:
+    profiles: [cluster]
+    image: redis:8
+    command: redis-server --save "" --appendonly no
+  redis-copy:
+    profiles: [cluster]
+    image: redis:8
+    command: redis-server --save "" --appendonly no --replicaof redis-main 6379
+  # 28~30장: 메시지를 나르는 Kafka 한 대
+  kafka:
+    profiles: [events]
+    image: apache/kafka:4.1.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENERS: HOST://:39092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: HOST://localhost:39092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: HOST:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: HOST
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_HEAP_OPTS: -Xmx512m
+    ports: ["39092:39092"]

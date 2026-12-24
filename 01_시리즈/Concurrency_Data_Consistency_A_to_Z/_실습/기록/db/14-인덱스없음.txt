@@ -1,0 +1,31 @@
+[MySQL 8.4 · READ COMMITTED]
+  A  EXPLAIN FORMAT=TREE SELECT * FROM fleet WHERE station_id=3 FOR UPDATE  →  -> Filter: (fleet.station_id = 3)  (cost=101 rows=100) / -> Table scan on fleet  (cost=101 rows=1000)
+  A  BEGIN
+  A  UPDATE fleet SET bike_state='REPAIR' WHERE station_id=3  →  100행
+  A  SELECT index_name, lock_mode, COUNT(*) FROM performance_schema.data_locks WHERE thread_id=PS_CURRENT_THREAD_ID() AND lock_type='RECORD' GROUP BY index_name, lock_mode ORDER BY index_name, lock_mode  →  PRIMARY X,REC_NOT_GAP 100
+  A  SELECT COUNT(*) FROM performance_schema.data_locks WHERE thread_id=PS_CURRENT_THREAD_ID() AND lock_data='supremum pseudo-record'  →  0
+  B  UPDATE fleet SET bike_state='REPAIR' WHERE id=4  →  1행
+  A  ROLLBACK
+[MySQL 8.4 · REPEATABLE READ]
+  A  EXPLAIN FORMAT=TREE SELECT * FROM fleet WHERE station_id=3 FOR UPDATE  →  -> Filter: (fleet.station_id = 3)  (cost=101 rows=100) / -> Table scan on fleet  (cost=101 rows=1000)
+  A  BEGIN
+  A  UPDATE fleet SET bike_state='REPAIR' WHERE station_id=3  →  100행
+  A  SELECT index_name, lock_mode, COUNT(*) FROM performance_schema.data_locks WHERE thread_id=PS_CURRENT_THREAD_ID() AND lock_type='RECORD' GROUP BY index_name, lock_mode ORDER BY index_name, lock_mode  →  PRIMARY X 1003
+  A  SELECT COUNT(*) FROM performance_schema.data_locks WHERE thread_id=PS_CURRENT_THREAD_ID() AND lock_data='supremum pseudo-record'  →  3
+  B  UPDATE fleet SET bike_state='REPAIR' WHERE id=4  →  기다림: A의 잠금
+  A  ROLLBACK
+  B  (기다림이 끝남)  →  1행
+[PostgreSQL 17 · READ COMMITTED]
+  A  EXPLAIN (COSTS OFF) UPDATE fleet SET bike_state='REPAIR' WHERE station_id=3  →  Update on fleet /   ->  Seq Scan on fleet /         Filter: (station_id = 3)
+  A  BEGIN ISOLATION LEVEL READ COMMITTED
+  A  UPDATE fleet SET bike_state='REPAIR' WHERE station_id=3  →  100행
+  B  SELECT COUNT(*) FROM pgrowlocks('fleet')  →  100
+  B  UPDATE fleet SET bike_state='REPAIR' WHERE id=4  →  1행
+  A  ROLLBACK
+[PostgreSQL 17 · REPEATABLE READ]
+  A  EXPLAIN (COSTS OFF) UPDATE fleet SET bike_state='REPAIR' WHERE station_id=3  →  Update on fleet /   ->  Seq Scan on fleet /         Filter: (station_id = 3)
+  A  BEGIN ISOLATION LEVEL REPEATABLE READ
+  A  UPDATE fleet SET bike_state='REPAIR' WHERE station_id=3  →  100행
+  B  SELECT COUNT(*) FROM pgrowlocks('fleet')  →  100
+  B  UPDATE fleet SET bike_state='REPAIR' WHERE id=4  →  1행
+  A  ROLLBACK

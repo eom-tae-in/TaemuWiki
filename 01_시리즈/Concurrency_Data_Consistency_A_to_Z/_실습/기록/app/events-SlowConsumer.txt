@@ -1,0 +1,8 @@
+[MySQL 8.4]
+  A가 오래 걸리는 사이 B도 같은 이벤트를 받음: APPLIED, 위치 적기 성공
+  늦게 끝낸 A: REPLAY, 위치 적기 실패(CommitFailedException)
+  잔액 1,200
+[PostgreSQL 17]
+  A가 오래 걸리는 사이 B도 같은 이벤트를 받음: APPLIED, 위치 적기 성공
+  늦게 끝낸 A: REPLAY, 위치 적기 실패(CommitFailedException)
+  잔액 1,200

@@ -1,0 +1,28 @@
+[MySQL 8.4]
+  A  BEGIN
+  B  BEGIN
+  A  SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  AVAILABLE 7
+  B  SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  AVAILABLE 7
+  A  UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'  →  1행
+  B  UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'  →  기다림: A의 잠금
+  A  INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B17',8)  →  1행
+  A  COMMIT
+  B  (기다림이 끝남)  →  1행
+  B  INSERT INTO approval VALUES ('A','R2','U2','APPROVE','k2','B17',8)  →  1행
+  B  COMMIT
+  끝 SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  HELD 8
+  끝 SELECT approval_id, rider_id, held_version FROM approval ORDER BY approval_id  →  R1 U1 8 / R2 U2 8
+[PostgreSQL 17]
+  A  BEGIN
+  B  BEGIN
+  A  SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  AVAILABLE 7
+  B  SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  AVAILABLE 7
+  A  UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'  →  1행
+  B  UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'  →  기다림: A의 잠금
+  A  INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B17',8)  →  1행
+  A  COMMIT
+  B  (기다림이 끝남)  →  1행
+  B  INSERT INTO approval VALUES ('A','R2','U2','APPROVE','k2','B17',8)  →  1행
+  B  COMMIT
+  끝 SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  HELD 8
+  끝 SELECT approval_id, rider_id, held_version FROM approval ORDER BY approval_id  →  R1 U1 8 / R2 U2 8

@@ -1,0 +1,9 @@
+note: 표가 스스로 거절하는 값들
+setup: schema.sql
+A: INSERT INTO bike VALUES ('A','B17','AVAILABLE',0)
+A: UPDATE bike SET bike_state='BROKEN' WHERE tenant_id='A' AND bike_id='B17'
+A: INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B99',1)
+A: INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B17',8)
+A: INSERT INTO approval VALUES ('A','R2','U1','APPROVE','k1','B18',8)
+end: SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+end: SELECT approval_id, bike_id, held_version FROM approval

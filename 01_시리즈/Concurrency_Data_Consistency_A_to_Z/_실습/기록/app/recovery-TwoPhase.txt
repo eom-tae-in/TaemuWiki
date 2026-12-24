@@ -1,0 +1,4 @@
+둘 다 준비한 뒤 결정하는 쪽이 꺼짐: MySQL AVAILABLE·7, PostgreSQL AVAILABLE·7
+  다른 손님이 B17을 바꾸려 하면: MySQL 1초 기다리다 포기, PostgreSQL 1초 기다리다 포기
+  결정을 기다리는 트랜잭션: MySQL 1개, PostgreSQL 1개
+돌아와서 기록대로 커밋하면: MySQL HELD·8, PostgreSQL HELD·8

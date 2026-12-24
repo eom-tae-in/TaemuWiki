@@ -1,0 +1,13 @@
+note: 읽은 번호가 그대로일 때만 바꿔요. 진 쪽은 0행을 받아요
+setup: schema.sql
+A: BEGIN
+B: BEGIN
+A: SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+B: SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+A: UPDATE bike SET bike_state='HELD', version_no=version_no+1 WHERE tenant_id='A' AND bike_id='B17' AND bike_state='AVAILABLE' AND version_no=7
+B: UPDATE bike SET bike_state='HELD', version_no=version_no+1 WHERE tenant_id='A' AND bike_id='B17' AND bike_state='AVAILABLE' AND version_no=7
+A: INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B17',8)
+A: COMMIT
+B: ROLLBACK
+end: SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+end: SELECT approval_id, rider_id, held_version FROM approval

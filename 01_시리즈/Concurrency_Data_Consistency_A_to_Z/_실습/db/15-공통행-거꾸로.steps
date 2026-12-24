@@ -1,0 +1,16 @@
+levels: READ COMMITTED
+note: 수를 먼저 세고 번호를 나중에 읽으면, 옛 수와 새 번호가 짝이 돼요
+setup: stations.sql
+A: BEGIN
+B: BEGIN
+B: SELECT COUNT(*) FROM station_service WHERE tenant_id='A' AND is_open=1
+A: SELECT gate_version FROM service_area WHERE tenant_id='A'
+A: SELECT COUNT(*) FROM station_service WHERE tenant_id='A' AND is_open=1
+A: UPDATE service_area SET gate_version=gate_version+1 WHERE tenant_id='A' AND gate_version=0
+A: UPDATE station_service SET is_open=0, revision=revision+1 WHERE tenant_id='A' AND station_id='S1' AND is_open=1 AND revision=0
+A: COMMIT
+B: SELECT gate_version FROM service_area WHERE tenant_id='A'
+B: UPDATE service_area SET gate_version=gate_version+1 WHERE tenant_id='A' AND gate_version=1
+B: UPDATE station_service SET is_open=0, revision=revision+1 WHERE tenant_id='A' AND station_id='S2' AND is_open=1 AND revision=0
+B: COMMIT
+end: SELECT COUNT(*) FROM station_service WHERE tenant_id='A' AND is_open=1
