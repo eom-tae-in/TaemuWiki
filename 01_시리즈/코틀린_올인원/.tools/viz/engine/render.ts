@@ -1,5 +1,6 @@
 // 순수 렌더러: 상태 → HTML 문자열. 같은 함수를 브라우저(웹 컴포넌트)와 Node(정적 대체본 생성)에서 쓴다.
 import type { CodeBlock, BarsView, GraphView, Highlight, LanesView, MemoryView, TypesView, View } from './types.ts';
+import { displayFileName } from './file-name.ts';
 
 export const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -14,6 +15,7 @@ const KIND_LABEL: Record<Highlight['kind'], string> = {
 /** 코드 패널. 강조 줄은 색과 함께 기호(▶ ⏸ ✕ ⋯)로도 표시해 색에만 의존하지 않는다. */
 export function renderCode(blocks: CodeBlock[], highlights: Highlight[]): string {
   const mark: Record<Highlight['kind'], string> = { active: '▶', waiting: '⋯', error: '✕', suspended: '⏸' };
+  const files = blocks.map((b) => b.file);
   return blocks
     .map((b) => {
       const rows = b.lines
@@ -25,8 +27,7 @@ export function renderCode(blocks: CodeBlock[], highlights: Highlight[]): string
           return `<div${cls}${label}><span class="ln" aria-hidden="true">${h ? mark[h.kind] : ''}${line}</span><code>${esc(text) || ' '}</code></div>`;
         })
         .join('');
-      const name = b.file.split('/').at(-1);
-      return `<figure class="code-block"><figcaption>${esc(name ?? '')}</figcaption><pre>${rows}</pre></figure>`;
+      return `<figure class="code-block"><figcaption>${esc(displayFileName(b.file, files))}</figcaption><pre>${rows}</pre></figure>`;
     })
     .join('');
 }

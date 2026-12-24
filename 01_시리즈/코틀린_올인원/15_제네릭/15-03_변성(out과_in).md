@@ -107,14 +107,14 @@ class Dog(name: String) : Animal(name)
 > > 1. 이번에는 MutableList예요. 꺼내기도 하고 넣기도 해요. (VarianceRules.kt 9행)
 > > 2. MutableList<Animal> 자리에 넣으려 하면 컴파일되지 않아요. 실제 오류: INITIALIZER_TYPE_MISMATCH — Initializer type mismatch: expected 'MutableList<Animal>', actual 'MutableList<Cat>'. (VarianceRules.kt 10행)
 > >     - 🔮 Cat은 Animal이에요. MutableList<Cat>을 MutableList<Animal>에 넣을 수 있을까요? → **없어요. 넣는 일이 문제가 돼요**. MutableList<Animal>로 보이면 누군가 Dog를 넣을 수 있어요. 진짜 목록은 고양이 목록인데요.
-> > 3. 허락했다면 생길 일이에요. addDog는 동물 목록에 강아지를 넣어요. 이 함수만 보면 잘못이 없어요. (VarianceRules.kt 25행)
-> > 4. 강제로 바꿔 실행하면, 고양이 목록에서 꺼낸 강아지에게 purr()를 부르다가 멈춰요. 컴파일러가 앞에서 막은 까닭이에요. (VarianceRules.kt 32행)
+> > 3. 허락했다면 생길 일이에요. addDog는 동물 목록에 강아지를 넣어요. 이 함수만 보면 잘못이 없어요. (Variance.kt 25행)
+> > 4. 강제로 바꿔 실행하면, 고양이 목록에서 꺼낸 강아지에게 purr()를 부르다가 멈춰요. 컴파일러가 앞에서 막은 까닭이에요. (Variance.kt 32행)
 > >
 > > **③ 받기만 하는 Clinic**
 > > 1. Clinic<in T>는 T를 받기만 해요. AnimalClinic은 어떤 동물이든 진료해요. (Variance.kt 51·55행)
 > > 2. visit은 고양이를 볼 병원, Clinic<Cat>을 달라고 해요. 동물 병원을 넘겨도 돼요. 고양이도 동물이니까요. (Variance.kt 61·59행)
 > >     - 🔮 고양이를 볼 병원이 필요해요. 어떤 동물이든 보는 병원을 넘겨도 될까요? → **돼요. 고양이도 볼 수 있어요**. 받는 쪽은 더 넓게 받아도 괜찮아요. 그래서 in은 방향이 뒤집혀요.
-> > 3. 거꾸로, 고양이 병원을 동물 병원 자리에 넣을 수는 없어요. 강아지가 올 수 있으니까요. 실제 오류: RETURN_TYPE_MISMATCH — Return type mismatch: expected 'Clinic<Animal>', actual 'Clinic<Cat>'. (Variance.kt 22행)
+> > 3. 거꾸로, 고양이 병원을 동물 병원 자리에 넣을 수는 없어요. 강아지가 올 수 있으니까요. 실제 오류: RETURN_TYPE_MISMATCH — Return type mismatch: expected 'Clinic<Animal>', actual 'Clinic<Cat>'. (VarianceRules.kt 22행)
 > >
 > > 상자와 화살표는 이해하기 쉽게 그린 개념 모델이고, 오류의 이름과 메시지는 컴파일러가 실제로 낸 것이에요. 화살표는 "아래의 것을 위의 자리에 넣을 수 있다"는 뜻이에요.
 

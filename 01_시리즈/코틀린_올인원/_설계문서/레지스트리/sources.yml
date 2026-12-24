@@ -454,6 +454,23 @@ sources:
   gradle-docs:dependency-best-practices: { url: "https://docs.gradle.org/current/userguide/best_practices_dependencies.html", kind: docs, checked: 2026-12-24 }
   kotlin-docs:gradle-compiler-options: { url: "https://kotlinlang.org/docs/gradle-compiler-options.html", kind: docs, checked: 2026-12-24 }
   kotlin-docs:gradle-compilation-and-caches: { url: "https://kotlinlang.org/docs/gradle-compilation-and-caches.html", kind: docs, checked: 2026-12-24 }
+  gradle-docs:build-lifecycle: { url: "https://docs.gradle.org/current/userguide/build_lifecycle.html", kind: docs, checked: 2026-12-24, note: "확인 당시 문서 버전 9.9.4" }
+  gradle-docs:configuration-cache: { url: "https://docs.gradle.org/current/userguide/configuration_cache.html", kind: docs, checked: 2026-12-24, note: "Gradle 10부터 기본으로 켜질 예정" }
+  gradle-docs:build-cache: { url: "https://docs.gradle.org/current/userguide/build_cache.html", kind: docs, checked: 2026-12-24, note: "기본은 꺼짐" }
+  gradle-docs:daemon: { url: "https://docs.gradle.org/current/userguide/gradle_daemon.html", kind: docs, checked: 2026-12-24, note: "3시간 쉬면 꺼짐" }
+  gradle-docs:performance: { url: "https://docs.gradle.org/current/userguide/performance.html", kind: docs, checked: 2026-12-24 }
+  gradle-docs:structuring-best-practices: { url: "https://docs.gradle.org/current/userguide/best_practices_structuring_builds.html", kind: docs, checked: 2026-12-24, note: "buildSrc보다 build-logic" }
+  gradle-docs:sharing-build-logic: { url: "https://docs.gradle.org/current/userguide/sharing_build_logic_between_subprojects.html", kind: docs, checked: 2026-12-24, note: "subprojects 피하기" }
+  gradle-docs:precompiled-plugins: { url: "https://docs.gradle.org/current/userguide/implementing_gradle_plugins_precompiled.html", kind: docs, checked: 2026-12-24 }
+  gradle-docs:dependency-locking: { url: "https://docs.gradle.org/current/userguide/dependency_locking.html", kind: docs, checked: 2026-12-24 }
+  gradle-docs:securing-dependencies: { url: "https://docs.gradle.org/current/userguide/securing_dependencies.html", kind: docs, checked: 2026-12-24, note: "검증 메타데이터" }
+  gradle-docs:wrapper: { url: "https://docs.gradle.org/current/userguide/gradle_wrapper.html", kind: docs, checked: 2026-12-24, note: "체크섬, 두 번 실행" }
+  gradle-docs:working-with-files: { url: "https://docs.gradle.org/current/userguide/working_with_files.html", kind: docs, checked: 2026-12-24, note: "Gradle 9부터 재현 가능한 아카이브가 기본" }
+  kotlin-docs:maven-configure: { url: "https://kotlinlang.org/docs/maven-configure-project.html", kind: docs, checked: 2026-12-24, note: "extensions" }
+  kotlin-docs:build-tools-api: { url: "https://kotlinlang.org/docs/build-tools-api.html", kind: docs, checked: 2026-12-24, note: "JVM Beta, JS·Wasm Alpha" }
+  kotlin-docs:gradle-best-practices: { url: "https://kotlinlang.org/docs/gradle-best-practices.html", kind: docs, checked: 2026-12-24 }
+  kotlin-toolchain:docs: { url: "https://kotlin-toolchain.org/", kind: docs, checked: 2026-12-24, note: "0.15.0, 알파" }
+  repo:kotlin-toolchain: { url: "https://github.com/JetBrains/kotlin-toolchain", kind: repo, checked: 2026-12-24, note: "옛 Amper" }
 
 
   # --- 이 저장소의 검증 산출물 (근거로 인용 가능) ---

@@ -168,16 +168,16 @@ dependencies {
 > > [!note]- 단계별 설명 (시나리오 2개 · 6단계)
 > > **① implementation으로 감추기**
 > > 1. app은 planner를, planner는 calendar를 써요. planner가 implementation으로 이어서 app은 calendar의 이름을 몰라요. (build.gradle.kts 8행)
-> > 2. nextHoliday의 본문에서 기록하는 글자만 고쳤어요. 밖에서 보이는 모양이 그대로라 calendar만 다시 컴파일돼요. (build.gradle.kts 12·11행)
+> > 2. nextHoliday의 본문에서 기록하는 글자만 고쳤어요. 밖에서 보이는 모양이 그대로라 calendar만 다시 컴파일돼요. (Holidays.kt 12·11행)
 > >     - 🔮 calendar의 함수 안쪽만 고치고 앱을 다시 실행하면 어느 모듈이 컴파일될까요? → **calendar만**. planner가 보는 것은 calendar의 공개된 모양이에요. 그것이 그대로라 다시 컴파일할 까닭이 없어요.
-> > 3. 이번에는 calendar에 공개 함수를 하나 더했어요. planner는 그 모양을 보니 다시 컴파일되고, app은 calendar를 모르니 그대로예요. (build.gradle.kts 11·8행)
+> > 3. 이번에는 calendar에 공개 함수를 하나 더했어요. planner는 그 모양을 보니 다시 컴파일되고, app은 calendar를 모르니 그대로예요. (Holidays.kt 11행, build.gradle.kts 8행)
 > >     - 🔮 calendar에 공개 함수를 더하면 app은 다시 컴파일될까요? → **아니요, app은 calendar를 못 봐요**. planner의 공개된 모양은 그대로예요. implementation이 변화를 막아 줘요.
 > >
 > > **② api로 내놓기**
 > > 1. 주석에 적힌 대로 implementation을 api로 바꿨어요. 이제 app도 calendar를 봐요. 보이는 것이 늘어서 app이 다시 컴파일돼요. (build.gradle.kts 8행)
-> > 2. calendar의 본문만 고쳤어요. api로 이어도 공개된 모양이 그대로면 calendar만 컴파일돼요. (build.gradle.kts 12행)
+> > 2. calendar의 본문만 고쳤어요. api로 이어도 공개된 모양이 그대로면 calendar만 컴파일돼요. (Holidays.kt 12행)
 > >     - 🔮 api로 이은 상태에서 calendar의 본문만 고치면 어느 모듈이 컴파일될까요? → **calendar만**. api가 넓히는 것은 보이는 범위예요. 보이는 모양이 그대로면 아무도 다시 컴파일하지 않아요.
-> > 3. calendar에 공개 함수를 더했어요. 이번에는 app까지 셋 다 다시 컴파일돼요. 위로 모듈이 더 있다면 거기까지 이어져요. (build.gradle.kts 11행)
+> > 3. calendar에 공개 함수를 더했어요. 이번에는 app까지 셋 다 다시 컴파일돼요. 위로 모듈이 더 있다면 거기까지 이어져요. (Holidays.kt 11행)
 > >
 > > 모듈 셋짜리 연습 프로젝트(gradle-lab)를 고치며 :app:run을 실행하고, compileKotlin이 실행됐는지 UP-TO-DATE인지 본 결과예요. Gradle 9.7.0과 Kotlin 2.5.0에서 확인했어요.
 

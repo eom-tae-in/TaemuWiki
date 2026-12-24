@@ -115,8 +115,8 @@ fun makeTeaExpanded(log: MutableList<String>): Int {
 > > 5. logged의 결과가 cups에 담기고, makeTea는 3을 돌려줘요. 처음부터 끝까지 프레임은 하나였어요. (InlineFunctions.kt 17·27·28행)
 > >
 > > **② 람다 안의 return**
-> > 1. 같은 logged에 return이 든 람다를 넘겼어요. 첫 줄 "일 시작"이 기록돼요. (InlineFunctions.kt 61·6행)
-> > 2. 람다의 return은 펼쳐진 뒤에 leaveLogged의 return이 돼요. 그래서 leaveLogged가 끝나요. (InlineFunctions.kt 62·7행)
+> > 1. 같은 logged에 return이 든 람다를 넘겼어요. 첫 줄 "일 시작"이 기록돼요. (NonLocalReturn.kt 61행, InlineFunctions.kt 6행)
+> > 2. 람다의 return은 펼쳐진 뒤에 leaveLogged의 return이 돼요. 그래서 leaveLogged가 끝나요. (NonLocalReturn.kt 62행, InlineFunctions.kt 7행)
 > >     - 🔮 이 return은 무엇을 끝낼까요? → **leaveLogged 전체를 끝내요**. 람다의 몸이 leaveLogged 안에 펼쳐져 있으니, 그 자리의 return은 leaveLogged의 return이에요.
 > > 3. "일 끝"은 기록되지 않았어요. logged의 나머지 줄까지 건너뛴 거예요. (InlineFunctions.kt 8행)
 > >

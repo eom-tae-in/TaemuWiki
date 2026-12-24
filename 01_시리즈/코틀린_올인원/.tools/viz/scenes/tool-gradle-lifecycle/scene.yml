@@ -1,0 +1,21 @@
+id: tool-gradle-lifecycle
+code: V31
+title: Gradle 생명주기와 태스크 그래프
+kind: T
+learning_goal: >
+  Gradle 명령 하나가 초기화, 구성, 실행을 차례로 지나가며, 빌드 파일의 어떤 줄이 어느 단계에서 실행되고 어떤 태스크가 실행 목록에
+  드는지 예측할 수 있어요.
+misconceptions:
+  - "빌드 파일에 적은 태스크는 모두 실행된다"
+  - "태스크 블록 안의 코드는 그 태스크가 실행될 때 실행된다"
+  - "app의 태스크만 시키면 다른 모듈의 빌드 파일은 읽지 않는다"
+docs: ["46-01"]
+data: trace
+model: observed
+model_note: >
+  빌드 파일마다 println을 넣은 연습 프로젝트(lifecycle-lab)에서 :app:pack을 실행한 출력이에요. 글자와 순서는 Gradle 9.7.0의 출력
+  그대로예요.
+layers: [platform]
+sources: [gradle-docs:build-lifecycle, gradle-docs:configuration-cache]
+verified_with: { kotlin: "2.5.0", jdk: "21" }
+priority: P2

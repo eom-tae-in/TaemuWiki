@@ -114,10 +114,10 @@ export function parseMeta(meta) {
   return attrs;
 }
 
-const REGION_START = /^(?:\/\/|#) region (.+)$/;
-const REGION_END = /^(?:\/\/|#) endregion$/;
+const REGION_START = /^(?:\/\/|#|<!--) region (.+?)(?: -->)?$/;
+const REGION_END = /^(?:\/\/|#|<!--) endregion(?: -->)?$/;
 
-/** 원본 파일에서 영역(// region NAME … // endregion, toml·yaml은 # region)을 꺼낸다. 영역이 없으면 파일 전체. 경로는 시리즈 폴더 기준 */
+/** 원본 파일에서 영역(// region NAME … // endregion, toml·yaml은 # region, xml은 <!-- region NAME -->)을 꺼낸다. 영역이 없으면 파일 전체. 경로는 시리즈 폴더 기준 */
 export function extractSnippet(spec) {
   const [file, region] = spec.split('#');
   const p = abs(file);
