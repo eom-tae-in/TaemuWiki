@@ -683,3 +683,19 @@ sources:
   java-docs:diagnostic-tools: { url: "https://docs.oracle.com/en/java/javase/21/troubleshoot/diagnostic-tools.html", kind: docs, checked: 2026-12-24, note: "jcmd와 JFR.dump" }
   java-docs:virtual-threads: { url: "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html", kind: docs, checked: 2026-12-24, note: "풀을 만들지 말고 세마포어로 수를 막기, jdk.VirtualThreadPinned" }
   java-docs:httpserver: { url: "https://docs.oracle.com/en/java/javase/21/docs/api/jdk.httpserver/com/sun/net/httpserver/HttpServer.html", kind: api, checked: 2026-12-24, note: "stop의 기다리는 초" }
+  spring-boot-docs:kotlin: { url: "https://docs.spring.io/spring-boot/reference/features/kotlin.html", kind: docs, checked: 2026-12-24, note: "Boot 4.2. 코틀린 2.2 이상, kotlin.version, 설정 프로퍼티" }
+  spring-boot-docs:gradle-kotlin: { url: "https://docs.spring.io/spring-boot/gradle-plugin/reacting.html", kind: docs, checked: 2026-12-24, note: "KGP와 버전 맞추기, -java-parameters" }
+  spring-boot-docs:testing: { url: "https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html", kind: docs, checked: 2026-12-24, note: "슬라이스 테스트" }
+  spring-boot-docs:virtual-threads: { url: "https://docs.spring.io/spring-boot/reference/features/task-execution-and-scheduling.html", kind: docs, checked: 2026-12-24, note: "spring.threads.virtual.enabled" }
+  spring-docs:kotlin-projects: { url: "https://docs.spring.io/spring-framework/reference/languages/kotlin/spring-projects-in.html", kind: docs, checked: 2026-12-24, note: "final, 생성자 주입, internal 이름, @Value" }
+  spring-docs:kotlin-annotations: { url: "https://docs.spring.io/spring-framework/reference/languages/kotlin/annotations.html", kind: docs, checked: 2026-12-24, note: "물음표로 필수 여부 정하기" }
+  spring-docs:kotlin-null-safety: { url: "https://docs.spring.io/spring-framework/reference/languages/kotlin/null-safety.html", kind: docs, checked: 2026-12-24 }
+  spring-docs:kotlin-web: { url: "https://docs.spring.io/spring-framework/reference/languages/kotlin/web.html", kind: docs, checked: 2026-12-24, note: "router, coRouter, MockMvc DSL" }
+  spring-docs:null-safety: { url: "https://docs.spring.io/spring-framework/reference/core/null-safety.html", kind: docs, checked: 2026-12-24, note: "JSpecify" }
+  spring-docs:rolling-back: { url: "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html", kind: docs, checked: 2026-12-24, note: "RuntimeException과 Error만 되돌림" }
+  spring-docs:bean-registration: { url: "https://docs.spring.io/spring-framework/reference/core/beans/java/programmatic-bean-registration.html", kind: docs, checked: 2026-12-24, note: "BeanRegistrarDsl(7.0부터)" }
+  spring-docs:context-caching: { url: "https://docs.spring.io/spring-framework/reference/testing/testcontext-framework/ctx-management/caching.html", kind: docs, checked: 2026-12-24 }
+  spring-data-docs:null-handling: { url: "https://docs.spring.io/spring-data/jpa/reference/repositories/null-handling.html", kind: docs, checked: 2026-12-24 }
+  spring-security-docs:kotlin: { url: "https://docs.spring.io/spring-security/reference/servlet/configuration/kotlin.html", kind: docs, checked: 2026-12-24 }
+  openjdk:jep-500: { url: "https://openjdk.org/jeps/500", kind: docs, checked: 2026-12-24, note: "final 필드를 리플렉션으로 바꾸면 경고(JDK 26)" }
+  repo:springmockk: { url: "https://github.com/Ninja-Squad/springmockk", kind: repo, checked: 2026-12-24, note: "서드파티. 5.0.1" }

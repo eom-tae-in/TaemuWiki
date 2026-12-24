@@ -1,0 +1,12 @@
+# region config
+cafe:
+  name: "${CAFE_NAME:동네 카페}"
+  max-cups: 10
+spring:
+  jpa:
+    open-in-view: false
+# endregion
+  http:
+    serviceclient:
+      beans:
+        base-url: "${BEAN_SERVER:http://localhost:9000}"

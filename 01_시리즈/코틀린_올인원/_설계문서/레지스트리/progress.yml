@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 112
+  planned: 106
   draft: 1
-  review: 363
+  review: 369
   verified: 0
   outdated: 0
 byPhase:
@@ -52,9 +52,9 @@ byPhase:
     outdated: 0
   '6':
     total: 42
-    planned: 28
+    planned: 22
     draft: 0
-    review: 14
+    review: 20
     verified: 0
     outdated: 0
   '7':
@@ -1866,6 +1866,36 @@ written:
     checked_on: '2026-12-24'
   - id: 58-09
     file: 58-09_Ktor_요청_파이프라인_내부(심화)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 58-10
+    file: 58-10_스프링_프로젝트_설정과_플러그인
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 58-11
+    file: 58-11_스프링의_null_안전성
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 58-12
+    file: 58-12_스프링의_코루틴_지원
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 58-13
+    file: 58-13_스프링의_코틀린_DSL
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 58-14
+    file: 58-14_JPA_엔티티_설계_함정
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 58-15
+    file: 58-15_스프링_테스트_구성
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'

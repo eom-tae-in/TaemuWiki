@@ -15,3 +15,4 @@ rootProject.name = "server-lab"
 
 include("model")   // 58-01, 58-02 요청을 맡는 방법과 가상 스레드
 include("ktor")    // 58-03~58-09 서버와 클라이언트, 테스트, 요청 파이프라인
+include("spring")  // 58-10~58-15 스프링 부트, JPA, 코루틴, DSL, 테스트

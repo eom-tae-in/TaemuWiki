@@ -56,5 +56,6 @@ tasks.register("verifyAll") {
         gradle.includedBuild("ops-lab").task(":upgrade:check"),
         gradle.includedBuild("server-lab").task(":model:check"),
         gradle.includedBuild("server-lab").task(":ktor:check"),
+        gradle.includedBuild("server-lab").task(":spring:check"),
     )
 }
