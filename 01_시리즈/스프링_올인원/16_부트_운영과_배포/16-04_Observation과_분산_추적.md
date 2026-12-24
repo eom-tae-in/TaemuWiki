@@ -172,7 +172,7 @@ Boot는 추적이 켜져 있으면 로그에 상관관계 ID를 자동으로 넣
 | **Jaeger** | CNCF, OTLP 직접 수신 |
 | **Zipkin** | 가장 오래된 오픈소스, Brave 생태계 |
 
-- **관측 규약(conventions)**: 이름·태그가 Micrometer 방식(`http.server.requests`, `uri`, `status`)인지, OpenTelemetry 시맨틱 규약(`http.server.request.duration`, `http.route`, `http.response.status_code`)인지의 문제예요. **Boot 4.2**(이 글 기준 RC2, 미출시)에는 `management.observations.conventions=micrometer | open-telemetry`(기본 `micrometer`)가 추가될 예정이에요. 4.1에선 사용자 정의 `ObservationConvention` 빈으로 바꿔요.
+- **관측 규약(conventions)**: 이름·태그가 Micrometer 방식(`http.server.requests`, `uri`, `status`)인지, OpenTelemetry 시맨틱 규약(`http.server.request.duration`, `http.route`, `http.response.status_code`)인지의 문제예요. **Boot 4.2**(2026-11)부터는 `management.observations.conventions=micrometer | open-telemetry`(기본 `micrometer`)로 골라요. 4.1에선 사용자 정의 `ObservationConvention` 빈으로 바꿔요.
 
 ---
 
@@ -318,9 +318,9 @@ class PaymentService {
 
 > [!info]- 🔬 소스로 확인 2 — Observation 핸들러와 4.2 규약 (펼치기)
 > - Boot는 `ObservationRegistry`에 `DefaultMeterObservationHandler`(메트릭)와 Micrometer Tracing의 `TracingObservationHandler`들(span 생성, 전파용 `PropagatingSenderTracingObservationHandler` · `PropagatingReceiverTracingObservationHandler`)을 등록해요. 낮은 카디널리티 키는 양쪽, 높은 카디널리티 키는 span에만 쓰여요(T3).
-> - Boot 4.2.0-RC2 `spring-boot-micrometer-observation`: `management.observations.conventions`(타입 `SemanticConventions`: `MICROMETER` · `OPEN_TELEMETRY`, 기본 `micrometer`), `@ConditionalOnSemanticConventions`. 정식 출시 전이라 바뀔 수 있어요.
+> - Boot 4.2.1 `spring-boot-micrometer-observation`: `management.observations.conventions`(타입 `SemanticConventions`: `MICROMETER` · `OPEN_TELEMETRY`, 기본 `micrometer`), `@ConditionalOnSemanticConventions`.
 >
-> 📁 `micrometer-tracing` 1.7.1, `spring-boot-micrometer-observation` 4.2.0-RC2 jar
+> 📁 `micrometer-tracing` 1.7.1, `spring-boot-micrometer-observation` 4.2.1 jar
 
 ---
 
@@ -334,7 +334,7 @@ class PaymentService {
 > | Boot 3.1 · 3.2 | 3.1: OTLP 추적 내보내기(`management.otlp.tracing.endpoint`), 3.2: 로그 상관관계(`logging.pattern.correlation`) | 3.0.0 · 3.1.0 · 3.2.0 메타데이터 비교 |
 > | **Boot 4.0 (2025)** | **`spring-boot-starter-opentelemetry`**, 설정이 `management.opentelemetry.*`로 | 4.0.0-M1부터 |
 > | Boot 4.1 | 이 장의 기준 | |
-> | Boot 4.2 (RC2) | `management.observations.conventions`(micrometer / open-telemetry) | 출시 전 |
+> | Boot 4.2 (2026-11) | `management.observations.conventions`(micrometer / open-telemetry) | 4.2.1 메타데이터로 확인 |
 
 ---
 

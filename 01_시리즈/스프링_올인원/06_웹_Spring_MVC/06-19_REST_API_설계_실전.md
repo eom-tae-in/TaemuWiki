@@ -523,7 +523,7 @@ GET /hal/orders/7 → 200 Content-Type: application/hal+json
 > | Spring 6.2 | `ETag.create()`·`compare(other, strong)` | 강한·약한 비교를 앱에서도 |
 > | Spring Data 3.1 · 3.3 | `Window`·`ScrollPosition`(키셋 스크롤) · `PagedModel` | 커서·안정된 페이지 JSON |
 > | **Spring 7.0 · Boot 4.0** | `HttpStatus.UNPROCESSABLE_CONTENT`(422), Spring HATEOAS 3.x(Jackson 3), `spring-boot-hateoas` 모듈 | 표준 용어, 모듈화 |
-> | Spring 7.1 (예정, RC2 대조) | `RequestMethod.QUERY`(RFC 10008) — 본문을 가진 **안전·멱등** 조회. 전용 `@QueryMapping`은 아직 없음 | 복잡한 검색을 `POST` 대신 |
+> | Spring 7.1 (2026-11) | `RequestMethod.QUERY`(RFC 10008) — 본문을 가진 **안전·멱등** 조회. 전용 `@QueryMapping`은 아직 없음 | 복잡한 검색을 `POST` 대신 |
 
 
 ---

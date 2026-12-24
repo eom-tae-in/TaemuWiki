@@ -469,9 +469,9 @@ POST /menus  {"name":"  바닐라 라떼  ","price":5500} → 200 {"name":"바�
 > | Spring 6.0 · 6.2 | `ProblemDetail` 협상 폴백 · `SmartHttpMessageConverter` | 오류 표준, Jackson 3 기반 |
 > | **Spring 7.0** | `HttpMessageConverters` 빌더와 `configureMessageConverters(ServerBuilder)`, List 훅 deprecated · Jackson 3 기본(`MappingJackson2…` deprecated) · Kotlin Serialization은 `@Serializable`만 · 7.0.3 `configureMessageConvertersList`, 7.0.4 `disableDefaults` | 서버·클라이언트 목록 분리 |
 > | **Boot 4.0** | Boot `HttpMessageConverters` deprecated → `Server`/`ClientHttpMessageConvertersCustomizer`(모듈 `spring-boot-http-converter`), 컨버터 빈은 '앞에 추가' | 오해 3 |
-> | Spring 7.1 (2026-11 예정) | 서버는 JAXB 자동 감지 중단 · `AllEncompassingForm…` deprecated → `MultipartHttpMessageConverter`(기본 미등록) | CPU 절약, 멀티파트 읽기 |
+> | Spring 7.1 (2026-11) | `AllEncompassingForm…` deprecated → 폼은 `FormHttpMessageConverter`, 멀티파트는 새 `MultipartHttpMessageConverter`(둘 다 기본 등록). 릴리스 노트(2026-10 사본)는 서버의 JAXB 자동 감지를 끈다고 했지만, **7.1.1을 실행해 보면 JAXB가 클래스패스에 있을 때 여전히 등록돼요** | 멀티파트를 쓰기뿐 아니라 **읽기**도 |
 >
-> 인터페이스는 3.0 이후 그대로이고, 변화는 **타입 정보**(Generic → Smart), **설정 방식**(List 훅 → 빌더), **기본값 다이어트**(확장자 협상·JAXB 제외)에 몰려 있어요.
+> 인터페이스는 3.0 이후 그대로이고, 변화는 **타입 정보**(Generic → Smart), **설정 방식**(List 훅 → 빌더), **기본값 다이어트**(확장자 협상 제외)에 몰려 있어요.
 
 ---
 
