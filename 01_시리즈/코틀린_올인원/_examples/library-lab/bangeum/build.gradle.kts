@@ -55,6 +55,13 @@ dokka {
 }
 // endregion
 
+// region guide
+tasks.test {
+    systemProperty("library.version", version)
+    inputs.files("start-here.md", "changes.md")
+}
+// endregion
+
 // 표준 라이브러리 문서의 주소 목록을 내려받지 않는다. 인터넷이 끊겨도 결과가 같다
 dokka { dokkaPublications.configureEach { offlineMode = true } }
 
