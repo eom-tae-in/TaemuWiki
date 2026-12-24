@@ -275,7 +275,7 @@ curl localhost:8888/order/default  →  "cafe.pg-password": "pg-Secret!"
 
 > [!failure] ❌ 오해 2: "refresh가 200이면 새 설정이 들어온 것이다"
 > **왜 그렇게 생각하기 쉬울까?** 실패하면 오류가 날 테니까요.
-> ✅ **사실**: 설정 서버가 404를 줘도 refresh는 **200과 빈 목록 `[]`**을 돌려줘요(실행 확인). "바뀐 게 없다"와 "못 받았다"가 똑같이 생겼어요. `config.client.version`이 새 커밋인지 확인하세요.
+> ✅ **사실**: 설정 서버가 404를 줘도 refresh는 **200과 빈 목록 `[]`을** 돌려줘요(실행 확인). "바뀐 게 없다"와 "못 받았다"가 똑같이 생겼어요. `config.client.version`이 새 커밋인지 확인하세요.
 
 > [!failure] ❌ 오해 3: "`bootstrap.yml`을 만들어야 한다"
 > **왜 그렇게 생각하기 쉬울까?** 오래된 글은 모두 그렇게 시작해요.
@@ -426,7 +426,7 @@ curl localhost:8888/order/default  →  "cafe.pg-password": "pg-Secret!"
 **문제 3. (디버깅)** 중앙 `order.yml`의 `cafe.promo`를 바꿨는데 운영만 옛 값이에요. 개발 환경은 잘 바뀌어요. 서버에 직접 물으면 새 값이 나와요. 무엇을 볼까요?
 
 > [!success]- 정답과 해설
-> **JAR 안의 `application-prod.yml`**이에요. 로컬 prod 설정이 중앙의 공통 설정을 이겨요(4.2). `/actuator/env/cafe.promo`를 열면 어느 소스의 값인지 이름이 나와요. 로컬에서 지우거나, 중앙에 `order-prod.yml`을 만들어요.
+> **JAR 안의 `application-prod.yml`이에요**. 로컬 prod 설정이 중앙의 공통 설정을 이겨요(4.2). `/actuator/env/cafe.promo`를 열면 어느 소스의 값인지 이름이 나와요. 로컬에서 지우거나, 중앙에 `order-prod.yml`을 만들어요.
 
 ---
 

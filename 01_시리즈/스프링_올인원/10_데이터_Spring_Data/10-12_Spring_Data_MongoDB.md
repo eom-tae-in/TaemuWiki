@@ -119,7 +119,7 @@ MongoDB의 힘은 **부분 수정**에 있어요. 리포지토리만 쓰면 그 
 spring.mongodb.uri=mongodb://localhost:27017/cafe?replicaSet=rs0
 ```
 
-Boot 4부터 접속 속성이 `spring.data.mongodb.*`가 아니라 **`spring.mongodb.*`**예요. 매핑에 관한 것(`auto-index-creation` 등)만 `spring.data.mongodb.*`에 남았어요.
+Boot 4부터 접속 속성이 `spring.data.mongodb.*`가 아니라 **`spring.mongodb.*`예요**. 매핑에 관한 것(`auto-index-creation` 등)만 `spring.data.mongodb.*`에 남았어요.
 
 ```java
 @Document("orders")
@@ -349,7 +349,7 @@ public void transfer() { template.insert(a); template.insert(b); throw new Illeg
 >     return null;                                   // 트랜잭션이 없으면 세션 없이 그냥 실행
 > }
 > ```
-> 08-06에서 본 `TransactionSynchronizationManager`가 여기에도 있어요. 커넥션 대신 **`ClientSession`**을 스레드에 묶는 것만 달라요. 매니저가 없으면 마지막 `return null`로 가서 명령마다 따로 저장돼요.
+> 08-06에서 본 `TransactionSynchronizationManager`가 여기에도 있어요. 커넥션 대신 **`ClientSession`을** 스레드에 묶는 것만 달라요. 매니저가 없으면 마지막 `return null`로 가서 명령마다 따로 저장돼요.
 >
 > 📁 `org/springframework/data/mongodb/MongoDatabaseUtils.java`
 

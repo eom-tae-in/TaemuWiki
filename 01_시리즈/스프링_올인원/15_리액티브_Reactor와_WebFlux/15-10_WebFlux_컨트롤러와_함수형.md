@@ -476,7 +476,7 @@ Mono<Menu> menu(@PathVariable String name) { return repo.findByName(name); }   /
 
 - [Spring Framework Reference — WebFlux: Annotated Controllers · Functional Endpoints · API Versioning · Error Responses](https://docs.spring.io/spring-framework/reference/web/webflux.html)
 - 소스 대조: `spring-webflux` 7.0.9 `DispatcherHandler` · `DefaultApiVersionStrategy` · `VersionRequestCondition`, `spring-web` 7.0.9 `ProblemDetail` · `org.springframework.web.accept` 예외들, `spring-boot-webflux` 4.1.1 `ProblemDetailsExceptionHandler`(바이트코드) · 설정 메타데이터(4.0.0도 비교), spring-webflux 5.0.0 · 5.1.0 jar의 `RouterFunctions.route()`
-- 실행 확인: 반환 타입(M1~M3), 검증·예외(V1~V4, V1b, V1c, X1), 함수형(R0~R4), 스트리밍 시간(S, S4, S5), API 버저닝(AV, AV2, AV3) — Boot 4.1.1 · JDK 21
+- 실행 확인: 반환 타입(M1\~M3), 검증·예외(V1\~V4, V1b, V1c, X1), 함수형(R0\~R4), 스트리밍 시간(S, S4, S5), API 버저닝(AV, AV2, AV3) — Boot 4.1.1 · JDK 21
 - 연습 문제 1 실행 확인: 빈 `Mono` → 200, `ResponseStatusException(NOT_FOUND)` → 404, 같은 `IllegalStateException`이 핸들러에서 나면 `@ExceptionHandler`가 409, **필터에서 나면 500**
 - 실행하지 않은 것: 5.5 주문 API(설명용), 🧪 1~3, 연습 문제 2는 위 실험 결과(M3, R0)와 15-05 N0으로 판단
 

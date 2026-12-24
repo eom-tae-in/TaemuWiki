@@ -492,7 +492,7 @@ Mono<Page> page(@PathVariable long id) {
 
 - [Spring Framework Reference — WebClient](https://docs.spring.io/spring-framework/reference/web/webflux-webclient.html) · [Reactor Netty — HTTP Client · Timeout Configuration](https://projectreactor.io/docs/netty/release/reference/http-client.html)
 - 소스 대조: `spring-webflux` 7.0.9 `DefaultWebClient`(`onStatus`는 기본 처리기 앞에 삽입) · `WebClient`, `spring-boot-webclient` 4.1.1 `WebClientAutoConfiguration`(`@Scope("prototype")`), spring-webflux 5.2.0 · 5.3.0 · 6.0.0 jar의 `exchange()`/`exchangeToMono`, `spring-boot-webclient` · `spring-boot-http-client` 4.1.1 클래스 목록과 설정 메타데이터
-- 실행 확인: retrieve·exchangeToMono(B1~B9), 병렬(P1~P5), 타임아웃(T1~T7), 코덱·필터·재시도(C1·C2, F1, R1·R2), 구독 전 요청 여부(L1), Boot 빌더 유무·MVC에서 block·`spring.http.clients.read-timeout`(W0·M1·W1) — Boot 4.1.1 · Reactor Netty 1.3.7 · JDK 21
+- 실행 확인: retrieve·exchangeToMono(B1\~B9), 병렬(P1\~P5), 타임아웃(T1\~T7), 코덱·필터·재시도(C1·C2, F1, R1·R2), 구독 전 요청 여부(L1), Boot 빌더 유무·MVC에서 block·`spring.http.clients.read-timeout`(W0·M1·W1) — Boot 4.1.1 · Reactor Netty 1.3.7 · JDK 21
 - 연습 문제 1 실행 확인: (a) 313ms · (b) 771ms · (c) 262ms(재고는 `EMPTY`)
 - 실행하지 않은 것: 연결 타임아웃 자체(이 환경은 응답 없는 주소도 즉시 거절), 5.7 실무 코드, OAuth2 필터
 

@@ -414,7 +414,7 @@ Flux<Receipt> process(Flux<Order> orders) {
 
 - [Reactor Reference — Which operator do I need?](https://projectreactor.io/docs/core/release/reference/apdx-operatorChoice.html) · [Flux Javadoc (마블 다이어그램)](https://projectreactor.io/docs/core/release/api/reactor/core/publisher/Flux.html)
 - 소스 대조: `reactor-core` 3.8.7 — `Flux#flatMap`(기본 동시성 `Queues.SMALL_BUFFER_SIZE` 256, 안쪽 선요청 `XS_BUFFER_SIZE` 32), `FluxConcatMapNoPrefetch`, `FluxSwitchMapNoPrefetch`, `FluxMergeSequential`, `LambdaSubscriber`(`errorCallbackNotImplemented`). 3.4.0 · 3.5.0 jar의 `concatMap(f)` · `switchMap(f)` 바이트코드 비교
-- 실행 확인: 변환 연산자 순서·시간(T1~T7), 필터·축소(F1~F3), 조합(C1~C6), `doOn*` 순서(D1), 묶기(W1~W3), subscribe 중첩 vs `flatMap`(N1~N4) — Reactor 3.8.7 · JDK 21
+- 실행 확인: 변환 연산자 순서·시간(T1\~T7), 필터·축소(F1\~F3), 조합(C1\~C6), `doOn*` 순서(D1), 묶기(W1\~W3), subscribe 중첩 vs `flatMap`(N1\~N4) — Reactor 3.8.7 · JDK 21
 
 ---
 

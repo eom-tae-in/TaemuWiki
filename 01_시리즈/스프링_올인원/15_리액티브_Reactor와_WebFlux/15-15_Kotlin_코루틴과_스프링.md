@@ -425,7 +425,7 @@ class PointController(private val jdbc: JdbcTemplate, private val client: WebCli
 - [Spring Framework Reference — Kotlin: Coroutines](https://docs.spring.io/spring-framework/reference/languages/kotlin/coroutines.html) · [Kotlin — Spring 지원](https://docs.spring.io/spring-framework/reference/languages/kotlin.html)
 - [kotlinx.coroutines — Reactive streams 통합](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-reactor/)
 - 소스 대조: `spring-core` 7.0.9 `CoroutinesUtils`(`@since 5.2`, 자동 전파 시 `PropagationContextElement`) · `PropagationContextElement`(`@since 7.0`), `spring-webflux` 7.0.9 `InvocableHandlerMethod`, `spring-boot-web-server` 4.1.1 `WebServerApplicationContext#getWebServer`(`@Nullable`)
-- 실행 확인: 컨트롤러·리포지토리·WebClient(R1·R2, C1~C6, N1·N2), all-open(O1), 변환·취소(V1~V8, X1), ThreadLocal 전파(P1~P4), JSpecify 컴파일 오류(`-Xjsr305` 유무 모두) — Kotlin 2.3.21 · kotlinx.coroutines 1.10.2 · Boot 4.1.1 · JDK 21
+- 실행 확인: 컨트롤러·리포지토리·WebClient(R1·R2, C1\~C6, N1·N2), all-open(O1), 변환·취소(V1\~V8, X1), ThreadLocal 전파(P1\~P4), JSpecify 컴파일 오류(`-Xjsr305` 유무 모두) — Kotlin 2.3.21 · kotlinx.coroutines 1.10.2 · Boot 4.1.1 · JDK 21
 - 실행하지 않은 것: 5.4 실무 코드, 🧪 1~3, 연습 문제(위 실험 규칙으로 판단), Gradle 빌드
 
 ---

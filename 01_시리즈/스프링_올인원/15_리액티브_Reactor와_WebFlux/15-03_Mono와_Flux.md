@@ -321,7 +321,7 @@ B3  boundedElastic 스레드에서 block()            = 커피 on boundedElastic
 > | **2016** | **Reactor 3.0** — Reactive Streams 기반 `Mono`/`Flux` | 스프링 5의 기반 |
 > | 3.4 (2020) | **`Sinks`** 도입, `Processor` 계열 사용 중단 예고 | 안전한 Hot 생성 |
 > | 3.5 (2022) | `Processor` 계열 제거, Micrometer 컨텍스트 전파 통합 | ([[15-07_Context와_컨텍스트_전파\|15-07]]) |
-> | 3.6~3.8 (2023~2025) | 가상 스레드를 쓰는 `boundedElastic`(3.6), JSpecify 널 주석(`org.jspecify.annotations.Nullable`) | 이 장의 기준 3.8.7 |
+> | 3.6\~3.8 (2023\~2025) | 가상 스레드를 쓰는 `boundedElastic`(3.6), JSpecify 널 주석(`org.jspecify.annotations.Nullable`) | 이 장의 기준 3.8.7 |
 
 ---
 
@@ -405,7 +405,7 @@ Mono<Order> place(Order o) {
 
 - [Reactor Reference — Reactor Core Features (Flux, Mono, Sinks)](https://projectreactor.io/docs/core/release/reference/coreFeatures.html) · [Hot vs Cold](https://projectreactor.io/docs/core/release/reference/advancedFeatures/reactor-hotCold.html) · [Programmatically creating a sequence](https://projectreactor.io/docs/core/release/reference/coreFeatures/programmatically-creating-sequence.html)
 - 소스 대조: `reactor-core` 3.8.7 — `Mono#block`, `MonoJust`(block 재정의), `BlockingSingleSubscriber`
-- 실행 확인: 조립 vs 구독(L1), 생성 연산자 실행 시점(C0~C5), `create`·`generate`(G0~G2), Cold/`share`/`replay`/`Sinks`(H1~H4), `block()`의 스레드별 동작(B1~B3) — Reactor 3.8.7 · JDK 21
+- 실행 확인: 조립 vs 구독(L1), 생성 연산자 실행 시점(C0\~C5), `create`·`generate`(G0\~G2), Cold/`share`/`replay`/`Sinks`(H1\~H4), `block()`의 스레드별 동작(B1\~B3) — Reactor 3.8.7 · JDK 21
 
 ---
 

@@ -398,7 +398,7 @@ orderEventsFromBroker()                     // 브로커가 밀어주는 이벤�
 
 - [Reactive Streams Specification 1.0.4](https://github.com/reactive-streams/reactive-streams-jvm/blob/v1.0.4/README.md) · [JDK 21 `java.util.concurrent.Flow`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Flow.html)
 - [Reactor Reference — Backpressure and ways to reshape requests](https://projectreactor.io/docs/core/release/reference/coreFeatures/flux.html) · [Which operator do I need?](https://projectreactor.io/docs/core/release/reference/apdx-operatorChoice.html)
-- 실행 확인: JDK `SubmissionPublisher` + 직접 구현 구독자(J), Reactor `BaseSubscriber` 요청·취소, 기본 무제한 요청, `publishOn`·`limitRate` 선요청(R1~R4), `interval` 오버플로와 drop·latest·buffer(O1~O4), `JdkFlowAdapter`(A) — Reactor 3.8.7 · JDK 21
+- 실행 확인: JDK `SubmissionPublisher` + 직접 구현 구독자(J), Reactor `BaseSubscriber` 요청·취소, 기본 무제한 요청, `publishOn`·`limitRate` 선요청(R1\~R4), `interval` 오버플로와 drop·latest·buffer(O1\~O4), `JdkFlowAdapter`(A) — Reactor 3.8.7 · JDK 21
 
 ---
 

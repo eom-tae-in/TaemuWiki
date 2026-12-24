@@ -189,7 +189,7 @@ DELETE FROM order_item WHERE order_item.order_id = ?       ← 전부 지우고
 INSERT INTO order_item … (3개, 배치)                         ← 전부 다시
 ```
 
-**아무것도 안 바꾸고** `save`해도 똑같이 나가요. 항목이 1,000개인 주문의 상태만 바꾸는 데 `save`는 23~43ms, 한 줄짜리 `UPDATE`는 0.5~4ms가 걸렸어요. 상태 변경처럼 잦은 일은 쿼리를 따로 둬요.
+**아무것도 안 바꾸고** `save`해도 똑같이 나가요. 항목이 1,000개인 주문의 상태만 바꾸는 데 `save`는 23\~43ms, 한 줄짜리 `UPDATE`는 0.5\~4ms가 걸렸어요. 상태 변경처럼 잦은 일은 쿼리를 따로 둬요.
 
 ```java
 @Modifying

@@ -564,7 +564,7 @@ payments.approve("order-1", 4500);
 - [Spring Boot Reference — Calling REST Services: RestClient](https://docs.spring.io/spring-boot/reference/io/rest-client.html) · [Testing: Auto-configured REST Clients](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html) — 확인 2026-11-05
 - Spring Framework 6.1~7.1 · Spring Boot 3.2 릴리스 노트, Boot 4.0 마이그레이션 가이드·설정 변경 기록(위키) — 확인 2026-11-05
 - 소스 대조: `spring-framework` v7.0.9 — `RestClient`, `DefaultRestClient`, `DefaultRestClientBuilder`, `StatusHandler`, 예외 계층, `ApiVersionInserter`, `DefaultHttpMessageConverters`, `InterceptingClientHttpRequest`, `ClientHttpRequestInterceptor`·`Initializer`, `MockRestServiceServer` / `spring-boot` v4.1.1 — `RestClientAutoConfiguration`, `RestClientBuilderConfigurer`, `HttpMessageConvertersRestClientCustomizer`, `DefaultClientHttpMessageConvertersCustomizer`, `RestClientCustomizer` (v3.2.0과 비교)
-- 실행 확인: 5.1~5.4(테스트 3개 통과), 오해 1~3, 함정 1~4, 연습 문제 1·2 (Boot 4.1.1 · JDK 21)
+- 실행 확인: 5.1\~5.4(테스트 3개 통과), 오해 1\~3, 함정 1\~4, 연습 문제 1·2 (Boot 4.1.1 · JDK 21)
 
 ---
 

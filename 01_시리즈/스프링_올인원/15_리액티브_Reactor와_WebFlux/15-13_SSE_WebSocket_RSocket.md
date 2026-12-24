@@ -418,7 +418,7 @@ void publish(String msg) { sink.tryEmitNext(msg); }                             
 - [Spring Framework Reference — WebFlux: WebSockets · RSocket](https://docs.spring.io/spring-framework/reference/web/webflux-websocket.html) · [RSocket](https://docs.spring.io/spring-framework/reference/rsocket.html)
 - [HTML Living Standard — Server-sent events](https://html.spec.whatwg.org/multipage/server-sent-events.html) · [RSocket 프로토콜](https://rsocket.io/about/protocol)
 - 소스 대조: `spring-messaging` 7.0.9 `RSocketRequester`(`@since`·`@Deprecated`) · `RSocketExchange`(`@since 6.0`), `spring-webflux` 7.0.9 `socket.server.upgrade` 클래스 목록, `rsocket-core` 1.1.5 `io.rsocket.frame`, Maven Central(`spring-boot-starter-rsocket` 2.2.0~4.1.x, rsocket-core 1.0.0 2020-05 · 1.1.5 2025-02)
-- 실행 확인: SSE 멀티캐스트·하트비트·Last-Event-ID·끊김 감지(E1~E5), WebSocket 에코·채팅(W1·W2), RSocket 4가지 상호작용과 `request(n)` 전달(R1~R6) — Boot 4.1.1 · JDK 21
+- 실행 확인: SSE 멀티캐스트·하트비트·Last-Event-ID·끊김 감지(E1\~E5), WebSocket 에코·채팅(W1·W2), RSocket 4가지 상호작용과 `request(n)` 전달(R1\~R6) — Boot 4.1.1 · JDK 21
 - 연습 문제 1 실행 확인: (a) `[request(1), cancel]`, (b) `[request(1), request(9), request(8), request(8), cancel]`
 - 실행하지 않은 것: 프록시 유휴 타임아웃·FIN 없는 단절, 5.4 실무 코드, 🧪 1~3, RSocket resume·WebSocket 전송
 

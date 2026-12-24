@@ -297,7 +297,7 @@ If you want to disable this check, just set the property
 
 > [!warning] ⚠️ 함정 2: Maven에서 속성으로 버전을 바꿨는데 안 바뀐다
 > **증상**: `<properties>`에 `<spring-cloud-commons.version>5.0.6</...>`을 적었는데 여전히 5.1.1이에요.
-> **원인**: `import`로 가져온 BOM은 자기 안의 속성으로 이미 계산이 끝난 표예요. 내 속성은 닿지 않아요(실행 확인: 5.1.1 그대로). Boot 부품 버전이 속성으로 바뀌는 건 Boot를 **부모(parent)**로 두었기 때문이에요.
+> **원인**: `import`로 가져온 BOM은 자기 안의 속성으로 이미 계산이 끝난 표예요. 내 속성은 닿지 않아요(실행 확인: 5.1.1 그대로). Boot 부품 버전이 속성으로 바뀌는 건 Boot를 **부모(parent)로** 두었기 때문이에요.
 > **해결**: 꼭 바꿔야 하면 `dependencyManagement`에 그 부품을 **BOM보다 위에** 직접 적어요. 그리고 `mvn dependency:tree`로 정말 바뀌었는지 눈으로 확인해요.
 
 > [!warning] ⚠️ 함정 3: 검사기를 꺼 버린다
@@ -392,7 +392,7 @@ If you want to disable this check, just set the property
 **문제 3. (디버깅)** 배포는 잘 됐는데 결제를 처음 부른 순간 `NoClassDefFoundError: reactor/cache/CacheFlux`가 났어요. 어디를 볼까요?
 
 > [!success]- 정답과 해설
-> **`mvn dependency:tree | grep spring-cloud`**로 부품 버전이 트레인과 같은지 봐요. 어딘가에서 `spring-cloud-loadbalancer`만 옛 버전으로 고정됐을 가능성이 커요. `reactor-extra`를 옛 버전으로 내려서 막고 싶어지지만, 그러면 어긋난 부품이 하나 더 늘 뿐이에요. 고정한 버전을 지우고 트레인에 맡기세요.
+> **`mvn dependency:tree | grep spring-cloud`로** 부품 버전이 트레인과 같은지 봐요. 어딘가에서 `spring-cloud-loadbalancer`만 옛 버전으로 고정됐을 가능성이 커요. `reactor-extra`를 옛 버전으로 내려서 막고 싶어지지만, 그러면 어긋난 부품이 하나 더 늘 뿐이에요. 고정한 버전을 지우고 트레인에 맡기세요.
 
 ---
 
