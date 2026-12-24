@@ -27,19 +27,18 @@ LAYERS = [  # (이름, 설명 두 줄, 색)
     ("BufferedOutputStream", ["조각을 모음", "byte[8192]"], "orange"),
     ("FileOutputStream", ["fd에 write", "시스템 콜"], "gray"),
 ]
-X0, Y0, BAND, INSET = 24, 104, 144, 10
+XS, Y0, INSET, RIGHT = [24, 148, 300, 438, 602], 104, 10, 8      # 층마다 왼쪽 위치(이름 길이에 맞춤)
 ONION = list(range(1, 7))
 
 
 def onion():
     out = ""
     for i, (name, desc, col) in enumerate(LAYERS):
-        x, y = X0 + i * BAND, Y0 + i * INSET
-        w, h = 752 - i * (BAND - 12) if i else 752, 226 - i * 2 * INSET
-        w = 776 - x - i * 12
+        x, y = XS[i], Y0 + i * INSET
+        w, h = 776 - x - i * RIGHT, 226 - i * 2 * INSET
         line, fill = C[col]
         out += a.rect(x, y, w, h, fill if col != "gray" else "#F1F3F5", line, rx=12, sw=1.5)
-        out += a.text(x + 10, y + 22, name, size=10.6, weight="700", color=line if col != "gray" else TEXT, mono=True)
+        out += a.text(x + 10, y + 22, name, size=12, weight="700", color=line if col != "gray" else TEXT, mono=True)
         out += a.text(x + 10, y + 42, desc[0], size=11.5, color=TEXT)
         out += a.text(x + 10, y + 59, desc[1], size=11, color=SUB, mono=True)
     return out
@@ -64,25 +63,26 @@ def note(lines, show, color="gray", y=394):
 
 
 def hl(i, show, color="yellow"):
-    x, y = X0 + i * BAND, Y0 + i * INSET
-    w, h = 776 - x - i * 12, 226 - i * 2 * INSET
+    x, y = XS[i], Y0 + i * INSET
+    w, h = 776 - x - i * RIGHT, 226 - i * 2 * INSET
     a.add(a.rect(x - 2, y - 2, w + 4, h + 4, "none", C[color][0], rx=13, sw=3), show=show)
 
 
 def token(i, text, show, color="yellow", y=250):
-    x = X0 + i * BAND + 8
+    x, w = XS[i] + 8, min(128, XS[i + 1] - XS[i] - 16)
     line, fill = C[color]
-    a.add(a.rect(x, y, 128, 26, fill, line, rx=6, sw=1.3) + a.text(x + 64, y + 17, text, size=11, anchor="middle", mono=True, weight="700"), show=show)
+    a.add(a.rect(x, y, w, 26, fill, line, rx=6, sw=1.3) + a.text(x + w / 2, y + 17, text, size=11, anchor="middle", mono=True, weight="700"), show=show)
 
 
 def flow(i, label, show, y=236, color="gray"):
-    x1 = X0 + i * BAND + 128
-    x2 = X0 + (i + 1) * BAND + 12
-    a.add(a.arrow(x1, y + 27, x2, y + 27, color, sw=2) + a.text(x1 - 120, y - 4, label, size=11, color=C[color][0], weight="700"), show=show)
+    x1, x2 = XS[i + 1] - 16, XS[i + 1] + 12
+    a.add(a.arrow(x1, y + 27, x2, y + 27, color, sw=2) + a.text(XS[i] + 8, y - 4, label, size=11, color=C[color][0], weight="700"), show=show)
 
 
 # ── ① 조립 ─────────────────────────────────────────────────────────────
-strip("new BufferedWriter(new OutputStreamWriter(new GZIPOutputStream(new BufferedOutputStream(new FileOutputStream(f))), UTF_8))", size=9.6, show=[1])
+a.add(a.rect(24, 56, 752, 38, C["yellow"][1], C["yellow"][0], rx=8, sw=1.4)
+      + a.text(36, 72, "new BufferedWriter(new OutputStreamWriter(".replace(" ", NB), size=12, mono=True, weight="700")
+      + a.text(36, 87, "    new GZIPOutputStream(new BufferedOutputStream(new FileOutputStream(f))), UTF_8))".replace(" ", NB), size=12, mono=True, weight="700"), show=[1])
 note(["생성자 안쪽(FileOutputStream)부터 만들어지고, write는 바깥(BufferedWriter)에 해요",
       "각 층은 자기 일 하나만 하고 \"안쪽 스트림\"에 넘겨요 — 이 구조가 데코레이터 패턴이에요.",
       "층은 모두 같은 타입(Writer·OutputStream)이라 어떤 순서로든 끼우고 뺄 수 있어요."], show=[1])
@@ -115,17 +115,16 @@ strip("BufferedOutputStream: 512바이트 조각을 8 KiB로 모아 → FileOutp
 hl(3, [5])
 token(3, "8 KiB 묶음", [5])
 flow(2, "490번 · 247 KB", [5], color="green")
-a.add(a.arrow(664, 292, 664, 344, "gray", sw=2) + a.text(652, 368, "write 시스템 콜 32번 →", size=11.5, color=TEXT, weight="700", anchor="end"), show=[5])
+a.add(a.arrow(673, 292, 673, 344, "gray", sw=2) + a.text(661, 368, "write 시스템 콜 32번 →", size=11.5, color=TEXT, weight="700", anchor="end"), show=[5])
 note(["파일까지 내려간 write는 32번 — 바깥에서 부른 write 30만 번이 층을 지나며 32번이 됐어요",
       "이 층이 없으면 GZIP의 512바이트 조각마다 시스템 콜이 나가요(⑦)."], show=[5], color="yellow")
 
 # ── ⑥ close 전파 ──────────────────────────────────────────────────────
 strip("w.close()  →  flush ▸ flush ▸ finish(GZIP 트레일러: CRC·길이) ▸ flush ▸ close(fd)", show=[6])
 for i in range(4):
-    x1 = X0 + i * BAND + 70
-    x2 = X0 + (i + 1) * BAND + 60
+    x1, x2 = XS[i] + 70, XS[i + 1] + 60
     a.add(a.path_arrow(f"M {x1} 276 C {x1 + 40} 252, {x2 - 40} 252, {x2} 276", "red", sw=2), show=[6])
-a.add(a.badge(X0 + 8, 284, "close()", "red", size=11), show=[6])
+a.add(a.badge(XS[0] + 8, 284, "close()", "red", size=12), show=[6])
 note(["바깥 층의 close가 자기 버퍼를 비우고(flush) 안쪽 층의 close를 불러요 — 차례로 끝까지",
       "그래서 닫는 건 바깥 층 하나면 돼요. 안 닫으면? BufferedWriter 안의 글자는 파일에 0바이트(실습 ④).",
       "GZIP은 close(finish) 때 끝 표시를 써요. 빠뜨리면 \"Unexpected end of ZLIB input stream\"이 나는 파일이 돼요."], show=[6], color="red")

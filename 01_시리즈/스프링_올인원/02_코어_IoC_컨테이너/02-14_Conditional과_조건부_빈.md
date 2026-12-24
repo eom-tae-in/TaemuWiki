@@ -75,7 +75,7 @@ public class PaymentConfig {
 ## 3. 🟢 비유로 이해하기
 
 > [!tip] ☕ 카페로 치면
-> 본사 매뉴얼(설정 클래스)의 채용 공고마다 **"조건부 채용 메모"**가 붙어 있어요. "**로컬 매장일 때만**"(`@Profile("local")`), "**계산대 직원이 아직 없을 때만**"(`@ConditionalOnMissingBean`), "**에스프레소 머신이 있을 때만**"(`@ConditionalOnClass`). 매니저(컨테이너)는 공고를 **게시판(명부)에 붙이기 직전**에 메모를 확인해서, 조건이 안 맞으면 공고를 버려요. 공고가 없으니 채용도 없어요.
+> 본사 매뉴얼(설정 클래스)의 채용 공고마다 **"조건부 채용 메모"가** 붙어 있어요. "**로컬 매장일 때만**"(`@Profile("local")`), "**계산대 직원이 아직 없을 때만**"(`@ConditionalOnMissingBean`), "**에스프레소 머신이 있을 때만**"(`@ConditionalOnClass`). 매니저(컨테이너)는 공고를 **게시판(명부)에 붙이기 직전**에 메모를 확인해서, 조건이 안 맞으면 공고를 버려요. 공고가 없으니 채용도 없어요.
 >
 > 메모 하나에 조건이 여러 개면 **전부** 맞아야 해요. 그리고 매뉴얼 표지에 붙은 메모(설정 클래스의 조건)가 안 맞으면 그 매뉴얼의 공고 **전부**를 버려요.
 >
@@ -402,7 +402,7 @@ public class LocalPaymentConfig {
 > | Spring 3.1 | `@Profile`, XML `<beans profile="…">` | 환경별 빈 정의의 시작 |
 > | Spring 4.0 | `@Conditional`, `Condition`, `ConditionContext`, `ConfigurationCondition`, `ProfileCondition` | `@Profile`을 조건 위에 다시 구현. **Boot 1.0(2014)의 토대** |
 > | Boot 1.x | `@ConditionalOnClass` · `@ConditionalOnMissingBean`(1.0) · `@ConditionalOnProperty`(1.1) | 자동 구성의 언어 |
-> | Spring 5.1 | `Profiles.of()` 표현식(`!`, `&`, `|`) | `"prod & !maintenance"` 같은 조합 |
+> | Spring 5.1 | `Profiles.of()` 표현식(`!`, `&`, `\|`) | `"prod & !maintenance"` 같은 조합 |
 > | Spring 5.3.28 | `Environment#matchesProfiles(String...)` | `ProfileCondition`이 이 메서드로 판단 |
 > | Boot 2.7 | `@AutoConfiguration` | 자동 구성 클래스 전용 표식 |
 > | Boot 3.2 / 3.5 | `@ConditionalOnThreading` / `@ConditionalOnBooleanProperty`·`@ConditionalOnProperties` | 가상 스레드 조건, 불리언 프로퍼티 전용 조건 |

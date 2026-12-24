@@ -246,9 +246,9 @@ CPU는 메모리(RAM)에서 값을 하나씩 가져오지 않아요. **64바이�
 | 위치 | 대략적인 접근 시간 | 크기(예) |
 |---|---|---|
 | L1 캐시 | ~1 ns | 수십 KB |
-| L2 캐시 | ~3~5 ns | 수백 KB~수 MB |
-| L3 캐시 | ~10~20 ns | 수십 MB |
-| RAM | ~60~100 ns | 수 GB 이상 |
+| L2 캐시 | \~3\~5 ns | 수백 KB\~수 MB |
+| L3 캐시 | \~10\~20 ns | 수십 MB |
+| RAM | \~60\~100 ns | 수 GB 이상 |
 
 원소 100만 개의 `LinkedList`는 노드만 24MB라 L3를 넘기 쉬워요. 노드를 하나 건널 때마다 RAM 접근이 생기면, 같은 100만 걸음이라도 배열보다 수십 배 느려질 수 있어요(01-02).
 
@@ -284,7 +284,7 @@ CPU는 메모리(RAM)에서 값을 하나씩 가져오지 않아요. **64바이�
 > **사실**: 삽입·삭제 위치를 찾는 비용(O(n))과 캐시 효과를 빼먹은 공식이에요. 실측(5절)에서 인덱스 기반 삽입은 `ArrayList`가 수십 배(이 실행에서 약 56배) 빨랐어요. "반복자로 위치를 들고 있는가"가 진짜 질문이에요.
 
 > [!bug] 🙅 흔한 오해: "`LinkedList`는 메모리를 필요한 만큼만 써서 더 절약된다"
-> **사실**: `ArrayList`는 여유 칸(최대 약 33%)이 있어도 원소당 4~6바이트예요. `LinkedList`는 원소마다 24바이트 노드를 만들어요. 원소가 많을수록 `LinkedList`가 4~5배 더 써요(10-02).
+> **사실**: `ArrayList`는 여유 칸(최대 약 33%)이 있어도 원소당 4\~6바이트예요. `LinkedList`는 원소마다 24바이트 노드를 만들어요. 원소가 많을수록 `LinkedList`가 4\~5배 더 써요(10-02).
 
 > [!bug] 🙅 흔한 오해: "큐는 `LinkedList`로 만드는 것"
 > **사실**: `Queue<T> q = new LinkedList<>()`는 오래된 예제에서 많이 보이지만, 자바 6부터는 `ArrayDeque`가 더 빠르고 메모리도 적게 써요(실측 ⑤). `null`을 넣어야 하거나 `List` 기능도 함께 필요할 때만 `LinkedList`예요.
@@ -309,6 +309,6 @@ CPU는 메모리(RAM)에서 값을 하나씩 가져오지 않아요. **64바이�
 
 ### 🔗 근거
 
-- 실행 확인(JDK 25.0.4.1): `Versus.java`(①~⑤, 실행마다 다름), `Basics.java`(①~⑤), 퀴즈 1(`node(i)`의 걸음 수는 JDK 25 소스로 계산)
+- 실행 확인(JDK 25.0.4.1): `Versus.java`(①\~⑤, 실행마다 다름), `Basics.java`(①\~⑤), 퀴즈 1(`node(i)`의 걸음 수는 JDK 25 소스로 계산)
 - JDK 25 소스: `java.util.LinkedList`(`Node`, `first`·`last`·`size`, `node(int)`, `linkBefore`, `unlink`, `clear`의 주석), `AbstractSequentialList`
 - Joshua Bloch 트윗(2015-04-03, "Does anyone actually use LinkedList? I wrote it, and I never use it.") · 캐시 접근 시간은 일반적인 현대 x86 기준의 대략값

@@ -118,7 +118,7 @@ flowchart LR
 
 ### 4.2 보관 전략 — 어떤 "목"에 걸까
 
-`SecurityContextHolder`는 실제 보관을 **전략(`SecurityContextHolderStrategy`)**에게 맡겨요.
+`SecurityContextHolder`는 실제 보관을 **전략(`SecurityContextHolderStrategy`)에게** 맡겨요.
 
 | 전략 | 보관 방식 | 쓰는 곳 |
 |---|---|---|
@@ -267,7 +267,7 @@ class HolderDemo {
 
 ① `createEmptyContext()`로 **새 봉투**를 만들어 넣어요. `getContext().setAuthentication()`으로 기존 봉투를 고치면, 여러 스레드가 같은 봉투를 공유하는 경우 경쟁 조건이 생길 수 있어 레퍼런스도 새로 만들기를 권해요.
 ② ③ 새 스레드와 스레드 풀은 **`null`**. 기본 전략이 `ThreadLocal`이니까요.
-④ 감싼 실행기는 맡기는 순간의 컨텍스트를 들고 가서 **`taein`**이 보여요.
+④ 감싼 실행기는 맡기는 순간의 컨텍스트를 들고 가서 **`taein`이** 보여요.
 ⑤ 같은 풀 스레드에 감싸지 않고 다시 맡기면 다시 `null`. 감싸개가 작업 뒤 **원래대로 되돌렸다**는 증거예요. 남의 정보가 남지 않아요.
 ⑥ `toBuilder()`는 **원래 타입을 유지**(`UsernamePasswordAuthenticationToken`)하면서 권한을 더한 새 객체를 만들어요. 원래 객체는 그대로예요.
 ⑦ 서버에서는 필터가 해 주는 일이지만, 배치·테스트에서 직접 넣었다면 직접 비워야 해요.
@@ -438,7 +438,7 @@ implementation("io.micrometer:context-propagation")
 >     // 그 외: 클래스 이름으로 보고 리플렉션으로 생성
 > }
 > ```
-> - `ThreadLocalSecurityContextHolderStrategy`는 `ThreadLocal<Supplier<SecurityContext>>`를 들고 있어요. **`Supplier`**를 담는 게 핵심이에요 — `setDeferredContext()`가 세션 읽기를 실제 `getContext()` 시점까지 미룰 수 있는 이유예요(4.3).
+> - `ThreadLocalSecurityContextHolderStrategy`는 `ThreadLocal<Supplier<SecurityContext>>`를 들고 있어요. **`Supplier`를** 담는 게 핵심이에요 — `setDeferredContext()`가 세션 읽기를 실제 `getContext()` 시점까지 미룰 수 있는 이유예요(4.3).
 > - `SecurityContextHolderStrategy`의 `getDeferredContext()`·`setDeferredContext()`는 `@since 5.8`이에요.
 >
 > 📁 `spring-security-core/.../core/context/SecurityContextHolder.java`, `ThreadLocalSecurityContextHolderStrategy.java`, `SecurityContextHolderStrategy.java`

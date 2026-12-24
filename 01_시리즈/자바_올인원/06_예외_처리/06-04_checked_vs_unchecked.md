@@ -69,6 +69,28 @@ String firstLine(Path p) throws IOException {
 
 재정의 규칙은 다형성의 약속(04-10, 04-22의 LSP) 때문이에요. 부모 타입으로 부르는 코드는 부모의 `throws`만 보고 대비했는데, 자식이 새로운 checked 예외를 던지면 그 대비가 무너지니까요.
 
+> [!example]- 🔮 예측해 보기: `catch (Exception e)`로 잡아 그대로 다시 던지면 `throws Exception`이 필요할까? (클릭해서 정답 확인)
+> ```java
+> static String read(Path p) throws IOException {      // Exception이 아니라 IOException만 선언
+>     try {
+>         return Files.readString(p);
+>     } catch (Exception e) {
+>         System.out.println("기록: " + e.getClass().getSimpleName());
+>         throw e;                                     // e의 타입은 Exception인데?
+>     }
+> }
+> try { read(Path.of("missing.txt")); }
+> catch (IOException e) { System.out.println("받음: " + e.getClass().getSimpleName()); }
+> ```
+> **정답**:
+> ```text
+> 기록: NoSuchFileException
+> 받음: NoSuchFileException
+> ```
+> **해설**: `throws IOException`만으로 컴파일돼요. 컴파일러는 `e`의 선언 타입만 보지 않고 **`try` 안에서 실제로 날 수 있는 checked 예외**를 따져요. 여기서는 `IOException`뿐이라 충분해요. 자바 7부터 되는 **정확한 다시 던지기**(precise rethrow)예요.
+> **흔한 오해**: "`Exception`으로 잡았으니 `Exception`을 던지는 셈이다." 단, 이 분석은 `e`에 **다른 값을 대입하지 않았을 때만** 해요. `catch` 안에서 `e = new Exception(…)`처럼 바꾸면 `throws Exception`이 필요해져요.
+> **더 생각해 보기**: 반대로 `throw new RuntimeException(e)`로 감싸면 선언은 필요 없지만, 부르는 쪽은 `getCause()`로 풀어야 원래 이유를 알 수 있어요.
+
 ## 4. 논쟁 — 왜 후배 언어들은 따라 하지 않았을까
 
 | 찬성 쪽 | 반대 쪽 |

@@ -47,7 +47,7 @@ def deque(x, y, label, items, show, color="blue", hl=None, thief_mark=None):
     for k, s in enumerate(items):
         col = (hl or {}).get(k, color)
         l2, f2 = C[col]
-        out += a.rect(x + 8 + k * 58, y + 7, 52, 26, f2, l2, rx=5, sw=1.2) + a.text(x + 34 + k * 58, y + 25, s, size=10.5, anchor="middle", mono=True, weight="700", color=l2)
+        out += a.rect(x + 7 + k * 58, y + 7, 55, 26, f2, l2, rx=5, sw=1.2) + a.text(x + 34.5 + k * 58, y + 24.5, s, size=12, anchor="middle", mono=True, weight="700", color=l2)
     out += a.text(x + 4, y + 56, "base(아래·오래됨)", size=10.5, color=MUTED) + a.text(x + 296, y + 56, "top(위·최근)", size=10.5, anchor="end", color=MUTED)
     a.add(out, show=show)
 

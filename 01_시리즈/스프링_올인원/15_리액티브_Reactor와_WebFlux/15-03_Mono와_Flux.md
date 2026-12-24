@@ -19,15 +19,15 @@ tags: [spring, spring/reactive]
 > 🎯 **이 장이 답하는 질문**: '구독하기 전엔 아무 일도 일어나지 않는다'는 건 무슨 뜻일까?
 >
 > 이 장을 마치면,
-> - **`Mono`(0..1)와 `Flux`(0..N)**를 구분하고 언제 무엇을 돌려줄지 **고를 수 있어요**
-> - 생성 연산자 **`just` · `fromCallable` · `defer` · `create` · `generate`**의 실행 시점 차이를 **실행 결과로 설명할 수 있어요**
-> - **조립 시점(assembly)과 구독 시점(subscription)**을 구분할 수 있어요
+> - **`Mono`(0..1)와 `Flux`(0..N)를** 구분하고 언제 무엇을 돌려줄지 **고를 수 있어요**
+> - 생성 연산자 **`just` · `fromCallable` · `defer` · `create` · `generate`의** 실행 시점 차이를 **실행 결과로 설명할 수 있어요**
+> - **조립 시점(assembly)과 구독 시점(subscription)을** 구분할 수 있어요
 > - **Cold vs Hot** 발행자와 `share` · `replay` · `Sinks`를 상황에 맞게 쓸 수 있어요
 > - **`block()`이 언제 위험한지**(논블로킹 스레드) 알아요
 >
 > ⏱ 35분 · 난이도 🟡 실무 · 선수 지식: [[15-02_Reactive_Streams와_배압|15-02 Reactive Streams]] · 📌 기준 Reactor 3.8 (확인 2026-11-11)
 
-> **한 줄 요약**: `Mono`와 `Flux`는 **"데이터가 앞으로 흘러갈 파이프라인의 설계도"**예요. `map`·`filter`를 이어 붙이는 건 **조립**일 뿐이고, 누군가 **`subscribe()`하는 순간** 비로소 데이터가 흐르고 부작용이 일어나요. 그래서 `Mono.just(계산())`는 조립할 때 계산하고, `Mono.fromCallable(() -> 계산())`은 **구독할 때마다** 계산해요. 기본은 **구독자마다 처음부터 새로 흐르는 Cold**이고, 여러 구독자가 **한 흐름을 나눠 보려면 Hot**(`share`·`replay`·`Sinks`)으로 바꿔요.
+> **한 줄 요약**: `Mono`와 `Flux`는 **"데이터가 앞으로 흘러갈 파이프라인의 설계도"예요**. `map`·`filter`를 이어 붙이는 건 **조립**일 뿐이고, 누군가 **`subscribe()`하는 순간** 비로소 데이터가 흐르고 부작용이 일어나요. 그래서 `Mono.just(계산())`는 조립할 때 계산하고, `Mono.fromCallable(() -> 계산())`은 **구독할 때마다** 계산해요. 기본은 **구독자마다 처음부터 새로 흐르는 Cold**이고, 여러 구독자가 **한 흐름을 나눠 보려면 Hot**(`share`·`replay`·`Sinks`)으로 바꿔요.
 
 🗺 **지금 어디쯤?** `리액티브` › `15 리액티브` › **Mono와 Flux** — [[15-02_Reactive_Streams와_배압|15-02]]의 `Publisher` 계약을 Reactor가 어떻게 구현했는지 봐요. 다음 장 [[15-04_Reactor_연산자|15-04]]에서 이 파이프라인을 변환·조합하는 연산자를 배워요.
 
@@ -145,12 +145,12 @@ Cold를 Hot으로 바꾸는 연산자:
 | `cache()` | 모두 녹화(무한 replay) — `Mono` 결과 재사용에 흔함 | |
 | `publish().autoConnect(n)` | n명이 모이면 시작 | |
 
-**`Sinks`**는 Hot 발행자를 코드로 직접 만드는 도구예요. `Sinks.one()`(Mono), `Sinks.many().unicast()`(구독자 1명), `.multicast()`(여럿, 늦게 온 쪽은 이후 것만, H4), `.replay()`(녹화). 신호는 `tryEmitNext`로 넣고 결과(`OK`, `FAIL_ZERO_SUBSCRIBER`, `FAIL_NON_SERIALIZED` …)를 확인해요. 예전의 `Processor`(`EmitterProcessor` 등)는 7.x 시대엔 쓰지 않아요.
+**`Sinks`는** Hot 발행자를 코드로 직접 만드는 도구예요. `Sinks.one()`(Mono), `Sinks.many().unicast()`(구독자 1명), `.multicast()`(여럿, 늦게 온 쪽은 이후 것만, H4), `.replay()`(녹화). 신호는 `tryEmitNext`로 넣고 결과(`OK`, `FAIL_ZERO_SUBSCRIBER`, `FAIL_NON_SERIALIZED` …)를 확인해요. 예전의 `Processor`(`EmitterProcessor` 등)는 7.x 시대엔 쓰지 않아요.
 
 ### 4.5 `block()` — 어디서 기다리면 안 되나
 
 - `block()`·`blockFirst()`·`blockLast()`는 결과가 올 때까지 **현재 스레드를 멈춰요**.
-- Reactor는 **논블로킹으로 표시된 스레드**(`parallel`, `single`, Netty 이벤트 루프)에서 `block()`을 부르면 **`IllegalStateException: block()/blockFirst()/blockLast() are blocking, which is not supported in thread parallel-2`**를 던져요(5.5 B1b). 이벤트 루프가 멈추는 걸 막는 안전장치예요.
+- Reactor는 **논블로킹으로 표시된 스레드**(`parallel`, `single`, Netty 이벤트 루프)에서 `block()`을 부르면 **`IllegalStateException: block()/blockFirst()/blockLast() are blocking, which is not supported in thread parallel-2`를** 던져요(5.5 B1b). 이벤트 루프가 멈추는 걸 막는 안전장치예요.
 - 테스트·`main`·`boundedElastic` 스레드에선 동작해요(B2·B3). 하지만 리액티브 앱 코드 안에서 `block()`은 거의 항상 설계 냄새예요. 연산자로 이어 붙이세요.
 - 예외: 값이 이미 있는 `Mono.just(...)`는 `block()`을 재정의해 **값을 그대로 돌려줘서** 논블로킹 스레드에서도 오류가 안 나요(B1). 그래서 "테스트에선 됐는데 운영에선 터진다"가 생기니 이 예외에 기대지 마세요.
 

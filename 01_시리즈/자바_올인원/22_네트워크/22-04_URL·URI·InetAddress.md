@@ -226,7 +226,7 @@ tags: [java/network, level/3, interview]
 
 ### 🛠️ 직접 해보기
 
-실습 파일: `_examples/22-04/` (`AddrLab.java` — ①~④는 그 자리에서, ⑤~⑧은 `resolver/`(가짜 DNS `lab/FakeDns.java`와 `META-INF/services` 등록, 자식 프로그램 `lab/DnsChild.java`)를 `work/`에 컴파일해 설정을 바꾼 자식 JVM으로 돌리고 지워요 / 퀴즈 확인 `quiz/Quiz.java`)
+실습 파일: `_examples/22-04/` (`AddrLab.java` — ①\~④는 그 자리에서, ⑤\~⑧은 `resolver/`(가짜 DNS `lab/FakeDns.java`와 `META-INF/services` 등록, 자식 프로그램 `lab/DnsChild.java`)를 `work/`에 컴파일해 설정을 바꾼 자식 JVM으로 돌리고 지워요 / 퀴즈 확인 `quiz/Quiz.java`)
 
 > [!todo] 🛠️ 실습
 > ```bash

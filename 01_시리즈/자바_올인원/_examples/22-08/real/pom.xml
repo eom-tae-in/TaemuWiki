@@ -1,0 +1,50 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>java-all-in-one</groupId>
+  <artifactId>rpc-lab</artifactId>
+  <version>1</version>
+  <properties>
+    <maven.compiler.release>25</maven.compiler.release>
+    <maven.compiler.parameters>true</maven.compiler.parameters>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <main>RpcLab</main>
+  </properties>
+  <dependencies>
+    <dependency><groupId>io.grpc</groupId><artifactId>grpc-netty-shaded</artifactId><version>1.86.0</version></dependency>
+    <dependency><groupId>io.grpc</groupId><artifactId>grpc-protobuf</artifactId><version>1.86.0</version></dependency>
+    <dependency><groupId>io.grpc</groupId><artifactId>grpc-stub</artifactId><version>1.86.0</version></dependency>
+    <dependency><groupId>com.google.protobuf</groupId><artifactId>protobuf-java</artifactId><version>4.37.1</version></dependency>
+    <dependency><groupId>tools.jackson.core</groupId><artifactId>jackson-databind</artifactId><version>3.1.9</version></dependency>
+  </dependencies>
+  <build>
+    <directory>build</directory>  <!-- target 대신 build: 저장소의 .gitignore에 맞춤 -->
+    <plugins>
+      <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.16.0</version></plugin>
+      <plugin>
+        <!-- src/main/protobuf/*.proto → 자바 코드(build/generated-sources). protoc 실행 파일도 메이븐이 받아 와요 -->
+        <groupId>io.github.ascopes</groupId><artifactId>protobuf-maven-plugin</artifactId><version>5.1.13</version>
+        <configuration>
+          <protoc>4.37.1</protoc>
+          <plugins>
+            <plugin kind="binary-maven"><groupId>io.grpc</groupId><artifactId>protoc-gen-grpc-java</artifactId><version>1.86.0</version></plugin>
+          </plugins>
+        </configuration>
+        <executions><execution><goals><goal>generate</goal></goals></execution></executions>
+      </plugin>
+      <plugin><artifactId>maven-resources-plugin</artifactId><version>3.3.1</version></plugin>
+      <plugin>
+        <!-- mvn -q compile exec:exec → 새 JVM에서 실습 프로그램 실행 -->
+        <groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.5.0</version>
+        <configuration>
+          <executable>${java.home}/bin/java</executable>
+          <arguments>
+            <argument>-Dstdout.encoding=UTF-8</argument>
+            <argument>-Dstderr.encoding=UTF-8</argument>
+            <argument>-classpath</argument><classpath/>
+            <argument>${main}</argument>
+          </arguments>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

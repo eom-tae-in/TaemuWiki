@@ -50,7 +50,7 @@ ScheduledFuture<?> dly  = s.scheduleWithFixedDelay(task, 0, 100, TimeUnit.MILLIS
 | 10 ms | 10.220 ms | 10.304 ms |
 | 100 ms | 100.353 ms | 101.077 ms |
 
-"정확히 그 시각"이 아니라 **"그 시각 이후 가능한 빨리"**예요. 짧은 지연일수록 운영체제의 스케줄링 오차가 상대적으로 커요.
+"정확히 그 시각"이 아니라 **"그 시각 이후 가능한 빨리"예요**. 짧은 지연일수록 운영체제의 스케줄링 오차가 상대적으로 커요.
 
 **핵심 정리** — `schedule`(한 번), `scheduleAtFixedRate`(시작 시각 기준 주기), `scheduleWithFixedDelay`(종료 후 쉬는 시간 기준 주기). 지연은 "그 시각 이후 가능한 빨리" — 100 ms 요청에 평균 100.35 ms.
 

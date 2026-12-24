@@ -347,6 +347,8 @@ Gradle 자체도 자바 프로그램이에요. 매번 JVM을 띄우면 클래스
 > [!todo] 🛠️ 실습
 > ```bash
 > cd _examples/20-07
+> # Gradle 8은 JDK 25에서 돌지 못해요(25는 Gradle 9.1부터). JAVA_HOME만 21로 두고, 실습은 java 25로 실행해요
+> export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64      # 내 컴퓨터의 JDK 21 폴더로 바꾸기
 > java -Dstdout.encoding=UTF-8 GradleLab.java          # PATH에 gradle(8.x) 필요, 전부 --offline, 끝에 데몬을 멈춤
 > cd work
 > gradle --offline :app:compileJava --info | grep "not up-to-date"     # 왜 다시 실행했는지 Gradle이 말해 줌

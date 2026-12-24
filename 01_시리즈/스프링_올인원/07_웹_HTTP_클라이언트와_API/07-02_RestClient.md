@@ -369,7 +369,7 @@ Boot의 `@RestClientTest`는 이 서버를 Boot 빌더에 자동으로 묶는 �
 
 > [!warning] ⚠️ 함정 2: 로그만 남기는 `onStatus`가 엉뚱한 예외를 낸다
 > **증상**: `onStatus(HttpStatusCode::is4xxClientError, (req, res) -> log…)`로 로그만 남겼더니 404에서 `RestClientException: Error while extracting response for type [cafe.Payment] and content type [application/problem+json]`이 나요(실행 확인).
-> **원인**: 맞는 처리기가 **예외를 안 던지면** 오류로 보지 않아요. 기본 처리기를 건너뛰고 오류 본문을 `Payment`로 읽다가 `amount`가 없어 실패했어요. 필드가 모두 객체 타입이면 예외도 없이 **빈 `Payment`**가 와요.
+> **원인**: 맞는 처리기가 **예외를 안 던지면** 오류로 보지 않아요. 기본 처리기를 건너뛰고 오류 본문을 `Payment`로 읽다가 `amount`가 없어 실패했어요. 필드가 모두 객체 타입이면 예외도 없이 **빈 `Payment`가** 와요.
 > **해결**: 처리기는 반드시 던져요. 오류를 값으로 바꾸려면 `exchange`를 써요(5.2 ⑥).
 
 > [!warning] ⚠️ 함정 3: 응답 로그 인터셉터를 넣었더니 본문이 `null`

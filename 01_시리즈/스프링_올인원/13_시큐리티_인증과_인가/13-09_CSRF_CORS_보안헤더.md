@@ -19,17 +19,17 @@ tags: [spring, spring/security]
 > 🎯 **이 장이 답하는 질문**: 시큐리티의 기본 방어 기능은 어떻게 설정하고, 언제 끌까?
 >
 > 이 장을 마치면,
-> - CSRF 토큰의 두 저장 방식(세션 동기화 토큰·쿠키)과 **BREACH 방어(XOR)**를 **설명할 수 있어요**
-> - 7.0의 **`csrf.spa()`**로 SPA에 CSRF를 **설정할 수 있어요**
+> - CSRF 토큰의 두 저장 방식(세션 동기화 토큰·쿠키)과 **BREACH 방어(XOR)를** **설명할 수 있어요**
+> - 7.0의 **`csrf.spa()`로** SPA에 CSRF를 **설정할 수 있어요**
 > - STATELESS API에서 CSRF를 **꺼도 되는 근거**를 말하고 판단할 수 있어요
-> - CORS 설정과 **사전 요청(preflight)**의 흐름을 이해하고, 7.1의 `PreFlightRequestFilter`를 **고를 수 있어요**
-> - HSTS·CSP·프레임 옵션 등 **보안 헤더**와 **`StrictHttpFirewall`**을 상황에 맞게 **조정할 수 있어요**
+> - CORS 설정과 **사전 요청(preflight)의** 흐름을 이해하고, 7.1의 `PreFlightRequestFilter`를 **고를 수 있어요**
+> - HSTS·CSP·프레임 옵션 등 **보안 헤더**와 **`StrictHttpFirewall`을** 상황에 맞게 **조정할 수 있어요**
 >
 > ⏱ 40분 · 난이도 🟡 실무 · 선수 지식: [[12-02_웹_공격의_이해|12-02 웹 공격]], [[06-12_CORS|06-12 CORS]], [[13-03_폼_로그인과_로그아웃|13-03 로그인 CSRF]] · 📌 기준 Spring Security 7.1 · Framework 7.0 · Boot 4.1 (확인 2026-11-11)
 
 > **한 줄 요약**: [[12-02_웹_공격의_이해|12-02]]에서 본 기본 방어들은 **기본으로 켜져 있고**, 이 장은 그걸 **앱 구조에 맞게 조정**하는 법이에요. 쿠키로 인증하는 SPA는 CSRF를 끄지 말고 `csrf.spa()`로 쿠키 → 헤더 토큰 전달을 켜고, 다른 출처의 프론트엔드는 **CORS**로 명시적으로 허용하고, 헤더는 기본값 위에 **CSP·HSTS**를 더해요. 끄는 건 **근거가 있을 때만**이에요.
 
-🗺 **지금 어디쯤?** `시큐리티` › `13 Spring Security ② 인증과 인가` › **CSRF · CORS · 보안 헤더** — 앞 장들에서 인증과 인가를 다 봤어요. 이 장에서는 그 둘과 별개로 동작하는 **브라우저 대상 방어 장치**를 설정하고, 다음 장에서는 7.0의 새 기능 **다중 인증(MFA)**을 봐요.
+🗺 **지금 어디쯤?** `시큐리티` › `13 Spring Security ② 인증과 인가` › **CSRF · CORS · 보안 헤더** — 앞 장들에서 인증과 인가를 다 봤어요. 이 장에서는 그 둘과 별개로 동작하는 **브라우저 대상 방어 장치**를 설정하고, 다음 장에서는 7.0의 새 기능 **다중 인증(MFA)을** 봐요.
 
 ---
 
@@ -137,7 +137,7 @@ sequenceDiagram
 
 | 방법 | 동작 |
 |---|---|
-| 이름이 **`corsConfigurationSource`**인 `UrlBasedCorsConfigurationSource` 빈 등록 | 시큐리티가 **자동으로** `cors()`를 켜고, 그 이름의 빈으로 `CorsFilter`를 만들어 체인(헤더 필터 다음)에 넣어요 |
+| 이름이 **`corsConfigurationSource`인** `UrlBasedCorsConfigurationSource` 빈 등록 | 시큐리티가 **자동으로** `cors()`를 켜고, 그 이름의 빈으로 `CorsFilter`를 만들어 체인(헤더 필터 다음)에 넣어요 |
 | `http.cors(withDefaults())` + Spring MVC CORS 설정 | 소스 빈이 없으면 MVC의 CORS 설정(`@CrossOrigin`, `WebMvcConfigurer`)을 써요 |
 | 7.1 `cors(c -> c.preFlightRequestHandler(handler))` | 사전 요청만 프레임워크의 `PreFlightRequestHandler`로 처리하는 `PreFlightRequestFilter`를 `CorsFilter` 자리 앞에 넣어요 (소스와 함께 쓰면 시작 오류) |
 | `cors(c -> c.disable())` | 시큐리티의 CORS **지원을** 끔 — 브라우저 보호는 그대로라 다른 출처 프론트엔드가 **못 씀** |
@@ -353,7 +353,7 @@ http.csrf(csrf -> csrf.spa().csrfTokenRepository(repo));   // spa() 뒤에 저�
 
 > [!info]- 🔬 소스 코드로 확인 2 — CORS가 체인에 들어가는 방식 (펼치기)
 > - `HttpSecurityConfiguration#applyCorsIfAvailable()`: `UrlBasedCorsConfigurationSource` 빈이 있으면 체인에 `cors(withDefaults())`를 **자동** 적용해요. 레퍼런스도 "`UrlBasedCorsConfigurationSource` 인스턴스가 있을 때만 자동 구성"이라고 적어요.
-> - `CorsConfigurer#getCorsFilter()`: ① `configurationSource(…)`로 직접 준 소스 → ② 이름이 `corsFilter`인 빈 → ③ 이름이 **`corsConfigurationSource`**인 빈(`CORS_CONFIGURATION_SOURCE_BEAN_NAME`) → ④ 없으면 Spring MVC의 `HandlerMappingIntrospector`(`mvcHandlerMappingIntrospector`)가 가진 CORS 설정. 만든 `CorsFilter`는 순번표 자리(`HeaderWriterFilter` 다음, `CsrfFilter` 앞)에 들어가요. 빈을 **이름으로** 찾는다는 점이 문제 2의 함정이에요. 7.1에서 `preFlightRequestHandler(…)`가 지정되면 `CorsFilter` 대신 프레임워크의 `PreFlightRequestFilter`를 넣고, 소스와 핸들러를 함께 주면 시작 시 오류예요.
+> - `CorsConfigurer#getCorsFilter()`: ① `configurationSource(…)`로 직접 준 소스 → ② 이름이 `corsFilter`인 빈 → ③ 이름이 **`corsConfigurationSource`인** 빈(`CORS_CONFIGURATION_SOURCE_BEAN_NAME`) → ④ 없으면 Spring MVC의 `HandlerMappingIntrospector`(`mvcHandlerMappingIntrospector`)가 가진 CORS 설정. 만든 `CorsFilter`는 순번표 자리(`HeaderWriterFilter` 다음, `CsrfFilter` 앞)에 들어가요. 빈을 **이름으로** 찾는다는 점이 문제 2의 함정이에요. 7.1에서 `preFlightRequestHandler(…)`가 지정되면 `CorsFilter` 대신 프레임워크의 `PreFlightRequestFilter`를 넣고, 소스와 핸들러를 함께 주면 시작 시 오류예요.
 > - `CorsFilter`(spring-web): `CorsUtils.isPreFlightRequest()`면 `DefaultCorsProcessor`가 허용 헤더를 쓰고 **체인을 끝내요**(인가까지 가지 않음). 허용되지 않으면 403과 `"Invalid CORS request"`.
 >
 > 📁 `spring-security-config/.../configurers/CorsConfigurer.java`, `.../configuration/HttpSecurityConfiguration.java` / `spring-web/.../web/filter/CorsFilter.java`, `PreFlightRequestFilter.java`, `.../cors/DefaultCorsProcessor.java`
@@ -437,7 +437,7 @@ http.csrf(csrf -> csrf.spa().csrfTokenRepository(repo));   // spa() 뒤에 저�
 > 1. 출처 끝의 **`/`** — 출처는 `스킴://호스트[:포트]`라 경로 슬래시가 붙으면 브라우저가 보낸 `Origin: https://app.springcafe.com`과 일치하지 않아요(최근 스프링은 끝 슬래시를 정리해 주기도 하지만, 정확히 쓰는 게 안전해요).
 > 2. 허용 메서드에 **POST가 없어요**.
 > 3. 허용 헤더가 없어 사전 요청의 `Access-Control-Request-Headers: content-type, x-xsrf-token`이 거부돼요. `setAllowedHeaders(List.of("Content-Type", "X-XSRF-TOKEN"))`를 추가해요.
-> 4. **빈 이름과 타입**이 가장 큰 문제예요. 시큐리티의 `CorsConfigurer`는 이름이 **`corsConfigurationSource`**인 빈을 찾는데, 이 빈의 이름은 메서드 이름인 `cors`예요. 게다가 반환 타입이 `CorsConfigurationSource`라 `UrlBasedCorsConfigurationSource` 타입으로 찾는 자동 적용 조건에도 걸리지 않아요. 결국 이 설정은 쓰이지 않고 MVC CORS 설정(없음)으로 넘어가요. 메서드 이름을 `corsConfigurationSource`로, 반환 타입을 `UrlBasedCorsConfigurationSource`로 바꾸거나 `http.cors(c -> c.configurationSource(cors()))`로 직접 넘겨요.
+> 4. **빈 이름과 타입**이 가장 큰 문제예요. 시큐리티의 `CorsConfigurer`는 이름이 **`corsConfigurationSource`인** 빈을 찾는데, 이 빈의 이름은 메서드 이름인 `cors`예요. 게다가 반환 타입이 `CorsConfigurationSource`라 `UrlBasedCorsConfigurationSource` 타입으로 찾는 자동 적용 조건에도 걸리지 않아요. 결국 이 설정은 쓰이지 않고 MVC CORS 설정(없음)으로 넘어가요. 메서드 이름을 `corsConfigurationSource`로, 반환 타입을 `UrlBasedCorsConfigurationSource`로 바꾸거나 `http.cors(c -> c.configurationSource(cors()))`로 직접 넘겨요.
 
 **문제 3. (설계 선택)** 각 체인에서 CSRF를 어떻게 할까요?
 - (A) Thymeleaf 관리자 화면 — 세션 로그인

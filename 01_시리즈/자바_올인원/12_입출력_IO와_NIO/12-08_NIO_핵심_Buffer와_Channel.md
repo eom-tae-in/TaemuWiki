@@ -341,7 +341,7 @@ while (in.read(buf) != -1 || buf.position() > 0) {   // 더 읽을 게 있거나
 
 ### 🔗 근거
 
-- 실행 확인(JDK 25.0.4, 리눅스): `BufDemo.java`(①~⑨, ⑤⑥⑦은 두 번 실행), 🔮(⑥ +129~130 MiB / +0~1 MiB), 퀴즈 1(`3 10 7`)·퀴즈 2(`513 0`)
+- 실행 확인(JDK 25.0.4, 리눅스): `BufDemo.java`(①\~⑨, ⑤⑥⑦은 두 번 실행), 🔮(⑥ +129\~130 MiB / +0\~1 MiB), 퀴즈 1(`3 10 7`)·퀴즈 2(`513 0`)
 - JDK 25 소스: `sun/nio/ch/IOUtil.java`(힙 버퍼 → `Util.getTemporaryDirectBuffer` → 복사 후 쓰기), `sun/nio/ch/Util.java`(`unsafe.allocateMemory`, 스레드별 `BufferCache`, `jdk.nio.maxCachedBufferSize`), `java/nio/DirectByteBuffer.java`(`Bits.reserveMemory` → `UNSAFE.allocateMemory` → `setMemory(…, 0)` → `Cleaner.create`), `java/nio/Bits.java`(한도 초과 시 `System.gc()` 후 최대 9번 재시도, `MAX_SLEEPS = 9`), `java/nio/channels/spi/AbstractInterruptibleChannel.java`(인터럽트 시 닫기)
 - JDK 25 API 문서: `java.nio.Buffer`(불변식, "not safe for use by multiple concurrent threads"), `ByteBuffer`(기본 `BIG_ENDIAN`, `slice`·`duplicate`), `FileChannel.read(ByteBuffer, long)`, `InterruptibleChannel`
 - JSR 51 · JDK-8147468(`jdk.nio.maxCachedBufferSize`) · JEP 454(FFM API) · 리눅스 매뉴얼 `pread(2)`·`readv(2)`

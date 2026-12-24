@@ -19,7 +19,7 @@ tags: [spring, spring/boot]
 > 🎯 **이 장이 답하는 질문**: '서버가 살아 있음'과 '요청을 받을 준비가 됨'은 어떻게 다를까?
 >
 > 이 장을 마치면,
-> - `HealthIndicator`의 결과가 **상태 집계(`status.order`)**로 하나의 상태와 **HTTP 코드(200/503)**가 되는 과정을 설명할 수 있어요
+> - `HealthIndicator`의 결과가 **상태 집계(`status.order`)로** 하나의 상태와 **HTTP 코드(200/503)가** 되는 과정을 설명할 수 있어요
 > - **헬스 그룹**으로 용도별 체크(운영·프로브)를 나눌 수 있어요
 > - **liveness vs readiness**(`AvailabilityState`)의 차이와, **외부 의존성을 liveness에 넣으면 안 되는 이유**를 실행 결과로 보여줄 수 있어요
 > - Boot 4에서 **프로브가 기본으로 켜진다**는 것과 `/livez`·`/readyz` 경로를 알아요
@@ -147,7 +147,7 @@ spring.ssl.bundle.jks.soon.keystore.location=file:certs/soon.p12     # SSL 번�
 management.health.ssl.certificate-validity-warning-threshold=14d     # 기본 14일
 ```
 
-5.3: 5일 남은 인증서는 **`expiringChains`**, 365일짜리는 `validChains`, 컴포넌트 상태는 **`UP`**이에요. 만료 임박은 **경고**(세부 정보)일 뿐 DOWN이 아니고, **이미 만료·아직 유효하지 않은** 인증서가 `invalidChains`에 들어가면 DOWN이에요. 그러니 만료 임박은 이 정보를 메트릭·알림으로 연결해 미리 교체해요(인증서 정보는 `/actuator/info`의 `ssl`에서도, [[16-01_Actuator|16-01]]).
+5.3: 5일 남은 인증서는 **`expiringChains`**, 365일짜리는 `validChains`, 컴포넌트 상태는 **`UP`이에요**. 만료 임박은 **경고**(세부 정보)일 뿐 DOWN이 아니고, **이미 만료·아직 유효하지 않은** 인증서가 `invalidChains`에 들어가면 DOWN이에요. 그러니 만료 임박은 이 정보를 메트릭·알림으로 연결해 미리 교체해요(인증서 정보는 `/actuator/info`의 `ssl`에서도, [[16-01_Actuator|16-01]]).
 
 ### 4.7 커스텀 `HealthIndicator`
 

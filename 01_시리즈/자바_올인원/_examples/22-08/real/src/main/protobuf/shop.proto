@@ -1,0 +1,34 @@
+edition = "2023";
+package shop;
+option java_package = "shop.proto";
+option java_multiple_files = true;
+option features.field_presence = IMPLICIT;      // proto3처럼: 기본값이면 싣지 않아요
+
+message Order {
+  int64  id         = 1;
+  string item       = 2;
+  int32  qty        = 3;
+  string price      = 4;
+  int64  at_seconds = 5;
+  repeated string tags = 6;
+}
+message OrderOld {                               // 필드 1~3만 아는 옛 스키마
+  int64  id   = 1;
+  string item = 2;
+  int32  qty  = 3;
+}
+message OrderReused {                            // ✗ 4번(price)을 지우고 다른 뜻으로 다시 쓴 스키마
+  int64  id     = 1;
+  string coupon = 4;
+}
+message Numbers { int64 plain = 1; sint64 zigzag = 2; }
+
+service OrderService {
+  rpc Place (PlaceRequest) returns (PlaceReply);
+  rpc Watch (WatchRequest) returns (stream OrderEvent);   // 서버 스트리밍
+}
+service StockService { rpc Reserve (PlaceRequest) returns (PlaceReply); }
+message PlaceRequest { string item = 1; int32 qty = 2; }
+message PlaceReply { string message = 1; }
+message WatchRequest { int32 count = 1; }
+message OrderEvent { int32 seq = 1; string status = 2; }

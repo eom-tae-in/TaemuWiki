@@ -211,7 +211,7 @@ String s = switch (day) {
 | 13 | 프리뷰 2차: `break 값` → **`yield 값`** | JEP 354 |
 | 14 | **정식**: 화살표 `case ->`, 여러 라벨, `switch` 표현식, `yield` | JEP 361 |
 | 21 | 패턴 매칭 `switch`(정식), `case null`, 완전성 실패 시 `MatchException` | JEP 441 → [[05-06_switch_패턴_매칭\|05-06 switch 패턴 매칭]] |
-| 23~27 | 기본형 패턴(`case int i when …`) 프리뷰 | JEP 532 → [[05-08_기본형_패턴\|05-08 기본형 패턴]] |
+| 23~27 | 기본형 패턴(`case int i when …`) 프리뷰, 28에서 철회 | JEP 532 → [[05-08_기본형_패턴\|05-08 기본형 패턴]] |
 
 ### ⚠️ 흔한 오해
 

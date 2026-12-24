@@ -1,0 +1,36 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>java-all-in-one</groupId>
+  <artifactId>mockito-lab</artifactId>
+  <version>1</version>
+  <properties>
+    <mockito.agent>-Dx=0</mockito.agent>  <!-- 에이전트로 붙이려면 -Dmockito.agent=-javaagent:<mockito-core jar 경로> -->
+    <maven.compiler.release>25</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+  <dependencies>
+    <dependency><groupId>org.mockito</groupId><artifactId>mockito-core</artifactId><version>5.25.0</version><scope>test</scope></dependency>
+  </dependencies>
+  <build>
+    <directory>build</directory>  <!-- target 대신 build: 저장소의 .gitignore에 맞춤 -->
+    <plugins>
+      <plugin><artifactId>maven-compiler-plugin</artifactId><version>3.16.0</version></plugin>
+      <plugin><artifactId>maven-resources-plugin</artifactId><version>3.3.1</version></plugin>
+      <plugin>
+        <!-- mvn -q test-compile exec:exec → 새 JVM에서 실습 프로그램 실행 -->
+        <groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.5.0</version>
+        <configuration>
+          <executable>${java.home}/bin/java</executable>
+          <classpathScope>test</classpathScope>
+          <arguments>
+            <argument>${mockito.agent}</argument>
+            <argument>-Dstdout.encoding=UTF-8</argument>
+            <argument>-Dstderr.encoding=UTF-8</argument>
+            <argument>-classpath</argument><classpath/>
+            <argument>shop.MockitoLab</argument>
+          </arguments>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

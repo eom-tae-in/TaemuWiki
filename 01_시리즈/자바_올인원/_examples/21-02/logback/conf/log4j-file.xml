@@ -1,0 +1,4 @@
+<Configuration>
+  <Appenders><File name="FILE" fileName="${sys:out}" append="false"><PatternLayout pattern="%level %msg%n"/></File></Appenders>
+  <Loggers><Root level="INFO"><AppenderRef ref="FILE"/></Root></Loggers>
+</Configuration>

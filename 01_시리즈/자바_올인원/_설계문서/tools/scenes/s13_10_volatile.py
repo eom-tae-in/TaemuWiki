@@ -86,7 +86,7 @@ a.add(a.path_arrow("M 730 158 C 762 170, 762 186, 734 194", "green", sw=2, dash=
 okmark(760, 176, [2])
 # ③ happens-before
 a.add(a.arrow(312, 262, 468, 216, "green", sw=2.8), show=[3])
-a.add(a.badge(338, 178, "happens-before", "green", size=11.5), show=[3])
+a.add(a.badge(338, 178, "happens-before", "green", size=12), show=[3])
 for y in (144, 186):
     a.add(a.rect(60, y, 250, 30, "none", C["green"][0], rx=7, sw=2.6), show=[3])
 for y in (270, 320):

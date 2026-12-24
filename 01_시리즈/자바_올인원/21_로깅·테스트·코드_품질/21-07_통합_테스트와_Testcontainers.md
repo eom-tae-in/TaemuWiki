@@ -15,7 +15,7 @@ tags: [java/testing, level/3, interview]
 
 > [!abstract] 🧭 이 노트의 자리
 > **앞에서**(21-06) 목은 "우리의 가정"을 재현할 뿐이고, 경계 너머는 어디선가 진짜로 확인해야 한다고 했어요. 그 "어디선가"가 **통합 테스트**예요.
-> **이 노트**에서는 저장소 클래스를 메모리 DB(H2)에 붙여 진짜 SQL로 테스트했어요. 기본키 중복은 `SQLState 23505`, 음수 금액은 체크 제약 `23513`으로 잡혔고, 테스트마다 트랜잭션을 되돌려 흔적이 남지 않았어요. 그다음 **진짜 PostgreSQL 16을 테스트용으로 띄웠다 지웠어요**(약 0.7~0.9초 + 시작 0.1초). Testcontainers가 컨테이너로 하는 일을 프로세스로 한 거예요. 같은 SQL 일곱 개를 H2·H2(PostgreSQL 모드)·진짜 PostgreSQL에 돌리자 문자 정렬(`A,B,a,b` vs `a,A,b,B`), `ON CONFLICT` 업서트, `JSONB` 연산자에서 결과가 갈렸어요. 마지막으로 HTTP 스텁 서버를 띄워 외부 API의 500·느림·이상한 본문·꺼짐을 어댑터가 모두 하나의 예외로 바꾸는지 확인했어요.
+> **이 노트**에서는 저장소 클래스를 메모리 DB(H2)에 붙여 진짜 SQL로 테스트했어요. 기본키 중복은 `SQLState 23505`, 음수 금액은 체크 제약 `23513`으로 잡혔고, 테스트마다 트랜잭션을 되돌려 흔적이 남지 않았어요. 그다음 **진짜 PostgreSQL 16을 테스트용으로 띄웠다 지웠어요**(약 0.7~0.9초 + 시작 0.1초). Testcontainers가 컨테이너로 하는 일을 프로세스로 한 거예요. 진짜 Testcontainers 2.0.5로도 돌려서, 테스트 JVM이 죽어도 컨테이너가 치워지는 것과 **태그만 다른 두 PostgreSQL 이미지가 문자열을 다르게 정렬하는 것**을 봤어요. 같은 SQL 일곱 개를 H2·H2(PostgreSQL 모드)·진짜 PostgreSQL에 돌리자 문자 정렬(`A,B,a,b` vs `a,A,b,B`), `ON CONFLICT` 업서트, `JSONB` 연산자에서 결과가 갈렸어요. 마지막으로 HTTP 스텁 서버를 띄워 외부 API의 500·느림·이상한 본문·꺼짐을 어댑터가 모두 하나의 예외로 바꾸는지 확인했어요.
 > **다음**은 테스트를 어떻게 설계하고 먼저 쓰는지예요: [[21-08_좋은_테스트_설계와_TDD|21-08 좋은 테스트 설계와 TDD]]
 >
 > **본편** 약 35분 · **🔎 더 깊이**는 두 번째 읽을 때 · 난이도 🌳 Lv3
@@ -59,7 +59,7 @@ DB 준비(첫 연결 + 스키마) 383~552 ms
 다른_테스트의_흔적이_없나  → 남은 행 0
 ```
 
-- **제약은 DB가 확인해요.** 기본키 중복(`23505`)과 `CHECK (amount >= 0)` 위반(`23513`)은 자바 코드가 아니라 DB의 규칙이라, 목으로는 확인할 수 없어요. `SQLState`는 표준이라 DB가 달라도 같은 값이에요(4절에서 PostgreSQL도 `23505`).
+- **제약은 DB가 확인해요.** 기본키 중복(`23505`)과 `CHECK (amount >= 0)` 위반(`23513`)은 자바 코드가 아니라 DB의 규칙이라, 목으로는 확인할 수 없어요. `SQLState`는 앞 두 자리가 표준 분류라, `23`으로 시작하면 어느 DB든 **무결성 제약 위반**이에요. 뒤 세 자리까지 같다고 믿으면 안 돼요. 기본키 중복은 H2도 PostgreSQL도 `23505`였지만, 체크 제약 위반은 H2가 `23513`, PostgreSQL이 `23514`였어요(실측).
 - **테스트마다 트랜잭션을 되돌리면** 서로 흔적이 남지 않아요(21-03의 독립성). 연결의 자동 커밋을 끄고 테스트가 끝나면 `rollback()`. 스프링의 `@Transactional` 테스트, `@DataJpaTest`가 기본으로 이렇게 해요. 단, 이 방법이 통하지 않는 경우가 있어요. 코드가 **별도 트랜잭션**(`REQUIRES_NEW`)을 열거나, **다른 스레드**에서 DB를 쓰거나(비동기 처리), 이미 커밋된 결과를 다른 연결에서 확인해야 하는 경우예요. 그땐 테스트 전에 테이블을 비우는 방식(TRUNCATE)을 써요.
 - 메모리 DB에는 함정이 하나 있어요. H2 메모리 DB는 **마지막 연결이 닫히면 사라져요.** `DB_CLOSE_DELAY=-1`을 URL에 붙여야 JVM이 살아 있는 동안 유지돼요(퀴즈 2).
 
@@ -85,7 +85,7 @@ FOR UPDATE SKIP LOCKED   | 1             | 1                  | 1
 - **NULL 정렬**: H2 기본은 NULL이 먼저, PostgreSQL은 오름차순에서 NULL이 마지막이에요. 호환 설정(`DEFAULT_NULL_ORDERING=HIGH`)을 줘야 맞아요. 설정 하나 빠뜨리면 페이지네이션 결과가 달라져요.
 - **식별자의 대소문자**: 따옴표 없는 이름을 H2는 대문자로, PostgreSQL은 소문자로 바꿔 저장해요. 메타데이터를 읽거나 따옴표를 섞어 쓰는 코드가 여기서 깨져요.
 - **운영 DB 전용 문법**: `ON CONFLICT … DO UPDATE`(업서트)와 `JSONB` 연산자는 PostgreSQL에선 되고 H2에선 **문법 오류**예요. 이런 기능을 쓰는 순간 H2로는 그 저장소를 테스트할 수 없어요. 반대로 H2에서 테스트하려고 운영 DB의 좋은 기능을 포기하는 일도 생겨요.
-- 같은 것도 있어요(`SKIP LOCKED`, 표준 `SQLState`). 문제는 **어느 것이 다른지 미리 알 수 없다**는 거예요.
+- 같은 것도 있어요(`SKIP LOCKED`, 중복 키의 `SQLState`). 문제는 **어느 것이 다른지 미리 알 수 없다**는 거예요.
 
 그래서 오늘날의 권장은 **운영과 같은 DB·같은 메이저 버전으로 통합 테스트**하는 거예요. 그걸 쉽게 해 주는 게 Testcontainers예요.
 
@@ -93,13 +93,13 @@ FOR UPDATE SKIP LOCKED   | 1             | 1                  | 1
 
 ## 5. Testcontainers — 진짜를 띄웠다 버리기
 
-Testcontainers는 테스트가 시작될 때 Docker로 컨테이너(예: `postgres:16`)를 띄우고, 준비될 때까지 기다리고, 접속 정보를 알려 주고, 테스트가 끝나면 지워요(실행하지 않은 예시 — 이 환경엔 Docker가 없어요).
+Testcontainers는 테스트가 시작될 때 Docker로 컨테이너(예: `postgres:16`)를 띄우고, 준비될 때까지 기다리고, 접속 정보를 알려 주고, 테스트가 끝나면 지워요.
 
 ```java
 @Testcontainers
 class OrderRepositoryIT {
     @Container                                                          // static이면 클래스의 테스트들이 컨테이너 하나를 공유
-    static PostgreSQLContainer<?> pg = new PostgreSQLContainer<>("postgres:16-alpine");
+    static final PostgreSQLContainer pg = new PostgreSQLContainer("postgres:16");
 
     @Test
     void 업서트로_재고를_더한다() throws SQLException {
@@ -110,7 +110,7 @@ class OrderRepositoryIT {
 }
 ```
 
-이 환경엔 Docker가 없어서, Testcontainers가 하는 일을 **설치된 PostgreSQL 16을 프로세스로** 띄워 그대로 해 봤어요.
+먼저 Testcontainers가 하는 일을 **설치된 PostgreSQL 16을 프로세스로** 띄워 손으로 해 보고, 그다음 진짜로 돌렸어요.
 
 ```text
 ③ 테스트용 진짜 PostgreSQL 16                                              (실측, 실행마다 조금씩 다름)
@@ -119,14 +119,42 @@ initdb(빈 데이터 폴더 만들기)     약 680~920 ms
 멈추고 데이터 폴더 지우기         약 830~850 ms
 ```
 
+```text
+⑤ Testcontainers 2.0.5 (이미지는 미리 받아 둠)                             (실측, 실행마다 조금씩 다름)
+첫 컨테이너      2,354 ms   ← Docker 연결 + 감시 컨테이너 Ryuk 포함
+둘째 컨테이너      937 ms
+컨테이너 안 포트 5432 → 호스트 포트 32769, 32770
+jdbc:postgresql://localhost:32769/test?loggerLevel=OFF
+떠 있는 이미지: [postgres:16, testcontainers/ryuk:0.14.0]
+stop()             289 ms
+
+⑦ static 필드 vs 인스턴스 필드 (테스트 3개씩)
+static @Container (클래스가 공유)     컨테이너 #1, #1, #1    1,822 ms   ← 테스트마다 시작할 때 행 0 (롤백)
+@Container (테스트마다 새로)          컨테이너 #2, #3, #4    3,779 ms
+
+⑧ 테스트 JVM을 Runtime.halt로 즉사시키면
+Ryuk 켬: 약 11초 뒤 컨테이너가 사라짐
+Ryuk 끔: 20초가 지나도 컨테이너가 남아 있음
+```
+
 - **매번 새것.** 빈 DB에서 시작하니 앞 테스트의 흔적, 개발자 PC마다 다른 상태가 없어요(21-03의 반복 가능성).
 - **포트 충돌이 없어요.** Testcontainers는 컨테이너의 5432를 호스트의 **무작위 빈 포트**에 연결하고 그 번호를 알려 줘요(`getJdbcUrl()`). 실습도 소켓 폴더와 별도 포트를 써서 기본 PostgreSQL과 부딪히지 않게 했어요. 테스트가 병렬로 돌아도 서로 안 부딪혀요.
-- **비용은 시작 시간.** 실측으로 프로세스만 띄워도 1초 남짓이고, 컨테이너는 이미지 내려받기(처음 한 번)와 컨테이너 시작이 더해져 보통 수 초예요. 그래서 컨테이너를 테스트마다가 아니라 **테스트 클래스(또는 전체 실행)마다 하나** 띄우는 게 표준이에요(`static` 필드, 여러 클래스가 공유하는 "싱글턴 컨테이너" 패턴). 그 대신 테스트끼리는 3절의 롤백이나 테이블 비우기로 격리해요.
-- **뒷정리 보장.** 테스트 JVM이 비정상 종료해도 컨테이너가 남지 않게, Testcontainers는 감시용 작은 컨테이너(Ryuk)를 함께 띄워 JVM 연결이 끊기면 남은 컨테이너를 지워요.
+- **비용은 시작 시간.** 실측으로 컨테이너 하나에 1초 안팎, 맨 처음엔 Docker 연결과 Ryuk까지 2초 남짓이었어요. 이미지 내려받기(처음 한 번)는 따로 더 걸려요. 그래서 컨테이너를 테스트마다가 아니라 **테스트 클래스(또는 전체 실행)마다 하나** 띄우는 게 표준이에요(`static` 필드, 여러 클래스가 공유하는 "싱글턴 컨테이너" 패턴). 그 대신 테스트끼리는 3절의 롤백이나 테이블 비우기로 격리해요.
+- **뒷정리 보장.** 테스트 JVM이 비정상 종료해도 컨테이너가 남지 않게, Testcontainers는 감시용 작은 컨테이너(Ryuk)를 함께 띄워 JVM 연결이 끊기면 남은 컨테이너를 지워요. 실측 ⑧처럼 JVM이 즉사해도 십여 초 뒤에 치워졌고, Ryuk를 끄자 그대로 남았어요. CI에서 "권한 문제로 Ryuk를 껐다"면 남은 컨테이너를 치우는 일은 이제 여러분 몫이에요.
+- **이미지 태그까지 운영과 맞추세요.** 버전이 같아도 태그가 다르면 다른 DB일 수 있어요. 같은 여섯 글자를 정렬해 봤어요.
+
+  ```text
+  ⑥ 문자 정렬 b,B,a,A,나,가                                                    (실측)
+  postgres:16         가,나,a,A,b,B    datcollate=en_US.utf8   16.16 (Debian)
+  postgres:16-alpine  A,B,a,b,가,나    datcollate=en_US.utf8   16.16
+  둘 다 ORDER BY x COLLATE "en-US-x-icu" → a,A,b,B,가,나
+  ```
+
+  둘 다 설정은 똑같이 `en_US.utf8`이라고 말하는데 순서가 달라요. Alpine의 C 라이브러리(musl)는 로캘별 정렬 규칙을 지원하지 않아서 **문자 코드 순**이 되고, Debian(glibc)은 한글을 영문 앞에 놓았어요. 받기 가볍다고 테스트에만 `-alpine`을 쓰면, 4절에서 H2로 겪은 문제를 그대로 다시 겪어요. 정렬이 요구사항이면 마지막 줄처럼 ICU 콜레이션을 SQL에 적어 이미지에 기대지 않는 게 가장 튼튼해요.
 - **스키마는 마이그레이션으로.** 테스트용 DB에 테이블을 손으로 만들지 말고, 운영에 쓰는 Flyway·Liquibase 마이그레이션을 그대로 돌려요. 마이그레이션 스크립트 자체도 테스트되는 셈이에요.
 - 스프링 부트 3.1부터는 `@ServiceConnection`을 붙이면 컨테이너의 접속 정보를 데이터 소스 설정에 자동으로 연결해 줘요(이전엔 `@DynamicPropertySource`로 직접).
 
-**핵심 정리** — Testcontainers = 운영과 같은 DB를 무작위 포트로 띄우고, 기다리고, 알려 주고, 지우기. 실측으로 진짜 PostgreSQL을 띄우는 데 1초 남짓 — 그래서 클래스·실행 단위로 공유하고 테스트끼리는 롤백·비우기로 격리해요.
+**핵심 정리** — Testcontainers = 운영과 같은 DB를 무작위 포트로 띄우고, 기다리고, 알려 주고, 지우기(실측: JVM이 즉사해도 Ryuk가 지움). 이미지 태그까지 운영과 맞춰요(실측: `-alpine`은 정렬이 다름). 컨테이너를 띄우는 데 1초 남짓이라 클래스·실행 단위로 공유하고 테스트끼리는 롤백·비우기로 격리해요.
 
 ## 6. HTTP 통합 — 실패 방식까지 확인하기
 
@@ -172,7 +200,7 @@ class RateClient {                                       // 우리 어댑터: �
 > 1. 통합 테스트 = 바깥 시스템과의 맞물림(SQL·제약·직렬화·타임아웃) · 바깥으로 나가는 어댑터는 통합, 로직은 단위
 > 2. 메모리 DB로 진짜 SQL·제약 확인(실측 23505·23513) · 테스트마다 롤백(실측) — `REQUIRES_NEW`·다른 스레드엔 안 통함 · H2는 `DB_CLOSE_DELAY=-1`(퀴즈 2)
 > 3. 같은 SQL, 다른 답: 문자 정렬·NULL 순서·이름 대소문자·`ON CONFLICT`·`JSONB`(실측) · 호환 모드는 일부만
-> 4. 운영과 같은 DB·버전으로 → Testcontainers: 무작위 포트·대기·접속 정보·뒷정리(Ryuk)
+> 4. 운영과 같은 DB·버전·**이미지 태그**로(실측: `postgres:16`과 `-alpine`의 정렬이 다름) → Testcontainers: 무작위 포트·대기·접속 정보·뒷정리(Ryuk, 실측)
 > 5. 진짜 PostgreSQL 띄우기 1초 남짓(실측) → 클래스·실행 단위 공유(싱글턴 컨테이너) + 테스트끼리 롤백·비우기
 > 6. 스키마는 운영 마이그레이션(Flyway·Liquibase)으로 · 스프링 `@ServiceConnection`
 > 7. HTTP 어댑터는 스텁 서버로 500·느림·이상한 본문·꺼짐을 진짜로(실측) · 공급자 변경은 계약 테스트로
@@ -188,11 +216,11 @@ class RateClient {                                       // 우리 어댑터: �
 > [!example]- 🧩 퀴즈 1: 맞는 설명을 모두 고르세요 (클릭해서 정답 확인)
 > A. H2를 PostgreSQL 호환 모드로 두면 PostgreSQL과 같은 SQL 결과가 보장된다
 > B. 테스트가 끝날 때 트랜잭션을 되돌리는 방식은 코드가 별도 트랜잭션(`REQUIRES_NEW`)으로 커밋한 데이터까지 지워 준다
-> C. 기본키 중복 같은 제약 위반의 `SQLState`(예: `23505`)는 표준이라 DB가 달라도 같은 값을 쓴다
+> C. `SQLState`가 `23`으로 시작하면 DB가 달라도 무결성 제약 위반으로 볼 수 있다
 > D. Testcontainers는 컨테이너 포트를 호스트의 무작위 포트에 연결해 테스트끼리의 포트 충돌을 피한다
 > E. HTTP 클라이언트의 타임아웃 처리는 목으로 예외를 던지게 하면 진짜 HTTP로 확인한 것과 같다
 > **정답**: C, D
-> **해설**: 호환 모드에서도 문자 정렬·업서트·JSONB가 달랐어요(A, 실측). 별도 트랜잭션은 이미 커밋돼 되돌릴 수 없어요(B). 목은 타임아웃이 정말 그 시간에 그 예외 타입으로 나는지 확인하지 못해요(E, 실측 302 ms·`HttpTimeoutException`).
+> **해설**: 앞 두 자리는 표준 분류예요(C). 뒤 세 자리는 달라질 수 있어요(체크 제약 위반이 H2는 `23513`, PostgreSQL은 `23514`, 실측). 호환 모드에서도 문자 정렬·업서트·JSONB가 달랐어요(A, 실측). 별도 트랜잭션은 이미 커밋돼 되돌릴 수 없어요(B). 목은 타임아웃이 정말 그 시간에 그 예외 타입으로 나는지 확인하지 못해요(E, 실측 302 ms·`HttpTimeoutException`).
 
 > [!example]- 🧩 퀴즈 2: H2 2.2로 실행했어요(`java -cp h2-2.2.220.jar Quiz.java`). 출력 세 줄은? (H2에서 "테이블 없음" 오류 코드는 `42104`예요) (클릭해서 정답 확인)
 > ```java
@@ -248,7 +276,7 @@ class RateClient {                                       // 우리 어댑터: �
 
 ### 🛠️ 직접 해보기
 
-실습 파일: `_examples/21-07/` (`IntegrationLab.java` — ① H2 저장소 통합 테스트와 롤백, ③ 진짜 PostgreSQL 16 띄우기·지우기, ② 같은 SQL 일곱 개를 세 DB에, ④ HTTP 스텁 서버와 어댑터 / 퀴즈 확인 `quiz/Quiz.java`)
+실습 파일: `_examples/21-07/` (`IntegrationLab.java` — ① H2 저장소 통합 테스트와 롤백, ③ 진짜 PostgreSQL 16 띄우기·지우기, ② 같은 SQL 일곱 개를 세 DB에, ④ HTTP 스텁 서버와 어댑터 / `testcontainers/` 진짜 Testcontainers 실습 ⑤~⑧ / 퀴즈 확인 `quiz/Quiz.java`)
 
 > [!todo] 🛠️ 실습
 > ```bash
@@ -257,8 +285,11 @@ class RateClient {                                       // 우리 어댑터: �
 > #   리눅스 root + PostgreSQL 16 서버 바이너리(-Dpgbin=…, 기본 /usr/lib/postgresql/16/bin) + psql 필요
 > #   postgres 사용자로 initdb하고, 데이터는 -Dpgdir(기본 /tmp/pg21lab)에 만들었다가 끝나면 지움
 > java -cp <h2-2.2.220.jar> quiz/Quiz.java
-> # Docker가 있다면: testImplementation("org.testcontainers:postgresql:<버전>"), testImplementation("org.testcontainers:junit-jupiter:<버전>")
+>
+> cd testcontainers                                    # 진짜 Testcontainers 2.0.5 (Docker와 인터넷 필요)
+> mvn -q test-compile exec:exec                        # ⑤ 띄우고 지우기 ⑥ 이미지 태그와 정렬 ⑦ static vs 인스턴스 ⑧ JVM 즉사와 Ryuk
 > ```
+> Testcontainers 2.0부터 모듈 이름과 패키지가 바뀌었어요. `org.testcontainers:postgresql` → `testcontainers-postgresql`, `junit-jupiter` → `testcontainers-junit-jupiter`, 클래스는 `org.testcontainers.containers.PostgreSQLContainer<?>` → `org.testcontainers.postgresql.PostgreSQLContainer`(타입 매개변수 없음)예요. 옛 예제를 복사할 때 가장 먼저 걸리는 부분이에요.
 > **변형 과제**
 > 1. ②에 "정수 나눗셈 `SELECT 7/2`", "`'a' || NULL`", "`SELECT CAST('2026-10-31 10:00:00.1234567' AS TIMESTAMP)`(초 이하 자릿수)"를 추가해 세 DB를 비교해 보세요. 어떤 건 같고 어떤 건 다른가요?
 > 2. PostgreSQL을 `--icu-locale=ko-KR`로 만들고 `('가'),('나'),('A'),('a'),('1')`을 정렬해 보세요. H2의 순서와 비교해요.
@@ -288,6 +319,7 @@ class RateClient {                                       // 우리 어댑터: �
 | 2017~ | JUnit 5 확장(`@Testcontainers`·`@Container`) | |
 | 2020 | 스프링 `@DynamicPropertySource`(5.2.5) — 컨테이너 접속 정보 주입 | |
 | 2023 | 스프링 부트 3.1 `@ServiceConnection`, Testcontainers를 개발 실행에도 쓰는 기능 | |
+| 2025 | Testcontainers 2.0 — 모듈 이름에 `testcontainers-` 접두어, 컨테이너 클래스가 모듈별 패키지로 | 2.0.5의 jar로 확인 |
 
 ### 🔁 다른 언어로 치면
 
@@ -327,5 +359,6 @@ class RateClient {                                       // 우리 어댑터: �
 
 ### 🔗 근거
 
-- 실행 확인(JDK 25.0.4.1, H2 2.2.220(데비안 패키지의 jar), PostgreSQL 16.15(우분투 패키지, ICU 콜레이션 `en-US`), 리눅스 6.18, Docker 없음): `IntegrationLab.java`(① H2 저장소 테스트·`SQLState`·롤백, ③ `initdb`·`pg_ctl start -w`·`stop`·삭제 시간, ② 일곱 SQL을 H2 기본·H2 PostgreSQL 모드·PostgreSQL 16에, ④ `jdk.httpserver` 스텁 서버와 `HttpClient` 300 ms 타임아웃), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint` 동일). Testcontainers는 Docker가 없어 실행하지 않았고, 그 동작은 공식 문서 기준
+- 실행 확인(JDK 25.0.4.1, H2 2.2.220(데비안 패키지의 jar), PostgreSQL 16.15(우분투 패키지, ICU 콜레이션 `en-US`), 리눅스 6.18): `IntegrationLab.java`(① H2 저장소 테스트·`SQLState`·롤백, ③ `initdb`·`pg_ctl start -w`·`stop`·삭제 시간, ② 일곱 SQL을 H2 기본·H2 PostgreSQL 모드·PostgreSQL 16에, ④ `jdk.httpserver` 스텁 서버와 `HttpClient` 300 ms 타임아웃), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint` 동일). 
+- 실행 확인(2026-12-23, JDK 25.0.5.1, Docker 29.10.1, Testcontainers 2.0.5, Ryuk 0.14.0, `postgres:16`·`postgres:16-alpine`(둘 다 16.16), pgjdbc 42.7.15, JUnit Jupiter 6.1.3): `testcontainers/`의 `TestcontainersLab`(⑤ 시작 시간·무작위 포트·Ryuk, ⑥ 두 이미지의 문자 정렬과 ICU 콜레이션, ⑦ `static`·인스턴스 `@Container`, 체크 제약의 `SQLState` 23514, ⑧ `Runtime.halt` 뒤 Ryuk 켬·끔)
 - Testcontainers 문서(JUnit 5 통합, 대기 전략, Ryuk, 재사용, PostgreSQL 모듈), H2 문서(Compatibility — PostgreSQL 모드 권장 설정, `DB_CLOSE_DELAY`), PostgreSQL 16 문서(`INSERT … ON CONFLICT`, ICU 콜레이션, NULL 정렬 기본값), 스프링 부트 문서(`@ServiceConnection`)

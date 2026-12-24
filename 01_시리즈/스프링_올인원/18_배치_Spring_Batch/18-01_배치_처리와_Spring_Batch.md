@@ -27,7 +27,7 @@ tags: [spring, spring/messaging]
 >
 > ⏱ 35분 · 난이도 🟢 입문 · 선수 지식: [[03-09_비동기와_스케줄링|03-09 @Scheduled]], [[08-04_트랜잭션_기초_DB관점|08-04 트랜잭션 기초]] (몰라도 읽을 수 있어요) · 📌 기준 Spring Framework 7.0 · Boot 4.1 · Spring Batch 6.0 (확인 2026-11-05)
 
-> **한 줄 요약**: 배치는 사람 없이 **정해진 데이터 묶음을 끝까지** 처리하는 프로그램이에요. Spring Batch는 일을 **Job → Step**으로 나눠 실행하면서 진행 상황을 **JobRepository(작업 일지)**에 적어, 실패해도 **멈춘 곳부터 다시** 돌릴 수 있게 해 줘요.
+> **한 줄 요약**: 배치는 사람 없이 **정해진 데이터 묶음을 끝까지** 처리하는 프로그램이에요. Spring Batch는 일을 **Job → Step**으로 나눠 실행하면서 진행 상황을 **JobRepository(작업 일지)에** 적어, 실패해도 **멈춘 곳부터 다시** 돌릴 수 있게 해 줘요.
 
 🗺 **지금 어디쯤?** `메시징·배치` › `18 Spring Batch와 스케줄링` › **배치 처리란** — 앞 파트에서는 이벤트와 메시지로 **일이 생길 때마다 한 건씩** 처리했어요. 이 장에서는 **모아서 한꺼번에** 처리하는 배치의 큰 그림과 첫 Job 실행을 다루고, 다음 장에서는 같은 Job을 두 번 실행하면 무슨 일이 생기는지(JobInstance · JobParameters)를 파고들어요.
 
@@ -75,7 +75,7 @@ public void settle() {
 4. **중복 실행** — 실수로 한 번 더 돌리면 같은 날 정산이 두 번 들어가요.
 5. **모두가 다시 만든다** — 레퍼런스도 표준 배치 아키텍처가 없어 **일회성 사내 솔루션이 넘쳐났다**고 적어요.
 
-**해결 아이디어**: 배치를 **Job → Step**으로 나누고 실행마다 **무엇을 · 어떤 파라미터로 · 어디까지** 했는지 **일지(JobRepository)**에 남기자. 대용량은 **N건씩 커밋**하고, 실패하면 **멈춘 곳부터** 하자. 뼈대는 프레임워크가, 업무 로직은 개발자가. 그게 Spring Batch예요.
+**해결 아이디어**: 배치를 **Job → Step**으로 나누고 실행마다 **무엇을 · 어떤 파라미터로 · 어디까지** 했는지 **일지(JobRepository)에** 남기자. 대용량은 **N건씩 커밋**하고, 실패하면 **멈춘 곳부터** 하자. 뼈대는 프레임워크가, 업무 로직은 개발자가. 그게 Spring Batch예요.
 
 ### 2.1 배치와 온라인, 무엇이 다를까
 
@@ -282,7 +282,7 @@ public class MiniBatch {
 //   reportStep COMPLETED
 ```
 
-① 일지 = 실제의 `JobRepository`. ② "이름 + 파라미터" = **JobInstance**(실제로는 식별 파라미터의 MD5를 `JOB_KEY`에 저장). ③ 시도마다 새 번호 = **JobExecution**, #1과 #2는 한 인스턴스의 두 시도예요.
+① 일지 = 실제의 `JobRepository`. ② "이름 + 파라미터" = **JobInstance**(실제로는 식별 파라미터의 MD5를 `JOB_KEY`에 저장). ③ 시도마다 새 번호 = **JobExecution**, \#1과 \#2는 한 인스턴스의 두 시도예요.
 ④ ⑦에서 끝낸 Step을 건너뛰었어요. 실제로는 `SimpleStepHandler#shouldStart()`가 판단해요. ⑤ 실패하면 뒤 Step은 돌지 않아요(`SimpleJob`도 같아요).
 ⑧ 완료된 인스턴스는 거절해요. 실제로는 `JobInstanceAlreadyCompleteException`이에요(5.4). ⑨ 날짜가 다르면 새 인스턴스예요.
 
@@ -537,7 +537,7 @@ public class SettlementLauncher {
 > 📁 `spring-boot-batch/.../autoconfigure/`의 위 클래스들 · `spring-boot-batch-jdbc/.../BatchJdbcAutoConfiguration.java`
 
 > [!info]- 🔬 소스 코드로 확인 2 — `start()`에서 Step 기록까지 (펼치기)
-> `JobOperatorFactoryBean`이 만드는 **`TaskExecutorJobOperator`**는 `SimpleJobOperator` → `TaskExecutorJobLauncher`(둘 다 6.0 deprecated)를 상속해요. 로그에 `TaskExecutorJobLauncher`가 찍히는 이유예요.
+> `JobOperatorFactoryBean`이 만드는 **`TaskExecutorJobOperator`는** `SimpleJobOperator` → `TaskExecutorJobLauncher`(둘 다 6.0 deprecated)를 상속해요. 로그에 `TaskExecutorJobLauncher`가 찍히는 이유예요.
 > 1. `TaskExecutorJobOperator#start()`(JFR `JobLaunchEvent`) → `SimpleJobOperator#start()`: incrementer가 있으면 `startNextInstance()`(함정 4), 아니면 `run()`.
 > 2. `TaskExecutorJobLauncher#createJobExecution()`: 인스턴스가 없으면 `createJobInstance()`. 있으면 실행 중 → `JobExecutionAlreadyRunningException`, `UNKNOWN` → `JobRestartException`, `COMPLETED`·`ABANDONED` → **`JobInstanceAlreadyCompleteException`**. 통과하면 `createJobExecution()` → `taskExecutor.execute(() -> job.execute(execution))`(기본 `SyncTaskExecutor`).
 > 3. `AbstractJob#execute()`: `updateStatus(STARTED)` → `beforeJob()` → `SimpleJob#doExecute()`(Step마다 `handleStep()`, `COMPLETED`가 아니면 `break`) → `finally`에서 `jobRepository.update()` → `afterJob()` → 다시 `update()`.
@@ -582,7 +582,7 @@ public class SettlementLauncher {
 
 > [!summary] 한 장 요약
 > - **배치 = 모아서 한꺼번에, 사람 없이 끝까지.** 기준은 처리량과 "제시간에 끝나기"예요.
-> - **Job(매뉴얼) → Step(항목)**을 **JobOperator(야간 매니저)**가 돌리고, **JobRepository(마감 일지)**가 기록해요.
+> - **Job(매뉴얼) → Step(항목)을** **JobOperator(야간 매니저)가** 돌리고, **JobRepository(마감 일지)가** 기록해요.
 > - 일지 덕분에 **재시작 · 중복 방지 · 모니터링**이 돼요(JDBC 일지 = `BATCH_` 테이블 6개).
 > - Boot 4: `starter-batch` = 메모리 일지, `starter-batch-jdbc` = DB 일지. Job이 하나면 자동 실행, 파라미터는 `--` 없이 `이름=값,타입`.
 > - 🔑 **한 문장 암기**: "**배치는 일지가 생명** — 일지를 어디에 남길지가 첫 설계 결정이다."
@@ -622,7 +622,7 @@ public class CafeBatchApplication {
 **문제 3. (설계 선택)** ⓐ `@Scheduled`만, ⓑ Spring Batch + 메모리 저장소, ⓒ Spring Batch + JDBC 저장소 중 무엇이 알맞을까요? (A) 1분마다 인기 메뉴 캐시 갱신, 실패하면 다음 주기에 다시. (B) 매일 밤 주문 80만 건 정산, 이어서 해야 하고 두 번 들어가면 안 됨. (C) 새 지점 오픈 때 한 번 메뉴 CSV 5천 줄 적재, 실패하면 처음부터 해도 되지만 청크 · Skip은 쓰고 싶음.
 
 > [!success]- 정답과 해설
-> 기준은 데이터 크기가 아니라 **"실패하면 이어서 해야 하는가, 두 번 돌면 안 되는가"**예요. (A) **ⓐ** — 작고 자주 돌며 다음 주기가 곧 복구예요. (B) **ⓒ** — 재시작과 중복 방지에는 **영구 일지**가 필요해요. (C) **ⓑ** — 기능은 쓰되 실행을 넘어서는 기록은 필요 없는, "자기 JVM에서 한 번 실행하는" Job이에요.
+> 기준은 데이터 크기가 아니라 **"실패하면 이어서 해야 하는가, 두 번 돌면 안 되는가"예요**. (A) **ⓐ** — 작고 자주 돌며 다음 주기가 곧 복구예요. (B) **ⓒ** — 재시작과 중복 방지에는 **영구 일지**가 필요해요. (C) **ⓑ** — 기능은 쓰되 실행을 넘어서는 기록은 필요 없는, "자기 JVM에서 한 번 실행하는" Job이에요.
 
 ---
 

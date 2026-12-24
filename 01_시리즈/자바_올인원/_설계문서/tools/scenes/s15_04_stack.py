@@ -53,7 +53,7 @@ for sc, lines in HL.items():
 # 하이라이트가 글자를 덮지 않도록 글자를 한 번 더 위에
 for k, op in enumerate(CODE):
     a.add(a.text(52, LY + 14 + k * 24, str(k), size=11, color=MUTED, mono=True) + a.text(76, LY + 14 + k * 24, op, size=12, mono=True, weight="700", color=C["purple"][0]), show=[2, 3, 4, 5, 6, 7, 8])
-a.add(a.text(222, LY + 14, "◀ PC", size=11, weight="700", color=C["blue"][0]), show=[1])
+a.add(a.text(140, LY + 14, "◀ PC", size=12, weight="700", color=C["blue"][0]), show=[1])
 
 # ── 지역 변수 배열 ───────────────────────────────────────────────────
 a.add(a.text(250, 126, "지역 변수 배열 (max_locals = 3)", size=11.5, weight="700", color=C["blue"][0]), show=F)
@@ -71,8 +71,8 @@ a.add(a.rect(SX[0] - 3, 135, 170, 60, "none", C["yellow"][0], rx=8, sw=3), show=
 # ── 오퍼랜드 스택 ───────────────────────────────────────────────────
 a.add(a.text(600, 126, "오퍼랜드 스택 (max_stack = 3)", size=11.5, weight="700", color=C["orange"][0], anchor="middle"), show=F)
 a.add(a.path_arrow("M 530 368 L 530 368", "gray"), show=[])  # placeholder
-a.add(a.rect(526, 142, 148, 236, "#FFFFFF", C["gray"][0], rx=6, sw=1.4, dash="5 3")
-      + a.text(600, 392, "바닥", size=10, anchor="middle", color=MUTED), show=F)
+a.add(a.rect(526, 142, 148, 231, "#FFFFFF", C["gray"][0], rx=6, sw=1.4, dash="5 3")
+      + a.text(600, 387.5, "바닥", size=12, anchor="middle", color=MUTED), show=F)
 CY = [326, 280, 234]  # 아래부터
 
 

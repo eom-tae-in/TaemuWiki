@@ -169,7 +169,7 @@ Spring Boot는 `DataSource`가 하나면 `JdbcTemplate` → `NamedParameterJdbcT
 | `jdbcClient...optional()` | `Optional.empty()` | `Optional.of(값)` | ❌ 예외 |
 | `jdbcClient...list()` / `set()` / `stream()` | 빈 컬렉션 | … | … |
 
-"없을 수도 있는" 조회에 `queryForObject`를 쓰면 예외를 흐름 제어로 쓰게 돼요. **`JdbcClient#optional()`**이나 `query(...)` 후 `stream().findFirst()`가 의도를 정확히 드러내요.
+"없을 수도 있는" 조회에 `queryForObject`를 쓰면 예외를 흐름 제어로 쓰게 돼요. **`JdbcClient#optional()`이나** `query(...)` 후 `stream().findFirst()`가 의도를 정확히 드러내요.
 
 ---
 
@@ -389,7 +389,7 @@ spring:
 ③ 자바 텍스트 블록(`"""`)은 SQL을 줄바꿈 그대로 쓸 수 있어 리뷰가 쉬워요.
 ④ `update(keyHolder, "id")`는 생성 키 컬럼을 지정하는 오버로드예요.
 ⑤ MySQL Connector/J는 URL에 `rewriteBatchedStatements=true`가 있어야 배치 INSERT를 **한 문장으로 다시 써서** 진짜로 빨라져요. PostgreSQL 드라이버는 `reWriteBatchedInserts=true`예요. 이 옵션이 없으면 배치여도 문장 수만큼 실행돼요.
-⑥ `stream()`은 행을 **필요할 때마다** 읽어서 메모리를 아껴요. 대신 스트림을 닫을 때까지 커넥션과 `ResultSet`이 열려 있으니 **반드시 `try-with-resources`**로 닫아요.
+⑥ `stream()`은 행을 **필요할 때마다** 읽어서 메모리를 아껴요. 대신 스트림을 닫을 때까지 커넥션과 `ResultSet`이 열려 있으니 **반드시 `try-with-resources`로** 닫아요.
 ⑦ Boot의 `spring.jdbc.template.*`는 자동 구성된 `JdbcTemplate`에 적용되고, `JdbcClient`는 그 템플릿을 감싸므로 같은 기본값을 따라요.
 
 > [!example] 🧪 직접 해보기
@@ -434,8 +434,8 @@ spring:
 
 > [!warning] ⚠️ 함정 4: 문자열 연결로 SQL 조립 — 정렬 컬럼도 예외 아님
 > **증상**: 보안 점검에서 `?sort=price;drop table menu` 같은 요청이 SQL 오류를 일으킨다는 지적을 받았어요.
-> **원인**: 값은 파라미터로 넣었지만, `order by " + sort`처럼 **식별자(컬럼·정렬 방향)**를 문자열로 붙였어요. 식별자는 `?`로 바인딩할 수 없어요.
-> **해결**: 정렬 컬럼은 **허용 목록(enum·Map)**에서만 골라 붙여요. `Map.of("price", "price", "name", "name").get(sort)`처럼요. 동적 조건이 많아지면 jOOQ·Querydsl([[08-16_데이터_접근_기술_선택|08-16]])을 검토해요.
+> **원인**: 값은 파라미터로 넣었지만, `order by " + sort`처럼 **식별자(컬럼·정렬 방향)를** 문자열로 붙였어요. 식별자는 `?`로 바인딩할 수 없어요.
+> **해결**: 정렬 컬럼은 **허용 목록(enum·Map)에서만** 골라 붙여요. `Map.of("price", "price", "name", "name").get(sort)`처럼요. 동적 조건이 많아지면 jOOQ·Querydsl([[08-16_데이터_접근_기술_선택|08-16]])을 검토해요.
 
 **베스트 프랙티스**
 
@@ -485,7 +485,7 @@ spring:
 > [!info]- 🔬 소스 코드로 확인 2 — `:name`이 `?`가 되기까지 (펼치기)
 > - `NamedParameterJdbcTemplate`은 `ConcurrentLruCache<String, ParsedSql>`(`DEFAULT_CACHE_LIMIT = 256`)에 **SQL 파싱 결과**를 캐시해요. 파싱은 `NamedParameterUtils.parseSqlStatement()`가 따옴표·주석·`::`(PostgreSQL 캐스트)를 건너뛰며 `:name`, `&name`, `:{name}` 위치를 기록해요.
 > - 실행 직전 `NamedParameterUtils.substituteNamedParameters(parsedSql, paramSource)`가 `?`로 치환해요. 값이 `Iterable`·배열이면 원소 수만큼 `?, ?, ?`로 **펼치고**, `Object[]` 원소는 `(?, ?)` 튜플로 펼쳐요(`where (a, b) in (:pairs)`).
-> - 그다음 `PreparedStatementCreatorFactory`로 위치 파라미터 버전의 `PreparedStatementCreator`를 만들어 내부 `JdbcTemplate`에 넘겨요. 결국 **실행은 전부 `JdbcTemplate`**이에요.
+> - 그다음 `PreparedStatementCreatorFactory`로 위치 파라미터 버전의 `PreparedStatementCreator`를 만들어 내부 `JdbcTemplate`에 넘겨요. 결국 **실행은 전부 `JdbcTemplate`이에요**.
 >
 > 📁 `spring-jdbc/.../core/namedparam/NamedParameterJdbcTemplate.java`, `.../NamedParameterUtils.java`, `.../core/PreparedStatementCreatorFactory.java`
 

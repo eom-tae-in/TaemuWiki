@@ -40,7 +40,7 @@ tags: [spring, spring/security]
 | **수평 확장(scale-out)** | 서버를 **여러 대로 늘려** 트래픽을 나누는 것 |
 | **로드 밸런서** | 들어온 요청을 여러 서버에 **나눠 주는** 장치 (Nginx, AWS ALB …) |
 | **스티키 세션(sticky session)** | 로드 밸런서가 **같은 사용자를 늘 같은 서버로** 보내는 설정 |
-| **세션 저장소(session store)** | 세션을 서버 메모리 대신 **외부(Redis·DB)**에 두는 곳 |
+| **세션 저장소(session store)** | 세션을 서버 메모리 대신 **외부(Redis·DB)에** 두는 곳 |
 | **`SessionRepository`** | Spring Session의 세션 **저장·조회·삭제** 인터페이스 |
 | **직렬화(serialization)** | 객체를 **바이트·문자열로 바꿔** 저장소에 넣는 것. 꺼낼 땐 역직렬화 |
 | **인덱스 세션 저장소** | 세션을 **사용자 이름으로도 찾을 수 있게** 색인을 유지하는 저장소 |
@@ -213,7 +213,7 @@ try (var a = start("A", "always"); var b = start("B", "never")) {
 
 결과를 읽어 볼게요.
 
-- ① 쿠키 이름이 **`SESSION`**이고, 값은 세션 ID(UUID)를 base64로 감싼 것이에요. `HttpOnly`와 `SameSite=Lax`가 기본으로 붙었어요.
+- ① 쿠키 이름이 **`SESSION`이고**, 값은 세션 ID(UUID)를 base64로 감싼 것이에요. `HttpOnly`와 `SameSite=Lax`가 기본으로 붙었어요.
 - ② 로그인은 A에서 했는데 B가 **같은 사용자**를 알아봤어요. 스프링 시큐리티 설정은 한 줄도 바꾸지 않았어요.
 - ③ DB에는 세션 한 줄(사용자 이름 `taein`, 1800초 = 30분)과 속성 한 줄(`SPRING_SECURITY_CONTEXT`)이 저장됐어요. 로그인 상태가 정말 **서버 밖**에 있어요.
 - ④⑤ B에서 사용자 이름으로 세션을 찾아 지우자, A로 가는 다음 요청은 **로그인 페이지로** 갔어요. "모든 기기에서 로그아웃"이 이렇게 동작해요.
@@ -426,7 +426,7 @@ RedisSerializer<Object> springSessionDefaultRedisSerializer() {           // ①
 ```
 
 > [!success]- 정답과 해설
-> Boot 자동 구성의 기본 Redis 저장소는 **`RedisSessionRepository`(비인덱스)**라 사용자 이름으로 찾을 수 없어요. 그래서 `FindByIndexNameSessionRepository` 빈 자체가 없거나(주입 실패), 조회가 지원되지 않아요. `@EnableRedisIndexedHttpSession`으로 **인덱스 저장소**를 쓰거나(또는 쓰는 Boot 버전의 저장소 유형 설정 속성), JDBC 저장소로 바꿔요(오해 2).
+> Boot 자동 구성의 기본 Redis 저장소는 **`RedisSessionRepository`(비인덱스)라** 사용자 이름으로 찾을 수 없어요. 그래서 `FindByIndexNameSessionRepository` 빈 자체가 없거나(주입 실패), 조회가 지원되지 않아요. `@EnableRedisIndexedHttpSession`으로 **인덱스 저장소**를 쓰거나(또는 쓰는 Boot 버전의 저장소 유형 설정 속성), JDBC 저장소로 바꿔요(오해 2).
 
 **문제 3. (설계 선택)** 다음 상황에 맞는 선택은? ⓐ 스티키 세션, ⓑ Spring Session + JDBC, ⓒ Spring Session + Redis, ⓓ 세션 없이 JWT.
 - (A) 사내 관리 도구, 서버 2대, 하루 사용자 50명, 이미 PostgreSQL 있음, Redis 없음

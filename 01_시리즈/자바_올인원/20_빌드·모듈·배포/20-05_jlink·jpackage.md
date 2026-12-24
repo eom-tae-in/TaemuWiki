@@ -49,8 +49,8 @@ rt-base-strip에서 큰 파일: lib/server/libjvm.so 27.9 MB · lib/modules 24.4
 ```
 
 - **JDK 전체의 7분의 1**(54 MB)로 `java.base`만 도는 런타임이 됐어요. JDK에는 `javac`·`jshell` 같은 개발 도구, 모든 모듈, 그리고 `jlink`의 재료인 `jmods/`(85.5 MB)까지 들어 있어요.
-- 맞춤 런타임의 바닥은 **JVM 자체(`libjvm.so` 27.9 MB)**와 **`lib/modules`**(모듈들의 클래스·리소스를 담은 이미지 파일)예요. 모듈을 줄이면 `lib/modules`가 줄고, JVM은 거의 그대로예요.
-- `--strip-debug`는 클래스 파일의 줄 번호·지역 변수 표 같은 디버그 정보를 지워요(스택 트레이스의 줄 번호도 사라져요). `--compress=zip-9`는 `lib/modules`를 압축해 절반 이하로 줄였지만, 클래스를 읽을 때마다 풀어야 해서 시작이 조금 느려졌어요(`-Xshare:off`로 Hello 7번: 압축 없음 76~102 ms, `zip-9` 85~121 ms).
+- 맞춤 런타임의 바닥은 **JVM 자체(`libjvm.so` 27.9 MB)와** **`lib/modules`**(모듈들의 클래스·리소스를 담은 이미지 파일)예요. 모듈을 줄이면 `lib/modules`가 줄고, JVM은 거의 그대로예요.
+- `--strip-debug`는 클래스 파일의 줄 번호·지역 변수 표 같은 디버그 정보를 지워요(스택 트레이스의 줄 번호도 사라져요). `--compress=zip-9`는 `lib/modules`를 압축해 절반 이하로 줄였지만, 클래스를 읽을 때마다 풀어야 해서 시작이 조금 느려졌어요(`-Xshare:off`로 Hello 7번: 압축 없음 76\~102 ms, `zip-9` 85\~121 ms).
 - `java.se`(자바 SE 표준 API 전체, 21개 모듈)도 93 MB예요. "표준만 쓰는 서버 앱용 JRE"를 만든다면 이 정도가 상한이에요.
 
 **핵심 정리** — `jlink`로 JDK 381 MB → `java.base`만 54 MB(압축 41 MB)가 됐어요(실측). 바닥은 JVM(`libjvm.so` 28 MB)과 `lib/modules`이고, 압축은 크기와 시작 속도를 맞바꿔요.

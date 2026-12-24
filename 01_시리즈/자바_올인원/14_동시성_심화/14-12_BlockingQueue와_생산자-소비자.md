@@ -238,10 +238,10 @@ take() 세 번 → 100ms@100ms 200ms@200ms 300ms@300ms
 
 | 큐 | 1생산·1소비 | 4생산·4소비 |
 |---|---|---|
-| `ArrayBlockingQueue(1024)` | 229~231 ms | 100~106 ms |
-| `LinkedBlockingQueue(1024)` | 209~243 ms | 213~276 ms |
-| `LinkedTransferQueue` | 154~173 ms | 137~145 ms |
-| `SynchronousQueue` | 588~647 ms | 360~395 ms |
+| `ArrayBlockingQueue(1024)` | 229\~231 ms | 100\~106 ms |
+| `LinkedBlockingQueue(1024)` | 209\~243 ms | 213\~276 ms |
+| `LinkedTransferQueue` | 154\~173 ms | 137\~145 ms |
+| `SynchronousQueue` | 588\~647 ms | 360\~395 ms |
 
 락이 둘인 `LinkedBlockingQueue`가 이론상 유리해 보이지만, 2코어에서는 큐 구현보다 **스레드가 언제 잠들고 깨느냐**가 시간을 좌우했어요(재우고 깨우기 한 번이 수십 μs — 14-09). 락 없는 `LinkedTransferQueue`가 꾸준히 빨랐고, 매번 생산자와 소비자가 만나야 하는 `SynchronousQueue`가 가장 느렸어요. 큐를 고를 때 처리량 차이는 대개 두 배 안쪽이니, **크기 제한과 의미**(무제한인가, 직접 넘기는가)로 먼저 고르고, 필요하면 실제 부하로 재세요.
 

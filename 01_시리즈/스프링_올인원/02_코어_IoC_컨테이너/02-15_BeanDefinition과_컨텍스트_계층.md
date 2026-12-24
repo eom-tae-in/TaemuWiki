@@ -21,12 +21,12 @@ tags: [spring, spring/core]
 > 이 장을 마치면,
 > - `BeanDefinition`의 핵심 속성(class · scope · lazy · primary · dependsOn · factoryMethod)이 빈의 **무엇을 정하는지 설명할 수 있어요**
 > - 스캔 · `@Bean` · XML이 만든 설계도를 꺼내 보고 **'생성자로 만드는 빈'과 '팩토리 메서드로 만드는 빈'을 구분할 수 있어요**
-> - 부모 빈 정의와 **병합 정의(merged bean definition)**의 규칙을 설명하고, `abstract` 템플릿을 **읽고 쓸 수 있어요**
+> - 부모 빈 정의와 **병합 정의(merged bean definition)의** 규칙을 설명하고, `abstract` 템플릿을 **읽고 쓸 수 있어요**
 > - 부모·자식 `ApplicationContext`에서 빈이 보이는 방향을 설명하고, 옛 MVC root/servlet 구조의 **이중 스캔 함정을 진단할 수 있어요**
 >
 > ⏱ 40분 · 난이도 🔴 심화 · 선수 지식: [[02-04_빈_등록_방법_총정리|02-04 빈 등록 방법]], [[02-12_컨테이너_확장_포인트|02-12 확장 포인트]] · 📌 기준 Spring Framework 7.0.9 · Boot 4.1.1 (확인 2026-10-22)
 
-> **한 줄 요약**: 컨테이너는 빈마다 **`BeanDefinition`(설계도)**을 먼저 모아 두고, 만들기 직전에 부모 정의까지 합친 **병합 정의(`RootBeanDefinition`)**를 보고 객체를 만들어요. 컨테이너끼리도 부모·자식으로 이을 수 있는데, **자식은 부모의 빈을 보지만 부모는 자식을 못 봐요.**
+> **한 줄 요약**: 컨테이너는 빈마다 **`BeanDefinition`(설계도)을** 먼저 모아 두고, 만들기 직전에 부모 정의까지 합친 **병합 정의(`RootBeanDefinition`)를** 보고 객체를 만들어요. 컨테이너끼리도 부모·자식으로 이을 수 있는데, **자식은 부모의 빈을 보지만 부모는 자식을 못 봐요.**
 
 🗺 **지금 어디쯤?** `스프링 코어` › `02 IoC 컨테이너` › **BeanDefinition과 컨텍스트 계층** — 앞 장에서 `@Conditional`로 설계도를 '등록할지 말지' 정하는 법을 봤어요. 이 장에서는 등록된 **설계도 자체**를 열어 보고, **컨테이너 여러 개를 잇는 계층**을 봐요. 다음 장에서는 이 설계도가 실제 빈이 되기까지의 [[02-16_refresh_완전_해부|refresh() 전체 공정]]을 따라가요.
 
@@ -61,9 +61,9 @@ tags: [spring, spring/core]
 ## 3. 🟢 비유로 이해하기
 
 > [!tip] ☕ 카페로 치면
-> **BeanDefinition은 채용 공고(직무 기술서)**예요([[00-04_Spring_Café_예제_도메인|00-04]] 세계관). 매니저(컨테이너)는 공고를 먼저 다 모은 뒤 사람(빈)을 뽑아요.
+> **BeanDefinition은 채용 공고(직무 기술서)예요**([[00-04_Spring_Café_예제_도메인|00-04]] 세계관). 매니저(컨테이너)는 공고를 먼저 다 모은 뒤 사람(빈)을 뽑아요.
 > - 공고 칸: 직무(**class**), 점장처럼 한 명 vs 일회용 컵처럼 매번(**scope**), 개점 때 출근 vs 부를 때 출근(**lazy**), 우선 배치(**primary**), "선배 ○○가 먼저 출근"(**dependsOn**), "이 담당자가 사람을 보내 줌"(**팩토리 메서드** — `@Bean`).
-> - **본사 표준 공고 양식(부모 정의)**: 매장 공고는 다른 칸만 채워요. 매니저는 채용 직전에 둘을 합친 **최종 공고(병합 정의)**를 봐요. 양식만으로는 아무도 뽑지 않아요(**abstract**).
+> - **본사 표준 공고 양식(부모 정의)**: 매장 공고는 다른 칸만 채워요. 매니저는 채용 직전에 둘을 합친 **최종 공고(병합 정의)를** 봐요. 양식만으로는 아무도 뽑지 않아요(**abstract**).
 > - **본사와 매장(컨텍스트 계층)**: 매장 매니저는 자기 직원 명부에 없으면 **본사 공용 인력**(회계·물류)을 불러요. 본사는 매장 직원을 몰라요. 탈의실(BPP)과 매장 규칙 담당자(AOP)는 **건물마다 따로**라서, 본사의 규칙 담당자가 매장 직원에게 붙지 않아요.
 >
 > **비유와 실제가 다른 점**: 설계도는 컨테이너가 기계적으로 읽는 **자바 객체**이고 병합본은 **캐시**돼요. '부모 정의'(공고 양식)와 '부모 컨텍스트'(본사)는 이름만 비슷한 **다른 개념**이에요(6장 오해 1).
@@ -320,7 +320,7 @@ public class CafeApp {
 
 > [!failure] ❌ 오해 2: "자식 컨텍스트에 부모와 같은 이름의 빈을 두면 '오버라이딩'이라 Boot가 막는다"
 > **왜 그렇게 생각하기 쉬울까?** Boot는 같은 이름 빈 덮어쓰기를 `BeanDefinitionOverrideException`으로 막는다고 배웠어요.
-> ✅ **사실**: 그 검사는 `registerBeanDefinition`이 **자기 `beanDefinitionMap`**만 보고 해요. 자식의 같은 이름 빈은 덮어쓰기가 아니라 **가리기(hide)**예요. `BeanFactoryUtils` 자바독도 "allows for 'replacing' beans by explicitly choosing the same bean name in a child factory"라고 설명해요. 이름 실수로 부모 빈이 조용히 가려질 수 있어요.
+> ✅ **사실**: 그 검사는 `registerBeanDefinition`이 **자기 `beanDefinitionMap`만** 보고 해요. 자식의 같은 이름 빈은 덮어쓰기가 아니라 **가리기(hide)예요**. `BeanFactoryUtils` 자바독도 "allows for 'replacing' beans by explicitly choosing the same bean name in a child factory"라고 설명해요. 이름 실수로 부모 빈이 조용히 가려질 수 있어요.
 
 > [!failure] ❌ 오해 3: "Spring Boot 앱도 root·servlet 두 컨텍스트로 동작한다"
 > **왜 그렇게 생각하기 쉬울까?** 오래된 강의와 책은 `ContextLoaderListener` + `DispatcherServlet` 2층 구조로 설명해요.
@@ -332,7 +332,7 @@ public class CafeApp {
 
 > [!warning] ⚠️ 함정 1: root와 servlet이 같은 패키지를 둘 다 스캔 → `@Transactional`이 조용히 꺼짐 (레거시 MVC)
 > **증상**: 주문 중 예외가 나도 재고 차감이 롤백되지 않아요. 시작 로그에 `OrderService`가 **두 번** 만들어져요.
-> **원인**: `@EnableTransactionManagement`는 root 설정에 있는데 servlet 설정도 `@ComponentScan("cafe")`로 서비스까지 스캔했어요. 컨트롤러는 **로컬(자식)의 `OrderService`**를 주입받는데, 레퍼런스 말대로 BPP는 "scoped per-container"라서 root의 트랜잭션 프록시 생성기가 자식 빈을 감싸지 않아요.
+> **원인**: `@EnableTransactionManagement`는 root 설정에 있는데 servlet 설정도 `@ComponentScan("cafe")`로 서비스까지 스캔했어요. 컨트롤러는 **로컬(자식)의 `OrderService`를** 주입받는데, 레퍼런스 말대로 BPP는 "scoped per-container"라서 root의 트랜잭션 프록시 생성기가 자식 빈을 감싸지 않아요.
 > **해결**: servlet 쪽은 컨트롤러만, root 쪽은 컨트롤러를 빼고 스캔해요.
 > ```java
 > @ComponentScan(basePackages = "cafe", useDefaultFilters = false,
@@ -447,7 +447,7 @@ public class CafeApp {
 > [!summary] 한 장 요약
 > - **BeanDefinition** = 빈의 설계도(class · scope · lazy · primary · dependsOn · 팩토리 메서드 · 값). 객체보다 **먼저** 모이고 BFPP가 고칠 수 있어요.
 > - 스캔 빈은 **생성자형**(class 있음), `@Bean`은 **팩토리 메서드형**(class 없음, 타입은 반환 타입으로 예측).
-> - 생성은 **병합본(`RootBeanDefinition`)**으로: 부모 정의 + 자식 값 + 기본 스코프 `singleton`. `abstract`는 템플릿 전용.
+> - 생성은 **병합본(`RootBeanDefinition`)으로**: 부모 정의 + 자식 값 + 기본 스코프 `singleton`. `abstract`는 템플릿 전용.
 > - **컨텍스트 계층**: 자식 → 부모로만 조회, 같은 이름은 자식이 가림, BPP·AOP는 컨테이너별. Boot는 기본 하나.
 > - 🔑 **한 문장 암기**: "**공고를 다 모아 합친 최종본으로 뽑는다. 매장은 본사를 보지만 본사는 매장을 모른다.**"
 
@@ -477,7 +477,7 @@ public DiscountPolicy fixedDiscountPolicy() { return new RateDiscountPolicy(); }
 **문제 3. (설계 선택)** 레거시 MVC 앱(root + servlet 두 개)을 Boot로 옮겨요. (가) `SpringApplicationBuilder`로 3층 계층을 그대로 재현 (나) 하나의 Boot 컨텍스트로 합치고 점주 화면은 URL 경로와 보안 규칙으로 구분 — 어느 쪽일까요?
 
 > [!success]- 정답과 해설
-> 특별한 이유가 없다면 **(나)**예요. 계층을 유지하면 함정 1(이중 스캔·BPP 범위)과 부모 이벤트 중복을 계속 신경 써야 해요. 서비스 한 벌 공유는 단일 컨텍스트면 저절로 돼요. Boot 전환 문서도 "you might be able to combine all your context sources into a single `SpringApplication`"이라며 합치기를 먼저 권해요.
+> 특별한 이유가 없다면 **(나)예요**. 계층을 유지하면 함정 1(이중 스캔·BPP 범위)과 부모 이벤트 중복을 계속 신경 써야 해요. 서비스 한 벌 공유는 단일 컨텍스트면 저절로 돼요. Boot 전환 문서도 "you might be able to combine all your context sources into a single `SpringApplication`"이라며 합치기를 먼저 권해요.
 
 ---
 

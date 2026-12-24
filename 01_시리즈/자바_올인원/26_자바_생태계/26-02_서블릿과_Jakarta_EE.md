@@ -15,7 +15,7 @@ tags: [java/ecosystem, java/concurrency, level/3, interview]
 
 > [!abstract] 🧭 이 노트의 자리
 > **앞에서**(26-01) 자바 생태계 지도를 그렸어요. 이 노트는 그 지도의 가장 아래, **서블릿**이에요. Spring MVC의 `@GetMapping`도, Jakarta REST의 `@GET`도 결국 톰캣 같은 서블릿 컨테이너가 부르는 `service()` 메서드 위에서 돌아가요. 서블릿의 생명주기, 톰캣의 스레드 모델, 그리고 `javax` → `jakarta` 이름 변경이 왜 생태계 전체를 흔들었는지 정리해요.
-> **이 노트**에서는 톰캣을 받을 수 없는 환경이라 **미니 서블릿 컨테이너**(소켓 수락 스레드 + 작업 스레드 풀 + 필터 체인)를 JDK만으로 만들어 쟀어요. 요청 200개를 작업 스레드 4개가 처리하는 동안 서블릿 객체는 **1개**, `init`은 **1번**이었고, 그 객체의 필드를 동기화 없이 센 값은 200이 아니라 **55~71**이었어요. 작업 스레드 4개 + 대기열 2칸에 느린 요청 12개가 몰리자 **6개는 처리, 6개는 바로 503**이었어요. `ThreadLocal`을 지우지 않으면 헤더 없는 요청이 **앞사람의 이름**으로 보였고, `javax`로 컴파일한 앱은 `jakarta` 컨테이너에서 `NoClassDefFoundError`였어요.
+> **이 노트**에서는 먼저 **미니 서블릿 컨테이너**(소켓 수락 스레드 + 작업 스레드 풀 + 필터 체인)를 JDK만으로 만들어 속을 들여다보고, 더 깊이에서 **진짜 톰캣 11**로 같은 실험을 다시 해요. 요청 200개를 작업 스레드 4개가 처리하는 동안 서블릿 객체는 **1개**, `init`은 **1번**이었고, 그 객체의 필드를 동기화 없이 센 값은 200이 아니라 **55~71**이었어요. 작업 스레드 4개 + 대기열 2칸에 느린 요청 12개가 몰리자 **6개는 처리, 6개는 바로 503**이었어요. `ThreadLocal`을 지우지 않으면 헤더 없는 요청이 **앞사람의 이름**으로 보였고, `javax`로 컴파일한 앱은 `jakarta` 컨테이너에서 `NoClassDefFoundError`였어요.
 > **다음**은 이 위에 올라가는 Spring을, 자바 기능만으로 직접 만들어 보며 해부해요: [[26-03_Spring은_자바의_어떤_기능으로_만들어졌나|26-03 Spring은 자바의 어떤 기능으로 만들어졌나]]
 >
 > **본편** 약 30분 · **🔎 더 깊이**는 두 번째 읽을 때 · 난이도 🌳 Lv3
@@ -42,11 +42,9 @@ tags: [java/ecosystem, java/concurrency, level/3, interview]
   필터 체인: 로그 필터가 감싼 횟수 201번, /hello/admin → 403(권한 필터가 서블릿 전에 멈춤)
 ```
 
-> [!warning] 아래 Jakarta 서블릿 코드는 실행하지 않은 예시예요
-> 이 환경은 톰캣·서블릿 API jar를 받을 수 없어서, 실측은 같은 구조를 JDK만으로 만든 `MiniContainer.java`로 했어요.
-
+진짜 서블릿은 이렇게 써요. 톰캣 11에 올려 돌린 코드예요(`real/TomcatLab.java`, 결과는 ⑤).
 ```java
-@WebServlet("/hello")                                     // 실행하지 않은 예시 (Jakarta Servlet 6.1)
+@WebServlet("/hello")                                     // Jakarta Servlet 6.1
 public class HelloServlet extends HttpServlet {
     private String greeting;                              // 모든 요청이 공유: init에서 한 번만 쓰고 읽기만
     private int count;                                    // ✗ 요청마다 count++ 하면 경쟁 상태
@@ -86,8 +84,8 @@ public class HelloServlet extends HttpServlet {
                                                     작업 스레드 풀(maxThreads 200, minSpareThreads 10) ──→ 필터 체인 ──→ 서블릿
 ```
 
-- **미니 컨테이너의 구조.** 수락 스레드 하나가 `ServerSocket.accept()`로 연결을 받고, `ThreadPoolExecutor`(코어·최대 스레드 4, `ArrayBlockingQueue` 2칸)에 넘겨요(14-03). 작업자 4명이 200ms씩 일하는 동안 2개는 대기열에서 기다려 6개가 처리됐어요(216~418ms, 뒤로 갈수록 기다린 시간이 더해져요). 나머지 6개는 `RejectedExecutionException`이 나서 수락 스레드가 바로 503을 보냈어요(네 번 실행에서 21~52ms).
-- **실제 톰캣은 한 층이 더 있어요.** 톰캣의 NIO 커넥터는 연결을 받는 Acceptor, 연결들을 셀렉터로 지켜보는 Poller, 실제 요청을 처리하는 작업 스레드 풀로 나뉘어요(22-06). 기본값은 `maxThreads` 200, `minSpareThreads` 10, `maxConnections` 8192(NIO), `acceptCount` 100(OS의 연결 대기열 길이), `connectionTimeout` 60000ms(배포판 `server.xml`은 20000ms)예요. 작업 스레드가 모두 바쁘면 요청은 내부 대기열에서 기다리고, 연결이 `maxConnections`를 넘으면 OS 대기열에 쌓이며, 그것마저 차면 연결이 거절되거나 시간 초과돼요. 즉 톰캣은 미니 컨테이너처럼 스스로 503을 바로 보내지 않아요. 503은 보통 앞단 로드 밸런서나 앱의 동시 처리 제한이 보내요.
+- **미니 컨테이너의 구조.** 수락 스레드 하나가 `ServerSocket.accept()`로 연결을 받고, `ThreadPoolExecutor`(코어·최대 스레드 4, `ArrayBlockingQueue` 2칸)에 넘겨요(14-03). 작업자 4명이 200ms씩 일하는 동안 2개는 대기열에서 기다려 6개가 처리됐어요(216\~418ms, 뒤로 갈수록 기다린 시간이 더해져요). 나머지 6개는 `RejectedExecutionException`이 나서 수락 스레드가 바로 503을 보냈어요(네 번 실행에서 21\~52ms).
+- **실제 톰캣은 한 층이 더 있어요.** 톰캣의 NIO 커넥터는 연결을 받는 Acceptor, 연결들을 셀렉터로 지켜보는 Poller, 실제 요청을 처리하는 작업 스레드 풀로 나뉘어요(22-06). 기본값은 `maxThreads` 200, `minSpareThreads` 10, `maxConnections` 8192(NIO), `acceptCount` 100(OS의 연결 대기열 길이), `connectionTimeout` 60000ms(배포판 `server.xml`은 20000ms)예요. 작업 스레드가 모두 바쁘면 요청은 내부 대기열에서 기다리고, 연결이 `maxConnections`를 넘으면 OS 대기열에 쌓이며, 그것마저 차면 연결이 거절되거나 시간 초과돼요. 즉 톰캣은 미니 컨테이너처럼 스스로 503을 바로 보내지 않아요. 진짜 톰캣 11에서 같은 요청 12개를 보내 보니 503은 하나도 없이 **12개 모두 200**이었고, 늦은 요청이 616ms까지 기다렸어요(⑥). 503은 보통 앞단 로드 밸런서나 앱의 동시 처리 제한이 보내요.
 - **스레드 고갈이 진짜 장애예요.** 요청 하나가 느린 외부 API를 10초 기다리면, 그 동안 작업 스레드 하나가 묶여요. 초당 20개 요청이 그 경로로 오면 10초 만에 200개 스레드가 모두 묶이고, **빠른 요청까지** 기다리게 돼요. 해결은 ① 외부 호출에 짧은 타임아웃(22-05), ② 느린 일은 별도 풀로 격리(벌크헤드), ③ 요청당 스레드를 아끼는 가상 스레드예요. Spring Boot 3.2+는 `spring.threads.virtual.enabled=true`(Java 21+)로 톰캣 요청 처리를 가상 스레드에 맡길 수 있어요(14-15, 26-04).
 - **스레드 수를 무작정 늘리지 않아요.** 플랫폼 스레드는 스택 메모리와 문맥 전환 비용이 있고(14-15), DB 커넥션 풀(보통 수십 개)보다 작업 스레드가 훨씬 많으면 결국 커넥션을 기다리는 줄이 생길 뿐이에요. 병목이 어디인지(스레드, 커넥션, CPU) 먼저 재요.
 
@@ -244,18 +242,65 @@ public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain)
 
 ### 🛠️ 직접 해보기
 
-실습 파일: `_examples/26-02/` (`MiniContainer.java` — ① 수락 스레드 + `ThreadPoolExecutor` + 필터 체인 + 서블릿 생명주기, ② 대기열이 차면 503, ③ `ThreadLocal` 누수, ④ 가짜 `javax`·`jakarta` API로 컴파일한 앱을 `work/`에서 실행; 만든 파일은 끝나면 지워요 / 퀴즈 확인 `quiz/Quiz.java`).
+실습 파일: `_examples/26-02/` (`MiniContainer.java` — ① 수락 스레드 + `ThreadPoolExecutor` + 필터 체인 + 서블릿 생명주기, ② 대기열이 차면 503, ③ `ThreadLocal` 누수, ④ 가짜 `javax`·`jakarta` API로 컴파일한 앱을 `work/`에서 실행; 만든 파일은 끝나면 지워요 / 퀴즈 확인 `quiz/Quiz.java`). **진짜 톰캣 11**은 `real/`에 있어요(`TomcatLab.java` ⑤~⑨, 메이븐 필요).
 
 > [!todo] 🛠️ 실습
 > ```bash
 > cd _examples/26-02
 > java -Dstdout.encoding=UTF-8 MiniContainer.java
 > java quiz/Quiz.java
+> cd real && mvn -q dependency:get -Dartifact=javax.servlet:javax.servlet-api:4.0.1   # ⑨에서 쓰는 옛 API
+> mvn -q compile exec:exec                                    # 진짜 톰캣
 > ```
 > **변형 과제**
 > 1. ②의 `ThreadPoolExecutor`를 `Executors.newVirtualThreadPerTaskExecutor()`로 바꾸고 대기열 제한 대신 `Semaphore`로 동시 처리 수를 4로 묶어 보세요. 503 개수는 어떻게 바뀌나요?(14-15)
 > 2. ③의 `WhoAmIServlet` 앞에 `try/finally`로 `CURRENT_USER.remove()`를 하는 필터를 추가하고, 헤더 없는 요청이 `익명`으로 바뀌는지 확인해 보세요.
 > 3. ①의 `HelloServlet`에 `synchronized`를 붙인 버전과 `AtomicInteger`만 쓰는 버전을 만들어, 요청 200개를 처리하는 전체 시간을 비교해 보세요. 서블릿 전체를 잠그면 무엇을 잃나요?
+
+#### 진짜 톰캣으로 다시
+
+내장 톰캣 11.0.30을 코드로 띄우고, 미니 컨테이너와 같은 질문을 던졌어요.
+
+```text
+⑤ 진짜 톰캣 11.0.30.0 — 요청 400개, 요청마다 필드를 1,000번 증가, maxThreads 4
+  응답 본문 "안녕 kim", 상태 {200=400}, 처리한 스레드 [http-nio-auto-1-exec-1, http-nio-auto-1-exec-2, http-nio-auto-1-exec-3, http-nio-auto-1-exec-4]
+  서블릿 객체 1개, init 1번 | count++ 로 센 값 399930 vs AtomicInteger 401000
+  /admin → 403 (필터에서 멈춤), 필터가 감싼 횟수 402
+  톰캣을 내리면 destroy 1번
+```
+
+- **객체 하나, `init` 한 번, `destroy` 한 번.** 진짜 톰캣도 똑같았어요. 필드 `count++`는 요청이 짧으면 운 좋게 맞기도 해요(요청마다 100번씩 더했을 땐 손실이 없었어요). 1,000번씩 더하자 약 1,000번이 사라졌어요. **"테스트에선 맞았는데"가 경쟁 조건의 얼굴이에요.**
+
+```text
+⑥ 200ms짜리 요청 12개가 한꺼번에 — 진짜 톰캣은 503 대신 기다리게 해요
+  maxThreads 4                                                  → {200=12}, 응답 시간 212~616ms, 모두 끝나기까지 627ms, 처리한 스레드 [플랫폼 스레드]
+  maxThreads 4, maxConnections 4, acceptCount 2                 → {200=4, HttpConnectTimeoutException=5, HttpTimeoutException=3}, 응답 시간 211~214ms, 모두 끝나기까지 5007ms, 처리한 스레드 [플랫폼 스레드]
+  maxThreads 4, maxConnections 4, acceptCount 2, keep-alive 없음 → {200=11, HttpConnectTimeoutException=1}, 응답 시간 206~1438ms, 모두 끝나기까지 2004ms, 처리한 스레드 [플랫폼 스레드]
+```
+
+- **톰캣은 503 대신 줄을 세워요.** 작업 스레드 4개가 12개를 넷씩 세 번에 나눠 맡아, 늦어도 0.6초 안에 모두 성공했어요.
+- **연결 한도가 더 무서워요.** `maxConnections`를 4로 줄이자 4개만 성공하고 나머지는 **시간 초과**였어요. 일은 200ms면 끝나는데 왜 자리가 안 날까요? **keep-alive** 때문이에요. 응답을 보낸 뒤에도 연결이 살아 있어서 자리를 계속 차지해요. 연결을 바로 끊게 하자 대부분 처리됐어요(세 번은 12개 모두, 한 번은 11개. 나머지 하나는 OS 대기열이 넘쳐 연결부터 실패했어요).
+
+```text
+⑦ 200ms짜리 요청 1,000개가 한꺼번에 — 작업 스레드 200개(기본) vs 가상 스레드
+  maxThreads 200, acceptCount 100(기본) → {200=1000}, 응답 시간 205~1269ms, 모두 끝나기까지 1368ms, 처리한 스레드 [플랫폼 스레드]
+  가상 스레드,    acceptCount 100(기본) → {200=1000}, 응답 시간 246~1240ms, 모두 끝나기까지 1362ms, 처리한 스레드 [가상 스레드]
+  maxThreads 200, acceptCount 1000      → {200=1000}, 응답 시간 230~1194ms, 모두 끝나기까지 1257ms, 처리한 스레드 [플랫폼 스레드]
+  가상 스레드,    acceptCount 1000      → {200=1000}, 응답 시간 233~313ms, 모두 끝나기까지 349ms, 처리한 스레드 [가상 스레드]
+```
+
+- **가상 스레드도 문 앞은 넓혀 주지 않아요.** 1,000개가 한꺼번에 오면, 기본 `acceptCount` 100에서는 가상 스레드도 1.2초가 걸렸어요. OS 대기열이 넘쳐 **연결 자체가** 늦어졌기 때문이에요(리눅스는 넘친 연결 요청에 답하지 않고, 클라이언트 쪽 OS가 약 1초 뒤에 다시 보내요). 대기열을 1,000으로 늘리자 차이가 드러났어요. 작업 스레드 200개는 200개씩 다섯 번 돌아 1.2초, 가상 스레드는 **0.3초**였어요.
+
+```text
+⑧ ThreadLocal을 지우지 않는 서블릿 — 작업 스레드 1개
+  kim → kim | (헤더 없음) → kim | lee → lee | (헤더 없음) → lee
+
+⑨ javax로 컴파일한 서블릿을 진짜 톰캣 11에 올리면
+  그대로 올림        → 500 java.lang.NoClassDefFoundError: javax/servlet/http/HttpServlet
+  마이그레이션 도구로 변환 → 200 hello from jakarta.servlet.http.HttpServlet
+```
+
+- **ThreadLocal 누수도, `javax` 오류도 그대로예요.** 톰캣이 대신 막아 주지 않아요. 옛 jar를 고칠 수 없을 땐 톰캣 프로젝트의 마이그레이션 도구가 클래스 파일 속 이름을 바꿔 줘요. 다시 컴파일하지 않고도 200이 나왔어요.
 
 ### 🔬 내부 동작
 
@@ -327,6 +372,7 @@ Servlet 3.0(2009)은 `request.startAsync()`로 작업 스레드를 먼저 풀에
 
 ### 🔗 근거
 
+- 실행 확인(JDK 25.0.5.1, 톰캣 11.0.30, CPU 4개): `real/TomcatLab.java`(⑤~⑨, 다섯 번 실행. 시간과 ⑥ 셋째 줄의 성공 개수는 실행마다 조금 달랐고 표는 마지막 결과), `jakartaee-migration` 1.0.13
 - 실행 확인(JDK 25.0.4.1): `MiniContainer.java`(① 서블릿 객체 1개·`init` 1번·동기화 없는 값 55~71 vs 200·필터 201번·403, ② 4 + 2칸에 12개 → 200 6개·503 6개, ③ ThreadLocal 누수, ④ `javax`로 컴파일한 앱의 `NoClassDefFoundError`; 네 번 실행), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint` 동일)
 - 2026-10-30 확인: [Tomcat 11 HTTP 커넥터 설정(기본값)](https://tomcat.apache.org/tomcat-11.0-doc/config/http.html), [Tomcat 버전 표](https://tomcat.apache.org/whichversion.html), [Jakarta Servlet 6.1](https://jakarta.ee/specifications/servlet/6.1/), [Jakarta Servlet 6.2](https://jakarta.ee/specifications/servlet/6.2/), [Jakarta EE 11 출시](https://newsroom.eclipse.org/node/42318), [Jakarta EE 12](https://jakarta.ee/specifications/platform/12/), [Jakarta EE 9 발표](https://jakartaee.github.io/platform/jakartaee9/JakartaEE9), [Spring Boot 4.1 시스템 요구 사항](https://docs.spring.io/spring-boot/4.1/system-requirements.html), [Spring Boot 가상 스레드 설정](https://docs.spring.io/spring-boot/3.3/reference/features/task-execution-and-scheduling.html)
 - Jakarta Servlet 명세(생명주기·필터·비동기 처리), JEP 444(가상 스레드)·506(Scoped Values)

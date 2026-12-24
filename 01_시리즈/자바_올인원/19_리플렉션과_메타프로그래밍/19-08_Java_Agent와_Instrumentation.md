@@ -91,7 +91,7 @@ java -javaagent:out/timing-agent.jar=app.Shop -cp out app.App
 |---|---|---|
 | 에이전트 없음 | 94~117 ms | — |
 | 에이전트, 변환 대상 없음 | 216~248 ms | 29개 |
-| 에이전트, `Shop` 변환 | 230~259 ms | 181개(변환기 안 44~60 ms) |
+| 에이전트, `Shop` 변환 | 230\~259 ms | 181개(변환기 안 44\~60 ms) |
 
 에이전트를 **붙이기만** 해도 이 작은 앱에선 약 0.1초가 늘었어요(`java.instrument` 모듈, JAR 처리, 에이전트 초기화). `Shop`을 변환하자 ClassFile API가 처음 쓰이면서 그 API의 클래스 150여 개가 올라왔고, **그 클래스들도 변환기를 지나갔어요**(29 → 181개). 변환기는 자기가 일하느라 올리는 클래스까지 받아요. 그래서 변환기 첫머리에서 이름으로 빨리 거르는 게 중요해요.
 
@@ -112,7 +112,7 @@ java -javaagent:out/timing-agent.jar=app.Shop -cp out app.App
 [app] 2차 주문: 펜 × 3 = 18000원
 ```
 
-- 재변환할 때 변환기는 **원본 바이트(1151)**를 다시 받았어요. 앞에서 고친 1288바이트가 아니에요. 재변환은 늘 "원래 클래스 파일"에서 다시 시작해서, 재변환에 참여하는 변환기들을 **순서대로 다시** 거쳐요. 그래서 두 번째 재변환(메서드 추가 시도) 때도 `Timer`가 먼저 다시 돌았어요(로그 두 줄).
+- 재변환할 때 변환기는 **원본 바이트(1151)를** 다시 받았어요. 앞에서 고친 1288바이트가 아니에요. 재변환은 늘 "원래 클래스 파일"에서 다시 시작해서, 재변환에 참여하는 변환기들을 **순서대로 다시** 거쳐요. 그래서 두 번째 재변환(메서드 추가 시도) 때도 `Timer`가 먼저 다시 돌았어요(로그 두 줄).
 - **메서드 몸통은 바꿀 수 있지만, 모양은 못 바꿔요.** 필드·메서드 추가·삭제, 이름·시그니처·수식어 변경, 상속 관계 변경은 거부돼요(실측 `attempted to add a method`). 이미 있는 객체의 메모리 배치와 다른 클래스의 링크가 그 모양을 믿고 있으니까요. IDE의 "HotSwap"(18-07)이 메서드 몸통만 바꿀 수 있는 것도 같은 제약이에요.
 - 거부되면 클래스는 **그 전 상태 그대로**예요. 2차 주문에도 시간이 찍혔어요(첫 재변환은 성공했으니까요).
 - 이미 실행 중인 메서드 호출은 옛 코드로 끝까지 가고, **다음 호출부터** 새 코드가 쓰여요. JIT이 컴파일해 둔 코드는 버려지고(탈최적화, 17-04) 새로 데워요.
@@ -286,7 +286,7 @@ getObjectSize: new Object() 16 · new int[10] 56 · "hello" 24 · Shop 16바이�
 
 #### Attach 메커니즘 (리눅스)
 
-`VirtualMachine.attach(pid)`는 ① 대상의 작업 디렉터리나 `/tmp`에 `.attach_pid<pid>` 파일을 만들고 ② 대상에 `SIGQUIT`을 보내요. 대상 JVM은 그 파일을 보고 "스레드 덤프 요청이 아니라 붙기 요청"임을 알아채 **Attach Listener** 스레드를 띄우고 ③ `/tmp/.java_pid<pid>` 유닉스 도메인 소켓을 열어 명령을 받아요(`load`, `properties`, `jcmd` 명령 등). 소켓은 **같은 사용자(uid)**만 접근할 수 있어요. 그래서 컨테이너에서 PID 네임스페이스나 `/tmp`가 다르면 붙지 못하고, 운영에서 붙기 자체를 막으려면 `-XX:+DisableAttachMechanism`을 줘요(그러면 `jcmd`도 못 써요, 18-02).
+`VirtualMachine.attach(pid)`는 ① 대상의 작업 디렉터리나 `/tmp`에 `.attach_pid<pid>` 파일을 만들고 ② 대상에 `SIGQUIT`을 보내요. 대상 JVM은 그 파일을 보고 "스레드 덤프 요청이 아니라 붙기 요청"임을 알아채 **Attach Listener** 스레드를 띄우고 ③ `/tmp/.java_pid<pid>` 유닉스 도메인 소켓을 열어 명령을 받아요(`load`, `properties`, `jcmd` 명령 등). 소켓은 **같은 사용자(uid)만** 접근할 수 있어요. 그래서 컨테이너에서 PID 네임스페이스나 `/tmp`가 다르면 붙지 못하고, 운영에서 붙기 자체를 막으려면 `-XX:+DisableAttachMechanism`을 줘요(그러면 `jcmd`도 못 써요, 18-02).
 
 #### 변환기 사슬과 순서
 
@@ -348,4 +348,4 @@ OpenTelemetry 자바 에이전트, 네이버의 Pinpoint, Scouter, 상용 APM은
 
 - 실행 확인(JDK 25.0.4.1, 리눅스 6.18 x86_64): `AgentLab.java`(에이전트 JAR 매니페스트, ① `-javaagent` 출력·변환 바이트 수·변환기 통과 클래스 수, ② 동적 로딩 경고 4줄·재변환 두 번(원본 1151바이트)·메서드 추가 거부 문구·`getObjectSize`, ③ `+EnableDynamicAgentLoading` 경고 없음, ③' `-EnableDynamicAgentLoading`의 `AgentLoadException` 문구, ④ `Can not attach to current VM`), `-Djdk.instrument.traceUsage`의 출력 형식, 시작 시간 비교 세 번(에이전트 없음·변환 없음·변환), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint` 동일)
 - `java.lang.instrument` 패키지 문서(JDK 25: 매니페스트 속성, `retransformClasses`의 제약, 변환기 사슬), `com.sun.tools.attach` API 문서, [JEP 451 — Prepare to Disallow the Dynamic Loading of Agents](https://openjdk.org/jeps/451), JEP 261(9의 `allowAttachSelf`)
-- Mockito의 자기 붙기 안내 문구와 `-javaagent` 권장은 Mockito 5 문서·실행 메시지에 따름(이 환경에서 실행하지 않음)
+- Mockito의 자기 붙기 안내 문구와 `-javaagent`로 경고가 사라지는 것은 21-06에서 실제로 실행해 확인(Mockito 5.25.0, JDK 25.0.5.1), 빌드 설정 권장은 Mockito 5 문서

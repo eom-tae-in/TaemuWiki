@@ -20,7 +20,7 @@ tags: [spring, spring/reactive, spring/web]
 >
 > 이 장을 마치면,
 > - Boot 4에서 **`WebClient.Builder` 빈을 쓰려면 `spring-boot-starter-webclient`가 필요**하다는 걸 알고, 커넥터·코덱 한도를 설정할 수 있어요
-> - **`retrieve()`와 `exchangeToMono()`**의 차이, 4xx/5xx가 예외가 되는 규칙, `onStatus`로 도메인 예외 만들기를 할 수 있어요
+> - **`retrieve()`와 `exchangeToMono()`의** 차이, 4xx/5xx가 예외가 되는 규칙, `onStatus`로 도메인 예외 만들기를 할 수 있어요
 > - `Mono.zip` · `flatMap(…, n)`으로 **병렬 호출**을 조합하고 시간 차이를 설명할 수 있어요
 > - **연결 · 응답(읽기) · 전체** 타임아웃이 각각 무엇을 재는지, `responseTimeout`이 **스트림 원소 사이에도** 적용된다는 걸 알아요
 > - `ExchangeFilterFunction`으로 로깅·인증·추적 헤더를 붙이고, MVC 앱에서 WebClient를 쓰는 의미를 `RestClient`와 비교할 수 있어요
@@ -67,8 +67,8 @@ WebClient는 호출을 `Mono`로 바꿔 **조합(zip)·타임아웃·재시도·
 ## 3. 🟢 비유로 이해하기
 
 > [!tip] ☕ 카페로 치면
-> - **WebClient** = **배달 앱 주문서**. 써 두기만 하면 아무 일도 없고(구독 전), **"주문하기"(구독)**를 눌러야 가게에 전화가 가요(5.6 L1: 만들기만 = 0회).
-> - **`retrieve()`** = "음식만 받을게요. 문제 있으면 **취소 알림(예외)**으로 알려 주세요."
+> - **WebClient** = **배달 앱 주문서**. 써 두기만 하면 아무 일도 없고(구독 전), **"주문하기"(구독)를** 눌러야 가게에 전화가 가요(5.6 L1: 만들기만 = 0회).
+> - **`retrieve()`** = "음식만 받을게요. 문제 있으면 **취소 알림(예외)으로** 알려 주세요."
 > - **`exchangeToMono()`** = "배달원과 **직접 만나서** 상태를 보고 받을지 정할게요."
 > - **`Mono.zip`** = 메뉴·재고·포인트 가게에 **동시에 전화**. 가장 늦은 곳(300ms)만큼만 기다려요.
 > - **타임아웃 세 가지** = 가게가 **전화를 안 받음**(연결) / 받았는데 **말이 끊겨 조용함**(읽기 간격) / 통화가 **전체적으로 너무 김**(전체).
@@ -95,7 +95,7 @@ WebClient client = builder                                   // Boot의 WebClien
     .build();
 ```
 
-- **Boot 4**: `spring-boot-starter-webflux`만으로는 `WebClient.Builder` 빈이 **없어요**(5.5 W0: `없음`). **`spring-boot-starter-webclient`**를 넣으면 생겨요(`DefaultWebClientBuilder`). Boot 빌더에는 코덱 설정(`spring.http.codecs.*`), 관측, 그리고 **`spring.http.clients.connect-timeout` · `read-timeout`**이 적용돼요(W1: `read-timeout=500ms`로 1초 응답 → `ReadTimeoutException`).
+- **Boot 4**: `spring-boot-starter-webflux`만으로는 `WebClient.Builder` 빈이 **없어요**(5.5 W0: `없음`). **`spring-boot-starter-webclient`를** 넣으면 생겨요(`DefaultWebClientBuilder`). Boot 빌더에는 코덱 설정(`spring.http.codecs.*`), 관측, 그리고 **`spring.http.clients.connect-timeout` · `read-timeout`이** 적용돼요(W1: `read-timeout=500ms`로 1초 응답 → `ReadTimeoutException`).
 - `spring.http.reactiveclient.*`는 **4.0.0부터 deprecated** → `spring.http.clients.*`로.
 - Boot 빌더 빈은 **프로토타입**이라 주입받을 때마다 새 빌더예요. 서비스마다 `builder.baseUrl(…).build()`로 만든 `WebClient`를 **빈으로 한 번 만들어 재사용**해요(`WebClient`는 불변·스레드 안전).
 - **코덱 한도**: `bodyToMono(String/객체)`는 본문을 모으므로 256KB를 넘으면 `DataBufferLimitException: Exceeded limit on max bytes to buffer : 262144`(5.4 C1). 서버 쪽과 같은 규칙이에요([[15-09_WebFlux_아키텍처|15-09]]).
@@ -114,7 +114,7 @@ WebClient client = builder                                   // Boot의 WebClien
 - 404 → `WebClientResponseException$NotFound: 404 Not Found from GET …/status/404`, 예외에서 `getStatusCode()` · `getResponseBodyAsString()`로 **서버 오류 본문**을 꺼낼 수 있어요(B4).
 - `onStatus(s -> s.value() == 404, r -> r.bodyToMono(String.class).map(b -> new NoSuchElementException(…)))` → 도메인 예외(B5).
 - `exchangeToMono`로 404를 **예외 없이** "직접 처리"(B7), 필요하면 `r.createError()`로 같은 예외(B8).
-- 204(본문 없음)는 **빈 `Mono`**예요(B9). `defaultIfEmpty`로 다뤄요.
+- 204(본문 없음)는 **빈 `Mono`예요**(B9). `defaultIfEmpty`로 다뤄요.
 - 옛 `exchange()`는 본문을 해제하지 않으면 커넥션이 새는 문제로 **5.3에서 deprecated, 7.0에서 제거**됐어요.
 
 ### 4.3 병렬 호출
@@ -138,7 +138,7 @@ WebClient client = builder                                   // Boot의 WebClien
 | **응답(읽기)** | `HttpClient.responseTimeout(d)` / `spring.http.clients.read-timeout` | 요청 후 **네트워크 읽기 사이** 간격 | 1초 응답 → `WebClientRequestException` / `ReadTimeoutException` |
 | **전체** | `.timeout(d)` 연산자 | 구독부터 신호까지(연산자 위치 기준) | `TimeoutException: Did not observe any item … within 300ms` |
 
-`responseTimeout`은 **"전체 응답 시간"이 아니라 "읽기 사이 간격"**이에요.
+`responseTimeout`은 **"전체 응답 시간"이 아니라 "읽기 사이 간격"이에요**.
 - NDJSON 스트림에서 원소 간격 **400ms > 300ms** → 이미 200을 받은 뒤에도 `200 OK from GET …/stream, but response failed with cause: ReadTimeoutException`(T2).
 - 간격 **100ms**면 전체가 300ms를 넘지 않아도, 넘어도 계속 받아요(T3).
 
@@ -354,7 +354,7 @@ class OrderPageService {
 
 > [!failure] ❌ 오해 3: "Boot 4에서도 `spring-boot-starter-webflux`면 `WebClient.Builder`를 주입받을 수 있다"
 > **왜 그렇게 생각하기 쉬울까?** Boot 3까지는 그랬어요.
-> ✅ **사실**: Boot 4는 자동 구성이 모듈로 나뉘어 **`spring-boot-starter-webclient`**가 있어야 해요(W0). 설정 이름도 `spring.http.clients.*`로 바뀌었어요.
+> ✅ **사실**: Boot 4는 자동 구성이 모듈로 나뉘어 **`spring-boot-starter-webclient`가** 있어야 해요(W0). 설정 이름도 `spring.http.clients.*`로 바뀌었어요.
 
 ---
 

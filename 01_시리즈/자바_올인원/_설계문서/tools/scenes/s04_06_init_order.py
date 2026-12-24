@@ -89,7 +89,7 @@ a.add(obj('"5"', "null", hl_pf=True), show=[5])
 a.add(obj('"5"', "null"), show=[6])
 a.add(obj('"5"', '"8"', hl_cf=True), show=[7])
 a.add(obj('"5"', '"8"'), show=[8])
-a.add(a.badge(662, 306, "다음 new → 5~10만", "green", size=11), show=[8])
+a.add(a.badge(638, 306, "다음 new → 5~10만", "green", size=12), show=[8])
 
 out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("04-06_init-order.svg")
 out.write_text(a.render(), encoding="utf-8")

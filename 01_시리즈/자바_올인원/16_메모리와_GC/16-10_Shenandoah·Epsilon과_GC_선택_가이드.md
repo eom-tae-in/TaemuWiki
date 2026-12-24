@@ -14,8 +14,8 @@ tags: [java/gc, level/3, interview]
 # 16-10. Shenandoah·Epsilon과 GC 선택 가이드
 
 > [!abstract] 🧭 이 노트의 자리
-> **앞에서**(16-06~16-09) Serial·Parallel·CMS·G1·ZGC를 봤어요. 남은 HotSpot GC가 둘 있어요. ZGC와 같은 "동시 압축"을 다른 방법으로 이룬 **Shenandoah**, 그리고 아무것도 치우지 않는 **Epsilon**이에요.
-> **이 노트**에서는 둘을 실측으로 보고, 마지막으로 같은 일을 여섯 GC로 돌려 **무엇을 기준으로 고를지** 정리해요. Shenandoah는 멈춤이 0.01~0.07 ms이면서 ZGC와 달리 **압축 참조를 써서** 객체가 24바이트 그대로였어요. Epsilon은 쓰레기 2 GiB를 할당하는 데 G1보다 **오히려 느렸는데**(905 vs 542 ms), 메모리를 미리 만져 두자(`AlwaysPreTouch`) 250 ms가 됐어요. 그리고 CPU 2개짜리 기계에서 같은 서비스를 돌리자 처리량은 Parallel이 1등(238백만 요청), 멈춤은 ZGC가 1등(최대 0.03 ms)이었지만 ZGC는 할당 지연 112번, Shenandoah는 할당 속도 조절로 6초 중 4.8초를 기다리며 처리량이 G1의 1/4로 떨어졌어요. **동시 GC는 남는 CPU가 있어야 해요.**
+> **앞에서**(16-06\~16-09) Serial·Parallel·CMS·G1·ZGC를 봤어요. 남은 HotSpot GC가 둘 있어요. ZGC와 같은 "동시 압축"을 다른 방법으로 이룬 **Shenandoah**, 그리고 아무것도 치우지 않는 **Epsilon**이에요.
+> **이 노트**에서는 둘을 실측으로 보고, 마지막으로 같은 일을 여섯 GC로 돌려 **무엇을 기준으로 고를지** 정리해요. Shenandoah는 멈춤이 0.01\~0.07 ms이면서 ZGC와 달리 **압축 참조를 써서** 객체가 24바이트 그대로였어요. Epsilon은 쓰레기 2 GiB를 할당하는 데 G1보다 **오히려 느렸는데**(905 vs 542 ms), 메모리를 미리 만져 두자(`AlwaysPreTouch`) 250 ms가 됐어요. 그리고 CPU 2개짜리 기계에서 같은 서비스를 돌리자 처리량은 Parallel이 1등(238백만 요청), 멈춤은 ZGC가 1등(최대 0.03 ms)이었지만 ZGC는 할당 지연 112번, Shenandoah는 할당 속도 조절로 6초 중 4.8초를 기다리며 처리량이 G1의 1/4로 떨어졌어요. **동시 GC는 남는 CPU가 있어야 해요.**
 > **다음**은 GC를 고르는 일에서 GC와 "협상"하는 도구, 참조의 네 가지 강도예요: [[16-11_참조의_4가지_강도|16-11 참조의 4가지 강도]]
 >
 > **본편** 약 35분 · **🔎 더 깊이**는 두 번째 읽을 때 · 난이도 🌳 Lv3
@@ -124,7 +124,7 @@ Epsilon이 쓸모 있는 곳은 JEP 318이 꼽은 대로예요. ① 성능 시�
 
 이 결과는 **CPU 2개**라는 조건이 크게 좌우했어요. 동시 GC는 프로그램이 도는 동안 **남는 CPU**로 일하는데, CPU 2개에서 동시 GC 스레드는 1개(`Concurrent Workers: 1`)였고 그나마 프로그램과 CPU를 나눠 썼어요. 결국 따라잡지 못해 할당 지연·속도 조절로 프로그램을 붙잡았어요. CPU가 넉넉한 서버라면 ZGC·Shenandoah의 처리량 손해는 훨씬 작아요. 그래서 GC 비교 기사의 숫자는 **그 기계에서만** 맞아요. 자기 환경에서 재 보세요.
 
-빈 프로그램을 띄우는 비용(실습 ⑥)은 거의 같았어요. Serial·Parallel·G1·Epsilon 28~31 ms·39~40 MiB, Shenandoah 34 ms·42 MiB, ZGC 49 ms·42 MiB였어요.
+빈 프로그램을 띄우는 비용(실습 ⑥)은 거의 같았어요. Serial·Parallel·G1·Epsilon 28\~31 ms·39\~40 MiB, Shenandoah 34 ms·42 MiB, ZGC 49 ms·42 MiB였어요.
 
 **핵심 정리** — CPU 2개 기계에서 같은 일을 돌리자 처리량은 Parallel(238), 멈춤은 ZGC(0.03 ms)가 1등이었지만, 동시 GC들은 남는 CPU가 없어 할당 지연(ZGC 112번)과 속도 조절(Shenandoah 4.8 s)로 처리량을 잃었어요. G1은 모두에서 중간이었어요.
 
@@ -278,6 +278,7 @@ Epsilon은 TLAB(15-15)과 힙 전체에 대한 포인터 밀기만 해요. 장�
 | 24 | 세대별 Shenandoah(실험) | JEP 404 |
 | 25 | 세대별 Shenandoah 정식 | JEP 521 |
 | 27 | 모든 환경에서 G1이 기본 | JEP 523 |
+| 28 (2027-03 예정) | Shenandoah의 기본 모드가 세대별(`generational`)로 바뀜. 세대 없는 모드는 사용 중단 예고가 붙고, 나중에 없앨 계획이에요 | JEP 535 |
 
 Shenandoah는 OpenJDK에 들어 있지만 **Oracle JDK 배포판에는 포함되지 않아요.** Red Hat, Eclipse Temurin, Amazon Corretto, Azul Zulu, 리눅스 배포판의 OpenJDK 등에는 들어 있으니, 쓰려면 배포판을 확인하세요(`java -XX:+UseShenandoahGC -version`).
 

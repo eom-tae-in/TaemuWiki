@@ -366,7 +366,7 @@ static int f(I<Integer> i) {
 | 20 | 4차 Preview. 완전성 실패 시 `IncompatibleClassChangeError` 대신 `MatchException`(19부터 Preview API) | JEP 433 |
 | 21 | **정식**. 괄호 패턴 제거, `case`에 한정된 `enum` 상수, `MatchException` 정식 API(`@since 21`) | JEP 441 |
 | 22 | 이름 없는 변수·패턴 `_` 정식 → `case A _, B _` | JEP 456 → [[05-07_레코드_패턴과_이름_없는_변수\|05-07 레코드 패턴과 이름 없는 변수 _]] |
-| 23~27 | 기본형 패턴 `case int i when …` (Preview) | JEP 455 … 532 → [[05-08_기본형_패턴\|05-08 기본형 패턴]] |
+| 23~27 | 기본형 패턴 `case int i when …` (Preview, 28에서 철회) | JEP 455 … 532 → [[05-08_기본형_패턴\|05-08 기본형 패턴]] |
 
 ### ⚠️ 흔한 오해
 

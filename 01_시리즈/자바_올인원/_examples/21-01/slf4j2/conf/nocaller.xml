@@ -1,0 +1,7 @@
+<configuration>
+  <appender name="OUT" class="ch.qos.logback.core.FileAppender">
+    <file>/dev/null</file>
+    <encoder><pattern>%level %logger - %msg%n</pattern></encoder>
+  </appender>
+  <root level="INFO"><appender-ref ref="OUT"/></root>
+</configuration>

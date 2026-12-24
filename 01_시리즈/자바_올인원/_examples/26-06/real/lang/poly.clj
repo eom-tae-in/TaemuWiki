@@ -1,0 +1,5 @@
+(ns poly)
+(defn f [x] (- (+ (* x x) (* 3 x)) 7))
+(defn sum [n] (loop [i 0 s 0] (if (< i n) (recur (inc i) (+ s (f (rem i 1000)))) s)))
+(defn fl ^long [^long x] (- (+ (* x x) (* 3 x)) 7))
+(defn suml ^long [^long n] (loop [i 0 s 0] (if (< i n) (recur (inc i) (+ s (long (fl (rem i 1000))))) s)))

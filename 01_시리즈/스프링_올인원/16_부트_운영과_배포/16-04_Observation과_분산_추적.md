@@ -21,13 +21,13 @@ tags: [spring, spring/boot]
 > 이 장을 마치면,
 > - **Observation API**로 한 번 계측해 **메트릭과 트레이스를 함께** 얻는 원리를 설명할 수 있어요
 > - **Trace · Span · 부모-자식 관계**와 **W3C `traceparent`** 헤더 전파를 실행 결과로 읽을 수 있어요
-> - Micrometer Tracing의 **브리지(OpenTelemetry · Brave)**와 Boot 4의 **`spring-boot-starter-opentelemetry`** · OTLP 내보내기를 설정할 수 있어요
+> - Micrometer Tracing의 **브리지(OpenTelemetry · Brave)와** Boot 4의 **`spring-boot-starter-opentelemetry`** · OTLP 내보내기를 설정할 수 있어요
 > - **로그 상관관계**(로그에 `traceId-spanId`), **샘플링**, **낮은/높은 카디널리티 키**를 구분해 쓸 수 있어요
 > - 백엔드(Tempo · Zipkin · Jaeger)와 Boot 4.2의 **관측 규약 선택**을 알아요
 >
 > ⏱ 45분 · 난이도 🔴 심화 · 선수 지식: [[16-03_메트릭과_Micrometer|16-03 메트릭]], [[15-07_Context와_컨텍스트_전파|15-07 컨텍스트 전파]] · 📌 기준 Spring Boot 4.1 (확인 2026-11-12)
 
-> **한 줄 요약**: Spring은 HTTP 요청·클라이언트 호출·DB 등을 **Observation**으로 계측하고, Observation 하나에 **핸들러 여러 개**가 붙어 **메트릭(타이머)과 트레이스(span)**를 동시에 만들어요. 서비스 경계에서는 `traceparent` 헤더로 **같은 traceId**가 이어지고, 각 구간이 부모-자식 **span**이 되어 Tempo·Zipkin·Jaeger에서 **폭포 그래프**로 보여요. Boot 4는 `spring-boot-starter-opentelemetry` 하나로 OpenTelemetry 브리지와 **OTLP 내보내기**를 구성하고, 로그에 `traceId-spanId`를 자동으로 붙여요.
+> **한 줄 요약**: Spring은 HTTP 요청·클라이언트 호출·DB 등을 **Observation**으로 계측하고, Observation 하나에 **핸들러 여러 개**가 붙어 **메트릭(타이머)과 트레이스(span)를** 동시에 만들어요. 서비스 경계에서는 `traceparent` 헤더로 **같은 traceId**가 이어지고, 각 구간이 부모-자식 **span**이 되어 Tempo·Zipkin·Jaeger에서 **폭포 그래프**로 보여요. Boot 4는 `spring-boot-starter-opentelemetry` 하나로 OpenTelemetry 브리지와 **OTLP 내보내기**를 구성하고, 로그에 `traceId-spanId`를 자동으로 붙여요.
 
 🗺 **지금 어디쯤?** `부트` › `16 운영 · 관측성 · 배포` › **Observation과 분산 추적** — [[16-03_메트릭과_Micrometer|16-03]]의 메트릭에 트레이스를 더해 관측성 3요소를 완성해요. 마이크로서비스 관점은 [[20-09_MSA_관측성|20-09]]에서 이어져요.
 
@@ -137,7 +137,7 @@ management.opentelemetry.tracing.export.otlp.endpoint=http://otel-collector:4318
 # Boot 3의 management.otlp.tracing.endpoint는 4.0.0부터 이 이름으로(옛 이름은 error 수준 deprecated)
 ```
 
-- 5.1 T5: 가짜 OTLP 수신기가 **`POST 2회, 1,898바이트, Content-Type=application/x-protobuf`**를 받았어요. 기본 전송은 HTTP(`transport=http`), 일괄 내보내기(`schedule-delay` 기본 5초, 실험은 100ms).
+- 5.1 T5: 가짜 OTLP 수신기가 **`POST 2회, 1,898바이트, Content-Type=application/x-protobuf`를** 받았어요. 기본 전송은 HTTP(`transport=http`), 일괄 내보내기(`schedule-delay` 기본 5초, 실험은 100ms).
 - 코드는 **Micrometer Tracing/Observation API만** 써요. 브리지를 Brave로 바꿔도 코드는 그대로예요.
 - 보통은 앱 → **OpenTelemetry Collector** → 백엔드(Tempo·Jaeger·Zipkin·상용 APM)로 보내요. 앱은 OTLP만 알면 돼요.
 

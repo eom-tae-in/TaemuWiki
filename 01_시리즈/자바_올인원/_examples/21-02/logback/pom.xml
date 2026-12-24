@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>demo</groupId><artifactId>logback-lab</artifactId><version>1</version><packaging>pom</packaging>
+  <!-- jar만 build/jars에 받아 둔다: mvn -q dependency:copy -->
+  <build>
+    <directory>build</directory>
+    <plugins>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-dependency-plugin</artifactId><version>3.8.1</version>
+        <configuration>
+          <outputDirectory>build/jars</outputDirectory>
+          <artifactItems>
+            <artifactItem><groupId>org.slf4j</groupId><artifactId>slf4j-api</artifactId><version>2.0.20</version></artifactItem>
+            <artifactItem><groupId>ch.qos.logback</groupId><artifactId>logback-classic</artifactId><version>1.6.10</version></artifactItem>
+            <artifactItem><groupId>ch.qos.logback</groupId><artifactId>logback-core</artifactId><version>1.6.10</version></artifactItem>
+            <artifactItem><groupId>org.apache.logging.log4j</groupId><artifactId>log4j-api</artifactId><version>2.26.1</version></artifactItem>
+            <artifactItem><groupId>org.apache.logging.log4j</groupId><artifactId>log4j-core</artifactId><version>2.26.1</version></artifactItem>
+            <artifactItem><groupId>org.apache.logging.log4j</groupId><artifactId>log4j-slf4j2-impl</artifactId><version>2.26.1</version></artifactItem>
+            <artifactItem><groupId>org.apache.logging.log4j</groupId><artifactId>log4j-layout-template-json</artifactId><version>2.26.1</version></artifactItem>
+            <artifactItem><groupId>com.lmax</groupId><artifactId>disruptor</artifactId><version>4.0.0</version></artifactItem>
+          </artifactItems>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

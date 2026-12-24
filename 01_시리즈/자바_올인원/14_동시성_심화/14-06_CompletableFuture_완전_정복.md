@@ -131,7 +131,7 @@ join() → CompletionException, 원인 java.lang.IllegalStateException: 재고 �
 get()  → ExecutionException, 원인 java.lang.IllegalStateException: 재고 없음
 ```
 
-앞 단계가 실패하면 그 뒤의 `thenApply`·`thenCompose`·`thenCombine`은 실행되지 않고, 실패가 그대로 다음 단계의 결과가 돼요. 실패는 **`CompletionException`**으로 감싸져 흘러요. `join()`은 `CompletionException`을(검사 예외가 아니라 람다 안에서도 편해요), `get()`은 `Future` 규약대로 `ExecutionException`을 던져요. 둘 다 `getCause()`가 진짜 원인이에요.
+앞 단계가 실패하면 그 뒤의 `thenApply`·`thenCompose`·`thenCombine`은 실행되지 않고, 실패가 그대로 다음 단계의 결과가 돼요. 실패는 **`CompletionException`으로** 감싸져 흘러요. `join()`은 `CompletionException`을(검사 예외가 아니라 람다 안에서도 편해요), `get()`은 `Future` 규약대로 `ExecutionException`을 던져요. 둘 다 `getCause()`가 진짜 원인이에요.
 
 #### 예외를 다루는 방법
 
@@ -192,7 +192,7 @@ cancel(true)=true · isCancelled=true · 작업이 인터럽트 받음? false ·
 
 #### 실행기를 주지 않으면
 
-`supplyAsync`·`thenApplyAsync` 등에 실행기를 안 주면 **`ForkJoinPool.commonPool()`**에서 돌아요(JDK 25의 `asyncCommonPool`, 14-01). 공용 풀의 크기는 코어 수 − 1이고, 막히는 동안 스레드를 보충하지 않아요. 100 ms 막히는 조회 20개를 동시에 돌렸어요(실습 ⑧).
+`supplyAsync`·`thenApplyAsync` 등에 실행기를 안 주면 **`ForkJoinPool.commonPool()`에서** 돌아요(JDK 25의 `asyncCommonPool`, 14-01). 공용 풀의 크기는 코어 수 − 1이고, 막히는 동안 스레드를 보충하지 않아요. 100 ms 막히는 조회 20개를 동시에 돌렸어요(실습 ⑧).
 
 | 실행기 | 다 끝나는 시간 |
 |---|---|

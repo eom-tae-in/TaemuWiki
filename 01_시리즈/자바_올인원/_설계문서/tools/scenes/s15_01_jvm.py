@@ -75,16 +75,16 @@ a.add(a.rect(208, 188, 254, 104, C["orange"][1], C["orange"][0], rx=8, sw=1.4)
       + a.text(335, 205, "힙", size=11.5, anchor="middle", weight="700", color=C["orange"][0]), show=D)
 a.add(a.text(335, 280, "객체·배열 (Class 객체, static 값도 HotSpot은 여기)", size=9.6, anchor="middle", color=SUB), show=D)
 a.add(a.rect(472, 188, 284, 104, "#FFFFFF", C["blue"][0], rx=8, sw=1.3, dash="5 3")
-      + a.text(614, 202, "스레드마다 하나씩", size=10.5, anchor="middle", weight="700", color=C["blue"][0]), show=D)
+      + a.text(614, 179.5, "스레드마다 하나씩", size=12, anchor="middle", weight="700", color=C["blue"][0]), show=D)
 for k, nm in enumerate(["main", "worker"]):
     x = 480 + k * 140
-    a.add(a.text(x + 64, 218, nm, size=10.5, anchor="middle", weight="700", color=C["blue"][0], extra=' font-family="monospace"')
-          + a.rect(x, 222, 128, 16, C["blue"][1], C["blue"][0], rx=4, sw=1)
-          + a.text(x + 64, 234, "PC", size=9.6, anchor="middle", color=C["blue"][0])
-          + a.rect(x, 241, 128, 30, C["blue"][1], C["blue"][0], rx=4, sw=1)
-          + a.text(x + 64, 252, "JVM 스택", size=9.6, anchor="middle", color=C["blue"][0])
-          + a.rect(x, 274, 128, 14, C["gray"][1], C["gray"][0], rx=4, sw=1)
-          + a.text(x + 64, 285, "네이티브 스택", size=9, anchor="middle", color=MUTED), show=D)
+    a.add(a.text(x + 64, 201, nm, size=12, anchor="middle", weight="700", color=C["blue"][0], extra=' font-family="monospace"')
+          + a.rect(x, 207, 128, 17, C["blue"][1], C["blue"][0], rx=4, sw=1)
+          + a.text(x + 64, 220, "PC", size=12, anchor="middle", color=C["blue"][0])
+          + a.rect(x, 227, 128, 42, C["blue"][1], C["blue"][0], rx=4, sw=1)
+          + a.text(x + 64, 241, "JVM 스택", size=12, anchor="middle", color=C["blue"][0])
+          + a.rect(x, 272, 128, 17, C["gray"][1], C["gray"][0], rx=4, sw=1)
+          + a.text(x + 64, 285, "네이티브 스택", size=12, anchor="middle", color=MUTED), show=D)
 
 # ── 지도: 실행 엔진 ─────────────────────────────────────────────────
 a.add(a.rect(36, 308, 728, 80, C["green"][1], C["green"][0], rx=9, sw=1.3)
@@ -104,7 +104,7 @@ note(["JVM 명세(JVMS)가 정한 건 '무엇을 해야 하나'예요. HotSpot�
 # ── ② 클래스 로딩 ───────────────────────────────────────────────────
 strip("Hello.class: CA FE BA BE · 주 버전 69(=자바 25)  →  앱 → 플랫폼 → 부트스트랩", [2])
 hl(36, 112, 728, 42, [2])
-a.add(a.badge(612, 64, "Hello.class", "purple", size=11), show=[2])
+a.add(a.badge(612, 64, "Hello.class", "purple", size=12), show=[2])
 a.add(a.path_arrow("M 452 154 C 452 172, 170 170, 140 210", "purple", sw=2.2), show=[2])
 a.add(a.rect(70, 214, 106, 24, "#FFFFFF", C["purple"][0], rx=6, sw=1.4) + a.text(123, 230, "Hello 클래스", size=10.5, anchor="middle", weight="700", color=C["purple"][0]), show=[2, 3, 4, 5, 6, 7])
 a.add(a.rect(222, 215, 90, 22, "#FFFFFF", C["orange"][0], rx=11, sw=1.3) + a.text(267, 230, "Class 객체", size=10, anchor="middle", color=C["orange"][0]), show=[2, 3, 4, 5, 6, 7])
@@ -115,11 +115,11 @@ note(["앱 로더는 먼저 부모(플랫폼 → 부트스트랩)에게 물어�
 
 # ── ③ 스레드와 스택 ─────────────────────────────────────────────────
 strip("main → new Greeter(\"자바\") → g.greet()   # 호출 하나 = 프레임 하나", [3])
-hl(480, 207, 128, 66, [3], "blue")
-a.add(a.rect(486, 244, 56, 12, "#FFFFFF", C["blue"][0], rx=3, sw=1) + a.text(514, 254, "main()", size=8.6, anchor="middle", color=C["blue"][0], extra=' font-family="monospace"')
-      + a.rect(546, 244, 56, 12, C["yellow"][1], C["yellow"][0], rx=3, sw=1.2) + a.text(574, 254, "greet()", size=8.6, anchor="middle", color=TEXT, extra=' font-family="monospace"'), show=[3, 4])
+a.add(a.rect(477, 204, 134, 68, "none", C["blue"][0], rx=7, sw=2.4), show=[3])
+a.add(a.rect(484, 247, 58, 18, "#FFFFFF", C["blue"][0], rx=3, sw=1) + a.text(513, 260, "main()", size=12, anchor="middle", color=C["blue"][0], extra=' font-family="monospace"')
+      + a.rect(546, 247, 58, 18, C["yellow"][1], C["yellow"][0], rx=3, sw=1.2) + a.text(575, 260, "greet()", size=12, anchor="middle", color=TEXT, extra=' font-family="monospace"'), show=[3, 4])
 a.add(a.rect(340, 236, 96, 26, "#FFFFFF", C["orange"][0], rx=13, sw=1.6) + a.text(388, 253, "Greeter 객체", size=10.3, anchor="middle", weight="700", color=C["orange"][0]), show=[3, 4, 5])
-a.add(a.path_arrow("M 514 258 C 500 280, 450 272, 438 256", "orange", sw=1.8), show=[3])
+a.add(a.path_arrow("M 512 266 C 500 284, 456 278, 438 256", "orange", sw=1.8), show=[3])
 note(["스레드마다 PC(지금 실행 중인 바이트코드 위치)와 JVM 스택이 하나씩 있어요. 호출할 때마다 프레임이 쌓여요(15-12).",
       "프레임 안에는 지역 변수 배열과 오퍼랜드 스택이 있어요(15-04). 지역 변수 g는 참조만 들고 있고,",
       "new로 만든 Greeter 객체는 모든 스레드가 함께 쓰는 힙에 생겨요(15-15)."], [3])
@@ -128,7 +128,7 @@ note(["스레드마다 PC(지금 실행 중인 바이트코드 위치)와 JVM �
 strip("-XX:+PrintCompilation : 인터프리터 → C1(1~3단계) → C2(4단계)", [4])
 hl(48, 334, 394, 46, [4])
 a.add(a.arrow(176, 357, 186, 357, "green", sw=2) + a.arrow(314, 357, 324, 357, "green", sw=2), show=[4])
-a.add(a.badge(214, 290, "greet() 1만 번 → 뜨거움", "yellow", size=10), show=[4])
+a.add(a.badge(214, 290, "greet() 1만 번 → 뜨거움", "yellow", size=12), show=[4])
 note(["처음에는 인터프리터가 바이트코드를 한 줄씩 실행하며 횟수와 타입을 세요(프로파일링).",
       "자주 불리는 메서드·루프는 JIT 컴파일러(C1 → C2)가 기계어로 바꿔 힙 밖의 코드 캐시에 둬요(17장).",
       "실측: 아무 일도 안 하는 프로그램도 시작하는 동안 이미 컴파일에 20~35 ms를 썼어요."], [4])
@@ -146,8 +146,8 @@ note(["GC는 아무도 가리키지 않는 힙 객체를 찾아 치워요. 살�
 # ── ⑥ 네이티브 ──────────────────────────────────────────────────────
 strip("System.out.println → FileOutputStream.writeBytes (native) → write(2)", [6])
 hl(580, 334, 176, 46, [6])
-hl(480, 274, 128, 14, [6], "blue")
-a.add(a.path_arrow("M 560 292 C 580 318, 640 312, 660 330", "gray", sw=2), show=[6])
+a.add(a.rect(477, 269, 134, 21.5, "none", C["blue"][0], rx=7, sw=2.4), show=[6])
+a.add(a.path_arrow("M 560 294 C 580 318, 640 312, 660 330", "gray", sw=2), show=[6])
 note(["자바 코드가 운영체제에 일을 시키려면 네이티브 메서드를 거쳐요. 이때 스레드는 네이티브 스택을 써요.",
       "옛 길은 JNI(15-16), 자바 22부터 정식이 된 새 길은 Foreign Function & Memory API(15-17)예요.",
       "자바 24부터 JNI를 쓰면 경고가 나와요 — 앞으로 제한하기 위한 준비예요(JEP 472)."], [6])

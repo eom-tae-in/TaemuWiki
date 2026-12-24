@@ -27,7 +27,7 @@ tags: [spring, spring/core]
 >
 > ⏱ 45분 · 난이도 🔴 심화 · ⭐ 핵심 · 선수 지식: [[02-11_빈_생명주기와_콜백|02-11 빈 생명주기]], [[02-12_컨테이너_확장_포인트|02-12 컨테이너 확장 포인트]] · 📌 기준 Spring Framework 7.0.9 · Boot 4.1.1 (확인 2026-10-22)
 
-> **한 줄 요약**: `refresh()`는 **설계도 모으기(1~5) → 가공기 설치(6) → 특수 장비 준비(7~10) → 싱글톤 일괄 생산(11) → 개점 방송(12)**을 고정된 순서로 돌리는 템플릿 메서드이고, 4단계 이후에 하나라도 실패하면 만든 빈을 모두 정리하고 예외를 던져요(전부 아니면 전무).
+> **한 줄 요약**: `refresh()`는 **설계도 모으기(1~5) → 가공기 설치(6) → 특수 장비 준비(7~10) → 싱글톤 일괄 생산(11) → 개점 방송(12)을** 고정된 순서로 돌리는 템플릿 메서드이고, 4단계 이후에 하나라도 실패하면 만든 빈을 모두 정리하고 예외를 던져요(전부 아니면 전무).
 
 🗺 **지금 어디쯤?** `스프링 코어` › `02 IoC 컨테이너` › **refresh() 완전 해부** — 앞 장에서 컨테이너가 빈을 만들기 전에 들고 있는 설계도(BeanDefinition)를 봤어요. 이 장에서는 그 설계도가 **실제 빈이 되기까지의 전체 공정**을 처음부터 끝까지 따라가요. 다음 파트에서는 이 공정 곳곳에서 쓰인 설정 값이 어디서 오는지([[03-01_Environment와_프로파일|03-01 Environment]])부터 시작해요.
 
@@ -75,11 +75,11 @@ Config config = loadConfig("cafe.properties");                            // ⑤
 ## 3. 🟢 비유로 이해하기
 
 > [!tip] ☕ 카페로 치면
-> **카페 매니저(컨테이너)**는 매일 아침 **같은 순서의 개점 체크리스트**를 돌려요.
+> **카페 매니저(컨테이너)는** 매일 아침 **같은 순서의 개점 체크리스트**를 돌려요.
 >
 > 1~4. 출근 기록을 남기고 "영업 준비 중" 팻말을 걸어요. 작업장을 확보하고 기본 비품을 비치해요. 지점마다 필요한 추가 비품도 여기서 놓아요.
-> 5. 본사 매뉴얼(설정 클래스)을 읽어 **채용 공고(BeanDefinition)**를 확정해요. 공고를 고칠 수 있는 건 이때뿐이에요.
-> 6. **탈의실(BeanPostProcessor)**을 설치해요. 이후 출근하는 모든 직원은 여기를 지나요.
+> 5. 본사 매뉴얼(설정 클래스)을 읽어 **채용 공고(BeanDefinition)를** 확정해요. 공고를 고칠 수 있는 건 이때뿐이에요.
+> 6. **탈의실(BeanPostProcessor)을** 설치해요. 이후 출근하는 모든 직원은 여기를 지나요.
 > 7~9. 다국어 메뉴판, 매장 방송 장비를 갖추고, 프랜차이즈 매장이면 출입문(웹 서버)을 **잠긴 채로** 달아요.
 > 10. 방송을 들을 직원 명단을 적어요.
 > 11. 공고대로 **직원을 한꺼번에 채용**해요. 모두 탈의실을 거쳐 유니폼을 입어요.
@@ -335,7 +335,7 @@ IntelliJ에서 스프링 소스를 내려받은 뒤(Download Sources) 아래 위
 > [!warning] ⚠️ 함정 1: BFPP를 non-static `@Bean`으로 선언
 > **증상**: 설정 클래스의 `@Autowired` 필드가 `null`이거나 `@Value`가 안 먹어요. 로그에 INFO로 "`@Bean method CafeConfig.xxx is non-static and returns an object assignable to Spring's BeanFactoryPostProcessor interface.`"
 > **원인**: BFPP는 5단계에 만들어야 해요. 인스턴스 메서드면 그걸 부르려고 **설정 클래스 인스턴스를 5단계에 먼저 만들어야** 하는데, 그때는 `@Autowired` 처리 BPP(6단계)가 없어요.
-> **해결**: BFPP(`PropertySourcesPlaceholderConfigurer` 포함)와 BPP를 반환하는 `@Bean` 메서드는 **`static`**으로 선언해요.
+> **해결**: BFPP(`PropertySourcesPlaceholderConfigurer` 포함)와 BPP를 반환하는 `@Bean` 메서드는 **`static`으로** 선언해요.
 
 > [!warning] ⚠️ 함정 2: 시작 중 무거운 작업과 `System.exit()`
 > **증상**: 배포 후 헬스 체크 타임아웃, 또는 종료 신호를 보내도 앱이 한참 안 꺼져요.
@@ -490,7 +490,7 @@ IntelliJ에서 스프링 소스를 내려받은 뒤(Download Sources) 아래 위
 > | 6.2.12 | `prepareSingletonBootstrap()` | 메인 부트스트랩 스레드 표시(배경 초기화의 잠금 완화와 짝) |
 > | 7.0 | `ConfigurableApplicationContext#pause()` · `restart()`, `SmartLifecycle#isPauseable()` | refresh를 다시 하지 않고 Lifecycle만 멈췄다 재시작 — 테스트 컨텍스트 캐시의 일시 정지에 쓰여요 |
 >
-> 잠금 방식도 바뀌었어요. 예전 구현은 `startupShutdownMonitor` 객체에 `synchronized`를 걸었는데(GitHub 이슈 #31811의 논의 참고), 7.0.9는 `ReentrantLock`인 `startupShutdownLock`과 `tryLockForShutdown()`의 '멈춘 시작 스레드 감지'를 써요.
+> 잠금 방식도 바뀌었어요. 예전 구현은 `startupShutdownMonitor` 객체에 `synchronized`를 걸었는데(GitHub 이슈 \#31811의 논의 참고), 7.0.9는 `ReentrantLock`인 `startupShutdownLock`과 `tryLockForShutdown()`의 '멈춘 시작 스레드 감지'를 써요.
 
 ---
 
@@ -504,8 +504,8 @@ IntelliJ에서 스프링 소스를 내려받은 뒤(Download Sources) 아래 위
 > - 🔑 **한 문장 암기**: "**공고 확정 → 탈의실 설치 → 일괄 채용 → 간판 ON, 실패하면 전원 퇴근.**"
 
 🔗 **연결 고리**
-- 이 장이 기대는 개념: [[02-03_BeanFactory와_ApplicationContext|02-03 컨테이너의 정체]], [[02-11_빈_생명주기와_콜백|02-11 빈 생명주기]](11단계 안쪽), [[02-12_컨테이너_확장_포인트|02-12 BFPP·BPP]](5·6단계), [[02-14_Conditional과_조건부_빈|02-14 조건 평가]](5단계 안쪽), [[02-15_BeanDefinition과_컨텍스트_계층|02-15 BeanDefinition]]
-- 이 장을 기반으로 하는 개념: [[03-01_Environment와_프로파일|03-01 Environment]] → [[05-05_자동_구성의_원리|05-05 자동 구성]](5단계) → [[05-06_SpringApplication_실행_과정|05-06 SpringApplication.run()]](refresh의 바깥) → [[05-10_내장_웹_서버|05-10 내장 웹 서버]](9·12단계) → [[16-07_AOT와_네이티브_이미지|16-07 AOT]](5단계를 빌드 시점으로 당기기) → [[22-07_무중단_배포|22-07 Graceful Shutdown]](close 경로)
+- 이 장이 기대는 개념: [[02-03_BeanFactory와_ApplicationContext|02-03 컨테이너의 정체]], [[02-11_빈_생명주기와_콜백|02-11 빈 생명주기]](11단계 안쪽), [[02-12_컨테이너_확장_포인트|02-12 BFPP·BPP]] (5·6단계), [[02-14_Conditional과_조건부_빈|02-14 조건 평가]](5단계 안쪽), [[02-15_BeanDefinition과_컨텍스트_계층|02-15 BeanDefinition]]
+- 이 장을 기반으로 하는 개념: [[03-01_Environment와_프로파일|03-01 Environment]] → [[05-05_자동_구성의_원리|05-05 자동 구성]] (5단계) → [[05-06_SpringApplication_실행_과정|05-06 SpringApplication.run()]](refresh의 바깥) → [[05-10_내장_웹_서버|05-10 내장 웹 서버]] (9·12단계) → [[16-07_AOT와_네이티브_이미지|16-07 AOT]](5단계를 빌드 시점으로 당기기) → [[22-07_무중단_배포|22-07 Graceful Shutdown]](close 경로)
 
 ---
 
@@ -546,7 +546,7 @@ public class OrderAuditPostProcessor implements BeanPostProcessor {
 **문제 3. (설계 선택)** Spring Café 앱이 뜰 때 ① 결제 대행사에 "가맹점 온라인" 신호를 보내고, 종료할 때 "오프라인" 신호를 보내야 해요. ② 이 작업은 웹 서버가 요청을 받기 **직전에** 끝나 있어야 해요. 5.3의 표에서 어떤 훅이 가장 알맞을까요?
 
 > [!success]- 정답과 해설
-> **`SmartLifecycle`**이에요. 시작(`start()`)과 종료(`stop()`)를 한 빈에서 짝지어 관리할 수 있고, `getPhase()`로 순서를 정할 수 있어요. 12단계에서 Lifecycle은 phase **오름차순**으로 시작하고 종료 때는 **내림차순**으로 멈춰요. Boot의 웹 서버 시작 빈(`WebServerStartStopLifecycle`)보다 **작은 phase**를 주면 웹 서버보다 먼저 시작하고, 종료 때는 웹 서버가 먼저 멈춘 뒤에 오프라인 신호를 보내요. `ApplicationReadyEvent`는 포트가 열린 **뒤**라서 ②를 만족하지 못해요.
+> **`SmartLifecycle`이에요**. 시작(`start()`)과 종료(`stop()`)를 한 빈에서 짝지어 관리할 수 있고, `getPhase()`로 순서를 정할 수 있어요. 12단계에서 Lifecycle은 phase **오름차순**으로 시작하고 종료 때는 **내림차순**으로 멈춰요. Boot의 웹 서버 시작 빈(`WebServerStartStopLifecycle`)보다 **작은 phase**를 주면 웹 서버보다 먼저 시작하고, 종료 때는 웹 서버가 먼저 멈춘 뒤에 오프라인 신호를 보내요. `ApplicationReadyEvent`는 포트가 열린 **뒤**라서 ②를 만족하지 못해요.
 
 ---
 

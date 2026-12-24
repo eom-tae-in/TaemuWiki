@@ -104,7 +104,7 @@ a.add(a.text(NB_X + CHIP_W + 6, chip_y(2) + 16, "← 64바이트 묶음", size=1
 # 장면 ③: 찾는 순서
 for lvl, ok in ((1, False), (2, False), (3, False), (4, True)):
     x, y, w = row_box(lvl)
-    a.add(a.badge(x + w + 6, y + 10, "✓ 있음" if ok else "✗ 없음", color="green" if ok else "red", size=10.5), show=[3])
+    a.add(a.badge(x + w + (1 if ok else 6), y + 10, "✓ 있음" if ok else "✗ 없음", color="green" if ok else "red", size=12), show=[3])
 a.add(a.path_arrow(f"M 40 {row_y(0) + 21} L 40 {row_y(4) + 21}", "red", sw=1.8, dash="5 4"), show=[3])
 a.add(a.text(36, row_y(0) + 8, "찾는 순서", size=10.5, color=C["red"][0], weight="700"), show=[3])
 # 장면 ④: 올라가는 화살표
@@ -112,7 +112,7 @@ a.add(a.path_arrow(f"M 40 {row_y(4) + 21} L 40 {row_y(0) + 21}", "yellow", sw=2.
 a.add(a.text(36, row_y(0) + 8, "복사하며 위로", size=10.5, color=C["yellow"][0], weight="700"), show=[4])
 # 장면 ⑤: hit
 x1, y1, w1 = row_box(1)
-a.add(a.badge(x1 + w1 + 6, y1 + 10, "✓ hit", color="green", size=10.5), show=[5])
+a.add(a.badge(x1 + w1 + 6, y1 + 10, "✓ hit", color="green", size=12), show=[5])
 # 장면 ②: SSD → RAM 화살표
 a.add(a.path_arrow(f"M {CHIP_X - 14} {chip_y(5) + 12} L {CHIP_X - 14} {chip_y(4) + 14}", "yellow", sw=2.2), show=[2])
 

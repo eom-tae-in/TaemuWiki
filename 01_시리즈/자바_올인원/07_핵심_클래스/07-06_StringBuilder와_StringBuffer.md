@@ -290,6 +290,6 @@ C2 컴파일러는 **탈출 분석**으로 객체가 메서드 밖(필드, 다�
 
 ### 🔗 근거
 
-- 실행 확인(JDK 25.0.4, 2코어): `Capacity.java`(16→34→70→…→1150, 한 번에 100글자는 100, `setLength(0)` 후 1150 유지, `trimToSize` 후 0), `Api.java`(①~⑤), `Threads.java`(`StringBuilder` 14~36만 / `StringBuffer` 40만), `Speed.java`(shared Buffer 약 530ms vs Builder 50~90ms, local Buffer는 3회차부터 비슷, `-XX:-EliminateLocks`면 local Buffer도 500~600ms 유지), 퀴즈 1·2와 예측 코드 실행
+- 실행 확인(JDK 25.0.4, 2코어): `Capacity.java`(16→34→70→…→1150, 한 번에 100글자는 100, `setLength(0)` 후 1150 유지, `trimToSize` 후 0), `Api.java`(①\~⑤), `Threads.java`(`StringBuilder` 14\~36만 / `StringBuffer` 40만), `Speed.java`(shared Buffer 약 530ms vs Builder 50\~90ms, local Buffer는 3회차부터 비슷, `-XX:-EliminateLocks`면 local Buffer도 500\~600ms 유지), 퀴즈 1·2와 예측 코드 실행
 - JDK 25 소스: `AbstractStringBuilder`(필드, `maybeLatin1` 주석, `newCapacity`), `StringBuilder.toString()`("Create a copy, don't share the array"), `StringBuffer.toStringCache`, `String(AbstractStringBuilder, Void)`의 압축 시도
 - `StringBuilder`·`StringBuffer` Javadoc(동기화 설명, `@since 21`의 `repeat`) · JEP 254 · JEP 374

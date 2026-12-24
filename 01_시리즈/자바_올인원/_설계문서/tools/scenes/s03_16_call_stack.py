@@ -3,7 +3,7 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from svg_anim import Anim, C, TEXT, SUB, MUTED  # noqa: E402
 
-W, H = 800, 480
+W, H = 800, 500
 a = Anim(W, H, "재귀와 호출 스택", "factorial(3)의 프레임이 쌓였다가 빠지는 순서",
          "factorial(3)은 n이 1보다 크니 factorial(2)를 부르고, 그 프레임 위에 factorial(1)의 프레임이 쌓여요. "
          "n이 1이면 기저 조건으로 1을 돌려주고 프레임이 빠져요. 그러면 기다리던 factorial(2)가 2×1=2를, factorial(3)이 3×2=6을 "
@@ -82,11 +82,11 @@ a.add(a.path_arrow(f"M {FX + FW + 6} {fy(1) + 25} C {FX + FW + 26} {fy(1) + 30},
 # ⑧ 스택 오버플로
 thin = ""
 for k in range(14):
-    y = 380 - 6 - k * 17
-    if y < LIMIT_Y + 4:
+    y = 374 - k * 19
+    if y < LIMIT_Y + 18:
         break
-    thin += a.rect(FX, y, FW, 14, C["red"][1] if k > 10 else "#FFFFFF", C["red"][0] if k > 10 else C["blue"][0], rx=3, sw=1)
-    thin += a.text(FX + 10, y + 11, "dive()", size=10, mono=True, color=SUB)
+    thin += a.rect(FX, y, FW, 16, C["red"][1] if k > 8 else "#FFFFFF", C["red"][0] if k > 8 else C["blue"][0], rx=3, sw=1)
+    thin += a.text(FX + 10, y + 12.2, "dive()", size=12, mono=True, color=SUB)
 a.add(a.rect(FX, 392, FW, 38, "#FFFFFF", C["blue"][0], rx=6, sw=1.2) + a.text(FX + 14, 416, "main", size=13, mono=True, weight="700"), show=[8])
 a.add(thin, show=[8])
 a.add(a.box(FX + 40, 200, 280, 40, "red", "java.lang.StackOverflowError", size=13, bold=True), show=[8])

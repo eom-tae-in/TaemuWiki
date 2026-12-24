@@ -110,9 +110,9 @@ for sc, lines in RES.items():
         out += a.text(34, 340 + i * 24, t, size=12.5, mono=True, weight="700", color=col)
     a.add(out, show=[sc])
 a.add(a.text(34, 340, "(아직 호출 전)", size=12, color=MUTED), show=[1])
-a.add(a.badge(262, 448, "컴파일: 변수 타입 / 실행: 객체", "purple", size=11), show=[2, 3, 4])
-a.add(a.badge(268, 448, "같은 코드, 다른 동작", "green", size=11.5), show=[5])
-a.add(a.badge(262, 448, "JIT: 보통은 표도 안 거침", "green", size=11), show=[8])
+a.add(a.badge(262, 448, "컴파일: 변수 타입 / 실행: 객체", "purple", size=12), show=[2, 3, 4])
+a.add(a.badge(268, 448, "같은 코드, 다른 동작", "green", size=12), show=[5])
+a.add(a.badge(262, 448, "JIT: 보통은 표도 안 거침", "green", size=12), show=[8])
 
 out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("04-11_dynamic-dispatch.svg")
 out.write_text(a.render(), encoding="utf-8")

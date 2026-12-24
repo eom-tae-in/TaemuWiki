@@ -259,6 +259,6 @@ Javadoc에 정해져 있어요. 처음 다른 위치 `k`가 있으면 `this.char
 
 ### 🔗 근거
 
-- 실행 확인(JDK 25.0.4): `SplitTraps.java`(①~⑤), `ReplaceTraps.java`(①~⑦, `$5`는 `IndexOutOfBoundsException: No group 5`), `NewApis.java`(①~⑧), 예측·퀴즈 코드(`"a+b+c".split("+")`의 `PatternSyntaxException` 포함)
+- 실행 확인(JDK 25.0.4): `SplitTraps.java`(①\~⑤), `ReplaceTraps.java`(①\~⑦, `$5`는 `IndexOutOfBoundsException: No group 5`), `NewApis.java`(①\~⑧), 예측·퀴즈 코드(`"a+b+c".split("+")`의 `PatternSyntaxException` 포함)
 - JDK 25 `java.lang.String` 소스(각 메서드의 `@since`, `split`의 빠른 경로 주석, `replaceAll` 구현) · `String.split`·`compareTo`·`strip`·`trim`·`lines`·`indent` Javadoc
 - `java.util.regex.Pattern`·`Matcher.quoteReplacement` Javadoc · JEP 378

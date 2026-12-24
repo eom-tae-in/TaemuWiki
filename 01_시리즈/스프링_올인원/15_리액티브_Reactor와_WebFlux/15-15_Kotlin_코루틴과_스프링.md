@@ -19,7 +19,7 @@ tags: [spring, spring/reactive, kotlin]
 > 🎯 **이 장이 답하는 질문**: Reactor 연산자 대신 평범한 순차 코드처럼 리액티브 앱을 쓸 수 있을까?
 >
 > 이 장을 마치면,
-> - **`suspend` 함수**와 **`Flow`**로 WebFlux 컨트롤러·서비스·리포지토리를 만들 수 있어요
+> - **`suspend` 함수**와 **`Flow`로** WebFlux 컨트롤러·서비스·리포지토리를 만들 수 있어요
 > - `Mono`/`Flux` ↔ 코루틴 변환(`awaitSingle` · `awaitSingleOrNull` · `asFlow` · `asFlux` · `mono { }`)과 그 함정(빈 `Mono`)을 알아요
 > - `coroutineScope` + `async`로 병렬 호출을 쓰고, **취소가 Reactor까지 전파**되는 것을 보여줄 수 있어요
 > - **Reactor Context ↔ 코루틴 컨텍스트**, 그리고 Spring 7.0의 **`PropagationContextElement`** 자동 적용을 실행 결과로 설명할 수 있어요
@@ -27,7 +27,7 @@ tags: [spring, spring/reactive, kotlin]
 >
 > ⏱ 45분 · 난이도 🔴 심화 · 선수 지식: [[15-03_Mono와_Flux|15-03 Mono·Flux]], [[15-07_Context와_컨텍스트_전파|15-07 Context]], 코틀린 코루틴 기초([[28-00_코루틴_내부_동작_지도|코틀린 올인원 28부]]) · 📌 기준 Spring Framework 7.0 · Kotlin 2.3 (확인 2026-11-11)
 
-> **한 줄 요약**: Spring은 **`suspend` 함수를 `Mono`로, `Flow`를 `Flux`로** 자동 변환해요. 그래서 WebFlux 컨트롤러·`WebClient`·Spring Data 리포지토리를 **연산자 체인 없이 순차 코드**로 쓸 수 있고, 내부는 여전히 논블로킹이에요. 변환은 `kotlinx-coroutines-reactor`가 하고, Reactor Context는 코루틴의 `ReactorContext` 요소로 보이며, Spring 7.0은 Reactor 자동 전파가 켜져 있으면 suspend 핸들러에 **`PropagationContextElement`**를 붙여 ThreadLocal(MDC 등)까지 복원해요.
+> **한 줄 요약**: Spring은 **`suspend` 함수를 `Mono`로, `Flow`를 `Flux`로** 자동 변환해요. 그래서 WebFlux 컨트롤러·`WebClient`·Spring Data 리포지토리를 **연산자 체인 없이 순차 코드**로 쓸 수 있고, 내부는 여전히 논블로킹이에요. 변환은 `kotlinx-coroutines-reactor`가 하고, Reactor Context는 코루틴의 `ReactorContext` 요소로 보이며, Spring 7.0은 Reactor 자동 전파가 켜져 있으면 suspend 핸들러에 **`PropagationContextElement`를** 붙여 ThreadLocal(MDC 등)까지 복원해요.
 
 🗺 **지금 어디쯤?** `리액티브` › `15 리액티브` › **Kotlin 코루틴** — 15-01~15-14를 Reactor API로 배웠다면, 이 장은 같은 일을 **코루틴 문법**으로 해요. 다음 장 [[15-16_가상_스레드_vs_리액티브|15-16]]에서 마지막으로 가상 스레드와 비교해요.
 
@@ -82,7 +82,7 @@ suspend fun page(id: Long): OrderPage = coroutineScope {
 > - **`async`** = 바리스타 두 명에게 동시에 맡기고 둘 다 끝나면 합치기.
 > - **`ReactorContext` / `PropagationContextElement`** = 주문 태그(15-07)를 코루틴이 재개될 때마다 **앞치마 주머니에 다시 꽂아 주는** 도우미.
 >
-> **비유와 실제가 다른 점**: 코루틴이 "기다리는 동안 다른 일"을 하려면 기다리는 함수가 **진짜 `suspend`**여야 해요. JDBC처럼 블로킹 API를 부르면 코루틴이어도 스레드가 막혀요.
+> **비유와 실제가 다른 점**: 코루틴이 "기다리는 동안 다른 일"을 하려면 기다리는 함수가 **진짜 `suspend`여야** 해요. JDBC처럼 블로킹 API를 부르면 코루틴이어도 스레드가 막혀요.
 
 ---
 
@@ -101,7 +101,7 @@ suspend fun page(id: Long): OrderPage = coroutineScope {
 | `flux.asFlow()` / `flow.asFlux()` | 스트림 변환 | `[10, 20, 30]` / `[a, b]` |
 | `mono { … }` / `flux { … }` | 코루틴으로 `Mono`/`Flux` 만들기 | `DefaultDispatcher-worker`에서 실행 |
 
-- `Flux.asFlow()`는 내부 버퍼만큼 **위로 `request(64)`**를 보내요(V8). 배압은 이어지지만 단위가 버퍼 크기예요.
+- `Flux.asFlow()`는 내부 버퍼만큼 **위로 `request(64)`를** 보내요(V8). 배압은 이어지지만 단위가 버퍼 크기예요.
 - 빈 결과가 정상일 수 있으면 `awaitSingleOrNull()` + 널 처리. `awaitSingle()`은 비면 `NoSuchElementException`(15-10의 "빈 `Mono` 200" 함정과 반대 방향으로 조심).
 
 ### 4.2 WebFlux 컨트롤러 · `WebClient` · 리포지토리
@@ -123,7 +123,7 @@ interface MenuRepository : CoroutineCrudRepository<Menu, Long> {                
 ```
 
 5.1 결과:
-- suspend 컨트롤러는 `reactor-http-epoll`에서 시작해 `delay` 뒤 **`kotlinx.coroutines.DefaultExecutor`**에서 이어졌어요. Spring이 suspend 핸들러를 **`Dispatchers.Unconfined`**로 실행해, 재개한 쪽 스레드에서 그대로 이어가기 때문이에요(8절).
+- suspend 컨트롤러는 `reactor-http-epoll`에서 시작해 `delay` 뒤 **`kotlinx.coroutines.DefaultExecutor`에서** 이어졌어요. Spring이 suspend 핸들러를 **`Dispatchers.Unconfined`로** 실행해, 재개한 쪽 스레드에서 그대로 이어가기 때문이에요(8절).
 - suspend 함수가 `null`을 반환하면 **200 + 빈 본문**(C2) — `Mono.empty()`와 같아요. 404가 필요하면 `ResponseStatusException`이나 `ResponseEntity`.
 - `Flow` 컨트롤러는 NDJSON으로 **흘려 보냈어요**: 도착 365 · 633 · 934ms(C3).
 - `CoroutineCrudRepository`: `count()` 3, `findByName("녹차")` → `null`, `Flow` 쿼리 `[라떼, 모카]`(R1·R2). R2DBC 위에서 동작해요([[15-12_R2DBC와_리액티브_데이터|15-12]]).
@@ -155,7 +155,7 @@ suspend fun page(): String = coroutineScope {
 
 - 코루틴 안에서 Reactor Context는 **`ReactorContext` 요소**로 보여요. 반대로 코루틴에서 만든 `Mono`(`mono { }`)는 구독자의 Context를 이어받아요.
 - **`PropagationContextElement`**(spring-core, `@since 7.0`)는 생성 시점의 ThreadLocal(context-propagation에 등록된 것)을 캡처해 **코루틴이 스레드에 올라올 때마다 복원**해요.
-- Spring 7.0의 `CoroutinesUtils.invokeSuspendingFunction`은 **Reactor 자동 전파(`Hooks.isAutomaticContextPropagationEnabled()`)가 켜져 있으면 `Dispatchers.Unconfined + PropagationContextElement()`**로 suspend 핸들러를 실행해요. 그래서 Boot에서 `spring.reactor.context-propagation=auto`만 켜면 suspend 컨트롤러에서도 MDC 등이 복원돼요(P4). [[15-07_Context와_컨텍스트_전파|15-07]]의 자동 모드가 코루틴까지 이어지는 거예요.
+- Spring 7.0의 `CoroutinesUtils.invokeSuspendingFunction`은 **Reactor 자동 전파(`Hooks.isAutomaticContextPropagationEnabled()`)가 켜져 있으면 `Dispatchers.Unconfined + PropagationContextElement()`로** suspend 핸들러를 실행해요. 그래서 Boot에서 `spring.reactor.context-propagation=auto`만 켜면 suspend 컨트롤러에서도 MDC 등이 복원돼요(P4). [[15-07_Context와_컨텍스트_전파|15-07]]의 자동 모드가 코루틴까지 이어지는 거예요.
 
 ### 4.5 Kotlin + Spring 기본
 

@@ -91,18 +91,18 @@ PH = ["validate", "initialize", "gen-sources", "proc-sources", "gen-resources", 
       "package", "pre-int-test", "int-test", "post-int-test", "verify", "install", "deploy"]
 BOUND = {5: "resources", 6: "compiler:compile", 11: "testResources", 12: "compiler:testCompile", 14: "surefire:test", 16: "jar:jar", 21: "install", 22: "deploy"}
 for i, p in enumerate(PH):
-    col_i, row = i % 8, i // 8
-    x, y = 40 + col_i * 92, 122 + row * 78
+    col_i, row = i % 6, i // 6
+    x, y = 44 + col_i * 119.5, 122 + row * 64
     done = i <= 16
     colr = ("green" if i in BOUND else "gray") if done else "gray"
     line, fill = C[colr]
-    out = a.rect(x, y, 86, 30, fill if done else "#FFFFFF", line, rx=6, sw=1.2, dash=None if done else "3 3")
-    out += a.text(x + 3, y - 3, str(i + 1), size=8.6, color=MUTED, weight="700")
-    out += a.text(x + 43, y + 19, p, size=8.8, anchor="middle", color=TEXT if done else MUTED, mono=True)
+    out = a.rect(x, y, 114, 28, fill if done else "#FFFFFF", line, rx=6, sw=1.2, dash=None if done else "3 3")
+    out += a.text(x + 3, y - 3, str(i + 1), size=12, color=MUTED, weight="700")
+    out += a.text(x + 57, y + 18.5, p, size=12, anchor="middle", color=TEXT if done else MUTED, mono=True)
     if i in BOUND:
-        out += a.text(x + 43, y + 46, BOUND[i], size=9.2, anchor="middle", color=C["green"][0] if done else MUTED, weight="700")
+        out += a.text(x + 57, y + 42, BOUND[i], size=12, anchor="middle", color=C["green"][0] if done else MUTED, weight="700")
     a.add(out, show=[2])
-a.add(a.text(40, 372, "초록 = mvn package가 실행하는 단계 중 플러그인이 붙은 곳 · 점선 = package 뒤라 실행 안 됨", size=10.6, color=SUB), show=[2])
+a.add(a.text(44, 384, "초록 = mvn package가 실행하는 단계 중 플러그인이 붙은 곳 · 점선 = package 뒤라 실행 안 됨", size=10.6, color=SUB), show=[2])
 strip("mvn package  =  validate → … → compile → … → test → … → package", [2], size=11.6)
 note(["단계(phase)를 하나 부르면 그 앞의 단계가 모두 순서대로 실행돼요. package는 17번째라 1~17번이 돌아요.",
       "기본 생명주기는 23단계, jar 패키징에서 플러그인이 붙은 단계는 8개뿐이에요(실측, maven-core 설정).",
@@ -135,9 +135,9 @@ node(510, 254, 140, "lib-c:1.0", "orange", [4])
 node(510, 320, 140, "money:2.0", "red", [4], sub="깊이 3 → 생략", strike=True)
 edge(370, 150, 230, 186, [4]); edge(430, 150, 570, 186, [4])
 edge(220, 216, 220, 254, [4]); edge(580, 216, 580, 254, [4]); edge(580, 284, 580, 320, [4])
-a.add(a.text(44, 310, "mvn dependency:tree -Dverbose", size=10.6, color=MUTED, mono=True)
-      + mono(44, 332, "lib-a:1.0", size=10.4) + mono(44, 350, "  money:1.0", size=10.4, color=C["green"][0], weight="700")
-      + mono(44, 368, "lib-b:1.0 → lib-c:1.0", size=10.4) + mono(44, 386, "  money:2.0 (생략 — 1.0과 충돌)", size=10.4, color=C["red"][0]), show=[4])
+a.add(a.text(44, 317, "mvn dependency:tree -Dverbose", size=10.6, color=MUTED, mono=True)
+      + mono(44, 334.5, "lib-a:1.0", size=10.4) + mono(44, 352, "  money:1.0", size=10.4, color=C["green"][0], weight="700")
+      + mono(44, 369.5, "lib-b:1.0 → lib-c:1.0", size=10.4) + mono(44, 386, "  money:2.0 (생략 — 1.0과 충돌)", size=10.4, color=C["red"][0]), show=[4])
 strip("같은 라이브러리가 여러 경로로 오면 → 그래프에서 가장 가까운 것", [4], size=12)
 note(["Maven은 '가장 높은 버전'이 아니라 '루트에서 가장 가까운 버전'을 골라요(nearest wins). 실측 money 1.0.",
       "더 새 버전(2.0)이 필요한 lib-c는 실행 중에 NoSuchMethodError를 낼 수 있어요(20-02).",
