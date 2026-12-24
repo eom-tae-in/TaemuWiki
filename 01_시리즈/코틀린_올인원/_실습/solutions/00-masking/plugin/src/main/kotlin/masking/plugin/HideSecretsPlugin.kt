@@ -7,6 +7,7 @@ import org.jetbrains.kotlin.config.CompilerConfiguration
 import org.jetbrains.kotlin.ir.IrStatement
 import org.jetbrains.kotlin.ir.declarations.IrDeclarationOrigin
 import org.jetbrains.kotlin.ir.declarations.IrModuleFragment
+import org.jetbrains.kotlin.ir.declarations.IrProperty
 import org.jetbrains.kotlin.ir.declarations.IrSimpleFunction
 import org.jetbrains.kotlin.ir.expressions.IrExpression
 import org.jetbrains.kotlin.ir.expressions.IrGetField
@@ -48,8 +49,12 @@ object HideSecrets : IrGenerationExtension {
 private class SecretReads(private val context: IrPluginContext) : IrElementTransformerVoid() {
     override fun visitGetField(expression: IrGetField): IrExpression {
         val property = expression.symbol.owner.correspondingPropertySymbol?.owner
-        if (property == null || !property.hasAnnotation(SECRET)) return super.visitGetField(expression)
+        if (property == null || !property.isSecret()) return super.visitGetField(expression)
         return IrConstImpl.string(expression.startOffset, expression.endOffset, context.irBuiltIns.stringType, "***")
     }
+
+    /** 표시를 빠뜨리고 덮어쓴 것도 비밀이다. */
+    private fun IrProperty.isSecret(): Boolean =
+        hasAnnotation(SECRET) || overriddenSymbols.any { it.owner.isSecret() }
 }
 // endregion

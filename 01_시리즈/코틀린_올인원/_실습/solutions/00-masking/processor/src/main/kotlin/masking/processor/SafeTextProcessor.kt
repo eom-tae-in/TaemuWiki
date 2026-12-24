@@ -24,23 +24,23 @@ class SafeTextProcessor(
     override fun process(resolver: Resolver): List<KSAnnotated> {
         resolver.getSymbolsWithAnnotation(SECRET)
             .filterIsInstance<KSPropertyDeclaration>()
-            .groupBy { it.parentDeclaration }
-            .forEach { (owner, secrets) ->
-                if (owner is KSClassDeclaration) writeSafeText(owner, secrets.toSet())
-            }
+            .mapNotNull { it.parentDeclaration as? KSClassDeclaration }
+            .distinct()
+            .forEach(::writeSafeText)
         return emptyList()
     }
     // endregion
 
     // region write
-    private fun writeSafeText(owner: KSClassDeclaration, secrets: Set<KSPropertyDeclaration>) {
-        secrets.firstOrNull { it.isPrivate() }?.let {
+    private fun writeSafeText(owner: KSClassDeclaration) {
+        val (hidden, readable) = owner.getAllProperties().partition { it.isPrivate() }
+        hidden.firstOrNull { it.isSecret() }?.let {
             return logger.error("private 프로퍼티는 만들어진 함수가 읽지 못해요", it)
         }
         val packageName = owner.packageName.asString()
-        val values = owner.getAllProperties().filterNot { it.isPrivate() }.joinToString { property ->
+        val values = readable.joinToString { property ->
             val name = property.simpleName.asString()
-            if (property in secrets) "$name=\${mask(\"\$$name\")}" else "$name=\$$name"
+            if (property.isSecret()) "$name=\${mask(\"\$$name\")}" else "$name=\$$name"
         }
         output.createNewFile(
             Dependencies(aggregating = false, owner.containingFile!!), packageName, "${owner}SafeText",
@@ -53,6 +53,14 @@ class SafeTextProcessor(
     }
     // endregion
 }
+
+// region secret
+/** 물려받거나 덮어쓴 비밀도 비밀이다. */
+private fun KSPropertyDeclaration.isSecret(): Boolean =
+    generateSequence(this) { it.findOverridee() }.any { property ->
+        property.annotations.any { it.annotationType.resolve().declaration.qualifiedName?.asString() == SECRET }
+    }
+// endregion
 
 class SafeTextProcessorProvider : SymbolProcessorProvider {
     override fun create(environment: SymbolProcessorEnvironment): SymbolProcessor =
