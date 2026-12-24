@@ -16,6 +16,7 @@ dependencies {
     compilerDistribution("org.jetbrains.kotlin:kotlin-scripting-compiler:$kotlinVersion")
     compilerDistribution("org.jetbrains.kotlin:kotlin-main-kts:$kotlinVersion")
     compilerDistribution("org.jetbrains.kotlin:kotlin-reflect:$kotlinVersion")
+    testImplementation("org.jetbrains.kotlin:kotlin-scripting-jvm:$kotlinVersion")
 }
 
 /** 배포판처럼 lib/ 아래에 버전 없는 이름으로 JAR를 모은다. 컴파일러가 이 이름으로 표준 라이브러리를 찾는다. */

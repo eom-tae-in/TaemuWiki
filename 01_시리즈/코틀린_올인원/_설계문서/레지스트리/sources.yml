@@ -623,3 +623,23 @@ sources:
   github-docs:blame-ignore-revs: { url: "https://docs.github.com/en/repositories/working-with-files/using-files/viewing-and-understanding-files", kind: docs, checked: 2026-12-24, note: ".git-blame-ignore-revs" }
   github-docs:actions-secure-use: { url: "https://docs.github.com/en/actions/reference/security/secure-use", kind: docs, checked: 2026-12-24, note: "최소 권한, 액션을 커밋 해시로 고정" }
   gradle-docs:github-actions: { url: "https://docs.gradle.org/current/userguide/github-actions.html", kind: docs, checked: 2026-12-24, note: "setup-gradle v6, 캐시는 기본 브랜치에서만 저장" }
+  jetbrains-blog:idea-2026-2-fixes: { url: "https://blog.jetbrains.com/idea/2026/07/whats-fixed-intellij-idea-2026-2/", kind: blog, checked: 2026-12-24, note: "K1 모드 제거" }
+  jetbrains-blog:idea-goes-lsp: { url: "https://blog.jetbrains.com/idea/2026/08/intellij-idea-goes-lsp/", kind: blog, checked: 2026-12-24, note: "Kotlin LSP는 무료로 계속 유지" }
+  jetbrains-blog:idea-lsp-1-0: { url: "https://blog.jetbrains.com/idea/2026/10/intellij-idea-s-java-and-kotlin-for-cursor-and-vs-code-hits-1-0/", kind: blog, checked: 2026-12-24, note: "JetBrains.intellij-server 1.0, 30일 체험 뒤 Ultimate 구독" }
+  jetbrains-blog:vscode-alpha: { url: "https://blog.jetbrains.com/kotlin/2026/05/official-kotlin-support-for-visual-studio-code-is-now-available-in-alpha/", kind: blog, checked: 2026-12-24 }
+  jetbrains-blog:kmp-swift-ide-end: { url: "https://blog.jetbrains.com/kotlin/2026/10/discontinuing-swift-language-ide-support-in-the-kotlin-multiplatform-plugin/", kind: blog, checked: 2026-12-24 }
+  idea-docs:refactoring: { url: "https://www.jetbrains.com/help/idea/refactoring-source-code.html", kind: docs, checked: 2026-12-24 }
+  idea-docs:intention-actions: { url: "https://www.jetbrains.com/help/idea/intention-actions.html", kind: docs, checked: 2026-12-24, note: "노란 전구와 빨간 전구, 미리 보기" }
+  idea-docs:kotlin-interactive: { url: "https://www.jetbrains.com/help/idea/kotlin-repl.html", kind: docs, checked: 2026-12-24, note: "스크래치와 Playground만 남음" }
+  idea-docs:structural-search: { url: "https://www.jetbrains.com/help/idea/structural-search-and-replace.html", kind: docs, checked: 2026-12-24 }
+  idea-docs:java-kotlin-vscode: { url: "https://www.jetbrains.com/help/intellij-vscode/About-instance.html", kind: docs, checked: 2026-12-24, note: "지원 버전 목록에 Kotlin 2.4" }
+  repo:idea-kotlin-plugin: { url: "https://github.com/JetBrains/intellij-community/tree/263/plugins/kotlin", kind: repo, checked: 2026-12-24, note: "2026.3. 검사 등록 XML, 바이트코드 창, 스크래치 실행기" }
+  repo:kotlin-lsp: { url: "https://github.com/Kotlin/kotlin-lsp", kind: repo, checked: 2026-12-24, note: "v271.4960.0, 확장 0.0.245" }
+  repo:kotlin-lsp-releases: { url: "https://github.com/Kotlin/kotlin-lsp/blob/main/RELEASES.md", kind: repo, checked: 2026-12-24, note: "v271.2085.0에서 KMP Gradle 가져오기" }
+  repo:kotlin-notebook: { url: "https://github.com/Kotlin/kotlin-notebook", kind: repo, checked: 2026-12-24, note: "IDEA 2026.2부터 제품 종료" }
+  repo:kotlin-jupyter: { url: "https://github.com/Kotlin/kotlin-jupyter", kind: repo, checked: 2026-12-24, note: "Beta. 0.19.0.944, 컴파일러 2.4.0-dev-6891" }
+  repo:fwcd-kotlin-language-server: { url: "https://github.com/fwcd/kotlin-language-server", kind: repo, checked: 2026-12-24, note: "서드파티. README에 deprecated" }
+  lsp-spec:3-17: { url: "https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/", kind: spec, checked: 2026-12-24, note: "Content-Length는 바이트, 위치는 0부터, UTF-16 기본" }
+  android-docs:studio-intro: { url: "https://developer.android.com/studio/intro", kind: docs, checked: 2026-12-24 }
+  android-docs:studio-releases: { url: "https://developer.android.com/studio/releases", kind: docs, checked: 2026-12-24, note: "Rabbit 3 | 2026.2.3 Patch 1" }
+  kmp-docs:recommended-ides: { url: "https://kotlinlang.org/docs/multiplatform/recommended-ides.html", kind: docs, checked: 2026-12-24 }
