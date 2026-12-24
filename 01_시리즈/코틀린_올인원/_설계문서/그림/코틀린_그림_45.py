@@ -69,3 +69,51 @@ part.rows(
     left=170,
 )
 
+
+parts = Figure("공통이 정하고, 플랫폼은 셋만 건네요", height=364, desc="공통 코드 MenuShop이 가운데 있고 플랫폼이 통신 엔진, 저장하는 곳, 시계를 건네는 그림")
+parts.panel(24, 56, 672, 106, "공통 코드", "shared")
+for left, name, job in ((40, "MenuApi", "받아서 읽어요"), (260, "MenuShop", "언제 저장분을 쓸지"), (480, "label", "글자로 적어요")):
+    parts.box(left, 98, 200, 50, name, job, "shared")
+for left, name, job in ((40, "통신 엔진", "CIO · Js · Darwin"), (260, "저장하는 곳", "파일 · 메모리 · DB"), (480, "시간대", "지금 이곳")):
+    parts.box(left, 220, 200, 56, name, job, "main")
+    parts.arrow(left + 100, 220, left + 100, 162)
+parts.note("플랫폼 코드에는 판단이 없어요. 무엇을 쓸지만 골라요.")
+part.save(parts, "45-02_parts")
+
+part.rows(
+    "45-02_by-job",
+    "일마다 무엇이 공통이고 무엇이 남을까요?",
+    [
+        ("통신", "Ktor 클라이언트. 엔진만 골라요", "main"),
+        ("JSON", "kotlinx.serialization. 남는 것이 없어요", "good"),
+        ("날짜", "kotlinx-datetime. 시간대 목록이 달라요", "main"),
+        ("저장", "드라이버와 파일 위치가 남아요", "plan"),
+        ("의존성 주입", "생성자로 받고, 잇는 곳만 남아요", "plan"),
+    ],
+    note="남는 것이 적은 일부터 옮겨요.",
+    desc="통신, JSON, 날짜, 저장, 의존성 주입에서 공통인 것과 플랫폼에 남는 것",
+    left=150,
+)
+
+part.compare(
+    "45-02_failure",
+    "서버가 꺼졌을 때 던지는 것이 달라요",
+    [
+        ("JVM의 CIO 엔진", "main", ["ConnectException", "Exception이에요"]),
+        ("웹의 Js 엔진", "bad", ["Error", "Exception이 아니에요"]),
+    ],
+    note="catch (e: Exception)은 웹의 이 실패를 잡지 못해요.",
+    desc="서버에 닿지 못했을 때 JVM 엔진과 웹 엔진이 던지는 예외의 종류 비교",
+)
+
+part.branch(
+    "45-02_choose",
+    "이 코드, 공통으로 옮길까요?",
+    "두 플랫폼에서 답이 같아야 하나요?",
+    [
+        ("공통으로", "같아야 해요", "규칙, 데이터의 모양, 통신", "good"),
+        ("그대로 두기", "달라도 돼요", "화면 전환, 권한, 알림", "rest"),
+    ],
+    note="똑같이 생긴 코드가 아니라 똑같아야 하는 코드를 옮겨요.",
+    desc="공통으로 옮길 코드와 플랫폼에 남길 코드를 고르는 갈림길",
+)
