@@ -14,7 +14,7 @@ related:
   - "[[49-03_JVM에서_JUnit_사용하기]]"
   - "[[49-04_power-assert_플러그인]]"
   - "[[10-06_동등성과_equals·hashCode]]"
-aliases: [kotlin.test, 어설션, assertion, assertEquals, assertFailsWith, BeforeTest, AfterTest, 멀티플랫폼 테스트]
+aliases: [kotlin.test, 어설션, assertion, assertEquals, assertFailsWith, BeforeTest, AfterTest]
 examples:
   - _examples/core/src/commonMain/kotlin/core/testing/Scores.kt
   - _examples/core/src/commonTest/kotlin/core/testing/AssertionsTest.kt

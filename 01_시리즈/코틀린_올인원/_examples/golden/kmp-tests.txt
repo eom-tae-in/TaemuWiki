@@ -1,0 +1,9 @@
+RateLabelTest | jvmTest | 통과
+RateLabelTest | jsNodeTest | 실패: AssertionError: AssertionError: Expected <10.0% 적립>, actual <10% 적립>.
+RateLabelTest | wasmJsNodeTest | 통과
+LostResultTest | jvmTest | 실패: org.opentest4j.AssertionFailedError: expected: <5> but was: <4>
+LostResultTest | jsNodeTest | 통과
+LostResultTest | wasmJsNodeTest | 통과
+SlowTest | jvmTest | 통과
+SlowTest | jsNodeTest | 실패: Error: Error: Timeout of 2000ms exceeded.
+SlowTest | wasmJsNodeTest | 통과
