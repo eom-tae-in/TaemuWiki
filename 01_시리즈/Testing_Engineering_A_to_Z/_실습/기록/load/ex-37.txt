@@ -1,0 +1,15 @@
+[문제의 스크립트]
+예매 성공 10건
+✓ booked count==10
+✓ http_req_duration p(95)<500
+✓ http_req_failed rate==0
+k6 종료 코드 0
+[좌석마다 확인]
+예매 성공 10건
+✓ booked count==10
+✓ http_req_duration p(95)<500
+✓ http_req_failed rate==0
+✕ booked{seat:3} count==1
+✕ booked{seat:7} count==1
+k6 종료 코드 99
+서버의 장부에서 한 번 팔리지 않은 좌석과 팔린 횟수: {3=0, 7=2}

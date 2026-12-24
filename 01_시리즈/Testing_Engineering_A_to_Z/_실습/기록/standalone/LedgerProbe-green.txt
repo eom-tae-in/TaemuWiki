@@ -1,0 +1,2 @@
+green PASS won=200 rows=1
+종료 코드 0

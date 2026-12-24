@@ -1,0 +1,5 @@
+실제 [1,2]: ✓ containsOnly ✓ containsExactlyInAnyOrder ✓ containsExactly ✓ contains ✓ hasSize
+실제 [2,1]: ✓ containsOnly ✓ containsExactlyInAnyOrder ✕ containsExactly ✓ contains ✓ hasSize
+실제 [1,1,2]: ✓ containsOnly ✕ containsExactlyInAnyOrder ✕ containsExactly ✓ contains ✕ hasSize
+실제 [1,2,3]: ✕ containsOnly ✕ containsExactlyInAnyOrder ✕ containsExactly ✓ contains ✕ hasSize
+실제 [1]: ✕ containsOnly ✕ containsExactlyInAnyOrder ✕ containsExactly ✕ contains ✕ hasSize

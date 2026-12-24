@@ -1,0 +1,28 @@
+  받은 것: 400 {"code":"INVALID_INPUT"}
+✓ 가짜_서블릿 > 긴_키는_400
+  받은 것: 403 {"code":"WRONG_TENANT"}
+✓ 가짜_서블릿 > 다른_지역이면_403
+  받은 것: 500 jakarta.servlet.ServletException: Request processing failed: java.lang.IllegalStateExcep
+✓ 가짜_서블릿 > 예상_못한_예외는_500
+  받은 것: 400 <!doctype html><html lang="en"><head><title>HTTP Status 400 – Bad Request</title><style 
+✓ 실제_포트 > 긴_키는_400
+  받은 것: 403 {"code":"WRONG_TENANT"}
+✓ 실제_포트 > 다른_지역이면_403
+  받은 것: 500 {"timestamp":…,"status":500,"error":"Internal Server Error","path":"/tenants/A/approvals
+✓ 실제_포트 > 예상_못한_예외는_500
+  받은 것: 400 <!doctype html><html lang="en"><head><title>HTTP Status 400 – Bad Request</title><style 
+✓ 실제_포트_옛_설정 > 긴_키는_400
+  받은 것: 403 {"code":"WRONG_TENANT"}
+✓ 실제_포트_옛_설정 > 다른_지역이면_403
+  받은 것: 401 {"code":"LOGIN_REQUIRED"}
+✕ 실제_포트_옛_설정 > 예상_못한_예외는_500
+    AssertionFailedError: expected: <500> but was: <401>
+    at TwoWaysTests.java:33
+  받은 것: 400 {"code":"INVALID_INPUT"}
+✓ 가짜_서블릿_옛_설정 > 긴_키는_400
+  받은 것: 403 {"code":"WRONG_TENANT"}
+✓ 가짜_서블릿_옛_설정 > 다른_지역이면_403
+  받은 것: 500 jakarta.servlet.ServletException: Request processing failed: java.lang.IllegalStateExcep
+✓ 가짜_서블릿_옛_설정 > 예상_못한_예외는_500
+발견 12, 성공 11, 실패 1, 건너뜀 0
+종료 코드 1

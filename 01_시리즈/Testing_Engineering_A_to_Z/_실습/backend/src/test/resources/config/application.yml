@@ -1,0 +1,1 @@
+spring.test.mockmvc.print: none        # 실패할 때 요청과 응답을 길게 찍는 기능을 꺼서 기록을 짧게 해요

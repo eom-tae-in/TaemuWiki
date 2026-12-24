@@ -1,0 +1,7 @@
+<testsuite timestamp="2026-03-10T18:00:00Z">
+  <testcase name="P01_결제하면_주문이_확정된다()"/>
+  <testcase name="S01_장바구니_합계()"/>
+  <testcase name="S02_빈_장바구니()"/>
+  <testcase name="S03_할인_표시()"/>
+  <testcase name="S04_쿠폰_표시()"/>
+</testsuite>

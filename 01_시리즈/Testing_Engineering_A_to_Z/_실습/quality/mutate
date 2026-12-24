@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# PIT로 코드를 조금씩 바꿔 보고, 바꾼 것마다 결과를 한 줄로 적어요.
+#   ./mutate study.FeePolicy quality.ch33.WeakFeeTests
+cd "$(dirname "$0")" || exit 2
+export LC_ALL=C.UTF-8
+rm -rf build/reports/pitest
+./gradlew -q pitest -Pcode="$1" -Ptests="$2" > build/pitest.log 2>&1 || { tail -20 build/pitest.log; exit 1; }
+# 칸: 파일, 클래스, 연산자, 메서드, 줄, 결과, 잡은 테스트
+sort -t, -k5,5n build/reports/pitest/mutations.csv | awk -F, '
+  { split($3, m, "."); name = m[length(m)]; sub(/Mutator$/, "", name); n[$6]++; printf "%s %s번째 줄  %-26s %s\n", $4, $5, name, $6 }
+  END { printf "모두 %d개:", NR; for (k in n) printf " %s %d", k, n[k]; print "" }'

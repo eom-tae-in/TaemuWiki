@@ -1,0 +1,9 @@
+> Task :jacocoTestReport
+> Task :jacocoTestCoverageVerification FAILED
+[ant:jacocoReport] Rule violated for class quality.ch34.Counter: branches covered ratio is 0.00, but expected minimum is 0.10
+[ant:jacocoReport] Rule violated for class quality.ch33.Handmade: branches covered ratio is 0.00, but expected minimum is 0.10
+[ant:jacocoReport] Rule violated for class quality.ch33.Refund: branches covered ratio is 0.00, but expected minimum is 0.10
+[ant:jacocoReport] Rule violated for class quality.ch32.ApprovalBook: branches covered ratio is 0.00, but expected minimum is 0.10
+[ant:jacocoReport] Rule violated for class quality.ch32.ApprovalBook.1: branches covered ratio is 0.00, but expected minimum is 0.10
+[ant:jacocoReport] Rule violated for class quality.ch32.Fees: branches covered ratio is 0.00, but expected minimum is 0.10
+BUILD FAILED in 3s

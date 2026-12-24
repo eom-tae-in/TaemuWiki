@@ -1,0 +1,10 @@
+✓ 모르는_필드는_무시한다
+✓ 예시_파일을_읽는다
+✓ 계약을_어기면_거절한다(String, String, String, String) > "점수가 없음"
+✓ 계약을_어기면_거절한다(String, String, String, String) > "점수가 글자"
+✓ 계약을_어기면_거절한다(String, String, String, String) > "점수가 소수"
+✓ 계약을_어기면_거절한다(String, String, String, String) > "받을 사람이 없음"
+✓ 계약을_어기면_거절한다(String, String, String, String) > "단위가 바뀜"
+✓ 계약을_어기면_거절한다(String, String, String, String) > "모르는 버전"
+발견 8, 성공 8, 실패 0, 건너뜀 0
+종료 코드 0

@@ -1,0 +1,4 @@
+> Task :jacocoTestReport
+> Task :jacocoTestCoverageVerification FAILED
+[ant:jacocoReport] Rule violated for bundle quality: branches covered ratio is 0.11, but expected minimum is 0.80
+BUILD FAILED in 3s

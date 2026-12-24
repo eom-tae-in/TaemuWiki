@@ -1,0 +1,7 @@
+✓ a_지운_직후에_한_번_본다
+✕ b_늦게_온_7은_들어가지_못한다
+    AssertionFailedError: 7이 들어감 ==> expected: <false> but was: <true>
+    at LateCacheTests.java:73
+✓ c_캐시가_낡아도_두_번_빌려주지_않는다
+발견 3, 성공 2, 실패 1, 건너뜀 0
+종료 코드 1

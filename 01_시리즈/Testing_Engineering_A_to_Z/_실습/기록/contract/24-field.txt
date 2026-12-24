@@ -1,0 +1,28 @@
+✓ 느리면_기다리다_만다
+✕ 약속한_모양으로_보낸다
+    VerificationException: No requests exactly matched. Most similar request was:  expected:<
+    POST
+    /commands
+    
+    Content-Type: application/json
+    
+    [equalToJson]
+    {
+      "commandId" : "D1",
+      "action" : "OPEN"
+    }> but was:<
+    POST
+    /commands
+    
+    Content-Type: application/json
+    
+    
+    {
+      "command_id" : "D1",
+      "action" : "OPEN"
+    }>
+    at AdapterTests.java:41
+✓ 거절은_거절로_읽는다
+✓ 끊기면_모른다고_한다
+발견 4, 성공 3, 실패 1, 건너뜀 0
+종료 코드 1

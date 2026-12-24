@@ -1,0 +1,6 @@
+✕ 잠근_뒤에_만나자고_하면_아무도_못_온다
+    AssertionFailedError: [오류 TimeoutException, 오류 BrokenBarrierException] ==> expected: <1> but was: <0>
+    at LockFirstTests.java:33
+✓ 첫째가_잠근_뒤_둘째를_보내고_기다리는지_본다
+발견 2, 성공 1, 실패 1, 건너뜀 0
+종료 코드 1

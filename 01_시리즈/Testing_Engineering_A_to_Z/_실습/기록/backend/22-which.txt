@@ -1,0 +1,11 @@
+  연결된 DB: H2 2.4.240
+✕ 주소만_적은_테스트 > MySQL에_붙었다
+    AssertionError: Expecting actual:
+      "H2 2.4.240 (2025-09-22)"
+    to start with:
+      "MySQL 8.4"
+    at WhichDatabaseTests.java:30
+  연결된 DB: MySQL 8.4.13
+✓ 컨테이너를_이어_준_테스트 > MySQL에_붙었다
+발견 2, 성공 1, 실패 1, 건너뜀 0
+종료 코드 1

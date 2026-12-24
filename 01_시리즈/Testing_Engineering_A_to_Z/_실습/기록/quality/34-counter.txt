@@ -1,0 +1,11 @@
+price 8번째 줄  ConditionalsBoundary       KILLED
+price 8번째 줄  Math                       KILLED
+price 8번째 줄  Math                       TIMED_OUT
+price 8번째 줄  NegateConditionals         TIMED_OUT
+price 9번째 줄  PrimitiveReturns           KILLED
+larger 12번째 줄  ConditionalsBoundary       SURVIVED
+larger 12번째 줄  NegateConditionals         KILLED
+larger 12번째 줄  PrimitiveReturns           KILLED
+members 15번째 줄  Math                       NO_COVERAGE
+members 15번째 줄  PrimitiveReturns           NO_COVERAGE
+모두 10개: TIMED_OUT 2 SURVIVED 1 NO_COVERAGE 2 KILLED 5

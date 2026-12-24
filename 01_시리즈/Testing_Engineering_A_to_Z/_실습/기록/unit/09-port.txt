@@ -1,0 +1,6 @@
+✓ a_상태_확인
+✕ b_요금_조회
+    BindException: Address already in use
+    at FixedPortTests.java:18
+발견 2, 성공 1, 실패 1, 건너뜀 0
+종료 코드 1

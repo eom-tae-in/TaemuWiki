@@ -1,0 +1,17 @@
+✓ 올바른_요청은_약속한_본문과_201을_준다
+✓ 거절(String, String, String, String, int, String) > "번호가 없음"
+✓ 거절(String, String, String, String, int, String) > "번호가 빈칸"
+✓ 거절(String, String, String, String, int, String) > "이름이 다름"
+✓ 거절(String, String, String, String, int, String) > "목록을 넣음"
+✓ 거절(String, String, String, String, int, String) > "JSON이 끊김"
+✓ 거절(String, String, String, String, int, String) > "JSON이 아님"
+✓ 거절(String, String, String, String, int, String) > "키가 없음"
+  숫자 17을 보내면: 201
+✓ 글자_자리에_숫자를_넣으면
+✓ 긴_키는_400이다
+✓ 서비스의_거절이_상태와_코드로_바뀐다(Code, int) > [1] code = "KEY_REUSED", status = "409"
+✓ 서비스의_거절이_상태와_코드로_바뀐다(Code, int) > [2] code = "BIKE_UNAVAILABLE", status = "409"
+✓ 서비스의_거절이_상태와_코드로_바뀐다(Code, int) > [3] code = "BIKE_CHANGED", status = "409"
+✓ 서비스의_거절이_상태와_코드로_바뀐다(Code, int) > [4] code = "BIKE_NOT_FOUND", status = "404"
+발견 14, 성공 14, 실패 0, 건너뜀 0
+종료 코드 0

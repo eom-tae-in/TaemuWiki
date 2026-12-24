@@ -1,0 +1,15 @@
+Gradle 8.14.3
+그대로 | 초록 | 10건
+useJUnitPlatform 빠짐 | 빨강 | 0건
+    테스트 사례가 0건뿐이에요. 10건이어야 해요
+폴더 이름이 src/tests | 빨강 | 0건 | :test NO-SOURCE
+    테스트 사례가 0건뿐이에요. 10건이어야 해요
+엔진 없이 도구만 | 빨강 | 0건 | :test FAILED
+    Cannot create Launcher without at least one TestEngine
+@Test만 JUnit 4 것 | 빨강 | 8건
+    테스트 사례가 8건뿐이에요. 10건이어야 해요
+붙은 태그를 뺌 | 빨강 | 0건
+    테스트 사례가 0건뿐이에요. 10건이어야 해요
+없는 이름으로 거름 | 빨강 | 0건 | :test FAILED
+    No tests found for given includes: [study.FeeTest](--tests filter)
+한 번 더 실행 | 초록 | 10건 | :test UP-TO-DATE

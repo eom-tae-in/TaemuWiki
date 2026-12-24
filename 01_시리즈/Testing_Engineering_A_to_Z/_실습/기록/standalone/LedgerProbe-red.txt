@@ -1,0 +1,3 @@
+Exception in thread "main" java.lang.AssertionError: R1#1 expectedRows=1 actualRows=2
+	at LedgerProbe.main(LedgerProbe.java:41)
+종료 코드 1

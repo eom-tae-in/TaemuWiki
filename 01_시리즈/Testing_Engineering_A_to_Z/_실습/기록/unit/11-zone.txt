@@ -1,0 +1,8 @@
+[컴퓨터의 시간대가 Asia/Seoul]
+✓ 무료가_끝나고_600초면_200원이다
+발견 1, 성공 1, 실패 0, 건너뜀 0
+[컴퓨터의 시간대가 UTC]
+✕ 무료가_끝나고_600초면_200원이다
+    AssertionFailedError: expected: <200> but was: <0>
+    at WallClockTests.java:23
+발견 1, 성공 0, 실패 1, 건너뜀 0

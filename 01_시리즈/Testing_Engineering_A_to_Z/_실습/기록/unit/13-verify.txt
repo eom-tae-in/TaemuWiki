@@ -1,0 +1,19 @@
+[구현 right]
+✓ 답만_본다
+✓ 한_번_보내고_같은_번호로_묻는다
+발견 2, 성공 2, 실패 0, 건너뜀 0
+[구현 retry]
+✓ 답만_본다
+✕ 한_번_보내고_같은_번호로_묻는다
+    TooManyActualInvocations: device.send("D1");
+    Wanted 1 time:
+    -> at study.ch13.VerifyTests.한_번_보내고_같은_번호로_묻는다(VerifyTests.java:40)
+    But was 2 times:
+    -> at study.ch12.UnlockerUnderTest.blindRetry(UnlockerUnderTest.java:21)
+    -> at study.ch12.UnlockerUnderTest.blindRetry(UnlockerUnderTest.java:25)
+    at VerifyTests.java:40
+발견 2, 성공 1, 실패 1, 건너뜀 0
+[구현 helper]
+✓ 답만_본다
+✓ 한_번_보내고_같은_번호로_묻는다
+발견 2, 성공 2, 실패 0, 건너뜀 0

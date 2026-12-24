@@ -1,0 +1,7 @@
+<testsuite name="study.FeePolicyTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-23T18:07:26.258Z" hostname="vm" time="0.072">
+  <testcase name="초과 &quot;0&quot;초의 요금은 &quot;0&quot;원" classname="study.FeePolicyTest" time="0.041"/>
+  <testcase name="초과 &quot;1&quot;초의 요금은 &quot;200&quot;원" classname="study.FeePolicyTest" time="0.001"/>
+  <testcase name="초과 &quot;599&quot;초의 요금은 &quot;200&quot;원" classname="study.FeePolicyTest" time="0.001"/>
+  <testcase name="초과 &quot;600&quot;초의 요금은 &quot;200&quot;원" classname="study.FeePolicyTest" time="0.001"/>
+  <testcase name="rejectsNegativeOverage()" classname="study.FeePolicyTest" time="0.003"/>
+  <testcase name="matchesIndependentlyCountedStarts()" classname="study.FeePolicyTest" time="0.004"/>

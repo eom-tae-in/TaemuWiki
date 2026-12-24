@@ -1,0 +1,9 @@
+✓ mockito-kotlin의 any는 쓸 수 있다
+✕ Java용 any는 null을 돌려준다
+    NullPointerException: any(...) must not be null
+    at KotlinMockTest.kt:16
+✕ 준비를 잊은 대역은 null을 돌려준다
+    NullPointerException: Parameter specified as non-null is null: method kotlin.text.StringsKt__StringsKt.trim, parameter <this>
+    at KotlinMockTest.kt:27
+발견 3, 성공 1, 실패 2, 건너뜀 0
+종료 코드 1

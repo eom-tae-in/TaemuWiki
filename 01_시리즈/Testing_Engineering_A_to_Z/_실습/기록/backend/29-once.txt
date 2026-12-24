@@ -1,0 +1,6 @@
+✕ 서로_다른_승인의_수를_센다
+    AssertionFailedError: [거절 BIKE_UNAVAILABLE, 승인 R66ded021cd384a79a280 B17@8] ==> expected: <2> but was: <1>
+    at TwoOkTests.java:41
+✓ 성공한_답의_수를_센다
+발견 2, 성공 1, 실패 1, 건너뜀 0
+종료 코드 1

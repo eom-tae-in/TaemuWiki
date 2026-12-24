@@ -1,0 +1,105 @@
+{
+  "consumer": {
+    "name": "\uC815\uC0B0 \uC11C\uBE44\uC2A4"
+  },
+  "interactions": [
+    {
+      "comments": {
+        "testname": "study.ch25.SettlementPactTest.\uC790\uC804\uAC70\uC640_\uBC84\uC804\uC744_\uC801\uB294\uB2E4(MockServer)",
+        "text": [
+
+        ]
+      },
+      "description": "\uC815\uC0B0\uC774 \uC2B9\uC778\uC744 \uBC1B\uC544 \uC801\uB294 \uC694\uCCAD",
+      "key": "dd8bfb37",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "A \uC9C0\uC5ED\uC5D0 B17\uC774 \uC788\uB2E4"
+        }
+      ],
+      "request": {
+        "body": {
+          "content": {
+            "bikeId": "B17"
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Authorization": [
+            "Bearer test-U1"
+          ],
+          "Content-Type": [
+            "application/json"
+          ],
+          "Idempotency-Key": [
+            "k1"
+          ]
+        },
+        "method": "POST",
+        "path": "/tenants/A/approvals"
+      },
+      "response": {
+        "body": {
+          "content": {
+            "bikeId": "B17",
+            "heldVersion": 8
+          },
+          "contentType": "application/json; charset=UTF-8",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json; charset=UTF-8"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$.bikeId": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            },
+            "$.heldVersion": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "integer"
+                }
+              ]
+            }
+          },
+          "header": {
+            "Content-Type": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "application/json(;\\s?charset=[\\w\\-]+)?"
+                }
+              ]
+            }
+          }
+        },
+        "status": 201
+      },
+      "transport": "http",
+      "type": "Synchronous/HTTP"
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.7.7"
+    },
+    "pactSpecification": {
+      "version": "4.0"
+    }
+  },
+  "provider": {
+    "name": "\uC2B9\uC778 API"
+  }
+}

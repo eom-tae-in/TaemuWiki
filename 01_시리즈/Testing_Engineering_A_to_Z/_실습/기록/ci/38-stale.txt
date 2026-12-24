@@ -1,0 +1,18 @@
+[어제의 보고서가 남아 있음]
+> Task :test UP-TO-DATE
+> Task :checkRequired
+필수 A01: 통과
+필수 D05: 통과
+필수 E01: 통과
+필수 E05: 통과
+> Task :check
+BUILD SUCCESSFUL
+[이번 실행의 시작 시각을 알려 줌]
+> Task :test
+> Task :checkRequired FAILED
+필수 A01: 통과
+필수 D05: 오래된 결과
+필수 E01: 통과
+필수 E05: 통과
+필수 테스트가 모두 통과하지 않아서 멈춰요
+BUILD FAILED

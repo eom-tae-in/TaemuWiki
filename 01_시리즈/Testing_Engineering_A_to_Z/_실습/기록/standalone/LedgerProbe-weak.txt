@@ -1,0 +1,2 @@
+weak PASS won=200 rows=2
+종료 코드 0

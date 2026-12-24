@@ -1,0 +1,5 @@
+<configuration>
+    <!-- 결과만 보려고 로그를 꺼요. 원인을 볼 때는 -Dlog=warn 처럼 켜요 -->
+    <appender name="OUT" class="ch.qos.logback.core.ConsoleAppender"><encoder><pattern>%-5level %logger{20} - %msg%n%ex{1}</pattern></encoder></appender>
+    <root level="${log:-off}"><appender-ref ref="OUT"/></root>
+</configuration>

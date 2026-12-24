@@ -1,0 +1,7 @@
+✓ 예외_종류를_넓게_잡아요
+✓ 준비하다_난_예외로_통과해요
+✕ 받은_돈보다_많이_요청하면_거절한다
+    AssertionFailedError: Expected study.refund.RefundRejected to be thrown, but nothing was thrown.
+    at WideCatchTests.java:34
+발견 3, 성공 2, 실패 1, 건너뜀 0
+종료 코드 1

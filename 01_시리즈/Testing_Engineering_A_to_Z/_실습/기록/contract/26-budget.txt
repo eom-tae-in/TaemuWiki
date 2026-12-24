@@ -1,0 +1,7 @@
+✓ 층마다_세_번씩_다시_하면
+✓ 모두_합쳐_1초_안에_포기한다
+✕ 횟수만_세면
+    AssertionFailedError: 포기한 때 3000ms, 물은 때 [0, 400, 900, 1600, 2700] ==> expected: <true> but was: <false>
+    at BudgetTests.java:47
+발견 3, 성공 2, 실패 1, 건너뜀 0
+종료 코드 1

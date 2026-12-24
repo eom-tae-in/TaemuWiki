@@ -1,0 +1,8 @@
+  9번 -50점을 받은 뒤: 950점, 버전 9
+✕ a_순서가_뒤집혀도_모두_한_번씩_더한다
+    AssertionFailedError: expected: <1000점, 버전 7> but was: <950점, 버전 9>
+  9번 -50점을 받은 뒤: 950점, 버전 9
+✕ b_8이_끝내_안_오면_원본을_다시_읽는다
+    NoSuchElementException: No value present
+발견 2, 성공 0, 실패 2, 건너뜀 0
+종료 코드 1

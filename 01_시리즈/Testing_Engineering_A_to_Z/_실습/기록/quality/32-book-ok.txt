@@ -1,0 +1,16 @@
+[passage omitted] timestamp = 2026-12-24T00:11:58.915985466, BookSequences:어떤 순서로도 모형과 답이 같다 = 
+                              |-----------------------jqwik-----------------------
+tries = 1000                  | # of calls to property
+checks = 1000                 | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 0          | # of all combined edge cases
+edge-cases#tried = 0          | # of edge cases tried in current run
+seed = -2675327164239619840   | random seed to reproduce generated values
+
+
+✓ 어떤 순서로도 모형과 답이 같다
+발견 1, 성공 1, 실패 0, 건너뜀 0
+종료 코드 0

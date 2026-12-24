@@ -1,0 +1,20 @@
+[도커를 다시 켠 뒤]
+> Task :test UP-TO-DATE
+> Task :integrationTest UP-TO-DATE
+> Task :checkRequired FAILED
+필수 A01: 통과
+필수 D05: 건너뜀
+필수 E01: 통과
+필수 E05: 통과
+필수 테스트가 모두 통과하지 않아서 멈춰요
+BUILD FAILED
+[다시 돌리라고 하면]
+> Task :test
+> Task :integrationTest
+> Task :checkRequired
+필수 A01: 통과
+필수 D05: 통과
+필수 E01: 통과
+필수 E05: 통과
+> Task :check
+BUILD SUCCESSFUL

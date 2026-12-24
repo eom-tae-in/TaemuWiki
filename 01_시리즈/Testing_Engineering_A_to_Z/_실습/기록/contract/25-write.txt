@@ -1,0 +1,3 @@
+App ✓ 승인_번호를_화면에_보여준다(MockServer)
+NextApp ✓ 승인_번호를_화면에_보여준다(MockServer)
+Settlement ✓ 자전거와_버전을_적는다(MockServer)

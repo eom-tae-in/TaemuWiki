@@ -1,0 +1,5 @@
+✕ 대문자만_다른_키는_다른_요청이다
+    Refused: KEY_REUSED
+    at ApprovalAttempt.java:52
+발견 1, 성공 0, 실패 1, 건너뜀 0
+종료 코드 1

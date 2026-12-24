@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# 테스트 클래스 하나를 골라 돌리고 결과를 짧게 보여줘요.
+#   ./show message.ch30.WaitingTests
+cd "$(dirname "$0")" || exit 2
+[ -n "$SHOW_BUILT" ] || ./gradlew -q showPath || exit 2
+
+for a in "$@"; do case "$a" in -D*|-XX*) props+=("$a");; *) rest+=("$a");; esac; done
+path=$(cat build/show.path)
+agent=$(tr ':' '\n' <<< "$path" | grep '/mockito-core-' | head -1)
+exec java -javaagent:"$agent" "${props[@]}" -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Xshare:off \
+     -cp "$path" study.tool.Show "${rest[@]}"

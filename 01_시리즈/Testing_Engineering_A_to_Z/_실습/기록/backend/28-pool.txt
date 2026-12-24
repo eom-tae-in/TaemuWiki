@@ -1,0 +1,6 @@
+✓ 결과를_버리는_테스트
+✕ 결과를_모두_모으는_테스트
+    AssertionFailedError: [오류 TimeoutException, 오류 SQLTransientConnectionException] ==> expected: <1> but was: <0>
+    at PoolTests.java:37
+발견 2, 성공 1, 실패 1, 건너뜀 0
+종료 코드 1

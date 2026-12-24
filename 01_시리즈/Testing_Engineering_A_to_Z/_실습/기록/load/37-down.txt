@@ -1,0 +1,6 @@
+요청 100개, 시작하지 못한 반복 0개
+승인 0, 약속한 거절 0, 약속에 없는 답 100.0%, http_req_failed 100.0%
+check 통과 0.0%, p95 0ms, p99 0ms
+✕ approved count==1
+✕ broken_promise rate==0
+종료 코드 99

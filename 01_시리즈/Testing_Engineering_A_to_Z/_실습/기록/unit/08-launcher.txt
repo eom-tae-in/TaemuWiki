@@ -1,0 +1,11 @@
+✓ chargesOnlyStartedBlocks(long, long) > 초과 "0"초의 요금은 "0"원
+✓ chargesOnlyStartedBlocks(long, long) > 초과 "1"초의 요금은 "200"원
+✓ chargesOnlyStartedBlocks(long, long) > 초과 "599"초의 요금은 "200"원
+✓ chargesOnlyStartedBlocks(long, long) > 초과 "600"초의 요금은 "200"원
+✓ chargesOnlyStartedBlocks(long, long) > 초과 "601"초의 요금은 "400"원
+✓ chargesOnlyStartedBlocks(long, long) > 초과 "1199"초의 요금은 "400"원
+✓ chargesOnlyStartedBlocks(long, long) > 초과 "1200"초의 요금은 "400"원
+✓ chargesOnlyStartedBlocks(long, long) > 초과 "1201"초의 요금은 "600"원
+✓ rejectsNegativeOverage
+✓ matchesIndependentlyCountedStarts
+발견 10, 성공 10, 실패 0, 건너뜀 0

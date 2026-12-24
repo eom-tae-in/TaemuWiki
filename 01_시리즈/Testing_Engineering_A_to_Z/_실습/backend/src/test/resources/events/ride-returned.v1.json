@@ -1,0 +1,9 @@
+{
+  "eventId": "E1",
+  "schema": 1,
+  "tenant": "A",
+  "rideId": "R1",
+  "rider": "U1",
+  "rule": "RETURN",
+  "points": 200
+}

@@ -1,0 +1,12 @@
+# 처음 쓴 추적표: 요구, 시나리오, 실행 범위, 테스트 클래스
+Q1,C03,진짜 DB,bike.ch28.MeetAfterReadTests
+Q1,C01,전체 앱과 HTTP,bike.ride.JourneyTests
+Q2,C02,전체 앱과 HTTP,bike.ride.JourneyTests
+Q4,B02,대역,bike.ride.UnlockDeskTests
+Q5,A01,계산만,bike.ride.FeeRuleTests
+Q5,A01,전체 앱과 HTTP,bike.ride.FeeOverHttpTests
+Q5,A01,계산만,quality.ch32.FeeProperties
+Q5,A01,계산만,quality.answers.LateFeeTests
+Q7,A05,진짜 DB,bike.ride.FeeDeskTests
+Q8,D01,진짜 DB,bike.ride.RewardOnceTests
+Q9,D04,전체 앱과 Redis,bike.ch31.LateCacheTests

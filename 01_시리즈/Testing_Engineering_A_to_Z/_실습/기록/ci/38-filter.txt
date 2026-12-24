@@ -1,0 +1,4 @@
+> Task :test UP-TO-DATE
+> Task :integrationTest FAILED
+> No tests found for given includes: 
+BUILD FAILED

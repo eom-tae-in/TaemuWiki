@@ -1,0 +1,3 @@
+Exception in thread "main" java.lang.AssertionError: over=600 expected=200 actual=400
+	at EdgeCase.main(EdgeCase.java:5)
+종료 코드 1

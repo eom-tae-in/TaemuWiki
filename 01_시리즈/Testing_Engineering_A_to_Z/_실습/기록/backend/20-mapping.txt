@@ -1,0 +1,8 @@
+✓ 바로_다시_찾는다
+✕ flush하고_비우고_찾는다
+    AssertionFailedError: expected: "HELD"
+     but was: "AVAILABLE"
+    at MappingTests.java:41
+✓ flush하고_찾는다
+발견 3, 성공 2, 실패 1, 건너뜀 0
+종료 코드 1

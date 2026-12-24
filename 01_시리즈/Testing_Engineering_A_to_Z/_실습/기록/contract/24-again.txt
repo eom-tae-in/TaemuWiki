@@ -1,0 +1,2 @@
+GET: 우리가 부른 횟수 1, 서버가 받은 횟수 2, 답 200
+POST: 우리가 부른 횟수 1, 서버가 받은 횟수 1, 예외 HTTP/1.1 header parser received no bytes

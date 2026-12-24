@@ -1,0 +1,8 @@
+✕ 네_번_와도_점수는_한_번_는다
+    MultipleFailuresError: Multiple Failures (1 failure)
+    	org.opentest4j.AssertionFailedError: expected: <[GRANTED, SAME_EVENT, SAME_WORK, CONFLICT]> but was: <[GRANTED, SAME_WORK, SAME_WORK, SAME_WORK]>
+    at RewardEventTests.java:36
+✓ 장부에도_알맞게_남는다
+✓ 규칙의_판이_달라도_보상은_한_번이다
+발견 3, 성공 2, 실패 1, 건너뜀 0
+종료 코드 1

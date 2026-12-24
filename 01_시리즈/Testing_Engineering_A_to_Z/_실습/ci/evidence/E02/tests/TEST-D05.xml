@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="D05" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-03-10T10:00:00.000Z">
+  <testcase name="D05_합계가 같아도 중복과 누락을 찾는다" classname="gate.D05" time="0.1"/>
+</testsuite>

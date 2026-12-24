@@ -1,0 +1,15 @@
+[check]
+> Task :test
+> Task :integrationTest
+> Task :check
+BUILD SUCCESSFUL
+[check, 필수 목록도 확인]
+> Task :test UP-TO-DATE
+> Task :integrationTest UP-TO-DATE
+> Task :checkRequired
+필수 A01: 통과
+필수 D05: 통과
+필수 E01: 통과
+필수 E05: 통과
+> Task :check
+BUILD SUCCESSFUL

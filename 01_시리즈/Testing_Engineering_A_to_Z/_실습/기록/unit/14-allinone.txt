@@ -1,0 +1,5 @@
+✕ 정각에_반납하면_200원이다
+    FileNotFoundException: /var/lib/bike/ledger.csv (No such file or directory)
+    at AllInOneReturn.java:18
+발견 1, 성공 0, 실패 1, 건너뜀 0
+종료 코드 1

@@ -1,0 +1,9 @@
+price 7번째 줄  ConditionalsBoundary       KILLED
+price 7번째 줄  NegateConditionals         KILLED
+price 8번째 줄  NegateConditionals         SURVIVED
+price 9번째 줄  Math                       SURVIVED
+price 9번째 줄  Math                       SURVIVED
+price 9번째 줄  Math                       SURVIVED
+price 9번째 줄  Math                       SURVIVED
+price 9번째 줄  PrimitiveReturns           SURVIVED
+모두 8개: SURVIVED 6 KILLED 2

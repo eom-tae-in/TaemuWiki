@@ -1,0 +1,6 @@
+✕ 기억하는_서버
+    AssertionFailedError: 문이 움직인 횟수 ==> expected: <1> but was: <2>
+    at ForgetfulStubTests.java:50
+✓ 정해진_답만_하는_스텁
+발견 2, 성공 1, 실패 1, 건너뜀 0
+종료 코드 1
