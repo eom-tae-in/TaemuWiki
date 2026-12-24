@@ -1,0 +1,109 @@
+## 게시: AllPublicationsToPracticeRepository
+stamps-1.0.0-kotlin-tooling-metadata.json
+stamps-1.0.0-sources.jar
+stamps-1.0.0.jar
+stamps-1.0.0.module
+stamps-1.0.0.pom
+stamps-js-1.0.0-sources.jar
+stamps-js-1.0.0.klib
+stamps-js-1.0.0.module
+stamps-js-1.0.0.pom
+stamps-jvm-1.0.0-sources.jar
+stamps-jvm-1.0.0.jar
+stamps-jvm-1.0.0.module
+stamps-jvm-1.0.0.pom
+stamps-wasm-js-1.0.0-sources.jar
+stamps-wasm-js-1.0.0.klib
+stamps-wasm-js-1.0.0.module
+stamps-wasm-js-1.0.0.pom
+## 받기: :jvmRun
+JVM: 1번 남았어요
+JVM: 한 잔 무료예요
+BUILD SUCCESSFUL
+## 받기: :jsNodeDevelopmentRun
+웹: 1번 남았어요
+웹: 한 잔 무료예요
+BUILD SUCCESSFUL
+## 받기: :wasmJsNodeDevelopmentRun
+웹: 1번 남았어요
+웹: 한 잔 무료예요
+BUILD SUCCESSFUL
+## 받기: :compileKotlinWasmWasi -Pextra
+e: ❌ KMP Dependencies Resolution Failure
+Couldn't resolve dependency 'com.example.stamps:stamps:1.0.0' in 'commonMain' for all target platforms.
+The dependency should target platforms: [js, jvm, wasmJs, wasmWasi]
+Unresolved platforms: [wasmWasi]
+BUILD FAILED
+## 받기: :compileKotlinJvm -PkotlinVersion=2.4.21
+BUILD SUCCESSFUL
+## 받기: :compileKotlinJs -PkotlinVersion=2.4.21
+w: KLIB loader: Incompatible ABI version 2.5.0 in library: stamps-js-1.0.0.klib
+The current Kotlin compiler can consume libraries having ABI version <= 2.4.0
+w: KLIB loader: Incompatible ABI version 2.5.0 in library: kotlin-dom-api-compat-2.5.0.klib
+The current Kotlin compiler can consume libraries having ABI version <= 2.4.0
+w: KLIB loader: Incompatible ABI version 2.5.0 in library: kotlin-stdlib-js-2.5.0.klib
+The current Kotlin compiler can consume libraries having ABI version <= 2.4.0
+e: src/commonMain/kotlin/Main.kt:1:8 Unresolved reference 'com'.
+e: src/commonMain/kotlin/Main.kt:5:16 Unresolved reference 'StampCard'.
+e: src/commonMain/kotlin/Main.kt:6:5 Unresolved reference 'println'.
+e: src/commonMain/kotlin/Main.kt:7:5 Unresolved reference 'println'.
+BUILD FAILED
+## 게시: AllPublicationsToPracticeRepository
+stamps-1.0.0-kotlin-tooling-metadata.json
+stamps-1.0.0-sources.jar
+stamps-1.0.0.jar
+stamps-1.0.0.module
+stamps-1.0.0.pom
+stamps-js-1.0.0-sources.jar
+stamps-js-1.0.0.klib
+stamps-js-1.0.0.module
+stamps-js-1.0.0.pom
+stamps-jvm-1.0.0-sources.jar
+stamps-jvm-1.0.0.jar
+stamps-jvm-1.0.0.module
+stamps-jvm-1.0.0.pom
+stamps-wasm-js-1.0.0-sources.jar
+stamps-wasm-js-1.0.0.klib
+stamps-wasm-js-1.0.0.module
+stamps-wasm-js-1.0.0.pom
+## 받기: :compileKotlinJs -PkotlinVersion=2.4.21
+w: KLIB loader: Incompatible ABI version 2.5.0 in library: stamps-js-1.0.0.klib
+The current Kotlin compiler can consume libraries having ABI version <= 2.4.0
+w: KLIB loader: Incompatible ABI version 2.5.0 in library: kotlin-dom-api-compat-2.5.0.klib
+The current Kotlin compiler can consume libraries having ABI version <= 2.4.0
+w: KLIB loader: Incompatible ABI version 2.5.0 in library: kotlin-stdlib-js-2.5.0.klib
+The current Kotlin compiler can consume libraries having ABI version <= 2.4.0
+e: src/commonMain/kotlin/Main.kt:1:8 Unresolved reference 'com'.
+e: src/commonMain/kotlin/Main.kt:5:16 Unresolved reference 'StampCard'.
+e: src/commonMain/kotlin/Main.kt:6:5 Unresolved reference 'println'.
+e: src/commonMain/kotlin/Main.kt:7:5 Unresolved reference 'println'.
+BUILD FAILED
+## 게시: KotlinMultiplatformPublicationToPracticeRepository JvmPublicationToPracticeRepository
+stamps-1.0.0-kotlin-tooling-metadata.json
+stamps-1.0.0-sources.jar
+stamps-1.0.0.jar
+stamps-1.0.0.module
+stamps-1.0.0.pom
+stamps-jvm-1.0.0-sources.jar
+stamps-jvm-1.0.0.jar
+stamps-jvm-1.0.0.module
+stamps-jvm-1.0.0.pom
+## 받기: :compileKotlinJvm
+BUILD SUCCESSFUL
+## 받기: :compileKotlinJs
+   > Could not find com.example.stamps:stamps-js:1.0.0.
+BUILD FAILED
+## 게시: AllPublicationsToPracticeRepository
+stamps-1.0.0-kotlin-tooling-metadata.json
+stamps-1.0.0-sources.jar
+stamps-1.0.0.kar.xz
+stamps-1.0.0.module
+stamps-1.0.0.pom
+stamps-jvm-1.0.0-sources.jar
+stamps-jvm-1.0.0.jar
+stamps-jvm-1.0.0.module
+stamps-jvm-1.0.0.pom
+## 받기: :jsNodeDevelopmentRun
+웹: 1번 남았어요
+웹: 한 잔 무료예요
+BUILD SUCCESSFUL
