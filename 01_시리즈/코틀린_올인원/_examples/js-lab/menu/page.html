@@ -1,0 +1,9 @@
+<!doctype html>
+<meta charset="utf-8">
+<p id="total">계산 중</p>
+<script type="module">
+  import { Cart, MenuItem } from './menu.mjs'
+  const cart = new Cart()
+  cart.addMany(new MenuItem('라떼', 5000), 2)
+  document.querySelector('#total').textContent = `${cart.total}원`
+</script>
