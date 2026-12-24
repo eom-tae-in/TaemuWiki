@@ -78,7 +78,7 @@ sources:
   kotlin-docs:compiler-reference:   { url: "https://kotlinlang.org/docs/compiler-reference.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:k2-migration:         { url: "https://kotlinlang.org/docs/k2-compiler-migration-guide.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:components-stability: { url: "https://kotlinlang.org/docs/components-stability.html", kind: docs, checked: 2026-12-24 }
-  kotlin-docs:releases:             { url: "https://kotlinlang.org/docs/releases.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:releases:             { url: "https://kotlinlang.org/docs/releases.html", kind: docs, checked: 2026-12-24, note: "릴리스 주기, 표준 라이브러리 JVM판의 보안 지원 18개월" }
   kotlin-docs:unused-return-value-checker: { url: "https://kotlinlang.org/docs/unused-return-value-checker.html", kind: docs, checked: 2026-12-24 }
   kotlin-docs:native-swift-export:  { url: "https://kotlinlang.org/docs/native-swift-export.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:kotlin-lsp:           { url: "https://kotlinlang.org/docs/kotlin-lsp.html", kind: docs, checked: 2026-10-22 }
@@ -647,3 +647,7 @@ sources:
   android-docs:modularization-patterns: { url: "https://developer.android.com/topic/modularization/patterns", kind: docs, checked: 2026-12-24, note: "응집도와 결합도, 데이터·기능·앱 모듈" }
   android-docs:app-architecture: { url: "https://developer.android.com/topic/architecture", kind: docs, checked: 2026-12-24, note: "UI·도메인·데이터 층. 도메인 층이 데이터 층에 기댄다" }
   cockburn:hexagonal: { url: "https://alistair.cockburn.us/hexagonal-architecture", kind: book, checked: 2026-12-24, note: "2005년의 원문. 포트와 어댑터" }
+  kotlin-docs:security: { url: "https://kotlinlang.org/docs/security.html", kind: docs, checked: 2026-12-24, note: "보안 소식을 받는 곳, 표준 라이브러리 지원 기간" }
+  micrometer:timers: { url: "https://docs.micrometer.io/micrometer/reference/concepts/timers.html", kind: docs, checked: 2026-12-24 }
+  micrometer:histograms: { url: "https://docs.micrometer.io/micrometer/reference/concepts/histogram-quantiles.html", kind: docs, checked: 2026-12-24, note: "앱이 계산한 백분위수는 합칠 수 없다" }
+  java-docs:diagnostic-tools: { url: "https://docs.oracle.com/en/java/javase/21/troubleshoot/diagnostic-tools.html", kind: docs, checked: 2026-12-24, note: "jcmd와 JFR.dump" }

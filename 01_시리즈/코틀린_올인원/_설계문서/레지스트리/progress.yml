@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 124
+  planned: 121
   draft: 1
-  review: 351
+  review: 354
   verified: 0
   outdated: 0
 byPhase:
@@ -52,9 +52,9 @@ byPhase:
     outdated: 0
   '6':
     total: 42
-    planned: 40
+    planned: 37
     draft: 0
-    review: 2
+    review: 5
     verified: 0
     outdated: 0
   '7':
@@ -1806,6 +1806,21 @@ written:
     checked_on: '2026-12-24'
   - id: 56-03
     file: 56-03_안티패턴_색인
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 57-01
+    file: 57-01_성능_문제_해결
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 57-02
+    file: 57-02_운영_환경_진단
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 57-03
+    file: 57-03_코틀린_버전_업그레이드
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
