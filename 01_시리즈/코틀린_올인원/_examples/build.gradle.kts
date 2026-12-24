@@ -35,5 +35,11 @@ tasks.register("verifyAll") {
         gradle.includedBuild("codegen-lab").task(":old-app:test"),
         gradle.includedBuild("codegen-lab").task(":plugin-app:test"),
         gradle.includedBuild("codegen-lab").task(":official:test"),
+        gradle.includedBuild("testing-lab").task(":junit:test"),
+        gradle.includedBuild("testing-lab").task(":power:test"),
+        gradle.includedBuild("testing-lab").task(":doubles:test"),
+        gradle.includedBuild("testing-lab").task(":store:check"),
+        gradle.includedBuild("testing-lab").task(":properties:test"),
+        gradle.includedBuild("testing-lab").task(":coverage:check"),
     )
 }
