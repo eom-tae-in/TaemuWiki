@@ -29,6 +29,7 @@ include(
     "java-interop",  // 자바와 코틀린을 한 모듈에 섞은 예제 (40 파트)
     "metaprogramming",  // kotlin-reflect와 메타데이터 예제 (22 파트)
     "serialization", // kotlinx.serialization 예제 (36 파트, 멀티플랫폼)
+    "datetime",      // kotlinx-datetime 예제 (37 파트, 멀티플랫폼)
     "web-basics",    // JDK만으로 만든 작은 서버와 클라이언트 (06 파트)
     "compiler-lab",  // 컴파일러를 불러 단계별 결과와 옵션을 확인하는 예제 (47 파트)
     "previews",      // 실험 기능을 켜고 컴파일하는 예제 (23 파트)

@@ -520,3 +520,7 @@ sources:
   repo:kotlinx-serialization: { url: "https://github.com/Kotlin/kotlinx.serialization", kind: repo, checked: 2026-12-24 }
   repo:kotlinx-serialization-formats: { url: "https://github.com/Kotlin/kotlinx.serialization/blob/v1.13.0/formats/README.md", kind: repo, checked: 2026-12-24 }
   repo:kotlinx-serialization-json: { url: "https://github.com/Kotlin/kotlinx.serialization/blob/v1.13.0/formats/json/commonMain/src/kotlinx/serialization/json/Json.kt", kind: repo, checked: 2026-12-24 }
+  repo:kotlinx-datetime: { url: "https://github.com/Kotlin/kotlinx-datetime", kind: repo, checked: 2026-12-24, note: "0.9.1, 베타. 타입 고르기, 이전 안내, 시간대 자료" }
+  repo:kotlinx-datetime-changelog: { url: "https://github.com/Kotlin/kotlinx-datetime/blob/master/CHANGELOG.md", kind: repo, checked: 2026-12-24, note: "0.7.0 Instant 이전, 0.9.0 시간대·TransitionHandler" }
+  kotlin-api:kotlin.time.Instant: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/", kind: api, checked: 2026-12-24 }
+  iana:tz: { url: "https://www.iana.org/time-zones", kind: docs, checked: 2026-12-24, note: "시간대 데이터베이스" }

@@ -11,6 +11,7 @@ dependencies {
     implementation(project(":java-interop"))
     implementation(project(":serialization"))
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.kotlinx.datetime)
     implementation(libs.jspecify)
     implementation(libs.kotlin.compiler.embeddable)
     implementation(libs.kotlin.serialization.compiler.plugin)
@@ -24,28 +25,27 @@ val legacyClasses = project(":platform-jvm").extensions
 fun libraryJar(prefix: String): String =
     sourceSets["main"].runtimeClasspath.files.first { it.name.startsWith(prefix) && it.name.endsWith(".jar") }.absolutePath
 
+val compileErrorModules = listOf("core", "concurrency", "java-interop", "previews", "serialization", "datetime")
+
+fun compileErrorArguments(): List<String> =
+    compileErrorModules.flatMap { listOf("--dir", examplesDir.resolve("$it/src/compileErrors/kotlin").absolutePath) } + listOf(
+        "--stdlib", libraryJar("kotlin-stdlib-$kotlinVersion"),
+        "--library", libraryJar("kotlinx-coroutines-core-jvm-"),
+        "--library", libraryJar("core-jvm"),
+        "--library", libraryJar("java-interop"),
+        "--library", libraryJar("jspecify-"),
+        "--library", libraryJar("kotlinx-serialization-core-jvm-"),
+        "--library", libraryJar("kotlinx-serialization-json-jvm-"),
+        "--library", libraryJar("kotlinx-datetime-jvm-"),
+        "--plugin", libraryJar("kotlin-serialization-compiler-plugin-embeddable-"),
+    )
+
 tasks.register<JavaExec>("verifyCompileErrors") {
     group = "verification"
     description = "src/compileErrors의 각 파일이 표시한 줄에서, 표시한 진단으로만 실패하는지 확인한다"
     classpath = sourceSets["main"].runtimeClasspath
     mainClass.set("kai.verifier.CompileErrorsKt")
-    argumentProviders.add(CommandLineArgumentProvider {
-        listOf(
-            "--dir", examplesDir.resolve("core/src/compileErrors/kotlin").absolutePath,
-            "--dir", examplesDir.resolve("concurrency/src/compileErrors/kotlin").absolutePath,
-            "--dir", examplesDir.resolve("java-interop/src/compileErrors/kotlin").absolutePath,
-            "--dir", examplesDir.resolve("previews/src/compileErrors/kotlin").absolutePath,
-            "--dir", examplesDir.resolve("serialization/src/compileErrors/kotlin").absolutePath,
-            "--stdlib", libraryJar("kotlin-stdlib-$kotlinVersion"),
-            "--library", libraryJar("kotlinx-coroutines-core-jvm-"),
-            "--library", libraryJar("core-jvm"),
-            "--library", libraryJar("java-interop"),
-            "--library", libraryJar("jspecify-"),
-            "--library", libraryJar("kotlinx-serialization-core-jvm-"),
-            "--library", libraryJar("kotlinx-serialization-json-jvm-"),
-            "--plugin", libraryJar("kotlin-serialization-compiler-plugin-embeddable-"),
-        )
-    })
+    argumentProviders.add(CommandLineArgumentProvider { compileErrorArguments() })
 }
 
 tasks.register<JavaExec>("writeCompileErrorReport") {
@@ -54,20 +54,7 @@ tasks.register<JavaExec>("writeCompileErrorReport") {
     classpath = sourceSets["main"].runtimeClasspath
     mainClass.set("kai.verifier.CompileErrorsKt")
     argumentProviders.add(CommandLineArgumentProvider {
-        listOf(
-            "--dir", examplesDir.resolve("core/src/compileErrors/kotlin").absolutePath,
-            "--dir", examplesDir.resolve("concurrency/src/compileErrors/kotlin").absolutePath,
-            "--dir", examplesDir.resolve("java-interop/src/compileErrors/kotlin").absolutePath,
-            "--dir", examplesDir.resolve("previews/src/compileErrors/kotlin").absolutePath,
-            "--dir", examplesDir.resolve("serialization/src/compileErrors/kotlin").absolutePath,
-            "--stdlib", libraryJar("kotlin-stdlib-$kotlinVersion"),
-            "--library", libraryJar("kotlinx-coroutines-core-jvm-"),
-            "--library", libraryJar("core-jvm"),
-            "--library", libraryJar("java-interop"),
-            "--library", libraryJar("jspecify-"),
-            "--library", libraryJar("kotlinx-serialization-core-jvm-"),
-            "--library", libraryJar("kotlinx-serialization-json-jvm-"),
-            "--plugin", libraryJar("kotlin-serialization-compiler-plugin-embeddable-"),
+        compileErrorArguments() + listOf(
             "--report", examplesDir.resolve("golden/compile-errors.json").absolutePath,
             "--root", examplesDir.parentFile.absolutePath,
         )
