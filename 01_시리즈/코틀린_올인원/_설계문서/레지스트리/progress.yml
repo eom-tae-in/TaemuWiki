@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 168
+  planned: 164
   draft: 1
-  review: 307
+  review: 311
   verified: 0
   outdated: 0
 byPhase:
@@ -45,9 +45,9 @@ byPhase:
     outdated: 0
   '5':
     total: 59
-    planned: 42
+    planned: 38
     draft: 0
-    review: 17
+    review: 21
     verified: 0
     outdated: 0
   '6':
@@ -1441,6 +1441,26 @@ written:
     checked_on: '2026-12-24'
   - id: 36-99
     file: 36-99_직렬화_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 37-01
+    file: 37-01_시각·날짜·시간대_개념
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 37-02
+    file: 37-02_kotlinx-datetime_기초
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 37-03
+    file: 37-03_Instant·Clock_이전에_따른_변경
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 37-04
+    file: 37-04_시간_의존_코드_테스트
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'

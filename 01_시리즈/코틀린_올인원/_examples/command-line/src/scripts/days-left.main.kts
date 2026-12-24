@@ -1,6 +1,6 @@
 #!/usr/bin/env kotlinr
 // region days-left
-@file:DependsOn("org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.8.0")
+@file:DependsOn("org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.9.1")
 
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.daysUntil

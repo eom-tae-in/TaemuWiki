@@ -11,6 +11,7 @@ tasks.register("verifyAll") {
         ":compiler-lab:test",
         ":web-basics:test",
         ":serialization:allTests",
+        ":datetime:allTests",
         ":benchmarks:compileKotlin",
         ":verifier:verifyCompileErrors",
         ":verifier:verifyBytecodeSnapshots",
