@@ -1,0 +1,18 @@
+[MySQL 8.4]
+  k1의 첫 요청: 응답 없음
+  k1의 결과 조회: NOT_FOUND
+    새 키로 다시 보내니: 409 BIKE_UNAVAILABLE
+    k1의 결과 조회: SUCCEEDED, 자전거 HELD·8
+  k1의 첫 요청: 응답 없음
+  k1의 결과 조회: NOT_FOUND
+    같은 키로 다시 보내니: 201 R-d8c30c83-8f07-4c40
+    k1의 결과 조회: SUCCEEDED, 자전거 HELD·8
+[PostgreSQL 17]
+  k1의 첫 요청: 응답 없음
+  k1의 결과 조회: NOT_FOUND
+    새 키로 다시 보내니: 409 BIKE_UNAVAILABLE
+    k1의 결과 조회: SUCCEEDED, 자전거 HELD·8
+  k1의 첫 요청: 응답 없음
+  k1의 결과 조회: NOT_FOUND
+    같은 키로 다시 보내니: 201 R-d5fb1b34-bd99-4bd0
+    k1의 결과 조회: SUCCEEDED, 자전거 HELD·8

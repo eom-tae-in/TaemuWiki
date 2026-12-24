@@ -1,0 +1,12 @@
+note: A가 자전거를 잠근 동안 B가 여러 방법으로 다가가요
+setup: schema.sql
+A: BEGIN
+A: SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR UPDATE
+B: BEGIN
+B: SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+B: SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR UPDATE NOWAIT
+B: ROLLBACK
+B: SELECT bike_id FROM bike WHERE tenant_id='A' ORDER BY bike_id LIMIT 1 FOR UPDATE SKIP LOCKED
+B: SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR UPDATE
+A: UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'
+A: COMMIT

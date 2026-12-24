@@ -1,0 +1,24 @@
+[MySQL 8.4 · READ COMMITTED]
+  A  BEGIN
+  A  SELECT COUNT(*) FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE'  →  2
+  B  INSERT INTO bike VALUES ('A','B19','AVAILABLE',0)  →  1행
+  A  SELECT COUNT(*) FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE'  →  3
+  A  COMMIT
+[MySQL 8.4 · REPEATABLE READ]
+  A  BEGIN
+  A  SELECT COUNT(*) FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE'  →  2
+  B  INSERT INTO bike VALUES ('A','B19','AVAILABLE',0)  →  1행
+  A  SELECT COUNT(*) FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE'  →  2
+  A  COMMIT
+[PostgreSQL 17 · READ COMMITTED]
+  A  BEGIN ISOLATION LEVEL READ COMMITTED
+  A  SELECT COUNT(*) FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE'  →  2
+  B  INSERT INTO bike VALUES ('A','B19','AVAILABLE',0)  →  1행
+  A  SELECT COUNT(*) FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE'  →  3
+  A  COMMIT
+[PostgreSQL 17 · REPEATABLE READ]
+  A  BEGIN ISOLATION LEVEL REPEATABLE READ
+  A  SELECT COUNT(*) FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE'  →  2
+  B  INSERT INTO bike VALUES ('A','B19','AVAILABLE',0)  →  1행
+  A  SELECT COUNT(*) FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE'  →  2
+  A  COMMIT

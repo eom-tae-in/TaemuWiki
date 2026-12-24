@@ -1,0 +1,16 @@
+[MySQL 8.4]
+  A  BEGIN
+  A  UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'  →  1행
+  A  INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B99',8)  →  오류 23000 (1452): Cannot add or update a child row: a foreign key constraint fails (`moduta`.`approval`, CONSTRAINT `fk_approval_bike` FOREIGN KEY (`tenant_id`, `bike_id`) REFERENCES `bike` (`tenant_id`, `bike_id`))
+  A  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  8
+  A  COMMIT
+  끝 SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  HELD 8
+  끝 SELECT COUNT(*) FROM approval  →  0
+[PostgreSQL 17]
+  A  BEGIN
+  A  UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'  →  1행
+  A  INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B99',8)  →  오류 23503: insert or update on table "approval" violates foreign key constraint "fk_approval_bike"
+  A  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  오류 25P02: current transaction is aborted, commands ignored until end of transaction block
+  A  COMMIT
+  끝 SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  AVAILABLE 7
+  끝 SELECT COUNT(*) FROM approval  →  0

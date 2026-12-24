@@ -1,0 +1,14 @@
+note: 두 세션이 모두 사용 가능을 확인한 뒤, 조건 없이 자전거를 바꾸고 승인을 넣어요
+setup: schema.sql
+A: BEGIN
+B: BEGIN
+A: SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+B: SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+A: UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'
+B: UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'
+A: INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B17',8)
+A: COMMIT
+B: INSERT INTO approval VALUES ('A','R2','U2','APPROVE','k2','B17',8)
+B: ROLLBACK
+end: SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+end: SELECT approval_id, rider_id, held_version FROM approval

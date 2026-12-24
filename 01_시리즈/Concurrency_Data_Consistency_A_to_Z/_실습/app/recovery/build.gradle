@@ -1,0 +1,28 @@
+apply plugin: 'org.jetbrains.kotlin.jvm'
+
+kotlin { jvmToolchain(21) }
+
+dependencies {
+    implementation project(':core')
+    implementation project(':cluster')                                  // Db, Child, Pod를 다시 써요
+    implementation project(':events')                                   // Rewards, Topic, Ordered를 다시 써요
+    implementation testFixtures(project(':core'))
+    implementation platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion}")
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-kafka'
+    implementation 'io.lettuce:lettuce-core'
+    runtimeOnly 'com.mysql:mysql-connector-j'
+    runtimeOnly 'org.postgresql:postgresql'
+}
+
+// 먼저 _실습에서: docker compose --profile events up -d
+// ./gradlew -q :recovery:go -Pmain=SameTimeout
+tasks.register('go', JavaExec) {
+    dependsOn ':core:bootJar'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'moduta.' + (project.findProperty('main') ?: 'SameTimeout')
+    environment.remove('JAVA_TOOL_OPTIONS'); environment.remove('_JAVA_OPTIONS')
+    systemProperty 'moduta.sql', rootProject.file('../db')
+    systemProperty 'moduta.jar', project(':core').file('build/libs/moduta.jar')
+}

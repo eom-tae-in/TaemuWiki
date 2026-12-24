@@ -1,0 +1,14 @@
+[MySQL 8.4]
+  모두 잘 됨: RIDING, 결제사 [결제], 장치 [열림], 자전거 HELD·8
+  잠금이 끝내 안 열림: CANCELLED, 결제사 [결제, 환불], 장치 [], 자전거 AVAILABLE·9. 되돌리기 전에 U2가 빌리려 하면 BIKE_UNAVAILABLE
+  결제한 직후에 꺼짐: 표에는 PAYING, 결제사에는 [결제]
+    새 프로세스가 이어서: RIDING, 결제사 [결제], 장치 [열림], 자전거 HELD·8
+  환불한 직후에 꺼짐: 표에는 REFUNDING, 결제사에는 [결제, 환불]
+    새 프로세스가 이어서: CANCELLED, 결제사 [결제, 환불], 장치 [], 자전거 AVAILABLE·9
+[PostgreSQL 17]
+  모두 잘 됨: RIDING, 결제사 [결제], 장치 [열림], 자전거 HELD·8
+  잠금이 끝내 안 열림: CANCELLED, 결제사 [결제, 환불], 장치 [], 자전거 AVAILABLE·9. 되돌리기 전에 U2가 빌리려 하면 BIKE_UNAVAILABLE
+  결제한 직후에 꺼짐: 표에는 PAYING, 결제사에는 [결제]
+    새 프로세스가 이어서: RIDING, 결제사 [결제], 장치 [열림], 자전거 HELD·8
+  환불한 직후에 꺼짐: 표에는 REFUNDING, 결제사에는 [결제, 환불]
+    새 프로세스가 이어서: CANCELLED, 결제사 [결제, 환불], 장치 [], 자전거 AVAILABLE·9

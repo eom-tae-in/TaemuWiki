@@ -1,0 +1,1 @@
+Java 21, 코어 4개, 100ms씩 쉬는 가상 스레드 40개: synchronized 안 1.0초, ReentrantLock 안 0.1초

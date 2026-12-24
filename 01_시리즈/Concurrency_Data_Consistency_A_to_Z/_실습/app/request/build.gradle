@@ -1,0 +1,16 @@
+dependencies {
+    implementation project(':core')                       // 승인 앱을 그대로 켜요
+    implementation testFixtures(project(':core'))         // 요청을 보내고 DB를 확인하는 도구
+    implementation platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion}")
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+}
+
+// 먼저 _실습에서: docker compose up -d mysql postgres
+// ./gradlew -q :request:go -Pmain=SameOrNew      한 프로그램이 두 DB에서 차례로 실행돼요
+tasks.register('go', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'moduta.' + (project.findProperty('main') ?: 'SameOrNew')
+    environment.remove('JAVA_TOOL_OPTIONS'); environment.remove('_JAVA_OPTIONS')
+    systemProperty 'moduta.sql', rootProject.file('../db')
+}

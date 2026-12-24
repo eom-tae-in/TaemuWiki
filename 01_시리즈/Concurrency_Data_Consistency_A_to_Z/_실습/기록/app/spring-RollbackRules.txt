@@ -1,0 +1,12 @@
+[MySQL 8.4]
+  RuntimeException을 던짐       호출한 쪽이 받은 것: IllegalStateException        자전거 사용 가능·7
+  IOException을 던짐            호출한 쪽이 받은 것: IOException                  자전거 사용 불가·8
+  IOException + rollbackFor  호출한 쪽이 받은 것: IOException                  자전거 사용 가능·7
+  잡아서 삼킴                     호출한 쪽이 받은 것: 성공                           자전거 사용 불가·8
+  안쪽 실패를 밖에서 삼킴              호출한 쪽이 받은 것: UnexpectedRollbackException  자전거 사용 가능·7
+[PostgreSQL 17]
+  RuntimeException을 던짐       호출한 쪽이 받은 것: IllegalStateException        자전거 사용 가능·7
+  IOException을 던짐            호출한 쪽이 받은 것: IOException                  자전거 사용 불가·8
+  IOException + rollbackFor  호출한 쪽이 받은 것: IOException                  자전거 사용 가능·7
+  잡아서 삼킴                     호출한 쪽이 받은 것: 성공                           자전거 사용 불가·8
+  안쪽 실패를 밖에서 삼킴              호출한 쪽이 받은 것: UnexpectedRollbackException  자전거 사용 가능·7

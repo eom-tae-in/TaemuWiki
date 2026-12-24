@@ -1,0 +1,8 @@
+[MySQL 8.4]
+  주입받은 객체: SelfCall$RentalService$$SpringCGLIB$$…
+  밖에서 approve 호출:         트랜잭션 있음, 실패한 뒤 자전거 사용 가능·7
+  approveFromApp을 거쳐 호출:  트랜잭션 없음, 실패한 뒤 자전거 사용 불가·8
+[PostgreSQL 17]
+  주입받은 객체: SelfCall$RentalService$$SpringCGLIB$$…
+  밖에서 approve 호출:         트랜잭션 있음, 실패한 뒤 자전거 사용 가능·7
+  approveFromApp을 거쳐 호출:  트랜잭션 없음, 실패한 뒤 자전거 사용 불가·8

@@ -1,0 +1,12 @@
+[MySQL 8.4 · 성공 이력만]
+  U2의 k2 첫 요청: 409 BIKE_UNAVAILABLE
+  U1이 반납한 뒤 k2를 다시: 201 R-3b560435-4cbe-4d67, 자전거 HELD·10
+[MySQL 8.4 · 먼저 예약]
+  U2의 k2 첫 요청: 409 BIKE_UNAVAILABLE
+  U1이 반납한 뒤 k2를 다시: 409 BIKE_UNAVAILABLE, 자전거 AVAILABLE·9
+[PostgreSQL 17 · 성공 이력만]
+  U2의 k2 첫 요청: 409 BIKE_UNAVAILABLE
+  U1이 반납한 뒤 k2를 다시: 201 R-03233bea-f4c4-4647, 자전거 HELD·10
+[PostgreSQL 17 · 먼저 예약]
+  U2의 k2 첫 요청: 409 BIKE_UNAVAILABLE
+  U1이 반납한 뒤 k2를 다시: 409 BIKE_UNAVAILABLE, 자전거 AVAILABLE·9

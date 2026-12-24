@@ -1,0 +1,18 @@
+[MySQL 8.4]
+  첫째 서버를 멈춤
+    첫째에 보낸 k1: 응답 없음
+    둘째에게 물어본 k1: NOT_FOUND, 자전거 AVAILABLE·7
+    첫째가 깨어난 뒤, 둘째에게 물어본 k1: SUCCEEDED, 자전거 HELD·8
+  첫째 서버를 죽임
+    첫째에 보낸 k1: 응답 없음
+    둘째에게 물어본 k1: NOT_FOUND, 자전거 AVAILABLE·7
+    한참 뒤, 둘째에게 물어본 k1: NOT_FOUND, 자전거 AVAILABLE·7
+[PostgreSQL 17]
+  첫째 서버를 멈춤
+    첫째에 보낸 k1: 응답 없음
+    둘째에게 물어본 k1: NOT_FOUND, 자전거 AVAILABLE·7
+    첫째가 깨어난 뒤, 둘째에게 물어본 k1: SUCCEEDED, 자전거 HELD·8
+  첫째 서버를 죽임
+    첫째에 보낸 k1: 응답 없음
+    둘째에게 물어본 k1: NOT_FOUND, 자전거 AVAILABLE·7
+    한참 뒤, 둘째에게 물어본 k1: NOT_FOUND, 자전거 AVAILABLE·7

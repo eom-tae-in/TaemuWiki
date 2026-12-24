@@ -1,0 +1,13 @@
+levels: READ COMMITTED, REPEATABLE READ
+note: 없는 행을 FOR UPDATE로 찾아도, 없는 것은 잠글 수 있을까요
+setup: schema.sql
+A: BEGIN
+B: BEGIN
+A: SELECT approval_id FROM approval WHERE tenant_id='A' AND rider_id='U1' AND operation_name='APPROVE' AND idem_key='k1' FOR UPDATE
+[mysql] A: SELECT index_name, lock_mode, lock_data FROM performance_schema.data_locks WHERE thread_id=PS_CURRENT_THREAD_ID() AND lock_type='RECORD'
+B: SELECT approval_id FROM approval WHERE tenant_id='A' AND rider_id='U1' AND operation_name='APPROVE' AND idem_key='k1' FOR UPDATE
+A: INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B17',8)
+B: INSERT INTO approval VALUES ('A','R2','U1','APPROVE','k1','B18',8)
+A: COMMIT
+B: COMMIT
+end: SELECT approval_id, bike_id FROM approval

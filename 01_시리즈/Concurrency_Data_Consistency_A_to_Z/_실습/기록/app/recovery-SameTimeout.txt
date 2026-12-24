@@ -1,0 +1,4 @@
+답만 사라짐: 부른 쪽이 본 것 HttpTimeoutException, 실제로 열린 횟수 1, 물어보면 DONE
+답만 사라짐: 부른 쪽이 본 것 HttpTimeoutException, 실제로 열린 횟수 1, 물어보면 CANNOT_TELL
+명령이 안 닿음: 부른 쪽이 본 것 HttpTimeoutException, 실제로 열린 횟수 0, 물어보면 NOT_SEEN
+명령이 안 닿음: 부른 쪽이 본 것 HttpTimeoutException, 실제로 열린 횟수 0, 물어보면 CANNOT_TELL

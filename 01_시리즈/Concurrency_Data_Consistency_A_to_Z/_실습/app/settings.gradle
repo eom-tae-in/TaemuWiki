@@ -1,0 +1,13 @@
+rootProject.name = 'concurrency-lab'
+
+include 'jcstress'   // 2부: 메모리 모델의 결과를 직접 관측해요
+include 'kotlin'     // 11장: 코루틴, Mutex, 구조화된 취소
+include 'sessions'   // 4부: 두 DB에서 두 세션을 순서대로 실행해요
+include 'core'       // 5부부터: 자전거 대여 승인 앱. 세 가지 구현이 같은 계약(T1~T12)을 지켜요
+include 'spring'     // 5부: @Transactional의 경계, 락과 커밋의 순서, 버전 검사, 재시도
+include 'request'    // 6부: 멱등 키, 커밋 확인을 잃은 요청, 예약, 재시도 예산
+include 'cluster'    // 7부: 서버 두 대, 복제본, Redis 락, 펜싱 토큰, 예약 작업
+include 'events'     // 8부: Outbox, 수신 이력, 순서, 캐시
+include 'recovery'   // 9부: 응답 없는 장치, Saga, 대사, 재현하는 시험, 부하
+include 'design'     // 36장: 설계 여섯을 같은 시험에, 서버 한 대와 두 대에서, 지킴이를 하나씩 빼면서
+include 'capstone'   // 37~39장: 어디서 꺼져도 맞는 요금과 보상, 겹친 장애, 다른 서비스로 옮기기

@@ -1,0 +1,46 @@
+[MySQL 8.4 · READ COMMITTED]
+  A  BEGIN
+  B  BEGIN
+  A  SELECT approval_id FROM approval WHERE tenant_id='A' AND rider_id='U1' AND operation_name='APPROVE' AND idem_key='k1' FOR UPDATE  →  없음
+  A  SELECT index_name, lock_mode, lock_data FROM performance_schema.data_locks WHERE thread_id=PS_CURRENT_THREAD_ID() AND lock_type='RECORD'  →  없음
+  B  SELECT approval_id FROM approval WHERE tenant_id='A' AND rider_id='U1' AND operation_name='APPROVE' AND idem_key='k1' FOR UPDATE  →  없음
+  A  INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B17',8)  →  1행
+  B  INSERT INTO approval VALUES ('A','R2','U1','APPROVE','k1','B18',8)  →  기다림: A의 잠금
+  A  COMMIT
+  B  (기다림이 끝남)  →  오류 23000 (1062): Duplicate entry 'A-U1-APPROVE-k1' for key 'approval.uk_approval_command'
+  B  COMMIT
+  끝 SELECT approval_id, bike_id FROM approval  →  R1 B17
+[MySQL 8.4 · REPEATABLE READ]
+  A  BEGIN
+  B  BEGIN
+  A  SELECT approval_id FROM approval WHERE tenant_id='A' AND rider_id='U1' AND operation_name='APPROVE' AND idem_key='k1' FOR UPDATE  →  없음
+  A  SELECT index_name, lock_mode, lock_data FROM performance_schema.data_locks WHERE thread_id=PS_CURRENT_THREAD_ID() AND lock_type='RECORD'  →  uk_approval_command X supremum pseudo-record
+  B  SELECT approval_id FROM approval WHERE tenant_id='A' AND rider_id='U1' AND operation_name='APPROVE' AND idem_key='k1' FOR UPDATE  →  없음
+  A  INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B17',8)  →  기다림: B의 잠금
+  B  INSERT INTO approval VALUES ('A','R2','U1','APPROVE','k1','B18',8)  →  오류 40001 (1213): Deadlock found when trying to get lock; try restarting transaction
+  A  (기다림이 끝남)  →  1행
+  A  COMMIT
+  B  COMMIT
+  끝 SELECT approval_id, bike_id FROM approval  →  R1 B17
+[PostgreSQL 17 · READ COMMITTED]
+  A  BEGIN ISOLATION LEVEL READ COMMITTED
+  B  BEGIN ISOLATION LEVEL READ COMMITTED
+  A  SELECT approval_id FROM approval WHERE tenant_id='A' AND rider_id='U1' AND operation_name='APPROVE' AND idem_key='k1' FOR UPDATE  →  없음
+  B  SELECT approval_id FROM approval WHERE tenant_id='A' AND rider_id='U1' AND operation_name='APPROVE' AND idem_key='k1' FOR UPDATE  →  없음
+  A  INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B17',8)  →  1행
+  B  INSERT INTO approval VALUES ('A','R2','U1','APPROVE','k1','B18',8)  →  기다림: A의 잠금
+  A  COMMIT
+  B  (기다림이 끝남)  →  오류 23505: duplicate key value violates unique constraint "uk_approval_command"
+  B  COMMIT
+  끝 SELECT approval_id, bike_id FROM approval  →  R1 B17
+[PostgreSQL 17 · REPEATABLE READ]
+  A  BEGIN ISOLATION LEVEL REPEATABLE READ
+  B  BEGIN ISOLATION LEVEL REPEATABLE READ
+  A  SELECT approval_id FROM approval WHERE tenant_id='A' AND rider_id='U1' AND operation_name='APPROVE' AND idem_key='k1' FOR UPDATE  →  없음
+  B  SELECT approval_id FROM approval WHERE tenant_id='A' AND rider_id='U1' AND operation_name='APPROVE' AND idem_key='k1' FOR UPDATE  →  없음
+  A  INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B17',8)  →  1행
+  B  INSERT INTO approval VALUES ('A','R2','U1','APPROVE','k1','B18',8)  →  기다림: A의 잠금
+  A  COMMIT
+  B  (기다림이 끝남)  →  오류 23505: duplicate key value violates unique constraint "uk_approval_command"
+  B  COMMIT
+  끝 SELECT approval_id, bike_id FROM approval  →  R1 B17

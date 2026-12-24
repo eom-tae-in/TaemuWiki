@@ -1,0 +1,16 @@
+[MySQL 8.4]
+  A  INSERT INTO bike VALUES ('A','B17','AVAILABLE',0)  →  오류 23000 (1062): Duplicate entry 'A-B17' for key 'bike.PRIMARY'
+  A  UPDATE bike SET bike_state='BROKEN' WHERE tenant_id='A' AND bike_id='B17'  →  오류 HY000 (3819): Check constraint 'bike_chk_1' is violated.
+  A  INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B99',1)  →  오류 23000 (1452): Cannot add or update a child row: a foreign key constraint fails (`moduta`.`approval`, CONSTRAINT `fk_approval_bike` FOREIGN KEY (`tenant_id`, `bike_id`) REFERENCES `bike` (`tenant_id`, `bike_id`))
+  A  INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B17',8)  →  1행
+  A  INSERT INTO approval VALUES ('A','R2','U1','APPROVE','k1','B18',8)  →  오류 23000 (1062): Duplicate entry 'A-U1-APPROVE-k1' for key 'approval.uk_approval_command'
+  끝 SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  AVAILABLE 7
+  끝 SELECT approval_id, bike_id, held_version FROM approval  →  R1 B17 8
+[PostgreSQL 17]
+  A  INSERT INTO bike VALUES ('A','B17','AVAILABLE',0)  →  오류 23505: duplicate key value violates unique constraint "bike_pkey"
+  A  UPDATE bike SET bike_state='BROKEN' WHERE tenant_id='A' AND bike_id='B17'  →  오류 23514: new row for relation "bike" violates check constraint "bike_bike_state_check"
+  A  INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B99',1)  →  오류 23503: insert or update on table "approval" violates foreign key constraint "fk_approval_bike"
+  A  INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B17',8)  →  1행
+  A  INSERT INTO approval VALUES ('A','R2','U1','APPROVE','k1','B18',8)  →  오류 23505: duplicate key value violates unique constraint "uk_approval_command"
+  끝 SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  AVAILABLE 7
+  끝 SELECT approval_id, bike_id, held_version FROM approval  →  R1 B17 8
