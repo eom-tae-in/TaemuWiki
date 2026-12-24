@@ -1,0 +1,11 @@
+자바 파일 199개 가운데 3.8.1로 컴파일되지 않는 것 14개
+  CloseOptions              ch37/AfterRestart, ch46/CutOff, ch47/Failover, lab/Crew
+  nextOffsets()             ch19/OutOfOrder, ch22/LagOne, ch23/DbInside, ch23/Transform
+  ByteBufferAccessor        ch03/AskMetadata, lab/Proxy
+  ConfigResource.Type.GROUP ch15/Share, ch38/NewProtocol
+  groupState()              ch14/AssignAlone, lab/Crew
+  AcknowledgeType           ch15/Share
+  KafkaShareConsumer        ch15/Share
+  deliveryCount()           ch15/Share
+  listGroups()              ch38/NewProtocol
+  memberEpoch()             ch14/WhoDecides

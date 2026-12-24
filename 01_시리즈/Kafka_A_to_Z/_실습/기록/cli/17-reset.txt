@@ -1,0 +1,22 @@
+# 보상 그룹의 지금 위치
+$ kafka-consumer-groups.sh --bootstrap-server $BS --group reward --describe --offsets \
+    2> /dev/null | awk 'NF {print $2, $3, $4, $5, $6}'
+TOPIC PARTITION CURRENT-OFFSET LOG-END-OFFSET LAG
+lab06-reset 0 6 6 0
+# 먼저 --dry-run으로 어떻게 될지만 봐요
+$ kafka-consumer-groups.sh --bootstrap-server $BS --group reward \
+    --topic lab06-reset --reset-offsets --to-offset 2 --dry-run |
+    awk 'NF {print $2, $3, $4}'
+TOPIC PARTITION NEW-OFFSET
+lab06-reset 0 2
+# 마음에 들면 --execute
+$ kafka-consumer-groups.sh --bootstrap-server $BS --group reward \
+    --topic lab06-reset --reset-offsets --to-offset 2 --execute |
+    awk 'NF {print $2, $3, $4}'
+TOPIC PARTITION NEW-OFFSET
+lab06-reset 0 2
+# 소비자가 켜져 있으면 거절해요
+$ kafka-consumer-groups.sh --bootstrap-server $BS --group reward \
+    --topic lab06-reset --reset-offsets --to-offset 0 --execute 2>&1 | grep -v '^$' | cut -c1-84 | head -3
+Error: Assignments can only be reset if the group 'reward' is inactive, but the curr
+GROUP           TOPIC           PARTITION  NEW-OFFSET

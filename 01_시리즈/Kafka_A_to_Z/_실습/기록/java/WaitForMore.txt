@@ -1,0 +1,3 @@
+fetch.min.bytes       1, fetch.max.wait.ms 500 → 60건에 다녀온 횟수 60, 도착까지 가운뎃값 4ms, 가장 늦은 것 9ms
+fetch.min.bytes 100,000, fetch.max.wait.ms 500 → 60건에 다녀온 횟수  7, 도착까지 가운뎃값 300ms, 가장 늦은 것 505ms
+fetch.min.bytes 100,000, fetch.max.wait.ms 100 → 60건에 다녀온 횟수 30, 도착까지 가운뎃값 54ms, 가장 늦은 것 104ms

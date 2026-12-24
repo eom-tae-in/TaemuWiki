@@ -1,0 +1,8 @@
+RideReturned(eventId=E1, rideId=R1, seconds=2400, station=모름)
+RideReturned(eventId=E2, rideId=R2, seconds=1800, station=광화문)
+RideReturned(eventId=E1, rideId=R1, seconds=2400, station=시청역)
+4판이 오면  4판은 몰라요. 받는 쪽을 먼저 배포해요
+
+E1을 배포 뒤에 다시 보냄. 같은 사건인가요?
+  받은 글자를 견줌      다름 → 가짜 충돌
+  올린 뒤 업무 값을 견줌  같음 → REPLAY

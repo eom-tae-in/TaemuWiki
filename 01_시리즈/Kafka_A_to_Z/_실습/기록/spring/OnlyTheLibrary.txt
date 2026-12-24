@@ -1,0 +1,3 @@
+앱은 켜졌어요. 오류도 경고도 없어요.
+KafkaTemplate 빈 0개, ConsumerFactory 빈 0개
+리스너 등록소 0개

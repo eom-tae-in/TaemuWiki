@@ -1,0 +1,11 @@
+값      {"eventId":"E1","tenantId":"A","rideId":"R1","bikeId":"B17"}
+헤더  __TypeId__ = com.moduta.rental.ReturnMessage
+
+아무 설정도 없음
+    못 읽음: The class 'com.moduta.rental.ReturnMessage' is not in the trus...
+모든 패키지를 믿음
+    못 읽음: com.moduta.rental.ReturnMessage
+내 타입을 기본으로 적음
+    못 읽음: The class 'com.moduta.rental.ReturnMessage' is not in the trus...
+헤더를 안 보고 내 타입으로
+    못 읽음: Cannot map `null` into type `int` (set `DeserializationFeature...

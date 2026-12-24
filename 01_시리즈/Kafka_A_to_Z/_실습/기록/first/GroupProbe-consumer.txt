@@ -1,0 +1,1 @@
+consumer four=[0, 1, 1, 1] three=[1, 1, 1]

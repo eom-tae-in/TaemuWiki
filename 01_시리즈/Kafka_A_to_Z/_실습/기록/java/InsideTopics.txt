@@ -1,0 +1,14 @@
+커넥터 / 일감  RUNNING / [RUNNING]
+옮겨진 것      [ST-101, ST-207, ST-352]
+[connect-configs]
+  session-key
+  connector-stations
+  task-stations-0
+  commit-stations
+[connect-status]
+  status-topic-lab06-stations-999a:connector-stations
+  status-task-stations-0
+  status-connector-stations
+[connect-offsets] 옮긴 직후 0줄
+  ["stations",{"filename":"…/stations.txt"}]
+  → {"position":21}

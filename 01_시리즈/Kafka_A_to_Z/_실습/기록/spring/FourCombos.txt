@@ -1,0 +1,15 @@
+쓴 쪽 → 읽는 쪽   JSON                  Avro                  Protobuf
+1판 → 1판         memo=바퀴 소리        memo=바퀴 소리        memo=바퀴 소리
+1판 → 2판         station=모름          station=모름          station=""(빈 글자)
+2판 → 1판         memo=null             memo=null             memo=""(빈 글자)
+2판 → 2판         station=시청역        station=시청역        station=시청역
+
+한 건의 크기      65바이트              17바이트              21바이트
+1판을 거친 뒤     station=모름          station=모름          station=시청역
+
+2판을 Jackson으로 읽는 1판 (모르는 칸 station이 있음)
+  Jackson 3 기본값   읽힘, rideId=R1
+  Jackson 2 기본값   UnrecognizedPropertyException
+
+Avro 2판의 바이트를 1판이 썼다고 믿고 읽으면
+  AvroTypeException

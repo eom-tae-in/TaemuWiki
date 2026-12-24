@@ -1,0 +1,6 @@
+yml의 group-id=moduta
+리스너의 id             그룹
+(자동 이름)#0           moduta
+mail                    moduta
+push                    push
+stat                    stats

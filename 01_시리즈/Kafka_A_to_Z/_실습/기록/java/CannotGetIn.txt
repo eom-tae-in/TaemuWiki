@@ -1,0 +1,11 @@
+모두 맞음                         0.1초  들어감
+암호화 없이(PLAINTEXT)            6.0초  TimeoutException
+    Timed out waiting for a node assignment. Call: listNodes
+암호화만 하고 로그인 안 함(SSL)   6.0초  TimeoutException
+    Timed out waiting for a node assignment. Call: listNodes
+다른 인증 기관을 믿음             0.0초  SslAuthenticationException
+    unable to find valid certification path to requested target
+증명서에 없는 이름으로 접속       0.0초  SslAuthenticationException
+    No name matching localhost found
+틀린 비밀번호                     0.3초  SaslAuthenticationException
+    Authentication failed during authentication due to invalid credentials with SASL mechanism SCRAM-SHA-512

@@ -1,0 +1,10 @@
+반납 10건, E4는 세 번 해도 안 돼서 격리
+
+지표                                        값      누가 세나
+spring.kafka.listener{result=success}       9       리스너 컨테이너
+spring.kafka.listener{result=failure}       3       리스너 컨테이너
+kafka.consumer…records.lag.max              0       Kafka 클라이언트
+rewards.quarantined                         1       우리가 더한 것
+격리 토픽에 실제로 있는 것                  1       브로커에 물음
+
+이름에 dlt나 recover가 든, 저절로 생긴 지표 → 0개

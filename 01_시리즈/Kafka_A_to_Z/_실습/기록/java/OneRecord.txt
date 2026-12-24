@@ -1,0 +1,9 @@
+보낸 쪽이 받은 답: 파티션 1, 오프셋 0
+받은 쪽이 본 레코드
+  topic      lab06-record
+  partition  1
+  offset     0
+  timestamp  방금 (CreateTime)
+  key        A:R1 (4바이트)
+  value      E1,200 (6바이트)
+  header     correlation-id = demo-return-1

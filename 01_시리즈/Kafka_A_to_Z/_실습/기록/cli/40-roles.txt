@@ -1,0 +1,27 @@
+# 컨트롤러만 하는 101번
+$ grep -E '^(process|node|contr|listeners|adv)' node101/node.properties \
+    | short
+process.roles=controller
+node.id=101
+controller.quorum.bootstrap.servers=(주소),(주소),(주소)
+listeners=CONTROLLER://(주소)
+controller.listener.names=CONTROLLER
+# 브로커만 하는 1번
+$ grep -E '^(process|node|contr|listeners|adv)' node1/node.properties \
+    | short
+process.roles=broker
+node.id=1
+controller.quorum.bootstrap.servers=(주소),(주소),(주소)
+listeners=PLAINTEXT://(주소)
+advertised.listeners=PLAINTEXT://(주소)
+controller.listener.names=CONTROLLER
+# 컨트롤러에게 물으면
+$ kafka-metadata-quorum.sh --bootstrap-server $BS describe --replication \
+    | awk '{ printf "%-8s %s\n", $1, $NF }'
+NodeId   Status
+102      Leader
+101      Follower
+103      Follower
+3        Observer
+2        Observer
+1        Observer

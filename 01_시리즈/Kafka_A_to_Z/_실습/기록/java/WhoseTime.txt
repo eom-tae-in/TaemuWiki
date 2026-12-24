@@ -1,0 +1,2 @@
+CreateTime     레코드의 시각: 3시간 전 (보낸 쪽이 적은 때)
+LogAppendTime  레코드의 시각: 방금 (브로커가 받은 때)

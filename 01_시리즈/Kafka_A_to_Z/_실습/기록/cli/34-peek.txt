@@ -1,0 +1,18 @@
+# 어디서 멈췄나: 현재 위치가 1에 붙어 있어요
+$ kafka-consumer-groups.sh --bootstrap-server $BS \
+    --group reward-peek --describe \
+    2> /dev/null | awk 'NF {print $2, $3, $4, $5, $6}'
+TOPIC PARTITION CURRENT-OFFSET LOG-END-OFFSET LAG
+lab06-peek 0 1 3 2
+# 그 자리 한 건만, 바이트 그대로 봐요
+$ kafka-console-consumer.sh --bootstrap-server $BS --topic lab06-peek \
+    --partition 0 --offset 1 --max-messages 1 2> /dev/null | od -c
+0000000   {   "   e   v   e   n   t   I   d   "   :   "   E   2   "   ,
+0000020   "   r   i  \n
+0000024
+# 고칠 수 없다면 그 한 건만 건너뛰어요. 먼저 --dry-run
+$ kafka-consumer-groups.sh --bootstrap-server $BS --group reward-peek \
+    --topic lab06-peek --reset-offsets --shift-by 1 --dry-run |
+    awk 'NF {print $2, $3, $4}'
+TOPIC PARTITION NEW-OFFSET
+lab06-peek 0 2

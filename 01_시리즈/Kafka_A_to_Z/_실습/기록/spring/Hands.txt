@@ -1,0 +1,16 @@
+[토픽 하나, 파티션 6개]
+  hands-0-C-1   [six-0, six-1]
+  hands-1-C-1   [six-2, six-3]
+  hands-2-C-1   [six-4, six-5]
+[토픽 하나, 파티션 2개]
+  hands-0-C-1   [two-0]
+  hands-1-C-1   [two-1]
+  hands-2-C-1   없음(놀고 있음)
+[토픽 셋, 파티션 1개씩]
+  hands-0-C-1   [a-0, b-0, c-0]
+  hands-1-C-1   없음(놀고 있음)
+  hands-2-C-1   없음(놀고 있음)
+[토픽 셋, 파티션 1개씩 + RoundRobinAssignor]
+  hands-0-C-1   [a-0]
+  hands-1-C-1   [b-0]
+  hands-2-C-1   [c-0]

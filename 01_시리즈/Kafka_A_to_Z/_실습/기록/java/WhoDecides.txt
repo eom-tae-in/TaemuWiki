@@ -1,0 +1,14 @@
+classic: 그룹 종류 Classic, 나누는 방법 range, 구성원 세대 [모름, 모름]
+consumer: 그룹 종류 Consumer, 나누는 방법 uniform, 구성원 세대 [2, 2]
+브로커 group.consumer.session.timeout.ms = 45000
+브로커 group.consumer.heartbeat.interval.ms = 5000
+브로커 group.consumer.assignors = uniform,range
+consumer에 session.timeout.ms → 시작 실패
+  session.timeout.ms
+  cannot be set when group.protocol=CONSUMER
+consumer에 heartbeat.interval.ms → 시작 실패
+  heartbeat.interval.ms
+  cannot be set when group.protocol=CONSUMER
+consumer에 partition.assignment.strategy → 시작 실패
+  partition.assignment.strategy
+  cannot be set when group.protocol=CONSUMER

@@ -1,0 +1,7 @@
+반납 3,000건      받는 서비스  반납할 때 DB가 씀  나눠 줄 때 DB가 씀  토픽에 쌓임
+DB 작업 테이블    1개          1.6MB              0.4MB               0MB
+DB 작업 테이블    3개          3.6MB              1.2MB               0MB
+DB 작업 테이블    10개         10.5MB             3.9MB               0MB
+편지함과 Kafka    1개          1.9MB              1.3MB               0.4MB
+편지함과 Kafka    3개          1.9MB              1.3MB               0.4MB
+편지함과 Kafka    10개         1.9MB              1.3MB               0.4MB

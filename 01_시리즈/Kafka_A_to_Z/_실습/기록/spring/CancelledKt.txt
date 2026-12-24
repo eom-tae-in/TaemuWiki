@@ -1,0 +1,5 @@
+기다리기를 포기함: TimeoutCancellationException
+그때 토픽에 있는 것 0건
+1초 뒤 토픽에 있는 것 1건
+runCatching이 삼킴    취소한 뒤 더 돈 횟수 5
+취소는 다시 던짐      취소한 뒤 더 돈 횟수 0

@@ -1,0 +1,16 @@
+[변환 없음] 커넥터 / 일감 RUNNING / [RUNNING]
+  {"before":null,"after":{"rider_id":"U1","name":"민지","phone":"010-1234-5678"}…
+  {"before":null,"after":{"rider_id":"U1","name":"지민","phone":"010-1234-5678"}…
+  {"before":{"rider_id":"U1","name":"","phone":""},"after":null…
+  진짜 빈 값
+[변환 세 개] 커넥터 / 일감 RUNNING / [FAILED]
+  {"rider_id":"U1","name":"민지","phone":"가림"}
+  {"rider_id":"U1","name":"지민","phone":"가림"}
+[빈 값은 가리지 않고 통과] 커넥터 / 일감 RUNNING / [RUNNING]
+  {"rider_id":"U1","name":"민지","phone":"가림"}
+  {"rider_id":"U1","name":"지민","phone":"가림"}
+  글자 null(4바이트)
+[지움을 진짜 빈 값으로] 커넥터 / 일감 RUNNING / [RUNNING]
+  {"rider_id":"U1","name":"민지","phone":"가림"}
+  {"rider_id":"U1","name":"지민","phone":"가림"}
+  진짜 빈 값

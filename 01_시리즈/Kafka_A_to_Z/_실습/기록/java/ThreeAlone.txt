@@ -1,0 +1,12 @@
+1번에 복제본 3개를 부탁하면
+  InvalidReplicationFactorException
+  Unable to replicate the partition 3 time(s):
+    The target replication factor of 3 cannot be reached
+    because only 1 broker(s) are registered.
+
+물은 곳  클러스터 ID              아는 브로커  투표자  lab06-returns
+1번      Urw5ued4SeSko0QRJSOEwQ   [1]          [1]     있음
+2번      Urw5ued4SeSko0QRJSOEwQ   [2]          [2]     없음
+3번      Urw5ued4SeSko0QRJSOEwQ   [3]          [3]     없음
+
+클러스터 ID는 1가지

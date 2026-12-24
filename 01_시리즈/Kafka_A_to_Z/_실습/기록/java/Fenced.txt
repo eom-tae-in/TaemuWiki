@@ -1,0 +1,10 @@
+옛 프로듀서: 트랜잭션을 열고 한 건을 보냄
+새 프로듀서: 같은 트랜잭션 ID로 initTransactions
+  옛 프로듀서의 send → InvalidProducerEpochException
+  옛 프로듀서의 commitTransaction → InvalidProducerEpochException
+  옛 프로듀서의 abortTransaction → ProducerFencedException
+  확정된 것만 읽기 [새것]
+A가 E1을 받고 멈춤, B가 이어받음
+  A의 sendOffsetsToTransaction → CommitFailedException
+  A의 abortTransaction → 됨
+  확정된 결과 []

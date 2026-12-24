@@ -1,0 +1,12 @@
+0번 E1,200 → APPLIED
+  멈춤. 저장한 위치 null
+0번 E1,200 → REPLAY
+1번 E2,200 → SAME_GRANT
+2번 E1,900 → CONFLICT
+  멈춤. 저장한 위치 2
+2번 E1,900 → CONFLICT
+  멈춤. 저장한 위치 3
+수신 기록 [E1 A|R1|RETURN|U1|200, E2 A|R1|RETURN|U1|200]
+지급 원장 [A R1 200 E1]
+충돌 [2번 E1 같은 사건 ID, 다른 내용 OPEN]
+잔액 1,200점

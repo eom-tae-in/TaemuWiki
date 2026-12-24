@@ -1,0 +1,18 @@
+                            BACKWARD   FORWARD    FULL       NONE
+칸 더하기(기본값 있음)      받음       받음       받음       받음
+칸 더하기(기본값 없음)      거절       받음       거절       받음
+칸 빼기(기본값 있던 memo)   받음       받음       받음       받음
+칸 빼기(기본값 없던 ride)   받음       거절       거절       받음
+단위 바꾸기 분 → 초         받음       받음       받음       받음
+
+거절의 답  409
+  READER_FIELD_MISSING_DEFAULT_VALUE (The field 'station')
+
+아무것도 안 정했을 때의 규칙  BACKWARD
+  BACKWARD             3판을 등록하면 받음(2판하고만 견줌)
+  BACKWARD_TRANSITIVE  3판을 등록하면 거절(1판과도 견줌)
+
+값의 앞 5바이트  00 00 00 00 08 (스키마 번호 8)
+1판으로 쓴 것을 2판으로 읽음  station=모름
+브로커가 막나요?  아무 바이트나 보내 봄 → 저장됨, 위치 1
+레지스트리가 쓰는 토픽  [_schemas]

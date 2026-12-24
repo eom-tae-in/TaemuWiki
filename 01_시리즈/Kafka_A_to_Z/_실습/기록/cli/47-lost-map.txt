@@ -1,0 +1,22 @@
+# 세 건을 보낸 토픽이 있어요
+$ kafka-topics.sh --bootstrap-server $AT --list
+lab06-returns
+$ ls data | grep -E 'returns|metadata' | sed -E 's/\.[0-9a-f]{32}/.(번호)/'
+__cluster_metadata-0
+lab06-returns-0
+# 컨트롤러의 기록을 잃었어요. 레코드 폴더는 그대로예요
+$ rm -r data/__cluster_metadata-0 data/meta.properties data/bootstrap.checkpoint
+# 저장소를 새로 준비하고 켜면
+$ kafka-storage.sh format --standalone -t $(kafka-storage.sh random-uuid) \
+    -c node.properties > format.log 2>&1
+$ kafka-topics.sh --bootstrap-server $AT --list | grep -c .    # 토픽의 수
+0
+$ ls data | grep -E 'returns|metadata' | sed -E 's/\.[0-9a-f]{32}/.(번호)/'
+__cluster_metadata-0
+lab06-returns-0.(번호)-stray
+# 파일 안의 레코드는 아직 읽혀요
+$ kafka-dump-log.sh --print-data-log --files data/lab06-returns*/00000000000000000000.log |
+    grep -o 'key: .*'
+key: A:R1 payload: E1,200
+key: A:R1 payload: E2,200
+key: A:R1 payload: E1,900

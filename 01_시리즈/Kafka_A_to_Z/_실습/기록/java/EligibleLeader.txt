@@ -1,0 +1,18 @@
+
+[ELR 켬(4.1부터 새 클러스터의 기본)]
+모두 켜짐                   리더 1번   ISR [1, 2, 3]  ELR []
+3번 꺼짐                    리더 1번   ISR [1, 2]     ELR []
+2번도 꺼짐                  리더 1번   ISR [1]        ELR [2]
+  E3 보내기: NotEnoughReplicasException
+1번도 꺼지고, 2번만 돌아옴  리더 2번   ISR [2]        ELR [1]
+  2번 디스크 [0:E1, 1:E2], E4 보내기: NotEnoughReplicasException
+모두 돌아옴                 리더 2번   ISR [1, 2, 3]  ELR []
+
+[ELR 끔]
+모두 켜짐                   리더 1번   ISR [1, 2, 3]  ELR []
+3번 꺼짐                    리더 1번   ISR [1, 2]     ELR []
+2번도 꺼짐                  리더 1번   ISR [1]        ELR []
+  E3 보내기: NotEnoughReplicasException
+1번도 꺼지고, 2번만 돌아옴  리더 없음  ISR [1]        ELR []
+  2번 디스크 [0:E1, 1:E2], E4 보내기: TimeoutException
+모두 돌아옴                 리더 1번   ISR [1, 2, 3]  ELR []

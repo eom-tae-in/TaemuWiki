@@ -1,0 +1,11 @@
+[1.5MB: 프로듀서가 보내기 전에 거절]
+ERROR LoggingProducerListener - Exception thrown when sending a message with key='A:R1' and payload='xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...' to topic lab06-fail-d471:
+org.apache.kafka.common.errors.RecordTooLargeException: The message is 1500092 bytes when serialized which is larger than 1048576, which is the value of the max.request.size configuration.
+send()가 던짐: KafkaException, 원인 RecordTooLargeException
+
+[2KB: 브로커가 받은 뒤 거절]
+send() 다음 줄로 넘어왔어요
+ERROR LoggingProducerListener - Exception thrown when sending a message with key='A:R1' and payload='xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...' to topic lab06-fail-d471:
+org.apache.kafka.common.errors.RecordTooLargeException: The request included a message larger than the max message size the server will accept.
+결과: 실패=true
+토픽에 있는 것 0건

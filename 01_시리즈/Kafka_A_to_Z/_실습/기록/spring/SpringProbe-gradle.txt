@@ -1,0 +1,3 @@
+org.apache.kafka:kafka-clients:4.2.2 (by constraint)
+org.springframework.kafka:spring-kafka:4.1.3 (by constraint)
+sent=0 received=A:R1|E1,200 committed=1

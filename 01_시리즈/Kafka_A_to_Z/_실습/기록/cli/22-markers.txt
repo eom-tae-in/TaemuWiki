@@ -1,0 +1,11 @@
+# 확정한 트랜잭션, 취소한 트랜잭션, 평범한 레코드가 남긴 것
+$ kafka-dump-log.sh --print-data-log --files \
+    $RUN/data/lab06-marks-0/00000000000000000000.log | python3 cli/short_dump.py
+0번 값 commit           트랜잭션  P1 epoch 0 순번 0
+1번 COMMIT 표시(control) 트랜잭션  P1 epoch 1 순번 -1
+2번 값 abort            트랜잭션  P1 epoch 1 순번 0
+3번 ABORT 표시(control) 트랜잭션  P1 epoch 2 순번 -1
+4번 값 plain            평범  P0 epoch 0 순번 0
+# 이 클러스터가 켠 트랜잭션 버전
+$ kafka-features.sh --bootstrap-server $BS describe | grep -o 'transaction.version.*' | tr '\t' ' '
+transaction.version SupportedMinVersion: 0 SupportedMaxVersion: 2 FinalizedVersionLevel: 2 Epoch: 40

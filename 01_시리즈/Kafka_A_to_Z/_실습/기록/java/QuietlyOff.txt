@@ -1,0 +1,8 @@
+아무것도 안 적음 → 멱등 켜짐
+acks=1 → 멱등 꺼짐
+retries=0 → 멱등 꺼짐
+동시에 6개 → 시작 실패
+  To use the idempotent producer,
+  max.in.flight.requests.per.connection must be set to at most 5
+acks=1, 멱등 직접 켬 → 시작 실패
+  Must set acks to all in order to use the idempotent producer

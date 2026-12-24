@@ -1,0 +1,14 @@
+[기본값]
+  커넥터 / 일감 RUNNING / [FAILED], 표에 있는 것 [], 격리 0건
+  실패한 일감을 다시 켜면 RUNNING / [FAILED], 표에 있는 것 []
+[모두 참기만]
+  커넥터 / 일감 RUNNING / [RUNNING], 표에 있는 것 [E1, E3], 격리 0건
+[참고, 격리하기]
+  커넥터 / 일감 RUNNING / [RUNNING], 표에 있는 것 [E1, E3], 격리 1건
+  격리된 값 {"event_id": "E2", "poi
+    topic                lab06-payout
+    offset               1
+    stage                VALUE_CONVERTER
+    class.name           org.apache.kafka.connect.json.JsonConverter
+    exception.class.name org.apache.kafka.connect.errors.DataException
+    exception.message    Converting byte[] to Kafka Connect data failed due…

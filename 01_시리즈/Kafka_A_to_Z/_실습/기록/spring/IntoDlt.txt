@@ -1,0 +1,15 @@
+리스너가 받은 것   [E1,200, E2,200, E1,900, E4,200]
+지급 원장          [R1 200, R4 200], 저장된 위치 4
+격리 토픽          1건
+
+0번 파티션, 키 A:R1, 값 E1,900
+  kafka_dlt-exception-fqcn               67바이트  org.springframework.kafka....
+  kafka_dlt-exception-cause-fqcn         21바이트  ch33.IntoDlt$Conflict
+  kafka_dlt-exception-message           204바이트  Listener method 'void ch33...
+  kafka_dlt-exception-stacktrace       4069바이트  org.springframework.kafka....
+  kafka_dlt-original-topic               15바이트  lab06-into
+  kafka_dlt-original-partition            4바이트  2
+  kafka_dlt-original-offset               8바이트  2
+  kafka_dlt-original-timestamp            8바이트  (시각)
+  kafka_dlt-original-timestamp-type      10바이트  CreateTime
+  kafka_dlt-original-consumer-group       7바이트  rewards

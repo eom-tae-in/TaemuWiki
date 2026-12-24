@@ -1,0 +1,5 @@
+yml에 적은 값: ack-mode=record, concurrency=3
+
+Wrong    ack-mode=BATCH  concurrency=1
+Right    ack-mode=RECORD concurrency=3
+Simplest ack-mode=RECORD concurrency=3

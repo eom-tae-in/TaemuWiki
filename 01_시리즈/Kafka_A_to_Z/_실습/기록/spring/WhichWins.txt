@@ -1,0 +1,5 @@
+아무 데도 안 적음                      설정 없음(기본값 500)
+spring.kafka.properties 에 100         100
+ + spring.kafka.consumer 에 50         50
+ + @KafkaListener(properties) 에 10    10
+이름을 틀림 (max-pol-records)          설정 없음(기본값 500)

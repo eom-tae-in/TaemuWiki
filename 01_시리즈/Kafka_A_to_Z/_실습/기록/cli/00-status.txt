@@ -1,0 +1,5 @@
+ClusterId:              tdfm-654ROORkhKXAlSi_A
+LeaderId:               1
+LeaderEpoch:            1
+HighWatermark:          19
+클러스터 ID가 준비할 때 뽑은 값과 같음: 예

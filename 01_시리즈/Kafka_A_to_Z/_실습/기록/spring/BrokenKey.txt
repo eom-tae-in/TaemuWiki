@@ -1,0 +1,4 @@
+리스너가 받은 것 [E2], 저장된 위치 2
+격리된 키 A:R1, 값은 원본과 같음
+  kafka_dlt-key-exception-fqcn = org.springframework.kafka.support.serial...
+  kafka_dlt-key-exception-message = failed to deserialize

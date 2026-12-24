@@ -1,0 +1,12 @@
+순수 자바 (코드 18줄)
+  처리 [E1,200, E2,200, E1,900]
+  스레드 my-loop
+  저장한 위치 3
+컨테이너 (코드 14줄)
+  처리 [E1,200, E2,200, E1,900]
+  스레드 noBeanNameSet-C-1
+  저장한 위치 3
+@KafkaListener (코드 12줄)
+  처리 [E1,200, E2,200, E1,900]
+  스레드 org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1
+  저장한 위치 3

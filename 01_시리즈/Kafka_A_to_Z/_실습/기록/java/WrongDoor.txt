@@ -1,0 +1,4 @@
+프로듀서 → 컨트롤러 문: UnsupportedVersionException
+  The node does not support METADATA
+관리 도구 → 컨트롤러 문(bootstrap.controllers): 활성 컨트롤러 1번
+관리 도구 → 브로커 문(bootstrap.servers): 활성 컨트롤러 1번

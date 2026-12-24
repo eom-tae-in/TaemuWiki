@@ -1,0 +1,19 @@
+[자동으로 생긴 빈]
+  kafkaProducerFactory                   DefaultKafkaProducerFactory
+  kafkaTemplate                          KafkaTemplate
+  kafkaConsumerFactory                   DefaultKafkaConsumerFactory
+  kafkaListenerContainerFactory          ConcurrentKafkaListenerContainerFactory
+  kafkaAdmin                             KafkaAdmin
+  internalKafkaListenerEndpointRegistry  KafkaListenerEndpointRegistry
+
+[실제로 쓰이는 값]        안 정함     yml에 정함
+  그룹                    rewards     
+  ack-mode                BATCH       RECORD
+  concurrency             1           3
+  poll 한 번의 최대 대기  5000ms      
+  토픽이 없으면 멈춤      false       
+  max.poll.records        500         100
+  max.poll.interval.ms    300000      
+  acks                    -1          1
+  enable.idempotence      true        false
+  linger.ms               5           20
