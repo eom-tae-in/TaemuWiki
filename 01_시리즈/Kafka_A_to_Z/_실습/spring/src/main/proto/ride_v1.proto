@@ -1,0 +1,12 @@
+// 반납 사건 1판. 글자 이름이 아니라 번호(= 1, = 2)로 칸을 알아봐요.
+syntax = "proto3";
+package v1;
+option java_package = "ch35.v1";
+option java_multiple_files = true;
+
+message RideReturned {
+  string event_id = 1;
+  string ride_id = 2;
+  int32 minutes = 3;
+  string memo = 4;
+}

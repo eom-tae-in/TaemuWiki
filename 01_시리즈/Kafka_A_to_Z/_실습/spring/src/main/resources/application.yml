@@ -1,0 +1,11 @@
+# 모든 스프링 실습의 공통 설정. 실험에서 바꾸는 값은 그 실험의 코드에 적어요.
+spring:
+  main:
+    banner-mode: "off"
+    web-application-type: none
+  kafka:
+    bootstrap-servers: ${BS}                 # 켜 둔 실습 브로커의 주소. single/env.sh가 넣어 줘요
+    consumer:
+      auto-offset-reset: earliest            # 저장한 위치가 없으면 처음부터 읽어요
+  datasource:
+    url: ${PG:jdbc:postgresql://127.0.0.1:1/none}    # DB를 안 쓰는 실험은 여기에 붙지 않아요

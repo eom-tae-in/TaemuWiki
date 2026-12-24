@@ -1,0 +1,18 @@
+{
+  "connector.class": "io.debezium.connector.jdbc.JdbcSinkConnector",
+  "tasks.max": "1",
+  "topics": "TOPIC",
+  "connection.url": "jdbc:postgresql://127.0.0.1:PORT/lab?currentSchema=SCHEMA",
+  "connection.username": "postgres",
+  "connection.password": "lab",
+  "collection.name.format": "SCHEMA.payout_view",
+  "insert.mode": "MODE",
+  "primary.key.mode": "PKMODE",
+  "primary.key.fields": "event_id",
+  "schema.evolution": "none",
+  "batch.size": "1",
+  "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+  "value.converter.schemas.enable": "true",
+  "consumer.override.auto.offset.reset": "earliest",
+  "consumer.override.session.timeout.ms": "6000"
+}

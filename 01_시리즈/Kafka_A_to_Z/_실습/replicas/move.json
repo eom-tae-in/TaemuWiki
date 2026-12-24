@@ -1,0 +1,2 @@
+{"version": 1, "partitions": [
+  {"topic": "lab06-move", "partition": 0, "replicas": [1, 3]}]}

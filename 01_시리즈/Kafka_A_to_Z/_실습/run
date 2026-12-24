@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# 자바 실험 하나를 켜진 실습 브로커에 대고 돌려요.   ./run ch04.TwoGroups
+#   RUN_BUILT=1 을 앞에 붙이면 다시 빌드하지 않아요.
+cd "$(dirname "$0")" || exit 2
+export LC_ALL="${LC_ALL:-C.UTF-8}"
+[ -n "${BS:-}" ] || . single/env.sh > /dev/null
+[ -n "${RUN_BUILT:-}" ] || (cd java && ./gradlew -q classpath) || exit 2
+props=(); rest=(); for a in "$@"; do case "$a" in -D*|-X*) props+=("$a");; *) rest+=("$a");; esac; done
+[ -z "${RUN:-}" ] || { mkdir -p "$RUN/tmp"; props+=("-Djava.io.tmpdir=$RUN/tmp"); }      # 임시 파일도 브로커의 폴더에 두고, 끌 때 함께 지워요
+fast="-XX:+UseSerialGC -XX:TieredStopAtLevel=1"; [ -z "${FULL_JIT:-}" ] || fast=-XX:+UseG1GC      # 처리량을 재는 실험은 FULL_JIT=1로 돌려요
+exec java "${props[@]}" $fast -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 \
+  -cp "$(cat java/build/run.path)" "${rest[@]}"
