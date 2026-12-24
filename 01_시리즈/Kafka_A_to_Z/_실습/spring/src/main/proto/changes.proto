@@ -1,0 +1,13 @@
+// 1판(Base)을 한 가지씩 바꾼 것들. 바이트에는 메시지 이름이 없어서 서로 바꿔 읽어 볼 수 있어요.
+syntax = "proto3";
+package changes;
+option java_package = "ch35.proto";
+option java_multiple_files = true;
+
+message Base    { string ride = 1; int32 minutes = 2; string memo = 3; }
+message Added   { string ride = 1; int32 minutes = 2; string memo = 3; string station = 4; }
+message Removed { string ride = 1; int32 minutes = 2; reserved 3; }
+message Renamed { string rental = 1; int32 minutes = 2; string memo = 3; }
+message Widened { string ride = 1; int64 minutes = 2; string memo = 3; }
+message Retyped { string ride = 1; string minutes = 2; string memo = 3; }
+message Reused  { string ride = 1; int32 minutes = 2; string station = 3; }   // 없앤 번호를 다시 썼어요

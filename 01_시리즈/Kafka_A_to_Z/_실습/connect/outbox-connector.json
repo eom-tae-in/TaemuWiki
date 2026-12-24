@@ -1,0 +1,23 @@
+{
+  "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+  "plugin.name": "pgoutput",
+  "database.hostname": "127.0.0.1",
+  "database.port": "PG_PORT",
+  "database.dbname": "lab",
+  "database.user": "postgres",
+  "database.password": "lab",
+  "topic.prefix": "SCHEMA",
+  "slot.name": "SCHEMA",
+  "publication.name": "SCHEMA",
+  "publication.autocreate.mode": "filtered",
+  "table.include.list": "SCHEMA.outbox",
+  "snapshot.mode": "initial",
+  "tombstones.on.delete": "false",
+  "transforms": "outbox",
+  "transforms.outbox.type": "io.debezium.transforms.outbox.EventRouter",
+  "transforms.outbox.table.field.event.id": "event_id",
+  "transforms.outbox.table.field.event.key": "record_key",
+  "transforms.outbox.table.field.event.payload": "body",
+  "transforms.outbox.route.by.field": "topic",
+  "transforms.outbox.route.topic.replacement": "${routedByValue}"
+}

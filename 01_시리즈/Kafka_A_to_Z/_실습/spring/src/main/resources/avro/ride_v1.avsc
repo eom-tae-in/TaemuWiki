@@ -1,0 +1,9 @@
+{
+  "type": "record", "name": "RideReturned", "namespace": "moduta",
+  "fields": [
+    {"name": "eventId", "type": "string"},
+    {"name": "rideId",  "type": "string"},
+    {"name": "minutes", "type": "int"},
+    {"name": "memo",    "type": ["null", "string"], "default": null}
+  ]
+}

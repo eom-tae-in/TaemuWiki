@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# 버그 다섯 개를 하나씩 켜고, 여섯 가지 시험이 무엇을 잡는지 표로 만들어요. 도커가 필요해요.
+#   ./spring/test-matrix          표 전체        ./spring/test-matrix strict   내장 브로커의 설정을 운영과 맞춘 뒤
+cd "$(dirname "$0")/.." || exit 2
+export LC_ALL="${LC_ALL:-C.UTF-8}" QUIET="${QUIET:-off}" TESTCONTAINERS_RYUK_DISABLED="${TESTCONTAINERS_RYUK_DISABLED:-true}"
+[ -n "${BS:-}" ] || . single/env.sh > /dev/null
+[ -n "${RUN_BUILT:-}" ] || (cd spring && ./gradlew -q testClasspath) || exit 2
+[ -z "${RUN:-}" ] || { mkdir -p "$RUN/tmp"; tmp="-Djava.io.tmpdir=$RUN/tmp"; }      # 임시 파일도 브로커의 폴더에 두고, 끌 때 함께 지워요
+java ${tmp:+"$tmp"} -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "$(cat spring/build/test.path)" ch31.WhoCatches "$@" 2> /dev/null | grep -v -E "^(Bootstrap metadata|Formatting metadata)"

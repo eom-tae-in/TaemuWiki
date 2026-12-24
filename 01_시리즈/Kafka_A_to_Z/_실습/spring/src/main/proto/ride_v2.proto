@@ -1,0 +1,14 @@
+// 반납 사건 2판: memo를 없애고 station을 더했어요
+syntax = "proto3";
+package v2;
+option java_package = "ch35.v2";
+option java_multiple_files = true;
+
+message RideReturned {
+  reserved 4;                  // 없앤 칸의 번호와 이름은 다시 쓰지 않아요
+  reserved "memo";
+  string event_id = 1;
+  string ride_id = 2;
+  int32 minutes = 3;
+  string station = 5;
+}

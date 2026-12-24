@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# 스프링 실험 하나를 켜진 실습 브로커에 대고 돌려요.   ./spring/run ch28.FirstApp
+#   RUN_BUILT=1 을 앞에 붙이면 다시 빌드하지 않아요.   WITHOUT=이름 을 붙이면 그 이름이 든 JAR를 빼고 돌려요.
+cd "$(dirname "$0")/.." || exit 2
+export LC_ALL="${LC_ALL:-C.UTF-8}"
+[ -n "${BS:-}" ] || . single/env.sh > /dev/null
+[ -n "${RUN_BUILT:-}" ] || (cd spring && ./gradlew -q classpath) || exit 2
+path=$(cat spring/build/run.path); [ -z "${WITHOUT:-}" ] || path=$(tr ':' '\n' <<< "$path" | grep -v "/$WITHOUT" | paste -sd:)
+props=(); rest=(); for a in "$@"; do case "$a" in -D*|-X*) props+=("$a");; *) rest+=("$a");; esac; done
+[ -z "${RUN:-}" ] || { mkdir -p "$RUN/tmp"; props+=("-Djava.io.tmpdir=$RUN/tmp"); }      # 임시 파일도 브로커의 폴더에 두고, 끌 때 함께 지워요
+exec java "${props[@]}" -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -cp "$path" "${rest[@]}"

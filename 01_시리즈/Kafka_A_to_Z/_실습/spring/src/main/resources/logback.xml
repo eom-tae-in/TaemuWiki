@@ -1,0 +1,7 @@
+<!-- 경고부터만 찍어요. 한 줄로, 클래스의 짧은 이름만. 조용히 돌릴 때는 QUIET=off -->
+<configuration>
+  <appender name="out" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder><pattern>%-5level %logger{0} - %msg%n%ex{0}</pattern></encoder>
+  </appender>
+  <root level="${QUIET:-warn}"><appender-ref ref="out"/></root>
+</configuration>
