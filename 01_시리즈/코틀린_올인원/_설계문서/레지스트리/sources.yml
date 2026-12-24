@@ -30,7 +30,7 @@ sources:
   kotlin-docs:object-declarations: { url: "https://kotlinlang.org/docs/object-declarations.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:nested-classes: { url: "https://kotlinlang.org/docs/nested-classes.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:operator-overloading: { url: "https://kotlinlang.org/docs/operator-overloading.html", kind: docs, checked: 2026-12-23 }
-  kotlin-docs:destructuring-declarations: { url: "https://kotlinlang.org/docs/destructuring-declarations.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:destructuring-declarations: { url: "https://kotlinlang.org/docs/destructuring-declarations.html", kind: docs, checked: 2026-12-24 }
   kotlin-docs:delegation: { url: "https://kotlinlang.org/docs/delegation.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:returns: { url: "https://kotlinlang.org/docs/returns.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:ranges: { url: "https://kotlinlang.org/docs/ranges.html", kind: docs, checked: 2026-12-23 }
@@ -78,24 +78,24 @@ sources:
   kotlin-docs:k2-migration:         { url: "https://kotlinlang.org/docs/k2-compiler-migration-guide.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:components-stability: { url: "https://kotlinlang.org/docs/components-stability.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:releases:             { url: "https://kotlinlang.org/docs/releases.html", kind: docs, checked: 2026-10-22 }
-  kotlin-docs:unused-return-value-checker: { url: "https://kotlinlang.org/docs/unused-return-value-checker.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:unused-return-value-checker: { url: "https://kotlinlang.org/docs/unused-return-value-checker.html", kind: docs, checked: 2026-12-24 }
   kotlin-docs:native-swift-export:  { url: "https://kotlinlang.org/docs/native-swift-export.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:kotlin-lsp:           { url: "https://kotlinlang.org/docs/kotlin-lsp.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:whatsnew20:           { url: "https://kotlinlang.org/docs/whatsnew20.html", kind: docs, checked: 2026-10-23 }
   kotlin-docs:whatsnew1620:         { url: "https://kotlinlang.org/docs/whatsnew1620.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:whatsnew2020:         { url: "https://kotlinlang.org/docs/whatsnew2020.html", kind: docs, checked: 2026-12-23 }
-  kotlin-docs:whatsnew22:           { url: "https://kotlinlang.org/docs/whatsnew22.html", kind: docs, checked: 2026-10-22 }
+  kotlin-docs:whatsnew22:           { url: "https://kotlinlang.org/docs/whatsnew22.html", kind: docs, checked: 2026-12-24 }
   kotlin-docs:whatsnew2220:         { url: "https://kotlinlang.org/docs/whatsnew2220.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:whatsnew23:           { url: "https://kotlinlang.org/docs/whatsnew23.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:whatsnew2320:         { url: "https://kotlinlang.org/docs/whatsnew2320.html", kind: docs, checked: 2026-10-22 }
-  kotlin-docs:whatsnew24:           { url: "https://kotlinlang.org/docs/whatsnew24.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:whatsnew24:           { url: "https://kotlinlang.org/docs/whatsnew24.html", kind: docs, checked: 2026-12-24 }
   kotlin-docs:whatsnew2420:         { url: "https://kotlinlang.org/docs/whatsnew2420.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:whatsnew-eap:         { url: "https://kotlinlang.org/docs/whatsnew-eap.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:faq:                  { url: "https://kotlinlang.org/docs/faq.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:evolution-principles:  { url: "https://kotlinlang.org/docs/kotlin-evolution-principles.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:language-features-and-proposals: { url: "https://kotlinlang.org/docs/kotlin-language-features-and-proposals.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:compatibility-guide-24: { url: "https://kotlinlang.org/docs/compatibility-guide-24.html", kind: docs, checked: 2026-12-23 }
-  kotlin-docs:whatsnew25:            { url: "https://kotlinlang.org/docs/whatsnew25.html", kind: docs, checked: 2026-12-23, note: "2.5.0은 2026-12-02 출시. 지금 기준선" }
+  kotlin-docs:whatsnew25:            { url: "https://kotlinlang.org/docs/whatsnew25.html", kind: docs, checked: 2026-12-24, note: "2.5.0은 2026-12-02 출시. 지금 기준선" }
   kotlin-docs:compatibility-guide-25: { url: "https://kotlinlang.org/docs/compatibility-guide-25.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:annotations:           { url: "https://kotlinlang.org/docs/annotations.html", kind: docs, checked: 2026-12-24 }
   kotlin-docs:metadata-jvm:          { url: "https://kotlinlang.org/docs/metadata-jvm.html", kind: docs, checked: 2026-12-24 }
@@ -148,8 +148,19 @@ sources:
   kotlin-spec:declarations:         { url: "https://kotlinlang.org/spec/declarations.html", kind: spec, checked: 2026-10-22 }
   keep:annotation-targets:          { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0402-annotation-target-in-properties.md", kind: keep, checked: 2026-12-24 }
   keep:contracts:                   { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0139-kotlin-contracts.md", kind: keep, checked: 2026-12-24 }
+  keep:collection-literals: { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0416-collection-literals.md", kind: keep, checked: 2026-12-24 }
+  keep:companion-blocks: { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0449-companions-block-extension.md", kind: keep, checked: 2026-12-24 }
+  keep:full-value-classes: { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0454-better-immutability-value-classes-MFVC.md", kind: keep, checked: 2026-12-24 }
+  keep:inline-value-classes: { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0468-inline-value-classes.md", kind: keep, checked: 2026-12-24 }
+  keep:valhalla-value-classes: { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0471-valhalla-value-classes.md", kind: keep, checked: 2026-12-24 }
+  keep:name-based-destructuring: { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0438-name-based-destructuring.md", kind: keep, checked: 2026-12-24 }
+  keep:unused-return-value-checker: { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0412-unused-return-value-checker.md", kind: keep, checked: 2026-12-24 }
+  keep:context-sensitive-resolution: { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0379-context-sensitive-resolution.md", kind: keep, checked: 2026-12-24 }
+  keep:explicit-context-arguments: { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0448-explicit-context-arguments.md", kind: keep, checked: 2026-12-24 }
+  keep:rich-errors-design: { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0462-rich-errors.md", kind: keep, checked: 2026-12-24 }
+  keep:compile-time-constants: { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0444-improve-compile-time-constants.md", kind: keep, checked: 2026-12-24 }
   keep:coroutines:                  { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0164-coroutines.md", kind: keep, checked: 2026-10-23 }
-  keep:rich-errors:                 { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0441-rich-errors-motivation.md", kind: keep, checked: 2026-12-23 }
+  keep:rich-errors:                 { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0441-rich-errors-motivation.md", kind: keep, checked: 2026-12-24 }
   keep:scripting-support:           { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0075-scripting-support.md", kind: keep, checked: 2026-12-23 }
   keep:result: { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/stdlib/KEEP-0127-result.md", kind: keep, checked: 2026-12-23 }
   keep:guards:                      { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0371-guards.md", kind: keep, checked: 2026-12-23 }

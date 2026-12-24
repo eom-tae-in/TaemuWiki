@@ -1,10 +1,10 @@
 # 자동 생성 — npm run plan:report. 손으로 고치지 마세요.
-generated_on: '2026-12-23'
+generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 210
+  planned: 201
   draft: 1
-  review: 265
+  review: 274
   verified: 0
   outdated: 0
 byPhase:
@@ -38,9 +38,9 @@ byPhase:
     outdated: 0
   '4':
     total: 47
-    planned: 25
+    planned: 16
     draft: 0
-    review: 22
+    review: 31
     verified: 0
     outdated: 0
   '5':
@@ -951,6 +951,51 @@ written:
     checked_on: '2026-12-24'
   - id: 22-99
     file: 22-99_어노테이션·리플렉션·메타프로그래밍_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 23-01
+    file: 23-01_컬렉션_리터럴
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 23-02
+    file: 23-02_companion_블록과_확장
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 23-03
+    file: 23-03_다중_필드_value_class
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 23-04
+    file: 23-04_이름_기반_구조_분해
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 23-05
+    file: 23-05_미사용_반환값_검사기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 23-06
+    file: 23-06_문맥_기반_이름_해석
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 23-07
+    file: 23-07_명시적_컨텍스트_인자
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 23-08
+    file: 23-08_오류_합집합_타입_제안(Rich_Errors)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 23-09
+    file: 23-09_그_밖의_실험_기능
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'

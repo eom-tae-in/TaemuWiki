@@ -7,6 +7,7 @@ tasks.register("verifyAll") {
         ":concurrency:allTests",
         ":java-interop:test",
         ":metaprogramming:test",
+        ":previews:test",
         ":verifier:verifyCompileErrors",
         ":verifier:verifyBytecodeSnapshots",
         ":concurrency:verifyTraces",
