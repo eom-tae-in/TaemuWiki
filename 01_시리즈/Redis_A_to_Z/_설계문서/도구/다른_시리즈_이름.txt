@@ -1,0 +1,69 @@
+CC-10부_하나의_서비스를_끝까지_검증하기	cc-36 cc-37 cc-38 cc-39 part-10
+CC-1부_눈으로_이해하는_경쟁과_정합성	cc-00 cc-01 cc-02 cc-03 part-1
+CC-2부_Java_메모리_모델과_동기화	cc-04 cc-05 cc-06 cc-07 part-2
+CC-3부_스레드가_늘어날_때_생기는_실제_문제	cc-08 cc-09 cc-10 cc-11 part-3
+CC-4부_데이터베이스가_보장하는_범위	cc-12 cc-13 cc-14 cc-15 part-4
+CC-5부_Spring과_JPA의_실제_트랜잭션_경계	cc-16 cc-17 cc-18 cc-19 part-5
+CC-6부_API와_한_번의_업무_효과	cc-20 cc-21 cc-22 cc-23 part-6
+CC-7부_여러_인스턴스와_분산_환경	cc-24 cc-25 cc-26 cc-27 part-7
+CC-8부_메시지와_캐시에서_정합성_지키기	cc-28 cc-29 cc-30 cc-31 part-8
+CC-9부_서비스_간_복구와_검증_방법	cc-32 cc-33 cc-34 cc-35 part-9
+CC_검증_기록과_참고자료	t1 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t2 t20 t3 t4 t5 t6 t7 t8 t9 vr-top
+CC_면접_질문	iv-00 iv-01 iv-02 iv-03 iv-04 iv-05 iv-06 iv-07 iv-08 iv-09 iv-10 iv-11 iv-12 iv-13 iv-14 iv-15 iv-16 iv-17 iv-18 iv-19 iv-20 iv-21 iv-22 iv-23 iv-24 iv-25 iv-26 iv-27 iv-28 iv-29 iv-30 iv-31 iv-32 iv-33 iv-34 iv-35 iv-36 iv-37 iv-38 iv-39 iv-40 iv-41 iv-42 iv-top
+CC_설계_결정_기록	adr-1 adr-2 adr-3 adr-4 adr-5 adr-6 adr-top
+CC_연습문제	ex-00 ex-01 ex-02 ex-03 ex-04 ex-05 ex-06 ex-07 ex-08 ex-09 ex-10 ex-11 ex-12 ex-13 ex-14 ex-15 ex-16 ex-17 ex-18 ex-19 ex-20 ex-21 ex-22 ex-23 ex-24 ex-25 ex-26 ex-27 ex-28 ex-29 ex-30 ex-31 ex-32 ex-33 ex-34 ex-35 ex-36 ex-37 ex-38 ex-39 ex-40 ex-41 ex-42 ex-top
+CC_연습문제_해설	sol-00 sol-01 sol-02 sol-03 sol-04 sol-05 sol-06 sol-07 sol-08 sol-09 sol-10 sol-11 sol-12 sol-13 sol-14 sol-15 sol-16 sol-17 sol-18 sol-19 sol-20 sol-21 sol-22 sol-23 sol-24 sol-25 sol-26 sol-27 sol-28 sol-29 sol-30 sol-31 sol-32 sol-33 sol-34 sol-35 sol-36 sol-37 sol-38 sol-39 sol-40 sol-41 sol-42 sol-top
+CC_용어_사전	gl-top
+CC_학습_로드맵	rm-top
+CC_한눈_비교표	cmp-1 cmp-2 cmp-3 cmp-4 cmp-5 cmp-6 cmp-7 cmp-top
+TE-10부_성능과_지속적_통합	part-10 te-36 te-37 te-38 te-39
+TE-11부_통합_프로젝트와_설계_면접	part-11 te-40 te-41 te-42 te-43
+TE-1부_테스트가_알려_주는_것	part-1 te-00 te-01 te-02 te-03
+TE-2부_입력과_정답을_설계하는_방법	part-2 te-04 te-05 te-06 te-07
+TE-3부_JUnit으로_읽기_쉽고_믿을_만한_테스트_쓰기	part-3 te-08 te-09 te-10 te-11
+TE-4부_테스트_대역과_변경하기_쉬운_설계	part-4 te-12 te-13 te-14 te-15
+TE-5부_Spring에서_HTTP_요청을_검증하는_법	part-5 te-16 te-17 te-18 te-19
+TE-6부_저장소와_트랜잭션_테스트	part-6 te-20 te-21 te-22 te-23
+TE-7부_외부_API와_메시지_계약	part-7 te-24 te-25 te-26 te-27
+TE-8부_동시_실행과_메시지와_캐시의_재현성	part-8 te-28 te-29 te-30 te-31
+TE-9부_테스트가_결함을_찾아내는_능력	part-9 te-32 te-33 te-34 te-35
+TE_검증_기록과_참고자료	a01 a02 a03 a04 a05 a06 b01 b02 b03 b04 c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 d01 d02 d03 d04 d05 e01 e02 e03 e04 e05 vf-again vf-refs vf-top
+TE_면접_질문	iv-00 iv-01 iv-02 iv-03 iv-04 iv-05 iv-06 iv-07 iv-08 iv-09 iv-10 iv-11 iv-12 iv-13 iv-14 iv-15 iv-16 iv-17 iv-18 iv-19 iv-20 iv-21 iv-22 iv-23 iv-24 iv-25 iv-26 iv-27 iv-28 iv-29 iv-30 iv-31 iv-32 iv-33 iv-34 iv-35 iv-36 iv-37 iv-38 iv-39 iv-40 iv-41 iv-42 iv-43 iv-top
+TE_비교표와_설계_결정	cmp-1 cmp-2 cmp-3 cmp-4 cmp-5 cmp-6 cmp-7 cmp-8 cmp-decisions cmp-depth cmp-risk cmp-top
+TE_실습_안내	lab-clean lab-docker lab-map lab-record lab-show lab-top lab-trouble lab-versions
+TE_연습문제	ex-00 ex-01 ex-02 ex-03 ex-04 ex-05 ex-06 ex-07 ex-08 ex-09 ex-10 ex-11 ex-12 ex-13 ex-14 ex-15 ex-16 ex-17 ex-18 ex-19 ex-20 ex-21 ex-22 ex-23 ex-24 ex-25 ex-26 ex-27 ex-28 ex-29 ex-30 ex-31 ex-32 ex-33 ex-34 ex-35 ex-36 ex-37 ex-38 ex-39 ex-40 ex-41 ex-42 ex-43 ex-top
+TE_연습문제_해설	sol-00 sol-01 sol-02 sol-03 sol-04 sol-05 sol-06 sol-07 sol-08 sol-09 sol-10 sol-11 sol-12 sol-13 sol-14 sol-15 sol-16 sol-17 sol-18 sol-19 sol-20 sol-21 sol-22 sol-23 sol-24 sol-25 sol-26 sol-27 sol-28 sol-29 sol-30 sol-31 sol-32 sol-33 sol-34 sol-35 sol-36 sol-37 sol-38 sol-39 sol-40 sol-41 sol-42 sol-43 sol-top
+TE_용어_사전	gl-top
+TE_학습_로드맵	rm-top
+DB-00_로드맵과_시작하기	
+DB-1부_한_행의_의미와_데이터_모델링	
+DB-2부_읽고_쓰는_SQL의_기본기	
+DB-3부_여러_테이블에서_정확한_답_구하기	
+DB-4부_SQL_아래에서_일어나는_일	
+DB-5부_계획을_읽고_느린_쿼리_고치기	
+DB-6부_트랜잭션과_동시성	
+DB-7부_운영_중인_데이터베이스_다루기	
+DB-8부_나_혼자_재현하고_설명하기	
+DB_연습문제	
+DB_연습문제_해설	
+DB_검증_기록	
+DB_면접_문제집	
+DB_빠른_참고	
+DB_용어_사전	
+JPA-1부_코드_두_줄에서_시작하기	jpa-00 jpa-01 jpa-02 jpa-03 part-1
+JPA-2부_객체의_생명주기와_트랜잭션_안의_상태	jpa-04 jpa-05 jpa-06 jpa-07 part-2
+JPA-3부_정확한_엔티티와_키_설계	jpa-08 jpa-09 jpa-10 jpa-11 part-3
+JPA-4부_관계의_주인과_변경_전파	jpa-12 jpa-13 jpa-14 jpa-15 part-4
+JPA-5부_조회를_설계하는_도구	jpa-16 jpa-17 jpa-18 jpa-19 part-5
+JPA-6부_로딩과_N+1과_페이지네이션	jpa-20 jpa-21 jpa-22 jpa-23 part-6
+JPA-7부_쓰기_경계와_동시성	jpa-24 jpa-25 jpa-26 jpa-27 part-7
+JPA-8부_운영_가능한_코드로_다듬기	jpa-28 jpa-29 jpa-30 jpa-31 part-8
+JPA-9부_모두타_통합_실전	jpa-32 jpa-33 jpa-34 jpa-35 part-9
+JPA_ORM_A_to_Z_통합본	cmp-concurrency cmp-loading cmp-ops cmp-propagation cmp-roles cmp-tools ex-00 ex-01 ex-02 ex-03 ex-04 ex-05 ex-06 ex-07 ex-08 ex-09 ex-10 ex-11 ex-12 ex-13 ex-14 ex-15 ex-16 ex-17 ex-18 ex-19 ex-20 ex-21 ex-22 ex-23 ex-24 ex-25 ex-26 ex-27 ex-28 ex-29 ex-30 ex-31 ex-32 ex-33 ex-34 ex-35 iv-00 iv-01 iv-02 iv-03 iv-04 iv-05 iv-06 iv-07 iv-08 iv-09 iv-10 iv-11 iv-12 iv-13 iv-14 iv-15 iv-16 iv-17 iv-18 iv-19 iv-20 iv-21 iv-22 iv-23 iv-24 iv-25 iv-26 iv-27 iv-28 iv-29 iv-30 iv-31 iv-32 iv-33 iv-34 iv-35 jpa-00 jpa-01 jpa-02 jpa-03 jpa-04 jpa-05 jpa-06 jpa-07 jpa-08 jpa-09 jpa-10 jpa-11 jpa-12 jpa-13 jpa-14 jpa-15 jpa-16 jpa-17 jpa-18 jpa-19 jpa-20 jpa-21 jpa-22 jpa-23 jpa-24 jpa-25 jpa-26 jpa-27 jpa-28 jpa-29 jpa-30 jpa-31 jpa-32 jpa-33 jpa-34 jpa-35 lab-app lab-commands lab-first lab-map lab-modules lab-need lab-trouble road-first road-order road-paths road-status road-toc road-versions sol-00 sol-01 sol-02 sol-03 sol-04 sol-05 sol-06 sol-07 sol-08 sol-09 sol-10 sol-11 sol-12 sol-13 sol-14 sol-15 sol-16 sol-17 sol-18 sol-19 sol-20 sol-21 sol-22 sol-23 sol-24 sol-25 sol-26 sol-27 sol-28 sol-29 sol-30 sol-31 sol-32 sol-33 sol-34 sol-35 terms-loading terms-mapping terms-ops terms-pairs terms-principles terms-query terms-relation terms-state terms-tx top-0 top-1 top-10 top-11 top-12 top-13 top-14 top-15 top-16 top-2 top-3 top-4 top-5 top-6 top-7 top-8 top-9 ver-env ver-limits ver-marks ver-runs ver-sources ver-surprises ver-tools
+JPA_면접_질문	iv-00 iv-01 iv-02 iv-03 iv-04 iv-05 iv-06 iv-07 iv-08 iv-09 iv-10 iv-11 iv-12 iv-13 iv-14 iv-15 iv-16 iv-17 iv-18 iv-19 iv-20 iv-21 iv-22 iv-23 iv-24 iv-25 iv-26 iv-27 iv-28 iv-29 iv-30 iv-31 iv-32 iv-33 iv-34 iv-35
+JPA_연습문제	ex-00 ex-01 ex-02 ex-03 ex-04 ex-05 ex-06 ex-07 ex-08 ex-09 ex-10 ex-11 ex-12 ex-13 ex-14 ex-15 ex-16 ex-17 ex-18 ex-19 ex-20 ex-21 ex-22 ex-23 ex-24 ex-25 ex-26 ex-27 ex-28 ex-29 ex-30 ex-31 ex-32 ex-33 ex-34 ex-35
+JPA_연습문제_해설	sol-00 sol-01 sol-02 sol-03 sol-04 sol-05 sol-06 sol-07 sol-08 sol-09 sol-10 sol-11 sol-12 sol-13 sol-14 sol-15 sol-16 sol-17 sol-18 sol-19 sol-20 sol-21 sol-22 sol-23 sol-24 sol-25 sol-26 sol-27 sol-28 sol-29 sol-30 sol-31 sol-32 sol-33 sol-34 sol-35
+JPA_용어_사전	terms-loading terms-mapping terms-ops terms-pairs terms-principles terms-query terms-relation terms-state terms-tx
+JPA_참고자료와_검증_기록	ver-env ver-limits ver-marks ver-runs ver-sources ver-surprises ver-tools
+JPA_학습_로드맵	road-first road-order road-paths road-status road-toc road-versions
+JPA_한눈_비교표	cmp-concurrency cmp-loading cmp-ops cmp-propagation cmp-roles cmp-tools
