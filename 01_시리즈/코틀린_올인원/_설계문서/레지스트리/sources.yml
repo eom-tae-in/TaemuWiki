@@ -97,6 +97,7 @@ sources:
   kotlin-docs:compatibility-guide-24: { url: "https://kotlinlang.org/docs/compatibility-guide-24.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:whatsnew25:            { url: "https://kotlinlang.org/docs/whatsnew25.html", kind: docs, checked: 2026-12-24, note: "2.5.0은 2026-12-02 출시. 지금 기준선" }
   kotlin-docs:compatibility-guide-25: { url: "https://kotlinlang.org/docs/compatibility-guide-25.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:grammar: { url: "https://kotlinlang.org/grammar/", kind: docs, checked: 2026-12-24, note: "언어 명세와 달리 최신 버전의 문법" }
   kotlin-docs:annotations:           { url: "https://kotlinlang.org/docs/annotations.html", kind: docs, checked: 2026-12-24 }
   kotlin-docs:metadata-jvm:          { url: "https://kotlinlang.org/docs/metadata-jvm.html", kind: docs, checked: 2026-12-24 }
   kotlin-docs:ksp-overview:          { url: "https://kotlinlang.org/docs/ksp-overview.html", kind: docs, checked: 2026-12-24 }
@@ -146,6 +147,8 @@ sources:
   kotlin-spec:statements:           { url: "https://kotlinlang.org/spec/statements.html", kind: spec, checked: 2026-11-05, note: "명세는 언어 버전 1.9 기준" }
   kotlin-spec:built-in-types:       { url: "https://kotlinlang.org/spec/built-in-types-and-their-semantics.html", kind: spec, checked: 2026-12-23, note: "명세는 언어 버전 1.9 기준" }
   kotlin-spec:declarations:         { url: "https://kotlinlang.org/spec/declarations.html", kind: spec, checked: 2026-10-22 }
+  kotlin-spec:introduction:         { url: "https://kotlinlang.org/spec/introduction.html", kind: spec, checked: 2026-12-24, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:syntax-and-grammar:   { url: "https://kotlinlang.org/spec/syntax-and-grammar.html", kind: spec, checked: 2026-12-24, note: "명세는 언어 버전 1.9 기준" }
   keep:annotation-targets:          { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0402-annotation-target-in-properties.md", kind: keep, checked: 2026-12-24 }
   keep:contracts:                   { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0139-kotlin-contracts.md", kind: keep, checked: 2026-12-24 }
   keep:collection-literals: { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0416-collection-literals.md", kind: keep, checked: 2026-12-24 }
@@ -303,6 +306,7 @@ sources:
   coroutines-api:onTimeout: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.selects/on-timeout.html", kind: api, checked: 2026-12-23 }
   coroutines-api:consumeAsFlow: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/consume-as-flow.html", kind: api, checked: 2026-12-23 }
   repo:kotlin-contract-builder: { url: "https://github.com/JetBrains/kotlin/blob/v2.5.0/libraries/stdlib/src/kotlin/contracts/ContractBuilder.kt", kind: repo, checked: 2026-12-24 }
+  kotlin-repo:fir-basics: { url: "https://github.com/JetBrains/kotlin/blob/master/docs/fir/fir-basics.md", kind: repo, checked: 2026-12-24 }
   repo:kotlinx.coroutines: { url: "https://github.com/Kotlin/kotlinx.coroutines", kind: repo, checked: 2026-12-23 }
   kotlinx-coroutines:annotations:   { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/master/kotlinx-coroutines-core/common/src/Annotations.kt", kind: repo, checked: 2026-10-22 }
   kotlinx-coroutines:changes:       { url: "https://github.com/Kotlin/kotlinx.coroutines/blob/master/CHANGES.md", kind: repo, checked: 2026-12-23 }
@@ -329,6 +333,7 @@ sources:
   # 코틀린의 역사와 운영
   jetbrains-blog:idea-2025-1:       { url: "https://blog.jetbrains.com/idea/2025/04/intellij-idea-2025-1/", kind: blog, checked: 2026-12-23 }
   jetbrains-blog:k1-mode-deprecation: { url: "https://blog.jetbrains.com/idea/2025/12/the-deprecation-of-k1-mode/", kind: blog, checked: 2026-12-23 }
+  jetbrains-blog:incremental-compilation-2022: { url: "https://blog.jetbrains.com/kotlin/2022/07/a-new-approach-to-incremental-compilation-in-kotlin/", kind: blog, checked: 2026-12-24 }
   jetbrains-marketplace:kotlin-notebook: { url: "https://plugins.jetbrains.com/plugin/16340-kotlin-notebook", kind: docs, checked: 2026-12-23, note: "플러그인 설명에 종료 공지" }
   repo:kotlinx-collections-immutable: { url: "https://github.com/Kotlin/kotlinx.collections.immutable", kind: repo, checked: 2026-12-23 }
   kotlin-api:kotlin-test: { url: "https://kotlinlang.org/api/core/kotlin-test/", kind: api, checked: 2026-12-23 }

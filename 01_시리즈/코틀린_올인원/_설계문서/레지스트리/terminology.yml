@@ -74,5 +74,9 @@ terms:
   - { term: 경쟁 조건, en: race condition, avoid: [레이스 컨디션] }
   # 도구
   - { term: 컴파일러 플러그인, en: compiler plugin }
+  - { term: 중간 표현, en: intermediate representation (IR) }
+  - { term: 로어링, en: lowering }
+  - { term: 진단, en: diagnostic }
+  - { term: 증분 컴파일, en: incremental compilation, avoid: [점진적 컴파일] }
   - { term: 소스셋, en: source set, avoid: [소스 세트] }
   - { term: 타깃, en: target, avoid: [타겟] }

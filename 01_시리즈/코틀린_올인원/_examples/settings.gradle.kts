@@ -28,6 +28,7 @@ include(
     "platform-jvm",  // JVM 전용 비교 컴파일(예: -Xlambdas=class)과 바이트코드 스냅숏
     "java-interop",  // 자바와 코틀린을 한 모듈에 섞은 예제 (40 파트)
     "metaprogramming",  // kotlin-reflect와 메타데이터 예제 (22 파트)
+    "compiler-lab",  // 컴파일러를 불러 단계별 결과와 옵션을 확인하는 예제 (47 파트)
     "previews",      // 실험 기능을 켜고 컴파일하는 예제 (23 파트)
     "benchmarks",    // 벤치마크 예제 (40-08). 검사에서는 컴파일만 한다
     "verifier",      // 컴파일 실패 기대·바이트코드 스냅숏 검사 도구
@@ -38,3 +39,5 @@ include(
 includeBuild("first-project")
 // 모듈 셋으로 된 빌드 연습용 독립 프로젝트 (46-02~46-04)
 includeBuild("gradle-lab")
+// 고친 뒤 어떤 파일이 다시 컴파일되는지 보는 독립 프로젝트 (47-04)
+includeBuild("recompile-lab")
