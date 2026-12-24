@@ -1,0 +1,14 @@
+> SET lab05:{A:S1}:notice ""
+OK
+> GET lab05:{A:S1}:notice
+""
+> STRLEN lab05:{A:S1}:notice
+(integer) 0
+> EXISTS lab05:{A:S1}:notice
+(integer) 1
+> GET lab05:{A:S2}:notice
+(nil)
+> STRLEN lab05:{A:S2}:notice
+(integer) 0
+> EXISTS lab05:{A:S2}:notice
+(integer) 0

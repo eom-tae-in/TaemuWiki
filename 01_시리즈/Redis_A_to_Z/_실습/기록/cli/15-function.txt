@@ -1,0 +1,18 @@
+$ docker exec -i $LAB redis-cli -x FUNCTION LOAD < standalone/scripts/bike.lua
+bike
+> FCALL rent_one 1 lab05:{A:S1}:left
+(integer) 0
+> FCALL rent_one 1 lab05:{A:S1}:left
+"EMPTY"
+
+# 같은 이름을 다시 넣으려면 REPLACE가 필요해요
+$ docker exec -i $LAB redis-cli -x FUNCTION LOAD < standalone/scripts/bike.lua
+ERR Library 'bike' already exists
+$ docker exec -i $LAB redis-cli -x FUNCTION LOAD REPLACE < standalone/scripts/bike.lua
+bike
+
+# SCRIPT FLUSH로는 함수가 지워지지 않아요
+> SCRIPT FLUSH
+OK
+> FCALL rent_one 1 lab05:{A:S1}:left
+"EMPTY"

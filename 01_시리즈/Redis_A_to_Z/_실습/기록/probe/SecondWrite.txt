@@ -1,0 +1,12 @@
+캐시 어사이드: DB 저장, 캐시 지우기
+   사용자에게: 오류 RedisException
+   원본 8:HELD, 캐시 7:AVAILABLE (남은 시간 60초)
+라이트 스루: DB 저장, 캐시 저장
+   사용자에게: 오류 RedisException
+   원본 8:HELD, 캐시 7:AVAILABLE (남은 시간 60초)
+캐시부터 저장, DB 저장 실패
+   사용자에게: 오류 SQLException
+   원본 7:AVAILABLE, 캐시 8:HELD (남은 시간 60초)
+라이트 비하인드: 캐시 저장, 나중에 DB 저장
+   사용자에게: 성공
+   원본 7:AVAILABLE, 캐시 사라짐, 옮길 줄 사라짐

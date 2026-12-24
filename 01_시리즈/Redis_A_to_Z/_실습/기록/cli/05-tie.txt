@@ -1,0 +1,23 @@
+# 글자로 견주니 U10이 U9보다 앞이에요
+> ZADD lab05:{A}:tie 90 U9 90 U10 90 U2
+(integer) 3
+> ZRANGE lab05:{A}:tie 0 -1
+1) "U10"
+2) "U2"
+3) "U9"
+# 점수에 먼저 도달한 시각을 섞어요. 점수×100억 + (9999999999 - 도달한 초)
+> ZADD lab05:{A}:first 908233429599 U9
+(integer) 1
+> ZADD lab05:{A}:first 908233429499 U10
+(integer) 1
+> ZADD lab05:{A}:first 908233429199 U2
+(integer) 1
+> ZRANGE lab05:{A}:first 0 -1 REV
+1) "U9"
+2) "U10"
+3) "U2"
+# 정수는 2의 53제곱까지만 정확해요
+> ZADD lab05:{A}:big 9007199254740993 U1
+(integer) 1
+> ZSCORE lab05:{A}:big U1
+"9007199254740992"

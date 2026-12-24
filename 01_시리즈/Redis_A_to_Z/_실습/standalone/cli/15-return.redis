@@ -1,0 +1,5 @@
+# 돌려주는 값은 조용히 바뀌어요
+EVAL "return 3.99" 0
+EVAL "return {1, 2, nil, 4}" 0
+EVAL "return false" 0
+EVAL "return tostring(3.99)" 0

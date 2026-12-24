@@ -1,0 +1,16 @@
+> SET lab05:{movie}:seat:H7 FREE
+OK
+A> WATCH lab05:{movie}:seat:H7
+OK
+A> GET lab05:{movie}:seat:H7
+"FREE"
+B> SET lab05:{movie}:seat:H7 kim XX GET
+"FREE"
+A> MULTI
+OK
+A(TX)> SET lab05:{movie}:seat:H7 lee
+QUEUED
+A(TX)> EXEC
+(nil)
+A> GET lab05:{movie}:seat:H7
+"kim"

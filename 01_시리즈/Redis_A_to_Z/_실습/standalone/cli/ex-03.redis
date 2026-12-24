@@ -1,0 +1,16 @@
+@quiet EVAL "for i=1,300000 do redis.call('RPUSH',KEYS[1],'m'..i) end return 1" 1 lab05:{shop}:log
+@quiet EVAL "for i=1,300000 do redis.call('ZADD',KEYS[1],i,'m'..i) end return 1" 1 lab05:{shop}:rank
+@quiet EVAL "for i=1,300000 do redis.call('SADD',KEYS[1],'m'..i) end return 1" 1 lab05:{shop}:all
+@quiet SADD lab05:{shop}:few m1 m2 m3 none
+@quiet EVAL "for i=1,30 do redis.call('HSET',KEYS[1],'f'..i,i) end return 1" 1 lab05:{shop}:item
+@quiet CONFIG SET slowlog-log-slower-than 0
+@quiet SLOWLOG RESET
+@quiet ZRANGE lab05:{shop}:rank 0 99
+@quiet HGETALL lab05:{shop}:item
+@quiet SINTER lab05:{shop}:all lab05:{shop}:few
+@quiet DEL lab05:{shop}:all
+@quiet LLEN lab05:{shop}:log
+@quiet CONFIG SET slowlog-log-slower-than 10000
+// SLOWLOG GET은 가장 최근 것부터 보여 줘요. 셋째 칸이 실행 시간(마이크로초)이에요
+@quiet EVAL "return redis.call('SLOWLOG','GET',10)" 0
+SLOWLOG GET 6

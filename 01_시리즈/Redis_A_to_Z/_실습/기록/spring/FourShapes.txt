@@ -1,0 +1,16 @@
+StringRedisTemplate
+   키 "bike:B17"
+   값 6바이트 "8:HELD"
+RedisTemplate 그대로
+   키 "\xac\xed\x00\x05t\x00\bbike:B17"
+   값 84바이트 "\xac\xed\x00\x05sr\x00\rch28.BikeView\x00\x00\x00\x00\x00\x00\x00\x00…
+JSON, 종류를 정해 둠
+   키 "bike:B17"
+   값 28바이트 "{\"version\":8,\"state\":\"HELD\"}"
+JSON, 클래스 이름 포함
+   키 "bike:B17"
+   값 53바이트 "{\"@class\":\"ch28.BikeView\",\"version\":8,\"state\":\"HELD\"}"
+RedisTemplate 그대로 넣은 것을 StringRedisTemplate으로 읽기: null
+그대로 넣은 Hash의 칸 이름: 1) "\xac\xed\x00\x05t\x00\x05count"
+그 칸에 1 더하기: 오류 RedisCommandExecutionException
+글자로 넣은 칸에 1 더하기: 8

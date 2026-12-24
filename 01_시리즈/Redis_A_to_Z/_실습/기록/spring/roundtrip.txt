@@ -1,0 +1,12 @@
+# 실제로 고른 버전
+lettuce-core:7.5.2.RELEASE
+netty-transport:4.2.13.Final -> 4.2.20.Final
+netty-transport:4.2.20.Final
+spring-core:7.0.11
+spring-data-redis:4.1.3
+# 자바로 넣고 읽기
+read=[8:HELD, 7:AVAILABLE] ttl=positive delete=0,1
+# CLI로 확인. B 지역의 값만 남아 있어요
+7:AVAILABLE
+
+남은 시간은 0보다 크고 30,000 이하

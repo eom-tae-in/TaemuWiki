@@ -1,0 +1,15 @@
+아무 설정 없이
+   읽기:   오류 RedisCommandTimeoutException, 원본 0번
+   지우기: 오류 없이 끝남
+   Redis가 돌아온 뒤 남은 값: 없음
+아무 설정 없이, 그사이 앱이 재시작
+   지우기: 오류 없이 끝남
+   Redis가 돌아온 뒤 남은 값: 그대로 있음
+쓰기를 기다리게 (immediateWrites)
+   읽기:   오류 RedisCommandTimeoutException, 원본 0번
+   지우기: 오류 RedisCommandTimeoutException
+   Redis가 돌아온 뒤 남은 값: 그대로 있음
+읽기 오류는 넘기기
+   읽기:   BikeView[version=8, state=HELD], 원본 1번
+   지우기: 오류 RedisCommandTimeoutException
+   Redis가 돌아온 뒤 남은 값: 그대로 있음

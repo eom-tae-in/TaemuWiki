@@ -1,0 +1,30 @@
+PING
+@only  3)| 4)| 5)| 6) :: HELLO 2 SETNAME map-app
+CLIENT GETNAME
+CLIENT SETNAME map-app-2
+CLIENT ID
+$ docker exec $C redis-cli CLIENT LIST | cut -d' ' -f1,5-8,29
+CLIENT NO-EVICT on
+CLIENT PAUSE 50 WRITE
+CLIENT UNPAUSE
+CLIENT KILL ID 999
+CLIENT TRACKING on
+SELECT 1
+SELECT 0
+# 상태와 설정
+SET lab05:{A:B17}:rev 7 EX 60
+@only db0 :: INFO keyspace
+CONFIG GET maxmemory-policy
+CONFIG SET maxmemory 64mb
+CONFIG SET maxmemory lots
+CONFIG RESETSTAT
+CONFIG REWRITE
+CONFIG SET slowlog-log-slower-than 0
+GET lab05:{A:B17}:rev
+CONFIG SET slowlog-log-slower-than 10000
+SLOWLOG GET 2
+SLOWLOG RESET
+LATENCY LATEST
+LATENCY RESET
+TIME
+FLUSHDB

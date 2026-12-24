@@ -1,0 +1,17 @@
+# 다시 본 것은 앞으로 옮기고, 세 개만 남겨요
+> RPUSH lab05:{A:U1}:recent S1 S2 S3
+(integer) 3
+> LREM lab05:{A:U1}:recent 0 S2
+(integer) 1
+> LPUSH lab05:{A:U1}:recent S2
+(integer) 3
+> LTRIM lab05:{A:U1}:recent 0 2
+OK
+> LPUSH lab05:{A:U1}:recent S4
+(integer) 4
+> LTRIM lab05:{A:U1}:recent 0 2
+OK
+> LRANGE lab05:{A:U1}:recent 0 -1
+1) "S4"
+2) "S2"
+3) "S1"

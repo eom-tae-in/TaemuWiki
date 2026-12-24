@@ -1,0 +1,12 @@
+복제본 없음, 기본 설정
+   죽은 N3의 키: CLUSTERDOWN The cluster is down
+   산 N1의 키: CLUSTERDOWN The cluster is down
+   산 N2의 키: CLUSTERDOWN The cluster is down
+복제본 없음, cluster-require-full-coverage no
+   죽은 N3의 키: Could not connect to Redis at 127.0.0.1:7003: Connection refused
+   산 N1의 키: ok
+   산 N2의 키: ok
+복제본 하나씩, 다시 되기까지 2.7초
+   죽은 N3의 키: ok
+   산 N1의 키: ok
+   산 N2의 키: ok

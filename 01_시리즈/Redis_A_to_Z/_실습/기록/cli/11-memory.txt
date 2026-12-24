@@ -1,0 +1,16 @@
+> INFO memory
+used_memory:3362168
+used_memory_rss:23949312
+used_memory_overhead:1232336
+used_memory_dataset:2129832
+maxmemory:0
+maxmemory_policy:noeviction
+mem_fragmentation_ratio:7.12
+mem_clients_normal:17280
+> INFO memory
+used_memory:3347576
+> MEMORY USAGE lab05:{x1}:v
+(integer) 1056
+> CONFIG GET maxmemory-samples
+1) "maxmemory-samples"
+2) "5"

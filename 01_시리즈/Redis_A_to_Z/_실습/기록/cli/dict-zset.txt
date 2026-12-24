@@ -1,0 +1,41 @@
+> ZADD lab05:{A}:rank 30 S1 12 S2 25 S3
+(integer) 3
+> ZADD lab05:{A}:rank CH 31 S1 12 S2
+(integer) 1
+> ZADD lab05:{A}:rank GT 20 S1
+(integer) 0
+> ZINCRBY lab05:{A}:rank 5 S2
+"17"
+> ZSCORE lab05:{A}:rank S2
+"17"
+> ZMSCORE lab05:{A}:rank S1 S9
+1) "31"
+2) (nil)
+> ZRANGE lab05:{A}:rank 0 1 REV WITHSCORES
+1) "S1"
+2) "31"
+3) "S3"
+4) "25"
+> ZRANGE lab05:{A}:rank 20 (31 BYSCORE LIMIT 0 10
+1) "S3"
+> ZREVRANK lab05:{A}:rank S1
+(integer) 0
+> ZRANK lab05:{A}:rank S9
+(nil)
+> ZCARD lab05:{A}:rank
+(integer) 3
+> ZCOUNT lab05:{A}:rank 20 +inf
+(integer) 2
+> ZPOPMIN lab05:{A}:rank 1
+1) "S2"
+2) "17"
+> ZREMRANGEBYSCORE lab05:{A}:rank -inf 25
+(integer) 1
+> ZREMRANGEBYRANK lab05:{A}:rank 0 -101
+(integer) 0
+> ZREM lab05:{A}:rank S1 S9
+(integer) 1
+> BZPOPMIN lab05:{A}:rank 0.1
+(nil)
+> ZADD lab05:{A}:rank abc S1
+(error) ERR value is not a valid float

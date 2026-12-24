@@ -1,0 +1,8 @@
+JSON 통째로: {"available":2,"notice":"공사 중"}
+Hash 필드씩:  available 1, notice 공사 중
+반납 100번 뒤: JSON {"available":1}, Hash {"available":100}
+
+자전거와 빈 자리의 합이 15가 아닌 채로 읽힌 횟수(읽기 5,000번)
+  HSET 두 번으로 나눠 쓰기, HGETALL로 읽기: 2441번
+  HSET 한 번에 두 필드,    HGETALL로 읽기: 0번
+  HSET 한 번에 두 필드,    HGET 두 번으로 읽기: 3929번

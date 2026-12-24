@@ -1,0 +1,22 @@
+> XADD lab05:{A}:log 1000-0 bike B17 state HELD
+"1000-0"
+> XADD lab05:{A}:log 1001-0 bike B18 state HELD
+"1001-0"
+> XADD lab05:{A}:log 1000-5 bike B19 state HELD
+(error) ERR The ID specified in XADD is equal or smaller than the target stream top item
+> XRANGE lab05:{A}:log 1000 1000
+1) 1) "1000-0"
+   2) 1) "bike"
+      2) "B17"
+      3) "state"
+      4) "HELD"
+# 1000-0 다음부터 읽기. 몇 번을 읽어도 그대로 있어요
+> XREAD STREAMS lab05:{A}:log 1000-0
+1) 1) "lab05:{A}:log"
+   2) 1) 1) "1001-0"
+         2) 1) "bike"
+            2) "B18"
+            3) "state"
+            4) "HELD"
+> XLEN lab05:{A}:log
+(integer) 2

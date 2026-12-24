@@ -1,0 +1,12 @@
+@quiet SET lab05:{A:S1}:left 2
+A> MULTI
+A> DECR lab05:{A:S1}:left
+A> GET lab05:{A:S1}:left
+B> GET lab05:{A:S1}:left
+A> EXEC
+
+# 넣어 둔 것을 버릴 수도 있어요
+A> MULTI
+A> SET lab05:{A:S1}:left 99
+A> DISCARD
+A> GET lab05:{A:S1}:left

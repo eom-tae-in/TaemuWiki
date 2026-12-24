@@ -1,0 +1,6 @@
+> SCAN 0 MATCH lab05:{old}* COUNT 10
+1) "1792"
+2) (empty array)
+> SCAN 0 MATCH lab05:{old}* COUNT 5000
+1) "0"
+2) 1) "lab05:{old}:room"

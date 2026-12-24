@@ -1,0 +1,12 @@
+CONFIG GET notify-keyspace-events
+B> SUBSCRIBE __keyevent@0__:expired
+A> SET lab05:notice ok PX 500
+@sleep 0.8
+@listen B
+# 값은 오지 않아요. 이미 지워졌어요
+A> GET lab05:notice
+# 지우거나 덮어쓴 것은 만료가 아니라 소식도 없어요
+A> SET lab05:notice ok PX 500
+A> DEL lab05:notice
+@sleep 0.8
+@listen B

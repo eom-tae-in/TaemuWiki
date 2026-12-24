@@ -1,0 +1,6 @@
+# 공지를 셋 넣고 하나는 비워 둬요
+SET lab05:{shop}:a a
+SET lab05:{shop}:c ""
+MGET lab05:{shop}:a lab05:{shop}:b lab05:{shop}:c
+SET lab05:{shop}:k 한글
+STRLEN lab05:{shop}:k

@@ -1,0 +1,16 @@
+SET lab05:{A:tx}:text HELD
+MULTI
+SET lab05:{A:tx}:before 1
+INCR lab05:{A:tx}:text
+SET lab05:{A:tx}:after 1
+EXEC
+
+MGET lab05:{A:tx}:before lab05:{A:tx}:text lab05:{A:tx}:after
+
+# 이번에는 값 하나를 빠뜨린 명령을 넣어요
+MULTI
+SET lab05:{A:tx}:queued yes
+SET lab05:{A:tx}:missing
+EXEC
+
+EXISTS lab05:{A:tx}:queued

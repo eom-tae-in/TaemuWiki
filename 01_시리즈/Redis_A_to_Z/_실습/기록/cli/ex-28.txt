@@ -1,0 +1,12 @@
+# 장바구니 서버가 RedisTemplate을 그대로 써서 넣은 것과 같은 바이트예요
+$ docker exec $LAB sh -c "printf '\254\355\000\005t\000\006cart:7' > /tmp/k; redis-cli -X key HSET key item 3 < /tmp/k"
+1
+> HGETALL cart:7
+(empty array)
+$ docker exec $LAB sh -c "redis-cli --no-raw KEYS '*'"
+1) "\xac\xed\x00\x05t\x00\x06cart:7"
+# 글자로 정한 새 이름으로 넣으면
+> HSET shop:v2:cart:7 item 3
+(integer) 1
+> HINCRBY shop:v2:cart:7 item 1
+(integer) 4

@@ -1,0 +1,15 @@
+# 뒤에서 치우는 일을 잠시 끄고 봐요
+> DEBUG SET-ACTIVE-EXPIRE 0
+OK
+> SET lab05:{A}:ghost 1 PX 300
+OK
+> DBSIZE
+(integer) 1
+> INFO stats
+expired_keys:0
+> GET lab05:{A}:ghost
+(nil)
+> DBSIZE
+(integer) 0
+> INFO stats
+expired_keys:1

@@ -1,0 +1,11 @@
+# 옛 서버는 문자열로, 새 서버는 Hash로 같은 키를 써요
+SET lab05:{shop}:member:7 '{"nick":"봄","point":100}'
+HSET lab05:{shop}:member:7 nick 봄 point 100
+# 새 서버가 지우고 다시 만들면 이번에는 옛 서버가 실패해요
+DEL lab05:{shop}:member:7
+HSET lab05:{shop}:member:7 nick 봄 point 100
+GET lab05:{shop}:member:7
+# 배송 상태를 두 번에 나눠 쓰는 사이에 읽으면
+HSET lab05:{shop}:order:9 status SHIPPED
+HMGET lab05:{shop}:order:9 status tracking
+HSET lab05:{shop}:order:9 tracking 1234

@@ -1,0 +1,10 @@
+템플릿에서 multi, exec를 따로 부르기: 오류 RedisCommandExecutionException
+SessionCallback 안에서
+   exec 전에 받은 값: null
+   exec의 답 목록: [1, -1]
+DB 트랜잭션에 묶으면
+   increment의 답 null, 이어서 읽으면 7
+   커밋한 뒤 8
+   되돌린 뒤 8
+ERROR TransactionSynchronizationUtils TransactionSynchronization.afterCompletion threw exception
+   커밋 직전에 Redis가 끊기면: DB 커밋됨, 원본은 8, Redis는 그대로 7

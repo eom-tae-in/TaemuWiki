@@ -1,0 +1,16 @@
+TTL lab05:{A:S1}:ttl
+SET lab05:{A:S1}:ttl 17 EX 120
+PTTL lab05:{A:S1}:ttl
+# 값만 바꿨는데
+SET lab05:{A:S1}:ttl 16
+TTL lab05:{A:S1}:ttl
+# 다시 정하고, 이번에는 지키면서 바꿔요
+EXPIRE lab05:{A:S1}:ttl 120
+SET lab05:{A:S1}:ttl 15 KEEPTTL
+PTTL lab05:{A:S1}:ttl
+DEL lab05:{A:S1}:ttl
+TTL lab05:{A:S1}:ttl
+# 기한이 없던 키에 KEEPTTL을 붙이면
+SET lab05:{A:S1}:plain 1
+SET lab05:{A:S1}:plain 2 KEEPTTL
+TTL lab05:{A:S1}:plain

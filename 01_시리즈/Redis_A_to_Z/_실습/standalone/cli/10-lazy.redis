@@ -1,0 +1,9 @@
+# 뒤에서 치우는 일을 잠시 끄고 봐요
+DEBUG SET-ACTIVE-EXPIRE 0
+SET lab05:{A}:ghost 1 PX 300
+@sleep 0.5
+DBSIZE
+@only expired_keys :: INFO stats
+GET lab05:{A}:ghost
+DBSIZE
+@only expired_keys :: INFO stats

@@ -1,0 +1,5 @@
+# 기한 없는 캐시만 있는데 volatile 정책을 골랐어요
+CONFIG SET maxmemory-policy volatile-lru
+SET lab05:{mall}:item:1 신발
+CONFIG SET maxmemory 1mb
+SET lab05:{mall}:item:2 가방

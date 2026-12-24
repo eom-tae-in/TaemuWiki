@@ -1,0 +1,7 @@
+# 없는 쿠폰을 3초 동안 "없음"으로 적어 둬요
+SET lab05:{shop}:coupon:X9 none EX 3
+GET lab05:{shop}:coupon:X9
+# 그사이 관리자가 쿠폰을 만들었어요
+GET lab05:{shop}:coupon:X9
+SET lab05:{shop}:coupon:X9 1000 EX 60
+GET lab05:{shop}:coupon:X9

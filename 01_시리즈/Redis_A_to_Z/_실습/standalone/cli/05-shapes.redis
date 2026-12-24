@@ -1,0 +1,15 @@
+# 최근에 본 대여소: 중복도 순서도 남아요
+LPUSH lab05:{A:U1}:recent S1 S2 S1
+LRANGE lab05:{A:U1}:recent 0 -1
+# 즐겨찾기: 중복은 하나로 쳐요
+SADD lab05:{A:U1}:fav S1 S2 S1
+SCARD lab05:{A:U1}:fav
+SISMEMBER lab05:{A:U1}:fav S2
+# 마일리지 순위: 점수 순서로 늘 줄 서 있어요
+ZADD lab05:{A}:rank 90 U1 120 U2 90 U3
+ZRANGE lab05:{A}:rank 0 -1 REV WITHSCORES
+ZINCRBY lab05:{A}:rank 40 U1
+ZRANGE lab05:{A}:rank 0 0 REV WITHSCORES
+ZREVRANK lab05:{A}:rank U3
+# 같은 지급 소식이 한 번 더 왔다면
+ZINCRBY lab05:{A}:rank 40 U1

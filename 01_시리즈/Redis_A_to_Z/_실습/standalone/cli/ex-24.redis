@@ -1,0 +1,7 @@
+# 입찰가를 저장하는 일과 알리는 일을 한 묶음으로 보내요. 듣는 사람은 아직 없어요
+$ printf 'MULTI\nSET lab05:{auction:3}:price 52000\nPUBLISH lab05:auction:3 52000\nEXEC\n' | docker exec -i $C redis-cli --raw | tail -2
+# 늦게 들어온 참가자. 먼저 구독하고, 그다음 지금 값을 읽어요
+B> SUBSCRIBE lab05:auction:3
+A> GET lab05:{auction:3}:price
+A> PUBLISH lab05:auction:3 53000
+@listen B

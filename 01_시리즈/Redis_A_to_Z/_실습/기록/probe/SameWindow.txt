@@ -1,0 +1,10 @@
+초   앱이 본 느린 요청           같은 초의 서버 기록
+0    -                           -
+1    2건, 가장 긴 것 95ms        SLOWLOG HGETALL 90ms (night-report)
+2    -                           -
+3    1건, 가장 긴 것 10ms        LATENCY fork 5ms  저장 중
+4    -                           저장 중
+5    -                           저장 중
+6    -                           저장 중
+7    10건, 가장 긴 것 42ms       -
+8    -                           -

@@ -1,0 +1,13 @@
+# 정산 서버 A의 기한이 끝나고 B가 잡았어요
+@quiet SET lab05:{bank}:settle:lease owner-A NX PX 200
+@sleep 0.4
+SET lab05:{bank}:settle:lease owner-B NX PX 5000
+# 깨어난 A가 주인을 확인하지 않고 기한을 미뤄요
+PEXPIRE lab05:{bank}:settle:lease 600000
+GET lab05:{bank}:settle:lease
+TTL lab05:{bank}:settle:lease
+# 확인하면서 미루면
+@quiet PEXPIRE lab05:{bank}:settle:lease 5000
+$ docker cp -q standalone/scripts/renew.lua $C:/tmp/renew.lua && echo 넣음
+$ docker exec $C redis-cli --eval /tmp/renew.lua 'lab05:{bank}:settle:lease' , owner-A 600000
+TTL lab05:{bank}:settle:lease

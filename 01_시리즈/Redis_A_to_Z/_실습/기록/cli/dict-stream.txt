@@ -1,0 +1,109 @@
+> XADD lab05:{A}:events 1-0 type RETURNED ride R1
+"1-0"
+> XADD lab05:{A}:events MAXLEN ~ 1000 2-0 type RETURNED ride R2
+"2-0"
+> XADD lab05:{A}:events 2-0 type RETURNED ride R3
+(error) ERR The ID specified in XADD is equal or smaller than the target stream top item
+> XLEN lab05:{A}:events
+(integer) 2
+> XRANGE lab05:{A}:events - + COUNT 1
+1) 1) "1-0"
+   2) 1) "type"
+      2) "RETURNED"
+      3) "ride"
+      4) "R1"
+> XREVRANGE lab05:{A}:events + - COUNT 1
+1) 1) "2-0"
+   2) 1) "type"
+      2) "RETURNED"
+      3) "ride"
+      4) "R2"
+> XREAD COUNT 1 STREAMS lab05:{A}:events 1-0
+1) 1) "lab05:{A}:events"
+   2) 1) 1) "2-0"
+         2) 1) "type"
+            2) "RETURNED"
+            3) "ride"
+            4) "R2"
+# 그룹
+> XGROUP CREATE lab05:{A}:events rewards 0
+OK
+> XGROUP CREATE lab05:{A}:events rewards 0
+(error) BUSYGROUP Consumer Group name already exists
+> XREADGROUP GROUP rewards w1 COUNT 2 STREAMS lab05:{A}:events >
+1) 1) "lab05:{A}:events"
+   2) 1) 1) "1-0"
+         2) 1) "type"
+            2) "RETURNED"
+            3) "ride"
+            4) "R1"
+      2) 1) "2-0"
+         2) 1) "type"
+            2) "RETURNED"
+            3) "ride"
+            4) "R2"
+> XPENDING lab05:{A}:events rewards
+1) (integer) 2
+2) "1-0"
+3) "2-0"
+4) 1) 1) "w1"
+      2) "2"
+> XACK lab05:{A}:events rewards 1-0 9-0
+(integer) 1
+> XCLAIM lab05:{A}:events rewards w2 0 2-0 JUSTID
+1) "2-0"
+> XAUTOCLAIM lab05:{A}:events rewards w3 0 0 COUNT 10 JUSTID
+1) "0-0"
+2) 1) "2-0"
+3) (empty array)
+> XINFO GROUPS lab05:{A}:events
+1)  1) "name"
+    2) "rewards"
+    3) "consumers"
+    4) (integer) 3
+    5) "pending"
+    6) (integer) 1
+    7) "last-delivered-id"
+    8) "2-0"
+    9) "entries-read"
+   10) (integer) 2
+   11) "lag"
+   12) (integer) 0
+> XINFO CONSUMERS lab05:{A}:events rewards
+1) 1) "name"
+   2) "w1"
+   3) "pending"
+   4) (integer) 0
+   5) "idle"
+   6) (integer) 315
+   7) "inactive"
+   8) (integer) 315
+2) 1) "name"
+   2) "w2"
+   3) "pending"
+   4) (integer) 0
+   5) "idle"
+   6) (integer) 156
+   7) "inactive"
+   8) (integer) 156
+3) 1) "name"
+   2) "w3"
+   3) "pending"
+   4) (integer) 1
+   5) "idle"
+   6) (integer) 104
+   7) "inactive"
+   8) (integer) 104
+# 지우기
+> XACKDEL lab05:{A}:events rewards ACKED IDS 1 2-0
+1) (integer) 1
+> XDELEX lab05:{A}:events DELREF IDS 1 1-0
+1) (integer) 1
+> XLEN lab05:{A}:events
+(integer) 0
+> XDEL lab05:{A}:events 1-0
+(integer) 0
+> XADD lab05:{A}:events 3-0 type RETURNED ride R3
+"3-0"
+> XTRIM lab05:{A}:events MAXLEN 0
+(integer) 1

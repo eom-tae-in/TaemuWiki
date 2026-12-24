@@ -1,0 +1,20 @@
+# A는 읽은 키를 기억해 달라고 해요
+A> CLIENT TRACKING ON
+OK
+A> GET lab05:{A:B17}:info
+"7:AVAILABLE"
+> INFO stats
+tracking_total_keys:1
+
+# B가 바꾸면 A의 연결로 소식이 와요. redis-cli는 다음 명령 때 보여 줘요
+B> SET lab05:{A:B17}:info 8:HELD
+OK
+A> PING
+-> invalidate: 'lab05:{A:B17}:info'
+PONG
+
+# 한 번 알려 준 키는 잊어요. 다시 읽어야 다시 기억해요
+B> SET lab05:{A:B17}:info 9:AVAILABLE
+OK
+A> PING
+PONG

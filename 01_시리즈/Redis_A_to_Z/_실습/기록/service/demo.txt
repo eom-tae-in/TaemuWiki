@@ -1,0 +1,30 @@
+# 지도 조각 하나의 수량
+$ curl /A/map/counts?tiles=1883-6352
+{"1883-6352":{"at":1798125112346,"bikes":{"S0125":9,"S0386":6,"S0397":5,"S07
+> TTL lab05:A:map:count:v1:1883-6352
+60
+> GET lab05:A:map:count:v1:1883-6352
+{"at":1798125112346,"bikes":{"S0125":9,"S0386":6,"S0397":5,"S0766":6,"S1010"
+# 자전거 한 대를 보고, 빌리고, 같은 번호로 다시
+$ curl /A/bikes/B17
+{"tenant":"A","id":"B17","version":7,"state":"AVAILABLE"}
+$ U1 승인 요청, 번호 k1, 자전거 B17
+{"status":201,"id":"…","version":8,"why":null}
+$ U1 승인 요청, 번호 k1, 자전거 B17
+{"status":201,"id":"…","version":8,"why":null}
+$ U2 승인 요청, 번호 k2, 자전거 B17
+{"status":409,"id":null,"version":null,"why":"BIKE_UNAVAILABLE"}
+# 0.2초마다 도는 알림이 Redis를 바꾼 뒤
+> MGET lab05:{A:B17}:rev lab05:{A:B17}:snap
+8
+8:HELD
+$ curl /A/bikes/B17
+{"tenant":"A","id":"B17","version":8,"state":"HELD"}
+# 화면이 너무 넓으면
+$ curl /A/map/counts?tiles=1,2,3,…,30
+{"use":"/map/wide","why":"TOO_WIDE"}
+# Redis를 끄고 다시
+$ curl /A/bikes/B18
+{"tenant":"A","id":"B18","version":7,"state":"AVAILABLE"}
+$ U2 승인 요청, 번호 k9, 자전거 B18
+{"status":201,"id":"…","version":8,"why":null}

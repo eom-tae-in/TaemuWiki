@@ -1,0 +1,46 @@
+> SLOWLOG GET 6
+1) 1) (integer) 9
+   2) (integer) 1798111831
+   3) (integer) 7
+   4) 1) "LLEN"
+      2) "lab05:{shop}:log"
+   5) "127.0.0.1:41014"
+   6) ""
+2) 1) (integer) 8
+   2) (integer) 1798111831
+   3) (integer) 21539
+   4) 1) "DEL"
+      2) "lab05:{shop}:all"
+   5) "127.0.0.1:41014"
+   6) ""
+3) 1) (integer) 7
+   2) (integer) 1798111831
+   3) (integer) 46
+   4) 1) "SINTER"
+      2) "lab05:{shop}:all"
+      3) "lab05:{shop}:few"
+   5) "127.0.0.1:41014"
+   6) ""
+4) 1) (integer) 6
+   2) (integer) 1798111831
+   3) (integer) 16
+   4) 1) "HGETALL"
+      2) "lab05:{shop}:item"
+   5) "127.0.0.1:41014"
+   6) ""
+5) 1) (integer) 5
+   2) (integer) 1798111831
+   3) (integer) 17
+   4) 1) "ZRANGE"
+      2) "lab05:{shop}:rank"
+      3) "0"
+      4) "99"
+   5) "127.0.0.1:41014"
+   6) ""
+6) 1) (integer) 4
+   2) (integer) 1798111831
+   3) (integer) 8
+   4) 1) "SLOWLOG"
+      2) "RESET"
+   5) "127.0.0.1:41014"
+   6) ""

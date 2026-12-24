@@ -1,0 +1,9 @@
+CONFIG GET io-threads
+INFO commandstats
+@quiet EVAL "for i=1,200000 do redis.call('SADD',KEYS[1],'member-'..i) end" 1 lab05:{A}:huge
+CONFIG SET slowlog-log-slower-than 5000
+SLOWLOG RESET
+SCARD lab05:{A}:huge
+SISMEMBER lab05:{A}:huge member-7
+@quiet SMEMBERS lab05:{A}:huge
+SLOWLOG GET 1

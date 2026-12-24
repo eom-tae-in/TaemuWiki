@@ -1,0 +1,24 @@
+B> SUBSCRIBE lab05:tenant:A
+1) "subscribe"
+2) "lab05:tenant:A"
+3) (integer) 1
+A> PUBLISH lab05:tenant:A v8
+(integer) 1
+B│ 1) "message"
+B│ 2) "lab05:tenant:A"
+B│ 3) "v8"
+# B의 연결을 끊어요
+A> CLIENT KILL TYPE pubsub
+(integer) 1
+A> PUBLISH lab05:tenant:A v9
+(integer) 0
+# B가 다시 이어서 구독해요
+B> SUBSCRIBE lab05:tenant:A
+1) "subscribe"
+2) "lab05:tenant:A"
+3) (integer) 1
+A> PUBLISH lab05:tenant:A v10
+(integer) 1
+B│ 1) "message"
+B│ 2) "lab05:tenant:A"
+B│ 3) "v10"

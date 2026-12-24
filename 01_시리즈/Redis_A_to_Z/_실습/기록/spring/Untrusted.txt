@@ -1,0 +1,2 @@
+적힌 대로 만들면:   RunsWhenMade, 생성자가 돌았나: true
+허락한 종류만:      오류 InvalidTypeIdException, 생성자가 돌았나: false

@@ -1,0 +1,10 @@
+# 돌려주는 값은 조용히 바뀌어요
+> EVAL "return 3.99" 0
+(integer) 3
+> EVAL "return {1, 2, nil, 4}" 0
+1) (integer) 1
+2) (integer) 2
+> EVAL "return false" 0
+(nil)
+> EVAL "return tostring(3.99)" 0
+"3.99"

@@ -1,0 +1,8 @@
+한 번 읽고 심기만 하면
+   심기 전에 온 advance 8: NEED_REBUILD
+   늦은 7의 저장: FILLED
+   원본 8:HELD, 화면이 보는 값 7:AVAILABLE
+심은 다음에 원본을 한 번 더 확인하면
+   심기 전에 온 advance 8: NEED_REBUILD
+   늦은 7의 저장: STALE
+   원본 8:HELD, 화면이 보는 값 null

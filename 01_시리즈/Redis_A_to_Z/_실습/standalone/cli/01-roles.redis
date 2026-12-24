@@ -1,0 +1,8 @@
+SET lab05:{A:B17}:view 7:AVAILABLE EX 60
+GET lab05:{A:B17}:view
+GET lab05:{A:B18}:view
+@only keyspace :: INFO stats
+# 캐시가 통째로 비면
+FLUSHDB
+GET lab05:{A:B17}:view
+@only keyspace :: INFO stats

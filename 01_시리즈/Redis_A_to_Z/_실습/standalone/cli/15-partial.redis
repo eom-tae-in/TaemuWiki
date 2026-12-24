@@ -1,0 +1,9 @@
+@quiet SET lab05:{A:S1}:left 2
+@quiet SET lab05:{A:S2}:left HELD
+# 한 곳에서 빼고 다른 곳에 더해요. 둘째 값이 숫자가 아니에요
+EVAL "redis.call('DECR', KEYS[1]) redis.call('INCR', KEYS[2]) return 'MOVED'" 2 lab05:{A:S1}:left lab05:{A:S2}:left
+MGET lab05:{A:S1}:left lab05:{A:S2}:left
+
+# 쓰기 전에 모두 확인해요
+EVAL "for _, k in ipairs(KEYS) do if not string.match(redis.call('GET', k) or '', '^%d+$') then return 'BAD_COUNT' end end redis.call('DECR', KEYS[1]) redis.call('INCR', KEYS[2]) return 'MOVED'" 2 lab05:{A:S1}:left lab05:{A:S2}:left
+MGET lab05:{A:S1}:left lab05:{A:S2}:left

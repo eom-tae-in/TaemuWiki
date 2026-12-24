@@ -1,0 +1,35 @@
+> RPUSH lab05:{A}:jobs j1 j2 j3
+(integer) 3
+> LPUSH lab05:{A}:jobs j0
+(integer) 4
+> LRANGE lab05:{A}:jobs 0 -1
+1) "j0"
+2) "j1"
+3) "j2"
+4) "j3"
+> LINDEX lab05:{A}:jobs 0
+"j0"
+> LLEN lab05:{A}:jobs
+(integer) 4
+> LPOP lab05:{A}:jobs
+"j0"
+> RPOP lab05:{A}:jobs 2
+1) "j3"
+2) "j2"
+> LMOVE lab05:{A}:jobs lab05:{A}:doing LEFT RIGHT
+"j1"
+> LREM lab05:{A}:doing 1 j1
+(integer) 1
+> LPOP lab05:{A}:jobs
+(nil)
+> BLPOP lab05:{A}:jobs 0.1
+(nil)
+> BLMOVE lab05:{A}:jobs lab05:{A}:doing LEFT RIGHT 0.1
+(nil)
+> RPUSH lab05:{A}:recent a b c d
+(integer) 4
+> LTRIM lab05:{A}:recent -2 -1
+OK
+> LRANGE lab05:{A}:recent 0 -1
+1) "c"
+2) "d"

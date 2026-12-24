@@ -1,0 +1,4 @@
+캐시 어사이드: 7:AVAILABLE, 원본 조회 1번
+리드 스루: 7:AVAILABLE, 원본 조회 1번
+1초 뒤 원본이 8이 됐을 때 바로 받은 값: 7:AVAILABLE (6ms)
+뒤에서 다 읽은 다음: 8:AVAILABLE, 원본 조회 1번

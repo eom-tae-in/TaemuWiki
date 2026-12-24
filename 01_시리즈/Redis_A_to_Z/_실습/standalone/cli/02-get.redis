@@ -1,0 +1,7 @@
+SET lab05:{A:S1}:notice ""
+GET lab05:{A:S1}:notice
+STRLEN lab05:{A:S1}:notice
+EXISTS lab05:{A:S1}:notice
+GET lab05:{A:S2}:notice
+STRLEN lab05:{A:S2}:notice
+EXISTS lab05:{A:S2}:notice

@@ -1,0 +1,8 @@
+# B는 채널 하나와, 그 채널도 맞는 무늬를 함께 들어요
+B> SUBSCRIBE lab05:tenant:A
+B> PSUBSCRIBE lab05:tenant:*
+A> PUBLISH lab05:tenant:A v8
+@listen B
+A> PUBSUB NUMSUB lab05:tenant:A
+A> PUBSUB NUMPAT
+A> PUBSUB CHANNELS lab05:*

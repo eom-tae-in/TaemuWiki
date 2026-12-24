@@ -1,0 +1,24 @@
+> GEOADD lab05:{food}:shops 127.0276 37.4979 A 127.0276 37.4999 B 127.0276 37.4980 C 127.0200 37.4920 D
+(integer) 4
+# 가까운 순서로 하나
+> GEOSEARCH lab05:{food}:shops FROMLONLAT 127.0276 37.4979 BYRADIUS 3 km ASC COUNT 1 WITHDIST
+1) 1) "A"
+   2) "0.0002"
+> GEOSEARCH lab05:{food}:shops FROMLONLAT 127.0276 37.4979 BYRADIUS 3 km ASC WITHDIST
+1) 1) "A"
+   2) "0.0002"
+2) 1) "C"
+   2) "0.0111"
+3) 1) "B"
+   2) "0.2225"
+4) 1) "D"
+   2) "0.9382"
+# 아무거나 하나
+> GEOSEARCH lab05:{food}:shops FROMLONLAT 127.0276 37.4979 BYRADIUS 3 km COUNT 1 ANY WITHDIST
+1) 1) "D"
+   2) "0.9382"
+# 사각형으로 찾기: 너비 100m, 높이 1000m
+> GEOSEARCH lab05:{food}:shops FROMLONLAT 127.0276 37.4979 BYBOX 100 1000 m ASC
+1) "A"
+2) "C"
+3) "B"

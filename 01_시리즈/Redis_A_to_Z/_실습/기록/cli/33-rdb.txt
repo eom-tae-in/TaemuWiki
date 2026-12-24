@@ -1,0 +1,21 @@
+app> SET lab05:{A:B17}:rev 8
+OK
+app> SET lab05:session:U1 on EX 60
+OK
+app> SET lab05:hold:U2 on PX 3000
+OK
+# 찍기는 뒤에서 돌아요. 끝난 것과 성공한 것을 따로 확인해요
+app> BGSAVE
+Background saving started
+$ redis-cli INFO persistence | grep rdb_last_bgsave_status
+rdb_last_bgsave_status:ok
+$ cp /data/app/dump.rdb /data/other/dump.rdb
+$ redis-check-rdb /data/other/dump.rdb | grep -o 'RDB looks OK.*'
+RDB looks OK! \o/
+# 4초 뒤, 따로 켠 서버에서 열어요
+other> GET lab05:{A:B17}:rev
+"8"
+other> TTL lab05:session:U1
+(integer) 55
+other> GET lab05:hold:U2
+(nil)

@@ -1,0 +1,18 @@
+ZADD lab05:{A}:rank 30 S1 12 S2 25 S3
+ZADD lab05:{A}:rank CH 31 S1 12 S2
+ZADD lab05:{A}:rank GT 20 S1
+ZINCRBY lab05:{A}:rank 5 S2
+ZSCORE lab05:{A}:rank S2
+ZMSCORE lab05:{A}:rank S1 S9
+ZRANGE lab05:{A}:rank 0 1 REV WITHSCORES
+ZRANGE lab05:{A}:rank 20 (31 BYSCORE LIMIT 0 10
+ZREVRANK lab05:{A}:rank S1
+ZRANK lab05:{A}:rank S9
+ZCARD lab05:{A}:rank
+ZCOUNT lab05:{A}:rank 20 +inf
+ZPOPMIN lab05:{A}:rank 1
+ZREMRANGEBYSCORE lab05:{A}:rank -inf 25
+ZREMRANGEBYRANK lab05:{A}:rank 0 -101
+ZREM lab05:{A}:rank S1 S9
+BZPOPMIN lab05:{A}:rank 0.1
+ZADD lab05:{A}:rank abc S1

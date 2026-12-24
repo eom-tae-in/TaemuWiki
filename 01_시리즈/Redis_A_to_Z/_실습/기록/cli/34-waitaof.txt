@@ -1,0 +1,11 @@
+# 같은 연결에서 쓰고, 1초마다 fsync하는 두 서버에 물어요
+P> SET lab05:pay:1 done
+OK
+P> WAIT 1 1000
+(integer) 1
+P> SET lab05:pay:2 done
+OK
+P> WAITAOF 1 1 3000
+1) (integer) 1
+2) (integer) 1
+# WAITAOF의 답: 이 서버 1, 복제본 1. 0.1초를 넘게 기다렸나: 네

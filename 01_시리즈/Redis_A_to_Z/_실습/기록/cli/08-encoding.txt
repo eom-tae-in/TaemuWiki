@@ -1,0 +1,50 @@
+# 문자열: 정수, 짧은 글, 긴 글
+> SET lab05:{A}:n 17
+OK
+> OBJECT ENCODING lab05:{A}:n
+"int"
+> SET lab05:{A}:s abcdefghijabcdefghijabcdefghij
+OK
+> OBJECT ENCODING lab05:{A}:s
+"embstr"
+> SET lab05:{A}:l abcdefghijabcdefghijabcdefghijk
+OK
+> OBJECT ENCODING lab05:{A}:l
+"raw"
+# Hash: 값 하나가 64바이트를 넘는 순간 모양이 바뀌어요
+> HSET lab05:{A:S1}:info name Station-1 available 2 capacity 15
+(integer) 3
+> OBJECT ENCODING lab05:{A:S1}:info
+"listpack"
+> MEMORY USAGE lab05:{A:S1}:info
+(integer) 96
+> HSET lab05:{A:S1}:info memo abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcde
+(integer) 1
+> OBJECT ENCODING lab05:{A:S1}:info
+"hashtable"
+> MEMORY USAGE lab05:{A:S1}:info
+(integer) 384
+# 긴 값을 지워도 돌아가지 않아요
+> HDEL lab05:{A:S1}:info memo
+(integer) 1
+> OBJECT ENCODING lab05:{A:S1}:info
+"hashtable"
+> MEMORY USAGE lab05:{A:S1}:info
+(integer) 272
+# 집합, 순위, 목록
+> SADD lab05:{A}:ids 1 2 3
+(integer) 3
+> OBJECT ENCODING lab05:{A}:ids
+"intset"
+> SADD lab05:{A}:ids S4
+(integer) 1
+> OBJECT ENCODING lab05:{A}:ids
+"listpack"
+> ZADD lab05:{A}:rank 90 U1
+(integer) 1
+> OBJECT ENCODING lab05:{A}:rank
+"listpack"
+> RPUSH lab05:{A}:recent S1
+(integer) 1
+> OBJECT ENCODING lab05:{A}:recent
+"listpack"

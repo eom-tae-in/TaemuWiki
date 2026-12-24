@@ -1,0 +1,29 @@
+> XADD lab05:{A}:events 1001-0 event E2 ride R2 points 200
+"1001-0"
+> XREADGROUP GROUP rewards w1 COUNT 1 STREAMS lab05:{A}:events >
+1) 1) "lab05:{A}:events"
+   2) 1) 1) "1001-0"
+         2) 1) "event"
+            2) "E2"
+            3) "ride"
+            4) "R2"
+            5) "points"
+            6) "200"
+# w1이 확인하기 전에 본문을 모두 잘라내요
+> XTRIM lab05:{A}:events MAXLEN = 0
+(integer) 2
+> XPENDING lab05:{A}:events rewards
+1) (integer) 1
+2) "1001-0"
+3) "1001-0"
+4) 1) 1) "w1"
+      2) "1"
+> XAUTOCLAIM lab05:{A}:events rewards w2 0 0-0 COUNT 10
+1) "0-0"
+2) (empty array)
+3) 1) "1001-0"
+> XPENDING lab05:{A}:events rewards
+1) (integer) 0
+2) (nil)
+3) (nil)
+4) (nil)

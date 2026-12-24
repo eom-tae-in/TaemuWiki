@@ -1,0 +1,4 @@
+@quiet SET lab05:{shop}:stock:9 3
+$ docker cp -q standalone/scripts/stock.lua $C:/tmp/stock.lua && echo 넣음
+$ for n in 2 2 1 0 -1 x; do printf '%s개: ' "$n"; docker exec $C redis-cli --eval /tmp/stock.lua 'lab05:{shop}:stock:9' , "$n"; done
+GET lab05:{shop}:stock:9

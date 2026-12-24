@@ -1,0 +1,9 @@
+옛 서버가 쓴 값  {"version":8,"state":"HELD"}
+새 서버가 쓴 값  {"version":8,"state":"HELD","battery":90}
+새 값을 옛 서버가 읽기:            Old[version=8, state=HELD]
+옛값을 새 서버가 읽기(Integer):    Added[version=8, state=HELD, battery=null]
+옛값을 새 서버가 읽기(int):        오류 MismatchedInputException
+이름을 바꾼 새 서버가 옛값 읽기:   Renamed[version=8, status=null]
+클래스 이름을 함께 쓴 값  {"@class":"ch28.BikeView","version":8,"state":"HELD"}
+클래스를 다른 패키지로 옮긴 뒤 읽기: 오류 IllegalArgumentException
+자바 직렬화 값의 클래스 이름이 바뀌면: 오류 ClassNotFoundException

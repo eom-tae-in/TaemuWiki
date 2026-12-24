@@ -1,0 +1,10 @@
+# 1초 넘게 확인되지 않은 것. 번호, 누구, 멈춘 시간(ms), 배달 횟수
+$ docker exec $LAB redis-cli --raw XPENDING 'lab05:{shop}:orders' kitchen IDLE 1000 - + 10 | paste - - - -
+3-0	k2	1351	1
+4-0	k2	1351	1
+# k2의 태블릿이 꺼졌어요. k1이 넘겨받아요
+$ docker exec $LAB redis-cli --raw XAUTOCLAIM 'lab05:{shop}:orders' kitchen k1 1000 0-0 | grep O | paste -sd' '
+O3 O4
+$ docker exec $LAB redis-cli --raw XPENDING 'lab05:{shop}:orders' kitchen - + 10 | paste - - - -
+3-0	k1	108	2
+4-0	k1	108	2

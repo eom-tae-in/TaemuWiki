@@ -1,0 +1,16 @@
+> GET lab05:{A:B17}:naive
+(nil)
+> DEL lab05:{A:B17}:naive
+(integer) 0
+> SET lab05:{A:B17}:naive 7:AVAILABLE EX 30
+OK
+> GET lab05:{A:B17}:naive
+"7:AVAILABLE"
+> SET lab05:{A:B17}:naive 8:HELD EX 30
+OK
+> DEL lab05:{A:B17}:naive
+(integer) 1
+> SET lab05:{A:B17}:naive 7:AVAILABLE EX 30
+OK
+> GET lab05:{A:B17}:naive
+"7:AVAILABLE"

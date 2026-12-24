@@ -1,0 +1,18 @@
+$ docker cp -q standalone/scripts/quota.lua $LAB:/tmp/quota.lua && echo 넣음
+넣음
+# 세 번 부르고, 끝나는 시각을 적어 둬요
+$ sh standalone/scripts/ask.sh $LAB 3
+1 1
+1 2
+1 3
+> PEXPIRETIME lab05:{A:U1}:q
+(integer) 1798115220744
+# 두 번 더 불러요
+$ sh standalone/scripts/ask.sh $LAB 2
+0 3
+0 3
+> PEXPIRETIME lab05:{A:U1}:q
+(integer) 1798115220744
+# 창이 끝난 뒤 한 번 더
+$ sh standalone/scripts/ask.sh $LAB 1
+1 1

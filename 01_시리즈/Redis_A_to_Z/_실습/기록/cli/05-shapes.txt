@@ -1,0 +1,34 @@
+# 최근에 본 대여소: 중복도 순서도 남아요
+> LPUSH lab05:{A:U1}:recent S1 S2 S1
+(integer) 3
+> LRANGE lab05:{A:U1}:recent 0 -1
+1) "S1"
+2) "S2"
+3) "S1"
+# 즐겨찾기: 중복은 하나로 쳐요
+> SADD lab05:{A:U1}:fav S1 S2 S1
+(integer) 2
+> SCARD lab05:{A:U1}:fav
+(integer) 2
+> SISMEMBER lab05:{A:U1}:fav S2
+(integer) 1
+# 마일리지 순위: 점수 순서로 늘 줄 서 있어요
+> ZADD lab05:{A}:rank 90 U1 120 U2 90 U3
+(integer) 3
+> ZRANGE lab05:{A}:rank 0 -1 REV WITHSCORES
+1) "U2"
+2) "120"
+3) "U3"
+4) "90"
+5) "U1"
+6) "90"
+> ZINCRBY lab05:{A}:rank 40 U1
+"130"
+> ZRANGE lab05:{A}:rank 0 0 REV WITHSCORES
+1) "U1"
+2) "130"
+> ZREVRANK lab05:{A}:rank U3
+(integer) 2
+# 같은 지급 소식이 한 번 더 왔다면
+> ZINCRBY lab05:{A}:rank 40 U1
+"170"

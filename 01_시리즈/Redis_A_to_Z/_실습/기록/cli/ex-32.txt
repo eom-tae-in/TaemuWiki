@@ -1,0 +1,3 @@
+save "300 100", SHUTDOWN → 다시 켜니 키 2개
+save "300 100", kill -9  → 다시 켜니 키 0개
+save "", SHUTDOWN → 다시 켜니 키 0개

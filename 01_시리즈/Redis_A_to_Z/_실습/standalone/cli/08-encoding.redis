@@ -1,0 +1,27 @@
+# 문자열: 정수, 짧은 글, 긴 글
+SET lab05:{A}:n 17
+OBJECT ENCODING lab05:{A}:n
+SET lab05:{A}:s abcdefghijabcdefghijabcdefghij
+OBJECT ENCODING lab05:{A}:s
+SET lab05:{A}:l abcdefghijabcdefghijabcdefghijk
+OBJECT ENCODING lab05:{A}:l
+# Hash: 값 하나가 64바이트를 넘는 순간 모양이 바뀌어요
+HSET lab05:{A:S1}:info name Station-1 available 2 capacity 15
+OBJECT ENCODING lab05:{A:S1}:info
+MEMORY USAGE lab05:{A:S1}:info
+HSET lab05:{A:S1}:info memo abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcde
+OBJECT ENCODING lab05:{A:S1}:info
+MEMORY USAGE lab05:{A:S1}:info
+# 긴 값을 지워도 돌아가지 않아요
+HDEL lab05:{A:S1}:info memo
+OBJECT ENCODING lab05:{A:S1}:info
+MEMORY USAGE lab05:{A:S1}:info
+# 집합, 순위, 목록
+SADD lab05:{A}:ids 1 2 3
+OBJECT ENCODING lab05:{A}:ids
+SADD lab05:{A}:ids S4
+OBJECT ENCODING lab05:{A}:ids
+ZADD lab05:{A}:rank 90 U1
+OBJECT ENCODING lab05:{A}:rank
+RPUSH lab05:{A}:recent S1
+OBJECT ENCODING lab05:{A}:recent

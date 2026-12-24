@@ -1,0 +1,5 @@
+@quiet EVAL "for i=1,2000 do redis.call('SET','lab05:{x'..i..'}:v',string.rep('x',1000)) end" 0
+@only used_memory:|used_memory_rss:|used_memory_dataset:|used_memory_overhead:|mem_clients_normal|mem_fragmentation_ratio|maxmemory:|maxmemory_policy :: INFO memory
+@only used_memory: :: INFO memory
+MEMORY USAGE lab05:{x1}:v
+CONFIG GET maxmemory-samples

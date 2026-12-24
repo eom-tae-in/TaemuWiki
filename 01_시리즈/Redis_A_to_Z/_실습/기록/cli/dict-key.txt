@@ -1,0 +1,51 @@
+> MSET lab05:{A:B17}:status AVAILABLE lab05:{A:B18}:status HELD
+OK
+> HSET lab05:{A:S1}:info name A역 rack 20
+(integer) 2
+> EXISTS lab05:{A:B17}:status lab05:{A:B99}:status
+(integer) 1
+> TYPE lab05:{A:S1}:info
+hash
+> RENAME lab05:{A:B18}:status lab05:{A:B19}:status
+OK
+> COPY lab05:{A:B17}:status lab05:{A:B17}:copy
+(integer) 1
+> DEL lab05:{A:B19}:status lab05:{A:B99}:status
+(integer) 1
+> UNLINK lab05:{A:B17}:copy
+(integer) 1
+> SCAN 0 MATCH lab05:{A:S*}:* COUNT 100
+1) "0"
+2) 1) "lab05:{A:S1}:info"
+> KEYS lab05:{A:S*
+1) "lab05:{A:S1}:info"
+> DBSIZE
+(integer) 2
+# 유효기간
+> EXPIRE lab05:{A:B17}:status 60
+(integer) 1
+> EXPIRE lab05:{A:B17}:status 90 NX
+(integer) 0
+> TTL lab05:{A:B17}:status
+(integer) 60
+> PEXPIRE lab05:{A:B17}:status 60000 LT
+(integer) 0
+> TTL lab05:{A:S1}:info
+(integer) -1
+> PTTL lab05:{A:B99}:status
+(integer) -2
+> PERSIST lab05:{A:B17}:status
+(integer) 1
+> EXPIREAT lab05:{A:B17}:status 4102444800
+(integer) 1
+> EXPIRETIME lab05:{A:B17}:status
+(integer) 4102444800
+# 속을 들여다보기
+> OBJECT ENCODING lab05:{A:S1}:info
+"listpack"
+> OBJECT IDLETIME lab05:{A:S1}:info
+(integer) 1
+> OBJECT FREQ lab05:{A:S1}:info
+(error) ERR An LFU maxmemory policy is not selected, access frequency not tracked. Please note that when switching between policies at runtime LRU and LFU data will take some time to adjust.
+> MEMORY USAGE lab05:{A:S1}:info
+(integer) 72

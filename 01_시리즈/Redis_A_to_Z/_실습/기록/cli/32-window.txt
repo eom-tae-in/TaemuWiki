@@ -1,0 +1,3 @@
+appendfsync always    확정까지 가운데값    0.4ms, 가장 긴 것    0.5ms
+appendfsync everysec  확정까지 가운데값  567.4ms, 가장 긴 것  939.2ms
+appendfsync no        0.2초 안에 확정된 것 0개 (운영체제가 알아서 내려써요)

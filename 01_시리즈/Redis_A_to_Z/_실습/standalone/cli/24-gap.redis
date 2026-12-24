@@ -1,0 +1,11 @@
+B> SUBSCRIBE lab05:tenant:A
+A> PUBLISH lab05:tenant:A v8
+@listen B
+# B의 연결을 끊어요
+@drop B
+A> CLIENT KILL TYPE pubsub
+A> PUBLISH lab05:tenant:A v9
+# B가 다시 이어서 구독해요
+B> SUBSCRIBE lab05:tenant:A
+A> PUBLISH lab05:tenant:A v10
+@listen B

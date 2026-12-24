@@ -1,0 +1,7 @@
+읽어서 처리: 지급
+읽어서 처리: 오류 NumberFormatException
+읽어서 처리: 지급
+2번째 배달 뒤: 확인 안 된 것 1건, 배달 횟수 2, 격리된 것 0건
+3번째 배달 뒤: 확인 안 된 것 0건, 격리된 것 1건
+격리된 메시지: {event=E2, from=2-0, points=이백, ride=R2, why=NumberFormatException}
+인정한 이벤트 2, 지급 2건, 잔액 1400

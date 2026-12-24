@@ -1,0 +1,13 @@
+A> ACL WHOAMI
+A> ACL SETUSER map-read on nopass ~lab05:{A:* resetchannels -@all +get
+A> ACL DRYRUN map-read GET lab05:{A:B17}:rev
+A> ACL DRYRUN map-read SET lab05:{A:B17}:rev 1
+B> AUTH map-read any
+B> SET lab05:{A:B17}:rev 1
+B> GET lab05:{B:B17}:rev
+@only  3)| 4)| 7)| 8)| 9)|   10) :: A> ACL LOG 1
+A> ACL USERS
+A> ACL LIST
+@only  1)| 2)| 3) :: A> ACL CAT hash
+A> ACL SETUSER map-read +nosuch
+A> ACL DELUSER map-read

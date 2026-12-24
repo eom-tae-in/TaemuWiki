@@ -1,0 +1,9 @@
+# 첫 요청을 세고, EXPIRE를 보내기 전에 앱이 죽었어요
+INCR lab05:{A:U1}:q
+TTL lab05:{A:U1}:q
+INCR lab05:{A:U1}:q
+INCR lab05:{A:U1}:q
+@sleep 11
+# 10초가 지났는데도 4번째예요. 이 사람은 영영 거절돼요
+INCR lab05:{A:U1}:q
+TTL lab05:{A:U1}:q

@@ -1,0 +1,28 @@
+> GEOADD lab05:{A}:geo 127.0000 37.5000 S1 127.0010 37.5000 S2 127.0100 37.5000 S3
+(integer) 3
+> GEOSEARCH lab05:{A}:geo FROMLONLAT 127.0000 37.5000 BYRADIUS 150 m ASC WITHDIST
+1) 1) "S1"
+   2) "0.2071"
+2) 1) "S2"
+   2) "88.3248"
+# 대여 가능 수는 다른 곳에 있어요
+> HSET lab05:{A}:available S1 0 S2 1 S3 7
+(integer) 3
+> HMGET lab05:{A}:available S1 S2
+1) "0"
+2) "1"
+# 속을 보면 Sorted Set이에요
+> TYPE lab05:{A}:geo
+zset
+> ZRANGE lab05:{A}:geo 0 -1 WITHSCORES
+1) "S1"
+2) "4077553098523486"
+3) "S2"
+4) "4077553098629628"
+5) "S3"
+6) "4077553458848756"
+> GEOPOS lab05:{A}:geo S2
+1) 1) "127.00100094079971"
+   2) "37.499999361950834"
+> GEODIST lab05:{A}:geo S1 S3 m
+"882.8270"

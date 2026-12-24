@@ -1,0 +1,36 @@
+# 중괄호 안의 글자만으로 번호가 정해져요
+N1> CLUSTER KEYSLOT lab05:{A:B17}:rev
+(integer) 15526
+N1> CLUSTER KEYSLOT lab05:{A:B17}:snap
+(integer) 15526
+N1> CLUSTER KEYSLOT lab05:{B:B17}:snap
+(integer) 4724
+N1> CLUSTER KEYSLOT lab05:{A:B18}:rev
+(integer) 3401
+# 같은 슬롯이라 두 키를 함께 쓰는 스크립트가 돼요. 15526번은 N3이 맡아요
+guard seed 7            → SEEDED
+guard fill 7 AVAILABLE  → FILLED
+guard advance 8         → ADVANCED
+guard fill 7 AVAILABLE  → STALE
+N3> MGET lab05:{A:B17}:rev lab05:{A:B17}:snap
+1) "8"
+2) (nil)
+# 다른 자전거와 함께 물으면
+N3> MGET lab05:{A:B17}:rev lab05:{B:B17}:snap
+(error) CROSSSLOT Keys in request don't hash to the same slot
+# 맡지 않은 노드에 물으면
+N1> GET lab05:{A:B17}:rev
+(error) MOVED 15526 127.0.0.1:7003
+# 클러스터를 아는 클라이언트(-c)는 알려 준 곳으로 가요
+$ redis-cli -c -p 7001 GET 'lab05:{A:B17}:rev'
+8
+# 중괄호가 둘이면 첫 { 뒤의 첫 }까지만 봐요. A만 쓴 것과 같아요
+N1> CLUSTER KEYSLOT lab05:{A}{B17}
+(integer) 6373
+N1> CLUSTER KEYSLOT lab05:{A}:B17
+(integer) 6373
+# 비어 있으면 키 전체로 셈해요. 묶이지 않아요
+N1> CLUSTER KEYSLOT lab05:{}:A:B17:rev
+(integer) 4403
+N1> CLUSTER KEYSLOT lab05:{}:A:B17:snap
+(integer) 686

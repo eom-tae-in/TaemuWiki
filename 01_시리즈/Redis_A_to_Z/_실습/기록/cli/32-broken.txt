@@ -1,0 +1,20 @@
+# 마지막 명령을 쓰는 도중에 전원이 나간 것처럼, 끝의 5바이트를 잘라요
+$ truncate -s -5 /data/aof/appendonlydir/appendonly.aof.1.incr.aof
+$ grep -o 'Truncating the AOF.*\|AOF loaded anyway.*' /data/aof/log | head -2
+Truncating the AOF appendonly.aof.1.incr.aof at offset 77 !!!
+aof> MGET a b c
+1) "1"
+2) "2"
+3) (nil)
+# 이번에는 가운데의 바이트를 바꿔요
+$ printf 'XX' | dd of=/data/aof/appendonlydir/appendonly.aof.1.incr.aof bs=1 seek=50 conv=notrunc 2>/dev/null
+$ grep -o 'Bad file format.*' /data/aof/log | cut -c1-86 | head -1
+Bad file format reading the append only file appendonly.aof.1.incr.aof: make a backup 
+# 고치기 전에 복사부터. 고치면 깨진 자리 뒤는 모두 버려요
+$ cd /data/aof/appendonlydir && yes | redis-check-aof --fix appendonly.aof.manifest | grep -o 'ok_up_to.*\|Successfully truncated.*' | tail -2
+ok_up_to=50, ok_up_to_line=13, diff=54
+Successfully truncated AOF appendonly.aof.1.incr.aof
+aof> MGET a b c
+1) "1"
+2) (nil)
+3) (nil)

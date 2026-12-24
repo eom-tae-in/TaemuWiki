@@ -1,0 +1,80 @@
+> PING
+PONG
+> HELLO 2 SETNAME map-app
+ 3) "version"
+ 4) "8.2.13"
+ 5) "proto"
+ 6) (integer) 2
+> CLIENT GETNAME
+"map-app"
+> CLIENT SETNAME map-app-2
+OK
+> CLIENT ID
+(integer) 12
+$ docker exec $LAB redis-cli CLIENT LIST | cut -d' ' -f1,5-8,29
+id=12 name=map-app-2 age=1 idle=1 flags=N resp=2
+id=13 name= age=0 idle=0 flags=N resp=2
+> CLIENT NO-EVICT on
+OK
+> CLIENT PAUSE 50 WRITE
+OK
+> CLIENT UNPAUSE
+OK
+> CLIENT KILL ID 999
+(integer) 0
+> CLIENT TRACKING on
+OK
+> SELECT 1
+OK
+[1]> SELECT 0
+OK
+# 상태와 설정
+> SET lab05:{A:B17}:rev 7 EX 60
+OK
+> INFO keyspace
+db0:keys=1,expires=1,avg_ttl=0,subexpiry=0
+> CONFIG GET maxmemory-policy
+1) "maxmemory-policy"
+2) "noeviction"
+> CONFIG SET maxmemory 64mb
+OK
+> CONFIG SET maxmemory lots
+(error) ERR CONFIG SET failed (possibly related to argument 'maxmemory') - argument must be a memory value
+> CONFIG RESETSTAT
+OK
+> CONFIG REWRITE
+(error) ERR The server is running without a config file
+> CONFIG SET slowlog-log-slower-than 0
+OK
+> GET lab05:{A:B17}:rev
+"7"
+> CONFIG SET slowlog-log-slower-than 10000
+OK
+> SLOWLOG GET 2
+1) 1) (integer) 1
+   2) (integer) 1798127840
+   3) (integer) 6
+   4) 1) "GET"
+      2) "lab05:{A:B17}:rev"
+   5) "127.0.0.1:51412"
+   6) "map-app-2"
+2) 1) (integer) 0
+   2) (integer) 1798127840
+   3) (integer) 15
+   4) 1) "CONFIG"
+      2) "SET"
+      3) "slowlog-log-slower-than"
+      4) "0"
+   5) "127.0.0.1:51412"
+   6) "map-app-2"
+> SLOWLOG RESET
+OK
+> LATENCY LATEST
+(empty array)
+> LATENCY RESET
+(integer) 0
+> TIME
+1) "1798127841"
+2) "159991"
+> FLUSHDB
+OK

@@ -1,0 +1,8 @@
+SET lab05:{movie}:seat:H7 FREE
+A> WATCH lab05:{movie}:seat:H7
+A> GET lab05:{movie}:seat:H7
+B> SET lab05:{movie}:seat:H7 kim XX GET
+A> MULTI
+A> SET lab05:{movie}:seat:H7 lee
+A> EXEC
+A> GET lab05:{movie}:seat:H7

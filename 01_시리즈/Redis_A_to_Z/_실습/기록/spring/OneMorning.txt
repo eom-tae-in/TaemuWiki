@@ -1,0 +1,22 @@
+   일                              답                   화면        원본
+ 1 모두가 B17을 보고 있어요                             7:AVAILABLE 7:AVAILABLE
+ 2 조회 X가 원본에서 7을 읽고 멈춤                      7:AVAILABLE 7:AVAILABLE
+ 3 U1이 승인, 답이 오다 사라짐     답 없음              7:AVAILABLE 8:HELD
+ 4 U2도 같은 때 승인               409 BIKE_UNAVAILABLE 7:AVAILABLE 8:HELD
+ 5 바뀐 소식이 Redis에 도착        8을 알림             8:HELD      8:HELD
+ 6 X가 이제야 7을 저장하려 함      STALE                8:HELD      8:HELD
+ 7 U1이 k1로 다시 보냄             201 R1 버전 8        8:HELD      8:HELD
+ 8 U1이 k1로 B18을 요청            409 KEY_REUSED       8:HELD      8:HELD
+ 9 U1이 B 지역의 B17을 요청        403 NOT_YOUR_TENANT  8:HELD      8:HELD
+10 U1이 반납                       버전 9               9:AVAILABLE 9:AVAILABLE
+11 U2가 새 번호 k3로 승인          201 R2 버전 10       10:HELD     10:HELD
+12 U1이 옛 k1을 또 보냄            201 R1 버전 8        10:HELD     10:HELD
+앱을 거치지 않은 검사
+   한 버전에 승인이 둘 이상: 0
+   같은 요청에 승인이 둘 이상: 0
+   승인은 있는데 변경 기록이 없음: 0
+   빌려 간 변경은 있는데 승인이 없음: 0
+   지금 버전이 마지막 변경과 다름: 0
+   다른 지역 사람의 승인: 0
+   승인 기록: [R1 U1 k1 8, R2 U2 k3 10]
+   A/B18 7:AVAILABLE, B/B17 7:AVAILABLE

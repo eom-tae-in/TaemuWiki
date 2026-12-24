@@ -1,0 +1,11 @@
+$ docker cp -q standalone/scripts/stock.lua $LAB:/tmp/stock.lua && echo 넣음
+넣음
+$ for n in 2 2 1 0 -1 x; do printf '%s개: ' "$n"; docker exec $LAB redis-cli --eval /tmp/stock.lua 'lab05:{shop}:stock:9' , "$n"; done
+2개: 1
+2개: SOLD_OUT
+1개: 0
+0개: BAD_INPUT
+-1개: BAD_INPUT
+x개: BAD_INPUT
+> GET lab05:{shop}:stock:9
+"0"

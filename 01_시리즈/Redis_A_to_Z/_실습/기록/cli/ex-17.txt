@@ -1,0 +1,14 @@
+$ docker cp -q standalone/scripts/guard.lua $LAB:/tmp/guard.lua && echo 넣음
+넣음
+
+# 상품 9의 판매 상태. 세 소식이 뒤섞여 와요
+$ for a in 'seed 3' 'advance 5' 'fill 4 HELD' 'advance 4' 'fill 5 AVAILABLE' 'advance 5'; do printf '%-18s → ' "$a"; docker exec $LAB redis-cli --raw --eval /tmp/guard.lua 'lab05:{shop:9}:rev' 'lab05:{shop:9}:snap' , $a; done
+seed 3             → SEEDED
+advance 5          → ADVANCED
+fill 4 HELD        → STALE
+advance 4          → STALE
+fill 5 AVAILABLE   → FILLED
+advance 5          → UNCHANGED
+> MGET lab05:{shop:9}:rev lab05:{shop:9}:snap
+1) "5"
+2) "5:AVAILABLE"

@@ -1,0 +1,20 @@
+HSET lab05:{A:B17}:bike status AVAILABLE version 7
+HSET lab05:{A:B17}:bike version 8
+HGET lab05:{A:B17}:bike status
+HMGET lab05:{A:B17}:bike version battery
+HGETALL lab05:{A:B17}:bike
+HINCRBY lab05:{A:B17}:bike version 1
+HSETNX lab05:{A:B17}:bike version 1
+HEXISTS lab05:{A:B17}:bike battery
+HLEN lab05:{A:B17}:bike
+HSCAN lab05:{A:B17}:bike 0 MATCH v* NOVALUES
+HDEL lab05:{A:B17}:bike status battery
+# 필드마다의 유효기간
+HSET lab05:{A:B17}:bike hold U1
+HEXPIRE lab05:{A:B17}:bike 60 FIELDS 2 hold none
+HTTL lab05:{A:B17}:bike FIELDS 2 hold version
+HPERSIST lab05:{A:B17}:bike FIELDS 1 hold
+HSETEX lab05:{A:B17}:bike EX 60 FIELDS 1 hold U2
+HGETEX lab05:{A:B17}:bike PERSIST FIELDS 1 hold
+HGETDEL lab05:{A:B17}:bike FIELDS 1 hold
+HINCRBY lab05:{A:B17}:bike version x

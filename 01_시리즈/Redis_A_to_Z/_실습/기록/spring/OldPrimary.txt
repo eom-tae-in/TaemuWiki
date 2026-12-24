@@ -1,0 +1,6 @@
+그냥
+   깨어난 옛 주 노드에 쓰기: OK
+   옛 주 노드는 이제 복제본, 두 서버의 값: 9:AVAILABLE, 9:AVAILABLE
+min-replicas-to-write 1, 복제 늦음 1초까지
+   깨어난 옛 주 노드에 쓰기: NOREPLICAS Not enough good replicas to write.
+   옛 주 노드는 이제 복제본, 두 서버의 값: 8:HELD, 8:HELD

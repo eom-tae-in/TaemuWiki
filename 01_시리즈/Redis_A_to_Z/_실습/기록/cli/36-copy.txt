@@ -1,0 +1,23 @@
+주 노드 하나와 복제본 둘
+   P   키 30,000개, 메모리 7.8MB
+   R1  키 30,000개, 메모리 6.9MB
+   R2  키 30,000개, 메모리 6.9MB
+주 노드 셋으로 나눈 클러스터
+   N1  키 10,001개, 메모리 2.8MB
+   N2  키 10,027개, 메모리 2.9MB
+   N3  키  9,972개, 메모리 2.9MB
+# 누가 어느 번호를 맡았나
+$ redis-cli --cluster check 127.0.0.1:7001
+N1
+   slots:[0-5460] (5461 slots) master
+N2
+   slots:[5461-10922] (5462 slots) master
+N3
+   slots:[10923-16383] (5461 slots) master
+[OK] All 16384 slots covered.
+# 이 노드가 보는 클러스터의 상태
+N1> CLUSTER INFO
+cluster_state:ok
+cluster_slots_assigned:16384
+cluster_known_nodes:3
+cluster_size:3

@@ -1,0 +1,13 @@
+# 큐: 이름만 다른 두 List
+N3> RPUSH jobs:todo j1
+(integer) 1
+N3> LMOVE jobs:todo jobs:doing LEFT RIGHT
+(error) CROSSSLOT Keys in request don't hash to the same slot
+# 큐: 중괄호로 묶으면
+N2> RPUSH {jobs}:todo j1
+(integer) 1
+N2> LMOVE {jobs}:todo {jobs}:doing LEFT RIGHT
+"j1"
+# 장바구니 9,000개를 묶는 두 방법
+{cart}:사용자: N1 0개, N2 0개, N3 9,000개
+cart:{사용자}: N1 2,990개, N2 2,998개, N3 3,012개

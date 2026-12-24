@@ -1,0 +1,13 @@
+# 공지를 셋 넣고 하나는 비워 둬요
+> SET lab05:{shop}:a a
+OK
+> SET lab05:{shop}:c ""
+OK
+> MGET lab05:{shop}:a lab05:{shop}:b lab05:{shop}:c
+1) "a"
+2) (nil)
+3) ""
+> SET lab05:{shop}:k 한글
+OK
+> STRLEN lab05:{shop}:k
+(integer) 6

@@ -1,0 +1,2 @@
+8.2.13 → 7.2.11: 안 켜져요. Can't handle RDB format version 12
+7.2.11 → 8.2.13: 열려요, 키 1개

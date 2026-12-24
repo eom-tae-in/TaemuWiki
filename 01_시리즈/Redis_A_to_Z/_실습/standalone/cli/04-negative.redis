@@ -1,0 +1,8 @@
+HSET lab05:{A:S1}:info available 1 capacity 15
+HINCRBY lab05:{A:S1}:info available -1
+HINCRBY lab05:{A:S1}:info available -1
+HGETALL lab05:{A:S1}:none
+JSON.SET lab05:{A:S1}:doc $ '{"available":2,"capacity":15}'
+JSON.NUMINCRBY lab05:{A:S1}:doc $.available -1
+JSON.GET lab05:{A:S1}:doc
+TYPE lab05:{A:S1}:doc

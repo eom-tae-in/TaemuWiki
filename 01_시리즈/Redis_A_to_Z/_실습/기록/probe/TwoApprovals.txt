@@ -1,0 +1,2 @@
+두 요청이 바꾼 행: [0, 1]
+[A/B17 8:HELD, A/B18 7:AVAILABLE, B/B17 7:AVAILABLE]

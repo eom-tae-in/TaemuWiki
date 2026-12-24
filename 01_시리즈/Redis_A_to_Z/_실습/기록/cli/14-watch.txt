@@ -1,0 +1,30 @@
+A> SET lab05:watch 7
+OK
+A> WATCH lab05:watch
+OK
+A> GET lab05:watch
+"7"
+B> SET lab05:watch 8
+OK
+A> MULTI
+OK
+A(TX)> SET lab05:watch 9
+QUEUED
+A(TX)> EXEC
+(nil)
+A> GET lab05:watch
+"8"
+
+# 이번에는 아무도 끼어들지 않아요. 지켜보기부터 다시 해요
+A> WATCH lab05:watch
+OK
+A> GET lab05:watch
+"8"
+A> MULTI
+OK
+A(TX)> SET lab05:watch 9
+QUEUED
+A(TX)> EXEC
+1) OK
+A> GET lab05:watch
+"9"
