@@ -1,4 +1,4 @@
-// 노트: 59-05~59-11. Compose 런타임만 써서 글로 된 화면을 그린다.
+// 노트: 59-05~59-10. Compose 런타임만 써서 글로 된 화면을 그린다.
 plugins {
     kotlin("plugin.compose")
 }

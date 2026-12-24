@@ -18,4 +18,8 @@ dependencyResolutionManagement {
 rootProject.name = "android-lab"
 
 include("screen")  // 59-01, 59-03, 59-04 수명 주기, 스코프, 흐름 모으기
-include("compose") // 59-04~59-11 Compose 런타임
+include("compose") // 59-04~59-10 Compose 런타임
+include("app")     // 59-11, 59-15 ViewModel과 화면
+include("data")    // 59-12 Room 3
+include("shrink")  // 59-13 R8
+include("parcel")  // 59-14 Parcelize

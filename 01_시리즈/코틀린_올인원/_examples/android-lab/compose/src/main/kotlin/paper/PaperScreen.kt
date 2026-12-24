@@ -35,6 +35,7 @@ class PaperScreen(scope: CoroutineScope, private val settle: () -> Unit) {
 
     fun frame() {
         edits.clear()
+        settle()
         Snapshot.sendApplyNotifications()
         settle()
         clock.sendFrame(time)
