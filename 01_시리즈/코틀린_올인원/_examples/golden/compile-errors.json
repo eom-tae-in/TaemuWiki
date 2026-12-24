@@ -305,6 +305,10 @@
     { "file": "_examples/previews/src/compileErrors/kotlin/preview/UnusedReturnValueWarnings.kt", "line": 16, "name": "RETURN_VALUE_NOT_USED", "message": "Unused return value of 'uppercase'." },
     { "file": "_examples/previews/src/compileErrors/kotlin/preview/UnusedReturnValueWarnings.kt", "line": 34, "name": "RETURN_VALUE_NOT_USED", "message": "Unused return value of 'trim'." },
     { "file": "_examples/previews/src/compileErrors/kotlin/preview/UnusedReturnValueWarnings.kt", "line": 34, "name": "RETURN_VALUE_NOT_USED", "message": "Unused return value of 'trim'." },
-    { "file": "_examples/previews/src/compileErrors/kotlin/preview/UnusedReturnValueWarnings.kt", "line": 35, "name": "RETURN_VALUE_NOT_USED", "message": "Unused return value of 'length'." }
+    { "file": "_examples/previews/src/compileErrors/kotlin/preview/UnusedReturnValueWarnings.kt", "line": 35, "name": "RETURN_VALUE_NOT_USED", "message": "Unused return value of 'length'." },
+    { "file": "_examples/serialization/src/compileErrors/kotlin/ser/JsonEveryTime.kt", "line": 8, "name": "JSON_FORMAT_REDUNDANT", "message": "Redundant creation of Json format. Creating instances for each use can be slow." },
+    { "file": "_examples/serialization/src/compileErrors/kotlin/ser/NoSerializer.kt", "line": 10, "name": "SERIALIZER_NOT_FOUND", "message": "Serializer was not found for type 'Address'. To use a context serializer as the fallback, explicitly annotate type or property with '@Contextual'." },
+    { "file": "_examples/serialization/src/compileErrors/kotlin/ser/PlainParameter.kt", "line": 7, "name": "PRIMARY_CONSTRUCTOR_PARAMETER_IS_NOT_A_PROPERTY", "message": "This class is not serializable automatically because it has primary constructor parameters that are not properties." },
+    { "file": "_examples/serialization/src/compileErrors/kotlin/ser/TransientWithoutDefault.kt", "line": 9, "name": "TRANSIENT_MISSING_INITIALIZER", "message": "This property is marked as @Transient and therefore must have an initializing expression." }
   ]
 }

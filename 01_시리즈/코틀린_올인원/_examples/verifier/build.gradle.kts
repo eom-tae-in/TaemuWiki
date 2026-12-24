@@ -9,8 +9,11 @@ dependencies {
     implementation(project(":core"))
     implementation(project(":concurrency"))
     implementation(project(":java-interop"))
+    implementation(project(":serialization"))
+    implementation(libs.kotlinx.serialization.json)
     implementation(libs.jspecify)
     implementation(libs.kotlin.compiler.embeddable)
+    implementation(libs.kotlin.serialization.compiler.plugin)
 }
 
 val kotlinVersion = libs.versions.kotlin.get()
@@ -32,11 +35,15 @@ tasks.register<JavaExec>("verifyCompileErrors") {
             "--dir", examplesDir.resolve("concurrency/src/compileErrors/kotlin").absolutePath,
             "--dir", examplesDir.resolve("java-interop/src/compileErrors/kotlin").absolutePath,
             "--dir", examplesDir.resolve("previews/src/compileErrors/kotlin").absolutePath,
-            "--stdlib", libraryJar("kotlin-stdlib-"),
+            "--dir", examplesDir.resolve("serialization/src/compileErrors/kotlin").absolutePath,
+            "--stdlib", libraryJar("kotlin-stdlib-$kotlinVersion"),
             "--library", libraryJar("kotlinx-coroutines-core-jvm-"),
             "--library", libraryJar("core-jvm"),
             "--library", libraryJar("java-interop"),
             "--library", libraryJar("jspecify-"),
+            "--library", libraryJar("kotlinx-serialization-core-jvm-"),
+            "--library", libraryJar("kotlinx-serialization-json-jvm-"),
+            "--plugin", libraryJar("kotlin-serialization-compiler-plugin-embeddable-"),
         )
     })
 }
@@ -52,11 +59,15 @@ tasks.register<JavaExec>("writeCompileErrorReport") {
             "--dir", examplesDir.resolve("concurrency/src/compileErrors/kotlin").absolutePath,
             "--dir", examplesDir.resolve("java-interop/src/compileErrors/kotlin").absolutePath,
             "--dir", examplesDir.resolve("previews/src/compileErrors/kotlin").absolutePath,
-            "--stdlib", libraryJar("kotlin-stdlib-"),
+            "--dir", examplesDir.resolve("serialization/src/compileErrors/kotlin").absolutePath,
+            "--stdlib", libraryJar("kotlin-stdlib-$kotlinVersion"),
             "--library", libraryJar("kotlinx-coroutines-core-jvm-"),
             "--library", libraryJar("core-jvm"),
             "--library", libraryJar("java-interop"),
             "--library", libraryJar("jspecify-"),
+            "--library", libraryJar("kotlinx-serialization-core-jvm-"),
+            "--library", libraryJar("kotlinx-serialization-json-jvm-"),
+            "--plugin", libraryJar("kotlin-serialization-compiler-plugin-embeddable-"),
             "--report", examplesDir.resolve("golden/compile-errors.json").absolutePath,
             "--root", examplesDir.parentFile.absolutePath,
         )

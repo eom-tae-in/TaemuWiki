@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 176
+  planned: 168
   draft: 1
-  review: 299
+  review: 307
   verified: 0
   outdated: 0
 byPhase:
@@ -45,9 +45,9 @@ byPhase:
     outdated: 0
   '5':
     total: 59
-    planned: 50
+    planned: 42
     draft: 0
-    review: 9
+    review: 17
     verified: 0
     outdated: 0
   '6':
@@ -1401,6 +1401,46 @@ written:
     checked_on: '2026-12-24'
   - id: 35-05
     file: 35-05_API_레퍼런스의_버전·플랫폼_표기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 36-01
+    file: 36-01_직렬화_개념
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 36-02
+    file: 36-02_kotlinx.serialization_기초
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 36-03
+    file: 36-03_직렬화_세부_설정
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 36-04
+    file: 36-04_다형성_직렬화
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 36-05
+    file: 36-05_KSerializer로_직렬화기_만들기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 36-06
+    file: 36-06_JSON_외_직렬화_형식
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 36-07
+    file: 36-07_직렬화_플러그인의_생성_코드(심화)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 36-99
+    file: 36-99_직렬화_복습
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
