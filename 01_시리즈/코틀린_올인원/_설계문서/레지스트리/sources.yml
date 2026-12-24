@@ -488,3 +488,10 @@ sources:
   openjdk:jep-534: { url: "https://openjdk.org/jeps/534", kind: docs, checked: 2026-12-24, note: "작은 객체 머리말이 기본(JDK 27)" }
   repo:kotlinx-benchmark: { url: "https://github.com/Kotlin/kotlinx-benchmark", kind: repo, checked: 2026-12-24, note: "0.6.0. Alpha. JVM에서는 JMH를 쓴다" }
   repo:jmh: { url: "https://github.com/openjdk/jmh", kind: repo, checked: 2026-12-24, note: "예제 08 DeadCode, 10 ConstantFold" }
+  rfc:9110: { url: "https://www.rfc-editor.org/rfc/rfc9110.html", kind: spec, checked: 2026-12-24, note: "HTTP 의미. 메서드, 상태 코드, 멱등" }
+  rfc:9112: { url: "https://www.rfc-editor.org/rfc/rfc9112.html", kind: spec, checked: 2026-12-24, note: "HTTP/1.1 메시지 모양. Host는 필수" }
+  rfc:8259: { url: "https://www.rfc-editor.org/rfc/rfc8259.html", kind: spec, checked: 2026-12-24, note: "JSON. 숫자 범위, UTF-8, 이름 중복" }
+  mdn:cors: { url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS", kind: docs, checked: 2026-12-24 }
+  mdn:dom: { url: "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model", kind: docs, checked: 2026-12-24 }
+  mdn:microtask-guide: { url: "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide", kind: docs, checked: 2026-12-24 }
+  ietf:idempotency-key: { url: "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/", kind: spec, checked: 2026-12-24, note: "표준 초안" }

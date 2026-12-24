@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 185
+  planned: 181
   draft: 1
-  review: 290
+  review: 294
   verified: 0
   outdated: 0
 byPhase:
@@ -45,9 +45,9 @@ byPhase:
     outdated: 0
   '5':
     total: 59
-    planned: 59
+    planned: 55
     draft: 0
-    review: 0
+    review: 4
     verified: 0
     outdated: 0
   '6':
@@ -229,6 +229,26 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-23'
+  - id: 06-01
+    file: 06-01_HTTP_기초
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 06-02
+    file: 06-02_데이터_형식과_JSON
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 06-03
+    file: 06-03_클라이언트·서버와_API
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 06-04
+    file: 06-04_브라우저_실행_환경
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
   - id: 07-01
     file: 07-01_한눈에_보는_코틀린
     status: review
