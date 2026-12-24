@@ -488,6 +488,36 @@ sources:
   kotlin-docs:type-safe-builders: { url: "https://kotlinlang.org/docs/type-safe-builders.html", kind: docs, checked: 2026-12-24, note: "DslMarker가 듣는 자리" }
   kotlin-spec:overload-resolution: { url: "https://kotlinlang.org/spec/overload-resolution.html", kind: spec, checked: 2026-12-24, note: "암시적 수신 객체의 우선순위. 명세는 언어 버전 1.9 기준" }
   keep:dsl-marker: { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0057-scope-control-for-implicit-receivers.md", kind: keep, checked: 2026-12-24 }
+  ktor-docs:server-engines: { url: "https://ktor.io/docs/server-engines.html", kind: docs, checked: 2026-12-24 }
+  ktor-docs:server-plugins: { url: "https://ktor.io/docs/server-plugins.html", kind: docs, checked: 2026-12-24 }
+  ktor-docs:server-custom-plugins: { url: "https://ktor.io/docs/server-custom-plugins.html", kind: docs, checked: 2026-12-24 }
+  ktor-docs:server-status-pages: { url: "https://ktor.io/docs/server-status-pages.html", kind: docs, checked: 2026-12-24 }
+  ktor-docs:server-serialization: { url: "https://ktor.io/docs/server-serialization.html", kind: docs, checked: 2026-12-24 }
+  ktor-docs:client-engines: { url: "https://ktor.io/docs/client-engines.html", kind: docs, checked: 2026-12-24 }
+  ktor-docs:client-timeout: { url: "https://ktor.io/docs/client-timeout.html", kind: docs, checked: 2026-12-24 }
+  ktor-docs:client-request-retry: { url: "https://ktor.io/docs/client-request-retry.html", kind: docs, checked: 2026-12-24 }
+  ktor-docs:client-response-validation: { url: "https://ktor.io/docs/client-response-validation.html", kind: docs, checked: 2026-12-24 }
+  ktor-docs:server-testing: { url: "https://ktor.io/docs/server-testing.html", kind: docs, checked: 2026-12-24 }
+  ktor-docs:client-testing: { url: "https://ktor.io/docs/client-testing.html", kind: docs, checked: 2026-12-24 }
+  ktor-docs:server-configuration-file: { url: "https://ktor.io/docs/server-configuration-file.html", kind: docs, checked: 2026-12-24 }
+  ktor-docs:server-fatjar: { url: "https://ktor.io/docs/server-fatjar.html", kind: docs, checked: 2026-12-24 }
+  ktor-docs:server-deployment: { url: "https://ktor.io/docs/server-deployment.html", kind: docs, checked: 2026-12-24 }
+  ktor-docs:docker: { url: "https://ktor.io/docs/docker.html", kind: docs, checked: 2026-12-24 }
+  ktor-docs:whats-new-360: { url: "https://ktor.io/docs/whats-new-360.html", kind: docs, checked: 2026-12-24 }
+  ktor-docs:releases: { url: "https://ktor.io/docs/releases.html", kind: docs, checked: 2026-12-24 }
+  ktor-docs:server-http-request-lifecycle: { url: "https://ktor.io/docs/server-http-request-lifecycle.html", kind: docs, checked: 2026-12-24 }
+  ktor-docs:server-request-validation: { url: "https://ktor.io/docs/server-request-validation.html", kind: docs, checked: 2026-12-24 }
+  ktor-docs:server-dependency-injection: { url: "https://ktor.io/docs/server-dependency-injection.html", kind: docs, checked: 2026-12-24 }
+  repo:ktor-changelog: { url: "https://github.com/ktorio/ktor/blob/3.6.3/CHANGELOG.md", kind: repo, checked: 2026-12-24, note: "3.6.3까지의 변경 기록" }
+  repo:ktor-call-pipeline: { url: "https://github.com/ktorio/ktor/blob/3.6.3/ktor-server/ktor-server-core/common/src/io/ktor/server/application/ApplicationCallPipeline.kt", kind: repo, checked: 2026-12-24, note: "요청 파이프라인의 여섯 단계" }
+  repo:ktor-pipeline: { url: "https://github.com/ktorio/ktor/blob/3.6.3/ktor-utils/common/src/io/ktor/util/pipeline/SuspendFunctionGun.kt", kind: repo, checked: 2026-12-24, note: "끼어든 함수를 차례로 부르는 고리" }
+  repo:ktor-common-hooks: { url: "https://github.com/ktorio/ktor/blob/3.6.3/ktor-server/ktor-server-core/common/src/io/ktor/server/application/hooks/CommonHooks.kt", kind: repo, checked: 2026-12-24, note: "CallSetup, CallFailed, ResponseSent가 끼어드는 단계" }
+  repo:ktor-plugin-builder: { url: "https://github.com/ktorio/ktor/blob/3.6.3/ktor-server/ktor-server-core/common/src/io/ktor/server/application/PluginBuilder.kt", kind: repo, checked: 2026-12-24, note: "onCall, onCallReceive, onCallRespond가 끼어드는 단계" }
+  repo:ktor-netty-engine: { url: "https://github.com/ktorio/ktor/blob/3.6.3/ktor-server/ktor-server-netty/jvm/src/io/ktor/server/netty/NettyApplicationEngine.kt", kind: repo, checked: 2026-12-24, note: "stop()이 하는 일" }
+  repo:ktor-cio-engine: { url: "https://github.com/ktorio/ktor/blob/3.6.3/ktor-server/ktor-server-cio/common/src/io/ktor/server/cio/CIOApplicationEngine.kt", kind: repo, checked: 2026-12-24, note: "stopSuspend()가 하는 일" }
+  repo:ktor-fallback: { url: "https://github.com/ktorio/ktor/blob/3.6.3/ktor-server/ktor-server-core/common/src/io/ktor/server/engine/BaseApplicationResponse.kt", kind: repo, checked: 2026-12-24, note: "잡지 않은 예외의 답" }
+  repo:ktor-default-json: { url: "https://github.com/ktorio/ktor/blob/3.6.3/ktor-shared/ktor-serialization/ktor-serialization-kotlinx/ktor-serialization-kotlinx-json/common/src/io/ktor/serialization/kotlinx/json/JsonSupport.kt", kind: repo, checked: 2026-12-24, note: "DefaultJson의 설정" }
+  repo:ktor-cio-client: { url: "https://github.com/ktorio/ktor/blob/3.6.3/ktor-client/ktor-client-cio/common/src/io/ktor/client/engine/cio/CIOEngineConfig.kt", kind: repo, checked: 2026-12-24, note: "requestTimeout 15초" }
   ktor-docs:server-routing: { url: "https://ktor.io/docs/server-routing.html", kind: docs, checked: 2026-12-24 }
   repo:ktor-routing: { url: "https://github.com/ktorio/ktor/blob/3.6.3/ktor-server/ktor-server-core/common/src/io/ktor/server/routing/RoutingNode.kt", kind: repo, checked: 2026-12-24, note: "RoutingContext와 Route의 @KtorDsl이 주석 처리됨(KTOR-8809)" }
   repo:kotlinx-html: { url: "https://github.com/Kotlin/kotlinx.html", kind: repo, checked: 2026-12-24, note: "0.12.0" }
@@ -651,3 +681,5 @@ sources:
   micrometer:timers: { url: "https://docs.micrometer.io/micrometer/reference/concepts/timers.html", kind: docs, checked: 2026-12-24 }
   micrometer:histograms: { url: "https://docs.micrometer.io/micrometer/reference/concepts/histogram-quantiles.html", kind: docs, checked: 2026-12-24, note: "앱이 계산한 백분위수는 합칠 수 없다" }
   java-docs:diagnostic-tools: { url: "https://docs.oracle.com/en/java/javase/21/troubleshoot/diagnostic-tools.html", kind: docs, checked: 2026-12-24, note: "jcmd와 JFR.dump" }
+  java-docs:virtual-threads: { url: "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html", kind: docs, checked: 2026-12-24, note: "풀을 만들지 말고 세마포어로 수를 막기, jdk.VirtualThreadPinned" }
+  java-docs:httpserver: { url: "https://docs.oracle.com/en/java/javase/21/docs/api/jdk.httpserver/com/sun/net/httpserver/HttpServer.html", kind: api, checked: 2026-12-24, note: "stop의 기다리는 초" }
