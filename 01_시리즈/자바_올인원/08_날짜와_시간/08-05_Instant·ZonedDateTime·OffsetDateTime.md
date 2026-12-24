@@ -386,6 +386,6 @@ JDK 25 소스에서 `ZoneId`는 `public abstract sealed class ZoneId ... permits
 
 ### 🔗 근거
 
-- 실행 확인(JDK 25.0.4.1, tzdb 2026b): `Three.java`(①~⑤), `DstMath.java`(①~⑤: 정오 vs 13:00, `OffsetDateTime` 오프셋 고정, gap·`ofStrict`, overlap·`ofLocal`, 겹침 구간 시간 단위 이동), `Zones.java`(①~④: `ZoneRegion`/`ZoneOffset`, UTC `equals`, 대괄호 유무, 모순 문자열), `Storage.java`(멕시코 규칙 변경 재현), 예측·퀴즈 코드, `Instant.parse` 오프셋 없음 실패·`+09:00` 허용
+- 실행 확인(JDK 25.0.4.1, tzdb 2026b): `Three.java`(①\~⑤), `DstMath.java`(①\~⑤: 정오 vs 13:00, `OffsetDateTime` 오프셋 고정, gap·`ofStrict`, overlap·`ofLocal`, 겹침 구간 시간 단위 이동), `Zones.java`(①\~④: `ZoneRegion`/`ZoneOffset`, UTC `equals`, 대괄호 유무, 모순 문자열), `Storage.java`(멕시코 규칙 변경 재현), 예측·퀴즈 코드, `Instant.parse` 오프셋 없음 실패·`+09:00` 허용
 - JDK 25 소스: `java.time.ZonedDateTime#plus`(`isDateBased` → `resolveLocal`/`resolveInstant`), `ofLocal`·`ofStrict` Javadoc(gap은 "adjusted to be later by the length of the gap", overlap은 "earlier offset"), `ZoneId`(`sealed … permits ZoneOffset, ZoneRegion`), `DateTimeFormatter.ISO_INSTANT` Javadoc(파싱 시 오프셋을 UTC로 변환), `OffsetDateTime.timeLineOrder`
 - JDBC 4.2 · IETF RFC 9557(Date and Time on the Internet: Timestamps with Additional Information, 2024) · RFC 3339

@@ -75,8 +75,8 @@ a.add(a.text(CX - 8, 166, "↓ 시간", size=9.6, color=MUTED, anchor="end"), sh
 state(668, 160, "LISTEN", "green", [1])
 for k, (t, d) in enumerate([("SYN 큐", "반쯤 맺은 연결"), ("accept 큐", "다 맺은 연결 · backlog")]):
     y = 206 + k * 76
-    a.add(a.rect(592, y, 164, 62, "#FFFFFF", C["green"][0], rx=8, sw=1.3) + a.text(604, y + 20, t, size=11.5, weight="700", color=C["green"][0])
-          + a.text(604, y + 40, d, size=10, color=SUB), show=[1, 2, 3, 4])
+    a.add(a.rect(592, y, 164, 66, "#FFFFFF", C["green"][0], rx=8, sw=1.3) + a.text(604, y + 19, t, size=12, weight="700", color=C["green"][0])
+          + a.text(604, y + 37, d, size=12, color=SUB), show=[1, 2, 3, 4])
 a.add(a.text(260, 214, "new ServerSocket(41887, backlog)", size=11, color=TEXT, weight="700")
       + a.text(260, 236, "= socket() + bind() + listen()", size=10.6, color=SUB)
       + a.text(260, 268, "연결을 맺는 건 커널이에요.", size=11, color=TEXT, weight="700")
@@ -94,8 +94,8 @@ seg(Y0 + 128, True, "ACK  seq=1  ack=1", "blue", [4])
 state(126, 160, "SYN_SENT", "yellow", [2, 3])
 state(126, 160, "ESTABLISHED", "blue", [4, 5])
 # 큐 안의 연결 토큰
-a.add(a.rect(604, 250, 140, 14, C["yellow"][1], C["yellow"][0], rx=4, sw=1) + mono(674, 260.5, "클라 :48212", size=9.4, anchor="middle"), show=[2, 3, 4], pos={4: (0, 76)})
-a.add(a.badge(612, 360, "accept() → Socket", "green", size=10.5), show=[4])
+a.add(a.rect(604, 249, 140, 18, C["yellow"][1], C["yellow"][0], rx=4, sw=1) + mono(674, 262.2, "클라 :48212", size=12, anchor="middle"), show=[2, 3, 4], pos={4: (0, 76)})
+a.add(a.badge(612, 360, "accept() → Socket", "green", size=12), show=[4])
 strip("Socket c = new Socket(\"127.0.0.1\", 41887);   // connect() = SYN을 보내고 SYN,ACK를 기다림", [2, 3])
 note(["connect()는 SYN을 보내요. 순서 번호(seq)는 이 방향 바이트에 매길 번호의 시작이에요.",
       "SYN에는 옵션이 붙어요: MSS(받을 수 있는 최대 데이터) 65495 = 65535 − IP 20 − TCP 20.",

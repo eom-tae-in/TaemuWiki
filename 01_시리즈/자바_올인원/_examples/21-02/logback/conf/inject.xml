@@ -1,0 +1,7 @@
+<configuration>
+  <appender name="PLAIN" class="ch.qos.logback.core.ConsoleAppender"><encoder><pattern>평문     09:00:00 %level %logger - %msg%n</pattern></encoder></appender>
+  <appender name="SAFE" class="ch.qos.logback.core.ConsoleAppender"><encoder><pattern>replace  09:00:00 %level %logger - %replace(%msg){"[\r\n]+", "⏎"}%n</pattern></encoder></appender>
+  <appender name="JSON" class="ch.qos.logback.core.ConsoleAppender"><encoder class="ch.qos.logback.classic.encoder.JsonEncoder">
+    <withSequenceNumber>false</withSequenceNumber><withTimestamp>false</withTimestamp><withNanoseconds>false</withNanoseconds><withThreadName>false</withThreadName><withContext>false</withContext></encoder></appender>
+  <root level="INFO"><appender-ref ref="PLAIN"/><appender-ref ref="SAFE"/><appender-ref ref="JSON"/></root>
+</configuration>

@@ -128,7 +128,7 @@ ctx.getBean(MenuCacheWarmer.class).warmUp();                    // ⑤ 시작 �
 | 시작 부품 | 명부의 `BootstrapRegistryInitializer`·`ApplicationContextInitializer`·`ApplicationListener` | `add…()` 메서드 |
 | 메인 클래스 | 호출 스택에서 `main` 메서드를 가진 **첫 프레임** | `setMainApplicationClass()` |
 
-**웹 타입 추론(Boot 4.0.1+)**: 모듈이 명부에 등록한 `WebApplicationType.Deducer`에게 먼저 물어요. `spring-boot-webmvc`의 판정기가 `@Order(10)`으로 WebFlux 판정기보다 앞서서, **MVC와 WebFlux가 함께 있으면 `SERVLET`**이에요(`WebClient`를 쓰려고 WebFlux를 넣은 MVC 앱). 아무도 답하지 않으면 `jakarta.servlet.Servlet`과 `ConfigurableWebApplicationContext`가 둘 다 있을 때 `SERVLET`, 아니면 `NONE`이에요.
+**웹 타입 추론(Boot 4.0.1+)**: 모듈이 명부에 등록한 `WebApplicationType.Deducer`에게 먼저 물어요. `spring-boot-webmvc`의 판정기가 `@Order(10)`으로 WebFlux 판정기보다 앞서서, **MVC와 WebFlux가 함께 있으면 `SERVLET`이에요**(`WebClient`를 쓰려고 WebFlux를 넣은 MVC 앱). 아무도 답하지 않으면 `jakarta.servlet.Servlet`과 `ConfigurableWebApplicationContext`가 둘 다 있을 때 `SERVLET`, 아니면 `NONE`이에요.
 
 ### 4.3 Runner · 실패 분석 · 시작 시간
 

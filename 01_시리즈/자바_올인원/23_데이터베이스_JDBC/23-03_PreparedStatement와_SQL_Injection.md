@@ -7,7 +7,7 @@ since: "JDK 1.1 (JDBC 1.0)"
 checked_jdk: 25
 status: review
 prereq: ["[[23-02_Connection·Statement·ResultSet_기초]]", "[[23-01_JDBC_아키텍처]]"]
-aliases: [PreparedStatement, SQL Injection, SQL 주입, 매개변수 바인딩, 바인드 변수, placeholder, 자리 표시자, setString, setObject, setNull, clearParameters, ParameterMetaData, 확장 질의, Parse, Bind, 서버 쪽 준비된 문장, prepareThreshold, 허용 목록, 화이트리스트, ORDER BY 매개변수, IN 목록, LIKE ESCAPE, 2차 주입, MyBatis ${}, enquoteLiteral]
+aliases: [PreparedStatement, SQL Injection, SQL 주입, 매개변수 바인딩, 바인드 변수, placeholder, 자리 표시자, setString, setObject, setNull, clearParameters, ParameterMetaData, 확장 질의, Parse, Bind, 서버 쪽 준비된 문장, prepareThreshold, 허용 목록, 화이트리스트, ORDER BY 매개변수, IN 목록, LIKE ESCAPE, 2차 주입, "MyBatis ${}", enquoteLiteral]
 tags: [java/jdbc, level/3, interview]
 ---
 

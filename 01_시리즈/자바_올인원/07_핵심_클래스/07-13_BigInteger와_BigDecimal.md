@@ -79,7 +79,7 @@ scale은 **음수**일 수도 있어요. `1E+3`은 `1 × 10³`이에요. `precis
 - ② **`new BigDecimal(double)`을 쓰지 마세요.** `double`로 바뀌는 순간 이미 오차가 들어가 있고, 생성자는 그 오차까지 **정확히** 옮겨요. 문자열 생성자 `new BigDecimal("0.1")`이나, `double`밖에 없다면 `BigDecimal.valueOf(0.1)`(내부적으로 `Double.toString`을 거쳐 `"0.1"`)을 쓰세요.
 - ④ **`equals`는 scale까지 비교**해요. `2.0`과 `2.00`은 다른 값으로 보고, `HashSet`·`HashMap`에 둘 다 들어가요. `compareTo`는 값만 비교해서 `TreeSet`에는 하나만 남아요. 같은 데이터가 컬렉션 종류에 따라 다르게 동작하는 거예요(04-17의 "`equals`와 `compareTo`의 일관성"을 일부러 어긴 클래스예요).
   - 값 비교는 **`compareTo(…) == 0`**, 키로 쓸 땐 **`stripTrailingZeros()`로 정규화**하거나 scale을 고정(`setScale(2)`)해서 넣으세요.
-- ⑤ `toString()`은 지수 표기(`1E+2`, `1E-7`)를 쓸 수 있어요. 화면이나 파일에는 **`toPlainString()`**을 쓰세요(07-09의 실무 사고에서도 이걸 썼어요).
+- ⑤ `toString()`은 지수 표기(`1E+2`, `1E-7`)를 쓸 수 있어요. 화면이나 파일에는 **`toPlainString()`을** 쓰세요(07-09의 실무 사고에서도 이걸 썼어요).
 - ⑥ 불변이라 `add`의 결과를 받아야 해요. `price = price.add(…)`.
 
 > [!example]- 🔮 예측해 보기: 출력은? (클릭해서 정답 확인)
@@ -291,6 +291,6 @@ private final transient long intCompact;        // 정수 부분이 long에 들�
 
 ### 🔗 근거
 
-- 실행 확인(JDK 25.0.4): `Basics.java`(①~⑥), `Rounding.java`(8모드 × 10값), `Divide.java`(①~⑤), `BigInts.java`(①~⑥), `MoneyCost.java`(double 오차 999999.9998389754, long 0~13ms, BigDecimal 128~196ms), `javap -p java.math.BigDecimal`(필드 5개), 예측·퀴즈 코드
+- 실행 확인(JDK 25.0.4): `Basics.java`(①\~⑥), `Rounding.java`(8모드 × 10값), `Divide.java`(①\~⑤), `BigInts.java`(①\~⑥), `MoneyCost.java`(double 오차 999999.9998389754, long 0\~13ms, BigDecimal 128\~196ms), `javap -p java.math.BigDecimal`(필드 5개), 예측·퀴즈 코드
 - `java.math.BigDecimal` Javadoc(클래스 설명의 scale·equals 주의, `BigDecimal(double)`의 "unpredictable" 경고, 연산별 선호 scale 표), `RoundingMode` Javadoc(모드별 예시 표), `BigInteger` Javadoc(`isProbablePrime`, `parallelMultiply` `@since 19`)
 - JSR 13 (Decimal Arithmetic Enhancement) · IEEE 754-2008 십진 반올림

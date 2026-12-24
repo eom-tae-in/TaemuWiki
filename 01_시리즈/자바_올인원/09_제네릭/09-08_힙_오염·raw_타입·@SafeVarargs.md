@@ -336,7 +336,7 @@ JLS §4.8은 raw 타입 `C`의 **생성자·인스턴스 메서드·인스턴스
 
 ### 🔗 근거
 
-- 실행 확인(JDK 25.0.4.1): `HeapPollution.java`(①~④), `Varargs.java`(경고 4개, (a)~(d)), `RawErrors.java`(오류 3개), `javap -c`(`anewarray java/util/List`, `anewarray java/lang/Object`), 퀴즈 1(`-Xlint:varargs` 경고), 퀴즈 2(`3 [1, 2, 셋]` 후 CCE)
+- 실행 확인(JDK 25.0.4.1): `HeapPollution.java`(①\~④), `Varargs.java`(경고 4개, (a)\~(d)), `RawErrors.java`(오류 3개), `javap -c`(`anewarray java/util/List`, `anewarray java/lang/Object`), 퀴즈 1(`-Xlint:varargs` 경고), 퀴즈 2(`3 [1, 2, 셋]` 후 CCE)
 - JLS §4.8(raw 타입), §4.12.2(힙 오염), §5.1.9(unchecked 변환), §9.6.4.7(`@SafeVarargs`), §15.12.4.2(가변인자 호출의 배열 생성)
 - JDK 25 소스 `java.lang.SafeVarargs`(`@since 1.7`), `java.util.List.of`·`java.util.Arrays.asList`(`@SafeVarargs` + `@SuppressWarnings("varargs")`), `Collections.checkedList`
 - JSR 334(Project Coin) · JEP 213 · Joshua Bloch, 『Effective Java』 3판 아이템 26(raw 타입은 사용하지 말라)·27(비검사 경고를 제거하라)·32(제네릭과 가변인수를 함께 쓸 때는 신중하라)

@@ -48,7 +48,7 @@ finalize       만들기 676~832 ms (338~416 ns/개) · 모두 정리될 때까�
 Cleaner 등록   만들기 370~713 ms (185~356 ns/개) · 모두 정리될 때까지 0.9~1.4초 · GC 시간 0.7~1.1초
 ```
 
-`finalize`가 있으면 만들기만 **17~20배** 느려졌고(등록 1번 단계), GC 시간이 5 ms에서 1~2초로 뛰었어요. 금방 죽었어야 할 객체가 2번 단계에서 살아남아 생존 공간과 Old로 복사됐으니까요. 반면 **빈 `finalize`는 거의 공짜**였어요. HotSpot의 클래스 파일 해석기는 `finalize()`가 `return` 하나뿐이면 그 클래스를 "종료자 없음"으로 표시해 등록 자체를 건너뛰어요(🔮).
+`finalize`가 있으면 만들기만 **17\~20배** 느려졌고(등록 1번 단계), GC 시간이 5 ms에서 1\~2초로 뛰었어요. 금방 죽었어야 할 객체가 2번 단계에서 살아남아 생존 공간과 Old로 복사됐으니까요. 반면 **빈 `finalize`는 거의 공짜**였어요. HotSpot의 클래스 파일 해석기는 `finalize()`가 `return` 하나뿐이면 그 클래스를 "종료자 없음"으로 표시해 등록 자체를 건너뛰어요(🔮).
 
 실습 ②는 16 MiB 배열을 쥔 객체 하나를 버리고 GC를 두 번 불렀어요.
 
@@ -206,7 +206,7 @@ java.desktop 25개 (이미지 입출력 스트림, Graphics, 사운드 등) · j
 **핵심 정리** — `finalize`는 JDK 18부터 제거 예정이고 `--finalization=disabled`로 끌 수 있어요(실측 호출 0번, Finalizer 스레드 없음). JDK 25의 `java.base`에는 빈 껍데기만 남았어요(실측 27,054개 중 37개, 대부분 데스크톱·LDAP). JFR `jdk.FinalizerStatistics`와 disabled 테스트로 점검하세요.
 
 > [!example]- 🔮 예측해 보기: `class A { protected void finalize() { cleanup(); } }`를 상속한 `class B extends A { protected void finalize() { } }`의 객체 200만 개를 만들면 `A`의 객체처럼 느릴까요? (클릭해서 정답 확인)
-> **정답**: **안 느려요.** HotSpot은 클래스를 읽을 때 `finalize()`가 `return` 하나뿐이면 "빈 종료자"로 보고, 그 클래스에는 종료자 표시를 하지 않아요. 부모 `A`에 종료자가 있어도 `B`가 빈 `finalize()`로 덮었으면 `B`의 객체는 등록되지 않아요. 실측으로 빈 `finalize` 객체는 개당 24~29 ns(보통 16~20 ns), 내용 있는 `finalize`는 338~416 ns였어요. 대신 `B` 객체에서는 `A`의 `cleanup()`도 영영 안 불려요. 원래 `finalize()`를 덮으면 `super.finalize()`를 불러야 부모의 정리가 실행되니, 빈 메서드로 덮는 건 "부모의 정리를 끈다"는 뜻이에요.
+> **정답**: **안 느려요.** HotSpot은 클래스를 읽을 때 `finalize()`가 `return` 하나뿐이면 "빈 종료자"로 보고, 그 클래스에는 종료자 표시를 하지 않아요. 부모 `A`에 종료자가 있어도 `B`가 빈 `finalize()`로 덮었으면 `B`의 객체는 등록되지 않아요. 실측으로 빈 `finalize` 객체는 개당 24\~29 ns(보통 16\~20 ns), 내용 있는 `finalize`는 338\~416 ns였어요. 대신 `B` 객체에서는 `A`의 `cleanup()`도 영영 안 불려요. 원래 `finalize()`를 덮으면 `super.finalize()`를 불러야 부모의 정리가 실행되니, 빈 메서드로 덮는 건 "부모의 정리를 끈다"는 뜻이에요.
 > **흔한 오해**: "`finalize`를 선언만 해도 GC가 느려진다" — HotSpot에서는 빈 `finalize`는 공짜예요. 비용은 내용이 있는 `finalize`에서 생겨요.
 > **더 생각해 보기**: `--finalization=disabled`에서는 어떨까요? → 내용이 있어도 아무 클래스에도 종료자 표시를 하지 않아요(HotSpot 소스의 `is_finalization_enabled()` 검사). 그래서 `Finalizer.register` 자체가 불리지 않아요.
 
@@ -381,7 +381,7 @@ DirectByteBuffer의 해제가 Reference Handler에서 바로 실행되는 건, �
 
 ### 🔗 근거
 
-- 실행 확인(JDK 25.0.4, 리눅스 6.18 x86_64, 2 CPU): `FinalizeCleaner.java`(① 200만 개 세 번: 보통 16~20 · 빈 finalize 24~29 · finalize 338~416 · Cleaner 185~356 ns/개, GC 시간 5~7 ms · 5~9 ms · 0.9~1.9 s · 0.7~1.1 s, ② +17 MiB → finalize만 GC 1번 뒤 +17, ③ finalize 839개 만에 OOM(6개 정리) · Cleaner 10초 1,147,879개 · 밀린 정리 1,141,493 · 힙 58 MiB, ④ 1만 개 중 0개 · Finalizer WAITING 우선순위 8, ⑤ 1번만 · 약한 참조 먼저 비워짐, ⑤-2 1,000 vs 0, ⑥ 10,000 vs 0 · +100 MiB, ⑦ 기본 182/300 · C1 300/300 · `-Xint` 0/10 · fence 0, ⑧ 1 → 101 → 1, ⑨ 0번 · 스레드 없음, ⑩ 27,054개 중 37개), JFR `jdk.FinalizerStatistics` 출력, `javap -c`로 `ThreadPoolExecutor.finalize`·`Enum.finalize` 몸체 확인, 퀴즈 2(`1 true 1 false 1`, 기본 세 번 + Serial·Parallel·ZGC, disabled `0 false 0 false 1`)
+- 실행 확인(JDK 25.0.4, 리눅스 6.18 x86_64, 2 CPU): `FinalizeCleaner.java`(① 200만 개 세 번: 보통 16\~20 · 빈 finalize 24\~29 · finalize 338\~416 · Cleaner 185\~356 ns/개, GC 시간 5\~7 ms · 5\~9 ms · 0.9\~1.9 s · 0.7\~1.1 s, ② +17 MiB → finalize만 GC 1번 뒤 +17, ③ finalize 839개 만에 OOM(6개 정리) · Cleaner 10초 1,147,879개 · 밀린 정리 1,141,493 · 힙 58 MiB, ④ 1만 개 중 0개 · Finalizer WAITING 우선순위 8, ⑤ 1번만 · 약한 참조 먼저 비워짐, ⑤-2 1,000 vs 0, ⑥ 10,000 vs 0 · +100 MiB, ⑦ 기본 182/300 · C1 300/300 · `-Xint` 0/10 · fence 0, ⑧ 1 → 101 → 1, ⑨ 0번 · 스레드 없음, ⑩ 27,054개 중 37개), JFR `jdk.FinalizerStatistics` 출력, `javap -c`로 `ThreadPoolExecutor.finalize`·`Enum.finalize` 몸체 확인, 퀴즈 2(`1 true 1 false 1`, 기본 세 번 + Serial·Parallel·ZGC, disabled `0 false 0 false 1`)
 - ⚙️ HotSpot 소스(jdk25u): `classfile/classFileParser.cpp`(빈 종료자 검사, `is_finalization_enabled`), `interpreter/rewriter.cpp`(`rewrite_Object_init` → `_return_register_finalizer`)
 - JDK 소스(jdk25u): `java/lang/ref/Finalizer.java`(우선순위 `MAX_PRIORITY - 2`, 예외 무시), `java/lang/ref/Reference.java`(Reference Handler, `jdk.internal.ref.Cleaner` 직접 실행), `jdk/internal/ref/CleanerImpl.java`(`CleanableList`, `NODE_CAPACITY = 4096` — jdk23u에는 없고 jdk24u부터), `jdk/internal/ref/CleanerFactory.java`(`Common-Cleaner`), `java/io/FileCleanable.java`, `java/nio/Direct-X-Buffer.java.template`
 - JEP 421(Deprecate Finalization for Removal), JEP 513(Flexible Constructor Bodies), JLS 12.6(Finalization of Class Instances), `java.lang.ref.Cleaner`·`Reference.reachabilityFence` API 문서

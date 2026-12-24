@@ -87,6 +87,35 @@ JDK 25의 기본 잠금 방식(`LockingMode=2`, 경량 잠금)은 이렇게 해�
 
 부풀려진 모니터는 경합이 끝나도 바로 사라지지 않아요(실습의 "경합이 끝난 직후"). JVM의 **모니터 회수 스레드**(`MonitorDeflationThread`)가 주기적으로 안 쓰이는 모니터를 떼어 내고 원래 헤더를 되돌려요. 기본 설정은 쓰이는 모니터가 한도의 90%를 넘으면 0.25초마다, 아니어도 최소 60초마다 회수해요. 실습에서는 그 주기를 0.5초로 줄여(`-XX:GuaranteedAsyncDeflationInterval=500`) 1.5초 뒤 회수된 걸 확인했어요.
 
+> [!example]- 🔮 예측해 보기: 스레드 둘이 잠그면 무조건 부풀까? (클릭해서 정답 확인)
+> ```java
+> Object o = new Object();
+> Runnable lock = () -> { synchronized (o) { System.out.print(bits(o) + " "); } };   // 아래 2비트 출력
+>
+> // (가) 차례로: A가 완전히 끝난 뒤 B가 잠금
+> Thread a = new Thread(lock); a.start(); a.join();
+> Thread b = new Thread(lock); b.start(); b.join();
+> System.out.println(bits(o));
+>
+> // (나) 겹쳐서: main이 쥐고 있는 동안 C가 기다림
+> Thread c = new Thread(lock);
+> synchronized (o) {
+>     c.start();
+>     while (c.getState() != Thread.State.BLOCKED) Thread.onSpinWait();
+>     System.out.print(bits(o) + " ");
+> }
+> c.join();
+> System.out.println(bits(o));
+> ```
+> **정답**:
+> ```text
+> 00 00 01
+> 10 10 10
+> ```
+> **해설**: 부풀게 하는 건 "스레드가 여럿"이 아니라 **"겹쳐서 기다림"** 이에요. (가)는 두 스레드가 썼지만 시간이 겹치지 않아 둘 다 CAS 한 번으로 끝난 경량 잠금(`00`)이고, 다 쓰면 `01`로 돌아와요. (나)는 C가 잠들어 기다려야 하니 대기 줄이 있는 모니터가 필요해서 `10`이 됐고, 끝난 직후에도 회수 전이라 `10`이에요.
+> **흔한 오해**: "여러 스레드가 쓰는 객체의 락은 비싸다." 비용은 스레드 수가 아니라 **동시에 부딪히는 정도**로 정해져요. 스레드 200개가 써도 임계 구역이 짧아 거의 안 겹치면 싸요.
+> **더 생각해 보기**: 편향 락(5절)이 있던 시절이라면 (가)에서 B가 잠글 때 A에게 쏠린 편향을 취소하는 비용이 들었을 거예요. 확인 코드는 `_examples/13-07/quiz/Predict.java`예요.
+
 **핵심 정리** — 경합 없으면 CAS로 마크 워드를 `00`으로 바꾸고 스레드의 락 스택(8칸)에 기록(경량 잠금). 남이 쥐고 있으면 잠깐 스핀하고, 안 되면 `ObjectMonitor`를 만들어 연결한 뒤 잠든다(부풀림, `wait()`도 부풀림). 안 쓰는 모니터는 회수 스레드가 나중에 떼어 낸다(기본 최대 60초).
 
 ## 4. 얼마나 비싼가
@@ -96,9 +125,9 @@ JDK 25의 기본 잠금 방식(`LockingMode=2`, 경량 잠금)은 이렇게 해�
 | 방식 | 경합 없음 (스레드 1개) | 경합 있음 (스레드 2개) |
 |---|---|---|
 | 그냥 `int++` | 0.04 ns (JIT이 반복을 거의 없앰) | — (틀린 코드) |
-| `synchronized (LOCK) { int++ }` | 24.9~25.2 ns | 23.4~24.1 ns |
+| `synchronized (LOCK) { int++ }` | 24.9\~25.2 ns | 23.4\~24.1 ns |
 | `ReentrantLock` `lock`/`unlock` | 20.8 ns | 40.6~67.4 ns |
-| `AtomicInteger.incrementAndGet` | 9.4~9.5 ns | 14.3~16.9 ns |
+| `AtomicInteger.incrementAndGet` | 9.4\~9.5 ns | 14.3\~16.9 ns |
 
 - **경합 없는 `synchronized`는 수십 ns예요.** 잠글 때와 풀 때 CAS 한 번씩이 대부분이에요. 웹 요청 하나가 수 ms라면 무시할 만한 크기예요. "`synchronized`는 느리다"는 말은 경합과 긴 임계 영역 이야기예요(13-06).
 - **CAS 한 번으로 끝나는 `AtomicInteger`가 가장 빨라요.** 락은 잠그고 풀고 두 번, 원자적 변수는 한 번이니까요(14장).
@@ -118,7 +147,7 @@ for (int i = 0; i < 100_000_000; i++) {
 | 설정 | 1억 번 |
 |---|---|
 | 기본 (락 제거 켬) | **14 ms** (0.14 ns/번) |
-| `-XX:-EliminateLocks` | 2,543~2,596 ms (25.4~26.0 ns/번) |
+| `-XX:-EliminateLocks` | 2,543\~2,596 ms (25.4\~26.0 ns/번) |
 
 C2 컴파일러의 **탈출 분석**은 `local`이 메서드 밖으로 나가지 않는다는 걸 알아내고, "다른 스레드가 이 객체를 볼 수 없으니 잠글 필요가 없다"며 락을 통째로 지워요(**락 제거**, lock elision). 객체 할당까지 없애 185배 빨라졌어요. 비슷하게 같은 객체를 연달아 잠그는 코드는 하나로 합쳐요(**락 굵게 하기**, lock coarsening). 그래서 옛 `StringBuffer`·`Vector`가 지역 변수로만 쓰이면 생각보다 느리지 않을 수 있지만, 탈출 분석이 늘 성공하는 건 아니에요(메서드가 너무 크거나 객체가 다른 메서드로 넘어가면 실패해요).
 

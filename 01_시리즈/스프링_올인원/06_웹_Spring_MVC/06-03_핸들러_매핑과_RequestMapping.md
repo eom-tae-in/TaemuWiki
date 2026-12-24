@@ -29,7 +29,7 @@ tags: [spring, spring/web]
 
 > **한 줄 요약**: 스프링은 시작할 때 `@Controller` 메서드마다 **매핑 정보**(`RequestMappingInfo`: 경로 + 조건)를 등록하고, 요청이 오면 **조건이 모두 맞는 후보 중 가장 구체적인 것**을 골라요. 하나도 안 맞으면 어긋난 조건에 따라 404·405·415·406·400으로 답해요.
 
-🗺 **지금 어디쯤?** `웹` › `06 Spring Web MVC` › **핸들러 매핑과 @RequestMapping** — 앞 장에서 `DispatcherServlet`이 `HandlerMapping` → `HandlerAdapter` → 결과 처리로 요청을 넘기는 흐름을 봤어요. 이 장은 첫 단계 **"이 요청은 누가 맡지?"**만 확대해요. 다음 장에서는 고른 메서드의 파라미터에 요청 값을 넣어요.
+🗺 **지금 어디쯤?** `웹` › `06 Spring Web MVC` › **핸들러 매핑과 @RequestMapping** — 앞 장에서 `DispatcherServlet`이 `HandlerMapping` → `HandlerAdapter` → 결과 처리로 요청을 넘기는 흐름을 봤어요. 이 장은 첫 단계 **"이 요청은 누가 맡지?"만** 확대해요. 다음 장에서는 고른 메서드의 파라미터에 요청 값을 넣어요.
 
 ---
 
@@ -41,7 +41,7 @@ tags: [spring, spring/web]
 | **핸들러 매핑(HandlerMapping)** | 요청을 보고 맡을 핸들러를 **찾아 주는** 부품. `DispatcherServlet`이 여러 개를 순서대로 물어봐요 |
 | **요청 매핑 · 축약 애노테이션** | "이 URL·이 조건이면 이 핸들러"라는 연결 규칙(`@RequestMapping`) · HTTP 메서드를 미리 정해 둔 `@GetMapping` 등 |
 | **매칭 조건** | 경로 외에 요청이 만족해야 할 조건: HTTP 메서드, 파라미터(`params`), 헤더(`headers`), 보내는 형식(`consumes`), 받고 싶은 형식(`produces`) |
-| **경로 패턴** | `/menus/{id}`처럼 변수·와일드카드가 들어간 URL 틀. 스프링 7은 미리 파싱한 **`PathPattern`**으로 맞춰요 |
+| **경로 패턴** | `/menus/{id}`처럼 변수·와일드카드가 들어간 URL 틀. 스프링 7은 미리 파싱한 **`PathPattern`으로** 맞춰요 |
 | **구체성(specificity)** | 여러 패턴이 맞을 때 "더 좁게 맞는" 정도. 가장 구체적인 매핑이 이겨요 |
 | **트레일링 슬래시(trailing slash)** | URL 끝의 `/`. `/menus/1`과 `/menus/1/`은 스프링 6.0부터 **다른 주소**예요 |
 | **405 / 415 / 406** | 메서드가 안 맞음(Method Not Allowed) / 보낸 본문 형식이 안 맞음(Unsupported Media Type) / 원하는 응답 형식을 못 줌(Not Acceptable) |
@@ -130,7 +130,7 @@ flowchart LR
 | `{id:\d+}` | 정규식에 맞는 세그먼트만 변수로 | `/menus/abc`는 ✗ |
 | `{*path}` | 나머지 경로 전부를 변수로(앞의 `/` 포함) | `/images/{*path}` → `path=/coffee/a.png` |
 
-`PathPattern`은 패턴을 시작 때 **미리 파싱**하고, 요청 경로도 세그먼트 단위로 파싱해 맞춰요. 옛 **`AntPathMatcher`**는 문자열끼리 매번 비교했어요.
+`PathPattern`은 패턴을 시작 때 **미리 파싱**하고, 요청 경로도 세그먼트 단위로 파싱해 맞춰요. 옛 **`AntPathMatcher`는** 문자열끼리 매번 비교했어요.
 
 | | `AntPathMatcher` (옛 방식) | `PathPattern` (기본) |
 |---|---|---|
@@ -367,7 +367,7 @@ cafe.MenuAdminController#findForAdmin(long) mapped.
 > [!warning] ⚠️ 함정 3: 업그레이드 후 슬래시 붙은 호출만 404
 > **증상**: 스프링 5에서 7로 올린 뒤, 모바일 앱 구버전이 부르는 `/api/menus/`만 404예요.
 > **원인**: 트레일링 슬래시 매칭이 6.0에 꺼지고 7.0에 없어졌어요(오해 2).
-> **해결**: 6.2의 **`UrlHandlerFilter`**로 명시적으로 고쳐요. 아래 설정으로 실행하니 `/api/menus/1/`과 `/api/menus/`가 모두 200이었어요.
+> **해결**: 6.2의 **`UrlHandlerFilter`로** 명시적으로 고쳐요. 아래 설정으로 실행하니 `/api/menus/1/`과 `/api/menus/`가 모두 200이었어요.
 > ```java
 > @Bean
 > FilterRegistrationBean<UrlHandlerFilter> urlHandlerFilter() {
@@ -518,7 +518,7 @@ class CouponController {
 **문제 3. (설계 선택)** 스프링 5에서 7로 올리는데, 구버전 모바일 앱이 `GET /api/menus/`와 `POST /api/orders/`(JSON 본문)를 끝 슬래시를 붙여 불러요. 앱 강제 업데이트까지 석 달이 걸려요. 어떻게 할까요?
 
 > [!success]- 정답과 해설
-> 컨트롤러마다 `@GetMapping({"", "/"})`를 다는 건 지저분하고 빠뜨리기 쉬워요. **`UrlHandlerFilter.trailingSlashHandler("/api/**").wrapRequest()`**가 알맞아요. 서버 안에서 끝 `/`를 떼고 계속 처리하니 `POST`와 본문이 그대로예요. `redirect(PERMANENT_REDIRECT)`(308)는 왕복이 늘고 구버전 앱이 리다이렉트를 제대로 따르는지 확인해야 해요. 앞단 프록시 재작성도 좋아요. 어느 쪽이든 **보안 필터 앞**에 두고, 석 달 뒤 지우기 쉽게 범위를 `/api/**`로 좁혀요.
+> 컨트롤러마다 `@GetMapping({"", "/"})`를 다는 건 지저분하고 빠뜨리기 쉬워요. **`UrlHandlerFilter.trailingSlashHandler("/api/**").wrapRequest()`가** 알맞아요. 서버 안에서 끝 `/`를 떼고 계속 처리하니 `POST`와 본문이 그대로예요. `redirect(PERMANENT_REDIRECT)`(308)는 왕복이 늘고 구버전 앱이 리다이렉트를 제대로 따르는지 확인해야 해요. 앞단 프록시 재작성도 좋아요. 어느 쪽이든 **보안 필터 앞**에 두고, 석 달 뒤 지우기 쉽게 범위를 `/api/**`로 좁혀요.
 
 ---
 

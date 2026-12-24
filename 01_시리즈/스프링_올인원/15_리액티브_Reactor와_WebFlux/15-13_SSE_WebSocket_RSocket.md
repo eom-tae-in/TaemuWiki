@@ -19,15 +19,15 @@ tags: [spring, spring/reactive, spring/web]
 > 🎯 **이 장이 답하는 질문**: 서버가 먼저 보내야 하는 실시간 통신은 무엇으로 만들고, 셋은 어떻게 고를까?
 >
 > 이 장을 마치면,
-> - `Flux` + **`Sinks`**로 여러 구독자에게 실시간 이벤트를 보내는 **SSE**를 만들고, `Last-Event-ID`·하트비트의 역할을 설명할 수 있어요
-> - WebFlux **`WebSocketHandler`**로 에코·채팅(브로드캐스트)을 만들 수 있어요
+> - `Flux` + **`Sinks`로** 여러 구독자에게 실시간 이벤트를 보내는 **SSE**를 만들고, `Last-Event-ID`·하트비트의 역할을 설명할 수 있어요
+> - WebFlux **`WebSocketHandler`로** 에코·채팅(브로드캐스트)을 만들 수 있어요
 > - **RSocket**의 4가지 상호작용(요청-응답 · 보내고 잊기 · 요청-스트림 · 채널)을 `@MessageMapping`으로 만들고 호출할 수 있어요
-> - 클라이언트의 `take`·`limitRate`가 **네트워크 너머 서버의 `request(n)`**이 되는 것을 실행 결과로 보여줄 수 있어요
+> - 클라이언트의 `take`·`limitRate`가 **네트워크 너머 서버의 `request(n)`이** 되는 것을 실행 결과로 보여줄 수 있어요
 > - 상황별로 SSE · WebSocket · RSocket을 고를 수 있어요
 >
 > ⏱ 45분 · 난이도 🔴 심화 · 선수 지식: [[15-02_Reactive_Streams와_배압|15-02 배압]], [[15-03_Mono와_Flux|15-03 Sinks·Hot]], [[15-10_WebFlux_컨트롤러와_함수형|15-10 스트리밍 응답]] · MVC는 [[06-18_WebSocket과_STOMP|06-18 WebSocket과 STOMP]] · 📌 기준 Spring Framework 7.0 · Boot 4.1 (확인 2026-11-11)
 
-> **한 줄 요약**: **SSE**는 HTTP 응답 하나를 열어 두고 **서버 → 클라이언트 한 방향**으로 이벤트를 흘려요(`Flux<ServerSentEvent>`). **WebSocket**은 연결 하나로 **양방향 메시지**를 주고받지만, 메시지 의미·배압·재연결은 직접 정해야 해요. **RSocket**은 그 위에 **4가지 상호작용 모델과 프레임 단위 배압(`REQUEST_N`)**을 표준으로 얹은 프로토콜이라, 클라이언트의 `take(3)`이 **서버의 `request(n)`**으로 전달돼요. 브라우저 알림은 SSE, 양방향 채팅은 WebSocket, 서비스 간 리액티브 통신은 RSocket이 기본 선택이에요.
+> **한 줄 요약**: **SSE**는 HTTP 응답 하나를 열어 두고 **서버 → 클라이언트 한 방향**으로 이벤트를 흘려요(`Flux<ServerSentEvent>`). **WebSocket**은 연결 하나로 **양방향 메시지**를 주고받지만, 메시지 의미·배압·재연결은 직접 정해야 해요. **RSocket**은 그 위에 **4가지 상호작용 모델과 프레임 단위 배압(`REQUEST_N`)을** 표준으로 얹은 프로토콜이라, 클라이언트의 `take(3)`이 **서버의 `request(n)`으로** 전달돼요. 브라우저 알림은 SSE, 양방향 채팅은 WebSocket, 서비스 간 리액티브 통신은 RSocket이 기본 선택이에요.
 
 🗺 **지금 어디쯤?** `리액티브` › `15 리액티브` › **SSE · WebSocket · RSocket** — [[15-10_WebFlux_컨트롤러와_함수형|15-10]]에서 `Flux`를 SSE로 내보내 봤죠. 이번엔 끝없는 실시간 스트림과 양방향 통신이에요. 다음 장 [[15-14_리액티브_보안|15-14]]에서 이 엔드포인트들을 보호해요.
 
@@ -91,7 +91,7 @@ Flux<ServerSentEvent<String>> live(@RequestHeader(name = "Last-Event-ID", requir
 ```
 
 5.1 결과:
-- 두 구독자가 같은 주문 42·43·44를 받았어요(멀티캐스트). 구독자 A는 **주석 이벤트(하트비트)**도 받았고, B는 데이터만 걸렀어요.
+- 두 구독자가 같은 주문 42·43·44를 받았어요(멀티캐스트). 구독자 A는 **주석 이벤트(하트비트)도** 받았고, B는 데이터만 걸렀어요.
 - 두 번째 구독자가 보낸 `Last-Event-ID: 41`이 서버에 도착했어요. **이어보내기는 자동이 아니에요** — 서버가 그 번호 이후를 저장소에서 꺼내 앞에 붙여야 해요(`Flux.concat(놓친것(lastId), 실시간)`).
 - `directBestEffort`는 **구독자가 없으면 버려요**(`FAIL_ZERO_SUBSCRIBER`). 놓치면 안 되는 이벤트는 DB·메시지 브로커에 저장하고 SSE는 "알림 통로"로만 써요.
 - **끊김 감지**: 클라이언트가 정상적으로 끊으면 하트비트가 있든 없든 서버는 **10ms 만에** `cancel`을 받았어요(5.1 E5). 하트비트가 필요한 이유는 다른 데 있어요 — **프록시·로드밸런서의 유휴 타임아웃**(데이터가 없으면 연결을 끊음)을 막고, FIN 없이 사라진 연결(네트워크 단절)을 **쓰기 실패로** 알아채기 위해서예요(이 환경에선 재현하지 않았어요).
@@ -112,11 +112,11 @@ Flux<ServerSentEvent<String>> live(@RequestHeader(name = "Last-Event-ID", requir
 }
 ```
 
-- 핸들러는 `Mono<Void> handle(WebSocketSession)` 하나. **`receive()`(들어오는 `Flux`)와 `send(Publisher)`(나가는 흐름)**을 조합해요. 반환한 `Mono`가 끝나면 세션이 닫혀요.
+- 핸들러는 `Mono<Void> handle(WebSocketSession)` 하나. **`receive()`(들어오는 `Flux`)와 `send(Publisher)`(나가는 흐름)을** 조합해요. 반환한 `Mono`가 끝나면 세션이 닫혀요.
 - 5.2: 에코 `[echo:라떼, echo:모카]`, 채팅은 두 사용자가 **서로의 메시지를 모두** 받았어요(`[kim: 라떼 하나요, lee: 저는 모카요]`).
 - `WebSocketMessage`의 페이로드는 `DataBuffer`예요. `getPayloadAsText()`처럼 **바로 소비**하고, 나중에 쓰려면 `retain()`해야 해요(안 그러면 해제된 버퍼).
 - 서버 업그레이드 전략은 서버별(`ReactorNettyRequestUpgradeStrategy`, Tomcat용 `StandardWebSocketUpgradeStrategy`, Jetty). 클라이언트는 `ReactorNettyWebSocketClient`.
-- WebSocket 위에 **메시지 규약(STOMP)**까지 쓰는 MVC 방식은 [[06-18_WebSocket과_STOMP|06-18]]. WebFlux에는 STOMP 브로커 지원이 없어서 규약은 직접 정하거나 RSocket을 써요.
+- WebSocket 위에 **메시지 규약(STOMP)까지** 쓰는 MVC 방식은 [[06-18_WebSocket과_STOMP|06-18]]. WebFlux에는 STOMP 브로커 지원이 없어서 규약은 직접 정하거나 RSocket을 써요.
 
 ### 4.3 RSocket — 4가지 상호작용
 

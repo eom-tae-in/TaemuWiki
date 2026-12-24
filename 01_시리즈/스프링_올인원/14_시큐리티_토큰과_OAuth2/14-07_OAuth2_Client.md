@@ -21,12 +21,12 @@ tags: [spring, spring/security]
 > 이 장을 마치면,
 > - `OAuth2AuthorizedClient` · `OAuth2AuthorizedClientManager` · `OAuth2AuthorizedClientProvider`의 **역할 분담**을 **설명할 수 있어요**
 > - **Client Credentials**로 서버 간 호출을 구성하고, 토큰이 **언제 재사용되고 언제 새로 받는지** 말할 수 있어요
-> - `RestClient`에 `OAuth2ClientHttpRequestInterceptor`를 붙이고, 7.0의 **HTTP 서비스 클라이언트 + `@ClientRegistrationId`**로 선언형 호출을 만들 수 있어요
+> - `RestClient`에 `OAuth2ClientHttpRequestInterceptor`를 붙이고, 7.0의 **HTTP 서비스 클라이언트 + `@ClientRegistrationId`로** 선언형 호출을 만들 수 있어요
 > - 토큰 **저장소**(메모리·JDBC)와 **401 처리**(실패 핸들러)를 운영에 맞게 설정할 수 있어요
 >
 > ⏱ 40분 · 난이도 🔴 심화 · 선수 지식: [[14-04_OAuth2_핵심_개념|14-04 그랜트 타입]], [[14-06_OAuth2_Login_소셜_로그인|14-06 oauth2Login]], [[07-02_RestClient|07-02 RestClient]] · 📌 기준 Spring Security 7.1 · Boot 4.1 (확인 2026-11-11)
 
-> **한 줄 요약**: 우리 서버가 토큰이 필요한 API를 부를 때, 토큰을 **어디서 받고(Provider) · 어디에 두고(Service/Repository) · 언제 다시 받을지(Manager)**를 스프링이 관리해요. 우리는 `RestClient`에 **인터셉터 하나**(또는 HTTP 인터페이스에 **`@ClientRegistrationId`** 하나)를 붙이고 "어느 등록으로"만 알려 주면, 요청마다 **유효한 토큰을 자동으로** 실어 보내요.
+> **한 줄 요약**: 우리 서버가 토큰이 필요한 API를 부를 때, 토큰을 **어디서 받고(Provider) · 어디에 두고(Service/Repository) · 언제 다시 받을지(Manager)를** 스프링이 관리해요. 우리는 `RestClient`에 **인터셉터 하나**(또는 HTTP 인터페이스에 **`@ClientRegistrationId`** 하나)를 붙이고 "어느 등록으로"만 알려 주면, 요청마다 **유효한 토큰을 자동으로** 실어 보내요.
 
 🗺 **지금 어디쯤?** `시큐리티` › `14 Spring Security ③` › **OAuth2 Client** — [[14-06_OAuth2_Login_소셜_로그인|14-06]]은 **사용자 로그인**이었어요. 이 장은 **우리 서버가 클라이언트가 되어** 다른 API를 부르는 쪽이에요. 다음 장 [[14-08_OAuth2_Resource_Server|14-08]]은 그 호출을 **받는** API 쪽이에요.
 
@@ -54,7 +54,7 @@ tags: [spring, spring/security]
 3. **401이 나도 같은 토큰을 계속** — 본사가 키를 교체해 토큰이 무효가 됐는데, 캐시된 토큰을 만료 시각까지 계속 보냈어요.
 4. **여러 API · 여러 그랜트** — 결제사 API는 다른 클라이언트 ID, 사용자 대신 부르는 캘린더 API는 Authorization Code… 코드가 그랜트마다 따로 자랐어요.
 
-스프링 OAuth2 Client는 이걸 **등록(Registration) → 관리자(Manager) → 공급자(Provider) → 저장소(Service)**로 정리하고, HTTP 클라이언트엔 인터셉터만 붙이게 해요.
+스프링 OAuth2 Client는 이걸 **등록(Registration) → 관리자(Manager) → 공급자(Provider) → 저장소(Service)로** 정리하고, HTTP 클라이언트엔 인터셉터만 붙이게 해요.
 
 ---
 
@@ -89,7 +89,7 @@ flowchart LR
 
 1. 인터셉터가 요청 속성의 `clientRegistrationId`와 현재 principal로 매니저에게 토큰을 달라고 해요.
 2. 매니저가 저장소에서 `(registrationId, principal)`의 `OAuth2AuthorizedClient`를 찾아요.
-3. 없거나 **만료가 임박**하면 Provider가 새로 받아요. "임박"의 기준은 Provider의 **`clockSkew`(기본 60초)**예요.
+3. 없거나 **만료가 임박**하면 Provider가 새로 받아요. "임박"의 기준은 Provider의 **`clockSkew`(기본 60초)예요**.
 4. ⑤ 받은 토큰을 저장하고 ⑥ 요청 헤더에 붙여요.
 
 ### 4.2 매니저 두 종류
@@ -204,7 +204,7 @@ R5 저장된 authorized client(menu-sync, anonymousUser) = menu-sync scopes=[men
 - **R2**: 수명 30초 < `clockSkew` 60초라 **매번 새 토큰**(4.3).
 - **R3**: HTTP 인터페이스도 같은 매니저·저장소를 써서 R1의 토큰을 **그대로 재사용**했어요.
 - **R4**: 등록 ID를 안 주면 인터셉터는 아무것도 붙이지 않아요. 토큰 없는 요청 → 401.
-- **R5**: Client Credentials는 사용자가 없으니 principal이 **`anonymousUser`**로 저장됐어요(인터셉터의 기본 익명 주체). 갱신 토큰은 없어요([[14-04_OAuth2_핵심_개념|14-04]] C1).
+- **R5**: Client Credentials는 사용자가 없으니 principal이 **`anonymousUser`로** 저장됐어요(인터셉터의 기본 익명 주체). 갱신 토큰은 없어요([[14-04_OAuth2_핵심_개념|14-04]] C1).
 
 ### 5.3 ☕ Spring Café 운영 설정
 

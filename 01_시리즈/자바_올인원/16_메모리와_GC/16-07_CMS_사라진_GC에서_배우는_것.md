@@ -70,7 +70,7 @@ JDK 14의 `arguments.cpp`에는 `{ "UseConcMarkSweepGC", undefined, jdk(14), jdk
 
 ## 4. 실패 ① — 옮기지 않으니 단편화가 쌓인다
 
-16-03에서 마크-스윕은 단편화를 남긴다고 했어요. CMS는 늙은 세대를 몇 주씩 쓸기만 했으니, 그 효과가 누적돼요. 실습 ②는 장난감 늙은 세대(2만 칸)에 매 주기 작은 객체 60개(1~8칸)와 3주기마다 큰 배열 하나(80~239칸)를 승격하고, 살아 있는 것의 1.7%를 죽였어요. 두 방식에 똑같은 순서를 넣었어요.
+16-03에서 마크-스윕은 단편화를 남긴다고 했어요. CMS는 늙은 세대를 몇 주씩 쓸기만 했으니, 그 효과가 누적돼요. 실습 ②는 장난감 늙은 세대(2만 칸)에 매 주기 작은 객체 60개(1\~8칸)와 3주기마다 큰 배열 하나(80\~239칸)를 승격하고, 살아 있는 것의 1.7%를 죽였어요. 두 방식에 똑같은 순서를 넣었어요.
 
 ```text
 쓸기만(CMS식)       : 주기 177에서 228칸 승격 실패 · 사용 91.6% · 빈 칸 합계 1,686칸 · 가장 큰 구멍 225칸 · 구멍 414개
@@ -85,7 +85,7 @@ JDK 14의 `arguments.cpp`에는 `{ "UseConcMarkSweepGC", undefined, jdk(14), jdk
 
 동시 GC에는 근본적인 경주가 있어요. GC가 늙은 세대를 표시하고 쓰는 동안에도 젊은 GC는 계속 객체를 승격해요. 동시 주기가 끝나기 전에 늙은 세대가 꽉 차면 더 기다릴 수가 없어요. CMS는 이것을 **concurrent mode failure**라고 불렀어요.
 
-그래서 "언제 시작하나"가 중요했어요. CMS의 기본 시작 문턱은 JDK 13 소스의 공식 `(100 − MinHeapFreeRatio) + CMSTriggerRatio × MinHeapFreeRatio / 100`에 기본값 40, 80을 넣은 **92%**예요. 실습 ③은 이 경주를 계산했어요(늙은 세대 4 GiB, 살아 있는 2 GiB, 동시 표시 속도는 16-05 실측 근사 0.66 GiB/s, 쓸기 2 GiB/s 가정).
+그래서 "언제 시작하나"가 중요했어요. CMS의 기본 시작 문턱은 JDK 13 소스의 공식 `(100 − MinHeapFreeRatio) + CMSTriggerRatio × MinHeapFreeRatio / 100`에 기본값 40, 80을 넣은 **92%예요**. 실습 ③은 이 경주를 계산했어요(늙은 세대 4 GiB, 살아 있는 2 GiB, 동시 표시 속도는 16-05 실측 근사 0.66 GiB/s, 쓸기 2 GiB/s 가정).
 
 ```text
 시작 문턱 92%:  승격  50 MB/s → 끝날 때  97.9%  · 100 MB/s → 103.9% ✗실패 · 200 MB/s → 115.8% ✗실패 · 400 MB/s → 139.6% ✗실패
@@ -200,7 +200,7 @@ G1도 힙이 이렇게 빠듯하면 대피 실패(옮길 자리 없음)와 전�
 > javac -d quiz/out quiz/Quiz.java && java -Dstdout.encoding=UTF-8 -cp quiz/out Quiz
 > ```
 > **변형 과제**
-> 1. ②의 큰 배열 크기를 80~239칸에서 20~59칸으로 줄여 보세요. 쓸기만 하는 쪽의 실패 시점이 압축 쪽에 가까워지나요? 단편화가 "큰 객체"와 함께 문제가 되는 이유를 생각해 보세요.
+> 1. ②의 큰 배열 크기를 80\~239칸에서 20\~59칸으로 줄여 보세요. 쓸기만 하는 쪽의 실패 시점이 압축 쪽에 가까워지나요? 단편화가 "큰 객체"와 함께 문제가 되는 이유를 생각해 보세요.
 > 2. ②의 `firstFit`을 "가장 잘 맞는 구멍"(best-fit)으로 바꿔 보세요. 실패 시점이 늦어지나요? CMS는 크기별 목록과 큰 조각용 트리를 함께 썼어요.
 > 3. ④에서 힙을 `-Xmx512m`으로 늘려 보세요. 대피 실패와 전체 GC가 몇 번으로 줄어드나요? "여유 공간"이 동시 GC의 연료인 이유예요.
 
@@ -212,7 +212,7 @@ JDK 13의 `concurrentMarkSweepGeneration.hpp`에는 `Resizing, Resetting, Idling
 
 #### 시작 문턱 공식
 
-`init_initiating_occupancy`의 주석과 코드: 문턱 = `(100 − MinHeapFreeRatio) + CMSTriggerRatio × MinHeapFreeRatio / 100`. 기본값 `MinHeapFreeRatio=40`, `CMSTriggerRatio=80`이면 60 + 32 = **92%**예요. `CMSInitiatingOccupancyFraction`을 주면 그 값을 쓰지만, `UseCMSInitiatingOccupancyOnly`가 없으면 CMS는 사용률 외에 자체 추정(지난 주기들로 계산한 "이쯤 시작해야 안 늦는다")도 시작 기준으로 썼어요. 시작 시점을 예측 가능하게 하려고 두 옵션을 늘 함께 썼어요.
+`init_initiating_occupancy`의 주석과 코드: 문턱 = `(100 − MinHeapFreeRatio) + CMSTriggerRatio × MinHeapFreeRatio / 100`. 기본값 `MinHeapFreeRatio=40`, `CMSTriggerRatio=80`이면 60 + 32 = **92%예요**. `CMSInitiatingOccupancyFraction`을 주면 그 값을 쓰지만, `UseCMSInitiatingOccupancyOnly`가 없으면 CMS는 사용률 외에 자체 추정(지난 주기들로 계산한 "이쯤 시작해야 안 늦는다")도 시작 기준으로 썼어요. 시작 시점을 예측 가능하게 하려고 두 옵션을 늘 함께 썼어요.
 
 #### 실패하면 어디로
 

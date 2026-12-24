@@ -88,15 +88,15 @@ note(["호출만 200번이거나, 호출이 100번 넘고 '호출 + 반복'이 2
       "컴파일은 백그라운드 스레드가 해요. 끝나면 다음 호출부터 새 코드로 들어가요."], [2], "yellow")
 
 # 장면 3: 3단계
-a.add(a.rect(44, 244, 712, 92, "#FFFFFF", C["blue"][0], rx=8, sw=1.2)
-      + a.text(58, 266, "3단계 C1 코드가 기록하는 것(MethodData)", size=11.5, weight="700", color=C["blue"][0])
-      + a.text(58, 290, "• 분기마다 어느 쪽으로 몇 번 갔나   • 호출·형변환 지점마다 어떤 타입이 왔나   • 호출·반복 횟수", size=10.8, color=SUB)
-      + a.text(58, 314, "→ C2가 '한 번도 안 간 분기는 빼고, 늘 오는 타입은 인라인'하는 재료(17-03)", size=10.8, color=TEXT), show=[3])
+a.add(a.rect(44, 238, 712, 74, "#FFFFFF", C["blue"][0], rx=8, sw=1.2)
+      + a.text(58, 257, "3단계 C1 코드가 기록하는 것(MethodData)", size=11.5, weight="700", color=C["blue"][0])
+      + a.text(58, 279, "• 분기마다 어느 쪽으로 몇 번 갔나   • 호출·형변환 지점마다 어떤 타입이 왔나   • 호출·반복 횟수", size=10.8, color=SUB)
+      + a.text(58, 301, "→ C2가 '한 번도 안 간 분기는 빼고, 늘 오는 타입은 인라인'하는 재료(17-03)", size=10.8, color=TEXT), show=[3])
 BARS = [("0단계", 1497, "gray"), ("1단계 C1", 168, "blue"), ("3단계 C1+프로파일", 216, "blue"), ("4단계 C2", 92, "green")]
 for k, (nm, us, col) in enumerate(BARS):
-    y = 344 + k * 13
+    y = 319 + k * 18
     w = us / 1497 * 420
-    a.add(a.rect(200, y, w, 10, C[col][1], C[col][0], rx=2, sw=1) + a.text(192, y + 9, nm, size=9.6, anchor="end", color=SUB) + a.text(206 + w, y + 9, f"{us} µs", size=9.6, color=C[col][0], weight="700"), show=[3])
+    a.add(a.rect(200, y, w, 13, C[col][1], C[col][0], rx=2, sw=1) + a.text(192, y + 11, nm, size=12, anchor="end", color=SUB) + a.text(206 + w, y + 11, f"{us} µs", size=12, color=C[col][0], weight="700"), show=[3])
 strip("3단계는 1단계보다 느려요 — 프로파일을 모으는 값(실측 216 vs 168 µs)", [3])
 note(["C1은 빨리 컴파일하는 대신 최적화가 얕아요. 3단계는 거기에 프로파일 기록 코드를 더 넣어요.",
       "그래서 3단계는 오래 머물 곳이 아니라 C2로 가는 정거장이에요. 프로파일이 모이면 다음으로 가요.",

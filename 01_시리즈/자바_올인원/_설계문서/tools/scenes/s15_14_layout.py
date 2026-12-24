@@ -75,7 +75,9 @@ MW = [(0, 22, "unused 22", "gray"), (22, 31, "hash 31", "orange"), (53, 4, "gap 
 for st, ln, lab, col in MW:
     line, fill = C[col]
     x = 52 + st * 11
-    a.add(a.rect(x, 140, ln * 11, 44, fill, line, rx=3, sw=1.3) + a.text(x + ln * 11 / 2, 167, lab, size=10.5 if ln > 2 else 9.5, anchor="middle", weight="700", color=line), show=[2])
+    # 1~2비트짜리 칸은 글자가 안 들어가서 칸 위에 적음
+    lx, ly, an = (x + ln * 11 / 2, 167, "middle") if ln > 2 else (x + 9, 134, "end") if ln == 1 else (x + 2, 134, "start")
+    a.add(a.rect(x, 140, ln * 11, 44, fill, line, rx=3, sw=1.3) + a.text(lx, ly, lab, size=12, anchor=an, weight="700", color=line), show=[2])
 a.add(mono(52, 202, "63", size=9.5, color=MUTED) + mono(748, 202, "0", size=9.5, color=MUTED, anchor="end")
       + a.text(52, 230, "64비트 마크 워드 (markWord.hpp, 위가 높은 비트)", size=11.5, weight="700", color=TEXT), show=[2])
 LOCK = [("01", "잠기지 않음(보통 상태)"), ("00", "가벼운 잠금 — synchronized 중"), ("10", "모니터 — 경쟁·wait로 부풀린 잠금"), ("11", "GC 표시용")]

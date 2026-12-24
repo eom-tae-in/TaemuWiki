@@ -269,7 +269,7 @@ Virtual space:
 ### 🏭 20년차 실무 노트
 
 - **Metaspace 사용량을 지표로 보세요.** 마이크로미터의 `jvm.memory.used{area="nonheap", id="Metaspace"}`가 배포 직후 평평해지지 않고 계속 오르면 클래스가 계속 생기고 있는 거예요. 프록시·스크립트·직렬화 라이브러리가 요청마다 클래스를 만드는지, 로더 누수가 있는지 보세요(15-10).
-- **상한은 정상치의 2~3배로.** 시작 후 안정된 Metaspace 사용량을 재고 그 2~3배로 `-XX:MaxMetaspaceSize`를 걸면, 누수가 있을 때 컨테이너가 조용히 죽는 대신 `OutOfMemoryError: Metaspace`로 원인을 알려 줘요.
+- **상한은 정상치의 2\~3배로.** 시작 후 안정된 Metaspace 사용량을 재고 그 2\~3배로 `-XX:MaxMetaspaceSize`를 걸면, 누수가 있을 때 컨테이너가 조용히 죽는 대신 `OutOfMemoryError: Metaspace`로 원인을 알려 줘요.
 - **시작 시간이 중요하면 `MetaspaceSize`를 정상치 근처로.** 클래스를 많이 올리는 앱은 시작 중에 "Metadata GC Threshold" GC가 여러 번 일어나요. 문턱을 정상 사용량 근처로 올리면 시작 중 GC가 줄어요.
 - **옛 스크립트 정리**: `-XX:PermSize`, `-XX:MaxPermSize`, `-XX:+CMSClassUnloadingEnabled`(CMS는 자바 14에서 제거) 같은 옵션이 남아 있으면 지금 JDK는 시작하지 않아요. 업그레이드 체크리스트 첫 줄이에요.
 

@@ -48,8 +48,8 @@ for x, s in ((415, 3), (475, 4), (585, 5), (685, 6)):
           show=list(range(s, 7)))
 a.add(a.text(415, 238, "전환", size=10.5, color=C["red"][0], anchor="middle", weight="700"), show=[3])
 # B의 대기 구간
-a.add(a.rect(470, 146, 214, 14, "none", C["gray"][0], rx=3, sw=1.2, dash="4 3")
-      + a.text(578, 157, "파일 기다리는 중", size=10, color=MUTED, anchor="middle"), show=[4, 5])
+a.add(a.rect(471, 143, 213, 20, "#FFFFFF", C["gray"][0], rx=3, sw=1.2, dash="4 3")
+      + a.text(578, 157.3, "파일 기다리는 중", size=12, color=MUTED, anchor="middle"), show=[4, 5])
 
 # ── 아래: 스레드 상태와 저장된 작업 메모 ──────────────────────
 a.static(a.panel(24, 256, 752, 214, "스레드마다 운영체제가 보관하는 것"))
@@ -79,7 +79,7 @@ for s in range(1, 7):
     for t, y in ROW_Y.items():
         st = STATE[s][t]
         col = SCOL[st.split()[0]]
-        a.add(a.badge(130, y + 10, st, color=col, size=11.5), show=[s])
+        a.add(a.badge(130, y + 10, st, color=col, size=12), show=[s])
         memo = MEMO[s][t]
         hl = "방금 저장" in memo or "PC=17부터" in memo
         a.add(a.text(434, y + 26, memo, size=12.5, mono=not memo.startswith("("),

@@ -265,7 +265,9 @@ public class JitObserve {
             for (int r = 0; r < reps; r++) {
                 List<String> args = new ArrayList<>(List.of(cfgs[k]));
                 args.addAll(List.of("JitObserve", "work"));
-                t.add(Double.parseDouble(result(run(args.toArray(String[]::new)))));
+                String ms = "?";   // 진단 출력이 결과 줄 한가운데 끼어들면 숫자를 못 읽으니 다시 돌려요
+                while (ms.equals("?")) ms = result(run(args.toArray(String[]::new)));
+                t.add(Double.parseDouble(ms));
             }
             Collections.sort(t);
             System.out.printf("   %-18s %6.0f ms%n", names[k], t.get(t.size() / 2));

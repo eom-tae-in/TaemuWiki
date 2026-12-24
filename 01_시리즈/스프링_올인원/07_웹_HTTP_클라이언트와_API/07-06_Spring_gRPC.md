@@ -368,7 +368,7 @@ try {
 
 > [!failure] ❌ 오해 1: "서버에서 던진 예외 메시지가 클라이언트에 그대로 전해진다"
 > **왜 그렇게 생각하기 쉬울까?** 로컬 메서드처럼 부르니 예외도 로컬처럼 올라올 것 같아요.
-> ✅ **사실**: 처리기 없는 `IllegalStateException("재고 DB 연결 실패")`를 던지자 클라이언트는 **`UNKNOWN / null`**을 받았어요(실행 확인). `Status.fromThrowable(t)`는 상태 예외가 아니면 `UNKNOWN`이고 원인은 서버에만 남아요. 클라이언트가 분기할 수 있게 **의미 있는 코드**로 바꿔 주세요.
+> ✅ **사실**: 처리기 없는 `IllegalStateException("재고 DB 연결 실패")`를 던지자 클라이언트는 **`UNKNOWN / null`을** 받았어요(실행 확인). `Status.fromThrowable(t)`는 상태 예외가 아니면 `UNKNOWN`이고 원인은 서버에만 남아요. 클라이언트가 분기할 수 있게 **의미 있는 코드**로 바꿔 주세요.
 
 > [!failure] ❌ 오해 2: "Boot가 생성된 스텁을 알아서 빈으로 만들어 준다"
 > **왜 그렇게 생각하기 쉬울까?** Spring gRPC 1.0은 스텁을 스캔해 빈을 만들었고, 1.1.1 문서에도 그 설명이 남아 있어요.
@@ -485,7 +485,7 @@ try {
 **문제 1. (출력 예측)** 5.2의 `watchOrder`(400ms 간격, 상태 셋)를 `withDeadlineAfter(1, TimeUnit.SECONDS)`로 불러 상태를, 예외면 코드를 출력해요. 클라이언트 출력과 서버 접근 로그는?
 
 > [!success]- 정답과 해설
-> 클라이언트: `ORDERED`, `PAID`, `COMPLETED`, 그리고 **`DEADLINE_EXCEEDED`**예요(실행 확인). 세 상태는 0·400·800ms에 갔지만 마지막 `sleep(400)` 뒤 1,200ms에야 `onCompleted()`를 불러 마감을 넘겼어요. 서버 접근 로그는 `WatchOrder store=null → OK (1203ms)`였지만, 그 OK는 이미 떠난 클라이언트에게 닿지 않았어요. 마지막 메시지가 아니라 **상태 코드**가 성공을 말해요.
+> 클라이언트: `ORDERED`, `PAID`, `COMPLETED`, 그리고 **`DEADLINE_EXCEEDED`예요**(실행 확인). 세 상태는 0·400·800ms에 갔지만 마지막 `sleep(400)` 뒤 1,200ms에야 `onCompleted()`를 불러 마감을 넘겼어요. 서버 접근 로그는 `WatchOrder store=null → OK (1203ms)`였지만, 그 OK는 이미 떠난 클라이언트에게 닿지 않았어요. 마지막 메시지가 아니라 **상태 코드**가 성공을 말해요.
 
 **문제 2. (버그 찾기)** 주문은 저장되는데 클라이언트가 3초쯤 뒤에 `DEADLINE_EXCEEDED`를 받아요.
 
@@ -497,7 +497,7 @@ public void placeOrder(PlaceOrderRequest request, StreamObserver<OrderReply> res
 ```
 
 > [!success]- 정답과 해설
-> **`onCompleted()`가 없어요.** 단항 호출의 클라이언트는 메시지와 **끝 신호(트레일러)**를 함께 기다려요. 끝이 오지 않아 `default.deadline: 3s`에 걸려 `DEADLINE_EXCEEDED after 3005ms`가 났어요(실행 확인). 기본 데드라인이 없었다면 끝없이 기다렸을 거예요. 모든 분기에서 `onCompleted()`나 `onError()` 중 **정확히 하나**를 불러요.
+> **`onCompleted()`가 없어요.** 단항 호출의 클라이언트는 메시지와 **끝 신호(트레일러)를** 함께 기다려요. 끝이 오지 않아 `default.deadline: 3s`에 걸려 `DEADLINE_EXCEEDED after 3005ms`가 났어요(실행 확인). 기본 데드라인이 없었다면 끝없이 기다렸을 거예요. 모든 분기에서 `onCompleted()`나 `onError()` 중 **정확히 하나**를 불러요.
 
 **문제 3. (설계 선택)** REST + JSON과 gRPC 중 무엇이 맞을까요? (A) 주문 → 재고 서비스, 초당 수천 건, 둘 다 내부 서비스 (B) 손님 모바일 웹의 메뉴판 조회, CDN 캐시 필요 (C) 점주 화면(브라우저)에 주문 상태를 실시간으로
 

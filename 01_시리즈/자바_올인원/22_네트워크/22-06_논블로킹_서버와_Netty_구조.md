@@ -14,8 +14,8 @@ tags: [java/network, level/4, interview]
 # 22-06. 논블로킹 서버와 Netty 구조 — 루프는 막지 말고, 쓰기는 상대 속도에 맞추기
 
 > [!abstract] 🧭 이 노트의 자리
-> **앞에서**(12-10) `Selector`로 스레드 하나가 여러 채널을 돌보는 법을, (14-15~16) 가상 스레드가 블로킹 코드를 싸게 만드는 법을 봤어요. 이 노트는 그 둘이 **서버**에서 어떻게 맞붙는지, 그리고 자바 서버 생태계의 바닥에 깔린 **Netty**가 어떤 구조인지 봐요.
-> **이 노트**에서는 연결 3000개를 열어 둔 채로 서버 모델 셋을 쟀어요. 연결마다 플랫폼 스레드는 스레드 **3005개**와 메모리 **+283~289MB**, 연결마다 가상 스레드는 플랫폼 스레드 **+5개**와 +118~138MB, 셀렉터 스레드 하나는 +5개와 **+21~24MB**였어요. 그리고 200줄짜리 **미니 Netty**를 만들어, 한 바이트씩 쪼개 온 프레임을 디코더가 모으는 것, 이벤트 루프에서 500ms짜리 일을 하면 같은 루프의 다른 연결이 **480ms** 멈추고 업무 실행기로 넘기면 **1.7ms**가 되는 것, 읽지 않는 상대에게 계속 쓰면 서버 메모리에 **59MB**가 쌓이고 수위표를 지키면 **2~5MB**에서 멈추는 것을 확인했어요.
+> **앞에서**(12-10) `Selector`로 스레드 하나가 여러 채널을 돌보는 법을, (14-15\~16) 가상 스레드가 블로킹 코드를 싸게 만드는 법을 봤어요. 이 노트는 그 둘이 **서버**에서 어떻게 맞붙는지, 그리고 자바 서버 생태계의 바닥에 깔린 **Netty**가 어떤 구조인지 봐요.
+> **이 노트**에서는 연결 3000개를 열어 둔 채로 서버 모델 셋을 쟀어요. 연결마다 플랫폼 스레드는 스레드 **3005개**와 메모리 **+283\~289MB**, 연결마다 가상 스레드는 플랫폼 스레드 **+5개**와 +118\~138MB, 셀렉터 스레드 하나는 +5개와 **+21\~24MB**였어요. 그리고 200줄짜리 **미니 Netty**를 만들어, 한 바이트씩 쪼개 온 프레임을 디코더가 모으는 것, 이벤트 루프에서 500ms짜리 일을 하면 같은 루프의 다른 연결이 **480ms** 멈추고 업무 실행기로 넘기면 **1.7ms**가 되는 것, 읽지 않는 상대에게 계속 쓰면 서버 메모리에 **59MB**가 쌓이고 수위표를 지키면 **2\~5MB**에서 멈추는 것을 확인했어요.
 > **다음**은 연결을 열어 둔 채 서버가 먼저 보내는 방법이에요: [[22-07_WebSocket과_SSE|22-07 WebSocket과 SSE]]
 >
 > **본편** 약 50분 · **🔎 더 깊이**는 두 번째 읽을 때 · 난이도 🔥 Lv4 · ⭐ 핵심
@@ -76,7 +76,7 @@ while (true) {
 
 ## 3. Netty의 구조 — 루프, 채널, 파이프라인
 
-Netty를 이 환경에서 받을 수 없어서(중앙 저장소 차단), 같은 구조의 **미니 Netty**(200줄, `MiniNetty.java`)를 만들었어요.
+Netty의 속은 크고 복잡해서, 먼저 같은 구조의 **미니 Netty**(200줄, `MiniNetty.java`)를 만들어 하나씩 들여다봐요. 진짜 Netty 4.2로 같은 실험을 한 결과는 더 깊이의 ⑤~⑧에 있어요.
 
 | Netty | 미니 Netty | 하는 일 |
 |---|---|---|
@@ -151,28 +151,30 @@ Netty를 이 환경에서 받을 수 없어서(중앙 저장소 차단), 같은 
 
 `ByteBuffer`는 위치 하나와 `flip()`으로 읽기·쓰기를 전환해야 해서 실수가 잦아요(퀴즈 2). Netty의 `ByteBuf`는 **읽는 위치와 쓰는 위치를 따로** 둬서 전환이 없어요. 그리고 버퍼를 매번 새로 만들지 않고 **풀에서 빌려** 써요. 특히 운영체제와 바로 주고받을 수 있는 다이렉트 메모리(12-08)는 만들고 해제하는 비용이 커서 풀링 효과가 커요. 풀에서 빌린 버퍼는 GC가 아니라 **참조 카운트**로 반납해요. 마지막으로 쓴 쪽이 `release()`를 불러야 하고, 빠뜨리면 메모리가 새요(Netty의 `ResourceLeakDetector`가 샘플링해서 경고해요). 처리기가 메시지를 다음으로 넘기지 않고 끝낸다면 그 처리기가 `release()`할 책임이 있어요.
 
-> [!warning] 아래 코드는 실행하지 않은 예시예요 (Netty 4.x)
-> ```java
-> EventLoopGroup boss = new NioEventLoopGroup(1), workers = new NioEventLoopGroup();      // 4.2: new MultiThreadIoEventLoopGroup(NioIoHandler.newFactory())
-> EventExecutorGroup business = new DefaultEventExecutorGroup(16);                       // 블로킹 일은 여기로
-> new ServerBootstrap().group(boss, workers)
->     .channel(NioServerSocketChannel.class)
->     .childOption(ChannelOption.WRITE_BUFFER_WATER_MARK, new WriteBufferWaterMark(32 * 1024, 64 * 1024))
->     .childHandler(new ChannelInitializer<SocketChannel>() {
->         protected void initChannel(SocketChannel ch) {
->             ch.pipeline()
->               .addLast(new LengthFieldBasedFrameDecoder(1 << 20, 0, 4, 0, 4))            // 최대 1MB, 길이 4바이트를 떼고 넘김
->               .addLast(new LengthFieldPrepender(4))
->               .addLast(new StringDecoder(UTF_8), new StringEncoder(UTF_8))
->               .addLast(business, "order", new SimpleChannelInboundHandler<String>() {     // 이 처리기는 business 스레드에서
->                   protected void channelRead0(ChannelHandlerContext ctx, String msg) {    // 끝나면 msg를 자동 release
->                       ctx.writeAndFlush("ECHO " + msg.toUpperCase());
->                   }
->               });
->         }
->     })
->     .bind(8080).sync();
-> ```
+진짜 Netty 4.2로 쓰면 이래요(`real/NettyLab.java`에서 돌린 서버).
+
+```java
+EventLoopGroup boss = new MultiThreadIoEventLoopGroup(1, NioIoHandler.newFactory()),
+               workers = new MultiThreadIoEventLoopGroup(NioIoHandler.newFactory());    // 4.1까지는 new NioEventLoopGroup()
+EventExecutorGroup business = new DefaultEventExecutorGroup(16);                       // 블로킹 일은 여기로
+new ServerBootstrap().group(boss, workers)
+    .channel(NioServerSocketChannel.class)
+    .childOption(ChannelOption.WRITE_BUFFER_WATER_MARK, new WriteBufferWaterMark(32 * 1024, 64 * 1024))
+    .childHandler(new ChannelInitializer<SocketChannel>() {
+        protected void initChannel(SocketChannel ch) {
+            ch.pipeline()
+              .addLast(new LengthFieldBasedFrameDecoder(1 << 20, 0, 4, 0, 4))            // 최대 1MB, 길이 4바이트를 떼고 넘김
+              .addLast(new LengthFieldPrepender(4))
+              .addLast(new StringDecoder(UTF_8), new StringEncoder(UTF_8))
+              .addLast(business, "order", new SimpleChannelInboundHandler<String>() {     // 이 처리기는 business 스레드에서
+                  protected void channelRead0(ChannelHandlerContext ctx, String msg) {    // 끝나면 msg를 자동 release
+                      ctx.writeAndFlush("ECHO " + msg.toUpperCase());
+                  }
+              });
+        }
+    })
+    .bind(8080).sync();
+```
 
 **핵심 정리** — 논블로킹 `write`는 들어가는 만큼만 쓰고 나머지는 서버가 들고 있어요. 읽지 않는 상대 → 서버 힙에 59MB(실측). 수위표 + `isWritable()`로 생산을 멈추면 2~5MB에서 멈춤(실측). `ByteBuf`는 읽기·쓰기 위치 분리 + 풀링 + 참조 카운트(`release()` 책임).
 
@@ -278,7 +280,7 @@ Netty를 이 환경에서 받을 수 없어서(중앙 저장소 차단), 같은 
 
 ### 🛠️ 직접 해보기
 
-실습 파일: `_examples/22-06/` (`ServerLab.java` — ① 서버 모델 셋(모델마다 자식 JVM), ② 파이프라인, ③ 루프 막기, ④ 역압 / `MiniNetty.java` — 이벤트 루프·채널·파이프라인·디코더·인코더를 흉내 낸 200줄 / 퀴즈 확인 `quiz/Quiz.java`)
+실습 파일: `_examples/22-06/` (`ServerLab.java` — ① 서버 모델 셋(모델마다 자식 JVM), ② 파이프라인, ③ 루프 막기, ④ 역압 / `MiniNetty.java` — 이벤트 루프·채널·파이프라인·디코더·인코더를 흉내 낸 200줄 / 퀴즈 확인 `quiz/Quiz.java`). **진짜 Netty 4.2**는 `real/`에 있어요(`NettyLab.java` ⑤~⑧, 메이븐 필요).
 
 > [!todo] 🛠️ 실습
 > ```bash
@@ -286,11 +288,52 @@ Netty를 이 환경에서 받을 수 없어서(중앙 저장소 차단), 같은 
 > ulimit -n 20000                                   # 연결 3000개 × 양쪽 = 파일 디스크립터 6000개 남짓
 > java -Dstdout.encoding=UTF-8 ServerLab.java
 > java -Dstdout.encoding=UTF-8 quiz/Quiz.java
+> cd real && mvn -q compile exec:exec              # 진짜 Netty
 > ```
 > **변형 과제**
 > 1. ①의 연결 수를 1만으로 늘려 보세요(`ulimit`과 `-Xmx` 확인). 플랫폼 스레드 모델은 어디서 먼저 무너지나요? `/proc/sys/kernel/threads-max`와 비교해 보세요.
 > 2. ①의 가상 스레드 모델에서 `BufferedReader`의 버퍼를 1024자로 줄여(`new BufferedReader(reader, 1024)`) 메모리가 얼마나 줄어드는지 재 보세요.
 > 3. 미니 Netty의 `LengthFieldDecoder`에 최대 프레임 크기 검사를 넣어 보세요. 상대가 길이 자리에 20억을 보내면 지금 코드는 어떻게 되나요?
+
+#### 진짜 Netty로 다시
+
+```text
+⑤ 진짜 Netty 4.2.22 파이프라인 — 첫 프레임은 한 바이트씩, 나머지 둘은 붙여서
+  받은 응답 [ECHO 안녕, ECHO HELLO, ECHO NET]
+  처리기가 본 순서: 1바이트 read 10번 → [업무 처리기 "안녕" (multiThreadIoEventLoopGroup), read 16바이트, 업무 처리기 "hello" (multiThreadIoEventLoopGroup), 업무 처리기 "net" (multiThreadIoEventLoopGroup)]
+  길이 20억을 보내면 → [예외 TooLongFrameException: Adjusted frame length exceeds 1048576: 2000000004 - discarded], 연결 끊김
+```
+
+- **미니 Netty와 같은 결과예요.** 한 바이트씩 10번 온 프레임도, 16바이트에 붙어 온 프레임 둘도 업무 처리기는 **완성된 메시지**로만 봤어요. 모두 같은 이벤트 루프 스레드에서요.
+- **변형 과제 3의 답이 여기 있어요.** 최대 크기를 1MB로 정해 두니, 길이 자리에 20억을 보낸 상대는 메모리를 한 바이트도 쓰게 하지 못하고 `TooLongFrameException`으로 끊겼어요. 바깥에 여는 서버라면 이 숫자를 꼭 정하세요.
+
+```text
+⑥ 이벤트 루프를 막으면 — 워커 루프 1개, 연결 A가 "slow"(500ms), 20ms 뒤 연결 B가 "fast"
+  이벤트 루프에서 그대로 → B의 응답까지 483.3 ms | 업무 처리기 "fast" (multiThreadIoEventLoopGroup)
+  addLast(business, …)   → B의 응답까지 1.0 ms | 업무 처리기 "fast" (defaultEventExecutorGroup)
+```
+
+- **`addLast(business, …)` 한 자리가 483ms를 1ms로 바꿔요.** 처리기를 등록할 때 실행기를 함께 주면, 그 처리기만 업무 스레드에서 돌아요. 이벤트 루프는 다른 연결을 계속 돌봐요.
+
+```text
+⑦ 역압 — 상대가 읽지 않는데 1MB씩 64번 쓰기(수위표 낮음 1MB·높음 2MB)
+  무시하고 계속 write → 만든 조각 64개, 쌓인 바이트 61 MB, isWritable=false → 읽기 시작하자 64MB 모두 도착, 쓰기 가능 여부가 바뀐 횟수 1번
+  isWritable()을 지킴 → 만든 조각 5개, 쌓인 바이트 2 MB, isWritable=false → 읽기 시작하자 64MB 모두 도착, 쓰기 가능 여부가 바뀐 횟수 여러 번
+```
+
+- **무시하면 61MB, 지키면 2MB.** 본편의 숫자와 거의 같아요. `isWritable()`이 `false`면 멈추고, `channelWritabilityChanged`가 불리면 이어서 써요.
+
+```text
+⑧ ByteBuf — 위치 두 개, 참조 카운트, 새는지 검사
+  abc를 쓴 뒤 읽는 위치/쓰는 위치 0/3 → 'a'를 읽고 de를 쓰면 1/5, 남은 글자 bcde
+  기본 할당기 AdaptiveByteBufAllocator, 다이렉트? true | refCnt 1 → retain() 2 → release() 1 → release() 반납됨? true
+  반납한 버퍼에 쓰기 → IllegalReferenceCountException: refCnt: 0
+  1,000개를 빌려 모두 release() → 누수 보고 없음 | 풀이 아직 빌려준 것으로 아는 버퍼 0개
+  1,000개를 빌려 반납을 잊으면 → 누수 보고 나옴, 만든 곳 [NettyLab.byteBuf(NettyLab.java:187)] | 풀이 아직 빌려준 것으로 아는 버퍼 1000개
+```
+
+- **`flip()`이 없어요.** 읽는 위치와 쓰는 위치가 따로라, 읽다가 바로 이어 써도 `bcde`가 그대로 나와요(퀴즈 2의 `ByteBuffer`와 비교해 보세요).
+- **반납을 잊으면 풀은 끝까지 기다려요.** 자바 객체는 GC가 치웠지만 풀은 1,000개를 **아직 빌려준 것**으로 알아요. 누수 검사기가 **만든 줄 번호**까지 알려 줘요. 기본 설정은 일부만 골라 추적하니, 테스트에서는 `-Dio.netty.leakDetection.level=paranoid`로 전부 추적하세요.
 
 ### 🔬 내부 동작
 
@@ -363,6 +406,7 @@ Netty는 JDK NIO 대신 리눅스 `epoll`을 직접 부르는 네이티브 전�
 > **꼬리 질문** → "이벤트 루프에서 DB를 호출해야 한다면?" → 블로킹 호출은 별도 실행기나 가상 스레드로 넘기고 결과를 채널에 write합니다. 루프 밖에서 부른 write는 루프의 작업 큐로 넘어가 루프 스레드에서 실행되므로 스레드 안전성이 유지됩니다. 가능하면 논블로킹 드라이버(R2DBC 등)를 씁니다.
 
 ### 🔗 근거
+- 실행 확인(JDK 25.0.5.1, Netty 4.2.22.Final): `real/`의 `NettyLab.java`(⑤\~⑧, 두 번 실행. ⑥의 시간만 1\~2ms 달랐고 나머지는 같음)
 
-- 실행 확인(JDK 25.0.4.1, 리눅스 6.18, 2 CPU, 파일 디스크립터 한도 20000): `ServerLab.java`(① 연결 3000개에서 세 모델의 연결 완료 시간·`ThreadMXBean` 플랫폼 스레드 수·`/proc/self/status` VmRSS·동시 왕복 시간, 두 번, ② `MiniNetty` 파이프라인 — 10번의 1바이트 read와 16바이트 read의 프레임 조립, 처리 순서, 스레드 이름, ③ 루프에서 500ms 작업 시 다른 연결 480~484ms vs 실행기로 넘기면 1.6~1.9ms, ④ 읽지 않는 상대에게 64MB — 수위표 무시 59MB, 지킴 2~5MB; 세 번), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint` 동일). Netty 자체는 이 환경에서 받을 수 없어(중앙 저장소 차단) 같은 구조의 미니 구현으로 실측했고, Netty 코드는 실행하지 않은 예시로 표시
+- 실행 확인(JDK 25.0.4.1, 리눅스 6.18, 2 CPU, 파일 디스크립터 한도 20000): `ServerLab.java`(① 연결 3000개에서 세 모델의 연결 완료 시간·`ThreadMXBean` 플랫폼 스레드 수·`/proc/self/status` VmRSS·동시 왕복 시간, 두 번, ② `MiniNetty` 파이프라인 — 10번의 1바이트 read와 16바이트 read의 프레임 조립, 처리 순서, 스레드 이름, ③ 루프에서 500ms 작업 시 다른 연결 480\~484ms vs 실행기로 넘기면 1.6\~1.9ms, ④ 읽지 않는 상대에게 64MB — 수위표 무시 59MB, 지킴 2\~5MB; 세 번), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint` 동일). ①\~④는 원리를 보려고 같은 구조로 만든 미니 구현의 결과이고, 진짜 Netty의 결과는 ⑤\~⑧
 - Dan Kegel, "The C10K problem"(1999), Netty 4.2.0 출시 공지(netty.io, 2025-04-03), Netty 공식 문서(4.x 사용자 가이드: 스레드 모델·`ByteBuf`·참조 카운트·`WriteBufferWaterMark`), Douglas Schmidt, "Reactor" 패턴(1995), 리눅스 `epoll(7)`, JEP 444·491, `java.nio.channels.Selector`·`SelectionKey` API 문서

@@ -5,6 +5,8 @@
 """
 import json, re, pathlib, datetime
 
+from escape_tilde import escape
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 REG = json.loads((ROOT / "_설계문서" / "tools" / "notes.json").read_text(encoding="utf-8"))
 NOTES, PARTS = REG["notes"], REG["parts"]
@@ -404,13 +406,13 @@ def relink_all():
 def main():
     render_guides()
     relink_all()
-    (ROOT / "00-00_자바_올인원_홈.md").write_text(build_home(), encoding="utf-8")
+    (ROOT / "00-00_자바_올인원_홈.md").write_text(escape(build_home()), encoding="utf-8")
     for pid in PARTS:
         if pid == "00":
             continue
         d = ROOT / PARTS[pid]["dir"]
         d.mkdir(parents=True, exist_ok=True)
-        (d / f"{map_name(pid)}.md").write_text(build_part(pid), encoding="utf-8")
+        (d / f"{map_name(pid)}.md").write_text(escape(build_part(pid)), encoding="utf-8")
     (ROOT / "00_가이드").mkdir(exist_ok=True)
     print("home + part maps written")
 

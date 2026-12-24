@@ -19,15 +19,15 @@ tags: [spring, spring/reactive, spring/web]
 > 🎯 **이 장이 답하는 질문**: WebFlux에서 API를 어떻게 만들고, 검증·예외·스트리밍·버전은 어떻게 다룰까?
 >
 > 이 장을 마치면,
-> - `Mono`/`Flux`를 반환하는 **`@RestController`**를 만들고, **빈 `Mono`가 200이 되는 함정**을 피할 수 있어요
-> - **`RouterFunction` · `HandlerFunction`**으로 같은 API를 함수형으로 만들고, 필터 · `onError`를 붙일 수 있어요
-> - `@Valid` · `@ExceptionHandler` · **`ProblemDetail`** · **`WebExceptionHandler`**의 처리 범위를 구분할 수 있어요
+> - `Mono`/`Flux`를 반환하는 **`@RestController`를** 만들고, **빈 `Mono`가 200이 되는 함정**을 피할 수 있어요
+> - **`RouterFunction` · `HandlerFunction`으로** 같은 API를 함수형으로 만들고, 필터 · `onError`를 붙일 수 있어요
+> - `@Valid` · `@ExceptionHandler` · **`ProblemDetail`** · **`WebExceptionHandler`의** 처리 범위를 구분할 수 있어요
 > - 같은 `Flux`를 **JSON 배열 · NDJSON · SSE**로 내보낼 때 무엇이 다른지 측정값으로 설명할 수 있어요
 > - Spring 7의 **API 버저닝**(`version = "1"`, `"2+"`)과 Boot 속성 `spring.webflux.apiversion.*`를 쓸 수 있어요
 >
 > ⏱ 45분 · 난이도 🟡 실무 · 선수 지식: [[15-09_WebFlux_아키텍처|15-09 WebFlux 아키텍처]], [[15-06_에러_처리와_재시도|15-06 에러]] · MVC는 [[06-08_응답_만들기와_ProblemDetail|06-08]] · [[06-17_함수형_엔드포인트|06-17]] · [[06-16_API_버저닝|06-16]] · 📌 기준 Spring Framework 7.0 · Boot 4.1 (확인 2026-11-11)
 
-> **한 줄 요약**: WebFlux 컨트롤러는 MVC와 똑같이 생겼지만 **반환 타입이 `Mono`/`Flux`**예요. 프레임워크가 구독해서 응답을 써요. 같은 일을 **함수형(`RouterFunction` + `HandlerFunction`)**으로도 할 수 있고, 둘은 같은 필터 체인과 예외 처리 위에서 돌아요. 비어 있는 `Mono`는 **200 + 빈 본문**이니 `defaultIfEmpty`로 404를 정하고, 예외는 `@ExceptionHandler`(컨트롤러 안) → `WebExceptionHandler`(필터까지)로 잡고, `Flux`는 **`Accept`에 따라** JSON 배열(모아서) · NDJSON · SSE(흘려서)로 나가요.
+> **한 줄 요약**: WebFlux 컨트롤러는 MVC와 똑같이 생겼지만 **반환 타입이 `Mono`/`Flux`예요**. 프레임워크가 구독해서 응답을 써요. 같은 일을 **함수형(`RouterFunction` + `HandlerFunction`)으로도** 할 수 있고, 둘은 같은 필터 체인과 예외 처리 위에서 돌아요. 비어 있는 `Mono`는 **200 + 빈 본문**이니 `defaultIfEmpty`로 404를 정하고, 예외는 `@ExceptionHandler`(컨트롤러 안) → `WebExceptionHandler`(필터까지)로 잡고, `Flux`는 **`Accept`에 따라** JSON 배열(모아서) · NDJSON · SSE(흘려서)로 나가요.
 
 🗺 **지금 어디쯤?** `리액티브` › `15 리액티브` › **컨트롤러와 함수형** — [[15-09_WebFlux_아키텍처|15-09]]의 `DispatcherHandler` 위에서 실제 API를 만들어요. 다음 장 [[15-11_WebClient_심화|15-11]]에서는 반대로 **호출하는 쪽**(WebClient)을 봐요.
 
@@ -137,7 +137,7 @@ flowchart LR
 | 함수형 핸들러 예외 | **`RouterFunction#onError`** | `409 함수형 onError: 모카 품절` |
 | **`WebFilter`에서 난 예외** | `@ExceptionHandler`는 **못 잡음** → **`WebExceptionHandler`** | 커스텀 `@Order(-2)` 핸들러 → `403 차단됨` |
 
-- `spring.webflux.problemdetails.enabled=true`면 Boot가 `ResponseEntityExceptionHandler`를 상속한 **`ProblemDetailsExceptionHandler`(`@Order(0)`)**를 등록해 표준 예외를 `ProblemDetail`로 바꿔요.
+- `spring.webflux.problemdetails.enabled=true`면 Boot가 `ResponseEntityExceptionHandler`를 상속한 **`ProblemDetailsExceptionHandler`(`@Order(0)`)를** 등록해 표준 예외를 `ProblemDetail`로 바꿔요.
 - ⚠️ 그래서 같은 예외(`WebExchangeBindException`)를 내 `@ControllerAdvice`에서 처리하려면 **순서를 앞으로**(`@Order(-1)`) 두거나 `ResponseEntityExceptionHandler`를 직접 상속해야 해요. 순서 없이 두면 Boot 것이 먼저 잡아 **내 핸들러가 무시돼요**(V1b → V1c에서 `errors` 필드가 나타남).
 - Boot의 기본 `ErrorWebExceptionHandler`는 `@Order(-1)`이라, 그보다 먼저 처리하려면 `@Order(-2)` 이하로 등록해요.
 
@@ -371,7 +371,7 @@ class OrderController {
 
 > [!info]- 🔬 소스로 확인 1 — 예외 처리 순서와 Boot의 ProblemDetail 등록 (펼치기)
 > - `DispatcherHandler#handleResultMono`: 어댑터 중 `DispatchExceptionHandler`(예: `RequestMappingHandlerAdapter`)가 `onErrorResume`으로 `@ExceptionHandler`를 시도해요. 여기서 처리 못 하면 바깥 `ExceptionHandlingWebHandler`의 `WebExceptionHandler` 목록으로 넘어가요([[15-09_WebFlux_아키텍처|15-09]] 계층).
-> - Spring Boot `WebFluxAutoConfiguration$ProblemDetailsErrorHandlingConfiguration`: `spring.webflux.problemdetails.enabled=true`이고 `ResponseEntityExceptionHandler` 빈이 없을 때 `ProblemDetailsExceptionHandler`(`@ControllerAdvice`)를 **`@Order(0)`**으로 등록해요(4.1.1 바이트코드).
+> - Spring Boot `WebFluxAutoConfiguration$ProblemDetailsErrorHandlingConfiguration`: `spring.webflux.problemdetails.enabled=true`이고 `ResponseEntityExceptionHandler` 빈이 없을 때 `ProblemDetailsExceptionHandler`(`@ControllerAdvice`)를 **`@Order(0)`으로** 등록해요(4.1.1 바이트코드).
 >
 > 📁 `spring-webflux` 7.0.9 `DispatcherHandler` · `RequestMappingHandlerAdapter`, `spring-boot-webflux` 4.1.1 `ProblemDetailsExceptionHandler` · `WebFluxAutoConfiguration`
 

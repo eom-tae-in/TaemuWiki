@@ -61,7 +61,7 @@ public class OrderService {
 }
 ```
 
-① `DiscountPolicy`라는 **인터페이스**를 썼으니 잘 만든 것 같아요. 그런데 사장님이 "다음 달부터 VIP는 **10% 할인(정률)**으로 바꿀게요"라고 하면 어떻게 될까요?
+① `DiscountPolicy`라는 **인터페이스**를 썼으니 잘 만든 것 같아요. 그런데 사장님이 "다음 달부터 VIP는 **10% 할인(정률)으로** 바꿀게요"라고 하면 어떻게 될까요?
 
 ```java
     private final DiscountPolicy discountPolicy = new RateDiscountPolicy(); // OrderService를 열어서 고쳐야 함
@@ -82,11 +82,11 @@ public class OrderService {
 > [!tip] ☕ 카페로 치면
 > **바뀌기 전**: 바리스타(`OrderService`)가 출근할 때마다 원두 공급업체(`FixedDiscountPolicy`)를 **직접** 찾아가 계약해요. 공급업체를 바꾸려면 바리스타의 업무 매뉴얼을 고쳐야 해요.
 >
-> **바뀐 뒤**: 바리스타는 "원두가 필요하다"고만 말해요. **매니저(컨테이너)**가 공급업체를 골라 계약하고, 바리스타 자리에 원두를 갖다 놔요(**주입**). 공급업체를 바꿔도 매니저의 메모 한 줄만 바뀌고, 바리스타는 하던 대로 커피를 내려요.
+> **바뀐 뒤**: 바리스타는 "원두가 필요하다"고만 말해요. **매니저(컨테이너)가** 공급업체를 골라 계약하고, 바리스타 자리에 원두를 갖다 놔요(**주입**). 공급업체를 바꿔도 매니저의 메모 한 줄만 바뀌고, 바리스타는 하던 대로 커피를 내려요.
 >
-> 누가 공급업체를 고르는지 — 그 **결정권(제어)**이 바리스타에게서 매니저로 넘어갔어요. 이게 **제어의 역전**이에요.
+> 누가 공급업체를 고르는지 — 그 **결정권(제어)이** 바리스타에게서 매니저로 넘어갔어요. 이게 **제어의 역전**이에요.
 >
-> **비유와 실제가 다른 점**: 진짜 매니저는 직원에게 물어보고 고르지만, 스프링 컨테이너는 직원(객체)의 **생성자 모양(필요한 타입)**을 보고 **기계적으로** 맞는 빈을 찾아 넣어요. 그리고 컨테이너는 직원 자체도 직접 '고용(생성)'해요.
+> **비유와 실제가 다른 점**: 진짜 매니저는 직원에게 물어보고 고르지만, 스프링 컨테이너는 직원(객체)의 **생성자 모양(필요한 타입)을** 보고 **기계적으로** 맞는 빈을 찾아 넣어요. 그리고 컨테이너는 직원 자체도 직접 '고용(생성)'해요.
 
 ---
 
@@ -99,7 +99,7 @@ public class OrderService {
 1. **직접 만들기** — `OrderService`가 `new FixedDiscountPolicy()`로 할인 정책을 직접 만들어요. 어떤 객체를 쓸지 결정하는 권한이 **내 코드 안**에 있어요.
 2. **정책 교체의 고통** — 정률 할인으로 바꾸려면 `OrderService` 코드를 열어 `new RateDiscountPolicy()`로 고쳐야 해요.
 3. **컨테이너가 생성** — 이번엔 스프링 컨테이너가 할인 정책 객체를 만들어요.
-4. **생성자로 주입** — 만든 객체를 `OrderService`의 생성자에 넣어 줘요. 이게 **의존성 주입(DI)**이에요.
+4. **생성자로 주입** — 만든 객체를 `OrderService`의 생성자에 넣어 줘요. 이게 **의존성 주입(DI)이에요**.
 5. **교체는 설정만** — 정책을 바꿀 땐 컨테이너 설정 한 줄만 바꿔요. `OrderService`는 한 글자도 바뀌지 않아요. 객체 생성·연결의 주도권이 컨테이너로 넘어갔어요 — **제어의 역전(IoC)**.
 
 ### 4.1 IoC — 제어의 역전 (Inversion of Control)
@@ -333,7 +333,7 @@ public class CafeApplication {
 
 > [!failure] ❌ 오해 4: "인터페이스만 쓰면 DIP를 지킨 것이다"
 > **왜 그렇게 생각하기 쉬울까?** 변수 타입이 인터페이스(`DiscountPolicy policy`)라서요.
-> ✅ **사실**: `= new FixedDiscountPolicy()`처럼 **구현체를 직접 고르는 순간** 그 클래스는 구현체에도 의존해요(2장의 첫 코드). 타입만이 아니라 **'누가 고르느냐'**까지 밖으로 빼야 DIP가 완성돼요.
+> ✅ **사실**: `= new FixedDiscountPolicy()`처럼 **구현체를 직접 고르는 순간** 그 클래스는 구현체에도 의존해요(2장의 첫 코드). 타입만이 아니라 **'누가 고르느냐'까지** 밖으로 빼야 DIP가 완성돼요.
 
 ---
 
@@ -379,7 +379,7 @@ public class CafeApplication {
 >
 > 1. `DefaultListableBeanFactory#preInstantiateSingletons()` → `getBean("orderService")`
 > 2. `AbstractAutowireCapableBeanFactory#createBean()` → `doCreateBean()` → **`createBeanInstance()`**
-> 3. `createBeanInstance()`가 **`determineConstructorsFromBeanPostProcessors()`**로 "어느 생성자를 쓸까?"를 빈 후처리기에게 물어봐요.
+> 3. `createBeanInstance()`가 **`determineConstructorsFromBeanPostProcessors()`로** "어느 생성자를 쓸까?"를 빈 후처리기에게 물어봐요.
 > 4. 대답하는 건 `AutowiredAnnotationBeanPostProcessor#determineCandidateConstructors()`예요. 여기에 이런 조건이 있어요.
 >    ```java
 >    else if (rawCandidates.length == 1 && rawCandidates[0].getParameterCount() > 0) {

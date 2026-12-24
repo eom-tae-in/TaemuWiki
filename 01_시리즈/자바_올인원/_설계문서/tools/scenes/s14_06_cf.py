@@ -52,8 +52,8 @@ a.add(a.arrow(196, 163, 230, 163, "blue", sw=2) + a.path_arrow("M 386 163 C 410 
 # 시간 막대
 a.add(a.text(44, 312, "시간 →", size=11.5, weight="700", color=MUTED), show=[1])
 for k, (x0, x1, lab, col) in enumerate([(100, 180, "주문", "blue"), (180, 300, "배송", "blue")]):
-    a.add(a.rect(x0, 300, x1 - x0, 16, C[col][1], C[col][0], rx=4, sw=1.2) + a.text((x0 + x1) / 2, 312, lab, size=10, anchor="middle", weight="700", color=C[col][0]), show=[1])
-a.add(a.rect(100, 320, 160, 16, C["purple"][1], C["purple"][0], rx=4, sw=1.2) + a.text(180, 332, "가격", size=10, anchor="middle", weight="700", color=C["purple"][0]), show=[1])
+    a.add(a.rect(x0, 299, x1 - x0, 18, C[col][1], C[col][0], rx=4, sw=1.2) + a.text((x0 + x1) / 2, 312.3, lab, size=12, anchor="middle", weight="700", color=C[col][0]), show=[1])
+a.add(a.rect(100, 321, 160, 18, C["purple"][1], C["purple"][0], rx=4, sw=1.2) + a.text(180, 334.3, "가격", size=12, anchor="middle", weight="700", color=C["purple"][0]), show=[1])
 a.add(a.text(310, 322, "→ 255 ms", size=13, weight="700", color=C["green"][0]), show=[1])
 a.add(a.text(100, 362, "순서대로 직접 호출하면 100 + 150 + 200 = 453 ms", size=12, color=SUB), show=[1])
 for k, (x0, x1, lab, col) in enumerate([(430, 510, "주문", "blue"), (510, 630, "배송", "blue"), (630, 790 - 30, "가격", "purple")]):

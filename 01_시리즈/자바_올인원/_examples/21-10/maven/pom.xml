@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>shop</groupId><artifactId>analysis-lab</artifactId><version>1</version>
+  <!-- ../src/shop/Buggy.java를 진짜 도구 넷으로 검사한다. 널 예제는 src/shop/Nick.java -->
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>25</maven.compiler.release>
+    <src>../src</src>                     <!-- 널 예제만: -Dsrc=src -->
+    <ep>-XepAllErrorsAsWarnings</ep>      <!-- 오류 등급 그대로 보기(빌드가 멈춤): -Dep= -->
+    <nullaway>OFF</nullaway>              <!-- 널 예제에서: -Dnullaway=ERROR -->
+  </properties>
+  <dependencies>
+    <dependency><groupId>org.jspecify</groupId><artifactId>jspecify</artifactId><version>1.0.0</version></dependency>
+  </dependencies>
+  <build>
+    <directory>build</directory>
+    <sourceDirectory>${src}</sourceDirectory>
+    <plugins>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-resources-plugin</artifactId><version>3.3.1</version></plugin>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.16.0</version>
+        <configuration>
+          <fork>true</fork>
+          <showWarnings>true</showWarnings>
+          <compilerArgs>
+            <arg>-XDcompilePolicy=simple</arg>
+            <arg>--should-stop=ifError=FLOW</arg>
+            <arg>-Xplugin:ErrorProne ${ep} -Xep:NullAway:${nullaway} -XepOpt:NullAway:AnnotatedPackages=shop</arg>
+            <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED</arg>
+            <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED</arg>
+            <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.main=ALL-UNNAMED</arg>
+            <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.model=ALL-UNNAMED</arg>
+            <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED</arg>
+            <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.processing=ALL-UNNAMED</arg>
+            <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED</arg>
+            <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED</arg>
+            <arg>-J--add-opens=jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED</arg>
+            <arg>-J--add-opens=jdk.compiler/com.sun.tools.javac.comp=ALL-UNNAMED</arg>
+          </compilerArgs>
+          <annotationProcessorPaths>
+            <path><groupId>com.google.errorprone</groupId><artifactId>error_prone_core</artifactId><version>2.54.0</version></path>
+            <path><groupId>com.uber.nullaway</groupId><artifactId>nullaway</artifactId><version>0.14.4</version></path>
+          </annotationProcessorPaths>
+        </configuration>
+      </plugin>
+      <plugin><groupId>com.github.spotbugs</groupId><artifactId>spotbugs-maven-plugin</artifactId><version>4.10.5.0</version>
+        <configuration><effort>Max</effort><threshold>Low</threshold><failOnError>false</failOnError></configuration>
+      </plugin>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-checkstyle-plugin</artifactId><version>3.6.0</version>
+        <dependencies><dependency><groupId>com.puppycrawl.tools</groupId><artifactId>checkstyle</artifactId><version>14.5.0</version></dependency></dependencies>
+        <configuration><configLocation>checkstyle.xml</configLocation><violationSeverity>warning</violationSeverity><failOnViolation>false</failOnViolation><consoleOutput>true</consoleOutput></configuration>
+      </plugin>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-pmd-plugin</artifactId><version>3.28.0</version>
+        <configuration><failOnViolation>false</failOnViolation><printFailingErrors>true</printFailingErrors><linkXRef>false</linkXRef>
+          <rulesets><ruleset>/category/java/errorprone.xml</ruleset><ruleset>/category/java/bestpractices.xml</ruleset></rulesets>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

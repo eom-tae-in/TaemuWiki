@@ -14,8 +14,8 @@ tags: [java/jdbc, level/3, interview]
 # 23-07. JDBC에서 ORM으로 — 반복은 덜고, 무엇이 숨겨지는지는 알고
 
 > [!abstract] 🧭 이 노트의 자리
-> **앞에서**(23-01~06) JDBC를 맨손으로 다뤘어요. 실무 코드는 대부분 그 위의 도구를 써요: 스프링의 **JdbcTemplate**, SQL을 따로 적는 **MyBatis**, 객체를 저장하듯 쓰는 **JPA/Hibernate**. 이 노트는 각 도구가 JDBC의 무엇을 대신해 주고, 그 대가로 무엇을 숨기는지 봐요.
-> **이 노트**에서는 세 도구의 원리를 줄인 실습용 구현(MiniJdbcTemplate·MiniMapper·Session)을 만들어 H2와 진짜 PostgreSQL 16에 붙였어요. 같은 조회가 네 방식 모두 **같은 SQL 한 줄**이 됐고, 중복 키는 H2(오류 코드 23505)와 PostgreSQL(0)에서 똑같이 `DuplicateKeyException`으로 번역됐어요. ORM 세션에서 같은 id를 두 번 찾자 **SQL 1번, 같은 객체**였고, 필드를 바꾸자 `flush()` 때 `UPDATE`가 저절로 나갔어요. 팀 20개의 회원을 지연 로딩으로 세자 **SQL 21번(N+1)**, 늦춘 연결에서 약 90~100ms였고, 배치 페치는 3번, join fetch는 **1번**(약 10ms)이었어요.
+> **앞에서**(23-01\~06) JDBC를 맨손으로 다뤘어요. 실무 코드는 대부분 그 위의 도구를 써요: 스프링의 **JdbcTemplate**, SQL을 따로 적는 **MyBatis**, 객체를 저장하듯 쓰는 **JPA/Hibernate**. 이 노트는 각 도구가 JDBC의 무엇을 대신해 주고, 그 대가로 무엇을 숨기는지 봐요.
+> **이 노트**에서는 세 도구의 원리를 줄인 실습용 구현(MiniJdbcTemplate·MiniMapper·Session)을 만들어 H2와 진짜 PostgreSQL 16에 붙였어요. 같은 조회가 네 방식 모두 **같은 SQL 한 줄**이 됐고, 중복 키는 H2(오류 코드 23505)와 PostgreSQL(0)에서 똑같이 `DuplicateKeyException`으로 번역됐어요. ORM 세션에서 같은 id를 두 번 찾자 **SQL 1번, 같은 객체**였고, 필드를 바꾸자 `flush()` 때 `UPDATE`가 저절로 나갔어요. 팀 20개의 회원을 지연 로딩으로 세자 **SQL 21번(N+1)**, 늦춘 연결에서 약 90\~100ms였고, 배치 페치는 3번, join fetch는 **1번**(약 10ms)이었어요.
 > **다음**은 DB 연동에서 실제로 자주 터지는 함정들이에요: [[23-08_DB_연동_실무_함정|23-08 DB 연동 실무 함정]]
 >
 > **본편** 약 45분 · **🔎 더 깊이**는 두 번째 읽을 때 · 난이도 🌳 Lv3
@@ -28,7 +28,7 @@ tags: [java/jdbc, level/3, interview]
 > - **순수 JDBC** = 직원이 창고 출입증 받기부터 서류 작성·반납까지 매번 직접.
 > - **JdbcTemplate** = 사무 보조가 출입증·서류·반납을 대신하고, 직원은 "무엇을 꺼낼지"(SQL)와 "꺼낸 걸 어떻게 정리할지"(RowMapper)만 말해요.
 > - **MyBatis** = 자주 쓰는 출고 서류를 번호별로 철해 두고 "3번 서류, 회원 id 3"이라고만 말해요.
-> - **JPA** = 창고 물건을 **장부(영속성 컨텍스트)**에 올려 두고 직원은 장부 위의 물건만 만져요. 퇴근 전(flush) 장부 담당이 바뀐 것만 창고에 반영해요.
+> - **JPA** = 창고 물건을 **장부(영속성 컨텍스트)에** 올려 두고 직원은 장부 위의 물건만 만져요. 퇴근 전(flush) 장부 담당이 바뀐 것만 창고에 반영해요.
 >
 > **비유가 깨지는 지점**: 장부는 **다른 직원이 창고에서 직접 바꾼 것**을 모르고, 장부의 값으로 창고를 덮어써요(퀴즈 2). 그리고 장부의 물건에서 부속(연관 컬렉션)을 꺼낼 때마다 장부 담당이 창고를 한 번씩 다녀오면, 물건 20개에 창고 왕복이 21번이 돼요(N+1, 6절).
 
@@ -101,14 +101,12 @@ public <T> List<T> query(String sql, RowMapper<T> mapper, Object... args) {
   PostgreSQL 없는 팀      → DataIntegrityViolationException   SQLState 23503, 데이터베이스 오류 코드 0
 ```
 
-- **예외 번역.** `SQLException`은 체크 예외이고, "무슨 일인지"가 SQLState·데이터베이스별 오류 코드에 숨어 있어요. 같은 "없는 팀" 실수도 H2는 `23506`, PostgreSQL은 `23503`이었고, 오류 코드는 H2가 23505, PostgreSQL 드라이버가 0이었어요. 템플릿이 이걸 `DuplicateKeyException`·`DataIntegrityViolationException` 같은 **의미별 언체크 예외**로 바꾸면, 서비스 코드는 데이터베이스를 몰라도 "중복이면 이미 가입된 회원"처럼 처리할 수 있어요. 스프링은 데이터베이스별 오류 코드 표, JDBC 4의 `SQLException` 하위 클래스, SQLState를 조합해 분류해요(실습은 SQLState만 봐요).
+- **예외 번역.** `SQLException`은 체크 예외이고, "무슨 일인지"가 SQLState·데이터베이스별 오류 코드에 숨어 있어요. 같은 "없는 팀" 실수도 H2는 `23506`, PostgreSQL은 `23503`이었고, 오류 코드는 H2가 23505, PostgreSQL 드라이버가 0이었어요. 템플릿이 이걸 `DuplicateKeyException`·`DataIntegrityViolationException` 같은 **의미별 언체크 예외**로 바꾸면, 서비스 코드는 데이터베이스를 몰라도 "중복이면 이미 가입된 회원"처럼 처리할 수 있어요. 스프링은 데이터베이스별 오류 코드 표, JDBC 4의 `SQLException` 하위 클래스, SQLState를 조합해 분류해요(실습은 SQLState만 봐요). 진짜 스프링으로 돌려도 여섯 줄 모두 같은 예외로 번역됐어요(🔎 ⑧).
 - **연결은 어디서?** 스프링의 `JdbcTemplate`은 매번 `DataSource`(23-05의 풀)에서 연결을 얻는데, `@Transactional` 안이면 그 트랜잭션이 **현재 스레드에 묶어 둔 연결**을 받아 써요. 그래서 여러 번 호출해도 같은 트랜잭션이에요. 이 "스레드에 묶인 연결"이 13-14의 `ThreadLocal`이에요. 가상 스레드에서도 한 요청은 한 스레드라 그대로 동작해요.
 
-> [!warning] 아래 코드는 실행하지 않은 예시예요
-> 이 환경에선 스프링을 받을 수 없어 실행하지 못했어요. 스프링 프레임워크 6.1부터의 `JdbcClient` 문법이에요.
-
+같은 일을 요즘 스프링에선 `JdbcClient`(스프링 프레임워크 6.1부터)로 이렇게 써요. 스프링 7.1.1로 돌리니 `MemberRow[id=3, name=회원3, teamId=1]`이 나왔고, 없는 회원에 `single()`을 부르면 `EmptyResultDataAccessException: Incorrect result size: expected 1, actual 0`이었어요(없을 수도 있으면 `optional()`).
 ```java
-MemberRow row = jdbcClient.sql("SELECT id, name, team_id FROM member WHERE id = :id")
+MemberRow row = JdbcClient.create(dataSource).sql("SELECT id, name, team_id FROM member WHERE id = :id")
         .param("id", 3)
         .query(MemberRow.class)                         // 열 이름 → 레코드 구성 요소로 자동 변환
         .single();
@@ -148,7 +146,7 @@ JPA(구현체 Hibernate)에서는 엔티티 객체를 꺼내고 고치면, **영
 ```
 
 - **식별자 지도(1차 캐시).** 한 영속성 컨텍스트 안에서 같은 행은 **같은 객체 하나**예요. 두 번째 `find`는 SQL 없이 지도에서 꺼냈고, `findAll`로 읽은 1번 팀도 같은 객체였어요. 그래서 `==` 비교가 성립하고, 한 트랜잭션 안에서 같은 행을 여러 곳에서 고쳐도 하나로 모여요. 대신 **다른 연결이 바꾼 값은 모르고**, 이미 지도에 있는 객체를 다시 읽어도 새 값으로 바꾸지 않아요(퀴즈 2, 필요하면 `refresh`).
-- **변경 감지(dirty checking).** 불러올 때 값의 스냅숏을 찍어 두고 `flush` 때 비교해, 바뀐 엔티티만 `UPDATE`해요. `save()`를 부르지 않아도 고친 것이 반영되는 이유예요. 실습은 바뀐 열만 보내지만, **Hibernate는 기본으로 모든 열을 `UPDATE`**해요(문장을 미리 만들어 재사용하려고). 바뀐 열만 보내려면 `@DynamicUpdate`를 붙여요. 모든 열을 쓰는 방식은 23-04의 갱신 손실을 그대로 일으킬 수 있어서, 동시에 고칠 수 있는 엔티티엔 `@Version`(낙관적 잠금)을 붙여요.
+- **변경 감지(dirty checking).** 불러올 때 값의 스냅숏을 찍어 두고 `flush` 때 비교해, 바뀐 엔티티만 `UPDATE`해요. `save()`를 부르지 않아도 고친 것이 반영되는 이유예요. 실습은 바뀐 열만 보내지만, **Hibernate는 기본으로 모든 열을 `UPDATE`해요**(문장을 미리 만들어 재사용하려고). 바뀐 열만 보내려면 `@DynamicUpdate`를 붙여요. 모든 열을 쓰는 방식은 23-04의 갱신 손실을 그대로 일으킬 수 있어서, 동시에 고칠 수 있는 엔티티엔 `@Version`(낙관적 잠금)을 붙여요.
 - **쓰기 지연(write-behind).** `persist`는 바로 SQL을 보내지 않고 모았다가 `flush` 때 보내요(배치로 묶을 기회, 23-06). `flush`는 트랜잭션 커밋 직전과, 그 변경이 결과에 영향을 줄 수 있는 질의를 실행하기 직전에 자동으로 일어나요. 키를 데이터베이스가 만드는 `IDENTITY` 방식은 키를 알아야 해서 `persist` 즉시 `INSERT`가 나가고, 그래서 `INSERT` 배치가 꺼져요.
 
 **핵심 정리** — 영속성 컨텍스트 = 식별자 지도(실측: SQL 1번, 같은 객체) + 변경 감지(실측: 필드 대입 → `flush` 때 `UPDATE`, 안 바뀌면 0번) + 쓰기 지연(실측: `persist` 후 0번 → `flush` 때 `INSERT`). Hibernate 기본 `UPDATE`는 모든 열, 동시 수정엔 `@Version`.
@@ -174,14 +172,14 @@ for (Team t : teams) total += t.members.size();          // 팀마다 SQL 1번�
 ```
 
 - **N+1은 "목록 1번 + 항목마다 1번"이에요.** 팀의 `members`는 처음 쓸 때 불러오는 **지연 로딩** 컬렉션이라, 반복문 안에서 팀마다 SQL이 하나씩 나갔어요. 코드에는 SQL이 한 줄도 없는데 21번이에요. 같은 JVM의 H2에선 20ms 남짓이라 눈에 안 띄지만, 왕복이 있는 PostgreSQL에선 90~100ms였고 목록이 1,000개면 1,001번이 돼요. 화면 하나가 느린 원인의 단골이에요.
-- **해결은 "한 번에 가져오기"예요.** ① **join fetch**: JPQL `select t from Team t join fetch t.members`(또는 `@EntityGraph`)로 부모와 컬렉션을 JOIN 한 번에(실측 1번). 다만 컬렉션을 join fetch하면 부모 행이 자식 수만큼 늘어나서, 그 위에 페이지(`setMaxResults`)를 걸면 Hibernate가 **메모리에서** 페이지를 자르고 경고를 남겨요. ② **배치 페치**: 컬렉션을 처음 쓸 때 아직 안 불러온 다른 부모들의 컬렉션까지 `IN (…)`으로 묶어 가져와요(Hibernate `@BatchSize`, 전역 `hibernate.default_batch_fetch_size`; 실측 크기 10 → 3번). 페이지와 함께 쓰기 좋아요. ③ **DTO 조회**: 화면에 필요한 열만 SQL·JPQL로 바로 읽어 레코드로 받아요(엔티티를 거치지 않음).
-- **즉시 로딩(EAGER)은 해결이 아니에요.** JPA의 기본값은 `@OneToMany` 지연, `@ManyToOne` **즉시**예요. 즉시 로딩은 JPQL 목록 조회 뒤에 연관 엔티티를 하나씩 따로 불러와 오히려 N+1을 숨겨서 만들어요. 연관은 모두 지연으로 두고, 필요한 곳에서 fetch join·엔티티 그래프로 가져오는 게 정석이에요.
+- **해결은 "한 번에 가져오기"예요.** ① **join fetch**: JPQL `select t from Team t join fetch t.members`(또는 `@EntityGraph`)로 부모와 컬렉션을 JOIN 한 번에(실측 1번). 다만 컬렉션을 join fetch하면 부모 행이 자식 수만큼 늘어나서, 그 위에 페이지(`setMaxResults`)를 걸 때 조심해야 해요. Hibernate 7.3까지는 전체를 읽어 **메모리에서** 자르고 경고를 남기고, 7.4부터는 부모를 하위 질의에서 먼저 잘라요(🔎 ⑪, 7.4에도 함정이 하나 있어요). ② **배치 페치**: 컬렉션을 처음 쓸 때 아직 안 불러온 다른 부모들의 컬렉션까지 `IN (…)`으로 묶어 가져와요(Hibernate `@BatchSize`, 전역 `hibernate.default_batch_fetch_size`; 실측 크기 10 → 3번). 페이지와 함께 쓰기 좋아요. ③ **DTO 조회**: 화면에 필요한 열만 SQL·JPQL로 바로 읽어 레코드로 받아요(엔티티를 거치지 않음).
+- **즉시 로딩(EAGER)은 해결이 아니에요.** JPA의 기본값은 `@OneToMany` 지연, `@ManyToOne` **즉시**예요. 즉시 로딩은 JPQL 목록 조회 뒤에 연관 엔티티를 하나씩 따로 불러와 오히려 N+1을 숨겨서 만들어요. 진짜 Hibernate로 회원 100명을 읽자 `team`은 손도 안 댔는데 SQL이 21번 나갔어요(🔎 ⑪). 연관은 모두 지연으로 두고, 필요한 곳에서 fetch join·엔티티 그래프로 가져오는 게 정석이에요.
 - **`LazyInitializationException`.** 지연 로딩은 영속성 컨텍스트가 열려 있어야 동작해요. 트랜잭션이 끝나 세션이 닫힌 뒤 화면(뷰)이나 JSON 변환기가 컬렉션에 손대면 실측처럼 예외가 나요. 스프링 부트의 `spring.jpa.open-in-view`(기본 켜짐, 시작할 때 경고를 남겨요)는 요청이 끝날 때까지 세션을 열어 이걸 "해결"해 주지만, 그 대가로 뷰에서 SQL이 나가고 요청 내내 연결을 쥐어 23-05의 풀 고갈을 부르기 쉬워요. 필요한 데이터는 트랜잭션 안에서 fetch join이나 DTO로 다 채워 내보내는 게 좋아요.
 
 > [!example]- 🔮 예측해 보기: 주문 목록 API가 운영에서만 느려요. 코드는 `orderRepository.findAll(PageRequest.of(0, 50))`로 주문 50개를 읽어 `OrderDto.from(order)`로 바꾸는데, `from` 안에서 `order.getMember().getName()`과 `order.getItems().size()`를 불러요. 로컬(H2)에선 빨랐어요. 몇 번의 SQL이 나갈까요? 어떻게 고칠까요? (클릭해서 정답 확인)
 > **정답**: 주문 50개 + 개수(페이지의 전체 개수) 1번, 그리고 주문마다 `member`(`@ManyToOne` 기본 즉시 로딩이지만 목록 조회 뒤 따로 불러와요. 같은 회원은 1차 캐시로 한 번만)와 `items`(지연 로딩) 질의가 나가요. 회원이 모두 다르면 50 + 50, 많게는 **100번 넘게** 나가요. 로컬 H2는 같은 JVM이라 왕복이 없어 티가 안 났어요. 고치는 법: `member`는 `@ManyToOne(fetch = LAZY)` + `join fetch`(대일 관계는 페이지와 함께 써도 안전), `items`는 `default_batch_fetch_size`(예: 100)로 `IN` 한 번에, 또는 화면에 필요한 열만 DTO 질의로. 그리고 테스트에서 SQL 개수를 세는 검사를 둬요(예: "이 API는 질의 3번 이하").
 > **흔한 오해**: "`FetchType.EAGER`로 바꾸면 N+1이 사라진다" — 즉시 로딩도 목록 조회 뒤 연관을 하나씩 불러와요. 문제를 숨길 뿐이에요.
-> **더 생각해 보기**: `items`를 join fetch하고 같은 질의에 페이지(`setMaxResults(50)`)를 걸면, 데이터베이스는 몇 행을 돌려주고 Hibernate는 어디서 50개를 자를까요?
+> **더 생각해 보기**: `items`를 join fetch하고 같은 질의에 페이지(`setMaxResults(50)`)를 걸면, 데이터베이스는 몇 행을 돌려주고 50개는 어디서 잘릴까요? Hibernate 7.3과 7.4의 답이 달라요(🔎 ⑪).
 
 **핵심 정리** — N+1 = 목록 1번 + 항목마다 지연 로딩 1번(실측 21번, 왕복 있으면 90~100ms). 해결: join fetch(1번)·배치 페치(3번)·DTO 조회. EAGER는 해결이 아님. 세션 밖 지연 로딩은 `LazyInitializationException`(실측), OSIV는 연결을 오래 쥐는 대가가 있음.
 
@@ -310,21 +308,75 @@ for (Team t : teams) total += t.members.size();          // 팀마다 SQL 1번�
 
 ### 🛠️ 직접 해보기
 
-실습 파일: `_examples/23-07/` (`OrmLab.java` — 미니 드라이버와 `lib/`를 컴파일하고 PostgreSQL 16을 띄워 자식 JVM(`OrmChild.java`)에서 ①~⑥을 돌린 뒤 정리 / `lib/jdbc/` — `MiniJdbcTemplate`, `DataAccessException` 계층, 실행된 SQL을 모으는 `SqlLog` / `lib/mapper/MiniMapper.java` — 애너테이션 SQL + 동적 프록시 / `lib/orm/Session.java` — 식별자 지도·변경 감지·쓰기 지연·지연 로딩·배치 페치·join fetch / `lib/model/` — `Team`, `Member` 엔티티 / `driver/`, `Pg.java` / 퀴즈 확인 `quiz/Quiz.java`).
+실습 파일: `_examples/23-07/` (`OrmLab.java` — 미니 드라이버와 `lib/`를 컴파일하고 PostgreSQL 16을 띄워 자식 JVM(`OrmChild.java`)에서 ①\~⑥을 돌린 뒤 정리 / `lib/jdbc/` — `MiniJdbcTemplate`, `DataAccessException` 계층, 실행된 SQL을 모으는 `SqlLog` / `lib/mapper/MiniMapper.java` — 애너테이션 SQL + 동적 프록시 / `lib/orm/Session.java` — 식별자 지도·변경 감지·쓰기 지연·지연 로딩·배치 페치·join fetch / `lib/model/` — `Team`, `Member` 엔티티 / `driver/`, `Pg.java` / `real/` — **진짜 스프링 JDBC 7.1.1 · MyBatis 3.6.0 · Hibernate 7.4.18**로 ⑦\~⑬을 돌리는 메이븐 프로젝트(`RealOrmLab.java`, `Entities.java`, `PgDocker.java`; SQL은 datasource-proxy로 기록) / 퀴즈 확인 `quiz/Quiz.java`).
 
-> [!warning] 스프링·MyBatis·Hibernate 자체는 실행하지 않았어요
-> 외부 라이브러리 저장소에 접근할 수 없어서, 원리를 줄여 옮긴 실습용 구현으로 실험했어요. 실제 라이브러리의 이름·설정·동작은 각 공식 문서 기준이고, 실습 구현과 다른 점(Hibernate의 전체 열 `UPDATE` 등)은 본문에 따로 적었어요.
 
 > [!todo] 🛠️ 실습
 > ```bash
 > cd _examples/23-07
 > sudo java -cp h2-2.2.220.jar -Dstdout.encoding=UTF-8 OrmLab.java    # 리눅스, PostgreSQL 16 서버 바이너리
 > java -cp h2-2.2.220.jar -Dstdout.encoding=UTF-8 quiz/Quiz.java
+> cd real && mvn -q compile exec:exec                              # 진짜 라이브러리, 도커 필요
 > ```
 > **변형 과제**
 > 1. `Session.flush()`를 바꿔 Hibernate처럼 **모든 열**을 `UPDATE`하게 하고, 퀴즈 2 같은 상황에서 다른 연결이 바꾼 **다른 열**까지 덮어쓰는지 확인해 보세요.
 > 2. `Team`에 `version` 열을 더하고 `flush`가 `WHERE id = ? AND version = ?`로 갱신하게 해서, 0행이면 예외를 던지게 만들어 보세요(23-04의 낙관적 잠금).
 > 3. ⑤의 팀 수를 200으로 늘려 늦춘 연결에서 지연 로딩·배치 페치(10, 100)·join fetch를 비교해 보세요.
+
+#### 진짜 스프링·MyBatis·Hibernate로 다시
+
+본편의 실험은 원리가 보이게 줄인 구현이었어요. 같은 장면을 진짜 라이브러리로 돌리고, 데이터베이스로 나간 SQL을 datasource-proxy로 기록했어요.
+
+```text
+⑦ 회원 3번을 읽는 네 가지 방법 (H2)                                                                      (실측)
+  JdbcTemplate, JdbcClient, MyBatis → MemberRow[id=3, name=회원3, teamId=1]
+      SQL: SELECT id, name, team_id FROM member WHERE id = ?
+  Hibernate    → 회원3 (엔티티), team의 진짜 클래스 Entities$Team$HibernateProxy…, 불러왔나? false
+      SQL: select m1_0.id,m1_0.email,m1_0.name,m1_0.team_id from member m1_0 where m1_0.id=?
+⑧ 스프링의 예외 번역 — ②와 같은 결과에 두 가지 더
+  H2·PostgreSQL NULL 이름 → DataIntegrityViolationException (SQLState 23502)
+  PostgreSQL 질의 시간초과 → QueryTimeoutException          (SQLState 57014)
+⑨ MyBatis — #{}와 ${}, 그리고 열 이름 맞추기
+  정렬 '없는열' → PersistenceException, 원인 JdbcSQLSyntaxErrorException 42S22
+  정렬 '(SELECT count(*) FROM team, team t2)' → [회원1, 회원2, 회원3, 회원4, 회원5]      ← 입력한 하위 질의가 실행됨
+  mapUnderscoreToCamelCase=false → id=3, name=회원3, teamId=null                        ← 기본값
+  mapUnderscoreToCamelCase=true  → id=3, name=회원3, teamId=1
+  같은 SqlSession에서 같은 조회 두 번 → 같은 객체? true, SQL 1번
+```
+
+- **MyBatis의 `teamId=null`은 오류가 없어서 위험해요(⑨).** 열 이름과 필드 이름이 안 맞으면 조용히 비워 둬요. `mapUnderscoreToCamelCase`를 켜거나 `autoMappingUnknownColumnBehavior`를 `WARNING`으로 두세요.
+- **MyBatis에도 1차 캐시가 있어요.** 같은 `SqlSession`에서 같은 조회는 **같은 객체**를 돌려줘요. 받은 객체를 고치면 다음 조회도 고친 값이에요.
+
+```text
+⑩ Hibernate의 영속성 컨텍스트 — 실제로 나간 SQL                                                          (실측)
+  find 두 번 → SQL 1번, 같은 객체? true
+  name만 바꿈 → SQL 0번, flush():   update member set email=?,name=?,team_id=? where id=?     ← 모든 열
+  @DynamicUpdate를 붙이면:          update member set name=? where id=?
+  persist(직접 정한 id) → SQL 0번, 이어서 JPQL로 회원 수를 세면:
+      SQL: insert into member (email,name,team_id,id) values (?,?,?,?)                       ← 질의 직전 자동 flush
+      SQL: select count(m1_0.id) from member m1_0
+  persist(IDENTITY 키) → SQL 1번이 바로 나감: insert into log_identity (msg,id) values (?,default)
+  @Version — 그사이 다른 트랜잭션이 고쳤다면:
+      SQL: update account set balance=?,version=? where id=? and version=?
+      OptimisticLockException, 남은 잔액 90
+⑪ N+1 — 팀 20개, 회원 100명, 팀마다 회원 수 세기
+  지연 로딩                     → SQL 21번
+  default_batch_fetch_size=10   → SQL  3번   … where m1_0.team_id in (?,?,?,?,?,?,?,?,?,?) order by m1_0.id
+  join fetch                    → SQL  1번
+  join fetch + setMaxResults(5) → SQL  1번, 팀 5개, 회원 25명
+      … from (select t1_0.id,t1_0.name from team t1_0 where exists(…) order by t1_0.id offset ? rows fetch first ? rows only) t1_0(id,name) join member m1_0 …
+  제한 없이 먼저 실행했던 JPQL에 setMaxResults(5) → 팀 20개, 회원 100명                      ← 제한이 사라짐!
+  EAGER @ManyToOne 목록 조회    → 회원 100명, SQL 21번 (team은 손도 안 댔어요)
+⑫ 세션이 닫힌 뒤 컬렉션에 손대면
+  LazyInitializationException: Cannot lazily initialize collection of role 'Entities$Team.members' with key '1' (no session)
+⑬ INSERT 100개 — hibernate.jdbc.batch_size=50일 때 데이터베이스로 보낸 횟수
+  IDENTITY                     → 100번
+  SEQUENCE(allocationSize 50)  →   5번 (번호 받기 3번 + 50개 배치 2번)
+```
+
+- **join fetch + 페이지는 7.4에서 달라졌어요(⑪).** 같은 코드를 Hibernate 7.3.13으로 돌리면 SQL에 제한이 없고 `HHH90003004: firstResult/maxResults specified with collection fetch; applying in memory` 경고가 떠요. 7.4.18은 부모 팀 5개를 하위 질의에서 먼저 자르고 회원을 붙여서 경고도, 메모리 낭비도 없어요.
+- **그런데 함정이 하나 있어요.** 똑같은 JPQL을 **제한 없이 먼저** 실행한 뒤 `setMaxResults(5)`로 실행하자 제한이 무시되고 20개가 다 왔어요(7.4.0과 7.4.18에서 확인, 7.2.26·7.3.13은 정상, 컬렉션 fetch가 없는 질의도 정상). 제한 없는 실행 때 만들어 둔 SQL을 다시 쓰는 것으로 보여요. 공식 문서나 이슈에서 확인한 내용은 아니고 실측으로만 본 것이라, 쓰는 버전에서 직접 확인하세요. 스프링 부트 4.2.1이 고른 버전이 바로 7.4.18이에요. 페이지가 필요하면 **부모만 페이지로 읽고 컬렉션은 배치 페치**로 가져오는 방식이 어느 버전에서나 안전해요.
+- **`IDENTITY`는 배치를 꺼요(⑬).** 100개를 넣는 데 100번 대 5번이에요. 대량으로 넣는 엔티티는 `SEQUENCE`와 `allocationSize`를 쓰세요. MySQL처럼 시퀀스가 없으면 JDBC 배치로 직접 넣어요(23-06).
 
 ### 🔬 내부 동작
 
@@ -352,6 +404,7 @@ for (Team t : teams) total += t.members.size();          // 팀마다 SQL 1번�
 | 2020 | Jakarta Persistence 3.0: 패키지가 `javax.persistence` → `jakarta.persistence` |
 | 2023 | 스프링 프레임워크 6.1 `JdbcClient` |
 | 2025 | Hibernate ORM 7.0(Jakarta Persistence 3.2), 스프링 프레임워크 7.0·스프링 부트 4.0 |
+| 2026 | Hibernate ORM 7.4: 컬렉션 join fetch + 페이지를 데이터베이스에서 처리(예전 동작은 `org.hibernate.limitInMemory` 힌트) |
 
 ### 🔁 다른 언어로 치면
 
@@ -388,10 +441,12 @@ for (Team t : teams) total += t.members.size();          // 팀마다 SQL 1번�
 
 > [!question]- Q. JPA의 N+1 문제가 무엇이고 어떻게 해결하나요? 영속성 컨텍스트의 장점도 설명해 주세요.
 > **답변 뼈대**: N+1은 목록을 질의 한 번으로 가져온 뒤, 각 항목의 연관 데이터를 접근할 때마다 지연 로딩으로 질의가 하나씩 더 나가 총 N+1번의 질의가 실행되는 문제입니다. 코드에는 SQL이 보이지 않아 놓치기 쉽고, 네트워크 왕복이 있는 운영 환경에서 크게 느려집니다. 해결은 필요한 연관을 한 번에 가져오는 것입니다. JPQL의 fetch join이나 엔티티 그래프로 JOIN 한 번에 가져오고, 컬렉션을 페이지와 함께 읽어야 할 때는 Hibernate의 배치 페치로 IN 절에 묶어 가져오며, 화면용이라면 DTO로 필요한 열만 조회합니다. 즉시 로딩은 목록 조회 뒤 연관을 따로 불러오기 때문에 해결책이 아닙니다. 영속성 컨텍스트는 한 트랜잭션 안에서 같은 행을 같은 객체로 보장하는 식별자 지도, 불러온 값과 비교해 바뀐 엔티티를 자동으로 UPDATE하는 변경 감지, 변경을 모았다가 flush 때 보내는 쓰기 지연을 제공합니다. 대신 다른 트랜잭션의 변경은 모르기 때문에 동시 수정이 가능한 엔티티에는 버전 열로 낙관적 잠금을 겁니다.
-> **꼬리 질문** → "컬렉션 fetch join에 페이지를 걸면 어떻게 되나요?" → JOIN 결과는 부모 행이 자식 수만큼 늘어나 데이터베이스에서 정확히 자를 수 없어서, Hibernate가 결과 전체를 메모리로 읽은 뒤 자르고 경고를 남깁니다. 데이터가 많으면 메모리 문제가 되므로, 페이지가 필요하면 부모만 페이지로 읽고 컬렉션은 배치 페치로 가져옵니다.
+> **꼬리 질문** → "컬렉션 fetch join에 페이지를 걸면 어떻게 되나요?" → JOIN 결과는 부모 행이 자식 수만큼 늘어나 데이터베이스에서 정확히 자를 수 없어서, Hibernate 7.3까지는 결과 전체를 메모리로 읽은 뒤 자르고 경고를 남깁니다. 7.4부터는 부모를 하위 질의에서 먼저 잘라 데이터베이스가 처리합니다. 버전에 기대지 않으려면 부모만 페이지로 읽고 컬렉션은 배치 페치로 가져옵니다.
 
 ### 🔗 근거
 
+- 실행 확인(JDK 25.0.5.1, 스프링 프레임워크 7.1.1, MyBatis 3.6.0, Hibernate ORM 7.4.18, H2 2.4.240, pgjdbc 42.7.15, 도커 `postgres:16`): `real/RealOrmLab.java`(⑦~⑬, 두 번 실행해 같음). ⑪의 페이지는 Hibernate 7.2.26·7.3.13·7.4.0·7.4.18로 나눠 비교
+- Hibernate ORM 7.4 "What's New"(컬렉션 fetch와 `setMaxResults` 조합, `org.hibernate.limitInMemory` 힌트), 스프링 부트 4.2.1 의존성 목록(Hibernate 7.4.18)
 - 실행 확인(JDK 25.0.4.1, H2 2.2.220, PostgreSQL 16.15): `OrmLab.java`(① 네 방식의 결과와 실행 SQL, ② H2·PostgreSQL의 예외 번역과 SQLState·오류 코드, ③ `#{}`·`${}`로 만들어진 SQL, ④ 식별자 지도·변경 감지·쓰기 지연의 SQL 개수, ⑤ 지연 로딩·배치 페치·join fetch의 SQL 개수와 시간, ⑥ 세션 밖 지연 로딩; 네 번 실행, 시간 말고는 같음), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint` 동일)
 - 스프링 프레임워크 문서 "Data Access with JDBC"(`JdbcTemplate`, `JdbcClient`, `SQLExceptionTranslator`), 스프링 부트 문서(`spring.jpa.open-in-view`), Spring Framework 7.0·Spring Boot 4.0 출시 공지(2025-11)
 - MyBatis 3 문서(`#{}`와 `${}`, `mapUnderscoreToCamelCase`, 동적 SQL)

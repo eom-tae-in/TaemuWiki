@@ -105,7 +105,7 @@ tags: [java/time, level/2, interview]
 | `y` / `u` | 연도(연호 기준) / 연도(부호 있음) | `Y` 주 기반 연도 |
 | `M` | 월 (`MMM` = Oct/10월, `MMMM` = October) | `m` **분** |
 | `d` | 일 | `D` **올해 몇 번째 날**(1~366) |
-| `H` | 시(0~23) | `h` 시(1~12, **`a`와 함께**만), `k` 시(1~24) |
+| `H` | 시(0\~23) | `h` 시(1\~12, **`a`와 함께**만), `k` 시(1\~24) |
 | `m` | 분 | `M` 월 |
 | `s` | 초 | `S` **초의 분수**(소수점 아래) |
 | `E` | 요일 (`E` = 금/Fri, `EEEE` = 금요일/Friday) | `e`/`c` 로캘 기준 요일 숫자 |
@@ -138,7 +138,7 @@ tags: [java/time, level/2, interview]
 > System.out.println(d);
 > ```
 > **정답**: `2026-02-28` — **예외 없이** 2월 28일이 돼요.
-> **해설**: `ofPattern`으로 만든 포맷터의 기본 해석 방식은 **`SMART`** 예요. `SMART`는 일을 1~31 범위로만 검사하고, 그달에 없는 날(29~31일)은 **그달 말일로 바꿔요**. 그래서 2월 30일, 4월 31일이 오류 없이 말일이 돼요. 반면 `ISO_LOCAL_DATE`(그리고 `LocalDate.parse(문자열)`)는 `STRICT`라 거부해요. 사용자 입력 검증에 `ofPattern`을 그대로 쓰면 잘못된 날짜가 통과해요.
+> **해설**: `ofPattern`으로 만든 포맷터의 기본 해석 방식은 **`SMART`** 예요. `SMART`는 일을 1\~31 범위로만 검사하고, 그달에 없는 날(29\~31일)은 **그달 말일로 바꿔요**. 그래서 2월 30일, 4월 31일이 오류 없이 말일이 돼요. 반면 `ISO_LOCAL_DATE`(그리고 `LocalDate.parse(문자열)`)는 `STRICT`라 거부해요. 사용자 입력 검증에 `ofPattern`을 그대로 쓰면 잘못된 날짜가 통과해요.
 
 실습 `Parsing.java`로 세 가지 해석 방식(`ResolverStyle`)을 비교해요.
 
@@ -313,7 +313,7 @@ localizedBy(ar-EG) → ٢٠٢٦-١٠-٢٣  |  withLocale(ar-EG) → 2026-10-23
 - **포맷터는 한곳에 상수로.** `TimeFormats.API = DateTimeFormatter.ISO_OFFSET_DATE_TIME`, `TimeFormats.FILE = ofPattern("uuuuMMdd_HHmmss", Locale.ROOT)`처럼 모아 두면 `YYYY`·`mm` 실수가 리뷰 한 곳에서 걸러지고, 로캘 누락도 막을 수 있어요.
 - **API 계약은 ISO-8601(RFC 3339)로.** `"2026-10-23T16:30:00+09:00"`처럼 오프셋까지 포함한 문자열을 표준으로 두면, 받는 쪽 언어가 무엇이든 파싱 라이브러리가 기본으로 알아들어요. 사람용 문자열을 API로 보내면 상대가 로캘·공백 문제를 떠안아요.
 - **입력 검증은 STRICT + 친절한 메시지.** `DateTimeParseException`의 인덱스(`getErrorIndex()`)로 "몇 번째 글자가 틀렸어요"를 알려 줄 수 있어요. 2월 29일 같은 경계값을 테스트에 넣으세요.
-- **연말 테스트를 달력에 넣으세요.** `Clock`을 주입해(08-08) 12월 28~31일, 1월 1~3일로 날짜 관련 테스트를 돌리는 케이스를 두면 `YYYY`류 버그가 배포 전에 잡혀요.
+- **연말 테스트를 달력에 넣으세요.** `Clock`을 주입해(08-08) 12월 28\~31일, 1월 1\~3일로 날짜 관련 테스트를 돌리는 케이스를 두면 `YYYY`류 버그가 배포 전에 잡혀요.
 
 > [!danger] 🔥 실무 사고 — "12월 29일, API 키 생성일이 1년 뒤로 찍혀요"
 > **증상**: 영국 정부의 결제 서비스 GOV.UK Pay에서 2020년 12월 29일(성탄 연휴 뒤 첫 근무일), API 키를 만드는 자동 테스트가 실패했어요. 화면의 생성일이 2020년이 아니라 **2021년**으로 찍혔어요. 개발자의 노트북에서는 재현되지 않았어요.
@@ -329,7 +329,7 @@ localizedBy(ar-EG) → ٢٠٢٦-١٠-٢٣  |  withLocale(ar-EG) → 2026-10-23
 
 ### 🔗 근거
 
-- 실행 확인(JDK 25.0.4.1): `Formats.java`(①~⑤: ISO 상수, 패턴, 4개 로캘 지역화, U+202F, `withZone`), `Letters.java`(①~③: `YYYY` 로캘별, 대소문자 짝, 시간대 글자), `Parsing.java`(①~⑤: `ResolverStyle` × `yyyy`/`uuuu`, 실패 인덱스, 대소문자·로캘, 공백·`parseLenient`, `parseBest`), 예측·퀴즈 코드, `B` 패턴, `localizedBy(ar-EG)`, `-Djava.locale.providers=COMPAT`의 제거 경고
+- 실행 확인(JDK 25.0.4.1): `Formats.java`(①\~⑤: ISO 상수, 패턴, 4개 로캘 지역화, U+202F, `withZone`), `Letters.java`(①\~③: `YYYY` 로캘별, 대소문자 짝, 시간대 글자), `Parsing.java`(①\~⑤: `ResolverStyle` × `yyyy`/`uuuu`, 실패 인덱스, 대소문자·로캘, 공백·`parseLenient`, `parseBest`), 예측·퀴즈 코드, `B` 패턴, `localizedBy(ar-EG)`, `-Djava.locale.providers=COMPAT`의 제거 경고
 - `java.time.format.DateTimeFormatter`(패턴 글자 표, `localizedBy` @since 10), `ResolverStyle#SMART` Javadoc("converting any value beyond the last valid day-of-month to be the last valid day-of-month"), JEP 252
 - CLDR 42와 공백 변화·JDK 23의 관대한 공백 비교: [nipafx, "JDK 20-23: Support For Unicode CLDR Version 42"](https://nipafx.dev/unicode-cldr-42/) · [Spring Framework wiki, "Date and Time Formatting with JDK 20 and higher"](https://github.com/spring-projects/spring-framework/wiki/Date-and-Time-Formatting-with-JDK-20-and-higher) · JDK-8324665
 - `YYYY` 사고: [GOV.UK Technology blog, "How we fixed a strange 'week year' bug" (2021-03-24)](https://technology.blog.gov.uk/2021/03/24/how-we-fixed-a-strange-week-year-bug) · [ErrorProne MisusedWeekYear](https://errorprone.info/api/latest/com/google/errorprone/bugpatterns/MisusedWeekYear.html)

@@ -1,0 +1,45 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>java-all-in-one</groupId>
+  <artifactId>jcstress-lab</artifactId>
+  <version>1</version>
+  <properties>
+    <maven.compiler.release>25</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <jcstress.version>0.16</jcstress.version>
+    <test>.*</test>                 <!-- 하나만: -Dtest=IncrementTest -->
+    <mode>quick</mode>                <!-- 다섯 시험에 약 1분. 제대로 시험하려면 -Dmode=default 나 tough -->
+  </properties>
+  <dependencies>
+    <dependency><groupId>org.openjdk.jcstress</groupId><artifactId>jcstress-core</artifactId><version>${jcstress.version}</version></dependency>
+  </dependencies>
+  <build>
+    <directory>build</directory>  <!-- target 대신 build: 저장소의 .gitignore에 맞춤 -->
+    <plugins>
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId><version>3.16.0</version>
+        <configuration>
+          <!-- jcstress는 애너테이션 처리기로 시험 하네스 코드를 만들어요. JDK 23부터는 직접 적어 줘야 돌아요 -->
+          <annotationProcessorPaths>
+            <path><groupId>org.openjdk.jcstress</groupId><artifactId>jcstress-core</artifactId><version>${jcstress.version}</version></path>
+          </annotationProcessorPaths>
+        </configuration>
+      </plugin>
+      <plugin><artifactId>maven-resources-plugin</artifactId><version>3.3.1</version></plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.5.0</version>
+        <configuration>
+          <executable>${java.home}/bin/java</executable>
+          <workingDirectory>${project.build.directory}</workingDirectory>
+          <arguments>
+            <argument>-classpath</argument><classpath/>
+            <argument>org.openjdk.jcstress.Main</argument>
+            <argument>-t</argument><argument>${test}</argument>
+            <argument>-m</argument><argument>${mode}</argument>
+            <argument>-v</argument>                              <!-- 통과한 시험의 분포도 출력 -->
+          </arguments>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

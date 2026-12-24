@@ -14,8 +14,8 @@ tags: [java/testing, level/3, interview]
 # 21-06. Mockito와 테스트 더블 — 가짜를 넣는 법, 그리고 가짜를 믿지 않는 법
 
 > [!abstract] 🧭 이 노트의 자리
-> **앞에서**(21-03~05) 테스트의 구조·도구·단언을 봤어요. 그런데 결제 대행사·DB·메일 서버를 부르는 코드는 어떻게 단위 테스트할까요? 진짜 대신 **가짜(테스트 더블)**를 넣어요.
-> **이 노트**에서는 테스트 더블 다섯 가지를 손으로 만든 뒤, Mockito의 설계를 그대로 따라 **미니 Mockito**를 직접 만들어 봤어요(이 환경엔 Mockito가 없어요). `when(pg.charge(…))`의 인자는 사실 **버려지고**, 진짜 정보는 "방금 목에서 일어난 마지막 호출"에 있다는 게 핵심이었어요. `any()`는 매처를 스레드의 스택에 쌓고 `null`을 돌려줘서, 값과 매처를 섞어 쓰자 "인자 2개 중 매처 1개" 오류가 났어요. 스파이에 `when(spy.charge(…))`로 스텁을 걸자 그 순간 **진짜 결제가 한 번 일어났어요**. JDK 프록시로는 클래스를 목으로 만들 수 없었고(Mockito가 바이트코드를 만드는 이유), 알림 문구만 바꾼 리팩터링에 `verify`로 쓴 테스트는 **실패**하고 상태를 확인한 테스트는 통과했어요.
+> **앞에서**(21-03~05) 테스트의 구조·도구·단언을 봤어요. 그런데 결제 대행사·DB·메일 서버를 부르는 코드는 어떻게 단위 테스트할까요? 진짜 대신 **가짜(테스트 더블)를** 넣어요.
+> **이 노트**에서는 테스트 더블 다섯 가지를 손으로 만든 뒤, Mockito의 설계를 그대로 따라 **미니 Mockito**를 직접 만들어 보고, 진짜 Mockito 5.25.0에서도 같은 일이 일어나는지 확인했어요. `when(pg.charge(…))`의 인자는 사실 **버려지고**, 진짜 정보는 "방금 목에서 일어난 마지막 호출"에 있다는 게 핵심이었어요. `any()`는 매처를 스레드의 스택에 쌓고 `null`을 돌려줘서, 값과 매처를 섞어 쓰자 "인자 2개 중 매처 1개" 오류가 났어요. 스파이에 `when(spy.charge(…))`로 스텁을 걸자 그 순간 **진짜 결제가 한 번 일어났어요**. JDK 프록시로는 클래스를 목으로 만들 수 없었고(Mockito가 바이트코드를 만드는 이유), 알림 문구만 바꾼 리팩터링에 `verify`로 쓴 테스트는 **실패**하고 상태를 확인한 테스트는 통과했어요.
 > **다음**은 가짜 대신 진짜와 붙여 보는 테스트예요: [[21-07_통합_테스트와_Testcontainers|21-07 통합 테스트와 Testcontainers]]
 >
 > **본편** 약 40분 · **🔎 더 깊이**는 두 번째 읽을 때 · 난이도 🌳 Lv3 · ⭐ 핵심
@@ -57,7 +57,7 @@ pay → TX-1, 저장 상태 PAID, 알림 [kim:A-17 결제 완료]
 
 ## 3. Mockito는 어떻게 동작하나 — 미니 Mockito로 뜯어보기
 
-Mockito의 기본 문법은 이래요(실행하지 않은 예시 — 이 환경엔 Mockito가 없어요).
+Mockito의 기본 문법은 이래요.
 
 ```java
 PaymentGateway pg = mock(PaymentGateway.class);
@@ -84,9 +84,19 @@ when(pg.charge("A-17", 9000)).thenReturn("TX-9") 뒤: A-17/9000 → TX-9, A-17/1
 verify(repo).save("A-17", "PAID") → 통과
 ```
 
-- **`when`의 비밀은 "마지막 호출"이에요.** 목은 모든 호출을 받을 때마다 "목·메서드·인자"를 스레드에 남겨요. `when`은 받은 값을 버리고 그 기록을 꺼내 답을 묶어요. Mockito도 똑같이 스레드별 "진행 중인 스텁" 상태를 써요. 그래서 `when(…)` 안에서 목이 아닌 걸 부르면 "when()에는 목의 메서드 호출을 넣어라"는 오류가 나요.
+- **`when`의 비밀은 "마지막 호출"이에요.** 목은 모든 호출을 받을 때마다 "목·메서드·인자"를 스레드에 남겨요. `when`은 받은 값을 버리고 그 기록을 꺼내 답을 묶어요. Mockito도 똑같이 스레드별 "진행 중인 스텁" 상태를 써요. 진짜 Mockito에 목 호출이 아닌 **그냥 문자열**을 넘겨 보면 이 원리가 그대로 드러나요.
+
+  ```text
+  ⑦ 진짜 Mockito 5.25.0                                                             (실측)
+  pg.charge("A-17", 1)을 부른 직후 when("그냥 문자열").thenReturn("엉뚱한 스텁")  → (통과!)
+  그 뒤 A-17/1 → 엉뚱한 스텁
+  목을 부른 적 없는 새 스레드에서 when("그냥 문자열")  → MissingMethodInvocationException
+      when() requires an argument which has to be 'a method call on a mock'.
+  ```
+
+  직전에 목 호출이 있었다면 오류도 없이 **그 호출에 스텁이 걸려요.** `when`이 넘겨받은 값을 정말로 보지 않는다는 증거이자, 조용히 엉뚱한 곳을 스텁하는 함정이에요. "목이 아닌 걸 넣었다"는 오류는 기록이 하나도 없을 때만 나요.
 - **`verify(mock)`은 목을 "확인 모드"로 바꿔 돌려줘요.** 그다음 호출(`.save("A-17", "PAID")`)은 실제 호출이 아니라 "이런 호출이 기록에 있나?"라는 질문이 돼요.
-- **기본 응답.** 스텁을 걸지 않은 메서드는 `null`이 아니라 타입에 맞는 "빈 값"을 돌려줘요. `boolean`은 `false`, `int`는 `0`, `List`는 빈 목록. Mockito의 `RETURNS_DEFAULTS`도 같아요(`Optional`은 `empty()`, 컬렉션은 빈 컬렉션). 기본형 메서드에서 `null`을 돌려주면 언박싱하다 `NullPointerException`이 나니까요(퀴즈 2). 미니 구현을 만들다 실제로 한 번 틀렸어요. 기본값을 삼항 연산자로 줄였더니 `0`(int)과 `0L`(long)이 숫자 승격으로 모두 `long`이 되어 `int` 메서드에서 `ClassCastException`이 났어요(03-05).
+- **기본 응답.** 스텁을 걸지 않은 메서드는 `null`이 아니라 타입에 맞는 "빈 값"을 돌려줘요. `boolean`은 `false`, `int`는 `0`, `List`는 빈 목록. Mockito의 `RETURNS_DEFAULTS`도 같아요(실측: `charge=null, refund=false, fee=0, history=[], last=Optional.empty`). 기본형 메서드에서 `null`을 돌려주면 언박싱하다 `NullPointerException`이 나니까요(퀴즈 2). 미니 구현을 만들다 실제로 한 번 틀렸어요. 기본값을 삼항 연산자로 줄였더니 `0`(int)과 `0L`(long)이 숫자 승격으로 모두 `long`이 되어 `int` 메서드에서 `ClassCastException`이 났어요(03-05).
 
 **핵심 정리** — `when(mock.m(…))`의 인자는 버려지고, 목이 스레드에 남긴 "마지막 호출"이 진짜 정보예요(실측 미니 구현). `verify`는 목을 확인 모드로 바꾸고, 스텁 없는 메서드는 타입별 빈 값을 돌려줘요(실측).
 
@@ -106,9 +116,9 @@ when(pg.charge(eq("C-1"), anyLong()))  → 통과, 이제 C-1/7 → TX-C
 verify(noti).send("lee", any())        → 인자 매처 오용: 인자 2개 중 매처 1개
 ```
 
-매처는 **호출 순서대로 스택에 쌓여요.** 목이 호출을 받으면 스택에 쌓인 매처 수를 인자 수와 맞춰 봐요. `pg.charge("C-1", anyLong())`에서 스택엔 매처가 하나(`anyLong`)뿐이라, 그게 첫 인자 것인지 둘째 것인지 알 방법이 없어요. 그래서 Mockito도 "Invalid use of argument matchers! 2 matchers expected, 1 recorded"를 던지고, 값은 `eq("C-1")`로 감싸 **모두 매처로** 쓰라고 해요. 같은 이유로 매처를 목 호출 **밖에서** 부르면(변수에 `any()`를 담아 두기 등) 스택에 남아 다음 호출을 엉뚱하게 망쳐요("misplaced argument matcher").
+매처는 **호출 순서대로 스택에 쌓여요.** 목이 호출을 받으면 스택에 쌓인 매처 수를 인자 수와 맞춰 봐요. `pg.charge("C-1", anyLong())`에서 스택엔 매처가 하나(`anyLong`)뿐이라, 그게 첫 인자 것인지 둘째 것인지 알 방법이 없어요. 그래서 Mockito도 `InvalidUseOfMatchersException`("Invalid use of argument matchers! 2 matchers expected, 1 recorded")을 던지고(실측), 값은 `eq("C-1")`로 감싸 **모두 매처로** 쓰라고 해요. 같은 이유로 매처를 목 호출 **밖에서** 부르면(변수에 `any()`를 담아 두기 등) 스택에 남아 다음 호출을 엉뚱하게 망쳐요("misplaced argument matcher").
 
-참고로 Mockito 2부터 `any()`는 `null`도 맞추지만, `any(String.class)`는 `null`을 맞추지 않아요. "인자가 무엇이든"과 "그 타입의 어떤 값이든"은 달라요.
+참고로 Mockito 2부터 `any()`는 `null`도 맞추지만, `any(String.class)`는 `null`을 맞추지 않아요. `send("kim", null)`을 부른 뒤 `verify(noti).send(eq("kim"), any())`는 통과했고, `any(String.class)`로 바꾸자 `Wanted but not invoked: notifier.send("kim", <any java.lang.String>)`로 실패했어요(실측). "인자가 무엇이든"과 "그 타입의 어떤 값이든"은 달라요.
 
 **핵심 정리** — 매처는 값으로 `null`·`0`을 돌려주고 진짜 정보는 스레드의 스택에 있어요(실측). 그래서 한 호출 안에서 값과 매처를 섞을 수 없고(실측 오류), 값은 `eq()`로 감싸요.
 
@@ -123,7 +133,15 @@ verify(noti).send("lee", any())        → 인자 매처 오용: 인자 2개 중
 when(spy.charge("D-1", 100)).thenReturn("FAKE") 뒤 spy.charge → FAKE, 그동안 진짜로 결제된 기록 [진짜 결제 D-1]
 ```
 
-스텁을 "걸기만" 했는데 진짜 결제가 한 번 일어났어요. 진짜 메서드가 외부 시스템을 부르거나 예외를 던지면 테스트 준비 단계에서 사고가 나요. 그래서 스파이에는 `doReturn("FAKE").when(spy).charge("D-1", 100)` 형식을 써요. 이 형식은 `when(spy)`가 확인 모드처럼 "다음 호출은 진짜로 하지 말고 스텁 등록으로 받아라"를 먼저 걸어 두기 때문에 진짜 메서드가 불리지 않아요. 스파이 자체도 "이 클래스는 너무 커서 일부만 가짜로" 하고 싶을 때 쓰는 신호라, 대개는 설계를 나누는 게 낫다는 냄새예요.
+스텁을 "걸기만" 했는데 진짜 결제가 한 번 일어났어요. 진짜 메서드가 외부 시스템을 부르거나 예외를 던지면 테스트 준비 단계에서 사고가 나요. 그래서 스파이에는 `doReturn("FAKE").when(spy).charge("D-1", 100)` 형식을 써요. 이 형식은 `when(spy)`가 확인 모드처럼 "다음 호출은 진짜로 하지 말고 스텁 등록으로 받아라"를 먼저 걸어 두기 때문에 진짜 메서드가 불리지 않아요. 진짜 Mockito로 나란히 돌리면 차이가 보여요.
+
+```text
+⑨ 진짜 Mockito의 스파이                                                             (실측)
+when(spy.charge("D-1", 100)).thenReturn("FAKE")   → 진짜 결제 기록 [진짜 결제 D-1]
+doReturn("FAKE").when(spy).charge("D-2", 100)     → 진짜 결제 기록 []
+```
+
+ 스파이 자체도 "이 클래스는 너무 커서 일부만 가짜로" 하고 싶을 때 쓰는 신호라, 대개는 설계를 나누는 게 낫다는 냄새예요.
 
 #### 클래스는 프록시로 못 만든다
 
@@ -139,7 +157,28 @@ JDK 동적 프록시는 **인터페이스만** 구현할 수 있어요(19-05). M
 | 하위 클래스 생성(subclass mock maker) | ByteBuddy로 대상 클래스를 **상속한** 클래스를 실행 중에 만들어 메서드를 덮어씀(19-07) | `final` 클래스·메서드, `static`·`private` 메서드는 못 덮어씀 |
 | 인라인(inline mock maker, **Mockito 5부터 기본**) | 자바 에이전트로 **이미 로드된 클래스의 바이트코드를 고쳐** 메서드 앞에 "목이면 가로채라"를 끼워 넣음(19-08의 retransform) | 에이전트가 필요 · 바이트코드 변경 비용 |
 
-인라인 방식 덕에 `final` 클래스(코틀린의 기본, 레코드)와 `static` 메서드(`mockStatic`), 생성자(`mockConstruction`)까지 목으로 만들 수 있어요. 대가는 **에이전트**예요. Mockito는 테스트 중에 자기 자신을 에이전트로 붙이는데(self-attach), JDK 21부터는 실행 중에 에이전트를 붙이면 경고가 나고 앞으로 막힐 예정이에요(JEP 451, 19-08). 그래서 Mockito 문서는 빌드 설정에서 Mockito jar를 `-javaagent`로 명시해 붙이라고 안내해요.
+인라인 방식 덕에 `final` 클래스(코틀린의 기본, 레코드)와 `static` 메서드(`mockStatic`), 생성자(`mockConstruction`)까지 목으로 만들 수 있어요.
+
+```text
+⑩ 인라인 방식                                                                       (실측)
+final 클래스 목: 50%, 목의 클래스 = FinalCoupon   ← 하위 클래스가 아니라 바로 그 클래스
+record 목: x=7
+mockStatic 안: LocalDate.now() = 2026-10-31      ← try 블록을 나오면 진짜 오늘로 돌아옴
+인터페이스 목의 클래스 이름: MockitoLab$Notifier$MockitoMock$…   ← 인터페이스는 구현 클래스를 만들어야 함
+```
+
+대가는 **에이전트**예요. Mockito는 테스트 중에 자기 자신을 에이전트로 붙이는데(self-attach), JDK 21부터는 실행 중에 에이전트를 붙이면 경고가 나고 앞으로 막힐 예정이에요(JEP 451, 19-08). JDK 25에서 그냥 돌리면 이렇게 나와요.
+
+```text
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK.
+Please add Mockito as an agent to your build as described in Mockito's documentation: …
+WARNING: A Java agent has been loaded dynamically (…/byte-buddy-agent-1.18.17.jar)
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+```
+
+테스트 JVM에 `-javaagent:<mockito-core jar 경로>`를 붙이자 위 경고가 모두 사라졌어요(실측). Mockito 문서도 빌드 설정에 이렇게 명시하라고 안내해요.
+
+안 쓰는 스텁도 진짜 Mockito가 잡아 줘요. 엄격한 모드(`STRICT_STUBS`, `MockitoExtension`의 기본)에서 걸어만 두고 부르지 않은 스텁이 있으면 `UnnecessaryStubbingException: Unnecessary stubbings detected`로 테스트가 실패해요(실측). 구현이 바뀌어 더는 부르지 않는 메서드의 스텁이 테스트에 화석처럼 남는 걸 막아 줘요.
 
 **핵심 정리** — 스파이에 `when(spy.m())`은 진짜를 한 번 불러요(실측) → `doReturn().when(spy).m()`. 클래스는 프록시로 안 되고(실측), Mockito는 하위 클래스 생성 또는 인라인 바이트코드 변경(5부터 기본, 에이전트 필요)으로 만들어요.
 
@@ -176,7 +215,7 @@ V2  목·verify(알림 문구까지)           → AssertionError: 호출되지 
 
 > [!success] 📌 한 장 요약 — 복습할 땐 이것만
 > 1. 더블 다섯: 더미(자리)·스텁(답)·스파이(기록)·목(호출 확인)·페이크(가벼운 진짜) · 의존성을 주입받아야 끼울 수 있음
-> 2. `when(mock.m(…))`: 인자는 버려지고 목이 스레드에 남긴 "마지막 호출"이 정보(실측) · `verify(mock)` = 확인 모드
+> 2. `when(mock.m(…))`: 인자는 버려지고 목이 스레드에 남긴 "마지막 호출"이 정보(실측: `when("그냥 문자열")`도 직전 호출에 스텁이 걸림) · `verify(mock)` = 확인 모드
 > 3. 기본 응답: `false`·`0`·빈 컬렉션·`Optional.empty()` — 기본형에 `null`이면 NPE(퀴즈 2)
 > 4. 매처는 `null`을 돌려주고 스택에 쌓임 → 한 호출에서 값·매처 섞기 금지, 값은 `eq()`(실측) · `any()`는 null 포함, `any(T.class)`는 아님
 > 5. 스파이에 `when(spy.m())`은 진짜를 부름(실측) → `doReturn().when(spy).m()`
@@ -248,15 +287,18 @@ V2  목·verify(알림 문구까지)           → AssertionError: 호출되지 
 
 ### 🛠️ 직접 해보기
 
-실습 파일: `_examples/21-06/` (`MockLab.java` — ① 손으로 만든 더블, ② 미니 Mockito의 기본 응답·스텁·`verify`, ③ 인자 매처 스택, ④ 스파이 함정, ⑤ 클래스 프록시 불가, ⑥ 리팩터링 후 목 vs 페이크 / 퀴즈 확인 `quiz/Quiz.java`)
+실습 파일: `_examples/21-06/` (`MockLab.java` — ① 손으로 만든 더블, ② 미니 Mockito의 기본 응답·스텁·`verify`, ③ 인자 매처 스택, ④ 스파이 함정, ⑤ 클래스 프록시 불가, ⑥ 리팩터링 후 목 vs 페이크 / `mockito/` 진짜 Mockito 5.25.0 실습 ⑦~⑪ / 퀴즈 확인 `quiz/Quiz.java`)
 
 > [!todo] 🛠️ 실습
 > ```bash
 > cd _examples/21-06
 > java -Dstdout.encoding=UTF-8 MockLab.java
 > java quiz/Quiz.java
-> # Mockito를 받을 수 있다면: testImplementation("org.mockito:mockito-junit-jupiter:<버전>")
-> #   그리고 JDK 21+에서 경고를 없애려면 Mockito 문서대로 mockito-core jar를 -javaagent로 테스트 JVM에 붙이기
+>
+> cd mockito                                          # 진짜 Mockito 5.25.0 (Maven, 인터넷 필요)
+> mvn -q test-compile exec:exec                       # ⑦ 기본 응답 ⑧ 매처 ⑨ 스파이 ⑩ 인라인 목 ⑪ verify
+> # 에이전트 경고 없애기: 아래처럼 mockito-core jar를 -javaagent로 붙여 다시 실행
+> mvn -q exec:exec -Dmockito.agent=-javaagent:$HOME/.m2/repository/org/mockito/mockito-core/5.25.0/mockito-core-5.25.0.jar
 > ```
 > **변형 과제**
 > 1. 미니 Mockito에 `doReturn(v).when(spy).method(…)`를 구현해 ④의 진짜 결제가 일어나지 않게 해 보세요. `when(spy)`가 "다음 호출은 등록만 하라"는 상태를 거는 게 핵심이에요.
@@ -327,5 +369,6 @@ Mockito는 스레드마다 `MockingProgress`를 둬요. 목이 호출을 받으�
 
 ### 🔗 근거
 
-- 실행 확인(JDK 25.0.4.1, 리눅스 6.18): `MockLab.java`(① 손으로 만든 스텁·페이크·스파이, ② 미니 Mockito — JDK 동적 프록시 + 스레드별 "마지막 호출"로 `when`·`verify`·기본 응답, ③ 매처 스택과 섞어 쓰기 오류, ④ 스파이 스텁 중 진짜 호출, ⑤ 클래스 프록시 `IllegalArgumentException`, ⑥ 리팩터링 전후 `verify` vs 페이크·상태), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint` 동일). Mockito는 이 환경에서 받을 수 없어(중앙 저장소 차단) Mockito 자체는 실행하지 않았고, 미니 Mockito는 Mockito의 공개 설계(진행 상태, 매처 저장소, 기본 응답)를 따라 직접 만든 것
+- 실행 확인(JDK 25.0.4.1, 리눅스 6.18): `MockLab.java`(① 손으로 만든 스텁·페이크·스파이, ② 미니 Mockito — JDK 동적 프록시 + 스레드별 "마지막 호출"로 `when`·`verify`·기본 응답, ③ 매처 스택과 섞어 쓰기 오류, ④ 스파이 스텁 중 진짜 호출, ⑤ 클래스 프록시 `IllegalArgumentException`, ⑥ 리팩터링 전후 `verify` vs 페이크·상태), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint` 동일). 미니 Mockito는 Mockito의 공개 설계(진행 상태, 매처 저장소, 기본 응답)를 따라 직접 만든 것
+- 실행 확인(2026-12-23, JDK 25.0.5.1, Mockito 5.25.0·ByteBuddy 1.18.17, 두 번 실행해 출력 동일): `mockito/`의 `MockitoLab`(⑦ 기본 응답·`when("그냥 문자열")`, ⑧ 매처 섞기 오류·`any()`와 `any(String.class)`의 `null` 처리, ⑨ 스파이 `when` vs `doReturn`, ⑩ `final` 클래스·레코드·`mockStatic`, ⑪ `verify` 실패 메시지·`ArgumentCaptor`·엄격한 스텁), `-javaagent` 유무에 따른 경고 비교
 - Mockito 문서(`Mockito` 클래스 Javadoc의 인자 매처·스파이·`doReturn`·mock maker·`-javaagent` 안내, strict stubs), Gerard Meszaros 『xUnit Test Patterns』(테스트 더블), Martin Fowler "Mocks Aren't Stubs", Freeman·Pryce 『Growing Object-Oriented Software, Guided by Tests』("소유하지 않은 타입은 목으로 만들지 말 것"), JEP 451

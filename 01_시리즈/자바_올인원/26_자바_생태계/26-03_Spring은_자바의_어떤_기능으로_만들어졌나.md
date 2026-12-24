@@ -185,7 +185,7 @@ public class DataSourceAutoConfiguration {
   N=2000 전부 로딩해서 확인             스캔  282.4 ms · 등록    7.6 ms · 생성  133.0 ms · 컨테이너 합계  463.4 ms | 프로세스   525 ms
 ```
 
-- **어디서 시간이 드나.** 클래스 2000개(빈 1000개)에서 미니 컨테이너는 약 0.45~0.52초를 썼어요(세 번 범위). 파일 읽기 방식은 스캔(137~150ms) 뒤 **등록 단계에서** 빈 1000개를 로딩하며(146~183ms) 시간을 쓰고, 전부 로딩 방식은 스캔 단계에서 2000개를 다 로딩했어요(277~303ms). 이 규모에서 **합계는 비슷**했어요(455~517ms vs 457~467ms). ClassFile API로 파싱하는 비용이 로딩하지 않아 아낀 시간과 비슷했기 때문이에요.
+- **어디서 시간이 드나.** 클래스 2000개(빈 1000개)에서 미니 컨테이너는 약 0.45\~0.52초를 썼어요(세 번 범위). 파일 읽기 방식은 스캔(137\~150ms) 뒤 **등록 단계에서** 빈 1000개를 로딩하며(146\~183ms) 시간을 쓰고, 전부 로딩 방식은 스캔 단계에서 2000개를 다 로딩했어요(277\~303ms). 이 규모에서 **합계는 비슷**했어요(455\~517ms vs 457\~467ms). ClassFile API로 파싱하는 비용이 로딩하지 않아 아낀 시간과 비슷했기 때문이에요.
 - **그럼 왜 파일을 읽나.** 이득은 속도보다 **안전과 메모리**예요. 후보가 아닌 DTO 1000개는 JVM에 올라가지 않았고(Metaspace 절약), 없을 수도 있는 타입을 참조하는 클래스도 건드리지 않아요(③ E). 실제 Spring은 읽은 메타데이터를 캐시하고, 클래스 경로 인덱스 같은 최적화도 해 왔어요.
 - **실행 중 리플렉션의 값.** 스캔·조건 평가·생성자 찾기·프록시 클래스 생성은 모두 **시작할 때마다** 다시 하는 일이에요. 클래스와 빈이 많을수록 늘고, JIT이 데워지기 전의 인터프리터에서 돌아요(17-01). Spring AOT(Spring Framework 6)는 이 일의 상당 부분을 **빌드할 때** 해서 "빈 정의를 만드는 자바 코드"를 생성하고, JDK의 AOT 캐시(JEP 483·514)는 그 클래스들을 로딩·링킹된 상태로 저장해요. Quarkus·Micronaut는 처음부터 빌드 시점 주입을 택했어요(26-01). 다음 노트에서 이 선택지를 비교해요.
 
@@ -296,19 +296,72 @@ public class DataSourceAutoConfiguration {
 
 실습 파일: `_examples/26-03/` (`SpringLab.java` — `framework`·`fakedb`·`starter`·`badstarter`·`app`·`extra`를 `work/`에 따로 컴파일하고 자식 JVM으로 ① 정상 시작, ② 스캔 방식 비교(`-Xlog:class+load`), ③ 자동 설정 B~E, ④ 순환, ⑤ 클래스 200·2000개 규모 측정; 만든 파일은 끝나면 지워요 / 퀴즈 확인 `quiz/Quiz.java`).
 
-> [!warning] Spring 자체는 실행하지 않았어요
-> 이 환경은 Maven Central에서 라이브러리를 받을 수 없어서, Spring의 동작은 공식 문서로 확인하고 같은 원리를 JDK만으로 만든 미니 컨테이너로 쟀어요. 미니 컨테이너의 애너테이션 이름은 비교하기 쉽게 Spring을 흉내만 냈어요.
-
+미니 컨테이너의 애너테이션 이름은 비교하기 쉽게 Spring을 흉내 냈어요. **진짜 Spring Boot 4.2.1**로 같은 질문을 던진 실험은 `real/`에 있어요(`SpringLab.java` ⑥~⑩, 메이븐 필요).
 > [!todo] 🛠️ 실습
 > ```bash
 > cd _examples/26-03
 > java -Dstdout.encoding=UTF-8 SpringLab.java
 > java quiz/Quiz.java
+> cd real && mvn -q compile exec:exec      # 진짜 Spring Boot
 > ```
 > **변형 과제**
 > 1. `app/shop/EmailNotifier.java`에도 `@Primary`를 붙이고 ①을 다시 돌려 보세요. 어떤 메시지로 멈추나요? 그다음 `Runner`의 매개변수 이름을 보고 고르는 규칙(`-parameters`로 컴파일하고 `Parameter.getName()` 사용)을 `Container.find`에 추가해 보세요.
 > 2. `mini.Annotations`에 `@Component`가 붙은 `@Service` 애너테이션을 만들고, 스캐너가 애너테이션 타입의 클래스 파일까지 읽어 **메타 애너테이션**을 인식하게 고쳐 보세요.
 > 3. `DefaultOrderService`가 `OrderService`를 구현하지 않게 바꾸면 미니 컨테이너는 프록시를 만들지 못해요. 트랜잭션 로그가 어떻게 되는지 확인하고, Spring이 왜 CGLIB(하위 클래스 생성)을 필요로 했는지 설명해 보세요. ClassFile API로 하위 클래스를 직접 만들어 볼 수도 있어요(19-07).
+
+#### 진짜 Spring Boot로 다시
+
+같은 쇼핑 앱을 Spring Boot 4.2.1(Spring Framework 7.1.1) + H2로 만들어, 미니 컨테이너가 진짜를 얼마나 닮았는지 확인했어요.
+
+```text
+⑥ 프록시와 트랜잭션 — 스프링 부트 4.2.1, 스프링 프레임워크 7.1.1
+  proxy-target-class=true(기본) → shop.DefaultOrderService$$SpringCGLIB$$0, 상위 클래스 DefaultOrderService
+      getBean(DefaultOrderService.class) → 성공
+      place(kim, 2)        → 2400 | [BEGIN place, COMMIT] | 늘어난 주문 1행
+      place(lee, 0)        → IllegalArgumentException | [BEGIN place, ROLLBACK] | 늘어난 주문 0행
+      importAll(" ")       → IOException | [BEGIN importAll, COMMIT] | 늘어난 주문 1행
+      importStrict(" ")    → IOException | [BEGIN importStrict, ROLLBACK] | 늘어난 주문 0행
+      밖에서 audit("x")    → null | [BEGIN audit, COMMIT] | 늘어난 주문 0행
+      주입된 Notifier → SmsNotifier
+  proxy-target-class=false → shop.$Proxy55, 상위 클래스 Proxy
+      getBean(DefaultOrderService.class) → NoSuchBeanDefinitionException
+```
+
+- **기본은 CGLIB 하위 클래스예요.** 미니 컨테이너의 `$Proxy12`와 달리 `DefaultOrderService$$SpringCGLIB$$0`이고, 구현 클래스로 `getBean`해도 성공해요. `proxy-target-class=false`로 JDK 프록시를 쓰게 하자 미니 컨테이너와 같은 실패가 났어요.
+- **체크 예외는 진짜로 커밋돼요.** `importAll`은 예외를 던졌는데 주문이 **1행 남았어요**. `rollbackFor`를 단 `importStrict`는 0행이에요. 로그가 아니라 DB 행 수로 본 결과예요.
+- **자기 호출도 똑같아요.** `place` 안에서 부른 `audit`은 로그에 없고, 밖에서 부르면 나와요.
+
+```text
+⑦ 컴포넌트 스캔 — 무엇으로 읽고, 무엇을 로딩하나
+  이 JDK에서 스프링이 고른 읽기 도구 → ClassFileMetadataReaderFactory
+  로딩된 클래스 5659개, 그중 shop 패키지 10개 | Unused 로딩? false
+
+⑧ 자동 설정 — 클래스 경로와 내 빈에 따라 물러나기
+  H2가 있음           → DataSource 빈 [dataSource] HikariDataSource | 조건을 통과한 항목 38개 / 살펴본 항목 70개
+      EmbeddedDatabaseConfiguration 물러남: EmbeddedDataSource found supported pooled data source
+  내 DataSource 빈 추가 → DataSource 빈 [myDataSource] JdbcDataSource | 조건을 통과한 항목 36개 / 살펴본 항목 69개
+      EmbeddedDatabaseConfiguration 물러남: EmbeddedDataSource found supported pooled data source
+      PooledDataSourceConfiguration 물러남: @ConditionalOnMissingBean (types: javax.sql.DataSource,javax.sql.XADataSource; SearchStrategy: all) found beans of type 'javax.sql.DataSource' myDataSource
+  H2 jar를 빼면       → 실패 DataSourceBeanCreationException: Failed to determine a suitable driver class (만들던 순서 defaultOrderService → jdbcOrderRepository → jdbcTemplate → dataSourceScriptDatabaseInitializer → dataSource)
+```
+
+- **⑦ JDK 25에서는 ClassFile API로 읽어요.** 본편에서 말한 대로 Spring이 `ClassFileMetadataReaderFactory`를 골랐고, `Unused`는 로딩되지 않았어요.
+- **⑧ 물러나는 이유가 적혀 있어요.** 조건 평가 보고서에서 뽑은 줄이에요. 내 `DataSource`가 있으면 `@ConditionalOnMissingBean`이 **어떤 빈을 찾았는지**까지 알려 줘요. H2를 빼면 실무에서 자주 보는 `Failed to determine a suitable driver class`가 나요.
+
+```text
+⑨ 시작 실패 — 스프링이 말해 주는 것
+  생성자 순환                → BeanCurrentlyInCreationException: Error creating bean with name 'extras.Alpha': Requested bean is currently in creation: Is there an unresolvable circular reference or an asynchronous initialization dependency? (만들던 순서 extras.Alpha → extras.Beta → extras.Gamma → extras.Alpha)
+  필드 순환(부트 기본)       → BeanCurrentlyInCreationException: Error creating bean with name 'extras.FieldCycleA': Requested bean is currently in creation: Is there an unresolvable circular reference or an asynchronous initialization dependency? (만들던 순서 extras.FieldCycleA → extras.FieldCycleB → extras.FieldCycleA)
+  필드 순환 + allow-circular-references=true → 시작 성공
+  생성자에서 @Autowired 필드 쓰기 → NullPointerException: Cannot invoke "javax.sql.DataSource.toString()" because "this.dataSource" is null (만들던 순서 extras.EarlyUser)
+
+⑩ @Configuration의 @Bean 메서드를 자바 코드에서 두 번 더 부르면
+  proxyBeanMethods=true(기본) → 설정 클래스 Extras$Full$$SpringCGLIB$$0, part()가 실제로 만든 횟수 1
+  proxyBeanMethods=false      → 설정 클래스 Lite, part()가 실제로 만든 횟수 3
+```
+
+- **⑨ 순환 참조는 필드 주입이어도 막혀요.** Boot는 2.6부터 기본으로 막고, 스위치를 켜야 통과해요. 마지막 줄은 흔한 함정이에요. **생성자가 도는 동안에는 `@Autowired` 필드가 아직 `null`** 이에요. 생성자 주입을 쓰면 생기지 않아요.
+- **⑩ `@Configuration`도 프록시예요.** 기본값이면 `@Bean` 메서드를 몇 번 불러도 같은 객체 하나예요. `proxyBeanMethods=false`면 평범한 메서드라 부를 때마다 새로 만들어요. 그래서 이때는 다른 빈을 메서드 호출이 아니라 **매개변수**로 받아요.
 
 ### 🔬 내부 동작
 
@@ -385,6 +438,7 @@ CGLIB은 대상 클래스를 상속한 클래스의 바이트코드를 실행 �
 
 ### 🔗 근거
 
+- 실행 확인(JDK 25.0.5.1, Spring Boot 4.2.1·Spring Framework 7.1.1·H2 2.5.252): `real/`의 `shop/SpringLab.java`(⑥~⑩, 두 번 실행. 로딩된 클래스 수만 몇 개 달랐고 나머지는 같음)
 - 실행 확인(JDK 25.0.4.1): `SpringLab.java`(① 정상 시작·`@Primary`·프로토타입·프록시·자기 호출·롤백 규칙·`ClassCastException`, ② `-Xlog:class+load`로 스캔 방식별 로딩 클래스 11개 vs 12개, ③ B 드라이버 없음·C 사용자 DataSource·D 시스템 속성·E 메서드 조건의 `NoClassDefFoundError`, ④ 순환, ⑤ N=200·2000 규모; 세 번 실행해 결과 같음, 시간만 범위), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint`, JDK 21에서도 동일)
 - 2026-10-30 확인: [Spring Boot — 자동 설정 만들기(목록 파일, 클래스 조건, `@ConditionalOnMissingBean` 순서)](https://docs.spring.io/spring-boot/reference/features/developing-auto-configuration.html), [Spring Framework 7.0.0-M4 — ClassFileMetadataReader](https://spring.io/blog/2025/04/17/spring-framework-7-0-0-M4-available-now), [RollbackOn(@since 6.2)](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/transaction/annotation/RollbackOn.html), [Spring Framework AOT 캐시(`spring.context.exit=onRefresh`)](https://docs.spring.io/spring-framework/reference/integration/aot-cache.html), [Spring Framework 7.0 GA](https://spring.io/blog/2025/11/13/spring-framework-7-0-general-availability/)
 - Spring Framework 참조 문서(IoC 컨테이너, AOP 프록시 메커니즘, 선언적 트랜잭션의 롤백 규칙), JEP 484(ClassFile API), `java.lang.reflect.Proxy` API 문서

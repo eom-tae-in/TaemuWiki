@@ -253,6 +253,6 @@ static final class MutableClock extends Clock {
 
 ### 🔗 근거
 
-- 실행 확인(JDK 25.0.4.1, 리눅스): `Clocks.java`(①~⑤: 시스템·고정·`offset`·`tick` 시계, `Instant.now()` 2,000회 정밀도 분포), `Testable.java`(①~④: 경계 1초, UTC 시계의 "오늘", `InstantSource`, 기본 시간대 변경과 미리 만든 시계), 예측·퀴즈 코드
+- 실행 확인(JDK 25.0.4.1, 리눅스): `Clocks.java`(①\~⑤: 시스템·고정·`offset`·`tick` 시계, `Instant.now()` 2,000회 정밀도 분포), `Testable.java`(①\~④: 경계 1초, UTC 시계의 "오늘", `InstantSource`, 기본 시간대 변경과 미리 만든 시계), 예측·퀴즈 코드
 - `java.time.Clock` Javadoc("may use `System.currentTimeMillis()`, or a higher resolution clock", `tickMillis` @since 9), `java.time.InstantSource` Javadoc(@since 17)
 - ErrorProne `JavaTimeDefaultTimeZone` · Mockito `mockStatic`
