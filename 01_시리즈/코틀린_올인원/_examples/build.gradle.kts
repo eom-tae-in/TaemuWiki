@@ -47,5 +47,9 @@ tasks.register("verifyAll") {
         gradle.includedBuild("quality-lab").task(":style:check"),
         gradle.includedBuild("quality-lab").task(":lint:check"),
         gradle.includedBuild("quality-lab").task(":handbook:check"),
+        gradle.includedBuild("loan-lab").task(":tangled-rules:check"),
+        gradle.includedBuild("loan-lab").task(":loan:check"),
+        gradle.includedBuild("loan-lab").task(":loan-file:check"),
+        gradle.includedBuild("loan-lab").task(":app:check"),
     )
 }

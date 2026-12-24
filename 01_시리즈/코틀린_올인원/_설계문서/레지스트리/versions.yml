@@ -2,7 +2,7 @@
 # examples/gradle/libs.versions.toml과 값이 같아야 합니다. (tools/checks: versions)
 
 baseline: kotlin-2.5
-checked_on: 2026-12-23
+checked_on: 2026-12-24
 
 kotlin: 2.5.0
 kotlinx-coroutines: 1.11.0
