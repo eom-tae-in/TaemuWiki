@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 77
+  planned: 71
   draft: 1
-  review: 398
+  review: 404
   verified: 0
   outdated: 0
 byPhase:
@@ -59,9 +59,9 @@ byPhase:
     outdated: 0
   '7':
     total: 44
-    planned: 37
+    planned: 31
     draft: 0
-    review: 7
+    review: 13
     verified: 0
     outdated: 0
   '8':
@@ -1611,6 +1611,36 @@ written:
     checked_on: '2026-12-25'
   - id: 41-99
     file: 41-99_Kotlin_JS_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 42-01
+    file: 42-01_WebAssembly_기초
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 42-02
+    file: 42-02_wasmJs와_wasmWasi_타깃
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 42-03
+    file: 42-03_Wasm의_JS_상호운용
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 42-04
+    file: 42-04_Wasm과_JS_선택_기준
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 42-05
+    file: 42-05_Wasm_디버깅
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 42-99
+    file: 42-99_Kotlin_Wasm_복습
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-25'

@@ -27,4 +27,4 @@ tags: [kotlin]
 
 ---
 
-⬅️ [[40-00_Kotlin_JVM과_자바_상호운용_지도|40. Kotlin JVM과 자바 상호운용]] · ➡️ [[46-00_Gradle과_빌드_지도|46. Gradle과 빌드]]
+⬅️ [[40-00_Kotlin_JVM과_자바_상호운용_지도|40. Kotlin JVM과 자바 상호운용]] · ➡️ [[42-00_Kotlin_Wasm_지도|42. Kotlin Wasm]]
