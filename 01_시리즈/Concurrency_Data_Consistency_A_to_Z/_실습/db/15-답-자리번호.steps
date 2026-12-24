@@ -1,0 +1,12 @@
+levels: READ COMMITTED, REPEATABLE READ
+note: 이미 한 대를 빌린 U1이 두 대를 동시에 더 빌려요. 한 대만 돼야 해요
+setup: limit.sql
+A: BEGIN
+B: BEGIN
+A: SELECT COUNT(*) FROM rental_slot WHERE rider_id='U1'
+B: SELECT COUNT(*) FROM rental_slot WHERE rider_id='U1'
+A: INSERT INTO rental_slot VALUES ('U1', 2, 'B18')
+B: INSERT INTO rental_slot VALUES ('U1', 2, 'B19')
+A: COMMIT
+B: ROLLBACK
+end: SELECT slot_no, bike_id FROM rental_slot WHERE rider_id='U1' ORDER BY slot_no

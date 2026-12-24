@@ -1,0 +1,6 @@
+계산만 하는 반복문      : 취소한 뒤 약 0.9초 만에 끝남
+ensureActive()를 넣음   : 취소한 뒤 0.1초 안에 끝남
+delay()로 쉬는 반복문   : 취소한 뒤 0.1초 안에 끝남
+예외를 모두 삼킴        : 취소한 뒤 약 1.0초 만에 끝남
+취소된 뒤의 정리: [잠금 열기, NonCancellable로 정리]
+withTimeoutOrNull(100ms): null

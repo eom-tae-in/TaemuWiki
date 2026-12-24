@@ -1,0 +1,18 @@
+[MySQL 8.4]
+  OPTIMISTIC                  SQL 2개, 읽기 뒤에 붙은 말: (없음)       커밋 뒤 번호: 7
+  OPTIMISTIC_FORCE_INCREMENT  SQL 2개, 읽기 뒤에 붙은 말: (없음)       커밋 뒤 번호: 8
+  PESSIMISTIC_READ            SQL 1개, 읽기 뒤에 붙은 말: for share  커밋 뒤 번호: 7
+  PESSIMISTIC_WRITE           SQL 1개, 읽기 뒤에 붙은 말: for update 커밋 뒤 번호: 7
+  PESSIMISTIC_WRITE, 한도 안 적음     읽기 뒤에 붙은 말: for update                       3.1초 뒤 LockTimeoutException
+  PESSIMISTIC_WRITE, 한도 1000ms   읽기 뒤에 붙은 말: for update                       3.0초 뒤 LockTimeoutException
+  PESSIMISTIC_WRITE, 한도 0ms      읽기 뒤에 붙은 말: for update nowait                0.0초 뒤 LockTimeoutException
+  PESSIMISTIC_WRITE, 한도 -2       읽기 뒤에 붙은 말: for update skip locked           0.0초 뒤 Skipped
+[PostgreSQL 17]
+  OPTIMISTIC                  SQL 2개, 읽기 뒤에 붙은 말: (없음)       커밋 뒤 번호: 7
+  OPTIMISTIC_FORCE_INCREMENT  SQL 2개, 읽기 뒤에 붙은 말: (없음)       커밋 뒤 번호: 8
+  PESSIMISTIC_READ            SQL 1개, 읽기 뒤에 붙은 말: for share  커밋 뒤 번호: 7
+  PESSIMISTIC_WRITE           SQL 1개, 읽기 뒤에 붙은 말: for no key update 커밋 뒤 번호: 7
+  PESSIMISTIC_WRITE, 한도 안 적음     읽기 뒤에 붙은 말: for no key update                3.0초 뒤 PessimisticLockException
+  PESSIMISTIC_WRITE, 한도 1000ms   읽기 뒤에 붙은 말: for no key update                1.0초 뒤 PessimisticLockException
+  PESSIMISTIC_WRITE, 한도 0ms      읽기 뒤에 붙은 말: for no key update nowait         0.0초 뒤 PessimisticLockException
+  PESSIMISTIC_WRITE, 한도 -2       읽기 뒤에 붙은 말: for no key update skip locked    0.0초 뒤 Skipped

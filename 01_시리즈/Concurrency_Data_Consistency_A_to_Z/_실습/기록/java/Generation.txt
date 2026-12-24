@@ -1,0 +1,4 @@
+깃발만 비교: 지각한 요청 성공
+지금 상태: Bike[free=true, version=9]
+세대까지 비교: 지각한 요청 거절
+새로 읽은 요청: 성공 Bike[free=false, version=10]

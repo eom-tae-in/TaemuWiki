@@ -1,0 +1,22 @@
+[MySQL 8.4]
+  A  BEGIN
+  B  BEGIN
+  A  UPDATE station_service SET revision=revision+1 WHERE tenant_id='A' AND station_id='S1'  →  1행
+  B  UPDATE station_service SET revision=revision+1 WHERE tenant_id='A' AND station_id='S1'  →  기다림: A의 잠금
+  A  UPDATE station_service SET revision=revision+1 WHERE tenant_id='A' AND station_id='S2'  →  1행
+  A  COMMIT
+  B  (기다림이 끝남)  →  1행
+  B  UPDATE station_service SET revision=revision+1 WHERE tenant_id='A' AND station_id='S2'  →  1행
+  B  COMMIT
+  끝 SELECT station_id, is_open, revision FROM station_service ORDER BY station_id  →  S1 1 2 / S2 1 2
+[PostgreSQL 17]
+  A  BEGIN
+  B  BEGIN
+  A  UPDATE station_service SET revision=revision+1 WHERE tenant_id='A' AND station_id='S1'  →  1행
+  B  UPDATE station_service SET revision=revision+1 WHERE tenant_id='A' AND station_id='S1'  →  기다림: A의 잠금
+  A  UPDATE station_service SET revision=revision+1 WHERE tenant_id='A' AND station_id='S2'  →  1행
+  A  COMMIT
+  B  (기다림이 끝남)  →  1행
+  B  UPDATE station_service SET revision=revision+1 WHERE tenant_id='A' AND station_id='S2'  →  1행
+  B  COMMIT
+  끝 SELECT station_id, is_open, revision FROM station_service ORDER BY station_id  →  S1 1 2 / S2 1 2

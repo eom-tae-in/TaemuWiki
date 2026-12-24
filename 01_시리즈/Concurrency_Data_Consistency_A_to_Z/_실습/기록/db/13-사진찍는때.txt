@@ -1,0 +1,14 @@
+[MySQL 8.4 · REPEATABLE READ]
+  A  BEGIN
+  B  UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'  →  1행
+  A  SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  HELD 8
+  B  UPDATE bike SET bike_state='AVAILABLE', version_no=9 WHERE tenant_id='A' AND bike_id='B17'  →  1행
+  A  SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  HELD 8
+  A  COMMIT
+[PostgreSQL 17 · REPEATABLE READ]
+  A  BEGIN ISOLATION LEVEL REPEATABLE READ
+  B  UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'  →  1행
+  A  SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  HELD 8
+  B  UPDATE bike SET bike_state='AVAILABLE', version_no=9 WHERE tenant_id='A' AND bike_id='B17'  →  1행
+  A  SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  HELD 8
+  A  COMMIT

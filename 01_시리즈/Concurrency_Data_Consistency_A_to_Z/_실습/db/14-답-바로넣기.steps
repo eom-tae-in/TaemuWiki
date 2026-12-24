@@ -1,0 +1,10 @@
+levels: READ COMMITTED, REPEATABLE READ
+note: 없는지 묻지 않고 바로 넣고, 유일 제약에게 판정을 맡겨요
+setup: schema.sql
+A: BEGIN
+B: BEGIN
+A: INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B17',8)
+B: INSERT INTO approval VALUES ('A','R2','U1','APPROVE','k1','B18',8)
+A: COMMIT
+B: ROLLBACK
+B: SELECT approval_id, bike_id FROM approval WHERE tenant_id='A' AND rider_id='U1' AND operation_name='APPROVE' AND idem_key='k1'

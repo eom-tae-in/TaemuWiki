@@ -1,0 +1,8 @@
+[MySQL 8.4]
+  U1이 B17을 빌림: 201
+  U2의 지도: 7:AVAILABLE
+  U2가 눌러 봄: 409 BIKE_UNAVAILABLE, 승인 1건
+[PostgreSQL 17]
+  U1이 B17을 빌림: 201
+  U2의 지도: 7:AVAILABLE
+  U2가 눌러 봄: 409 BIKE_UNAVAILABLE, 승인 1건

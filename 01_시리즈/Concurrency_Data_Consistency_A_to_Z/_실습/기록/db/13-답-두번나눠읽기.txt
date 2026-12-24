@@ -1,0 +1,24 @@
+[MySQL 8.4 · READ COMMITTED]
+  A  BEGIN
+  A  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  7
+  B  UPDATE bike SET version_no=8 WHERE tenant_id='A'  →  2행
+  A  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B18'  →  8
+  A  COMMIT
+[MySQL 8.4 · REPEATABLE READ]
+  A  BEGIN
+  A  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  7
+  B  UPDATE bike SET version_no=8 WHERE tenant_id='A'  →  2행
+  A  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B18'  →  7
+  A  COMMIT
+[PostgreSQL 17 · READ COMMITTED]
+  A  BEGIN ISOLATION LEVEL READ COMMITTED
+  A  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  7
+  B  UPDATE bike SET version_no=8 WHERE tenant_id='A'  →  2행
+  A  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B18'  →  8
+  A  COMMIT
+[PostgreSQL 17 · REPEATABLE READ]
+  A  BEGIN ISOLATION LEVEL REPEATABLE READ
+  A  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  7
+  B  UPDATE bike SET version_no=8 WHERE tenant_id='A'  →  2행
+  A  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B18'  →  7
+  A  COMMIT

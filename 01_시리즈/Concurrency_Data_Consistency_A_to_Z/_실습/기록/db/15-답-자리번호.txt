@@ -1,0 +1,44 @@
+[MySQL 8.4 · READ COMMITTED]
+  A  BEGIN
+  B  BEGIN
+  A  SELECT COUNT(*) FROM rental_slot WHERE rider_id='U1'  →  1
+  B  SELECT COUNT(*) FROM rental_slot WHERE rider_id='U1'  →  1
+  A  INSERT INTO rental_slot VALUES ('U1', 2, 'B18')  →  1행
+  B  INSERT INTO rental_slot VALUES ('U1', 2, 'B19')  →  기다림: A의 잠금
+  A  COMMIT
+  B  (기다림이 끝남)  →  오류 23000 (1062): Duplicate entry 'U1-2' for key 'rental_slot.PRIMARY'
+  B  ROLLBACK
+  끝 SELECT slot_no, bike_id FROM rental_slot WHERE rider_id='U1' ORDER BY slot_no  →  1 B17 / 2 B18
+[MySQL 8.4 · REPEATABLE READ]
+  A  BEGIN
+  B  BEGIN
+  A  SELECT COUNT(*) FROM rental_slot WHERE rider_id='U1'  →  1
+  B  SELECT COUNT(*) FROM rental_slot WHERE rider_id='U1'  →  1
+  A  INSERT INTO rental_slot VALUES ('U1', 2, 'B18')  →  1행
+  B  INSERT INTO rental_slot VALUES ('U1', 2, 'B19')  →  기다림: A의 잠금
+  A  COMMIT
+  B  (기다림이 끝남)  →  오류 23000 (1062): Duplicate entry 'U1-2' for key 'rental_slot.PRIMARY'
+  B  ROLLBACK
+  끝 SELECT slot_no, bike_id FROM rental_slot WHERE rider_id='U1' ORDER BY slot_no  →  1 B17 / 2 B18
+[PostgreSQL 17 · READ COMMITTED]
+  A  BEGIN ISOLATION LEVEL READ COMMITTED
+  B  BEGIN ISOLATION LEVEL READ COMMITTED
+  A  SELECT COUNT(*) FROM rental_slot WHERE rider_id='U1'  →  1
+  B  SELECT COUNT(*) FROM rental_slot WHERE rider_id='U1'  →  1
+  A  INSERT INTO rental_slot VALUES ('U1', 2, 'B18')  →  1행
+  B  INSERT INTO rental_slot VALUES ('U1', 2, 'B19')  →  기다림: A의 잠금
+  A  COMMIT
+  B  (기다림이 끝남)  →  오류 23505: duplicate key value violates unique constraint "rental_slot_pkey"
+  B  ROLLBACK
+  끝 SELECT slot_no, bike_id FROM rental_slot WHERE rider_id='U1' ORDER BY slot_no  →  1 B17 / 2 B18
+[PostgreSQL 17 · REPEATABLE READ]
+  A  BEGIN ISOLATION LEVEL REPEATABLE READ
+  B  BEGIN ISOLATION LEVEL REPEATABLE READ
+  A  SELECT COUNT(*) FROM rental_slot WHERE rider_id='U1'  →  1
+  B  SELECT COUNT(*) FROM rental_slot WHERE rider_id='U1'  →  1
+  A  INSERT INTO rental_slot VALUES ('U1', 2, 'B18')  →  1행
+  B  INSERT INTO rental_slot VALUES ('U1', 2, 'B19')  →  기다림: A의 잠금
+  A  COMMIT
+  B  (기다림이 끝남)  →  오류 23505: duplicate key value violates unique constraint "rental_slot_pkey"
+  B  ROLLBACK
+  끝 SELECT slot_no, bike_id FROM rental_slot WHERE rider_id='U1' ORDER BY slot_no  →  1 B17 / 2 B18

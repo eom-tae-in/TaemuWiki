@@ -1,0 +1,15 @@
+apply plugin: 'org.jetbrains.kotlin.jvm'
+
+kotlin { jvmToolchain(21) }
+
+dependencies {
+    // Spring Boot 4.1.3이 관리하는 버전과 같아요
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:${coroutinesVersion}"
+}
+
+// ./gradlew :kotlin:lab -Pmain=Counting
+tasks.register('lab', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = "${project.findProperty('main') ?: 'Counting'}Kt"
+    environment.remove('JAVA_TOOL_OPTIONS'); environment.remove('_JAVA_OPTIONS')
+}

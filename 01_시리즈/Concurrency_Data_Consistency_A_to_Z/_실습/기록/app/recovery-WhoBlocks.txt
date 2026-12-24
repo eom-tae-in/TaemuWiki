@@ -1,0 +1,4 @@
+[MySQL 8.4]
+  기다리는 연결 B, 막은 연결 A(지금 하는 일 Sleep), 2초째
+[PostgreSQL 17]
+  기다리는 연결 B, 막은 연결 A(지금 하는 일 idle in transaction)

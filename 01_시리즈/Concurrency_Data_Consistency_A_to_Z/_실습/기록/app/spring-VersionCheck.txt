@@ -1,0 +1,10 @@
+[MySQL 8.4]
+  보낸 SQL: update bike set bike_state=?,version_no=? where tenant_id=? and bike_id=? and version_no=?
+  flush 없음             메서드 안에서는 아무 일 없음                                           부른 쪽이 받은 것: ObjectOptimisticLockingFailureException
+  em.flush()           메서드 안에서 OptimisticLockException                            부른 쪽이 받은 것: OptimisticLockException
+  repository.flush()   메서드 안에서 ObjectOptimisticLockingFailureException            부른 쪽이 받은 것: ObjectOptimisticLockingFailureException
+[PostgreSQL 17]
+  보낸 SQL: update bike set bike_state=?,version_no=? where tenant_id=? and bike_id=? and version_no=?
+  flush 없음             메서드 안에서는 아무 일 없음                                           부른 쪽이 받은 것: ObjectOptimisticLockingFailureException
+  em.flush()           메서드 안에서 OptimisticLockException                            부른 쪽이 받은 것: OptimisticLockException
+  repository.flush()   메서드 안에서 ObjectOptimisticLockingFailureException            부른 쪽이 받은 것: ObjectOptimisticLockingFailureException

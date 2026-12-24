@@ -1,0 +1,9 @@
+note: 트랜잭션 안에서 오류가 난 뒤에 계속 쓰면
+setup: schema.sql
+A: BEGIN
+A: UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'
+A: INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B99',8)
+A: SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+A: COMMIT
+end: SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+end: SELECT COUNT(*) FROM approval

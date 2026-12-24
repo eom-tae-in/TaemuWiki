@@ -1,0 +1,14 @@
+[MySQL 8.4] 고장 신고로 B17을 막는 SQL이 끼어들면
+  서버 안 자물쇠 | 번호를 안 올리는 SQL: 승인, 막은 것을 덮어씀, HELD·8 | 번호도 올리는 SQL: 승인, 막은 것을 덮어씀, HELD·9
+  조건부 UPDATE | 번호를 안 올리는 SQL: 거절 BIKE_UNAVAILABLE, HELD·7 | 번호도 올리는 SQL: 거절 BIKE_UNAVAILABLE, HELD·8
+  @Version | 번호를 안 올리는 SQL: 승인, 막은 것을 덮어씀, HELD·8 | 번호도 올리는 SQL: 거절 BIKE_UNAVAILABLE, HELD·8
+  먼저 잠금 | 번호를 안 올리는 SQL: 승인, 관리 SQL은 기다리다 포기, HELD·8 | 번호도 올리는 SQL: 승인, 관리 SQL은 기다리다 포기, HELD·8
+  예약 | 번호를 안 올리는 SQL: 거절 BIKE_UNAVAILABLE, HELD·7 | 번호도 올리는 SQL: 거절 BIKE_UNAVAILABLE, HELD·8
+  고른 설계(Kotlin) | 번호를 안 올리는 SQL: 거절 BIKE_UNAVAILABLE, HELD·7 | 번호도 올리는 SQL: 거절 BIKE_UNAVAILABLE, HELD·8
+[PostgreSQL 17] 고장 신고로 B17을 막는 SQL이 끼어들면
+  서버 안 자물쇠 | 번호를 안 올리는 SQL: 승인, 막은 것을 덮어씀, HELD·8 | 번호도 올리는 SQL: 승인, 막은 것을 덮어씀, HELD·9
+  조건부 UPDATE | 번호를 안 올리는 SQL: 거절 BIKE_UNAVAILABLE, HELD·7 | 번호도 올리는 SQL: 거절 BIKE_UNAVAILABLE, HELD·8
+  @Version | 번호를 안 올리는 SQL: 승인, 막은 것을 덮어씀, HELD·8 | 번호도 올리는 SQL: 거절 BIKE_UNAVAILABLE, HELD·8
+  먼저 잠금 | 번호를 안 올리는 SQL: 승인, 관리 SQL은 기다리다 포기, HELD·8 | 번호도 올리는 SQL: 승인, 관리 SQL은 기다리다 포기, HELD·8
+  예약 | 번호를 안 올리는 SQL: 거절 BIKE_UNAVAILABLE, HELD·7 | 번호도 올리는 SQL: 거절 BIKE_UNAVAILABLE, HELD·8
+  고른 설계(Kotlin) | 번호를 안 올리는 SQL: 거절 BIKE_UNAVAILABLE, HELD·7 | 번호도 올리는 SQL: 거절 BIKE_UNAVAILABLE, HELD·8

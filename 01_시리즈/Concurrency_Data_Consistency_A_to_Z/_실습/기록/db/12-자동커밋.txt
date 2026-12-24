@@ -1,0 +1,20 @@
+[MySQL 8.4]
+  A  UPDATE bike SET bike_state='HELD', version_no=version_no+1 WHERE tenant_id='A' AND bike_id='B17' AND bike_state='AVAILABLE'  →  1행
+  끝 SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  HELD 8
+  끝 SELECT COUNT(*) FROM approval  →  0
+  끝 SELECT b.bike_id, b.version_no, COUNT(a.approval_id) AS matching FROM bike b LEFT JOIN approval a ON a.tenant_id=b.tenant_id AND a.bike_id=b.bike_id AND a.held_version=b.version_no WHERE b.bike_state='HELD' GROUP BY b.tenant_id, b.bike_id, b.version_no HAVING COUNT(a.approval_id) <> 1  →  B17 8 0
+  B  BEGIN
+  B  UPDATE bike SET bike_state='HELD', version_no=version_no+1 WHERE tenant_id='A' AND bike_id='B17' AND bike_state='AVAILABLE'  →  1행
+  B  ROLLBACK
+  끝 SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  AVAILABLE 7
+  끝 SELECT COUNT(*) FROM approval  →  0
+[PostgreSQL 17]
+  A  UPDATE bike SET bike_state='HELD', version_no=version_no+1 WHERE tenant_id='A' AND bike_id='B17' AND bike_state='AVAILABLE'  →  1행
+  끝 SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  HELD 8
+  끝 SELECT COUNT(*) FROM approval  →  0
+  끝 SELECT b.bike_id, b.version_no, COUNT(a.approval_id) AS matching FROM bike b LEFT JOIN approval a ON a.tenant_id=b.tenant_id AND a.bike_id=b.bike_id AND a.held_version=b.version_no WHERE b.bike_state='HELD' GROUP BY b.tenant_id, b.bike_id, b.version_no HAVING COUNT(a.approval_id) <> 1  →  B17 8 0
+  B  BEGIN
+  B  UPDATE bike SET bike_state='HELD', version_no=version_no+1 WHERE tenant_id='A' AND bike_id='B17' AND bike_state='AVAILABLE'  →  1행
+  B  ROLLBACK
+  끝 SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  AVAILABLE 7
+  끝 SELECT COUNT(*) FROM approval  →  0

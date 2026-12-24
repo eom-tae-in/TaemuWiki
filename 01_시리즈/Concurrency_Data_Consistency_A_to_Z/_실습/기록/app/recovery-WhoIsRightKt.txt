@@ -1,0 +1,6 @@
+대여 중, 장치 열림: NOTHING
+대여 중, 장치 잠김: FINISH_RETURN
+반납됨, 장치 열림: LOCK_CHECK
+방금 대여, 그 전의 잠김 보고: WAIT
+반납됨, 보고가 9분 전: ASK_DEVICE
+대여 중, 보고 없음: ASK_DEVICE

@@ -1,0 +1,15 @@
+levels: READ COMMITTED, REPEATABLE READ
+note: 3번 대여소의 자전거만 바꾸는데, 4번 대여소의 자전거까지 막힐까요
+setup: fleet.sql
+setup: CREATE INDEX ix_station ON fleet (station_id)
+[mysql] setup: ANALYZE TABLE fleet
+[postgres] setup: ANALYZE fleet
+[postgres] setup: CREATE EXTENSION IF NOT EXISTS pgrowlocks
+[mysql] A: EXPLAIN FORMAT=TREE SELECT * FROM fleet WHERE station_id=3 FOR UPDATE
+[postgres] A: EXPLAIN (COSTS OFF) UPDATE fleet SET bike_state='REPAIR' WHERE station_id=3
+A: BEGIN
+A: UPDATE fleet SET bike_state='REPAIR' WHERE station_id=3
+[mysql] A: SELECT index_name, lock_mode, COUNT(*) FROM performance_schema.data_locks WHERE thread_id=PS_CURRENT_THREAD_ID() AND lock_type='RECORD' GROUP BY index_name, lock_mode ORDER BY index_name, lock_mode
+[postgres] B: SELECT COUNT(*) FROM pgrowlocks('fleet')
+B: UPDATE fleet SET bike_state='REPAIR' WHERE id=4
+A: ROLLBACK

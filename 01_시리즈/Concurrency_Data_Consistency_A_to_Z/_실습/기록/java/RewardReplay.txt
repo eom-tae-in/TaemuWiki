@@ -1,0 +1,2 @@
+[APPLIED, REPLAY, SAME_GRANT, CONFLICT]
+receipts=2 grants=1 balance=1200

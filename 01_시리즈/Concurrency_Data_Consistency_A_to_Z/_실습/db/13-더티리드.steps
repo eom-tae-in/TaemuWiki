@@ -1,0 +1,9 @@
+levels: READ UNCOMMITTED, READ COMMITTED
+setup: schema.sql
+A: BEGIN
+B: BEGIN
+A: UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'
+B: SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+A: ROLLBACK
+B: SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+B: COMMIT

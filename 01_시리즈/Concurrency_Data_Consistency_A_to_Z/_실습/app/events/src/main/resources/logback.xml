@@ -1,0 +1,4 @@
+<configuration>
+  <!-- 실습 결과만 보이게 로그를 꺼요 -->
+  <root level="OFF"/>
+</configuration>
