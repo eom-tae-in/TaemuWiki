@@ -1,0 +1,21 @@
+id: kmp-expect-actual
+code: V30
+title: expect/actual 연결
+kind: D
+learning_goal: >
+  공통 코드의 expect 선언이 컴파일할 때 어느 플랫폼의 actual과 짝지어지는지 따라가고, 짝이 없거나 모양이 다르면 언제 어떤 오류가
+  나는지 예측할 수 있어요.
+misconceptions:
+  - "실행할 때 어느 플랫폼인지 보고 actual을 고른다"
+  - "expect마다 타깃 수만큼 actual을 적어야 한다"
+  - "actual이 하나라도 빠지면 어떤 타깃도 컴파일되지 않는다"
+docs: ["44-03"]
+data: hand
+model: observed
+model_note: >
+  짝이 맞는 쪽의 코드와 결과는 예제 모듈 printer를 JVM, JS, Wasm에서 돌려 확인했어요. 오류 문장은 일부러 틀리게 적은 모듈
+  (kmp-lab/broken)을 Kotlin 2.5.0으로 컴파일해 받은 그대로예요.
+layers: [platform]
+sources: [kmp-docs:expect-actual, repo:golden#kmp-errors.txt]
+verified_with: { kotlin: "2.5.0", jdk: "21" }
+priority: P2

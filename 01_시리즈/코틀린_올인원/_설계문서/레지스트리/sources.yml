@@ -690,6 +690,17 @@ sources:
   lsp-spec:3-17: { url: "https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/", kind: spec, checked: 2026-12-24, note: "Content-Length는 바이트, 위치는 0부터, UTF-16 기본" }
   android-docs:studio-intro: { url: "https://developer.android.com/studio/intro", kind: docs, checked: 2026-12-24 }
   android-docs:studio-releases: { url: "https://developer.android.com/studio/releases", kind: docs, checked: 2026-12-24, note: "Rabbit 3 | 2026.2.3 Patch 1" }
+  kmp-docs:multiplatform-hierarchy: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-hierarchy.html", kind: docs, checked: 2026-12-25 }
+  kmp-docs:multiplatform-discover-project: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-discover-project.html", kind: docs, checked: 2026-12-25 }
+  kmp-docs:multiplatform-add-dependencies: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-add-dependencies.html", kind: docs, checked: 2026-12-25 }
+  kmp-docs:multiplatform-connect-to-apis: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-connect-to-apis.html", kind: docs, checked: 2026-12-25 }
+  kmp-docs:multiplatform-share-on-platforms: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-share-on-platforms.html", kind: docs, checked: 2026-12-25 }
+  kmp-docs:multiplatform-publish-lib-setup: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-publish-lib-setup.html", kind: docs, checked: 2026-12-25 }
+  kmp-docs:multiplatform-configure-compilations: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-configure-compilations.html", kind: docs, checked: 2026-12-25 }
+  kmp-docs:multiplatform-dsl-reference: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-dsl-reference.html", kind: docs, checked: 2026-12-25 }
+  kmp-docs:multiplatform-compatibility-guide: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html", kind: docs, checked: 2026-12-25 }
+  jetbrains-blog:kmp-separate-compilation: { url: "https://blog.jetbrains.com/kotlin/2026/09/a-more-reliable-compilation-scheme-for-kotlin-multiplatform-modules/", kind: blog, checked: 2026-12-25 }
+  klibs:home: { url: "https://klibs.io/", kind: docs, checked: 2026-12-25, note: "멀티플랫폼 라이브러리 찾기" }
   kmp-docs:recommended-ides: { url: "https://kotlinlang.org/docs/multiplatform/recommended-ides.html", kind: docs, checked: 2026-12-24 }
   android-docs:modularization: { url: "https://developer.android.com/topic/modularization", kind: docs, checked: 2026-12-24, note: "나누는 까닭과 너무 잘게·굵게 나누는 함정" }
   android-docs:modularization-patterns: { url: "https://developer.android.com/topic/modularization/patterns", kind: docs, checked: 2026-12-24, note: "응집도와 결합도, 데이터·기능·앱 모듈" }

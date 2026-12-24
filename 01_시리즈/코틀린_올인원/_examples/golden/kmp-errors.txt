@@ -1,0 +1,14 @@
+## :no-actual:compileKotlinJvm
+컴파일됨
+## :no-actual:compileKotlinJs
+e: no-actual/src/commonMain/kotlin/Won.kt:2:1 The 'expect' declaration 'won' from '<commonMain> for JS' has no 'actual' declaration in module '<broken:no-actual> for JS'.
+## :wrong-shape:compileKotlinJvm
+e: wrong-shape/src/jvmMain/kotlin/Won.jvm.kt:2:12 'public final actual fun won(amount: Long): String' has no corresponding 'expect' declaration
+The following declaration is incompatible because parameter types are different:
+    expect fun won(amount: Int): String
+## :java-in-common:compileKotlinJvm
+컴파일됨
+## :java-in-common:compileCommonMainKotlinMetadata
+e: java-in-common/src/commonMain/kotlin/Save.kt:3:5 Unresolved reference 'java'.
+## :java-in-common:compileKotlinJs
+e: java-in-common/src/commonMain/kotlin/Save.kt:3:5 Unresolved reference 'java'.
