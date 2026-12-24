@@ -699,3 +699,12 @@ sources:
   spring-security-docs:kotlin: { url: "https://docs.spring.io/spring-security/reference/servlet/configuration/kotlin.html", kind: docs, checked: 2026-12-24 }
   openjdk:jep-500: { url: "https://openjdk.org/jeps/500", kind: docs, checked: 2026-12-24, note: "final 필드를 리플렉션으로 바꾸면 경고(JDK 26)" }
   repo:springmockk: { url: "https://github.com/Ninja-Squad/springmockk", kind: repo, checked: 2026-12-24, note: "서드파티. 5.0.1" }
+  exposed-docs:about: { url: "https://www.jetbrains.com/help/exposed/about.html", kind: docs, checked: 2026-12-24, note: "Exposed 1.6.2. DSL과 DAO, JDBC와 R2DBC" }
+  exposed-docs:transactions: { url: "https://www.jetbrains.com/help/exposed/transactions.html", kind: docs, checked: 2026-12-24, note: "중첩, maxAttempts, suspendTransaction" }
+  exposed-docs:migrations: { url: "https://www.jetbrains.com/help/exposed/migrations.html", kind: docs, checked: 2026-12-24 }
+  exposed-docs:migration-1-0: { url: "https://www.jetbrains.com/help/exposed/migration-guide-1-0-0.html", kind: docs, checked: 2026-12-24, note: "v1 패키지 이름" }
+  exposed-docs:spring-boot: { url: "https://www.jetbrains.com/help/exposed/spring-boot-integration.html", kind: docs, checked: 2026-12-24, note: "Boot 4 스타터, R2DBC는 미지원" }
+  exposed-docs:whats-new-160: { url: "https://www.jetbrains.com/help/exposed/whats-new-160.html", kind: docs, checked: 2026-12-24, note: "R2DBC DAO(실험적)" }
+  hikaricp:pool-sizing: { url: "https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing", kind: docs, checked: 2026-12-24, note: "서드파티. 연결 수 정하기" }
+  r2dbc-docs:home: { url: "https://r2dbc.io/", kind: docs, checked: 2026-12-24 }
+  spring-docs:r2dbc: { url: "https://docs.spring.io/spring-framework/reference/data-access/r2dbc.html", kind: docs, checked: 2026-12-24 }

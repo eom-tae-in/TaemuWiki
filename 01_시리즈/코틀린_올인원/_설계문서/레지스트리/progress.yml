@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 106
+  planned: 104
   draft: 1
-  review: 369
+  review: 371
   verified: 0
   outdated: 0
 byPhase:
@@ -52,9 +52,9 @@ byPhase:
     outdated: 0
   '6':
     total: 42
-    planned: 22
+    planned: 20
     draft: 0
-    review: 20
+    review: 22
     verified: 0
     outdated: 0
   '7':
@@ -1896,6 +1896,16 @@ written:
     checked_on: '2026-12-24'
   - id: 58-15
     file: 58-15_스프링_테스트_구성
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 58-16
+    file: 58-16_Exposed로_데이터베이스_접근
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 58-17
+    file: 58-17_JDBC·R2DBC와_코루틴
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
