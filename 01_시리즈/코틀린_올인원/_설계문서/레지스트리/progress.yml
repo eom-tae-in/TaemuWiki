@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 71
+  planned: 65
   draft: 1
-  review: 404
+  review: 410
   verified: 0
   outdated: 0
 byPhase:
@@ -59,9 +59,9 @@ byPhase:
     outdated: 0
   '7':
     total: 44
-    planned: 31
+    planned: 25
     draft: 0
-    review: 13
+    review: 19
     verified: 0
     outdated: 0
   '8':
@@ -1641,6 +1641,36 @@ written:
     checked_on: '2026-12-25'
   - id: 42-99
     file: 42-99_Kotlin_Wasm_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 44-01
+    file: 44-01_멀티플랫폼을_쓰는_이유
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 44-02
+    file: 44-02_타깃과_소스셋
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 44-03
+    file: 44-03_expect와_actual
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 44-04
+    file: 44-04_멀티플랫폼_의존성
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 44-05
+    file: 44-05_멀티플랫폼_컴파일과_산출물
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 44-99
+    file: 44-99_멀티플랫폼_개념_복습
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-25'

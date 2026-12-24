@@ -14,7 +14,7 @@ related:
   - "[[40-09_jvmTarget과_툴체인]]"
   - "[[40-06_자바_프로젝트의_코틀린_전환]]"
   - "[[46-06_Gradle_빌드_성능]]"
-aliases: [KGP, Kotlin Gradle Plugin, compilerOptions, jvmToolchain, 툴체인, toolchain, 소스셋, source set, explicitApi]
+aliases: [KGP, Kotlin Gradle Plugin, compilerOptions, jvmToolchain, 툴체인, toolchain, explicitApi]
 examples:
   - _examples/gradle-lab/calendar/build.gradle.kts
   - _examples/gradle-lab/calendar/src/test/kotlin/lab/calendar/HolidaysTest.kt

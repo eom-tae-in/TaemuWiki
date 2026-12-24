@@ -77,5 +77,10 @@ tasks.register("verifyAll") {
         gradle.includedBuild("wasm-lab").task(":door:check"),
         gradle.includedBuild("wasm-lab").task(":race:check"),
         gradle.includedBuild("wasm-lab").task(":crash:check"),
+        gradle.includedBuild("kmp-lab").task(":coupon:check"),
+        gradle.includedBuild("kmp-lab").task(":till:check"),
+        gradle.includedBuild("kmp-lab").task(":printer:check"),
+        gradle.includedBuild("kmp-lab").task(":ledger:check"),
+        gradle.includedBuild("kmp-lab").task(":stand:check"),
     )
 }
