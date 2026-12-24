@@ -40,6 +40,14 @@ class MaskingTest {
     }
 
     @Test
+    fun `2 - 부모가 여럿이면 하나만 표시해도 가린다`() {
+        val supplier = assertNotNull(generated("Supplier"), "Supplier.safeText()가 아직 없어요")
+        assertEquals("Supplier(price=***, phone=***)", supplier(null, Supplier(4_500, "010-1234-5678")))
+        val driver = assertNotNull(generated("Driver"), "Driver.safeText()가 아직 없어요")
+        assertEquals("Driver(pay=***, phone=***)", driver(null, Driver(3_000_000, "010-1234-5678")))
+    }
+
+    @Test
     fun `3 - 무심코 찍어도 가려진다`() {
         assertEquals("Guest(name=콩이, phone=***, birthYear=***)", "$guest")
     }
@@ -55,6 +63,7 @@ class MaskingTest {
     @Test
     fun `3 - 표시를 빠뜨리고 덮어써도 가린다`() {
         assertEquals("Courier(name=콩이, phone=***)", "${Courier("콩이", "010-1234-5678")}")
+        assertEquals("Partner(phone=***)", "${Partner("010-1234-5678")}")
     }
 
     @Test
