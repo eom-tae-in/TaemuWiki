@@ -4,6 +4,7 @@ import { checkDocs } from './docs.mjs';
 import { run as checkSnippets } from './snippets.mjs';
 import { run as checkVizCallouts } from './viz-sync.mjs';
 import { run as checkMaps } from './maps.mjs';
+import { run as checkReferences } from './references.mjs';
 import { checkViz, checkVersions, checkPlan } from './other.mjs';
 
 const checks = [
@@ -13,6 +14,7 @@ const checks = [
   ['시각화 콜아웃', checkVizCallouts],
   ['시각화 짝', checkViz],
   ['홈·파트 지도', checkMaps],
+  ['레퍼런스 표', checkReferences],
   ['버전 기준선', checkVersions],
 ];
 

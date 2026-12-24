@@ -21,6 +21,8 @@ junit: 6.0.3           # 공식 JVM 테스트 튜토리얼 기준
 compose-multiplatform: 1.13.0
 ktor: 3.6.3
 ksp: 2.3.16
+node: 24.21.0         # 41·42 파트의 JS와 Wasm을 돌린 실행 환경
+maven: 3.9.16         # 46-07
 
 # 다음 기준선 후보 (EAP 추적용 — 본문의 기준이 아님)
 watch_preview: 2.5.20-Beta1
@@ -31,3 +33,49 @@ offline_jvm:
   kotlin: 2.0.21       # Gradle 8.14.3 배포판에 포함된 kotlin-compiler-embeddable
   jdk: 21.0.12
   note: 네트워크 정책으로 Maven Central에 접근할 수 없는 작업 환경에서 사용. 기준선 검증은 CI가 담당.
+
+# 99-10_검증_버전_조합의 표에 보일 것 (npm run references)
+shown:
+  - { key: kotlin, title: Kotlin, use: 본문의 예제와 컴파일 오류를 확인한 판 }
+  - { key: jdk, title: JDK, use: 예제를 돌린 자바 실행 환경 }
+  - { key: gradle, title: Gradle, use: 예제 프로젝트의 빌드 도구 }
+  - { key: kotlinx-coroutines, title: kotlinx.coroutines, use: "24~34 파트의 코루틴과 Flow" }
+  - { key: kotlinx-serialization, title: kotlinx.serialization, use: 36 파트의 직렬화 }
+  - { key: kotlinx-datetime, title: kotlinx-datetime, use: 37 파트의 날짜와 시간 }
+  - { key: kotlinx-io, title: kotlinx-io, use: "38-01의 입출력" }
+  - { key: kotlinx-atomicfu, title: kotlinx-atomicfu, use: "38-02의 원자적 연산" }
+  - { key: kotlinx-collections-immutable, title: kotlinx.collections.immutable, use: "38-03의 영속 컬렉션" }
+  - { key: kotlinx-html, title: kotlinx.html, use: "38-04의 HTML 만들기" }
+  - { key: kotlinx-dataframe, title: Kotlin DataFrame, use: "38-06과 61-02의 표" }
+  - { key: kotlinx-rpc, title: kotlinx.rpc, use: "38-06의 원격 호출" }
+  - { key: kotlinx-benchmark, title: kotlinx-benchmark, use: 걸리는 시간을 잰 벤치마크 }
+  - { key: junit, title: JUnit, use: JVM 예제의 테스트 }
+  - { key: ktor, title: Ktor, use: 58 파트의 서버와 클라이언트 }
+  - { key: ksp, title: KSP, use: 48 파트의 코드 생성 }
+  - { key: maven, title: Maven, use: "46-07의 Maven 빌드" }
+  - { key: node, title: Node.js, use: 41 파트의 JS와 42 파트의 Wasm을 돌린 실행 환경 }
+
+# 예제 빌드 파일에 적힌 바깥 도구. 버전은 빌드 파일에서 읽어 오므로 여기에는 적지 않습니다.
+others:
+  - { title: Android Gradle 플러그인, coordinate: com.android.application, use: 59 파트의 안드로이드 빌드 }
+  - { title: Compose 런타임, coordinate: "androidx.compose.runtime:runtime", use: 화면 없이 재구성을 확인한 예제 }
+  - { title: AndroidX Lifecycle, coordinate: "androidx.lifecycle:lifecycle-viewmodel", use: 수명 주기와 ViewModel }
+  - { title: Room, coordinate: "androidx.room3:room3-runtime", use: "59-12의 로컬 DB" }
+  - { title: Turbine, coordinate: "app.cash.turbine:turbine", use: Flow 테스트 }
+  - { title: Spring Boot, coordinate: org.springframework.boot, use: "58-10~58-15의 스프링 예제" }
+  - { title: Exposed, coordinate: "org.jetbrains.exposed:exposed-core", use: "58-16의 데이터베이스 접근" }
+  - { title: http4k, coordinate: "org.http4k:http4k-core", use: "58-18의 다른 서버 프레임워크" }
+  - { title: Micrometer, coordinate: "io.micrometer:micrometer-core", use: "58-19의 지표" }
+  - { title: OpenTelemetry, coordinate: "io.opentelemetry:opentelemetry-sdk-testing", use: "58-19의 추적" }
+  - { title: MockK, coordinate: "io.mockk:mockk", use: "49-05의 목" }
+  - { title: Kotest의 property 모듈, coordinate: "io.kotest:kotest-property", use: "49-07의 속성 기반 테스트" }
+  - { title: Testcontainers, coordinate: "org.testcontainers:testcontainers-postgresql", use: "49-06의 통합 테스트" }
+  - { title: Kover, coordinate: org.jetbrains.kotlinx.kover, use: "49-08의 커버리지" }
+  - { title: detekt, coordinate: dev.detekt, use: "51-02의 정적 분석" }
+  - { title: ktlint, coordinate: "io.github.ktlint.core:ktlint-cli", use: "51-03의 포매팅" }
+  - { title: ktfmt, coordinate: "org.jetbrains.kotlinx:ktfmt", use: "51-03의 포매팅" }
+  - { title: Dokka, coordinate: org.jetbrains.dokka, use: "51-04의 문서 만들기" }
+  - { title: kotlin-logging, coordinate: "io.github.oshai:kotlin-logging-jvm", use: "50-03의 로깅" }
+  - { title: Logback, coordinate: "ch.qos.logback:logback-classic", use: "50-03의 로깅" }
+  - { title: Kandy, coordinate: "org.jetbrains.kotlinx:kandy-lets-plot", use: "61-02의 그래프" }
+  - { title: Clikt, coordinate: "com.github.ajalt.clikt:clikt", use: "61-04의 명령줄 도구" }

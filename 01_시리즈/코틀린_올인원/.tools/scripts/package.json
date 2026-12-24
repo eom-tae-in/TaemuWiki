@@ -8,6 +8,7 @@
     "snippets:sync": "node checks/snippets.mjs --write",
     "viz:sync": "node checks/viz-sync.mjs --write",
     "maps": "node checks/maps.mjs --write",
+    "references": "node checks/references.mjs --write",
     "plan:report": "node checks/progress.mjs --write"
   },
   "dependencies": {

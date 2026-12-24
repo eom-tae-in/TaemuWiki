@@ -29,7 +29,7 @@ sources:
   kotlin-docs:sealed-classes: { url: "https://kotlinlang.org/docs/sealed-classes.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:object-declarations: { url: "https://kotlinlang.org/docs/object-declarations.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:nested-classes: { url: "https://kotlinlang.org/docs/nested-classes.html", kind: docs, checked: 2026-12-23 }
-  kotlin-docs:operator-overloading: { url: "https://kotlinlang.org/docs/operator-overloading.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:operator-overloading: { url: "https://kotlinlang.org/docs/operator-overloading.html", kind: docs, checked: 2026-12-25 }
   kotlin-docs:destructuring-declarations: { url: "https://kotlinlang.org/docs/destructuring-declarations.html", kind: docs, checked: 2026-12-24 }
   kotlin-docs:delegation: { url: "https://kotlinlang.org/docs/delegation.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:returns: { url: "https://kotlinlang.org/docs/returns.html", kind: docs, checked: 2026-12-23 }
@@ -77,7 +77,7 @@ sources:
   kotlin-docs:java-interop:         { url: "https://kotlinlang.org/docs/java-interop.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:compiler-reference:   { url: "https://kotlinlang.org/docs/compiler-reference.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:k2-migration:         { url: "https://kotlinlang.org/docs/k2-compiler-migration-guide.html", kind: docs, checked: 2026-10-22 }
-  kotlin-docs:components-stability: { url: "https://kotlinlang.org/docs/components-stability.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:components-stability: { url: "https://kotlinlang.org/docs/components-stability.html", kind: docs, checked: 2026-12-25 }
   kotlin-docs:releases:             { url: "https://kotlinlang.org/docs/releases.html", kind: docs, checked: 2026-12-24, note: "릴리스 주기, 표준 라이브러리 JVM판의 보안 지원 18개월" }
   kotlin-docs:unused-return-value-checker: { url: "https://kotlinlang.org/docs/unused-return-value-checker.html", kind: docs, checked: 2026-12-24 }
   kotlin-docs:native-swift-export:  { url: "https://kotlinlang.org/docs/native-swift-export.html", kind: docs, checked: 2026-10-22 }
@@ -94,11 +94,13 @@ sources:
   kotlin-docs:whatsnew-eap:         { url: "https://kotlinlang.org/docs/whatsnew-eap.html", kind: docs, checked: 2026-10-22 }
   kotlin-docs:faq:                  { url: "https://kotlinlang.org/docs/faq.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:evolution-principles:  { url: "https://kotlinlang.org/docs/kotlin-evolution-principles.html", kind: docs, checked: 2026-12-23 }
-  kotlin-docs:language-features-and-proposals: { url: "https://kotlinlang.org/docs/kotlin-language-features-and-proposals.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:language-features-and-proposals: { url: "https://kotlinlang.org/docs/kotlin-language-features-and-proposals.html", kind: docs, checked: 2026-12-25 }
   kotlin-docs:compatibility-guide-24: { url: "https://kotlinlang.org/docs/compatibility-guide-24.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:whatsnew25:            { url: "https://kotlinlang.org/docs/whatsnew25.html", kind: docs, checked: 2026-12-24, note: "2.5.0은 2026-12-02 출시. 지금 기준선" }
   kotlin-docs:compatibility-guide-25: { url: "https://kotlinlang.org/docs/compatibility-guide-25.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:grammar: { url: "https://kotlinlang.org/grammar/", kind: docs, checked: 2026-12-24, note: "언어 명세와 달리 최신 버전의 문법" }
+  kotlin-docs:keyword-reference: { url: "https://kotlinlang.org/docs/keyword-reference.html", kind: docs, checked: 2026-12-25 }
+  kotlin-docs:home: { url: "https://kotlinlang.org/docs/home.html", kind: docs, checked: 2026-12-25 }
   kotlin-docs:annotations:           { url: "https://kotlinlang.org/docs/annotations.html", kind: docs, checked: 2026-12-24 }
   kotlin-docs:metadata-jvm:          { url: "https://kotlinlang.org/docs/metadata-jvm.html", kind: docs, checked: 2026-12-24 }
   kotlin-docs:ksp-overview:          { url: "https://kotlinlang.org/docs/ksp-overview.html", kind: docs, checked: 2026-12-24 }
@@ -149,16 +151,23 @@ sources:
   kotlin-docs:using-builders-with-builder-inference: { url: "https://kotlinlang.org/docs/using-builders-with-builder-inference.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:js-to-kotlin-interop: { url: "https://kotlinlang.org/docs/js-to-kotlin-interop.html", kind: docs, checked: 2026-12-23 }
   kotlin-spec:home:                 { url: "https://kotlinlang.org/spec/", kind: spec, checked: 2026-12-23, note: "명세는 언어 버전 1.9 기준" }
-  kotlin-spec:type-system:          { url: "https://kotlinlang.org/spec/type-system.html", kind: spec, checked: 2026-12-23, note: "명세는 언어 버전 1.9 기준" }
-  kotlin-spec:type-inference:       { url: "https://kotlinlang.org/spec/type-inference.html", kind: spec, checked: 2026-10-23, note: "명세는 언어 버전 1.9 기준" }
-  kotlin-spec:coroutines:           { url: "https://kotlinlang.org/spec/asynchronous-programming-with-coroutines.html", kind: spec, checked: 2026-10-23, note: "명세는 언어 버전 1.9 기준" }
-  kotlin-spec:exceptions:           { url: "https://kotlinlang.org/spec/exceptions.html", kind: spec, checked: 2026-12-23 }
-  kotlin-spec:expressions:          { url: "https://kotlinlang.org/spec/expressions.html", kind: spec, checked: 2026-11-05, note: "명세는 언어 버전 1.9 기준" }
-  kotlin-spec:statements:           { url: "https://kotlinlang.org/spec/statements.html", kind: spec, checked: 2026-11-05, note: "명세는 언어 버전 1.9 기준" }
-  kotlin-spec:built-in-types:       { url: "https://kotlinlang.org/spec/built-in-types-and-their-semantics.html", kind: spec, checked: 2026-12-23, note: "명세는 언어 버전 1.9 기준" }
-  kotlin-spec:declarations:         { url: "https://kotlinlang.org/spec/declarations.html", kind: spec, checked: 2026-10-22 }
-  kotlin-spec:introduction:         { url: "https://kotlinlang.org/spec/introduction.html", kind: spec, checked: 2026-12-24, note: "명세는 언어 버전 1.9 기준" }
-  kotlin-spec:syntax-and-grammar:   { url: "https://kotlinlang.org/spec/syntax-and-grammar.html", kind: spec, checked: 2026-12-24, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:type-system:          { url: "https://kotlinlang.org/spec/type-system.html", kind: spec, checked: 2026-12-25, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:type-inference:       { url: "https://kotlinlang.org/spec/type-inference.html", kind: spec, checked: 2026-12-25, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:coroutines:           { url: "https://kotlinlang.org/spec/asynchronous-programming-with-coroutines.html", kind: spec, checked: 2026-12-25, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:exceptions:           { url: "https://kotlinlang.org/spec/exceptions.html", kind: spec, checked: 2026-12-25 }
+  kotlin-spec:expressions:          { url: "https://kotlinlang.org/spec/expressions.html", kind: spec, checked: 2026-12-25, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:statements:           { url: "https://kotlinlang.org/spec/statements.html", kind: spec, checked: 2026-12-25, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:built-in-types:       { url: "https://kotlinlang.org/spec/built-in-types-and-their-semantics.html", kind: spec, checked: 2026-12-25, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:declarations:         { url: "https://kotlinlang.org/spec/declarations.html", kind: spec, checked: 2026-12-25 }
+  kotlin-spec:introduction:         { url: "https://kotlinlang.org/spec/introduction.html", kind: spec, checked: 2026-12-25, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:syntax-and-grammar:   { url: "https://kotlinlang.org/spec/syntax-and-grammar.html", kind: spec, checked: 2026-12-25, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:inheritance: { url: "https://kotlinlang.org/spec/inheritance.html", kind: spec, checked: 2026-12-25, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:scopes-and-identifiers: { url: "https://kotlinlang.org/spec/scopes-and-identifiers.html", kind: spec, checked: 2026-12-25, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:operator-overloading: { url: "https://kotlinlang.org/spec/operator-overloading.html", kind: spec, checked: 2026-12-25, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:packages-and-imports: { url: "https://kotlinlang.org/spec/packages-and-imports.html", kind: spec, checked: 2026-12-25, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:control-and-data-flow-analysis: { url: "https://kotlinlang.org/spec/control--and-data-flow-analysis.html", kind: spec, checked: 2026-12-25, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:runtime-type-information: { url: "https://kotlinlang.org/spec/runtime-type-information.html", kind: spec, checked: 2026-12-25, note: "명세는 언어 버전 1.9 기준" }
+  kotlin-spec:annotations: { url: "https://kotlinlang.org/spec/annotations.html", kind: spec, checked: 2026-12-25, note: "명세는 언어 버전 1.9 기준" }
   keep:annotation-targets:          { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0402-annotation-target-in-properties.md", kind: keep, checked: 2026-12-24 }
   keep:contracts:                   { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0139-kotlin-contracts.md", kind: keep, checked: 2026-12-24 }
   keep:collection-literals: { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0416-collection-literals.md", kind: keep, checked: 2026-12-24 }
@@ -385,7 +394,7 @@ sources:
   mdn:execution-model:              { url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model", kind: docs, checked: 2026-12-23 }
 
   # 공유 상태와 동기화
-  kotlin-spec:concurrency: { url: "https://kotlinlang.org/spec/concurrency.html", kind: spec, checked: 2026-12-24, note: "동시 실행의 의미를 정하지 않고 플랫폼 문서로 넘긴다" }
+  kotlin-spec:concurrency: { url: "https://kotlinlang.org/spec/concurrency.html", kind: spec, checked: 2026-12-25, note: "동시 실행의 의미를 정하지 않고 플랫폼 문서로 넘긴다" }
   kotlin-docs:native-migration-guide: { url: "https://kotlinlang.org/docs/native-migration-guide.html", kind: docs, checked: 2026-12-24, note: "얼리기(freeze) 없이 스레드끼리 객체를 나눈다. Dispatchers.Default의 바탕" }
   kotlin-api:AtomicInt: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.concurrent.atomics/-atomic-int/", kind: api, checked: 2026-12-24 }
   kotlin-api:AtomicReference: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.concurrent.atomics/-atomic-reference/", kind: api, checked: 2026-12-24 }
@@ -497,7 +506,7 @@ sources:
   java-api:String: { url: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html", kind: api, checked: 2026-12-24, note: "JDK 21. split은 정규식, 끝의 빈 글은 버림" }
   # --- 21 DSL ---
   kotlin-docs:type-safe-builders: { url: "https://kotlinlang.org/docs/type-safe-builders.html", kind: docs, checked: 2026-12-24, note: "DslMarker가 듣는 자리" }
-  kotlin-spec:overload-resolution: { url: "https://kotlinlang.org/spec/overload-resolution.html", kind: spec, checked: 2026-12-24, note: "암시적 수신 객체의 우선순위. 명세는 언어 버전 1.9 기준" }
+  kotlin-spec:overload-resolution: { url: "https://kotlinlang.org/spec/overload-resolution.html", kind: spec, checked: 2026-12-25, note: "암시적 수신 객체의 우선순위. 명세는 언어 버전 1.9 기준" }
   keep:dsl-marker: { url: "https://github.com/Kotlin/KEEP/blob/main/proposals/KEEP-0057-scope-control-for-implicit-receivers.md", kind: keep, checked: 2026-12-24 }
   ktor-docs:server-engines: { url: "https://ktor.io/docs/server-engines.html", kind: docs, checked: 2026-12-24 }
   ktor-docs:server-plugins: { url: "https://ktor.io/docs/server-plugins.html", kind: docs, checked: 2026-12-24 }

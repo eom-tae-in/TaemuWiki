@@ -16,12 +16,13 @@
     "snippets:sync": "npm run snippets:sync -w scripts",
     "viz:sync": "npm run viz:sync -w scripts",
     "maps": "npm run maps -w scripts",
+    "references": "npm run references -w scripts",
     "plan:report": "npm run plan:report -w scripts",
     "viz:test": "npm run test -w viz",
     "viz:build": "npm run build -w viz",
     "site:dev": "npm run dev -w site",
     "site:build": "npm run build -w site",
-    "sync": "npm run viz:build && npm run snippets:sync && npm run viz:sync && npm run maps",
+    "sync": "npm run viz:build && npm run snippets:sync && npm run viz:sync && npm run maps && npm run references",
     "verify": "npm run viz:test && npm run viz:build && npm run check && npm run site:build"
   }
 }

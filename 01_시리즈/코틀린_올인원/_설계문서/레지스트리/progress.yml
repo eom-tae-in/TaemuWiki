@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 36
+  planned: 27
   draft: 1
-  review: 439
+  review: 448
   verified: 0
   outdated: 0
 byPhase:
@@ -73,9 +73,9 @@ byPhase:
     outdated: 0
   '9':
     total: 26
-    planned: 11
+    planned: 2
     draft: 0
-    review: 15
+    review: 24
     verified: 0
     outdated: 0
 written:
@@ -2274,8 +2274,53 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-25'
+  - id: 99-01
+    file: 99-01_개념_색인
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 99-02
+    file: 99-02_용어_사전
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
   - id: 99-03
     file: 99-03_자바-코틀린_대응표
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
+  - id: 99-04
+    file: 99-04_코틀린_키워드
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 99-05
+    file: 99-05_공식_자료_목록
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 99-06
+    file: 99-06_연산자_규약_치트시트
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 99-07
+    file: 99-07_선수_지식_그래프
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 99-08
+    file: 99-08_언어_명세_대응표
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 99-09
+    file: 99-09_기능_안정성_표
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 99-10
+    file: 99-10_검증_버전_조합
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
