@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 332" role="img" aria-labelledby="t d" font-family="Pretendard,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif">
+<style id="pretendard">@font-face{font-family:Pretendard;font-weight:400;src:url(data:font/woff2;base64,d09GMk9UVE8AAARwAAwAAAAABxAAAAQlAAFPGgAAAAAAAAAAAAAAAAAAAAAAAAAADYdRGhwbgWQcKgZgADwBNgIkAxwEBgUGByAbOAZR1OlBaQDIR2LsNiqsqExC5Q137ETP/+83/d9DhoFHWFRTJXJVPbf1PBf5UpNNemjaAM3JFH/+mnp3K06B4YENdKbv3ypx1B6l3QhVWOGZYCOf3+49N+1PWc7O48iHltTqKmgLSqmqlQfsnSb2XQfkh51eBIr7mRE1RuGZfiZKqyhjRdlEVKflEz/BrK/fiTeGTkvodNiZhpHX+tlw8nK/Nz8o4+d+v+Igvy+/r4BRygR3Pf7ixzvgJFucApo2PH37Mv2HJa0duYWHH1xoHtbWWshZk5j7WUbUe9jYEFw41ZRDEDxz6xbldhXy2XAo0wEHdh7I1EQIVwB9ngs8zz+wffFYBLwLN047gxrgYvR1AgoAHDgWFFZ6QH7zt6pUo7oGcWhoHkmF5k0uDosjTfj/mzpLLC3kOV74rAzO01xOEJqbuD7VfVg0VIbHQ7sPkLrQbDUyMtT/p+JPeYYMlzPij6Um+tCcIXfK47JLfllzKa/jA4/zcvahzQOo5QCHien+jS8w1JKfnpFHuesM3unibjH4Nvq/jydNErAp8np5zDOQttjr7WUDOboYhvZtKVlsJJaTbFns8F8eY18YSjUXm+Bthv081hfLD03xIRY4lyecns15gOMdcTF3y3A+1BhwwB/9va5DJHqA6c6VjrO5/uLUpU50TPEU++ruC0wApVR9lPP7ZxaecNa5Z54pfK3vXFScXxman9fVk7qoCq4FhSbsi8NwLZ7D1/hXWcRnc6m4bJCVt7sXOxz68C8MTudEl/mzZSoXym2Ncom0yHA54vgsZxv2vpC9v+LwRk78b5D0lcESDJK5WfFkND3DQ1gpWkYrtpDrI6tlpmS+Yub4bDLyWM425pOxJ4E0ST55aIrvcjlviApRm6zkLfL2M89KuSVuiwtcKjfw/SzH6mQDD5GVnCtXUI/NMlMuOjvD6YbjaZF8pvTElYNkYHKAZ/MiXvUBKzm+rycNkwbJTFmciU+Ir7IDPpoqrpZHOZOPcjtHy/ZkTddMjp3fPf9Swy/5cxIKgA8AABQs2NDQUPcmgIe+xrLmzl+6FkHHroMKCKABYCHQon3vAQW4AKw6ahkcAgsuFFwmz4QGsBQblQZZza+I/J6vgCyxWEgArVRyQMq1kQBL1fu0CBo24JLLAUCNBlz7K9iwAKxSsdrqpWh/A1l1AXG4Nler82AD9mj9OuBKScB6xZnWWRbYCXjAFirlu85Zu24NnsTIXOfqUiWQGtTvpXC00NPt2wDk+GMItSirLQSJrTEQN2C5cWyuTQaMZHvP26OL/aBhVLWiYW32nx92lE39z024AICvOgtfuBr7b8TC0lSnxem47A4s4AzONc7BBRZivp4KgfFPOS5wmfnZQv2slsQJaNMP4BT9J07SJeSBlYADADBIAABQKjkTBAA=)}@font-face{font-family:Pretendard;font-weight:700;src:url(data:font/woff2;base64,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)}</style>
+<title id="t">손님 300명이 다시 부른 때</title>
+<desc id="d">늘 0.1초를 쉬면 부름이 계속 이어지고, 두 배씩 쉬면 모두가 같은 순간에 몰려오고, 조금씩 다르게 쉬면 부름이 빠르게 흩어지는 세 막대그래프</desc>
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FFF5F5"/><path d="M0 0V7" stroke="#E03131" stroke-width="1.6" opacity=".45"/></pattern></defs>
+<rect x="1" y="1" width="718" height="330" rx="16" fill="#FBFAF7" stroke="#E7E3DA" stroke-width="1.5"/>
+<rect x="232" y="52" width="114" height="246" fill="#F1F3F5"/>
+<rect x="233" y="114.566" width="9.4" height="27.4336" fill="#C92A2A"/>
+<rect x="244.4" y="114.566" width="9.4" height="27.4336" fill="#C92A2A"/>
+<rect x="255.8" y="114.566" width="9.4" height="27.4336" fill="#C92A2A"/>
+<rect x="267.2" y="114.566" width="9.4" height="27.4336" fill="#C92A2A"/>
+<rect x="278.6" y="114.566" width="9.4" height="27.4336" fill="#C92A2A"/>
+<rect x="290" y="114.566" width="9.4" height="27.4336" fill="#C92A2A"/>
+<rect x="301.4" y="114.566" width="9.4" height="27.4336" fill="#C92A2A"/>
+<rect x="312.8" y="114.566" width="9.4" height="27.4336" fill="#C92A2A"/>
+<rect x="324.2" y="114.566" width="9.4" height="27.4336" fill="#C92A2A"/>
+<rect x="335.6" y="114.566" width="9.4" height="27.4336" fill="#C92A2A"/>
+<rect x="347" y="114.566" width="9.4" height="27.4336" fill="#C92A2A"/>
+<rect x="358.4" y="115.298" width="9.4" height="26.7021" fill="#C92A2A"/>
+<rect x="369.8" y="115.755" width="9.4" height="26.2448" fill="#C92A2A"/>
+<rect x="381.2" y="116.212" width="9.4" height="25.7876" fill="#C92A2A"/>
+<rect x="392.6" y="116.67" width="9.4" height="25.3304" fill="#C92A2A"/>
+<rect x="404" y="117.127" width="9.4" height="24.8732" fill="#C92A2A"/>
+<rect x="415.4" y="117.584" width="9.4" height="24.4159" fill="#C92A2A"/>
+<rect x="426.8" y="118.041" width="9.4" height="23.9587" fill="#C92A2A"/>
+<rect x="438.2" y="118.499" width="9.4" height="23.5015" fill="#C92A2A"/>
+<rect x="449.6" y="118.956" width="9.4" height="23.0442" fill="#C92A2A"/>
+<rect x="461" y="119.413" width="9.4" height="22.587" fill="#C92A2A"/>
+<rect x="472.4" y="119.87" width="9.4" height="22.1298" fill="#C92A2A"/>
+<rect x="483.8" y="120.327" width="9.4" height="21.6726" fill="#C92A2A"/>
+<rect x="495.2" y="120.785" width="9.4" height="21.2153" fill="#C92A2A"/>
+<rect x="506.6" y="121.242" width="9.4" height="20.7581" fill="#C92A2A"/>
+<rect x="518" y="121.699" width="9.4" height="20.3009" fill="#C92A2A"/>
+<rect x="529.4" y="122.156" width="9.4" height="19.8437" fill="#C92A2A"/>
+<rect x="540.8" y="122.614" width="9.4" height="19.3864" fill="#C92A2A"/>
+<rect x="552.2" y="123.071" width="9.4" height="18.9292" fill="#C92A2A"/>
+<rect x="563.6" y="123.528" width="9.4" height="18.472" fill="#C92A2A"/>
+<rect x="575" y="123.985" width="9.4" height="18.0147" fill="#C92A2A"/>
+<rect x="586.4" y="124.442" width="9.4" height="17.5575" fill="#C92A2A"/>
+<rect x="597.8" y="124.9" width="9.4" height="17.1003" fill="#C92A2A"/>
+<rect x="609.2" y="125.357" width="9.4" height="16.6431" fill="#C92A2A"/>
+<rect x="620.6" y="125.814" width="9.4" height="16.1858" fill="#C92A2A"/>
+<rect x="632" y="126.271" width="9.4" height="15.7286" fill="#C92A2A"/>
+<rect x="643.4" y="126.729" width="9.4" height="15.2714" fill="#C92A2A"/>
+<rect x="654.8" y="127.186" width="9.4" height="14.8142" fill="#C92A2A"/>
+<rect x="666.2" y="127.643" width="9.4" height="14.3569" fill="#C92A2A"/>
+<rect x="677.6" y="128.1" width="9.4" height="13.8997" fill="#C92A2A"/>
+<path d="M232 142L696 142" stroke="#D6D2C8" stroke-width="1.5" fill="none"/>
+<rect x="233" y="192.566" width="9.4" height="27.4336" fill="#C92A2A"/>
+<rect x="244.4" y="192.566" width="9.4" height="27.4336" fill="#C92A2A"/>
+<rect x="267.2" y="192.566" width="9.4" height="27.4336" fill="#C92A2A"/>
+<rect x="312.8" y="192.566" width="9.4" height="27.4336" fill="#C92A2A"/>
+<rect x="404" y="192.566" width="9.4" height="27.4336" fill="#C92A2A"/>
+<rect x="586.4" y="193.024" width="9.4" height="26.9764" fill="#C92A2A"/>
+<path d="M232 220L696 220" stroke="#D6D2C8" stroke-width="1.5" fill="none"/>
+<rect x="233" y="236" width="9.4" height="62" fill="#2B8A3E"/>
+<rect x="244.4" y="280.26" width="9.4" height="17.7404" fill="#2B8A3E"/>
+<rect x="255.8" y="284.009" width="9.4" height="13.9912" fill="#2B8A3E"/>
+<rect x="267.2" y="289.13" width="9.4" height="8.87021" fill="#2B8A3E"/>
+<rect x="278.6" y="288.124" width="9.4" height="9.87611" fill="#2B8A3E"/>
+<rect x="290" y="291.324" width="9.4" height="6.67552" fill="#2B8A3E"/>
+<rect x="301.4" y="293.794" width="9.4" height="4.20649" fill="#2B8A3E"/>
+<rect x="312.8" y="292.788" width="9.4" height="5.21239" fill="#2B8A3E"/>
+<rect x="324.2" y="292.879" width="9.4" height="5.12094" fill="#2B8A3E"/>
+<rect x="335.6" y="293.428" width="9.4" height="4.57227" fill="#2B8A3E"/>
+<rect x="347" y="293.062" width="9.4" height="4.93805" fill="#2B8A3E"/>
+<rect x="358.4" y="295.074" width="9.4" height="2.92625" fill="#2B8A3E"/>
+<rect x="369.8" y="295.348" width="9.4" height="2.65192" fill="#2B8A3E"/>
+<rect x="381.2" y="296.171" width="9.4" height="1.82891" fill="#2B8A3E"/>
+<rect x="392.6" y="295.714" width="9.4" height="2.28614" fill="#2B8A3E"/>
+<rect x="404" y="296.263" width="9.4" height="1.73746" fill="#2B8A3E"/>
+<rect x="415.4" y="296.263" width="9.4" height="1.73746" fill="#2B8A3E"/>
+<rect x="426.8" y="295.897" width="9.4" height="2.10324" fill="#2B8A3E"/>
+<rect x="438.2" y="296.08" width="9.4" height="1.92035" fill="#2B8A3E"/>
+<rect x="449.6" y="296.537" width="9.4" height="1.46313" fill="#2B8A3E"/>
+<rect x="461" y="296.354" width="9.4" height="1.64602" fill="#2B8A3E"/>
+<rect x="472.4" y="296.445" width="9.4" height="1.55457" fill="#2B8A3E"/>
+<rect x="483.8" y="296.72" width="9.4" height="1.28024" fill="#2B8A3E"/>
+<rect x="495.2" y="296.994" width="9.4" height="1.0059" fill="#2B8A3E"/>
+<rect x="506.6" y="297.36" width="9.4" height="0.640118" fill="#2B8A3E"/>
+<rect x="518" y="297.726" width="9.4" height="0.274336" fill="#2B8A3E"/>
+<rect x="529.4" y="297.909" width="9.4" height="0.0914454" fill="#2B8A3E"/>
+<rect x="552.2" y="297.909" width="9.4" height="0.0914454" fill="#2B8A3E"/>
+<path d="M232 298L696 298" stroke="#D6D2C8" stroke-width="1.5" fill="none"/>
+<text x="24" y="40" font-size="19" fill="#1F2328" text-anchor="start" font-weight="700">손님 300명이 다시 부른 때</text>
+<text x="289" y="68" font-size="13" fill="#4B5563" text-anchor="middle" font-weight="700">서버 멈춤</text>
+<text x="24" y="104" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">늘 0.1초 쉼</text>
+<text x="24" y="124" font-size="14" fill="#C92A2A" text-anchor="start" font-weight="700">11,973번 부름</text>
+<text x="24" y="143" font-size="14" fill="#C92A2A" text-anchor="start" font-weight="700">살아난 뒤 5.9초</text>
+<text x="24" y="182" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">두 배씩 쉼</text>
+<text x="24" y="202" font-size="14" fill="#C92A2A" text-anchor="start" font-weight="700">10,350번 부름</text>
+<text x="24" y="221" font-size="14" fill="#C92A2A" text-anchor="start" font-weight="700">살아난 뒤 94.9초</text>
+<text x="24" y="260" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">두 배씩, 다르게</text>
+<text x="24" y="280" font-size="14" fill="#23713A" text-anchor="start" font-weight="700">1,842번 부름</text>
+<text x="24" y="299" font-size="14" fill="#23713A" text-anchor="start" font-weight="700">살아난 뒤 1.9초</text>
+<text x="232" y="318" font-size="13" fill="#4B5563" text-anchor="middle">0초</text>
+<text x="346" y="318" font-size="13" fill="#4B5563" text-anchor="middle">1초</text>
+<text x="460" y="318" font-size="13" fill="#4B5563" text-anchor="middle">2초</text>
+<text x="574" y="318" font-size="13" fill="#4B5563" text-anchor="middle">3초</text>
+<text x="688" y="318" font-size="13" fill="#4B5563" text-anchor="middle">4초</text>
+</svg>
