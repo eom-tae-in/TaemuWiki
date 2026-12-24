@@ -1,5 +1,7 @@
 package masking.processor
 
+import com.google.devtools.ksp.getAllSuperTypes
+import com.google.devtools.ksp.getDeclaredProperties
 import com.google.devtools.ksp.isPrivate
 import com.google.devtools.ksp.processing.CodeGenerator
 import com.google.devtools.ksp.processing.Dependencies
@@ -10,7 +12,9 @@ import com.google.devtools.ksp.processing.SymbolProcessorEnvironment
 import com.google.devtools.ksp.processing.SymbolProcessorProvider
 import com.google.devtools.ksp.symbol.KSAnnotated
 import com.google.devtools.ksp.symbol.KSClassDeclaration
+import com.google.devtools.ksp.symbol.KSDeclaration
 import com.google.devtools.ksp.symbol.KSPropertyDeclaration
+import com.google.devtools.ksp.symbol.KSTypeAlias
 
 private const val SECRET = "masking.Secret"
 
@@ -33,14 +37,15 @@ class SafeTextProcessor(
 
     // region write
     private fun writeSafeText(owner: KSClassDeclaration) {
+        val secrets = secretNames(owner)
         val (hidden, readable) = owner.getAllProperties().partition { it.isPrivate() }
-        hidden.firstOrNull { it.isSecret() }?.let {
+        hidden.firstOrNull { it.simpleName.asString() in secrets }?.let {
             return logger.error("private 프로퍼티는 만들어진 함수가 읽지 못해요", it)
         }
         val packageName = owner.packageName.asString()
         val values = readable.joinToString { property ->
             val name = property.simpleName.asString()
-            if (property.isSecret()) "$name=\${mask(\"\$$name\")}" else "$name=\$$name"
+            if (name in secrets) "$name=\${mask(\"\$$name\")}" else "$name=\$$name"
         }
         output.createNewFile(
             Dependencies(aggregating = false, owner.containingFile!!), packageName, "${owner}SafeText",
@@ -55,11 +60,22 @@ class SafeTextProcessor(
 }
 
 // region secret
-/** 물려받거나 덮어쓴 비밀도 비밀이다. */
-private fun KSPropertyDeclaration.isSecret(): Boolean =
-    generateSequence(this) { it.findOverridee() }.any { property ->
-        property.annotations.any { it.annotationType.resolve().declaration.qualifiedName?.asString() == SECRET }
-    }
+/** 이 클래스나 부모 가운데 한 곳에서라도 비밀이라고 표시한 이름 */
+private fun secretNames(owner: KSClassDeclaration): Set<String> =
+    (sequenceOf(owner) + owner.getAllSuperTypes().mapNotNull { it.declaration.actualClass() })
+        .flatMap { it.getDeclaredProperties() }
+        .filter { it.isMarked() }
+        .map { it.simpleName.asString() }
+        .toSet()
+
+private fun KSPropertyDeclaration.isMarked(): Boolean =
+    annotations.any { it.annotationType.resolve().declaration.qualifiedName?.asString() == SECRET }
+
+private tailrec fun KSDeclaration.actualClass(): KSClassDeclaration? = when (this) {
+    is KSClassDeclaration -> this
+    is KSTypeAlias -> type.resolve().declaration.actualClass()
+    else -> null
+}
 // endregion
 
 class SafeTextProcessorProvider : SymbolProcessorProvider {
