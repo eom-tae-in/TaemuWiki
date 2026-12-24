@@ -1,0 +1,17 @@
+<configuration>
+    <!-- region json -->
+    <appender name="OUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="ch.qos.logback.classic.encoder.JsonEncoder">
+            <withFormattedMessage>true</withFormattedMessage>
+            <withMessage>false</withMessage>
+            <withContext>false</withContext>
+            <withSequenceNumber>false</withSequenceNumber>
+            <withNanoseconds>false</withNanoseconds>
+        </encoder>
+    </appender>
+    <!-- endregion -->
+    <logger name="shop" level="${SHOP_LEVEL:-INFO}"/>
+    <root level="WARN">
+        <appender-ref ref="OUT"/>
+    </root>
+</configuration>

@@ -41,5 +41,8 @@ tasks.register("verifyAll") {
         gradle.includedBuild("testing-lab").task(":store:check"),
         gradle.includedBuild("testing-lab").task(":properties:test"),
         gradle.includedBuild("testing-lab").task(":coverage:check"),
+        gradle.includedBuild("debug-lab").task(":traces:test"),
+        gradle.includedBuild("debug-lab").task(":logging:test"),
+        gradle.includedBuild("debug-lab").task(":till:test"),
     )
 }

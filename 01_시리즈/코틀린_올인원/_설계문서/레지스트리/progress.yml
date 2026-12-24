@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 138
+  planned: 134
   draft: 1
-  review: 337
+  review: 341
   verified: 0
   outdated: 0
 byPhase:
@@ -45,9 +45,9 @@ byPhase:
     outdated: 0
   '5':
     total: 59
-    planned: 12
+    planned: 8
     draft: 0
-    review: 47
+    review: 51
     verified: 0
     outdated: 0
   '6':
@@ -1721,6 +1721,26 @@ written:
     checked_on: '2026-12-24'
   - id: 49-99
     file: 49-99_테스트_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 50-01
+    file: 50-01_디버거_기초
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 50-02
+    file: 50-02_코틀린_스택_트레이스_읽기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 50-03
+    file: 50-03_로깅_라이브러리와_구조적_로깅
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 50-04
+    file: 50-04_빌드_문제_진단
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
