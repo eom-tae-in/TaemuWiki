@@ -54,5 +54,7 @@ tasks.register("verifyAll") {
         gradle.includedBuild("ops-lab").task(":slow:check"),
         gradle.includedBuild("ops-lab").task(":clinic:check"),
         gradle.includedBuild("ops-lab").task(":upgrade:check"),
+        gradle.includedBuild("server-lab").task(":model:check"),
+        gradle.includedBuild("server-lab").task(":ktor:check"),
     )
 }

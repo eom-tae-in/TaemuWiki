@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 121
+  planned: 112
   draft: 1
-  review: 354
+  review: 363
   verified: 0
   outdated: 0
 byPhase:
@@ -52,9 +52,9 @@ byPhase:
     outdated: 0
   '6':
     total: 42
-    planned: 37
+    planned: 28
     draft: 0
-    review: 5
+    review: 14
     verified: 0
     outdated: 0
   '7':
@@ -1821,6 +1821,51 @@ written:
     checked_on: '2026-12-24'
   - id: 57-03
     file: 57-03_코틀린_버전_업그레이드
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 58-01
+    file: 58-01_서버_요청_처리_모델
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 58-02
+    file: 58-02_JVM_서버_런타임과_가상_스레드
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 58-03
+    file: 58-03_Ktor_개요
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 58-04
+    file: 58-04_Ktor_라우팅과_플러그인
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 58-05
+    file: 58-05_Ktor_콘텐츠_협상과_직렬화
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 58-06
+    file: 58-06_Ktor_클라이언트
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 58-07
+    file: 58-07_Ktor_테스트
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 58-08
+    file: 58-08_Ktor_패키징과_배포
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 58-09
+    file: 58-09_Ktor_요청_파이프라인_내부(심화)
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'

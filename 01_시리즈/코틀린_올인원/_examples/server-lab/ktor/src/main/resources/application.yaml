@@ -1,0 +1,14 @@
+# region config
+ktor:
+  application:
+    modules:
+      - cafe.OpenKt.open
+  deployment:
+    port: "$PORT:8080"            # 환경 변수가 없으면 8080
+    shutdownGracePeriod: 1000
+    shutdownTimeout: 5000
+
+cafe:
+  name: "$CAFE_NAME:동네 카페"
+  badge: "$STAFF_BADGE"           # 없으면 켜지지 않는다
+# endregion
