@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 60
+  planned: 56
   draft: 1
-  review: 415
+  review: 419
   verified: 0
   outdated: 0
 byPhase:
@@ -66,9 +66,9 @@ byPhase:
     outdated: 0
   '8':
     total: 14
-    planned: 9
+    planned: 5
     draft: 0
-    review: 5
+    review: 9
     verified: 0
     outdated: 0
   '9':
@@ -1924,6 +1924,26 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
+  - id: 54-01
+    file: 54-01_소스·바이너리·동작_호환성
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 54-02
+    file: 54-02_바이너리_호환성을_깨는_변경
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 54-03
+    file: 54-03_ABI_검증
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 54-04
+    file: 54-04_코틀린_버전_호환성
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
   - id: 56-01
     file: 56-01_코틀린_관용구
     status: review
