@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="t d" font-family="Pretendard,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif">
+<style id="pretendard">@font-face{font-family:Pretendard;font-weight:400;src:url(data:font/woff2;base64,d09GMk9UVE8AAAMgAAsAAAAABRQAAALZAAFPGgAAAAAAAAAAAAAAAAAAAAAAAAAADYVWGyAcKgZgADwBNgIkAwoEBgUGByAbSwQAjpQuL5T5T3XWq0Z1NOMeVjAAFsSJxpG4Ef7JViYb0PN/Tb1/eBTNRyd2ytG0bo22TPHZAEdrSrw3H40GNuuGek+ips13v34Jw/vZTgZNAWMsouWwnhsl13VYj5z4RdLQ99TwxnvFfIfL62Rel+J1q94YTT5yqOR2aEf8HYXRRxgDdFdc/maHW1Ru7kikeyH02JHiY45keh4GzhgP3nn0/EMfOM3JqW1y98ltL+p/NOk7wNNw7MhBvXP69R3ksWfc87uM8vNLrg2d8GlVwiBUe9o18nQd1EPQSy85bPjA4aRshV4Q2cBxT0T/dgvU1WiT9lqpNwIeS6IAAKgKGFriGIv+l0HZgh82Bb9OjYUvn4u/1zUB3HSdFrF4wRxLxpwIFryq4C09NvlX8MumzPS75F5O9ZtJ2y+ZnWSjbDp+kepfcNNe/2PK5BXLhD7IpOQPsqE8LA/myMYyeaFbps4toMZ0MI4Ov6GGlOryKnKDSYv8uXIBX3lh6e24OzMnX3QFJ9r8H+VxGUnHA+mUzivChbbOpKr0kKIqzsso+iirGvK+TD5/doFMd32TNqpPGpnU8zLNjT0vR1OobEt1Ej+RJUbOo0TporN0Pi4YjLFYr8eR6mo4bcHi+fOLAw5jhc8VLvjHyH//zRUR0Bmzm6mZVUyZLXzBlM3tBc6EMl8TvFzwlgk26Rf8rCnT7fHJNrucIDPlDH9wb1J9lCbYwQDYIOACq1u/aVtYoH3lEgFUDJ+KdCjbBQ/oOmIQYpAA5zW+kS2BDuiF2lUA60mgXMJ8ZUEaugqWtccZ763Ttl0bHD9rOS+MjYFw4MrPvsI4rbq+NeKBQx8FVBciyWYZ05AOeJhBuYtklUKFSr6yt1MBditrEbd2S8iGziFV/1hUCwDgxcBBz9LVoR1RGKhq9DEGADCgaLqNTVYVWYBCrEEorb1rVSzAGv4RnTA8WgIqyaFuCgQwHwk=)}@font-face{font-family:Pretendard;font-weight:700;src:url(data:font/woff2;base64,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)}</style>
+<title id="t">0초와 1초는 하나뿐인 증인이에요</title>
+<desc id="d">여덟 예제가 다섯 결함 가운데 무엇을 잡는지. M4는 0초만, M3은 1초만 잡고 M5는 아무도 못 잡음</desc>
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FFF5F5"/><path d="M0 0V7" stroke="#E03131" stroke-width="1.6" opacity=".45"/></pattern></defs>
+<rect x="1" y="1" width="718" height="358" rx="16" fill="#FBFAF7" stroke="#E7E3DA" stroke-width="1.5"/>
+<rect x="137" y="90" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="249.4" y="90" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="361.8" y="90" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="474.2" y="90" width="106.4" height="26" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="586.6" y="90" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="137" y="122" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="249.4" y="122" width="106.4" height="26" rx="8" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.5"/>
+<rect x="361.8" y="122" width="106.4" height="26" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="474.2" y="122" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="586.6" y="122" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="137" y="154" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="249.4" y="154" width="106.4" height="26" rx="8" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.5"/>
+<rect x="361.8" y="154" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="474.2" y="154" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="586.6" y="154" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="137" y="186" width="106.4" height="26" rx="8" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.5"/>
+<rect x="249.4" y="186" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="361.8" y="186" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="474.2" y="186" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="586.6" y="186" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="137" y="218" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="249.4" y="218" width="106.4" height="26" rx="8" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.5"/>
+<rect x="361.8" y="218" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="474.2" y="218" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="586.6" y="218" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="137" y="250" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="249.4" y="250" width="106.4" height="26" rx="8" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.5"/>
+<rect x="361.8" y="250" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="474.2" y="250" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="586.6" y="250" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="137" y="282" width="106.4" height="26" rx="8" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.5"/>
+<rect x="249.4" y="282" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="361.8" y="282" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="474.2" y="282" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="586.6" y="282" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="137" y="314" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="249.4" y="314" width="106.4" height="26" rx="8" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.5"/>
+<rect x="361.8" y="314" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="474.2" y="314" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="586.6" y="314" width="106.4" height="26" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<text x="24" y="40" font-size="19" fill="#1F2328" text-anchor="start" font-weight="700">0초와 1초는 하나뿐인 증인이에요</text>
+<text x="24" y="80" font-size="13" fill="#4B5563" text-anchor="start">예제</text>
+<text x="190.2" y="80" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">M1</text>
+<text x="302.6" y="80" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">M2</text>
+<text x="415" y="80" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">M3</text>
+<text x="527.4" y="80" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">M4</text>
+<text x="639.8" y="80" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">M5</text>
+<text x="24" y="108" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">0초</text>
+<text x="527.4" y="107.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">이것만 잡음</text>
+<text x="24" y="140" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">1초</text>
+<text x="302.6" y="139.83" font-size="14" fill="#1D4FB8" text-anchor="middle" font-weight="700">잡음</text>
+<text x="415" y="139.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">이것만 잡음</text>
+<text x="24" y="172" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">599초</text>
+<text x="302.6" y="171.83" font-size="14" fill="#1D4FB8" text-anchor="middle" font-weight="700">잡음</text>
+<text x="24" y="204" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">600초</text>
+<text x="190.2" y="203.83" font-size="14" fill="#1D4FB8" text-anchor="middle" font-weight="700">잡음</text>
+<text x="24" y="236" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">601초</text>
+<text x="302.6" y="235.83" font-size="14" fill="#1D4FB8" text-anchor="middle" font-weight="700">잡음</text>
+<text x="24" y="268" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">1,199초</text>
+<text x="302.6" y="267.83" font-size="14" fill="#1D4FB8" text-anchor="middle" font-weight="700">잡음</text>
+<text x="24" y="300" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">1,200초</text>
+<text x="190.2" y="299.83" font-size="14" fill="#1D4FB8" text-anchor="middle" font-weight="700">잡음</text>
+<text x="24" y="332" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">1,201초</text>
+<text x="302.6" y="331.83" font-size="14" fill="#1D4FB8" text-anchor="middle" font-weight="700">잡음</text>
+</svg>
