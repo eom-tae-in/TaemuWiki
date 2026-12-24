@@ -2,8 +2,8 @@
 // 안드로이드 라이브러리 가운데 JVM에서도 도는 것만 써서, SDK와 에뮬레이터가 없어도 돼요.
 plugins {
     id("kai.jvm")
-    kotlin("plugin.compose") version "2.5.0"
-    id("com.google.devtools.ksp") version "2.3.16"
+    kotlin("plugin.compose")
+    id("com.google.devtools.ksp")
 }
 
 dependencies {
