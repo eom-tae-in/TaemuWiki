@@ -452,7 +452,7 @@ Boot의 `@RestClientTest`는 이 서버를 Boot 빌더에 자동으로 묶는 �
 > | Spring 6.2 | `retrieve()` 단독은 no-op(그 전엔 바로 전송), `create(URI)`, 기본 쿠키 · 6.2.6 `exchangeForRequiredValue` |
 > | **Spring 7.0** | API 버전 삽입, `configureMessageConverters`(`messageConverters(…)`는 `forRemoval`), `bufferContent`, `createException()`, 인터셉터 `andThen`, 422는 `UnprocessableContent` · 7.0.4 `requiredBody` · 7.0.7 `createServer(builder)` |
 > | **Boot 4.0** | 모듈 `spring-boot-restclient`, 스타터 `spring-boot-starter-restclient`(+`-test`), `RestClientCustomizer`가 `org.springframework.boot.restclient`로 이동, Boot 3의 `spring.http.client.*`는 `spring.http.clients.*`로 바뀜(옛 이름은 바인딩 안 됨) |
-> | Spring 7.1 (2026-11 예정) | `RestTemplate` `@Deprecated(forRemoval)`, `configureMessageConverters`가 기본 컨버터에서 출발(함정 1 해소), 멀티파트 응답 읽기 |
+> | Spring 7.1 (2026-11) | `RestTemplate` `@Deprecated(forRemoval)`, `configureMessageConverters`가 기본 컨버터에서 출발(함정 1 해소), 멀티파트 응답 읽기 |
 >
 > 뼈대(`메서드 → uri → retrieve → body`)는 6.1 그대로이고, 변화는 **실행 시점**(6.2)·**설정 방식**(7.0)·**새 기능**(버전·버퍼링)에 몰려 있어요.
 

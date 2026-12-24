@@ -453,7 +453,7 @@ GET /paged/own?size=2   → {"content":[…],"page":0,"size":2,"totalElements":3
 > | **Spring 6.0 · Boot 3.0** | `ProblemDetail`·`ErrorResponse`·`ErrorResponseException`(RFC 7807), 모든 MVC 예외가 `ErrorResponse` · `spring.mvc.problemdetails.enabled`(기본 `false`) | 표준 오류 본문 |
 > | Spring 6.1 · 6.2 | `type` 메시지 코드, `NoResourceFoundException`으로 404 일관 처리 · `ErrorResponse.Interceptor`, 자바독 표기 RFC 9457 | 커스터마이즈, 공통 필드 |
 > | **Spring 7.0 · Boot 4.0** | `HttpStatus.UNPROCESSABLE_CONTENT`·`CONTENT_TOO_LARGE`(RFC 9110 이름, 옛 이름 deprecated), `ResponseEntity.unprocessableContent()` · 처리기가 `spring-boot-webmvc` 모듈로 | 표준 용어, 모듈화 |
-> | Spring 7.1 (예정, RC2 대조) | `instance` **자동 설정 중단** · `WebMvcConfigurer#configureProblemDetails()`에서 `renderUnhandledExceptions(true)`로 처리 안 된 예외도 problem+json(500은 메시지 숨김), 브라우저용 `ErrorResponseViewResolver` | 오해 1의 빈틈을 프레임워크가 메움 |
+> | Spring 7.1 (2026-11) | `instance` **자동 설정 중단** · `WebMvcConfigurer#configureProblemDetails()`에서 `renderUnhandledExceptions(true)`로 처리 안 된 예외도 problem+json(500은 메시지 숨김), 브라우저용 `ErrorResponseViewResolver` | 오해 1의 빈틈을 프레임워크가 메움 |
 >
 > 7.1 릴리스 노트는 요청 경로가 RFC의 '발생 식별 URI'에 맞지 않는다("A plain request path doesn't meet that definition")는 이유로 `instance` 자동 설정을 껐어요. 필요하면 직접 넣거나 `ErrorResponse.Interceptor`로 채워요.
 
