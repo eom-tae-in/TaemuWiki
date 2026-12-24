@@ -1,0 +1,33 @@
+## kapt 그대로
+> Task :old-app:kaptGenerateStubsKotlin
+> Task :old-app:kaptKotlin
+> Task :old-app:compileKotlin
+BUILD SUCCESSFUL
+## 낱말만 ksp로
+> Task :old-app:kspKotlin FAILED
+e: [ksp] No providers found in processor classpath.
+e: [ksp] java.lang.NoClassDefFoundError: com/google/devtools/ksp/impl/KotlinSymbolProcessing$ExitCode
+BUILD FAILED
+## KSP 프로세서로, 이어서 빌드
+> Task :old-app:kspKotlin
+> Task :old-app:kaptGenerateStubsKotlin
+> Task :old-app:compileKotlin
+BUILD SUCCESSFUL
+## KSP 프로세서로, 깨끗이 빌드
+> Task :old-app:kspKotlin
+> Task :old-app:kaptGenerateStubsKotlin
+> Task :old-app:compileKotlin FAILED
+e: old-app/src/main/kotlin/cafe/Coffee.kt:9:39 Unresolved reference 'CoffeeMaps'.
+e: old-app/src/main/kotlin/cafe/Coffee.kt:9:64 Unresolved reference 'entries'.
+e: old-app/src/main/kotlin/cafe/Coffee.kt:9:87 Cannot infer type for implicit value parameter 'it'. Specify it explicitly.
+e: old-app/src/main/kotlin/cafe/Coffee.kt:9:87 Operator call 'component1()' is ambiguous for destructuring of type '??? (Unknown type for value parameter <destruct>)'. Applicable candidates:
+e: old-app/src/main/kotlin/cafe/Coffee.kt:9:87 Operator call 'component2()' is ambiguous for destructuring of type '??? (Unknown type for value parameter <destruct>)'. Applicable candidates:
+## 부르는 곳을 고침
+> Task :old-app:kspKotlin
+> Task :old-app:kaptGenerateStubsKotlin
+> Task :old-app:compileKotlin
+BUILD SUCCESSFUL
+## kapt 플러그인을 지움
+> Task :old-app:kspKotlin
+> Task :old-app:compileKotlin
+BUILD SUCCESSFUL

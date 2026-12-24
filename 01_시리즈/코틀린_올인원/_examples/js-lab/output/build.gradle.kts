@@ -9,4 +9,6 @@ kotlin {
     }
 }
 
-kotlin.sourceSets.jsTest.dependencies { implementation(kotlin("test")) }
+kotlin {
+    sourceSets.jsTest.dependencies { implementation(kotlin("test")) }
+}

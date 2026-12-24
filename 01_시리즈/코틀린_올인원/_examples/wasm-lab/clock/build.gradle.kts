@@ -15,4 +15,6 @@ kotlin {
 }
 // endregion
 
-kotlin.sourceSets.commonTest.dependencies { implementation(kotlin("test")) }
+kotlin {
+    sourceSets.commonTest.dependencies { implementation(kotlin("test")) }
+}
