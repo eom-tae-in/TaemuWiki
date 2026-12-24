@@ -5,4 +5,6 @@ plugins {
 
 dependencies {
     implementation(libs.kotlin.gradle.plugin)
+    implementation(libs.kotlin.allopen.plugin)
+    implementation(libs.kotlinx.benchmark.plugin)
 }

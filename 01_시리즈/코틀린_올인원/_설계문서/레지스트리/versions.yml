@@ -10,6 +10,7 @@ kotlinx-serialization: 1.13.0
 kotlinx-datetime: 0.9.1
 gradle: 9.7.0          # KGP 2.5.0의 확인된 호환 범위(8.14~9.8.1) 안
 jdk: 21                # 툴체인. 2.5.0부터 컴파일러 실행에 JDK 17 이상 필요
+kotlinx-benchmark: 0.6.0   # JMH 1.37 위에서 도는 벤치마크 도구 (40-08)
 junit: 6.0.3           # 공식 JVM 테스트 튜토리얼 기준
 compose-multiplatform: 1.13.0
 ktor: 3.6.3

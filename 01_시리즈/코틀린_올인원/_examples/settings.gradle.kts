@@ -29,6 +29,7 @@ include(
     "java-interop",  // 자바와 코틀린을 한 모듈에 섞은 예제 (40 파트)
     "metaprogramming",  // kotlin-reflect와 메타데이터 예제 (22 파트)
     "previews",      // 실험 기능을 켜고 컴파일하는 예제 (23 파트)
+    "benchmarks",    // 벤치마크 예제 (40-08). 검사에서는 컴파일만 한다
     "verifier",      // 컴파일 실패 기대·바이트코드 스냅숏 검사 도구
     "command-line",  // 명령줄 컴파일·스크립트 예제 (08-04, 08-05)
 )
