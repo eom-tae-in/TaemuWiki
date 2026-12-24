@@ -1,0 +1,92 @@
+[passage omitted] timestamp = 2026-12-24T00:11:55.901593942, FeeProperties:십 분을 더 타면 200원이 더 나온다 = 
+  org.opentest4j.AssertionFailedError:
+    expected: <800> but was: <600>
+
+                              |-----------------------jqwik-----------------------
+tries = 7                     | # of calls to property
+checks = 7                    | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 5          | # of all combined edge cases
+edge-cases#tried = 1          | # of edge cases tried in current run
+seed = 6493312739973411874    | random seed to reproduce generated values
+
+Shrunk Sample (4 steps)
+-----------------------
+  seconds: 1201
+
+Original Sample
+---------------
+  seconds: 3804
+
+  Original Error
+  --------------
+  org.opentest4j.AssertionFailedError:
+    expected: <800> but was: <600>
+
+
+✕ 십 분을 더 타면 200원이 더 나온다
+    AssertionFailedError: expected: <800> but was: <600>
+[passage omitted] timestamp = 2026-12-24T00:11:55.973032410, FeeProperties:시작한 구간을 하나씩 센 것과 같다 = 
+  org.opentest4j.AssertionFailedError:
+    초과 1801초 ==> expected: <800> but was: <600>
+
+                              |-----------------------jqwik-----------------------
+tries = 2                     | # of calls to property
+checks = 2                    | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 5          | # of all combined edge cases
+edge-cases#tried = 0          | # of edge cases tried in current run
+seed = 5882127342532250962    | random seed to reproduce generated values
+
+Shrunk Sample (5 steps)
+-----------------------
+  seconds: 1801
+
+Original Sample
+---------------
+  seconds: 20562
+
+  Original Error
+  --------------
+  org.opentest4j.AssertionFailedError:
+    초과 20562초 ==> expected: <7000> but was: <600>
+
+
+✕ 시작한 구간을 하나씩 센 것과 같다
+    AssertionFailedError: 초과 1801초 ==> expected: <800> but was: <600>
+[passage omitted] timestamp = 2026-12-24T00:11:56.042839915, FeeProperties:더 오래 타면 더 싸지지 않는다 = 
+                              |-----------------------jqwik-----------------------
+tries = 1000                  | # of calls to property
+checks = 1000                 | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 25         | # of all combined edge cases
+edge-cases#tried = 25         | # of edge cases tried in current run
+seed = -8621693385065360794   | random seed to reproduce generated values
+
+
+✓ 더 오래 타면 더 싸지지 않는다
+[passage omitted] timestamp = 2026-12-24T00:11:56.065047140, FeeProperties:요금은 늘 200원의 배수다 = 
+                              |-----------------------jqwik-----------------------
+tries = 1000                  | # of calls to property
+checks = 1000                 | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 5          | # of all combined edge cases
+edge-cases#tried = 5          | # of edge cases tried in current run
+seed = -6656632413414509706   | random seed to reproduce generated values
+
+
+✓ 요금은 늘 200원의 배수다
+발견 4, 성공 2, 실패 2, 건너뜀 0
+종료 코드 1

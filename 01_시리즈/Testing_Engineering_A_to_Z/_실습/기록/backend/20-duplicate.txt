@@ -1,0 +1,8 @@
+✓ 같은_키를_두_번_save하고_flush한다
+✓ 같은_키를_두_번_save한다
+  받은 것: DataIntegrityViolationException: could not execute statement [Duplicate entry 'A-U1-APPROVE-k1' for key…
+✓ 서비스를_부른다 > save로_저장하는_서비스
+  받은 것: UnexpectedRollbackException: Transaction silently rolled back because it has been marked as rollbac…
+✓ 서비스를_부른다 > saveAndFlush로_저장하는_서비스
+발견 4, 성공 4, 실패 0, 건너뜀 0
+종료 코드 0

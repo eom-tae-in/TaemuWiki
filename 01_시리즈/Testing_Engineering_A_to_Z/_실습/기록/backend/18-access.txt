@@ -1,0 +1,25 @@
+✕ 필터를_끔 > 다른_지역이면_403
+    AssertionFailedError: [HTTP status code] 
+    expected: 403
+     but was: 201
+    at AccessTests.java:57
+✓ 로그인한_셈_침 > 다른_지역이면_403
+✓ 로그인한_셈_침 > 토큰이_없는데_201
+✓ 진짜_필터 > 토큰이_없으면_401
+✓ 진짜_필터 > 다른_지역이면_403
+✓ 진짜_필터 > 자기_지역이면_201
+✓ 진짜_필터 > 모르는_토큰은_401
+✕ 지역_규칙을_뺀_결함 > 다른_지역이면_403
+    AssertionFailedError: [HTTP status code] 
+    expected: 403
+     but was: 201
+    at AccessTests.java:31
+✓ 지역_규칙을_뺀_결함 > 자기_지역이면_201
+✓ 설정을_안_가져옴 > 다른_지역이면_403
+✕ 설정을_안_가져옴 > 자기_지역이면_201
+    AssertionFailedError: [HTTP status code] 
+    expected: 201
+     but was: 403
+    at AccessTests.java:30
+발견 11, 성공 8, 실패 3, 건너뜀 0
+종료 코드 1

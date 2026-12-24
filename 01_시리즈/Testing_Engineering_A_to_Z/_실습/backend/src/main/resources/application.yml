@@ -1,0 +1,8 @@
+spring:
+  main.banner-mode: "off"
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate        # 테이블은 Flyway가 만들고, JPA는 맞는지만 확인해요
+  # 함께 쓰는 SQL은 migration에, 제품마다 다른 SQL은 mysql이나 postgresql에 있어요
+  flyway.locations: classpath:db/migration,classpath:db/{vendor}
+server.shutdown: graceful

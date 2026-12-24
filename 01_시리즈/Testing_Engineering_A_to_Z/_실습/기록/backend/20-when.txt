@@ -1,0 +1,11 @@
+  JPA가 보낸 SQL: INSERT approval, SELECT approval
+✓ 누가_묻느냐에_따라_다르다
+  save     | 보낸 SQL: 없음              | 다른 연결에 보이는 승인: 0건
+  findById | 보낸 SQL: 없음              | 다른 연결에 보이는 승인: 0건
+  flush    | 보낸 SQL: INSERT approval | 다른 연결에 보이는 승인: 0건
+  clear    | 보낸 SQL: 없음              | 다른 연결에 보이는 승인: 0건
+  findById | 보낸 SQL: SELECT approval | 다른 연결에 보이는 승인: 0건
+  commit   | 보낸 SQL: 없음              | 다른 연결에 보이는 승인: 1건
+✓ 저장한_줄은_언제_들어가나
+발견 2, 성공 2, 실패 0, 건너뜀 0
+종료 코드 0

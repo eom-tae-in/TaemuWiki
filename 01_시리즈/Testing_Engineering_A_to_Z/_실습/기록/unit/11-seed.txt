@@ -1,0 +1,5 @@
+✕ 임의의_초_다섯_개
+    AssertionFailedError: seed=7 over=2220 ==> expected: <800> but was: <600>
+    at SeedTests.java:20
+발견 1, 성공 0, 실패 1, 건너뜀 0
+종료 코드 1

@@ -1,0 +1,13 @@
+✓ 무엇을_물어도_열림 > 보낸_명령은_열림으로_찾아진다
+✕ 무엇을_물어도_열림 > 보내지_않은_명령은_모름이다
+    AssertionFailedError: expected: <PENDING> but was: <OPENED>
+    at DeviceContract.java:20
+✕ 목록에_쌓기만_하는_저장소 > 같은_키를_두_번_저장하면_거절하고_한_건만_남긴다
+    AssertionFailedError: Expected study.approval.ApprovalStore.DuplicateKey to be thrown, but nothing was thrown.
+    at StoreContract.java:15
+✕ 필드_이름 > 문서대로_확인하는_서버
+    AssertionFailedError: Unexpected exception thrown: java.lang.IllegalStateException: 장치가 거절했어요: 400 {"error":"command_id is required"}
+    at WrongFakeTests.java:34
+✓ 필드_이름 > 아무_JSON이나_받는_스텁
+발견 5, 성공 2, 실패 3, 건너뜀 0
+종료 코드 1

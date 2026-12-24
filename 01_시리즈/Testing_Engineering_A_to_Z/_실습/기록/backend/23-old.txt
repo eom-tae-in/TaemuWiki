@@ -1,0 +1,14 @@
+  memo 칸: 남음, 적용 이력: V2가 실패로 적힘
+  다시 적용: 거절. Detected failed migration to version 2 (one per order).
+✓ [1] MySQL > 이미_팔린_기록이_있는_DB에_적용한다
+✓ [1] MySQL > 빈_DB에_처음부터_만든다
+✓ [1] MySQL > 이미_적용한_파일을_고치면_멈춘다
+✓ [1] MySQL > 적용하기_전에_중복을_찾는다
+  memo 칸: 없음, 적용 이력: V2가 없음
+  다시 적용: 성공
+✓ [2] PostgreSQL > 이미_팔린_기록이_있는_DB에_적용한다
+✓ [2] PostgreSQL > 빈_DB에_처음부터_만든다
+✓ [2] PostgreSQL > 이미_적용한_파일을_고치면_멈춘다
+✓ [2] PostgreSQL > 적용하기_전에_중복을_찾는다
+발견 8, 성공 8, 실패 0, 건너뜀 0
+종료 코드 0

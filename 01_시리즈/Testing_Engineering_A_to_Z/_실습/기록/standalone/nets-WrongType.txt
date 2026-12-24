@@ -1,0 +1,5 @@
+WrongType.java:3: error: incompatible types: possible lossy conversion from long to int
+    static int total(long over) { return price(over); }      // long을 int에 담으려 해요
+                                              ^
+1 error
+종료 코드 1

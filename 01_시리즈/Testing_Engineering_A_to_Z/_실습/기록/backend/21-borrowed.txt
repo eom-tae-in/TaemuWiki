@@ -1,0 +1,6 @@
+✓ 되돌리는_테스트 > 승인하면_자전거를_잡는다
+✕ 커밋하는_테스트 > 승인하면_자전거를_잡는다
+    InvalidDataAccessApiUsageException: No EntityManager with actual transaction available for current thread - cannot reliably process 'flush' call
+    at BorrowedTransactionTests.java:26
+발견 2, 성공 1, 실패 1, 건너뜀 0
+종료 코드 1

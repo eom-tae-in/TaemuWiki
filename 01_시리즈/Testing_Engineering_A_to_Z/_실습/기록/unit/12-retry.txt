@@ -1,0 +1,17 @@
+✓ 응답이_오면_열림이다
+✕ 도착하지_않아도_모름이다
+    MultipleFailuresError: Multiple Failures (1 failure)
+    	org.opentest4j.AssertionFailedError: 보낸 명령 ==> expected: <[D1]> but was: <[D1, D1]>
+    at UnlockTests.java:36
+✕ 움직였지만_확인하지_못하면_모름이다
+    MultipleFailuresError: Multiple Failures (2 failures)
+    	org.opentest4j.AssertionFailedError: 보낸 명령 ==> expected: <[D1]> but was: <[D1, D1]>
+    	org.opentest4j.AssertionFailedError: 움직인 횟수 ==> expected: <1> but was: <2>
+    at UnlockTests.java:36
+✕ 응답을_잃어도_기록을_찾으면_열림이다
+    MultipleFailuresError: Multiple Failures (2 failures)
+    	org.opentest4j.AssertionFailedError: 보낸 명령 ==> expected: <[D1]> but was: <[D1, D1]>
+    	org.opentest4j.AssertionFailedError: 움직인 횟수 ==> expected: <1> but was: <2>
+    at UnlockTests.java:36
+발견 4, 성공 1, 실패 3, 건너뜀 0
+종료 코드 1

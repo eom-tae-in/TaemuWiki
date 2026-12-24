@@ -1,0 +1,36 @@
+[passage omitted] timestamp = 2026-12-24T00:11:56.811081333, [Inputs:고르게 뽑기] (1000) statistics = 
+    구간 안쪽           (995) : 99.50 %
+    구간의 시작          (  3) :  0.30 %
+    구간의 끝 (600의 배수) (  2) :  0.20 %
+
+[passage omitted] timestamp = 2026-12-24T00:11:56.816620210, Inputs:고르게 뽑기 = 
+                              |-----------------------jqwik-----------------------
+tries = 1000                  | # of calls to property
+checks = 1000                 | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = NONE        | edge cases are not explicitly generated
+seed = -7949098874659581690   | random seed to reproduce generated values
+
+
+✓ 고르게 뽑기
+[passage omitted] timestamp = 2026-12-24T00:11:56.874494669, [Inputs:경계 근처도 뽑기] (1000) statistics = 
+    구간 안쪽           (645) : 64.50 %
+    구간의 시작          (180) : 18.00 %
+    구간의 끝 (600의 배수) (169) : 16.90 %
+    0초              (  6) :  0.60 %
+
+[passage omitted] timestamp = 2026-12-24T00:11:56.875357059, Inputs:경계 근처도 뽑기 = 
+                              |-----------------------jqwik-----------------------
+tries = 1000                  | # of calls to property
+checks = 1000                 | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = NONE        | edge cases are not explicitly generated
+seed = -5749421609848893123   | random seed to reproduce generated values
+
+
+✓ 경계 근처도 뽑기
+발견 2, 성공 2, 실패 0, 건너뜀 0

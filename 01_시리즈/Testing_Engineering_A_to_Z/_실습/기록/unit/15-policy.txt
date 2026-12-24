@@ -1,0 +1,42 @@
+[구현 legacy]
+✓ 약속한_요금이_적힌다(long, String) > "0"초는 "무료"
+✓ 약속한_요금이_적힌다(long, String) > "1"초는 "200원"
+✕ 약속한_요금이_적힌다(long, String) > "600"초는 "200원"
+    AssertionFailedError: 초과 600초: 2구간 400원 ==> expected: <200원> but was: <400원>
+    at ReceiptPolicyTests.java:16
+✓ 약속한_요금이_적힌다(long, String) > "601"초는 "400원"
+✕ 약속한_요금이_적힌다(long, String) > "1200"초는 "400원"
+    AssertionFailedError: 초과 1200초: 3구간 600원 ==> expected: <400원> but was: <600원>
+    at ReceiptPolicyTests.java:16
+✓ 약속한_요금이_적힌다(long, String) > "1201"초는 "600원"
+발견 6, 성공 4, 실패 2, 건너뜀 0
+[구현 tidy]
+✓ 약속한_요금이_적힌다(long, String) > "0"초는 "무료"
+✓ 약속한_요금이_적힌다(long, String) > "1"초는 "200원"
+✕ 약속한_요금이_적힌다(long, String) > "600"초는 "200원"
+    AssertionFailedError: 초과 600초: 2구간 400원 ==> expected: <200원> but was: <400원>
+    at ReceiptPolicyTests.java:16
+✓ 약속한_요금이_적힌다(long, String) > "601"초는 "400원"
+✕ 약속한_요금이_적힌다(long, String) > "1200"초는 "400원"
+    AssertionFailedError: 초과 1200초: 3구간 600원 ==> expected: <400원> but was: <600원>
+    at ReceiptPolicyTests.java:16
+✓ 약속한_요금이_적힌다(long, String) > "1201"초는 "600원"
+발견 6, 성공 4, 실패 2, 건너뜀 0
+[구현 fixed]
+✓ 약속한_요금이_적힌다(long, String) > "0"초는 "무료"
+✓ 약속한_요금이_적힌다(long, String) > "1"초는 "200원"
+✓ 약속한_요금이_적힌다(long, String) > "600"초는 "200원"
+✓ 약속한_요금이_적힌다(long, String) > "601"초는 "400원"
+✓ 약속한_요금이_적힌다(long, String) > "1200"초는 "400원"
+✓ 약속한_요금이_적힌다(long, String) > "1201"초는 "600원"
+발견 6, 성공 6, 실패 0, 건너뜀 0
+[구현 sloppy]
+✕ 약속한_요금이_적힌다(long, String) > "0"초는 "무료"
+    AssertionFailedError: 초과 0초: 1구간 200원 ==> expected: <무료> but was: <200원>
+    at ReceiptPolicyTests.java:16
+✓ 약속한_요금이_적힌다(long, String) > "1"초는 "200원"
+✓ 약속한_요금이_적힌다(long, String) > "600"초는 "200원"
+✓ 약속한_요금이_적힌다(long, String) > "601"초는 "400원"
+✓ 약속한_요금이_적힌다(long, String) > "1200"초는 "400원"
+✓ 약속한_요금이_적힌다(long, String) > "1201"초는 "600원"
+발견 6, 성공 5, 실패 1, 건너뜀 0

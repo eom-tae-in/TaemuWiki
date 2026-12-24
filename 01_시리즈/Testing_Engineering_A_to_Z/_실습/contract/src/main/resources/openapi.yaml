@@ -1,0 +1,30 @@
+openapi: 3.0.3
+info: { title: 승인 API, version: "1" }
+paths:
+  /tenants/{tenant}/approvals:
+    post:
+      parameters:
+        - { name: tenant, in: path, required: true, schema: { type: string } }
+        - { name: Idempotency-Key, in: header, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [bikeId]
+              properties:
+                bikeId: { type: string }
+      responses:
+        "201":
+          description: 승인됨
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [approvalId, bikeId, heldVersion, state]
+                properties:
+                  approvalId: { type: string }
+                  bikeId: { type: string }
+                  heldVersion: { type: integer }
+                  state: { type: string, enum: [HELD, WAITING] }

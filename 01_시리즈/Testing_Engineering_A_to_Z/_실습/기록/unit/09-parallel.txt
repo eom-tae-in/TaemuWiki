@@ -1,0 +1,6 @@
+✕ 낮에는_한_구간이_200원이다
+✓ 심야에는_한_구간이_300원이다
+    AssertionFailedError: expected: <200> but was: <300>
+    at PriceSwitchTests.java:32
+발견 2, 성공 1, 실패 1, 건너뜀 0
+종료 코드 1

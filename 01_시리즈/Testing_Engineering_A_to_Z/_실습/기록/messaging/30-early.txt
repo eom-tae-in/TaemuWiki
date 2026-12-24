@@ -1,0 +1,16 @@
+위치 0의 E1: GRANTED
+위치 1의 E2: SAME_WORK
+✕ a_고정된_시간을_잔다
+    AssertionFailedError: expected: <1200> but was: <1000>
+위치 0의 E1: GRANTED
+위치 1의 E2: SAME_WORK
+✓ b_점수가_맞을_때까지_기다린다
+위치 0의 E1: GRANTED
+위치 1의 E2: SAME_WORK
+✓ c_맞은_점수가_잠깐_이어지는지_본다
+위치 0의 E1: GRANTED
+위치 1의 E2: SAME_WORK
+✕ d_끝까지_처리한_뒤에_본다
+    AssertionFailedError: expected: <2> but was: <1>
+발견 4, 성공 2, 실패 2, 건너뜀 0
+종료 코드 1

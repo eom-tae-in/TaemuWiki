@@ -1,0 +1,3 @@
+> Task :jacocoTestReport
+> Task :jacocoTestCoverageVerification
+BUILD SUCCESSFUL in 3s

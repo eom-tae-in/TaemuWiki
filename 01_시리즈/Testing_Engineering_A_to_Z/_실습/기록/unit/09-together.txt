@@ -1,0 +1,7 @@
+✓ 처음에는_비어_있다
+✓ 두_구간을_적으면_합계가_400원이다
+✕ 한_구간을_적으면_한_건이다
+    AssertionFailedError: expected: <1> but was: <3>
+    at SharedLedgerTests.java:19
+발견 3, 성공 2, 실패 1, 건너뜀 0
+종료 코드 1

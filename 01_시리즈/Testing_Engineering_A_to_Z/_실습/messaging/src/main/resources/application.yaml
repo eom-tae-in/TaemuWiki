@@ -1,0 +1,15 @@
+spring:
+  main:
+    banner-mode: "off"
+    web-application-type: none
+  flyway.locations: classpath:db/migration,classpath:db/messaging
+  kafka:
+    producer.acks: all
+    consumer:
+      enable-auto-commit: false         # 어디까지 끝냈는지는 코드가 적어요
+      auto-offset-reset: earliest       # 적힌 위치가 없으면 처음부터 읽어요
+      max-poll-records: 10
+      properties:
+        session.timeout.ms: 6000        # 죽은 소비자를 6초 뒤에 알아채요
+        heartbeat.interval.ms: 1000
+logging.level.root: ERROR

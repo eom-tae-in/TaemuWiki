@@ -1,0 +1,5 @@
+✕ 예시_파일과_같은_JSON을_보낸다
+    AssertionFailedError: expected: <{"eventId":"E1","schema":1,"tenant":"A","rideId":"R1","rider":"U1","rule":"RETURN","points":200}> but was: <{"eventId":"E1","schema":1,"tenant":"A","rideId":"R1","rider":"U1","rule":"RETURN","point":200}>
+    at WritingTests.java:16
+발견 1, 성공 0, 실패 1, 건너뜀 0
+종료 코드 1

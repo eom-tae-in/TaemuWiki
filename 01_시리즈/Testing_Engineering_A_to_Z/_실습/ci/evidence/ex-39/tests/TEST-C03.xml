@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="C03" tests="1" skipped="0" failures="0" errors="1" timestamp="2026-03-10T10:00:00.000Z">
+  <testcase name="C03_같은 자전거를 두 명이 함께" classname="gate.C03" time="60.0">
+    <error message="Connection refused" type="java.net.ConnectException"/>
+  </testcase>
+</testsuite>

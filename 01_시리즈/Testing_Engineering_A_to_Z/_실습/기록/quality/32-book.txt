@@ -1,0 +1,116 @@
+[passage omitted] timestamp = 2026-12-24T00:11:58.035131531, BookSequences:어떤 순서로도 모형과 답이 같다 = 
+  org.opentest4j.AssertionFailedError:
+    Run failed after the following actions: [
+        k5 승인
+        반납
+        k2 승인
+        반납
+        k3 승인
+        반납
+        k4 승인
+        반납
+        k6 승인
+        반납
+        k1 승인
+        k5 승인  
+    ]
+    final state: Both[book=quality.ch32.ApprovalBook@d88c237, model=quality.ch32.BookSequences$Model@679f795e]
+    expected: <승인 8> but was: <거절>
+
+                              |-----------------------jqwik-----------------------
+tries = 1                     | # of calls to property
+checks = 1                    | # of not rejected calls
+generation = RANDOMIZED       | parameters are randomly generated
+after-failure = SAMPLE_FIRST  | try previously failed sample, then previous seed
+when-fixed-seed = ALLOW       | fixing the random seed is allowed
+edge-cases#mode = MIXIN       | edge cases are mixed in
+edge-cases#total = 0          | # of all combined edge cases
+edge-cases#tried = 0          | # of edge cases tried in current run
+seed = 5508256248532697647    | random seed to reproduce generated values
+
+Shrunk Sample (31 steps)
+------------------------
+  chain: ActionChain[NOT_RUN]: 12 max actions
+  
+  After Execution
+  ---------------
+    chain:
+      ActionChain[FAILED]: ["k5 승인", "반납", "k2 승인", "반납", "k3 승인", "반납", "k4 승인", "반납", "k6 승인", "반납", "k1 승인", "k5 승인"]
+
+Original Sample
+---------------
+  chain: ActionChain[NOT_RUN]: 40 max actions
+  
+  After Execution
+  ---------------
+    chain:
+      ActionChain[FAILED]: ["반납", "반납", "k9 승인", "k5 승인", "반납", "k2 승인", "반납", "반납", "반납", "k7 승인", "반납", "반납", "k5 승인", "반납", "k8 승인", "k6 승인", "k2 승인", "반납", "반납", "반납", "k4 승인", "반납", "k7 승인", "k4 승인", "반납", "반납", "반납", "k4 승인", "k8 승인", "k4 승인", "반납", "k8 승인", "k1 승인", "k5 승인", "k5 승인", "k7 승인", "k4 승인", "k4 승인", "반납", "k9 승인"]
+
+  Original Error
+  --------------
+  org.opentest4j.AssertionFailedError:
+    Run failed after the following actions: [
+        반납
+        반납
+        k9 승인
+        k5 승인
+        반납
+        k2 승인
+        반납
+        반납
+        반납
+        k7 승인
+        반납
+        반납
+        k5 승인
+        반납
+        k8 승인
+        k6 승인
+        k2 승인
+        반납
+        반납
+        반납
+        k4 승인
+        반납
+        k7 승인
+        k4 승인
+        반납
+        반납
+        반납
+        k4 승인
+        k8 승인
+        k4 승인
+        반납
+        k8 승인
+        k1 승인
+        k5 승인
+        k5 승인
+        k7 승인
+        k4 승인
+        k4 승인
+        반납
+        k9 승인  
+    ]
+    final state: Both[book=quality.ch32.ApprovalBook@2c1156a7, model=quality.ch32.BookSequences$Model@33fe57a9]
+    expected: <승인 8> but was: <승인 22>
+
+
+✕ 어떤 순서로도 모형과 답이 같다
+    AssertionFailedError: Run failed after the following actions: [
+        k5 승인
+        반납
+        k2 승인
+        반납
+        k3 승인
+        반납
+        k4 승인
+        반납
+        k6 승인
+        반납
+        k1 승인
+        k5 승인  
+    ]
+    final state: Both[book=quality.ch32.ApprovalBook@d88c237, model=quality.ch32.BookSequences$Model@679f795e]
+    expected: <승인 8> but was: <거절>
+발견 1, 성공 0, 실패 1, 건너뜀 0
+종료 코드 1

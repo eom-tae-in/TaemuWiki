@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# 테스트를 돌리며 어느 코드가 실행됐는지 JaCoCo로 세요.
+#   ./cover quality.ch33.WeakFeeTests study/FeePolicy        줄·분기·명령 수
+#   LINES=1 ./cover quality.ch33.RefundTests quality/ch33/Refund   줄마다의 색
+cd "$(dirname "$0")" || exit 2
+[ -n "$SHOW_BUILT" ] || ./gradlew -q showPath || exit 2
+cli=$(sed -n '/cli-/p' build/jacoco.path); agent=$(sed -n '/agent-/p' build/jacoco.path)
+work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
+java -javaagent:"$agent"=destfile="$work/run.exec" -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "$(cat build/plain.path)" study.tool.Show ${1//,/ } "${@:3}" | tail -1
+mkdir "$work/classes"
+for c in ${2//,/ }; do for l in java kotlin; do f=build/classes/$l/main/$c.class; [ -f "$f" ] && mkdir -p "$work/classes/$(dirname "$c")" && cp "$f" "$work/classes/$c.class"; done; done
+java -jar "$cli" report "$work/run.exec" --classfiles "$work/classes" --sourcefiles src/main/java --sourcefiles ../unit/fee-lab/src/main/java --sourcefiles src/main/kotlin --csv "$work/r.csv" --xml "$work/r.xml" --quiet > /dev/null
+# 칸: 이름, 명령(놓침, 덮음), 분기(놓침, 덮음), 줄(놓침, 덮음)
+awk -F, 'NR>1 { printf "%-10s 명령 %d/%d  분기 %d/%d  줄 %d/%d\n", $3, $5, $4+$5, $7, $6+$7, $9, $8+$9 }' "$work/r.csv"
+[ -z "$LINES" ] || python3 -I - "$work/r.xml" <<'P'
+import re, sys
+xml = open(sys.argv[1], encoding='utf-8').read()
+for f in re.findall(r'<sourcefile name="([^"]+)">(.*?)</sourcefile>', xml, re.S):
+    for nr, mi, ci, mb, cb in re.findall(r'<line nr="(\d+)" mi="(\d+)" ci="(\d+)" mb="(\d+)" cb="(\d+)"/>', f[1]):
+        color = '빨강' if ci == '0' else '노랑' if mi != '0' or mb != '0' else '초록'
+        print(f'{f[0]} {nr}번째 줄: {color} (명령 {ci}/{int(mi)+int(ci)}, 분기 {cb}/{int(mb)+int(cb)})')
+P

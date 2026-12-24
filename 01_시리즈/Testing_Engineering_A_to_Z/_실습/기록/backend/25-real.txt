@@ -1,0 +1,11 @@
+Verifying a pact between 다음 앱 and 승인 API
+      has status code 201 (OK)
+      has a matching body (FAILED)
+    1.1) body: $ Actual map is missing the following keys: unlockBy
+Verifying a pact between 모바일 앱 and 승인 API
+      has status code 201 (OK)
+      has a matching body (OK)
+Verifying a pact between 정산 서비스 and 승인 API
+      has status code 201 (OK)
+      has a matching body (OK)
+발견 3, 성공 2, 실패 1, 건너뜀 0

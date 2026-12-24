@@ -1,0 +1,7 @@
+# 동료가 쓴 추적표
+K1,두 명이 함께 고름,진짜 DB,SeatRaceTests
+K1,두 명이 함께 고름,화면,SeatPickE2E
+K2,4분 59초와 5분,계산만,HoldTimeTests
+K2,4분 59초와 5분,계산만,HoldExpiryTests
+K3,같은 키로 두 번,대역,PayOnceTests
+K5,포스터를 누름,화면,PosterE2E

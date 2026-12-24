@@ -1,0 +1,56 @@
+# 예시예요. 여러분의 저장소에 넣을 때는 .github/workflows/tests.yml로 옮기고 이름과 경로를 바꿔요.
+name: 테스트
+
+on:
+  pull_request:
+  schedule:
+    - cron: "0 18 * * *"            # 매일 18시(UTC), 한국 시각 새벽 3시
+
+# #region safe
+permissions:
+  contents: read                    # 코드를 읽기만 해요
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true          # 새 커밋이 오면 앞의 실행을 멈춰요
+# #endregion
+
+jobs:
+  required:
+    runs-on: ubuntu-24.04           # latest 대신 정한 버전
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash                 # 파이프가 실패를 가리지 않아요
+        working-directory: ci
+    env:
+      LC_ALL: C.UTF-8
+      TZ: Asia/Seoul
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v6
+      # #region run
+      - name: 도커가 있는지 먼저 확인
+        run: docker info --format '{{.ServerVersion}}'
+      - name: 테스트와 필수 목록 확인
+        run: |
+          RUN_STARTED=$(date -u +%FT%TZ); export RUN_STARTED
+          ./gradlew check -Pguard --rerun-tasks 2>&1 | tee build.log
+      # #endregion
+      # #region keep
+      - name: 보고서 남기기
+        if: ${{ !cancelled() }}     # 실패했을 때가 더 필요해요
+        uses: actions/upload-artifact@v7
+        with:
+          name: 테스트-보고서-${{ github.run_attempt }}
+          path: |
+            ci/build.log
+            ci/build/test-results/
+            ci/build/reports/
+          if-no-files-found: error  # 보고서가 없으면 그것도 실패
+          retention-days: 14
+      # #endregion

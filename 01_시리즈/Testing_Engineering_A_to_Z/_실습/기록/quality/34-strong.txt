@@ -1,0 +1,9 @@
+price 7번째 줄  ConditionalsBoundary       KILLED
+price 7번째 줄  NegateConditionals         KILLED
+price 8번째 줄  NegateConditionals         KILLED
+price 9번째 줄  Math                       KILLED
+price 9번째 줄  Math                       KILLED
+price 9번째 줄  Math                       KILLED
+price 9번째 줄  Math                       KILLED
+price 9번째 줄  PrimitiveReturns           KILLED
+모두 8개: KILLED 8

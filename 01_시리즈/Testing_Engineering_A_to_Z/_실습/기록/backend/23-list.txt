@@ -1,0 +1,9 @@
+  1건이면 SQL 1번, 30건이면 1번
+✓ 자전거를_함께_읽는_목록
+  1건이면 SQL 2번, 30건이면 31번
+✕ 자전거를_따로_읽는_목록
+    AssertionFailedError: expected: 2
+     but was: 31
+    at ListQueryTests.java:39
+발견 2, 성공 1, 실패 1, 건너뜀 0
+종료 코드 1

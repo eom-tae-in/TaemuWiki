@@ -1,0 +1,16 @@
+✕ 개수를_비교해요
+    AssertionFailedError: 원장 건수 ==> expected: <2> but was: <3>
+    at MessageTests.java:22
+✕ 내용을_비교해요
+    AssertionFailedError: Expecting actual:
+      [(1, 200L), (1, 200L), (2, 200L)]
+    to contain exactly (and in same order):
+      [(1, 200L), (2, 200L)]
+    but some elements were not expected:
+      [(1, 200L)]
+    at MessageTests.java:26
+✕ 참인지만_물어요
+    AssertionFailedError: expected: <true> but was: <false>
+    at MessageTests.java:19
+발견 3, 성공 0, 실패 3, 건너뜀 0
+종료 코드 1

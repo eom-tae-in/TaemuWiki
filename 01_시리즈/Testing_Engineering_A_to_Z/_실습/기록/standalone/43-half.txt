@@ -1,0 +1,4 @@
+모두 따로 돌리면 68초, 쓸 수 있는 시간 34초
+모두 잡는 가장 빠른 묶음 34초: FeeRuleTests, ReturnDeskTests, JourneyTests
+시간 안에서 가장 많이 잡는 묶음, 결함 6개 가운데 6개
+  34초: FeeRuleTests, ReturnDeskTests, JourneyTests / 놓침 []

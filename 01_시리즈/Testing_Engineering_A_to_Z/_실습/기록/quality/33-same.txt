@@ -1,0 +1,6 @@
+[StrongFeeTests]
+발견 5, 성공 5, 실패 0, 건너뜀 0
+FeePolicy  명령 25/25  분기 4/4  줄 3/3
+[WeakFeeTests]
+발견 5, 성공 5, 실패 0, 건너뜀 0
+FeePolicy  명령 25/25  분기 4/4  줄 3/3

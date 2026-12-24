@@ -1,0 +1,7 @@
+<testsuite timestamp="2026-03-09T18:00:00Z">
+  <testcase name="P01_결제하면_주문이_확정된다()"/>
+  <testcase name="P02_환불하면_금액이_돌아온다()"/>
+  <testcase name="P03_같은_결제는_한_번만()"/>
+  <testcase name="S01_장바구니_합계()"/>
+  <testcase name="S02_빈_장바구니()"/>
+</testsuite>

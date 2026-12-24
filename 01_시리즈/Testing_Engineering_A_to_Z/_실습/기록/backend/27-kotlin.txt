@@ -1,0 +1,6 @@
+점수 없음, Loose: Jackson 2 Loose(eventId=E1, points=0) / Jackson 3 거절
+점수 없음, Strict: Jackson 2 거절 / Jackson 3 거절
+번호 없음, Loose: Jackson 2 거절 / Jackson 3 거절
+✓ 빠진 필드를 Kotlin으로 읽는다
+발견 1, 성공 1, 실패 0, 건너뜀 0
+종료 코드 0

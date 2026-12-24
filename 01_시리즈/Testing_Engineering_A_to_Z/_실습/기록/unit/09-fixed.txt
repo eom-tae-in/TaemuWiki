@@ -1,0 +1,5 @@
+OwnLedgerTest: 발견 3, 성공 3, 실패 0, 건너뜀 0
+ReceiptTempDirTest: 발견 1, 성공 1, 실패 0, 건너뜀 0
+AnyPortTest: 발견 2, 성공 2, 실패 0, 건너뜀 0
+OwnDataTest: 발견 2, 성공 2, 실패 0, 건너뜀 0
+PriceLockTest: 발견 2, 성공 2, 실패 0, 건너뜀 0

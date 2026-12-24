@@ -1,0 +1,16 @@
+BeforeAll   서버처럼 비싼 것을 한 번 켜요
+  BeforeEach  객체 1
+    테스트 a   객체 1
+  AfterEach   객체 1
+✓ a
+  BeforeEach  객체 2
+    테스트 b   객체 2
+  AfterEach   객체 2
+✓ b
+  BeforeEach  객체 3
+  BeforeEach  안쪽 준비. 바깥 준비가 끝난 뒤예요
+    테스트 c   객체 3
+  AfterEach   객체 3
+✓ 안쪽_묶음 > c
+AfterAll    켠 것을 한 번 꺼요
+발견 3, 성공 3, 실패 0, 건너뜀 0

@@ -1,0 +1,10 @@
+✕ 한꺼번에_물어요
+    MultipleFailuresError: 반납 결과 (2 failures)
+    	org.opentest4j.AssertionFailedError: 금액 ==> expected: <200> but was: <400>
+    	org.opentest4j.AssertionFailedError: 부과 건수 ==> expected: <1> but was: <2>
+    at SeveralResultsTests.java:19
+✕ 하나씩_물어요
+    AssertionFailedError: 금액 ==> expected: <200> but was: <400>
+    at SeveralResultsTests.java:15
+발견 2, 성공 0, 실패 2, 건너뜀 0
+종료 코드 1

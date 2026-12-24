@@ -1,0 +1,4 @@
+n=20 p95=240 p99=800 mismatch=1 serverErrors=5.0%
+Exception in thread "main" java.lang.AssertionError: HOLD
+	at ReleaseProbe.main(ReleaseProbe.java:36)
+종료 코드 1

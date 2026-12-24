@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="A01" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-03-10T10:00:00.000Z">
+  <testcase name="A01_초과 601초는 400원" classname="gate.A01" time="0.1"/>
+</testsuite>

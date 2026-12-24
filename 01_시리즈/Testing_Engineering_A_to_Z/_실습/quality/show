@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# 테스트 클래스 하나를 골라 돌리고 결과를 짧게 보여줘요.
+#   ./show quality.ch33.StrongFeeTests
+cd "$(dirname "$0")" || exit 2
+[ -n "$SHOW_BUILT" ] || ./gradlew -q showPath || exit 2
+props=(); rest=()
+for a in "$@"; do case "$a" in -D*|-XX*) props+=("$a");; *) rest+=("$a");; esac; done
+# jqwik을 쓰는 32장만 jqwik을 켜요
+file=plain.path; [[ "$*" == *ch32* && "$*" != *FixedCases* ]] && file=show.path
+java "${props[@]}" -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "$(cat build/$file)" study.tool.Show "${rest[@]}" |
+  sed -E 's/^.*(timestamp = )/[passage omitted] \1/'
+exit "${PIPESTATUS[0]}"

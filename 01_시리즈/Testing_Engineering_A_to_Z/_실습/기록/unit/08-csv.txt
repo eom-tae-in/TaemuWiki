@@ -1,0 +1,7 @@
+✕ missingColumn(long, long) > 칸이 모자람: "600"초
+    ParameterResolutionException: No ParameterResolver registered for parameter [long won] in method [void study.ch08.CsvPitfalls.missingColumn(long,long)].
+✕ letterO(long, long) > 숫자가 아님: "600"초
+    ParameterResolutionException: Error converting parameter at index 1: Failed to convert String "2OO" to type long
+✓ extraColumn(long, long) > 칸이 남음: "600"초
+발견 3, 성공 1, 실패 2, 건너뜀 0
+종료 코드 1

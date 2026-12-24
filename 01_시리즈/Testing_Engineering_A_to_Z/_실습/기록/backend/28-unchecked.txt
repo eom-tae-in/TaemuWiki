@@ -1,0 +1,37 @@
+✕ 둘_다_비었다고_읽어도_한_명만_빌린다 > repetition 1 of 5
+    MultipleFailuresError: [승인 R0ea17ff1 B17@8, 승인 R9196fd61 B17@9] (4 failures)
+    	org.opentest4j.AssertionFailedError: 승인 ==> expected: <1> but was: <2>
+    	org.opentest4j.AssertionFailedError: 거절 ==> expected: <1> but was: <0>
+    	org.opentest4j.AssertionFailedError: expected: <HELD 8> but was: <HELD 9>
+    	org.opentest4j.AssertionFailedError: 저장된 승인 ==> expected: <1> but was: <2>
+    at MeetAfterReadTests.java:36
+✕ 둘_다_비었다고_읽어도_한_명만_빌린다 > repetition 2 of 5
+    MultipleFailuresError: [승인 R4d5f91ac B17@8, 승인 R0233cdc7 B17@9] (4 failures)
+    	org.opentest4j.AssertionFailedError: 승인 ==> expected: <1> but was: <2>
+    	org.opentest4j.AssertionFailedError: 거절 ==> expected: <1> but was: <0>
+    	org.opentest4j.AssertionFailedError: expected: <HELD 8> but was: <HELD 9>
+    	org.opentest4j.AssertionFailedError: 저장된 승인 ==> expected: <1> but was: <2>
+    at MeetAfterReadTests.java:36
+✕ 둘_다_비었다고_읽어도_한_명만_빌린다 > repetition 3 of 5
+    MultipleFailuresError: [승인 R2bb52191 B17@9, 승인 R073fdd6d B17@8] (4 failures)
+    	org.opentest4j.AssertionFailedError: 승인 ==> expected: <1> but was: <2>
+    	org.opentest4j.AssertionFailedError: 거절 ==> expected: <1> but was: <0>
+    	org.opentest4j.AssertionFailedError: expected: <HELD 8> but was: <HELD 9>
+    	org.opentest4j.AssertionFailedError: 저장된 승인 ==> expected: <1> but was: <2>
+    at MeetAfterReadTests.java:36
+✕ 둘_다_비었다고_읽어도_한_명만_빌린다 > repetition 4 of 5
+    MultipleFailuresError: [승인 Rdb50f308 B17@8, 승인 R1099f91f B17@9] (4 failures)
+    	org.opentest4j.AssertionFailedError: 승인 ==> expected: <1> but was: <2>
+    	org.opentest4j.AssertionFailedError: 거절 ==> expected: <1> but was: <0>
+    	org.opentest4j.AssertionFailedError: expected: <HELD 8> but was: <HELD 9>
+    	org.opentest4j.AssertionFailedError: 저장된 승인 ==> expected: <1> but was: <2>
+    at MeetAfterReadTests.java:36
+✕ 둘_다_비었다고_읽어도_한_명만_빌린다 > repetition 5 of 5
+    MultipleFailuresError: [승인 R1a67ded0 B17@8, 승인 Refc04cf4 B17@9] (4 failures)
+    	org.opentest4j.AssertionFailedError: 승인 ==> expected: <1> but was: <2>
+    	org.opentest4j.AssertionFailedError: 거절 ==> expected: <1> but was: <0>
+    	org.opentest4j.AssertionFailedError: expected: <HELD 8> but was: <HELD 9>
+    	org.opentest4j.AssertionFailedError: 저장된 승인 ==> expected: <1> but was: <2>
+    at MeetAfterReadTests.java:36
+발견 5, 성공 0, 실패 5, 건너뜀 0
+종료 코드 1

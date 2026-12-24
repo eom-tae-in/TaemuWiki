@@ -1,0 +1,10 @@
+✕ 자릿수가_다른_BigDecimal을_equals로
+    AssertionFailedError: expected: <200> but was: <200.00>
+    at MoneyTests.java:17
+✕ 소수를_double로_더하면
+    AssertionFailedError: expected: <0.3> but was: <0.30000000000000004>
+    at MoneyTests.java:14
+✓ 오차를_1까지_봐주면
+✓ 자릿수가_다른_BigDecimal을_크기로
+발견 4, 성공 2, 실패 2, 건너뜀 0
+종료 코드 1

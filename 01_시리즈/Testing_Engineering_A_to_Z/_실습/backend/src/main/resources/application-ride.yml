@@ -1,0 +1,5 @@
+# 11부의 통합 프로젝트. 승인 뒤에 자물쇠, 대여, 요금, 보상까지 이어요
+spring.flyway.locations: classpath:db/migration,classpath:db/{vendor},classpath:db/ride
+device:
+  url: http://localhost:9100            # 자물쇠 장치의 주소
+  wait-ms: 2000                         # 답을 기다릴 시간

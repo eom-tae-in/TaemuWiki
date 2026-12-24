@@ -1,0 +1,11 @@
+Gradle 9.4.1
+그대로 | 초록 | 10건
+useJUnitPlatform 빠짐 | 빨강 | 0건 | :test FAILED
+    There are test sources present and no filters are applied, but the test task did not discover any tests to e
+폴더 이름이 src/tests | 초록 | 0건 | :test NO-SOURCE
+엔진 없이 도구만 | 빨강 | 0건 | :test FAILED
+@Test만 JUnit 4 것 | 초록 | 8건
+붙은 태그를 뺌 | 초록 | 0건
+없는 이름으로 거름 | 빨강 | 0건 | :test FAILED
+    No tests found for given includes: [study.FeeTest](--tests filter)
+한 번 더 실행 | 초록 | 10건 | :test UP-TO-DATE

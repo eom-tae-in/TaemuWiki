@@ -1,0 +1,8 @@
+✓ 기한이_지나면_사람에게_넘긴다
+✕ 늦은_답은_그_명령에만_적힌다
+    MultipleFailuresError: Multiple Failures (2 failures)
+    	org.opentest4j.AssertionFailedError: R1의 명령 ==> expected: <OPENED> but was: <PENDING>
+    	org.opentest4j.AssertionFailedError: R2의 명령 ==> expected: <PENDING> but was: <OPENED>
+    at LateReplyTests.java:21
+발견 2, 성공 1, 실패 1, 건너뜀 0
+종료 코드 1

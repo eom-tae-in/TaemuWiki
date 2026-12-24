@@ -1,0 +1,40 @@
+[구현 right]
+✓ 아무_번호나_받는_스텁
+✓ 번호를_정한_느슨한_스텁
+✓ 엄격한_스텁 > 번호가_다르면_바로_멈춘다
+✕ 엄격한_스텁 > 쓰지_않은_준비도_알려준다
+    UnnecessaryStubbingException: Unnecessary stubbings detected.
+    Clean & maintainable test code requires zero unnecessary code.
+    Following stubbings are unnecessary (click to navigate to relevant line of code):
+      1. -> at study.ch13.StrictTests$엄격한_스텁.쓰지_않은_준비도_알려준다(StrictTests.java:47)
+    Please remove unnecessary stubbings or use 'lenient' strictness. More info: javadoc for UnnecessaryStubbingException class.
+발견 4, 성공 3, 실패 1, 건너뜀 0
+[구현 wrongid]
+✓ 아무_번호나_받는_스텁
+✕ 번호를_정한_느슨한_스텁
+    AssertionFailedError: expected: <OPENED> but was: <null>
+    at StrictTests.java:32
+✕ 엄격한_스텁 > 번호가_다르면_바로_멈춘다
+    PotentialStubbingProblem: Strict stubbing argument mismatch. Please check:
+     - this invocation of 'lookup' method:
+        device.lookup("R1");
+        -> at study.ch12.UnlockerUnderTest.wrongId(UnlockerUnderTest.java:40)
+     - has following stubbing(s) with different arguments:
+        1. device.lookup("D1"); stubbed with: [Returns: OPENED]
+          -> at study.ch13.StrictTests$엄격한_스텁.번호가_다르면_바로_멈춘다(StrictTests.java:42)
+    Typically, stubbing argument mismatch indicates user mistake when writing tests.
+    Mockito fails early so that you can debug potential problem easily.
+    However, there are legit scenarios when this exception generates false negative signal:
+      - stubbing the same method multiple times using 'given().will()' or 'when().then()' API
+        Please use 'will().given()' or 'doReturn().when()' API for stubbing.
+      - stubbed method is intentionally invoked with different arguments by code under test
+        Please use default or 'silent' JUnit Rule (equivalent of Strictness.LENIENT).
+    For more information see javadoc for PotentialStubbingProblem class.
+    at UnlockerUnderTest.java:40
+✕ 엄격한_스텁 > 쓰지_않은_준비도_알려준다
+    UnnecessaryStubbingException: Unnecessary stubbings detected.
+    Clean & maintainable test code requires zero unnecessary code.
+    Following stubbings are unnecessary (click to navigate to relevant line of code):
+      1. -> at study.ch13.StrictTests$엄격한_스텁.쓰지_않은_준비도_알려준다(StrictTests.java:47)
+    Please remove unnecessary stubbings or use 'lenient' strictness. More info: javadoc for UnnecessaryStubbingException class.
+발견 4, 성공 1, 실패 3, 건너뜀 0

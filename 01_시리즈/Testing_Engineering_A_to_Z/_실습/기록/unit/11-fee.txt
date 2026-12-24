@@ -1,0 +1,11 @@
+✓ 정해진_시각의_요금(String, String, long, long) > 10:00:36에 계산, 반납 null: 초과 0초, 0원
+✓ 정해진_시각의_요금(String, String, long, long) > 10:00:37에 계산, 반납 null: 초과 0초, 0원
+✓ 정해진_시각의_요금(String, String, long, long) > 10:00:38에 계산, 반납 null: 초과 1초, 200원
+✓ 정해진_시각의_요금(String, String, long, long) > 10:10:37에 계산, 반납 null: 초과 600초, 200원
+✓ 정해진_시각의_요금(String, String, long, long) > 10:10:38에 계산, 반납 null: 초과 601초, 400원
+✓ 정해진_시각의_요금(String, String, long, long) > 10:31:00에 계산, 반납 null: 초과 1823초, 800원
+✓ 정해진_시각의_요금(String, String, long, long) > 10:31:00에 계산, 반납 10:15:37: 초과 900초, 400원
+✓ 시작보다_이른_반납은_거절한다
+✓ 한국_시간으로_적어도_UTC로_적어도_같은_순간이다
+발견 9, 성공 9, 실패 0, 건너뜀 0
+종료 코드 0

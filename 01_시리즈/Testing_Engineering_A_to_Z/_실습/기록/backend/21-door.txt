@@ -1,0 +1,19 @@
+✓ 기다리지_않는_결함 > 되돌리는_테스트 > 승인하면_문을_연다
+✕ 기다리지_않는_결함 > 커밋하는_테스트 > 커밋이_실패하면_문을_열지_않는다
+    NeverWantedButInvoked: loggingUnlockPort.send(<any>, <any>);
+    Never wanted here:
+    -> at bike.ch21.OpenDoorTests.commitFails(OpenDoorTests.java:77)
+    But invoked here:
+    -> at broken.ch21.EagerRequester.open(EagerRequester.java:17) with arguments: [R1, B17]
+    at OpenDoorTests.java:77
+✓ 기다리지_않는_결함 > 커밋하는_테스트 > 승인하면_문을_연다
+✕ 커밋을_기다리는_코드 > 되돌리는_테스트 > 승인하면_문을_연다
+    WantedButNotInvoked: Wanted but not invoked:
+    loggingUnlockPort.send("R1", "B17");
+    -> at bike.ch21.OpenDoorTests$Same.opens(OpenDoorTests.java:42)
+    Actually, there were zero interactions with this mock.
+    at OpenDoorTests.java:42
+✓ 커밋을_기다리는_코드 > 커밋하는_테스트 > 커밋이_실패하면_문을_열지_않는다
+✓ 커밋을_기다리는_코드 > 커밋하는_테스트 > 승인하면_문을_연다
+발견 6, 성공 4, 실패 2, 건너뜀 0
+종료 코드 1

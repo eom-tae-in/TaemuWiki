@@ -1,0 +1,6 @@
+✓ 서로_다른_승인의_수를_센다
+✕ 성공한_답의_수를_센다
+    AssertionFailedError: [승인 R1de81d05fb8845b4870b B17@8, 승인 R1de81d05fb8845b4870b B17@8] ==> expected: <1> but was: <2>
+    at TwoOkTests.java:37
+발견 2, 성공 1, 실패 1, 건너뜀 0
+종료 코드 1

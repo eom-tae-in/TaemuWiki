@@ -1,0 +1,6 @@
+[바뀐 것 없이 한 번 더]
+> Task :test UP-TO-DATE
+BUILD SUCCESSFUL
+[결과 폴더를 지우고, 캐시를 켜고]
+> Task :test FROM-CACHE
+BUILD SUCCESSFUL
