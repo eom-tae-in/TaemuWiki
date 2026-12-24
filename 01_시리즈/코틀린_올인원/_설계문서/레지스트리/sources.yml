@@ -122,6 +122,15 @@ sources:
   kotlin-docs:native-memory-manager: { url: "https://kotlinlang.org/docs/native-memory-manager.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:js-overview:          { url: "https://kotlinlang.org/docs/js-overview.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:wasm-overview:        { url: "https://kotlinlang.org/docs/wasm-overview.html", kind: docs, checked: 2026-11-05 }
+  kotlin-docs:wasm-get-started: { url: "https://kotlinlang.org/docs/wasm-get-started.html", kind: docs, checked: 2026-12-25 }
+  kotlin-docs:wasm-js-interop: { url: "https://kotlinlang.org/docs/wasm-js-interop.html", kind: docs, checked: 2026-12-25, note: "지날 수 있는 타입, JsReference, @JsExport는 최상위 함수만" }
+  kotlin-docs:wasm-debugging: { url: "https://kotlinlang.org/docs/wasm-debugging.html", kind: docs, checked: 2026-12-25 }
+  kotlin-docs:wasm-wasi: { url: "https://kotlinlang.org/docs/wasm-wasi.html", kind: docs, checked: 2026-12-25, note: "WASI 0.1, 실행기 넷" }
+  kotlin-docs:wasm-faq: { url: "https://kotlinlang.org/docs/wasm-faq.html", kind: docs, checked: 2026-12-25, note: "브라우저 최소 버전, 예외 처리 버전, 범위 확인 옵션" }
+  compose-docs:whats-new-190: { url: "https://kotlinlang.org/docs/multiplatform/whats-new-compose-190.html", kind: docs, checked: 2026-12-25, note: "composeCompatibilityBrowserDistribution" }
+  wasm-spec:core-introduction: { url: "https://webassembly.github.io/spec/core/intro/introduction.html", kind: spec, checked: 2026-12-25, note: "WebAssembly 3.0, 바깥에는 가져온 함수로만 닿음" }
+  wasm-spec:gc-overview: { url: "https://github.com/WebAssembly/gc/blob/main/proposals/gc/Overview.md", kind: spec, checked: 2026-12-25 }
+  wasm-docs:features: { url: "https://webassembly.org/features/", kind: docs, checked: 2026-12-25, note: "엔진별 기능 지원 표" }
   kmp-docs:expect-actual:           { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-expect-actual.html", kind: docs, checked: 2026-10-22 }
   kmp-docs:supported-platforms:     { url: "https://kotlinlang.org/docs/multiplatform/supported-platforms.html", kind: docs, checked: 2026-10-22 }
   kmp-docs:advanced-project-structure: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-advanced-project-structure.html", kind: docs, checked: 2026-12-23 }
