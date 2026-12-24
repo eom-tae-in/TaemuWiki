@@ -1,0 +1,21 @@
+add-abstract-member | 방금이다냥 | AbstractMethodError | 컴파일 오류: object 'Cat' is not abstract and does not implement abstract member:
+add-data-property | 6시간 | NoSuchMethodError | 6시간
+add-enum-entry | 3분 전 | NoWhenBranchMatchedException | 컴파일 오류: 'when' expression must be exhaustive. Add the 'ICON' branch or an 'else' branch.
+add-member-with-body | 방금이다냥 | 2시간 전 | 2시간 전
+add-overload | 3분 전 | 3분 전 | 3분 전
+add-parameter | 3분 전 | NoSuchMethodError | 3분 전
+add-parameter-introduced | 3분 전 | 3분 전 | 3분 전
+change-const | 1분까지 방금 전 | 1분까지 방금 전 | 5분까지 방금 전
+change-inline-body | [3분] | [3분] | (3분)
+change-rounding | 2시간 전 | 3시간 전 | 3시간 전
+give-default | 3분 전 | 3분 전 | 3분 전
+hide-old-name | 3분 전 | 3분 전 | 컴파일 오류: unresolved reference 'agoText'.
+member-to-extension | 1분까지 방금 전 | NoSuchMethodError | 1분까지 방금 전
+narrow-return | 3 | NoSuchMethodError | 3
+property-to-function | 1분 | NoSuchMethodError | 컴파일 오류: function invocation 'limit()' expected.
+remove-old-name | 3분 전 | NoSuchMethodError | 컴파일 오류: unresolved reference 'agoText'.
+rename-file | 3분 전 | NoClassDefFoundError | 3분 전
+rename-parameter | 3분 전 | 3분 전 | 컴파일 오류: no value passed for parameter 'elapsedMinutes'.
+reorder-data-properties | 2일 5시간 | 5일 2시간 | 5일 2시간
+val-to-var | 1분 | 1분 | 1분
+widen-parameter | 3 | NoSuchMethodError | 3
