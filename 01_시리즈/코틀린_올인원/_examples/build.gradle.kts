@@ -8,6 +8,7 @@ tasks.register("verifyAll") {
         ":java-interop:test",
         ":metaprogramming:test",
         ":previews:test",
+        ":benchmarks:compileKotlin",
         ":verifier:verifyCompileErrors",
         ":verifier:verifyBytecodeSnapshots",
         ":concurrency:verifyTraces",

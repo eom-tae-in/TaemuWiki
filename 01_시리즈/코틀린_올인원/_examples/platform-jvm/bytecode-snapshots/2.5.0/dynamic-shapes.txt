@@ -1,0 +1,223 @@
+# 바이트코드 스냅숏: dynamic-shapes
+# Kotlin 2.5.0 · JDK 21 · javap -c -p · 클래스패스 집합: default
+# 생성: _examples/verifier (BytecodeSnapshots.kt). 손으로 고치지 마세요. 상수 풀 번호는 #_로 정규화했습니다.
+
+Compiled from "DynamicShapes.kt"
+// region DynamicShapesKt.header
+public final class interop.compiled.DynamicShapesKt {
+// endregion
+// region DynamicShapesKt.label
+  public static final java.lang.String label(interop.compiled.Pay);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String pay
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: astore_1
+       8: aload_1
+       9: iconst_0
+      10: invokedynamic #_ // InvokeDynamic #_:typeSwitch:(Ljava/lang/Object;I)I
+      15: tableswitch   { // 0 to 2
+                     0: 40
+                     1: 45
+                     2: 50
+               default: 55
+          }
+      40: ldc           #_ // String 카드
+      42: goto          68
+      45: ldc           #_ // String 포인트
+      47: goto          68
+      50: ldc           #_ // String 현금
+      52: goto          68
+      55: aload_1
+      56: invokestatic  #_ // Method kotlin/internal/ThrowNoWhenBranchMatchedExceptionKt.throwNoWhenBranchMatchedException:(Ljava/lang/Object;)Ljava/lang/Void;
+      59: pop
+      60: new           #_ // class kotlin/KotlinNothingValueException
+      63: dup
+      64: invokespecial #_ // Method kotlin/KotlinNothingValueException."<init>":()V
+      67: athrow
+      68: areturn
+
+// endregion
+// region DynamicShapesKt.labelWithGuard
+  public static final java.lang.String labelWithGuard(interop.compiled.Pay);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String pay
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: astore_1
+       8: aload_1
+       9: instanceof    #_ // class interop/compiled/Points
+      12: ifeq          30
+      15: aload_0
+      16: checkcast     #_ // class interop/compiled/Points
+      19: invokevirtual #_ // Method interop/compiled/Points.getAmount:()I
+      22: ifne          30
+      25: ldc           #_ // String 빈 포인트
+      27: goto          79
+      30: aload_1
+      31: instanceof    #_ // class interop/compiled/Card
+      34: ifeq          42
+      37: ldc           #_ // String 카드
+      39: goto          79
+      42: aload_1
+      43: instanceof    #_ // class interop/compiled/Points
+      46: ifeq          54
+      49: ldc           #_ // String 포인트
+      51: goto          79
+      54: aload_1
+      55: instanceof    #_ // class interop/compiled/Cash
+      58: ifeq          66
+      61: ldc           #_ // String 현금
+      63: goto          79
+      66: aload_1
+      67: invokestatic  #_ // Method kotlin/internal/ThrowNoWhenBranchMatchedExceptionKt.throwNoWhenBranchMatchedException:(Ljava/lang/Object;)Ljava/lang/Void;
+      70: pop
+      71: new           #_ // class kotlin/KotlinNothingValueException
+      74: dup
+      75: invokespecial #_ // Method kotlin/KotlinNothingValueException."<init>":()V
+      78: athrow
+      79: areturn
+
+// endregion
+// region DynamicShapesKt.receipt
+  public static final java.lang.String receipt(java.lang.String, int);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String menu
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: iload_1
+       8: invokedynamic #_ // InvokeDynamic #_:makeConcatWithConstants:(Ljava/lang/String;I)Ljava/lang/String;
+      13: areturn
+
+// endregion
+// region DynamicShapesKt.later
+  public static final java.lang.Runnable later(java.lang.String);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String menu
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: invokedynamic #_ // InvokeDynamic #_:run:(Ljava/lang/String;)Ljava/lang/Runnable;
+      12: areturn
+
+// endregion
+// region DynamicShapesKt.later$lambda$0
+  private static final void later$lambda$0(java.lang.String);
+    Code:
+       0: getstatic     #_ // Field java/lang/System.out:Ljava/io/PrintStream;
+       3: aload_0
+       4: invokevirtual #_ // Method java/io/PrintStream.println:(Ljava/lang/Object;)V
+       7: return
+// endregion
+}
+Compiled from "Startup.kt"
+// region StartupKt.header
+public final class interop.compiled.StartupKt {
+  private static final java.lang.StringBuilder startLog;
+
+  private static final java.lang.String menuBoard;
+
+  private static final java.lang.String stockTable;
+
+  public static final int OPEN_HOUR;
+
+// endregion
+// region StartupKt.getStartLog
+  public static final java.lang.StringBuilder getStartLog();
+    Code:
+       0: getstatic     #_ // Field startLog:Ljava/lang/StringBuilder;
+       3: areturn
+
+// endregion
+// region StartupKt.getMenuBoard
+  public static final java.lang.String getMenuBoard();
+    Code:
+       0: getstatic     #_ // Field menuBoard:Ljava/lang/String;
+       3: areturn
+
+// endregion
+// region StartupKt.getStockTable
+  public static final java.lang.String getStockTable();
+    Code:
+       0: getstatic     #_ // Field stockTable:Ljava/lang/String;
+       3: areturn
+
+// endregion
+// region StartupKt.<clinit>
+  static {};
+    Code:
+       0: new           #_ // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #_ // Method java/lang/StringBuilder."<init>":()V
+       7: putstatic     #_ // Field startLog:Ljava/lang/StringBuilder;
+      10: ldc           #_ // String 메뉴판
+      12: astore_0
+      13: aload_0
+      14: astore_1
+      15: iconst_0
+      16: istore_2
+      17: getstatic     #_ // Field startLog:Ljava/lang/StringBuilder;
+      20: ldc           #_ // String 메뉴판
+      22: invokevirtual #_ // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      25: pop
+      26: aload_0
+      27: putstatic     #_ // Field menuBoard:Ljava/lang/String;
+      30: ldc           #_ // String 재고표
+      32: astore_0
+      33: aload_0
+      34: astore_1
+      35: iconst_0
+      36: istore_2
+      37: getstatic     #_ // Field startLog:Ljava/lang/StringBuilder;
+      40: ldc           #_ // String 재고표
+      42: invokevirtual #_ // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      45: pop
+      46: aload_0
+      47: putstatic     #_ // Field stockTable:Ljava/lang/String;
+      50: return
+// endregion
+}
+Compiled from "Startup.kt"
+// region Alarm.header
+public final class interop.compiled.Alarm {
+  public static final interop.compiled.Alarm INSTANCE;
+
+  public static final java.lang.String SOUND;
+
+  private static final int volume;
+
+// endregion
+// region Alarm.<init>
+  private interop.compiled.Alarm();
+    Code:
+       0: aload_0
+       1: invokespecial #_ // Method java/lang/Object."<init>":()V
+       4: return
+
+// endregion
+// region Alarm.getVolume
+  public final int getVolume();
+    Code:
+       0: getstatic     #_ // Field volume:I
+       3: ireturn
+
+// endregion
+// region Alarm.<clinit>
+  static {};
+    Code:
+       0: new           #_ // class interop/compiled/Alarm
+       3: dup
+       4: invokespecial #_ // Method "<init>":()V
+       7: putstatic     #_ // Field INSTANCE:Linterop/compiled/Alarm;
+      10: invokestatic  #_ // Method interop/compiled/StartupKt.getStartLog:()Ljava/lang/StringBuilder;
+      13: ldc           #_ // String 알림
+      15: invokevirtual #_ // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      18: pop
+      19: iconst_5
+      20: putstatic     #_ // Field volume:I
+      23: return
+// endregion
+}

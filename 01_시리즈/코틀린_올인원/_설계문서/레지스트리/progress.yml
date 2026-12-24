@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 201
+  planned: 196
   draft: 1
-  review: 274
+  review: 279
   verified: 0
   outdated: 0
 byPhase:
@@ -38,9 +38,9 @@ byPhase:
     outdated: 0
   '4':
     total: 47
-    planned: 16
+    planned: 11
     draft: 0
-    review: 31
+    review: 36
     verified: 0
     outdated: 0
   '5':
@@ -1396,6 +1396,31 @@ written:
     checked_on: '2026-12-24'
   - id: 40-06
     file: 40-06_자바_프로젝트의_코틀린_전환
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 40-07
+    file: 40-07_JVM_메모리와_GC
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 40-08
+    file: 40-08_JVM_성능_분석과_벤치마크
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 40-09
+    file: 40-09_jvmTarget과_툴체인
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 40-10
+    file: 40-10_JVM_백엔드_코드_생성(심화)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 40-99
+    file: 40-99_Kotlin_JVM과_자바_상호운용_복습
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'

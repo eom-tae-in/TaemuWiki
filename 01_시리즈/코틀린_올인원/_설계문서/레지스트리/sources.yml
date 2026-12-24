@@ -468,3 +468,17 @@ sources:
   ktor-docs:server-routing: { url: "https://ktor.io/docs/server-routing.html", kind: docs, checked: 2026-12-24 }
   repo:ktor-routing: { url: "https://github.com/ktorio/ktor/blob/3.6.3/ktor-server/ktor-server-core/common/src/io/ktor/server/routing/RoutingNode.kt", kind: repo, checked: 2026-12-24, note: "RoutingContext와 Route의 @KtorDsl이 주석 처리됨(KTOR-8809)" }
   repo:kotlinx-html: { url: "https://github.com/Kotlin/kotlinx.html", kind: repo, checked: 2026-12-24, note: "0.12.0" }
+
+  # Kotlin JVM 뒷부분 (40-07~40-10)
+  java-docs:gc-generations: { url: "https://docs.oracle.com/en/java/javase/21/gctuning/garbage-collector-implementation1.html", kind: docs, checked: 2026-12-24, note: "세대별 수집, 대부분의 객체는 일찍 죽는다" }
+  java-docs:gc-collectors: { url: "https://docs.oracle.com/en/java/javase/21/gctuning/available-collectors.html", kind: docs, checked: 2026-12-24, note: "Serial·Parallel·G1·ZGC와 고르는 기준" }
+  java-docs:gc-ergonomics: { url: "https://docs.oracle.com/en/java/javase/21/gctuning/ergonomics1.html", kind: docs, checked: 2026-12-24, note: "기본 GC와 힙 크기" }
+  java-docs:jcmd: { url: "https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html", kind: docs, checked: 2026-12-24, note: "GC.class_histogram, GC.heap_dump, Thread.print, JFR.start" }
+  java-docs:jfr: { url: "https://docs.oracle.com/en/java/javase/21/docs/specs/man/jfr.html", kind: docs, checked: 2026-12-24, note: "jfr view" }
+  java-docs:switch-bootstraps: { url: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/runtime/SwitchBootstraps.html", kind: docs, checked: 2026-12-24 }
+  java-docs:string-concat-factory: { url: "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/invoke/StringConcatFactory.html", kind: docs, checked: 2026-12-24 }
+  openjdk:jep-474: { url: "https://openjdk.org/jeps/474", kind: docs, checked: 2026-12-24, note: "ZGC 세대별 방식이 기본(JDK 23)" }
+  openjdk:jep-523: { url: "https://openjdk.org/jeps/523", kind: docs, checked: 2026-12-24, note: "모든 환경에서 G1이 기본(JDK 27)" }
+  openjdk:jep-534: { url: "https://openjdk.org/jeps/534", kind: docs, checked: 2026-12-24, note: "작은 객체 머리말이 기본(JDK 27)" }
+  repo:kotlinx-benchmark: { url: "https://github.com/Kotlin/kotlinx-benchmark", kind: repo, checked: 2026-12-24, note: "0.6.0. Alpha. JVM에서는 JMH를 쓴다" }
+  repo:jmh: { url: "https://github.com/openjdk/jmh", kind: repo, checked: 2026-12-24, note: "예제 08 DeadCode, 10 ConstantFold" }
