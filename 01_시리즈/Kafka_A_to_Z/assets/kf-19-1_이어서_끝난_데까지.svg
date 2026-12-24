@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 316" role="img" aria-labelledby="t d" font-family="Pretendard,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif">
+<style id="pretendard">@font-face{font-family:Pretendard;font-weight:400;src:url(data:font/woff2;base64,d09GMk9UVE8AAARoAAsAAAAABpwAAAQeAAFPGgAAAAAAAAAAAAAAAAAAAAAAAAAADYg1GyAcKgZgAFwBNgIkAxQEBgUGByAb1AUA5j629bOICw95XOLVGr/aH9X+is5BR735v5zeHZ2OyUcndoprt3QuoHBODDwL8Kg1LAr7aS/wQDXblmASY59E7HQueowRQYEMZAkYY3H+3u0mSrFV77Y59i9Suj6npJViiSm623Ixyy1ZHpuVKNMT3YYeXb4UaiiUjkLpancn+1boHlGkhp4WH0ThWz1D4LieHr/GAGeMG1uPX3y8Bs5Y5NTw8NjpTR/qP1Tt1NVbaVC/7h1ydO7U3ZvPoPe4jOr7K0sbmuGjim6DsOytV/mIh6qhnV+md59ufUibCu0g6g+6xh39GzPQR6PB2m6k3gwAktZM26jPTReTq6ENGACAAooEDPxQB45CgGVim9jJYBbMLvh+U/CbWEUEfFz8vykbkGqLOJ3FUyeY2fdkIxQ2BF8dzGfSYn4OZ0zB6gjJd0LXKd4qoEwkaTTlbUA91NBefgM3IYRNp31UD4Ue/qdiygSC4VSwLnVTQ1MpXvDGnJpSbVNQofBIId/F6MhlbBiciVpkJvqDx7mRSYuMRJ/VNqMWriJHgmF3MMgjLa3VZuBiKG34Iqcywh4xKU94OabluBJXrriAp7NpA2jW5CRD2N8HL5qRw1Z38oW+Cvk0Rz+Nz6IJ3pRThdBVM3Ldcl7Qwpff54bgSwNr02lUm9OHYdSIJPInU+P0Gjae5p6EfmqMEr1dpGLtQG8lfJwum7h9EpYqT3oyaaTXvNot1NDfr2fXAjmFvDaNNoKa0lHKRRc7n6HoRDy0Hdei8ys2+UZNcB05s2p0fSsdxlyjsKlqXeSGsG8U3J9BC2bE4+ik45yeWnVzaMAYS7K8ekZ3pdFTZ0yZcoPTlbmBJ7GCf44Ppppz48BgTI1NTufLV6hMZX/D1p3v0nbaTSUcpgjepHjrLHeQTwQM9Fk3BbaSM9DTgQNJtpxWrP4Iyg4zrebIrHGHsO8XvIZJPgeuxkRa7QJ+LcU78EDHcxid6PAMwETa66dFDixxC3dPUx1myI9LyUdLQ83JGdzPQ0sps0mzqRoVo7HTPDR2ErY6nJ2CM7EKVtkOoU20gWamUKKMhVAnlfI1qYIoQDpxKjSNikwiA/k0LKBivklooIpFUgxgAKCBADewchWq1QUVZBBEairoGD4jZAZpPaNrq77dIREJw2GZL2MzwQ5gzyNfB4AlukC6AlOkqTmw24AV70XGeGPZuvXqwEnw3muoLIvEAmgx9h0HAyeXsG+Me0H3jwHEseOLy3RMhkr3GKCCBBy8O5vt3Lh77qWYew2za7YFpr6qua5mk+o9C/zNuj1Cs1BoD6uZ3OByuh8toor9U21qV+FVt+4v9JO9GkKJSDGlo9IVABSQPGPK8qwjKiBQSGwdW4m1caEkAfDPUAmWQwWoBGge/AAKycG2KhKBKSAAAAAA)}@font-face{font-family:Pretendard;font-weight:700;src:url(data:font/woff2;base64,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)}</style>
+<title id="t">이어서 끝난 데까지만 저장해요</title>
+<desc id="d">100, 103, 102, 101 순서로 끝날 때 저장해도 되는 위치가 101, 101, 101, 104인 그림</desc>
+<defs><marker id="tip-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2F6FEB"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FFF5F5"/><path d="M0 0V7" stroke="#E03131" stroke-width="1.6" opacity=".45"/></pattern></defs>
+<rect x="1" y="1" width="718" height="314" rx="16" fill="#FBFAF7" stroke="#E7E3DA" stroke-width="1.5"/>
+<rect x="140" y="72" width="84" height="42" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="232" y="72" width="84" height="42" rx="8" fill="#FFF3BF" stroke="#F59F00" stroke-width="1.5"/>
+<rect x="324" y="72" width="84" height="42" rx="8" fill="#FFF3BF" stroke="#F59F00" stroke-width="1.5"/>
+<rect x="416" y="72" width="84" height="42" rx="8" fill="#FFF3BF" stroke="#F59F00" stroke-width="1.5"/>
+<path d="M512 93L560 93" stroke="#2F6FEB" stroke-width="2" fill="none" marker-end="url(#tip-main)"/>
+<rect x="560" y="72" width="130" height="42" rx="8" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.5"/>
+<rect x="140" y="130" width="84" height="42" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="232" y="130" width="84" height="42" rx="8" fill="#FFF3BF" stroke="#F59F00" stroke-width="1.5"/>
+<rect x="324" y="130" width="84" height="42" rx="8" fill="#FFF3BF" stroke="#F59F00" stroke-width="1.5"/>
+<rect x="416" y="130" width="84" height="42" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<path d="M512 151L560 151" stroke="#2F6FEB" stroke-width="2" fill="none" marker-end="url(#tip-main)"/>
+<rect x="560" y="130" width="130" height="42" rx="8" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.5"/>
+<rect x="140" y="188" width="84" height="42" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="232" y="188" width="84" height="42" rx="8" fill="#FFF3BF" stroke="#F59F00" stroke-width="1.5"/>
+<rect x="324" y="188" width="84" height="42" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="416" y="188" width="84" height="42" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<path d="M512 209L560 209" stroke="#2F6FEB" stroke-width="2" fill="none" marker-end="url(#tip-main)"/>
+<rect x="560" y="188" width="130" height="42" rx="8" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.5"/>
+<rect x="140" y="246" width="84" height="42" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="232" y="246" width="84" height="42" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="324" y="246" width="84" height="42" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="416" y="246" width="84" height="42" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<path d="M512 267L560 267" stroke="#2F6FEB" stroke-width="2" fill="none" marker-end="url(#tip-main)"/>
+<rect x="560" y="246" width="130" height="42" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<text x="24" y="40" font-size="19" fill="#1F2328" text-anchor="start" font-weight="700">이어서 끝난 데까지만 저장해요</text>
+<text x="24" y="98" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">100이 끝남</text>
+<text x="182" y="88.38" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">100</text>
+<text x="182" y="107.28" font-size="14" fill="#4B5563" text-anchor="middle">끝남</text>
+<text x="274" y="88.38" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">101</text>
+<text x="274" y="107.28" font-size="14" fill="#4B5563" text-anchor="middle">하는 중</text>
+<text x="366" y="88.38" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">102</text>
+<text x="366" y="107.28" font-size="14" fill="#4B5563" text-anchor="middle">하는 중</text>
+<text x="458" y="88.38" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">103</text>
+<text x="458" y="107.28" font-size="14" fill="#4B5563" text-anchor="middle">하는 중</text>
+<text x="625" y="98.175" font-size="15" fill="#1D4FB8" text-anchor="middle" font-weight="700">101 저장</text>
+<text x="24" y="156" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">103이 끝남</text>
+<text x="182" y="146.38" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">100</text>
+<text x="182" y="165.28" font-size="14" fill="#4B5563" text-anchor="middle">끝남</text>
+<text x="274" y="146.38" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">101</text>
+<text x="274" y="165.28" font-size="14" fill="#4B5563" text-anchor="middle">하는 중</text>
+<text x="366" y="146.38" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">102</text>
+<text x="366" y="165.28" font-size="14" fill="#4B5563" text-anchor="middle">하는 중</text>
+<text x="458" y="146.38" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">103</text>
+<text x="458" y="165.28" font-size="14" fill="#4B5563" text-anchor="middle">끝남</text>
+<text x="625" y="156.175" font-size="15" fill="#1D4FB8" text-anchor="middle" font-weight="700">101 저장</text>
+<text x="24" y="214" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">102이 끝남</text>
+<text x="182" y="204.38" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">100</text>
+<text x="182" y="223.28" font-size="14" fill="#4B5563" text-anchor="middle">끝남</text>
+<text x="274" y="204.38" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">101</text>
+<text x="274" y="223.28" font-size="14" fill="#4B5563" text-anchor="middle">하는 중</text>
+<text x="366" y="204.38" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">102</text>
+<text x="366" y="223.28" font-size="14" fill="#4B5563" text-anchor="middle">끝남</text>
+<text x="458" y="204.38" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">103</text>
+<text x="458" y="223.28" font-size="14" fill="#4B5563" text-anchor="middle">끝남</text>
+<text x="625" y="214.175" font-size="15" fill="#1D4FB8" text-anchor="middle" font-weight="700">101 저장</text>
+<text x="24" y="272" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">101이 끝남</text>
+<text x="182" y="262.38" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">100</text>
+<text x="182" y="281.28" font-size="14" fill="#4B5563" text-anchor="middle">끝남</text>
+<text x="274" y="262.38" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">101</text>
+<text x="274" y="281.28" font-size="14" fill="#4B5563" text-anchor="middle">끝남</text>
+<text x="366" y="262.38" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">102</text>
+<text x="366" y="281.28" font-size="14" fill="#4B5563" text-anchor="middle">끝남</text>
+<text x="458" y="262.38" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">103</text>
+<text x="458" y="281.28" font-size="14" fill="#4B5563" text-anchor="middle">끝남</text>
+<text x="625" y="272.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">104 저장</text>
+</svg>
