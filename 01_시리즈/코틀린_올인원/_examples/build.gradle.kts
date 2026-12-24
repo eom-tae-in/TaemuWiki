@@ -8,6 +8,7 @@ tasks.register("verifyAll") {
         ":java-interop:test",
         ":metaprogramming:test",
         ":previews:test",
+        ":compiler-lab:test",
         ":benchmarks:compileKotlin",
         ":verifier:verifyCompileErrors",
         ":verifier:verifyBytecodeSnapshots",
@@ -17,5 +18,6 @@ tasks.register("verifyAll") {
         gradle.includedBuild("gradle-lab").task(":calendar:test"),
         gradle.includedBuild("gradle-lab").task(":planner:test"),
         gradle.includedBuild("gradle-lab").task(":app:jar"),
+        gradle.includedBuild("recompile-lab").task(":kiosk:classes"),
     )
 }
