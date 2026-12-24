@@ -717,6 +717,11 @@ sources:
   kmp-docs:multiplatform-dsl-reference: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-dsl-reference.html", kind: docs, checked: 2026-12-25 }
   kmp-docs:multiplatform-compatibility-guide: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-compatibility-guide.html", kind: docs, checked: 2026-12-25 }
   kmp-docs:multiplatform-ktor-sqldelight: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-ktor-sqldelight.html", kind: docs, checked: 2026-12-25 }
+  kmp-docs:recommended-structure: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-project-recommended-structure.html", kind: docs, checked: 2026-12-25 }
+  kmp-docs:agp-9-migration: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-project-agp-9-migration.html", kind: docs, checked: 2026-12-25 }
+  kmp-docs:quickstart: { url: "https://kotlinlang.org/docs/multiplatform/quickstart.html", kind: docs, checked: 2026-12-25 }
+  android-docs:kmp-plugin: { url: "https://developer.android.com/kotlin/multiplatform/plugin", kind: docs, checked: 2026-12-25 }
+  github:get-started-with-cm: { url: "https://github.com/kotlin-hands-on/get-started-with-cm", kind: repo, checked: 2026-12-25, note: "공식 튜토리얼의 예제, main 브랜치" }
   jetbrains-blog:kmp-separate-compilation: { url: "https://blog.jetbrains.com/kotlin/2026/09/a-more-reliable-compilation-scheme-for-kotlin-multiplatform-modules/", kind: blog, checked: 2026-12-25 }
   klibs:home: { url: "https://klibs.io/", kind: docs, checked: 2026-12-25, note: "멀티플랫폼 라이브러리 찾기" }
   kmp-docs:recommended-ides: { url: "https://kotlinlang.org/docs/multiplatform/recommended-ides.html", kind: docs, checked: 2026-12-24 }
