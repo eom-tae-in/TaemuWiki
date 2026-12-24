@@ -751,5 +751,28 @@ sources:
   android-docs:compose-bestpractices: { url: "https://developer.android.com/develop/ui/compose/performance/bestpractices", kind: docs, checked: 2026-12-24 }
   android-docs:compose-phases: { url: "https://developer.android.com/develop/ui/compose/phases", kind: docs, checked: 2026-12-24 }
   android-docs:compose-compiler-setup: { url: "https://developer.android.com/develop/ui/compose/compiler", kind: docs, checked: 2026-12-24 }
+  android-docs:ui-layer: { url: "https://developer.android.com/topic/architecture/ui-layer", kind: docs, checked: 2026-12-24, note: "UI 상태와 단방향 흐름" }
+  android-docs:state-production: { url: "https://developer.android.com/topic/architecture/ui-layer/state-production", kind: docs, checked: 2026-12-24, note: "상태를 만드는 방법" }
+  android-docs:viewmodel: { url: "https://developer.android.com/topic/libraries/architecture/viewmodel", kind: docs, checked: 2026-12-24 }
+  android-docs:viewmodel-savedstate: { url: "https://developer.android.com/topic/libraries/architecture/viewmodel/viewmodel-savedstate", kind: docs, checked: 2026-12-24, note: "SavedStateHandle" }
+  android-docs:data-layer: { url: "https://developer.android.com/topic/architecture/data-layer", kind: docs, checked: 2026-12-24, note: "저장소와 데이터 소스" }
+  android-docs:offline-first: { url: "https://developer.android.com/topic/architecture/data-layer/offline-first", kind: docs, checked: 2026-12-24 }
+  android-docs:room: { url: "https://developer.android.com/training/data-storage/room", kind: docs, checked: 2026-12-24, note: "Room 3 기준" }
+  android-docs:kmp-room: { url: "https://developer.android.com/kotlin/multiplatform/room", kind: docs, checked: 2026-12-24 }
+  android-docs:datastore: { url: "https://developer.android.com/topic/libraries/architecture/datastore", kind: docs, checked: 2026-12-24, note: "작은 자료" }
+  androidx:room3: { url: "https://developer.android.com/jetpack/androidx/releases/room3", kind: docs, checked: 2026-12-24, note: "3.0.3, 3.1.0-rc01" }
+  android-docs:agp-9-5: { url: "https://developer.android.com/build/releases/gradle-plugin", kind: docs, checked: 2026-12-24, note: "AGP 9.5의 호환 표" }
+  android-docs:agp-9-6: { url: "https://developer.android.com/build/releases/agp-9-6-0-release-notes", kind: docs, checked: 2026-12-24, note: "기본 KGP 2.5.0, 최소 2.2.10" }
+  android-docs:agp-9-0: { url: "https://developer.android.com/build/releases/agp-9-0-0-release-notes", kind: docs, checked: 2026-12-24, note: "내장 코틀린과 새 DSL" }
+  android-docs:app-optimization: { url: "https://developer.android.com/topic/performance/app-optimization/enable-app-optimization", kind: docs, checked: 2026-12-24, note: "R8 켜기" }
+  android-docs:keep-rules: { url: "https://developer.android.com/topic/performance/app-optimization/add-keep-rules", kind: docs, checked: 2026-12-24, note: "남길 것 적기" }
+  android-docs:parcelize: { url: "https://developer.android.com/kotlin/parcelize", kind: docs, checked: 2026-12-24, note: "@Parcelize" }
+  android-docs:parcelables-and-bundles: { url: "https://developer.android.com/guide/components/activities/parcelables-and-bundles", kind: docs, checked: 2026-12-24, note: "크기 한도" }
+  android-docs:testing-fundamentals: { url: "https://developer.android.com/training/testing/fundamentals", kind: docs, checked: 2026-12-24, note: "크기와 돌리는 곳" }
+  android-docs:what-to-test: { url: "https://developer.android.com/training/testing/fundamentals/what-to-test", kind: docs, checked: 2026-12-24 }
+  android-docs:local-tests: { url: "https://developer.android.com/training/testing/local-tests", kind: docs, checked: 2026-12-24, note: "내 컴퓨터에서 도는 테스트" }
+  android-docs:robolectric: { url: "https://developer.android.com/training/testing/local-tests/robolectric", kind: docs, checked: 2026-12-24 }
+  android-docs:compose-testing: { url: "https://developer.android.com/develop/ui/compose/testing", kind: docs, checked: 2026-12-24 }
+  android-docs:compose-testing-v2: { url: "https://developer.android.com/develop/ui/compose/testing/migrate-v2", kind: docs, checked: 2026-12-24, note: "StandardTestDispatcher가 기본" }
   kotlin-docs:compose-compiler-options: { url: "https://kotlinlang.org/docs/compose-compiler-options.html", kind: docs, checked: 2026-12-24 }
   kotlin-repo:compose-stability: { url: "https://github.com/JetBrains/kotlin/blob/v2.5.0/plugins/compose/compiler-hosted/src/main/java/androidx/compose/compiler/plugins/kotlin/analysis/Stability.kt", kind: repo, checked: 2026-12-24, note: "인터페이스는 Unknown으로 다뤄요" }

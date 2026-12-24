@@ -1,0 +1,12 @@
+# region versions
+[versions]
+agp = "9.4.1"
+kotlin = "2.5.0"
+ksp = "2.3.16"
+
+[plugins]
+android-app = { id = "com.android.application", version.ref = "agp" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+compose.id = "org.jetbrains.kotlin.plugin.compose"
+compose.version.ref = "kotlin"
+# endregion
