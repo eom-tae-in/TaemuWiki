@@ -137,6 +137,50 @@ class CommandLineTest {
         assertEquals("2026-01-01부터 2026-12-31까지 364일", result.output)
     }
 
+    private fun tidyPhotos(vararg args: String) = kotlinc(
+        "-cp", kotlinHome.resolve("lib/kotlin-main-kts.jar").absolutePath,
+        "-script", script("tidy-photos.main.kts"), "--", *args,
+    )
+
+    private fun photo(name: String, minute: Long) = work.resolve("photos/$name")
+        .apply { parentFile.mkdirs(); writeText(name); setLastModified(minute * 60_000) }
+
+    private fun photoNames() = work.resolve("photos").list()!!.sorted()
+
+    // region tidy
+    @Test
+    fun scriptOnlyTellsUntilAskedToApply() {
+        photo("IMG_9.jpg", minute = 1)
+        photo("IMG_3.jpg", minute = 2)
+
+        val told = tidyPhotos("photos").output.lines()
+        assertEquals("(연습) IMG_9.jpg → photo-001.jpg", told[0])
+        assertEquals("(연습) IMG_3.jpg → photo-002.jpg", told[1])
+        assertEquals(listOf("IMG_3.jpg", "IMG_9.jpg"), photoNames())
+    }
+    // endregion
+
+    // region again
+    @Test
+    fun runningAgainChangesNothing() {
+        photo("IMG_9.jpg", minute = 1)
+        tidyPhotos("photos", "--apply")
+        assertEquals("", tidyPhotos("photos", "--apply").output)
+
+        photo("IMG_1.jpg", minute = 3)
+        val third = tidyPhotos("photos", "--apply")
+        assertEquals("IMG_1.jpg → photo-002.jpg", third.output)
+        assertEquals(listOf("photo-001.jpg", "photo-002.jpg"), photoNames())
+    }
+    // endregion
+
+    @Test
+    fun scriptTellsHowToUseIt() {
+        val result = tidyPhotos()
+        assertEquals("쓰는 법: tidy-photos.main.kts <폴더> [--apply]", result.output)
+        assertEquals(1, result.exitCode)
+    }
+
     @Test
     fun replIsGone() {
         val withoutArguments = kotlinc()
