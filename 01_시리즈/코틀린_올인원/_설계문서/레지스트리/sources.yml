@@ -34,6 +34,7 @@ sources:
   kotlin-docs:delegation: { url: "https://kotlinlang.org/docs/delegation.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:returns: { url: "https://kotlinlang.org/docs/returns.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:ranges: { url: "https://kotlinlang.org/docs/ranges.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:idioms: { url: "https://kotlinlang.org/docs/idioms.html", kind: docs, checked: 2026-12-24 }
   kotlin-docs:coding-conventions: { url: "https://kotlinlang.org/docs/coding-conventions.html", kind: docs, checked: 2026-12-23 }
   kotlin-docs:control-flow:         { url: "https://kotlinlang.org/docs/control-flow.html", kind: docs, checked: 2026-11-05 }
   kotlin-docs:collections-overview: { url: "https://kotlinlang.org/docs/collections-overview.html", kind: docs, checked: 2026-12-23 }
