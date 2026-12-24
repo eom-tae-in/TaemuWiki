@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 86
+  planned: 84
   draft: 1
-  review: 389
+  review: 391
   verified: 0
   outdated: 0
 byPhase:
@@ -52,9 +52,9 @@ byPhase:
     outdated: 0
   '6':
     total: 42
-    planned: 2
+    planned: 0
     draft: 0
-    review: 40
+    review: 42
     verified: 0
     outdated: 0
   '7':
@@ -104,6 +104,16 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
+  - id: 00-08
+    file: 00-08_JVM_백엔드_경로
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 00-09
+    file: 00-09_안드로이드·Compose_경로
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
   - id: 01-01
     file: 01-01_CPU·메모리·저장장치
     status: review
