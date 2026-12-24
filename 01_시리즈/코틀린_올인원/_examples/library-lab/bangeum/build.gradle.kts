@@ -23,11 +23,11 @@ kotlin {
 kotlin {
     compilerOptions {
         jvmTarget = JvmTarget.JVM_17                // 자바 17부터
-        freeCompilerArgs.add("-Xjdk-release=17")    // 17에 없는 JDK 함수는 막기
+        freeCompilerArgs.add("-Xjdk-release=17")    // 17에 없는 함수는 막기
         languageVersion = KotlinVersion.KOTLIN_2_4  // 2.3 컴파일러도 읽기
-        apiVersion = KotlinVersion.KOTLIN_2_4       // 표준 라이브러리 2.4부터
+        apiVersion = KotlinVersion.KOTLIN_2_4       // 표준 함수도 2.4까지
     }
-    coreLibrariesVersion = "2.4.0"                  // 딸려 갈 표준 라이브러리
+    coreLibrariesVersion = "2.4.0"                  // 딸려 갈 stdlib
 }
 
 tasks.withType<JavaCompile>().configureEach { options.release = 17 }
