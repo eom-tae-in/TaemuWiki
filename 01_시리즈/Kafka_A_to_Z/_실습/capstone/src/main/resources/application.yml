@@ -1,0 +1,44 @@
+# 역할 하나가 프로세스 하나예요. --spring.profiles.active=rewards 처럼 골라요
+spring:
+  application.name: moduta-${spring.profiles.active}
+  datasource:
+    url: ${MODUTA_DB_URL}
+    username: ${spring.profiles.active}      # 역할마다 자기 계정, 자기 스키마
+    password: ${MODUTA_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      connection-timeout: 3000                # DB 연결을 3초까지만 기다려요
+  kafka:
+    bootstrap-servers: ${MODUTA_KAFKA}
+    producer:
+      acks: all
+      properties:
+        delivery.timeout.ms: 20000
+        request.timeout.ms: 5000
+        max.block.ms: 5000
+    consumer:
+      auto-offset-reset: earliest             # 처음 붙는 그룹은 앞에서부터
+      enable-auto-commit: false
+      max-poll-records: 50
+      properties:
+        session.timeout.ms: 10000             # 죽은 소비자를 10초 뒤에 알아채요
+        heartbeat.interval.ms: 3000
+    listener:
+      ack-mode: record                        # 한 건을 끝낸 뒤에 위치를 저장해요
+server.port: ${MODUTA_PORT:0}
+management.endpoints.web.exposure.include: health, metrics
+logging.level:
+  root: warn
+  moduta: info
+
+moduta:
+  halt-at: ""                                 # 실습에서만 써요. 정한 자리에서 스스로 죽어요
+  wait-for-db: true                           # 우리 DB가 없으면 격리하지 않고 기다려요
+  replicas: ${MODUTA_REPLICAS:3}
+
+---
+spring.config.activate.on-profile: relay      # 편지함은 대여 서비스의 표예요
+spring.datasource.username: rental
+---
+spring.config.activate.on-profile: desk       # 격리 장부는 보상 서비스의 표예요
+spring.datasource.username: rewards
