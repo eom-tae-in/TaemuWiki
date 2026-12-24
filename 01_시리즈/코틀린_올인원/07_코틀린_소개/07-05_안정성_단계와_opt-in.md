@@ -257,3 +257,4 @@ This can be done by supplying the compiler argument '-Xcollection-literals', but
 - [[23-01_컬렉션_리터럴]] — 컴파일러 옵션으로 켜는 실험 문법
 - [[35-05_API_레퍼런스의_버전·플랫폼_표기]] — API 문서에서 단계 읽기
 - [[38-07_공식_라이브러리_목록과_안정성]] — 라이브러리별 현재 단계
+- [[99-09_기능_안정성_표]] — 기능마다 지금 단계

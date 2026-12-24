@@ -1,66 +1,89 @@
-# 기능·컴포넌트 안정성 표 (원본) — docs/reference/stability-matrix.md는 이 파일에서 생성합니다.
-# level: stable | beta | alpha | experimental | preview | design | deprecated | removed
-# 확인일과 근거(src: meta/sources.yml의 키)를 반드시 적습니다. 출처 간 불일치는 meta/design/06 §5.
+# 기능·컴포넌트 안정성 표 (원본) — 99-09_기능_안정성_표의 표는 이 파일에서 생성합니다. (npm run references)
+# level: stable | beta | alpha | experimental | preview | delicate | design | deprecated | removed
+# preview: 처음 들어온 버전, since: 지금 단계가 된 버전, enable: 켜는 방법, doc: 설명하는 노트 id
+# 확인일과 근거(src: sources.yml의 키)를 반드시 적습니다. 출처 간 불일치는 코틀린_설계_06 §5.
 
-checked_on: 2026-12-23
+checked_on: 2026-12-25
 baseline: 2.5.0
 
-language:
-  smart-casts:            { level: stable, since: "1.0", note: "K2(2.0.0)에서 적용 범위 확대", src: kotlin-docs:whatsnew20 }
-  k2-compiler:            { level: stable, since: "2.0.0", note: "2.4.0부터 K1(언어 버전 1.9) 사용 불가", src: kotlin-docs:k2-migration }
-  when-guards:            { level: stable, since: "2.2.0", src: kotlin-docs:whatsnew22 }
-  non-local-break-continue: { level: stable, since: "2.2.0", src: kotlin-docs:whatsnew22 }
-  multi-dollar-interpolation: { level: stable, since: "2.2.0", src: kotlin-docs:whatsnew22 }
-  nested-type-aliases:    { level: stable, since: "2.3.0", note: "지역 타입 별칭은 실험적", src: kotlin-docs:whatsnew23 }
-  data-flow-exhaustiveness: { level: stable, since: "2.3.0", src: kotlin-docs:whatsnew23 }
-  context-parameters:     { level: stable, since: "2.4.0", note: "명시적 컨텍스트 인자(실험적)·호출 가능 참조 제외", src: kotlin-docs:whatsnew24 }
-  context-receivers:      { level: removed, since: "2.3.20", note: "2.0.20 경고 → 2.3.20 미지원", src: kotlin-docs:whatsnew2320 }
-  explicit-backing-fields: { level: stable, since: "2.4.0", src: kotlin-docs:whatsnew24 }
-  annotation-all-target:  { level: stable, since: "2.4.0", src: kotlin-docs:whatsnew24 }
-  unused-return-value-checker: { level: stable, since: "2.5.0", note: "2.3.0 실험적. 2.5.0부터 check 모드가 기본", src: kotlin-docs:whatsnew25 }
-  name-based-destructuring: { level: stable, since: "2.5.0", note: "2.3.20 실험적. 2.5.0부터 only-syntax 모드가 기본", src: kotlin-docs:whatsnew25 }
-  collection-literals:    { level: experimental, since: "2.4.0", src: kotlin-docs:whatsnew24 }
-  context-sensitive-resolution: { level: experimental, since: "2.2.0", src: kotlin-docs:whatsnew22 }
-  explicit-context-arguments: { level: experimental, since: "2.4.0", src: kotlin-docs:whatsnew24 }
-  companion-blocks:       { level: experimental, since: "2.5.0", src: kotlin-docs:whatsnew25 }
-  full-value-classes:     { level: experimental, since: "2.5.0", src: kotlin-docs:whatsnew25 }
-  rich-errors:            { level: design, note: "구현 없음", src: keep:rich-errors }
-  value-classes-single-field: { level: stable, since: "1.5.0", src: kotlin-docs:inline-classes }
-  jvm-expose-boxed:       { level: experimental, since: "2.2.0", src: kotlin-docs:whatsnew22 }
-  improved-compile-time-constants: { level: stable, since: "2.5.0", note: "2.4.0 실험적", src: kotlin-docs:whatsnew25 }
-  introduced-at:          { level: stable, since: "2.5.0", note: "2.4.0 실험적", src: kotlin-docs:whatsnew25 }
-  lambdas-invokedynamic-jvm: { level: stable, since: "2.0.0", note: "JVM 기본 람다 생성 방식. -Xlambdas=class로 이전 방식", src: kotlin-docs:whatsnew20 }
+language_preview:
+  - { title: 컬렉션 리터럴, level: experimental, since: "2.4.0", enable: "`-Xcollection-literals`", doc: "23-01", src: kotlin-docs:language-features-and-proposals }
+  - { title: companion 블록과 확장, level: experimental, since: "2.5.0", enable: "`-Xcompanion-blocks-and-extensions`", doc: "23-02", src: kotlin-docs:language-features-and-proposals }
+  - { title: 다중 필드 value class, level: experimental, since: "2.5.0", enable: "`-Xfull-value-classes`", doc: "23-03", src: kotlin-docs:language-features-and-proposals }
+  - { title: 문맥 기반 이름 해석, level: experimental, since: "2.2.0", enable: "`-Xcontext-sensitive-resolution`", doc: "23-06", src: kotlin-docs:language-features-and-proposals }
+  - { title: 명시적 컨텍스트 인자, level: experimental, since: "2.4.0", enable: "`-Xexplicit-context-arguments`", doc: "23-07", src: kotlin-docs:whatsnew24 }
+  - { title: 구조적 클래스 비교 검사, level: experimental, since: "2.5.0", enable: "`-Xstrict-equality-for-structural-classes`", doc: "23-09", src: kotlin-docs:language-features-and-proposals }
+  - { title: 지역 타입 별칭, level: experimental, since: "2.3.0", enable: "`-Xlocal-type-aliases`", doc: "23-09", src: kotlin-docs:whatsnew23 }
+  - { title: "`@JvmExposeBoxed`", level: experimental, since: "2.2.0", enable: "`@OptIn(ExperimentalStdlibApi::class)`", doc: "23-09", src: kotlin-docs:language-features-and-proposals }
+  - { title: "`expect class`와 `actual class`", level: beta, enable: "그냥 쓸 수 있고 경고가 나와요", doc: "44-03", src: kmp-docs:expect-actual }
+  - { title: 오류 합집합 타입(Rich Errors), level: design, enable: "아직 켤 수 없어요", doc: "23-08", src: keep:rich-errors }
 
-stdlib:
-  kotlin-coroutines-intrinsics: { level: stable, since: "1.3", src: kotlin-api:kotlin.coroutines }
-  kotlin-time-instant-clock: { level: stable, since: "2.3.0", src: kotlin-docs:whatsnew23 }
-  kotlin-uuid:            { level: stable, since: "2.4.0", note: "V4/V7 생성은 실험적", src: kotlin-docs:whatsnew24 }
-  kotlin-concurrent-atomics: { level: experimental, since: "2.1.20", src: kotlin-api:kotlin.concurrent.atomics }
-  base64-hexformat:       { level: stable, since: "2.2.0", src: kotlin-docs:whatsnew22 }
+language_stable:
+  - { title: 이름 기반 구조 분해, preview: "2.3.20", since: "2.5.0", doc: "23-04", src: kotlin-docs:language-features-and-proposals }
+  - { title: 미사용 반환값 검사기, preview: "2.3.0", since: "2.5.0", doc: "23-05", src: kotlin-docs:language-features-and-proposals }
+  - { title: 개선된 컴파일 타임 상수, preview: "2.4.0", since: "2.5.0", doc: "23-09", src: kotlin-docs:language-features-and-proposals }
+  - { title: "`@IntroducedAt`", preview: "2.4.0", since: "2.5.0", doc: "23-09", src: kotlin-docs:language-features-and-proposals }
+  - { title: 컨텍스트 매개변수, preview: "2.2.0", since: "2.4.0", doc: "16-07", src: kotlin-docs:language-features-and-proposals }
+  - { title: 명시적 backing field, preview: "2.3.0", since: "2.4.0", doc: "14-03", src: kotlin-docs:language-features-and-proposals }
+  - { title: 어노테이션의 `all` 표적, preview: "2.2.0", since: "2.4.0", doc: "22-01", src: kotlin-docs:language-features-and-proposals }
+  - { title: 데이터 흐름 기반 `when` 완전성, preview: "2.2.20", since: "2.3.0", doc: "11-04", src: kotlin-docs:language-features-and-proposals }
+  - { title: 중첩 타입 별칭, preview: "2.2.0", since: "2.3.0", doc: "10-07", src: kotlin-docs:language-features-and-proposals }
+  - { title: "`when`의 가드 조건", preview: "2.1.0", since: "2.2.0", doc: "09-06", src: kotlin-docs:whatsnew22 }
+  - { title: 비지역 `break`와 `continue`, preview: "2.1.0", since: "2.2.0", doc: "17-03", src: kotlin-docs:whatsnew22 }
+  - { title: 여러 달러 문자열 보간, preview: "2.1.0", since: "2.2.0", doc: "09-04", src: kotlin-docs:whatsnew22 }
+
+stdlib_stable:
+  - { title: "`kotlin.uuid.Uuid`", preview: "2.0.20", since: "2.4.0", note: "`generateV4()`와 `generateV7()`은 2.5.0부터", doc: "35-03", src: kotlin-docs:language-features-and-proposals }
+  - { title: "`kotlin.time.Instant`와 `Clock`", preview: "2.1.20", since: "2.3.0", doc: "37-01", src: kotlin-docs:whatsnew23 }
+  - { title: "`Base64`와 `HexFormat`", preview: "1.8.20", since: "2.2.0", doc: "35-03", src: kotlin-docs:whatsnew22 }
 
 components:
-  kotlin-jvm:             { level: stable, since: "1.0", src: kotlin-docs:components-stability }
-  kotlin-js:              { level: stable, since: "1.3", src: kotlin-docs:components-stability }
-  kotlin-native:          { level: stable, since: "1.9.0", src: kotlin-docs:components-stability }
-  kotlin-wasm:            { level: stable, since: "2.5.0", note: "JavaScript 상호운용, 컴포넌트 모델, @WasmImport·@WasmExport는 제외", src: kotlin-docs:components-stability }
-  kotlin-multiplatform:   { level: stable, since: "1.9.20", src: kotlin-docs:components-stability }
-  expect-actual-classes:  { level: beta, src: kmp-docs:expect-actual }
-  swift-export:           { level: beta, since: "2.5.0", src: kotlin-docs:components-stability }
-  kotlin-reflect:         { level: beta, src: kotlin-docs:components-stability }
-  kotlinx-coroutines:     { level: stable, src: kotlin-docs:components-stability }
-  kotlinx-serialization:  { level: stable, note: "JSON 외 형식은 실험적", src: kotlin-docs:components-stability }
-  kotlinx-datetime:       { level: alpha, src: kotlin-docs:components-stability }
-  kotlinx-io:             { level: alpha, src: kotlin-docs:components-stability }
-  kotlinx-collections-immutable: { level: alpha, src: kotlin-docs:components-stability }
-  power-assert-plugin:    { level: experimental, since: "2.0.0", src: kotlin-docs:components-stability }
-  lombok-plugin:          { level: alpha, since: "2.3.20", src: kotlin-docs:components-stability }
-  compose-multiplatform-web: { level: beta, since: "CMP 1.9.0", src: kmp-docs:supported-platforms }
-  kotlin-lsp:             { level: alpha, src: kotlin-docs:kotlin-lsp }
-  kotlin-toolchain:       { level: alpha, src: kmp-docs:kotlin-toolchain }
+  - { title: Kotlin/JVM, level: stable, since: "1.0.0", doc: "40-01", src: kotlin-docs:components-stability }
+  - { title: Kotlin/JS, level: stable, since: "1.3.0", doc: "41-01", src: kotlin-docs:components-stability }
+  - { title: Kotlin/Native, level: stable, since: "1.9.0", doc: "43-01", src: kotlin-docs:components-stability }
+  - { title: Kotlin/Wasm, level: stable, since: "2.5.0", note: "JS와 주고받는 부분은 실험적", doc: "42-01", src: kotlin-docs:components-stability }
+  - { title: Kotlin Multiplatform, level: stable, since: "1.9.20", doc: "44-01", src: kotlin-docs:components-stability }
+  - { title: Swift export, level: beta, since: "2.5.0", doc: "43-06", src: kotlin-docs:components-stability }
+  - { title: C와 Objective-C 상호운용, level: beta, since: "1.3.0", doc: "43-05", src: kotlin-docs:components-stability }
+  - { title: kapt, level: stable, since: "1.3.0", note: "새 기능 없이 유지만", doc: "48-03", src: kotlin-docs:components-stability }
+  - { title: "all-open, no-arg, SAM-with-receiver", level: stable, since: "1.3.0", doc: "48-04", src: kotlin-docs:components-stability }
+  - { title: Lombok 플러그인, level: alpha, since: "2.3.20", doc: "48-04", src: kotlin-docs:components-stability }
+  - { title: power-assert, level: experimental, since: "2.0.0", doc: "49-04", src: kotlin-docs:components-stability }
+  - { title: "Build Tools API(JVM)", level: beta, since: "2.4.20", note: "JS와 Wasm은 Alpha", doc: "46-07", src: kotlin-docs:components-stability }
+  - { title: "스크립트 문법, 명령줄 스크립트", level: alpha, since: "1.2.0", doc: "61-03", src: kotlin-docs:components-stability }
+  - { title: "스크립트를 품는 API, IDE의 스크립트 지원", level: beta, since: "1.5.0", doc: "61-03", src: kotlin-docs:components-stability }
+  - { title: 코틀린 언어 서버와 VS Code 확장, level: alpha, doc: "52-02", src: kotlin-docs:kotlin-lsp }
 
-kotlinx-coroutines-api:
-  global-scope:           { level: delicate, src: kotlinx-coroutines:annotations }
-  broadcast-channel:      { level: deprecated, note: "1.9.0부터 ERROR 수준, 아직 제거 전", src: kotlinx-coroutines:changes }
-  flow-flatmap-merge:     { level: experimental, src: kotlinx-coroutines:annotations }
-  flow-debounce-sample:   { level: preview, note: "@FlowPreview", src: kotlinx-coroutines:annotations }
-  select:                 { level: experimental, note: "문서 제목은 실험적, 소스에는 opt-in 표식 없음", src: kotlin-docs:select-expression }
+libraries:
+  - { title: kotlin-stdlib, level: stable, since: "1.0.0", doc: "35-01", src: kotlin-docs:components-stability }
+  - { title: "kotlin-reflect(JVM)", level: beta, since: "1.0.0", doc: "22-04", src: kotlin-docs:components-stability }
+  - { title: kotlin-metadata-jvm, level: stable, since: "2.0.0", doc: "22-07", src: kotlin-docs:components-stability }
+  - { title: kotlinx-coroutines, level: stable, since: "1.3.0", doc: "24-02", src: kotlin-docs:components-stability }
+  - { title: kotlinx-serialization, level: stable, since: "1.0.0", note: "JSON 외 형식은 실험적", doc: "36-01", src: kotlin-docs:components-stability }
+  - { title: kotlinx-datetime, level: alpha, since: "0.2.0", doc: "37-02", src: kotlin-docs:components-stability }
+  - { title: kotlinx-io, level: alpha, since: "0.2.0", doc: "38-01", src: kotlin-docs:components-stability }
+  - { title: kotlinx-collections-immutable, level: alpha, since: "0.3.5", doc: "38-03", src: kotlin-docs:components-stability }
+
+markers:
+  - { title: "`ExperimentalStdlibApi`", what: "`allEqual`, `allDistinct`, `getOrPutIfNull`, `ifOrNull`, `@JvmExposeBoxed`", doc: "23-09" }
+  - { title: "`ExperimentalUnsignedTypes`", what: "`UByteArray`, `UIntArray` 같은 부호 없는 배열", doc: "09-03" }
+  - { title: "`ExperimentalAtomicApi`", what: "`AtomicInt`, `AtomicReference`, 원자적 배열", doc: "32-02" }
+  - { title: "`ExperimentalContracts`", what: "`contract { }`로 직접 쓰는 계약", doc: "22-05" }
+  - { title: "`ExperimentalUnicodeApi`", what: "`CodePoint`와 그 함수들", doc: "23-09" }
+  - { title: "`ExperimentalPathApi`", what: "`copyToRecursively`, `deleteRecursively`", doc: "35-04" }
+  - { title: "`ExperimentalEncodingApi`", what: "입출력 스트림에 붙이는 `encodingWith`, `decodingWith`", doc: "35-03" }
+  - { title: "`ExperimentalUuidApi`", what: "`generateV7NonMonotonicAt`, 부호 없는 배열과 오가는 변환", doc: "35-03" }
+  - { title: "`ExperimentalTime`", what: "`Duration.convert`, `AbstractDoubleTimeSource`", doc: "35-02" }
+  - { title: "`ExperimentalCollectionLiteralsApi`", what: "`Sequence.of`", doc: "23-01" }
+
+coroutines:
+  - { title: "`GlobalScope`", level: delicate, enable: "`DelicateCoroutinesApi`", doc: "25-03", src: kotlinx-coroutines:annotations }
+  - { title: "`produce`, `flatMapLatest`, `flatMapMerge`, `mapLatest`, `chunked`", level: experimental, enable: "`ExperimentalCoroutinesApi`", doc: "31-03", src: kotlinx-coroutines:annotations }
+  - { title: "`debounce`, `sample`, 플로우의 `timeout`", level: preview, enable: "`FlowPreview`", doc: "29-03", src: kotlinx-coroutines:annotations }
+  - { title: "`setMain`, `advanceUntilIdle`, `UnconfinedTestDispatcher`", level: experimental, enable: "`ExperimentalCoroutinesApi`", doc: "33-02", src: kotlinx-coroutines:annotations }
+  - { title: "`actor`", level: deprecated, enable: "`ObsoleteCoroutinesApi`", doc: "32-04", src: kotlinx-coroutines:annotations }
+  - { title: "`BroadcastChannel`", level: deprecated, note: "1.9.0부터 부르면 컴파일 오류", doc: "31-05", src: kotlinx-coroutines:changes }
+
+gone:
+  - { title: 컨텍스트 리시버, preview: "1.6.20", since: "2.3.20", instead: "[[16-07_컨텍스트_매개변수\\|컨텍스트 매개변수]]", doc: "16-08", src: kotlin-docs:whatsnew2320 }
+  - { title: "언어 버전 1.9(K1 컴파일러)", since: "2.4.0", instead: "K2", doc: "47-02", src: kotlin-docs:k2-migration }
