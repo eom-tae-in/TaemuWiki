@@ -1,4 +1,4 @@
-// 레퍼런스 노트(99 파트) 안의 자동 표를 노트 front matter와 레지스트리로 만든다.
+// 레퍼런스(99 파트)와 가이드(00 파트) 노트 안의 자동 표를 노트 front matter와 레지스트리로 만든다.
 // 노트에는 `<!-- 자동: 이름 -->` … `<!-- 자동 끝 -->` 사이만 덮어쓰고, 바깥의 글은 건드리지 않는다.
 // 사용: node checks/references.mjs [--write]
 import fs from 'node:fs';
@@ -198,8 +198,33 @@ function others() {
   }));
 }
 
+const READING_MINUTES = /읽는 시간 약 (\d+)/;
+
+/** ['01', '02', '03', '05']를 '01–03, 05'로 줄인다. 물결표는 둘이 모이면 취소선이 된다 */
+function rangesOf(numbers) {
+  const runs = [];
+  for (const number of [...numbers].sort()) {
+    const run = runs.at(-1);
+    if (run && Number(number) === Number(run.at(-1)) + 1) run.push(number);
+    else runs.push([number]);
+  }
+  return runs.map((run) => (run.length > 1 ? `${run[0]}–${run.at(-1)}` : run[0])).join(', ');
+}
+
+function levels({ notes }) {
+  const partOf = (note) => note.fm.id.slice(0, 2);
+  const mainLevelOf = (members) => [...groupBy(members, (note) => note.fm.level)].sort((a, b) => b[1].length - a[1].length || a[0] - b[0])[0][0];
+  const taught = notes.filter((note) => !['00', REFERENCE_PART].includes(partOf(note)));
+  const mainLevels = [...groupBy(taught, partOf)].map(([part, members]) => ({ part, level: mainLevelOf(members) }));
+  return table(['회독 레벨', '노트', '읽는 시간', '이 레벨이 가장 많은 파트'], [1, 2, 3].map((level) => {
+    const members = taught.filter((note) => note.fm.level === level);
+    const minutes = members.reduce((sum, note) => sum + Number(note.text.match(READING_MINUTES)?.[1] ?? 0), 0);
+    return [level, `${members.length}편`, `약 ${Math.round(minutes / 60)}시간`, rangesOf(mainLevels.filter((entry) => entry.level === level).map((entry) => entry.part))];
+  }));
+}
+
 const BLOCKS = {
-  words, scenes, glossary, sources, roots, prerequisites, versions, others,
+  levels, words, scenes, glossary, sources, roots, prerequisites, versions, others,
   'language-preview': stabilityTable('language_preview', ['기능', '단계', '이 단계가 된 판', '켜는 방법', '노트'], (e, note) => [titled(e), LEVEL[e.level], e.since, e.enable, note]),
   'language-stable': stabilityTable('language_stable', ['기능', '처음 들어온 판', '안정된 판', '노트'], (e, note) => [titled(e), e.preview, e.since, note]),
   'stdlib-stable': stabilityTable('stdlib_stable', ['API', '처음 들어온 판', '안정된 판', '노트'], (e, note) => [titled(e), e.preview, e.since, note]),
@@ -214,8 +239,8 @@ export function generate() {
   const errors = [];
   const files = new Map();
   const context = load();
-  const folder = partFolder(context.P.partByNN.get(REFERENCE_PART));
-  for (const note of context.notes.filter((candidate) => candidate.path.startsWith(`${folder}/`))) {
+  const folders = ['00', REFERENCE_PART].map((part) => `${partFolder(context.P.partByNN.get(part))}/`);
+  for (const note of context.notes.filter((candidate) => folders.some((folder) => candidate.path.startsWith(folder)))) {
     const content = note.text.replace(BLOCK, (whole, name) => {
       if (!BLOCKS[name]) { errors.push(`${note.path} 모르는 자동 표 이름입니다: ${name}`); return whole; }
       return [`<!-- 자동: ${name} -->`, '', ...BLOCKS[name](context), '', '<!-- 자동 끝 -->'].join('\n').replace(/\n{3,}/g, '\n\n');
