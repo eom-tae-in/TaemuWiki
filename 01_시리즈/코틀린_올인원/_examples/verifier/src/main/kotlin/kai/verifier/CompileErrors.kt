@@ -6,7 +6,7 @@
 // "// ⚠️ 컴파일 경고(진단 이름)"이 하나라도 있는 파일은 경고도 같은 방식으로 비교한다.
 // "// 컴파일 옵션: -X…" 줄이 있으면 그 파일에만 옵션을 넣어 컴파일한다 (실험 기능용).
 //
-// 사용: CompileErrorsKt --dir <compileErrors 폴더> [--dir <폴더> …] --stdlib <kotlin-stdlib.jar> [--library <jar> …]
+// 사용: CompileErrorsKt --dir <compileErrors 폴더> [--dir <폴더> …] --stdlib <kotlin-stdlib.jar> [--library <jar> …] [--plugin <컴파일러 플러그인.jar> …]
 package kai.verifier
 
 import org.jetbrains.kotlin.cli.jvm.K2JVMCompiler
@@ -40,7 +40,7 @@ fun compilerOptions(file: File): List<String> =
         ?.groupValues?.get(1)?.trim()?.split(Regex("\\s+"))
         .orEmpty()
 
-fun compileAndCollect(file: File, libraries: List<File>, severities: Set<Severity>): Pair<Set<Diagnostic>, String> {
+fun compileAndCollect(file: File, libraries: List<File>, plugins: List<File>, severities: Set<Severity>): Pair<Set<Diagnostic>, String> {
     val out = Files.createTempDirectory("kai-compile-errors").toFile()
     val buffer = ByteArrayOutputStream()
     PrintStream(buffer, true, Charsets.UTF_8).use { stream ->
@@ -49,6 +49,7 @@ fun compileAndCollect(file: File, libraries: List<File>, severities: Set<Severit
             "-no-stdlib", "-no-reflect",
             "-classpath", libraries.joinToString(File.pathSeparator) { it.absolutePath },
             "-Xrender-internal-diagnostic-names",
+            *plugins.map { "-Xplugin=${it.absolutePath}" }.toTypedArray(),
             *compilerOptions(file).toTypedArray(),
             "-d", out.absolutePath,
             file.absolutePath,
@@ -74,6 +75,7 @@ fun compileAndCollect(file: File, libraries: List<File>, severities: Set<Severit
 fun main(args: Array<String>) {
     val dirs = args.indices.filter { args[it] == "--dir" }.map { File(args[it + 1]) }
     val libraries = args.indices.filter { args[it] == "--stdlib" || args[it] == "--library" }.map { File(args[it + 1]) }
+    val plugins = args.indices.filter { args[it] == "--plugin" }.map { File(args[it + 1]) }
     val files = dirs.flatMap { dir ->
         dir.walkTopDown().filter { it.isFile && it.extension == "kt" }.map { dir to it }.toList()
     }.sortedBy { it.second.path }
@@ -83,7 +85,7 @@ fun main(args: Array<String>) {
     for ((dir, file) in files) {
         val expected = expectedDiagnostics(file)
         val severities = expected.mapTo(mutableSetOf(Severity.ERROR)) { it.severity }
-        val (actual, output) = compileAndCollect(file, libraries, severities)
+        val (actual, output) = compileAndCollect(file, libraries, plugins, severities)
         val name = file.relativeTo(dir.parentFile.parentFile.parentFile.parentFile).path
         if (expected.isEmpty()) {
             failed++

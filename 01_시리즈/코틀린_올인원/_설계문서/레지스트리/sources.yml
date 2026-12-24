@@ -508,3 +508,15 @@ sources:
   kotlin-api:io-path: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.io.path/", kind: api, checked: 2026-12-24 }
   repo:kotlinx-io: { url: "https://github.com/Kotlin/kotlinx-io", kind: repo, checked: 2026-12-24, note: "0.9.3. Alpha" }
   kotlin-api:stdlib: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/", kind: api, checked: 2026-12-24 }
+  kotlin-docs:serialization: { url: "https://kotlinlang.org/docs/serialization.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:serialization-get-started: { url: "https://kotlinlang.org/docs/serialization-get-started.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:serialization-classes: { url: "https://kotlinlang.org/docs/serialization-customization-options.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:serialization-json: { url: "https://kotlinlang.org/docs/serialization-json-configuration.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:serialization-polymorphism: { url: "https://kotlinlang.org/docs/serialization-polymorphism.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:serialization-serializers: { url: "https://kotlinlang.org/docs/serialization-create-and-use-serializers.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:serialization-transform: { url: "https://kotlinlang.org/docs/serialization-transform-json.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:serialization-protobuf: { url: "https://kotlinlang.org/docs/serialization-protobuf.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:serialization-cbor: { url: "https://kotlinlang.org/docs/serialization-cbor.html", kind: docs, checked: 2026-12-24 }
+  repo:kotlinx-serialization: { url: "https://github.com/Kotlin/kotlinx.serialization", kind: repo, checked: 2026-12-24 }
+  repo:kotlinx-serialization-formats: { url: "https://github.com/Kotlin/kotlinx.serialization/blob/v1.13.0/formats/README.md", kind: repo, checked: 2026-12-24 }
+  repo:kotlinx-serialization-json: { url: "https://github.com/Kotlin/kotlinx.serialization/blob/v1.13.0/formats/json/commonMain/src/kotlinx/serialization/json/Json.kt", kind: repo, checked: 2026-12-24 }
