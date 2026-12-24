@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 84
+  planned: 77
   draft: 1
-  review: 391
+  review: 398
   verified: 0
   outdated: 0
 byPhase:
@@ -59,9 +59,9 @@ byPhase:
     outdated: 0
   '7':
     total: 44
-    planned: 44
+    planned: 37
     draft: 0
-    review: 0
+    review: 7
     verified: 0
     outdated: 0
   '8':
@@ -1579,6 +1579,41 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
+  - id: 41-01
+    file: 41-01_JS_실행_모델
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 41-02
+    file: 41-02_JS_타깃_설정과_모듈
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 41-03
+    file: 41-03_JS_상호운용
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 41-04
+    file: 41-04_JS에서_달라지는_동작
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 41-05
+    file: 41-05_JS에서의_코루틴
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 41-06
+    file: 41-06_생성된_JS_코드_분석(심화)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 41-99
+    file: 41-99_Kotlin_JS_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
   - id: 46-01
     file: 46-01_Gradle_핵심_개념과_빌드_단계
     status: review

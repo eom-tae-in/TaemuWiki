@@ -598,6 +598,15 @@ sources:
   kotlin-docs:sam-with-receiver-plugin: { url: "https://kotlinlang.org/docs/sam-with-receiver-plugin.html", kind: docs, checked: 2026-12-24 }
   kotlin-docs:power-assert: { url: "https://kotlinlang.org/docs/power-assert.html", kind: docs, checked: 2026-12-24 }
   kotlin-docs:js-plain-objects: { url: "https://kotlinlang.org/docs/js-plain-objects.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:js-project-setup: { url: "https://kotlinlang.org/docs/js-project-setup.html", kind: docs, checked: 2026-12-25 }
+  kotlin-docs:js-modules: { url: "https://kotlinlang.org/docs/js-modules.html", kind: docs, checked: 2026-12-25 }
+  kotlin-docs:js-interop: { url: "https://kotlinlang.org/docs/js-interop.html", kind: docs, checked: 2026-12-25 }
+  kotlin-docs:dynamic-type: { url: "https://kotlinlang.org/docs/dynamic-type.html", kind: docs, checked: 2026-12-25 }
+  kotlin-docs:using-packages-from-npm: { url: "https://kotlinlang.org/docs/using-packages-from-npm.html", kind: docs, checked: 2026-12-25 }
+  kotlin-docs:js-debugging: { url: "https://kotlinlang.org/docs/js-debugging.html", kind: docs, checked: 2026-12-25 }
+  kotlin-docs:browser-api-dom: { url: "https://kotlinlang.org/docs/browser-api-dom.html", kind: docs, checked: 2026-12-25 }
+  coroutines-api:await: { url: "https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/await.html", kind: api, checked: 2026-12-25 }
+  node-docs:event-loop: { url: "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick", kind: docs, checked: 2026-12-25 }
   repo:ksp: { url: "https://github.com/google/ksp", kind: repo, checked: 2026-12-24, note: "2.3.16. KGP 2.2.10 이상, 처리기가 두 배까지 빠르다는 README" }
   repo:ksp-releases: { url: "https://github.com/google/ksp/releases/tag/2.3.0", kind: repo, checked: 2026-12-24, note: "KSP1 제거 표시, 버전이 코틀린과 분리됨" }
   repo:compiler-plugin-template: { url: "https://github.com/Kotlin/compiler-plugin-template", kind: repo, checked: 2026-12-24 }

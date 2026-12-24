@@ -68,5 +68,9 @@ tasks.register("verifyAll") {
         gradle.includedBuild("android-lab").task(":data:check"),
         gradle.includedBuild("android-lab").task(":shrink:check"),
         gradle.includedBuild("android-lab").task(":parcel:check"),
+        gradle.includedBuild("js-lab").task(":kiosk:check"),
+        gradle.includedBuild("js-lab").task(":menu:check"),
+        gradle.includedBuild("js-lab").task(":numbers:check"),
+        gradle.includedBuild("js-lab").task(":output:check"),
     )
 }
