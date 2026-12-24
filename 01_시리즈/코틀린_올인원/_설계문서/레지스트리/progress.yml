@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 189
+  planned: 185
   draft: 1
-  review: 286
+  review: 290
   verified: 0
   outdated: 0
 byPhase:
@@ -38,9 +38,9 @@ byPhase:
     outdated: 0
   '4':
     total: 47
-    planned: 4
+    planned: 0
     draft: 0
-    review: 43
+    review: 47
     verified: 0
     outdated: 0
   '5':
@@ -91,6 +91,11 @@ written:
     checked_on: '2026-12-23'
   - id: 00-05
     file: 00-05_자바_개발자_전환_경로
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 00-06
+    file: 00-06_코틀린_핵심_심화_경로
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
@@ -1484,6 +1489,21 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-23'
+  - id: 56-01
+    file: 56-01_코틀린_관용구
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 56-02
+    file: 56-02_자바식_코드를_코틀린답게
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 56-03
+    file: 56-03_안티패턴_색인
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
   - id: 62-04
     file: 62-04_Default_디스패처에서의_블로킹_호출
     status: review
