@@ -438,3 +438,318 @@ part.rows(
     desc="플러그인 API의 함수가 끼어드는 파이프라인의 단계",
     left=170,
 )
+
+part.rows(
+    "58-10_missing",
+    "하나를 빼고 켜 봤어요",
+    [
+        ("kotlin-spring", "안 켜져요. 클래스가 final이라 상속하지 못해요", "bad"),
+        ("kotlin-jpa", "켜져요. 표에서 처음 읽을 때 터져요", "shared"),
+        ("jackson 코틀린", "켜져요. 기본값이 있는 칸도 꼭 보내야 해요", "plan"),
+    ],
+    note="아래로 갈수록 늦게 알아채요.",
+    desc="스프링 부트 프로젝트에서 플러그인이나 모듈을 하나씩 뺐을 때 생기는 일",
+    left=170,
+)
+
+part.chain(
+    "58-10_proxy",
+    "스프링은 대리인을 세워요",
+    [
+        ("OrderController", "place(…)를 불러요", "main"),
+        ("대리인", "트랜잭션을 열고\n끝나면 닫아요", "shared"),
+        ("OrderService", "우리가 적은\n주문 규칙", "good"),
+    ],
+    note="대리인은 OrderService를 상속한 클래스예요. 그래서 열려 있어야 해요.",
+    desc="컨트롤러의 호출이 프록시를 거쳐 진짜 서비스에 닿는 길",
+)
+
+part.compare(
+    "58-10_final",
+    "final 함수는 대리인을 비켜 가요",
+    [
+        ("open()", "good", ["대리인이 재정의했어요", "진짜 객체에게 넘겨요", "동네 카페 열었어요"]),
+        ("final close()", "bad", ["재정의하지 못했어요", "대리인의 빈 몸에서 돌아요", "NullPointerException"]),
+    ],
+    note="생성자를 부르지 않고 만든 대리인이라 cafe가 비어 있어요.",
+    desc="프록시에서 열린 함수와 final 함수를 부를 때의 차이",
+)
+
+part.chain(
+    "58-10_version",
+    "플러그인 줄에 적은 버전이 이겨요",
+    [
+        ("부트의 버전표", "코틀린 2.4.21", "rest"),
+        ("플러그인 줄", "코틀린 2.5.0", "main"),
+        ("들어온 것", "kotlin-stdlib 2.5.0", "good"),
+    ],
+    note="스프링 부트 4.2.1에서 dependencyInsight로 확인했어요.",
+    desc="스프링 부트의 버전표와 코틀린 플러그인의 버전 가운데 실제로 쓰이는 버전",
+    height=74,
+)
+
+part.rows(
+    "58-11_mark",
+    "물음표 하나를 스프링이 읽어요",
+    [
+        ("guest: String", "없으면 400으로 답해요", "main"),
+        ("guest: String?", "없으면 null을 넣어 줘요", "main"),
+        ("car: Car?", "그런 빈이 없어도 켜져요", "shared"),
+        ("find(…): Ticket", "못 찾으면 예외예요", "good"),
+        ("find(…): Ticket?", "못 찾으면 null이에요", "good"),
+    ],
+    note="required = false를 따로 적지 않아요.",
+    desc="코틀린의 null 표시를 스프링이 해석하는 방식",
+    left=190,
+)
+
+part.compare(
+    "58-11_ways",
+    "약속은 두 방향으로 오가요",
+    [
+        ("스프링이 코틀린에게", "main", ["JSpecify 표시를 붙였어요", "`getProperty(\"cafe.name\")", "String?라고 알려 줘요"]),
+        ("코틀린이 스프링에게", "shared", ["타입에 물음표를 적어요", "`@RequestParam guest: String?", "실행할 때 읽어요"]),
+    ],
+    note="왼쪽은 컴파일할 때, 오른쪽은 켜거나 요청이 왔을 때 드러나요.",
+    desc="스프링 API의 null 표시와 우리 코드의 null 표시가 쓰이는 때",
+)
+
+part.chain(
+    "58-11_leak",
+    "표의 null이 String에 들어와요",
+    [
+        ("데이터베이스", "menu 칸이 null", "bad"),
+        ("Hibernate", "생성자를 건너뛰고\n칸에 바로 넣어요", "shared"),
+        ("menu: String", "null이 들어 있어요", "bad"),
+        ("menu.length", "여기서야\n터져요", "bad"),
+    ],
+    note="컴파일러의 약속은 생성자를 지날 때만 지켜져요.",
+    desc="데이터베이스의 null이 코틀린의 non-null 프로퍼티에 들어오는 길",
+)
+
+part.timeline(
+    "58-12_together",
+    "200ms 걸리는 물음 두 개",
+    [
+        ("차례로", [(0, 220, "값", "main"), (220, 440, "재고", "shared")]),
+        ("함께", [(0, 218, "값", "main")]),
+        ("", [(0, 218, "재고", "shared")]),
+    ],
+    end=500,
+    note="스프링 MVC에서 잰 값이에요. 440ms와 218ms가 걸렸어요.",
+    desc="suspend 컨트롤러에서 두 서버에 차례로 물었을 때와 함께 물었을 때",
+    unit="ms",
+    step=100,
+)
+
+part.chain(
+    "58-12_thread",
+    "기다린 뒤에는 다른 스레드예요",
+    [
+        ("요청 스레드", "exec-1\n주문 번호 42", "main"),
+        ("delay", "스레드를 놓고\n기다려요", "rest"),
+        ("다른 스레드", "DefaultExecutor\n주문 번호 null", "bad"),
+    ],
+    note="스레드에 붙여 둔 값은 따라오지 않아요.",
+    desc="suspend 컨트롤러가 멈췄다 이어질 때 스레드와 MDC 값이 바뀌는 모습",
+)
+
+part.compare(
+    "58-12_tx",
+    "@Transactional은 어디에 붙일까요?",
+    [
+        ("suspend 함수에", "bad", ["JPA에서는 아무 일도 안 해요", "경고도 없어요", "실패해도 주문이 남아요"]),
+        ("보통 함수에", "good", ["안에서 열고 안에서 닫아요", "아래처럼 감싸서 불러요", "`withContext(Dispatchers.IO)"]),
+    ],
+    note="JPA의 트랜잭션은 스레드에 붙어 있어요.",
+    desc="JPA를 쓸 때 suspend 함수와 보통 함수에 @Transactional을 붙인 결과",
+)
+
+part.rows(
+    "58-12_rush",
+    "200ms 기다리는 요청 600개",
+    [
+        ("673ms", "톰캣 스레드 200개, 막고 기다림", "shared"),
+        ("266ms", "가상 스레드, 막고 기다림", "good"),
+        ("279ms", "suspend, 놓고 기다림", "good"),
+    ],
+    note="많이 받기만 하면 된다면 가상 스레드로 충분해요.",
+    desc="같은 요청 600개를 세 방식으로 처리한 시간",
+    left=120,
+)
+
+part.branch(
+    "58-12_choose",
+    "suspend를 쓸까요?",
+    "이 요청이 바깥에 함께 물을 것이 있나요?",
+    [
+        ("아니요, JPA뿐", "보통 함수", "가상 스레드를 켜요", "main"),
+        ("네, 두세 곳", "suspend 컨트롤러", "coroutineScope와 async", "good"),
+        ("답이 끝없이 이어져요", "Flow를 돌려줘요", "WebFlux도 살펴봐요", "shared"),
+    ],
+    note="한 앱에 둘을 섞어도 돼요. 주소마다 정해요.",
+    desc="스프링 컨트롤러를 suspend로 만들지 고르는 물음",
+)
+
+part.compare(
+    "58-10_rollback",
+    "예외가 났을 때 저장은 어떻게 될까요?",
+    [
+        ("IllegalStateException", "good", ["RuntimeException의 한 종류", "저장을 되돌려요"]),
+        ("IOException", "bad", ["검사 예외예요", "저장이 남아요"]),
+    ],
+    note="코틀린 코드에서는 둘이 똑같아 보여요.",
+    desc="트랜잭션 안에서 난 예외의 종류에 따라 저장이 취소되는지 여부",
+)
+
+part.rows(
+    "58-13_places",
+    "DSL이 놓이는 네 자리",
+    [
+        ("router { }", "주소와 할 일", "main"),
+        ("BeanRegistrarDsl", "빈을 만드는 방법", "shared"),
+        ("http { }", "누가 들어올 수 있는지", "plan"),
+        ("mvc.get(…) { }", "테스트의 요청과 기대", "good"),
+    ],
+    note="원래 있던 자바 API 위에 코틀린 옷을 입힌 거예요.",
+    desc="스프링이 코틀린용 DSL을 주는 네 곳",
+    left=190,
+)
+
+part.compare(
+    "58-13_two",
+    "같은 주소를 적는 두 방법",
+    [
+        ("어노테이션", "main", ["`@GetMapping(\"/menu/{name}\")", "함수에 붙여요", "스프링이 찾아 읽어요"]),
+        ("router", "shared", ["`GET(\"/{name}\") { … }", "코드로 불러요", "if와 for를 쓸 수 있어요"]),
+    ],
+    note="한 앱에 둘이 함께 있어도 돼요.",
+    desc="어노테이션 컨트롤러와 라우터 DSL의 차이",
+)
+
+part.chain(
+    "58-13_beans",
+    "빈 등록 코드는 켤 때 한 번 돌아요",
+    [
+        ("MenuBeans", "@Import로 데려와요", "main"),
+        ("registerBean", "MenuBoard와\n라우터를 올려요", "shared"),
+        ("profile(\"winter\")", "겨울에만\n뱅쇼를 올려요", "plan"),
+    ],
+    note="중괄호 안의 만들기는 빈이 필요할 때 불려요.",
+    desc="BeanRegistrarDsl로 빈을 등록하는 순서",
+)
+
+part.branch(
+    "58-13_choose",
+    "DSL로 옮길까요?",
+    "주소나 빈의 목록이 코드로 정해지나요?",
+    [
+        ("아니요", "어노테이션", "팀이 익숙하고 문서도 많아요", "main"),
+        ("네", "DSL", "조건과 반복을 그대로 써요", "good"),
+        ("보안과 테스트", "DSL", "자바 API보다 읽기 쉬워요", "shared"),
+    ],
+    note="더 짧다는 까닭만으로 옮기지는 않아요.",
+    desc="스프링에서 DSL과 어노테이션 가운데 고르는 물음",
+)
+
+part.rows(
+    "58-14_gifts",
+    "data class의 선물이 엔티티에서는",
+    [
+        ("equals · hashCode", "저장하면 값이 바뀌어 못 찾아요", "bad"),
+        ("copy", "번호까지 같은 쌍둥이가 생겨요", "bad"),
+        ("toString", "로그 한 줄이 표를 읽어요", "bad"),
+    ],
+    note="엔티티는 값이 아니라 표의 한 줄을 가리켜요.",
+    desc="data class가 만들어 주는 함수들이 JPA 엔티티에서 일으키는 문제",
+    left=190,
+)
+
+part.chain(
+    "58-14_lost",
+    "쟁반에 둔 주문을 못 찾아요",
+    [
+        ("쟁반에 넣기", "번호 0으로 만든\n해시 자리에 둬요", "main"),
+        ("저장", "번호가\n0에서 1로", "shared"),
+        ("쟁반에서 찾기", "번호 1의 해시\n자리를 봐요", "bad"),
+        ("없음", "false", "bad"),
+    ],
+    note="물건은 그대로인데 이름표가 바뀌었어요.",
+    desc="data class 엔티티를 HashSet에 넣고 저장한 뒤 찾지 못하는 과정",
+)
+
+part.chain(
+    "58-14_copy",
+    "사본을 저장하면 원본이 바뀌어요",
+    [
+        ("원본", "번호 1, 한 잔", "main"),
+        ("copy(cups = 9)", "번호 1, 아홉 잔", "bad"),
+        ("save", "번호가 있으니\n고치기로 봐요", "shared"),
+        ("표의 줄", "번호 1\n아홉 잔", "bad"),
+    ],
+    note="새 주문을 만들고 싶었다면 새로 만들어요.",
+    desc="copy로 만든 엔티티를 저장했을 때 원본이 덮이는 과정",
+)
+
+part.compare(
+    "58-14_created",
+    "만드는 길이 둘이에요",
+    [
+        ("우리가 Seat(\"창가\")", "good", ["생성자를 불러요", "초기화 식이 돌아요", "label은 창가 자리"]),
+        ("Hibernate가 읽을 때", "bad", ["빈 생성자를 불러요", "표에 있는 칸만 채워요", "label은 null"]),
+    ],
+    note="init에 적은 확인도 오른쪽 길에서는 돌지 않아요.",
+    desc="엔티티를 우리가 만들 때와 Hibernate가 읽어 만들 때의 차이",
+)
+
+part.branch(
+    "58-14_choose",
+    "이 클래스는 무엇인가요?",
+    "표의 한 줄을 가리키고 바뀌나요?",
+    [
+        ("네", "보통 class", "@Entity, 번호로 같음", "main"),
+        ("표에서 읽은 값만", "data class", "조회 결과를 담아요", "good"),
+        ("밖에 보내는 값", "data class", "요청과 응답", "good"),
+    ],
+    note="엔티티와 응답을 나누면 둘 다 편해져요.",
+    desc="보통 클래스 엔티티와 data class 가운데 고르는 물음",
+)
+
+part.rows(
+    "58-15_slices",
+    "무엇을 켜느냐가 빠르기를 정해요",
+    [
+        ("그냥 객체", "스프링을 안 켜요", "good"),
+        ("@WebMvcTest", "주소, JSON, 검증. 빈 131개, 1.2초", "main"),
+        ("@DataJpaTest", "저장소와 표. 빈 80개, 1.5초", "main"),
+        ("@SpringBootTest", "모두. 빈 269개, 2초", "shared"),
+    ],
+    note="작은 예제 앱에서 하나씩 따로 켠 시간이에요. 앱이 크면 벌어져요.",
+    desc="스프링 테스트의 네 층과 켜지는 범위",
+    left=170,
+)
+
+part.chain(
+    "58-15_cache",
+    "설정이 같으면 다시 켜지 않아요",
+    [
+        ("첫 테스트", "@DataJpaTest\n켜요", "shared"),
+        ("둘째 테스트", "@DataJpaTest\n그대로 써요", "good"),
+        ("셋째 테스트", "@MockkBean이 달라요\n새로 켜요", "shared"),
+    ],
+    note="가짜 빈, 프로필, 설정값이 하나라도 다르면 다른 것으로 봐요.",
+    desc="스프링 테스트 컨텍스트가 재사용되거나 새로 켜지는 조건",
+)
+
+part.branch(
+    "58-15_choose",
+    "어떤 테스트를 쓸까요?",
+    "무엇이 틀릴까 걱정되나요?",
+    [
+        ("계산과 규칙", "그냥 객체", "가장 많이 둬요", "good"),
+        ("주소와 JSON, 조회문", "슬라이스", "그 층만 켜요", "main"),
+        ("이어 붙인 모양", "@SpringBootTest", "큰길 몇 개만", "shared"),
+    ],
+    note="좁은 것으로 볼 수 있으면 좁은 것을 골라요.",
+    desc="걱정되는 부분에 따라 스프링 테스트의 범위를 고르는 물음",
+)
