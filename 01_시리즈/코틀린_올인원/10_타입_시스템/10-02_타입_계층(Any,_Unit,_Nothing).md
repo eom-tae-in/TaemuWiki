@@ -93,8 +93,8 @@ val port: Int = text?.toIntOrNull() ?: throw IllegalArgumentException("포트가
 > > 2. 숫자 1의 타입은 Int예요. Number를 지나 Any, 그리고 Any?까지 올라갈 수 있어요. 그래서 List<Any?>에 담겨요. (TypeHierarchy.kt 12행)
 > > 3. String은 String?의 자리에 들어가요. 클래스는 하나지만 타입은 둘이고, null을 허락하는 쪽이 위예요. (TypeHierarchy.kt 56행)
 > >     - 🔮 String?를 받는 함수에 String을 넣을 수 있을까요? → **돼요. String에서 String?로 가는 길이 있어요**. null일 수도 있는 자리에 null이 아닌 값을 넣는 것은 늘 안전해요.
-> > 4. 거꾸로 내려갈 수는 없어요. Any?의 값은 null일 수 있어서 Any 자리에 들어가지 못해요. 실제 오류: INITIALIZER_TYPE_MISMATCH — Initializer type mismatch: expected 'Any', actual 'Any?'. (TypeHierarchy.kt 6행)
-> > 5. Int에서 Long으로 가는 길도 없어요. 두 타입은 Number 아래에 나란히 있어요. 실제 오류: INITIALIZER_TYPE_MISMATCH — Initializer type mismatch: expected 'Long', actual 'Int'. (TypeHierarchy.kt 8행)
+> > 4. 거꾸로 내려갈 수는 없어요. Any?의 값은 null일 수 있어서 Any 자리에 들어가지 못해요. 실제 오류: INITIALIZER_TYPE_MISMATCH — Initializer type mismatch: expected 'Any', actual 'Any?'. (HierarchyRules.kt 6행)
+> > 5. Int에서 Long으로 가는 길도 없어요. 두 타입은 Number 아래에 나란히 있어요. 실제 오류: INITIALIZER_TYPE_MISMATCH — Initializer type mismatch: expected 'Long', actual 'Int'. (HierarchyRules.kt 8행)
 > >     - 🔮 Int를 Long 자리에 그대로 넣을 수 있을까요? → **안 돼요. 나란히 있는 타입이에요**. 담을 수 있는 수의 크기와 서브타입 관계는 다른 이야기예요. 코틀린은 변환을 적게 해요.
 > >
 > > **② 맨 아래의 Nothing**

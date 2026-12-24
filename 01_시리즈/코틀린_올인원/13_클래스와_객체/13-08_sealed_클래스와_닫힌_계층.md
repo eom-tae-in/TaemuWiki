@@ -103,7 +103,7 @@ fun receipt(payment: Payment): String = when (payment) {
 > > 3. 둘째 가지가 Transfer를 맡아요. 하나 남았어요. (SealedHierarchies.kt 15행)
 > > 4. 셋째 가지까지 있으면 빠진 종류가 없어요. else 없이도 when이 완전해요. (SealedHierarchies.kt 16행)
 > >     - 🔮 세 가지를 다 적었어요. else도 적어야 할까요? → **아니요. 더 올 수 있는 종류가 없어요**. 계층이 닫혀 있으니 컴파일러가 세어 보고 빠짐없다고 판단해요. else를 적으면 오히려 이 검사를 잃어요.
-> > 5. 다른 예에서 Point를 새로 더했어요. when은 그대로라 Point를 맡은 가지가 없어요. 실제 오류: NO_ELSE_IN_WHEN — 'when' expression must be exhaustive. Add the 'is Point' branch or an 'else' branch. (SealedHierarchies.kt 8·11행)
+> > 5. 다른 예에서 Point를 새로 더했어요. when은 그대로라 Point를 맡은 가지가 없어요. 실제 오류: NO_ELSE_IN_WHEN — 'when' expression must be exhaustive. Add the 'is Point' branch or an 'else' branch. (SealedRules.kt 8·11행)
 > >     - 🔮 종류를 하나 더하고 when을 고치지 않으면 어떻게 될까요? → **컴파일되지 않아요**. 빠진 가지가 있는 when 식은 컴파일되지 않아요. 고칠 곳을 실행 전에 모두 찾을 수 있어요.
 > >
 > > 화살표는 "이 종류는 Payment이다"라는 뜻이에요. 오류 문구는 SealedRules.kt를 Kotlin 2.5.0으로 컴파일해 얻은 실제 메시지예요.

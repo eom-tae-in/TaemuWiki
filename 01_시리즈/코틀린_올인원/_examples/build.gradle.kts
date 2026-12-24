@@ -26,6 +26,10 @@ tasks.register("verifyAll") {
         gradle.includedBuild("gradle-lab").task(":calendar:test"),
         gradle.includedBuild("gradle-lab").task(":planner:test"),
         gradle.includedBuild("gradle-lab").task(":app:jar"),
+        gradle.includedBuild("lifecycle-lab").task(":app:pack"),
+        gradle.includedBuild("convention-lab").task(":calendar:test"),
+        gradle.includedBuild("convention-lab").task(":planner:test"),
+        gradle.includedBuild("convention-lab").task(":app:jar"),
         gradle.includedBuild("recompile-lab").task(":kiosk:classes"),
     )
 }

@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { abs, listNotes, plan, readYaml, REG } from '../lib/repo.mjs';
+import { displayFileName } from '../../viz/engine/file-name.ts';
 
 export const name = '시각화 콜아웃';
 const HEAD = /^> \[!viz\][+-]?\s*(V\d\d)\b.*$/;
@@ -12,6 +13,14 @@ const HEAD = /^> \[!viz\][+-]?\s*(V\d\d)\b.*$/;
 function sceneJson(id) {
   const p = abs(`.tools/viz/dist/scenes/${id}.json`);
   return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : null;
+}
+
+/** 강조한 줄을 파일별로 묶는다: "app/build.gradle.kts 5·6행, settings.gradle.kts 2행" */
+function highlightedPlaces(highlights, shownFiles) {
+  const linesByFile = Map.groupBy(highlights, (highlight) => highlight.file);
+  return [...linesByFile]
+    .map(([file, group]) => `${displayFileName(file, shownFiles)} ${[...new Set(group.map((h) => h.line))].join('·')}행`)
+    .join(', ');
 }
 
 /** 장면 데이터 → 콜아웃 본문 줄 (제목 줄 제외) */
@@ -27,10 +36,10 @@ export function calloutBody(scene, pagesUrl) {
   scene.scenarios.forEach((sc, si) => {
     if (si > 0) out.push('> >');
     out.push(`> > **${sc.label}**${sc.note ? ` — ${sc.note}` : ''}`);
-    const file = sc.code[0]?.file?.split('/').at(-1);
+    const shownFiles = sc.code.map((block) => block.file);
     sc.steps.forEach((st, i) => {
-      const lines = [...new Set(st.highlights.map((h) => h.line))].join('·');
-      out.push(`> > ${i + 1}. ${st.caption}${lines && file ? ` (${file} ${lines}행)` : ''}`);
+      const places = highlightedPlaces(st.highlights, shownFiles);
+      out.push(`> > ${i + 1}. ${st.caption}${places ? ` (${places})` : ''}`);
       if (st.predict) out.push(`> >     - 🔮 ${st.predict.question} → **${st.predict.options[st.predict.answer]}**. ${st.predict.explain}`);
       for (const [layer, cap] of Object.entries(st.captions ?? {})) if (cap) out.push(`> >     - ${layerLabel(layer)}: ${cap}`);
     });

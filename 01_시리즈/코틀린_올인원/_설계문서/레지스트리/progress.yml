@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 157
+  planned: 151
   draft: 1
-  review: 318
+  review: 324
   verified: 0
   outdated: 0
 byPhase:
@@ -45,9 +45,9 @@ byPhase:
     outdated: 0
   '5':
     total: 59
-    planned: 31
+    planned: 25
     draft: 0
-    review: 28
+    review: 34
     verified: 0
     outdated: 0
   '6':
@@ -1569,6 +1569,11 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
+  - id: 46-01
+    file: 46-01_Gradle_핵심_개념과_빌드_단계
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
   - id: 46-02
     file: 46-02_Gradle_Kotlin_DSL
     status: review
@@ -1581,6 +1586,31 @@ written:
     checked_on: '2026-12-24'
   - id: 46-04
     file: 46-04_Kotlin_Gradle_플러그인(KGP)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 46-05
+    file: 46-05_멀티_모듈과_컨벤션_플러그인
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 46-06
+    file: 46-06_Gradle_빌드_성능
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 46-07
+    file: 46-07_그_밖의_빌드_도구
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 46-08
+    file: 46-08_재현_가능한_빌드
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 46-99
+    file: 46-99_Gradle과_빌드_복습
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
