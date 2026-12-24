@@ -737,3 +737,19 @@ sources:
   android-docs:architecture-recommendations: { url: "https://developer.android.com/topic/architecture/recommendations", kind: docs, checked: 2026-12-24, note: "WhileSubscribed(5000)" }
   androidx:lifecycle: { url: "https://developer.android.com/jetpack/androidx/releases/lifecycle", kind: docs, checked: 2026-12-24, note: "2.11.1, KMP와 viewModelScope 주입" }
   androidx:compose-runtime: { url: "https://developer.android.com/jetpack/androidx/releases/compose-runtime", kind: docs, checked: 2026-12-24, note: "1.13.1, 1.0.0은 2021-07-28" }
+  android-docs:compose-mental-model: { url: "https://developer.android.com/develop/ui/compose/mental-model", kind: docs, checked: 2026-12-24 }
+  android-docs:compose-lifecycle: { url: "https://developer.android.com/develop/ui/compose/lifecycle", kind: docs, checked: 2026-12-24 }
+  android-docs:compose-state: { url: "https://developer.android.com/develop/ui/compose/state", kind: docs, checked: 2026-12-24 }
+  android-docs:compose-state-hoisting: { url: "https://developer.android.com/develop/ui/compose/state-hoisting", kind: docs, checked: 2026-12-24 }
+  android-docs:compose-state-saving: { url: "https://developer.android.com/develop/ui/compose/state-saving", kind: docs, checked: 2026-12-24 }
+  android-docs:compose-side-effects: { url: "https://developer.android.com/develop/ui/compose/side-effects", kind: docs, checked: 2026-12-24 }
+  android-docs:compose-stability: { url: "https://developer.android.com/develop/ui/compose/performance/stability", kind: docs, checked: 2026-12-24 }
+  android-docs:compose-strong-skipping: { url: "https://developer.android.com/develop/ui/compose/performance/stability/strongskipping", kind: docs, checked: 2026-12-24 }
+  android-docs:compose-stability-diagnose: { url: "https://developer.android.com/develop/ui/compose/performance/stability/diagnose", kind: docs, checked: 2026-12-24 }
+  android-docs:compose-stability-fix: { url: "https://developer.android.com/develop/ui/compose/performance/stability/fix", kind: docs, checked: 2026-12-24 }
+  android-docs:compose-performance: { url: "https://developer.android.com/develop/ui/compose/performance", kind: docs, checked: 2026-12-24 }
+  android-docs:compose-bestpractices: { url: "https://developer.android.com/develop/ui/compose/performance/bestpractices", kind: docs, checked: 2026-12-24 }
+  android-docs:compose-phases: { url: "https://developer.android.com/develop/ui/compose/phases", kind: docs, checked: 2026-12-24 }
+  android-docs:compose-compiler-setup: { url: "https://developer.android.com/develop/ui/compose/compiler", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:compose-compiler-options: { url: "https://kotlinlang.org/docs/compose-compiler-options.html", kind: docs, checked: 2026-12-24 }
+  kotlin-repo:compose-stability: { url: "https://github.com/JetBrains/kotlin/blob/v2.5.0/plugins/compose/compiler-hosted/src/main/java/androidx/compose/compiler/plugins/kotlin/analysis/Stability.kt", kind: repo, checked: 2026-12-24, note: "인터페이스는 Unknown으로 다뤄요" }

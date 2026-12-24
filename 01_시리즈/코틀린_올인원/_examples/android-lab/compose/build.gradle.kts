@@ -3,9 +3,16 @@ plugins {
     kotlin("plugin.compose")
 }
 
+// region report
+composeCompiler {
+    reportsDestination = layout.buildDirectory.dir("compose-report")
+}
+// endregion
+
 dependencies {
     api(project(":screen"))
     api("androidx.compose.runtime:runtime:1.13.1")
+    api("androidx.compose.runtime:runtime-saveable:1.13.1")
     api("androidx.lifecycle:lifecycle-runtime-compose:2.11.1")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
 }
