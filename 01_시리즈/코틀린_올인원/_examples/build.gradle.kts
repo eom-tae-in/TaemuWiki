@@ -59,5 +59,8 @@ tasks.register("verifyAll") {
         gradle.includedBuild("server-lab").task(":spring:check"),
         gradle.includedBuild("server-lab").task(":exposed:check"),
         gradle.includedBuild("server-lab").task(":database:check"),
+        gradle.includedBuild("server-lab").task(":others:check"),
+        gradle.includedBuild("server-lab").task(":observe:check"),
+        gradle.includedBuild("server-lab").task(":startup:check"),
     )
 }

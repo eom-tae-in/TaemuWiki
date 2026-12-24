@@ -24,6 +24,7 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
     testImplementation("com.ninja-squad:springmockk:5.0.1")
     testImplementation("io.mockk:mockk:1.14.13")
+    testImplementation("io.micrometer:context-propagation")
 }
 
 // region compiler
@@ -36,3 +37,8 @@ kotlin {
     }
 }
 // endregion
+
+// 노트: 58-20. ../gradlew -p . :spring:processAot -Paot 로 스프링이 미리 만든 코드를 본다.
+if (providers.gradleProperty("aot").isPresent) {
+    apply(plugin = "org.springframework.boot.aot")
+}

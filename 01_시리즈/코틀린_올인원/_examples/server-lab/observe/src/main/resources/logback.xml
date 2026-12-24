@@ -1,0 +1,12 @@
+<configuration>
+    <appender name="console" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <!-- region pattern -->
+            <pattern>%d{HH:mm:ss} [%X{request:-없음}] %msg%n</pattern>
+            <!-- endregion -->
+        </encoder>
+    </appender>
+    <root level="INFO">
+        <appender-ref ref="console"/>
+    </root>
+</configuration>
