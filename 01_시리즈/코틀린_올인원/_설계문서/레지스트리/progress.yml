@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 145
+  planned: 138
   draft: 1
-  review: 330
+  review: 337
   verified: 0
   outdated: 0
 byPhase:
@@ -45,9 +45,9 @@ byPhase:
     outdated: 0
   '5':
     total: 59
-    planned: 19
+    planned: 12
     draft: 0
-    review: 40
+    review: 47
     verified: 0
     outdated: 0
   '6':
@@ -1689,6 +1689,41 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-23'
+  - id: 49-03
+    file: 49-03_JVM에서_JUnit_사용하기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 49-04
+    file: 49-04_power-assert_플러그인
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 49-05
+    file: 49-05_테스트_더블(페이크와_목)
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 49-06
+    file: 49-06_통합_테스트
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 49-07
+    file: 49-07_속성_기반_테스트와_스냅숏_테스트
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 49-08
+    file: 49-08_테스트_커버리지
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 49-99
+    file: 49-99_테스트_복습
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
   - id: 56-01
     file: 56-01_코틀린_관용구
     status: review
