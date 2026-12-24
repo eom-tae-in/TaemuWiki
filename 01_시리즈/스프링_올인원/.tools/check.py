@@ -7,9 +7,11 @@
 """
 import re
 import sys
+import unicodedata
 import xml.dom.minidom
 from pathlib import Path
 
+from escape_tilde import escape
 from sync import GENERATED, ROOT, load, strip_code
 
 VAULT = ROOT.parent.parent
@@ -24,6 +26,19 @@ def names():
         if ".git" in p.parts or "node_modules" in p.parts:
             continue
         out.update((p.name, p.stem))
+    return out
+
+
+def broken_bold(body):
+    """닫는 ** 앞이 문장부호이고 바로 뒤가 글자면 GitHub과 편집 화면에서 별표가 그대로 보인다."""
+    out = []
+    for line in body.split("\n"):
+        masked = re.sub(r"`[^`]*`", lambda m: "`" + "x" * (len(m[0]) - 2) + "`", line)
+        marks = [m.start() for m in re.finditer(r"(?<![*\\])\*\*(?!\*)", masked)]
+        for p in marks[1::2]:
+            before, after = line[p - 1], line[p + 2:p + 3]
+            if unicodedata.category(before)[0] in "PS" and after.isalnum():
+                out.append(line[max(0, p - 20):p + 6])
     return out
 
 
@@ -46,6 +61,10 @@ def check(ch, known):
     for line in body.split("\n"):
         if re.match(r"^[> ]*\|", line) and re.search(r"\[\[[^\]\\|]+\|", re.sub(r"`[^`]*`", "", line)):
             err.append(f"표 안 링크의 | 를 \\| 로: {line.strip()[:60]}")
+    for part in broken_bold(body):
+        err.append(f"별표가 그대로 보이는 굵은 글씨(뒤의 조사까지 감싸기): {part}")
+    if escape(text) != text:
+        err.append("한 문단에 물결표가 둘 이상이라 GitHub에서 취소선이 그어짐: escape_tilde.py 실행")
     if not re.search(r"⬅️ 이전: .*➡️ 다음: ", text.rstrip().split("\n")[-1]) and i not in ("00-01", "99-09"):
         err.append("마지막 줄에 이전/다음 링크가 없음")
     if fm["status"] != "완료":

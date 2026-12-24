@@ -558,7 +558,7 @@ messaging.convertAndSendToUser("taein", "/user/queue/orders", event);
 - [Spring Security Reference — WebSocket Security](https://docs.spring.io/spring-security/reference/servlet/integrations/websocket.html) — 확인 2026-11-05
 - [RFC 6455](https://www.rfc-editor.org/rfc/rfc6455) · [STOMP 1.2](https://stomp.github.io/stomp-specification-1.2.html)
 - 소스 대조: `spring-framework` v7.0.9 — 🔬 1~3의 📁 클래스, `SimpMessagingTemplate`, `SendToMethodReturnValueHandler`, `@since` 태그, 위키 릴리스 노트 / `spring-boot` v4.1.1 — `WebSocketMessagingAutoConfiguration`, 위키 3.3·4.0 릴리스 노트 / `spring-security` 7.1.1 — `WebSocketMessageBrokerSecurityConfiguration`, `MessageMatcherDelegatingAuthorizationManager`
-- 실행 확인: 4.1·4.3, 5.1~5.4, 함정 1(서버 2대, Docker RabbitMQ 4.4)~4, 🔬 1 채널 스레드, 문제 2 (Boot 4.1.1 · Tomcat 11.0.24 · Security 7.1.1 · JDK 21). 문제 1은 소스 대조
+- 실행 확인: 4.1·4.3, 5.1\~5.4, 함정 1(서버 2대, Docker RabbitMQ 4.4)\~4, 🔬 1 채널 스레드, 문제 2 (Boot 4.1.1 · Tomcat 11.0.24 · Security 7.1.1 · JDK 21). 문제 1은 소스 대조
 
 ---
 

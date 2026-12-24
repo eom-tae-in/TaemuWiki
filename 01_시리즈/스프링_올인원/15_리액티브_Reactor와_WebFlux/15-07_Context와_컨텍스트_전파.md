@@ -414,7 +414,7 @@ W2 spring.reactor.context-propagation=auto          = Context=req-42 / map 안 M
 - [Reactor Reference — Adding a Context to a Reactive Sequence](https://projectreactor.io/docs/core/release/reference/advancedFeatures/context.html) · [Context-Propagation Support](https://projectreactor.io/docs/core/release/reference/advanced-contextPropagation.html)
 - [Micrometer Context Propagation](https://docs.micrometer.io/context-propagation/reference/) · [Spring Boot — Logging · Correlation IDs](https://docs.spring.io/spring-boot/reference/actuator/tracing.html)
 - 소스 대조: `reactor-core` 3.8.7 `Context` · `FluxContextWrite` · `Hooks`, spring-security-core 7.1.1 `ReactiveSecurityContextHolder`(키 `SecurityContext.class`, `deferContextual`), reactor-core 3.0.7 · 3.1.0 · 3.3.0 · 3.4.0 · 3.5.0 · 3.5.3 jar의 `subscriberContext` · `contextWrite` · `contextCapture` · `enableAutomaticContextPropagation` 존재 여부, `spring-boot-reactor` 4.1.1 `ReactorAutoConfiguration`(바이트코드), Boot 3.2.0 autoconfigure jar의 `ReactorProperties$ContextPropagationMode`, `spring-core` 7.0.9 `PropagationContextElement`
-- 실행 확인: 연습 문제 1 (a)~(c), ThreadLocal 사라짐·누수(TL1·TL2), Context 규칙(CX1~CX7), context-propagation(CP0~CP4, MDC1·MDC2), WebFlux 필터 → 컨트롤러 MDC(W1 기본 / W2 `auto`) — JDK 21
+- 실행 확인: 연습 문제 1 (a)\~(c), ThreadLocal 사라짐·누수(TL1·TL2), Context 규칙(CX1\~CX7), context-propagation(CP0\~CP4, MDC1·MDC2), WebFlux 필터 → 컨트롤러 MDC(W1 기본 / W2 `auto`) — JDK 21
 - 코루틴 `PropagationContextElement`는 [[15-15_Kotlin_코루틴과_스프링|15-15]]에서 Kotlin 2.3.21로 실행 확인(없으면 `null`, 있으면 `t-main`, `spring.reactor.context-propagation=auto`면 suspend 컨트롤러에서도 복원)
 - 실행하지 않은 것: Micrometer Tracing 연동
 

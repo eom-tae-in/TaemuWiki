@@ -464,7 +464,7 @@ class PaymentKeyMissingFailureAnalyzer extends AbstractFailureAnalyzer<PaymentKe
 > | **4.0.1** | `deduce()` + 모듈별 `Deducer` (4.0.0까지 `deduceFromClasspath()`: WebFlux만 있고 MVC·Jersey가 없으면 REACTIVE) |
 > | **4.1** | `FailureAnalyzedException`. 순환 참조·오버라이딩 허용 플래그를 초기화자 **전**에 설정(4.0.x는 뒤) |
 >
-> 뼈대(Environment → 컨텍스트 → refresh → Runner)는 1.x 그대로이고, 변화는 **이벤트 세분화**(1.5~2.3) → **계측·확장 지점**(2.4~3.x) → **판정의 모듈 위임**(4.0.1)으로 쌓였어요.
+> 뼈대(Environment → 컨텍스트 → refresh → Runner)는 1.x 그대로이고, 변화는 **이벤트 세분화**(1.5\~2.3) → **계측·확장 지점**(2.4\~3.x) → **판정의 모듈 위임**(4.0.1)으로 쌓였어요.
 
 ---
 

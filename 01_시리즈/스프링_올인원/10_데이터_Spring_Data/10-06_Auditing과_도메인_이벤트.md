@@ -368,7 +368,7 @@ class NotificationEventHandler {
 > [!warning] ⚠️ 함정 2: 메인 클래스에 `@EnableJpaAuditing`
 > **증상**: 웹 계층만 띄우는 `@WebMvcTest`가 `JPA metamodel must not be empty` 같은 오류로 실패해요.
 > **원인**: 메인 클래스에 붙은 설정은 슬라이스 테스트에도 따라가요. JPA가 없는데 Auditing을 켜려고 해요.
-> **해결**: 5.1처럼 **별도 `@Configuration`**에 둬요. `@DataJpaTest`에서는 `@Import(JpaAuditingConfig.class)`로 불러요([[11-04_SpringBootTest와_슬라이스_테스트|11-04]]).
+> **해결**: 5.1처럼 **별도 `@Configuration`에** 둬요. `@DataJpaTest`에서는 `@Import(JpaAuditingConfig.class)`로 불러요([[11-04_SpringBootTest와_슬라이스_테스트|11-04]]).
 
 > [!warning] ⚠️ 함정 3: 비동기 스레드에서 사용자를 잃음
 > **증상**: `@Async` 메서드에서 저장하면 `createdBy`가 비어요.

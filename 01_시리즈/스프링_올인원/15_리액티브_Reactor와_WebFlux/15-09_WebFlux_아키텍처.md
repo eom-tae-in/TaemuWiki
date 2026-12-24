@@ -410,7 +410,7 @@ class CafeWebConfig implements WebFluxConfigurer {
 - [Spring Framework Reference — WebFlux: Overview · Reactive Core · DispatcherHandler](https://docs.spring.io/spring-framework/reference/web/webflux.html)
 - [Reactor Netty Reference — HTTP Server](https://projectreactor.io/docs/netty/release/reference/http-server.html)
 - 소스 대조: `spring-webflux` 7.0.9 `DispatcherHandler` · `AbstractMessageReaderArgumentResolver`, `spring-web` 7.0.9 `WebHttpHandlerBuilder` · `http.server.reactive` 어댑터 목록 · `ContentTooLargeException`, `spring-web` 6.2.0 jar의 어댑터 목록, `spring-core` 7.0.9 `AbstractDataBufferDecoder`, `reactor-netty-core` 1.3.7 `LoopResources`, Boot 3.5.0 · 4.1.1 설정 메타데이터
-- 실행 확인: 연습 문제 1(같은 경로면 `RouterFunction`이 응답), 구성(A0~A4), 요청 흐름(F1~F3), 코덱과 한도(C1~C5), Tomcat 위 WebFlux(S1), Boot 없는 HttpHandler(H1), 연결별 이벤트 루프(E1) — Boot 4.1.1 · JDK 21
+- 실행 확인: 연습 문제 1(같은 경로면 `RouterFunction`이 응답), 구성(A0\~A4), 요청 흐름(F1\~F3), 코덱과 한도(C1\~C5), Tomcat 위 WebFlux(S1), Boot 없는 HttpHandler(H1), 연결별 이벤트 루프(E1) — Boot 4.1.1 · JDK 21
 - 실행하지 않은 것: Jetty 위 WebFlux, 5.6 설정 예시, 🧪 1~3
 
 ---

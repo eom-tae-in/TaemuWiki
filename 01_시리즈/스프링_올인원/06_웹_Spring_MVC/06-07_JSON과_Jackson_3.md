@@ -176,7 +176,7 @@ Jackson 3는 **sealed 타입**의 `permits` 목록도 하위 타입 목록으로
 
 ## 5. 🟡 코드로 보기
 
-> 5.1은 순수 Jackson 3 프로그램, 5.2~5.3은 `spring-boot-starter-webmvc` 하나인 Boot 4.1.1 앱이에요. 5.2~5.3의 `package`·`import`는 생략했어요.
+> 5.1은 순수 Jackson 3 프로그램, 5.2\~5.3은 `spring-boot-starter-webmvc` 하나인 Boot 4.1.1 앱이에요. 5.2\~5.3의 `package`·`import`는 생략했어요.
 
 ### 5.1 최소 예제 — Jackson 3 맨손으로
 

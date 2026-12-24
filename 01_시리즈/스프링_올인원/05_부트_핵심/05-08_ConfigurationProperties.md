@@ -570,7 +570,7 @@ class StockAlertProperties {
 - Spring Boot Reference (확인 2026-11-05): [Type-safe Configuration Properties](https://docs.spring.io/spring-boot/reference/features/external-config.html#features.external-config.typesafe-configuration-properties) · [Configuration Metadata — Annotation Processor](https://docs.spring.io/spring-boot/specification/configuration-metadata/annotation-processor.html)
 - Spring Boot 위키 (확인 2026-11-05): [Relaxed Binding 2.0](https://github.com/spring-projects/spring-boot/wiki/Relaxed-Binding-2.0), 릴리스 노트 1.2·1.3·2.0·2.1·2.2·2.3·2.4·2.6·3.0·3.4·3.5·4.0·4.1, 3.0 Migration Guide
 - 소스 대조: `spring-boot` v4.1.1 — `context/properties` 패키지(`ConfigurationProperties`·`ConfigurationPropertiesSource`, 두 레지스트라, `ConfigurationPropertiesBeanRegistrar`·`ConfigurationPropertiesBean`·`ConstructorBound`·`ConfigurationPropertiesBindingPostProcessor`·`ConfigurationPropertiesBinder`·`ConversionServiceDeducer`), `bind/`(`Binder`·`ValueObjectBinder`·`JavaBeanBinder`·`DefaultBindConstructorProvider`·`ValidationBindHandler`), `ApplicationConversionService`, `BindFailureAnalyzer`, `ConfigurationPropertiesAutoConfiguration`, 프로세서의 `ConfigurationMetadataAnnotationProcessor`·`MetadataStore`·`ConfigurationPropertiesSourceResolver`
-- 실행 확인 (Boot 4.1.1 · JDK 21): 5장 예제·출력·실패 보고서, 메타데이터 JSON과 멀티 모듈 비교, 🧪 1~3, 4.4 프리픽스 오류, 오해 1·3, 함정 1~3, 문제 1·2
+- 실행 확인 (Boot 4.1.1 · JDK 21): 5장 예제·출력·실패 보고서, 메타데이터 JSON과 멀티 모듈 비교, 🧪 1\~3, 4.4 프리픽스 오류, 오해 1·3, 함정 1\~3, 문제 1·2
 
 ---
 

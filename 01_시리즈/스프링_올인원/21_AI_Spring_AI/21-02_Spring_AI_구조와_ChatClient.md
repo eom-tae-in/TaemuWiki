@@ -281,7 +281,7 @@ String answer = chatClient.prompt()
 > [!warning] ⚠️ 함정 2: 대답 없는 서버를 영원히 기다린다
 > **증상**: 연결은 됐는데 응답이 없어요. 40초를 기다려도 끊기지 않았어요(실행 확인).
 > **원인**: Ollama처럼 `RestClient`를 쓰는 모델은 읽기 제한 시간이 기본으로 없어요. OpenAI와 Anthropic 모듈은 60초예요.
-> **해결**: `spring.http.clients.read-timeout`을 정해요. 3초로 하니 3.4초에 끊겼어요. 단, 이 값은 앱의 다른 HTTP 호출에도 적용돼요. 모델 호출은 길어서 30~60초가 필요할 수 있으니 **따로 정한 `RestClient.Builder`**를 주는 게 좋아요.
+> **해결**: `spring.http.clients.read-timeout`을 정해요. 3초로 하니 3.4초에 끊겼어요. 단, 이 값은 앱의 다른 HTTP 호출에도 적용돼요. 모델 호출은 길어서 30~60초가 필요할 수 있으니 **따로 정한 `RestClient.Builder`를** 주는 게 좋아요.
 
 > [!warning] ⚠️ 함정 3: 잘린 답을 그대로 보여 준다
 > **증상**: "우리 카페는 2015년에 개업한 작은 공간이지만, 그 안에 담긴" 하고 끝나요.

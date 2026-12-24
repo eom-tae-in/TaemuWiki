@@ -225,7 +225,7 @@ class MenuServiceTest {
 > ✅ `isEqualTo`는 실패해요. `BigDecimal`의 `equals`는 소수점 자릿수까지 봐요. 금액은 `isEqualByComparingTo`로 비교해요.
 
 > [!failure] ❌ 오해 3: "`final` 클래스나 `static` 메서드는 목으로 못 만든다"
-> ✅ Mockito 5는 둘 다 돼요. `final class Stamp`도 바로 목이 됐어요. 다만 `mockStatic`이 필요해졌다면 그 `static` 호출을 밖으로 빼는 편이 거의 항상 나아요. 실험에서 `mockStatic(LocalDate.class)` 안의 `LocalDate.of(…)`는 **`null`**이 돼 버렸어요.
+> ✅ Mockito 5는 둘 다 돼요. `final class Stamp`도 바로 목이 됐어요. 다만 `mockStatic`이 필요해졌다면 그 `static` 호출을 밖으로 빼는 편이 거의 항상 나아요. 실험에서 `mockStatic(LocalDate.class)` 안의 `LocalDate.of(…)`는 **`null`이** 돼 버렸어요.
 
 ---
 

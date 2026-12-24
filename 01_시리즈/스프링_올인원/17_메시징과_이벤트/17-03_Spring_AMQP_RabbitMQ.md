@@ -229,7 +229,7 @@ Confirm confirm = correlation.getFuture().get(3, TimeUnit.SECONDS);
 > [!warning] ⚠️ 함정 5: 큐 설정을 바꿨더니 앱이 못 뜬다
 > **증상**: `PRECONDITION_FAILED - inequivalent arg 'x-dead-letter-exchange'`
 > **원인**: 이미 있는 큐와 **속성이 다르게** 선언하면 거절당해요. 큐의 속성은 나중에 못 바꿔요.
-> **해결**: 새 이름의 큐를 만들어 옮기거나, 바뀔 수 있는 설정은 브로커의 **정책(policy)**으로 관리해요.
+> **해결**: 새 이름의 큐를 만들어 옮기거나, 바뀔 수 있는 설정은 브로커의 **정책(policy)으로** 관리해요.
 
 **베스트 프랙티스 정리**
 - 이벤트는 토픽 익스체인지에 `무엇.어디.어떻게` 순서의 키로. 이름 규칙을 팀에서 먼저 정해요.

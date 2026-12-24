@@ -423,7 +423,7 @@ management:
 
 - [Spring Boot Reference — Production-ready Features: Endpoints](https://docs.spring.io/spring-boot/reference/actuator/endpoints.html) · [Monitoring and Management over HTTP](https://docs.spring.io/spring-boot/reference/actuator/monitoring.html)
 - 소스 대조: `spring-boot-actuator-autoconfigure` 4.1.1 설정 메타데이터(`management.endpoint.env.roles` 포함), spring-boot-actuator 3.0.0 · 3.2.0 · 3.3.0 jar의 `Show` · `ProcessInfoContributor` · `SbomEndpoint` · `Access` 존재 여부, `spring-boot-actuator` 3.4.0 · 3.5.0 · 4.0.0 · 4.1.1 `HeapDumpWebEndpoint`(`defaultAccess`) · `ShutdownEndpoint`, `spring-boot` 4.0.0 · 4.1.1 `ProcessInfo` · `SslInfo`
-- 실행 확인: 기본·전체 노출(A1·A2), env 마스킹·loggers 변경·커스텀 엔드포인트·info·threaddump(A3~A8), show-values·access(S1~S4), 관리 포트(M1·M2) — Boot 4.1.1 · JDK 21
+- 실행 확인: 기본·전체 노출(A1·A2), env 마스킹·loggers 변경·커스텀 엔드포인트·info·threaddump(A3\~A8), show-values·access(S1\~S4), 관리 포트(M1·M2) — Boot 4.1.1 · JDK 21
 - 연습 문제 1 실행 확인: (a) 404 · (b) 405 · (c) 404
 - 실행하지 않은 것: Spring Security와 `EndpointRequest` 체인(4.6 코드), SSL info, 5.5 설정 묶음 전체, 🧪 1~3
 

@@ -416,7 +416,7 @@ class PartnerHealth implements HealthIndicator {
 - [Spring Boot Reference — Health · Kubernetes Probes](https://docs.spring.io/spring-boot/reference/actuator/endpoints.html#actuator.endpoints.health) · [Application Availability](https://docs.spring.io/spring-boot/reference/features/spring-application.html#features.spring-application.application-availability)
 - [Kubernetes — Configure Liveness, Readiness and Startup Probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)
 - 소스 대조: `spring-boot-health` 4.0.0 · 4.1.1 설정 메타데이터와 클래스 목록, `spring-boot-actuator-autoconfigure` 3.5.0 메타데이터(`probes.enabled=false`), `spring-boot-actuator` 3.3.0 · 3.4.0 · 3.5.0 클래스 목록(`SslHealthIndicator`, `actuate.health.HealthIndicator`)
-- 실행 확인: 집계·HTTP 코드·사용자 정의 상태(H1~H8), 그룹·가용성 상태·추가 경로·liveness 오용(G1~G8), SSL 만료 임박(S1) — Boot 4.1.1 · JDK 21
+- 실행 확인: 집계·HTTP 코드·사용자 정의 상태(H1\~H8), 그룹·가용성 상태·추가 경로·liveness 오용(G1\~G8), SSL 만료 임박(S1) — Boot 4.1.1 · JDK 21
 - 실행하지 않은 것: 쿠버네티스 위 실제 프로브 동작, 5.4 매니페스트와 `CacheWarmer`, 🧪 1~3, 연습 문제(위 실험 규칙으로 판단)
 
 ---
