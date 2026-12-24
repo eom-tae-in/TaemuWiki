@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 134
+  planned: 129
   draft: 1
-  review: 341
+  review: 346
   verified: 0
   outdated: 0
 byPhase:
@@ -45,9 +45,9 @@ byPhase:
     outdated: 0
   '5':
     total: 59
-    planned: 8
+    planned: 3
     draft: 0
-    review: 51
+    review: 56
     verified: 0
     outdated: 0
   '6':
@@ -1741,6 +1741,31 @@ written:
     checked_on: '2026-12-24'
   - id: 50-04
     file: 50-04_빌드_문제_진단
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 51-01
+    file: 51-01_코딩_컨벤션
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 51-02
+    file: 51-02_정적_분석과_린터
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 51-03
+    file: 51-03_코드_포매팅
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 51-04
+    file: 51-04_KDoc과_Dokka
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 51-05
+    file: 51-05_CI_파이프라인_구성
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
