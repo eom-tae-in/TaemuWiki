@@ -30,10 +30,13 @@ include(
     "metaprogramming",  // kotlin-reflect와 메타데이터 예제 (22 파트)
     "serialization", // kotlinx.serialization 예제 (36 파트, 멀티플랫폼)
     "datetime",      // kotlinx-datetime 예제 (37 파트, 멀티플랫폼)
+    "libraries",     // kotlinx-io, atomicfu, 영속 컬렉션, kotlinx.html 예제 (38 파트, 멀티플랫폼)
+    "official-tour", // DataFrame과 kotlinx.rpc 맛보기 (38-06, JVM)
     "web-basics",    // JDK만으로 만든 작은 서버와 클라이언트 (06 파트)
     "compiler-lab",  // 컴파일러를 불러 단계별 결과와 옵션을 확인하는 예제 (47 파트)
     "previews",      // 실험 기능을 켜고 컴파일하는 예제 (23 파트)
     "benchmarks",    // 벤치마크 예제 (40-08). 검사에서는 컴파일만 한다
+    "platform-benchmarks",  // 같은 벤치마크를 JVM·JS·Wasm에서 재는 예제 (38-05). 검사에서는 컴파일만 한다
     "verifier",      // 컴파일 실패 기대·바이트코드 스냅숏 검사 도구
     "command-line",  // 명령줄 컴파일·스크립트 예제 (08-04, 08-05)
 )

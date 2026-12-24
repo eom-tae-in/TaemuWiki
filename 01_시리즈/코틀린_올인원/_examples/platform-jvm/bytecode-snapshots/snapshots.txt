@@ -20,3 +20,4 @@ inline-shapes   | interop.compiled.InlineShapesKt               | default
 collection-shapes | interop.compiled.CollectionShapesKt interop.compiled.OneBook interop.compiled.Shelf | default
 dynamic-shapes  | interop.compiled.DynamicShapesKt interop.compiled.StartupKt interop.compiled.Alarm | default
 serializer-shapes | ser.Ticket ser.Ticket$* | default
+atomic-shapes   | libs.VisitorCounter libs.StandardCounter         | default
