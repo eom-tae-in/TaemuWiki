@@ -437,7 +437,7 @@ get  /api/menus    200 application/json · 404, 409 application/problem+json
 
 > [!info]- 🔬 깊이 보기 3 — `Location`의 주소는 누가 정할까 (펼치기)
 > `UriComponentsBuilder`를 메서드 인자로 받으면, 스프링이 **지금 온 요청**의 프로토콜, 호스트, 포트를 채워서 줘요. 그래서 `localhost:8080`이 나왔어요.
-> 앞에 로드 밸런서가 있으면 문제가 생겨요. 요청은 로드 밸런서에서 온 것처럼 보이니 `http://10.0.1.7:8080/…` 같은 안쪽 주소가 나가요. `server.forward-headers-strategy=framework`를 주면 `X-Forwarded-Host`를 보고 바깥 주소로 만들어요. 7단계에서 배포할 때 다시 만나요.
+> 앞에 로드 밸런서가 있으면 문제가 생겨요. 요청은 로드 밸런서에서 온 것처럼 보이니 `http://10.0.1.7:8080/…` 같은 안쪽 주소가 나가요. `server.request.header.forwarded.strategy=framework`(4.1까지는 `server.forward-headers-strategy`)를 주면 `X-Forwarded-Host`를 보고 바깥 주소로 만들어요. 7단계에서 배포할 때 다시 만나요.
 
 ---
 

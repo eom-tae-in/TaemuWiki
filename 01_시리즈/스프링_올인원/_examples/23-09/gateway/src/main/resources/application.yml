@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: gateway
+  threads:
+    virtual:
+      enabled: true                 # 기다리는 게 일이라 가상 스레드가 잘 맞아요
+  http:
+    clients:
+      connect-timeout: 1s
+      read-timeout: 5s              # 정하지 않으면 안쪽이 멈출 때 문도 같이 멈춰요
+      imperative:
+        factory: http-components    # 5초 동안 "조용하면" 끊어요. JDK 클라이언트는 5초 안에 "다 안 끝나면" 끊어요
+
+server:
+  port: 8000
+
+gateway:
+  cafe: http://localhost:8080
+  payment: http://localhost:8082
+  barista: http://localhost:8084
+
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        wait-duration-in-open-state: 5s          # 기본값은 60초. 안쪽이 나았는데 문만 1분 더 닫혀 있어요
+        permitted-number-of-calls-in-half-open-state: 3
+  timelimiter:
+    configs:
+      default:
+        timeout-duration: 2s
+
+management:
+  server:
+    port: 8001
+  opentelemetry:
+    resource-attributes:
+      service.instance.id: ${HOSTNAME:local}

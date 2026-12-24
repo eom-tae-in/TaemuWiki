@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17      # PostgreSQL 17에 벡터 확장을 더한 것
+    environment:
+      POSTGRES_DB: cafe
+      POSTGRES_USER: cafe
+      POSTGRES_PASSWORD: cafe
+    volumes:
+      - ./databases.sql:/docker-entrypoint-initdb.d/databases.sql:ro      # 서비스마다 DB와 계정을 따로 만들어요
+    ports:
+      - "5432:5432"
+  kafka:
+    image: apache/kafka:4.2.1
+    ports:
+      - "9092:9092"
+  card:                              # 연습용 카드사
+    image: eclipse-temurin:21-jdk-alpine
+    command: java /card/FakeCard.java
+    volumes:
+      - ./card:/card:ro
+    ports:
+      - "8099:8099"
+  ollama:
+    image: ollama/ollama             # 모델 서버. 처음 한 번 ./models.sh로 모델을 받아요
+    environment:
+      OLLAMA_KEEP_ALIVE: 30m         # 쉬는 동안에도 모델을 메모리에 둬요
+    volumes:
+      - ollama:/root/.ollama
+    ports:
+      - "11434:11434"
+  lgtm:
+    image: grafana/otel-lgtm:latest
+    ports:
+      - "3000:3000"                  # 그라파나 (admin / admin)
+      - "4318:4318"                  # OTLP
+    volumes:
+      - ./cafe/monitoring:/monitoring:ro
+      - ./cafe/monitoring/grafana.yml:/otel-lgtm/grafana/conf/provisioning/dashboards/cafe.yml:ro
+
+volumes:
+  ollama:

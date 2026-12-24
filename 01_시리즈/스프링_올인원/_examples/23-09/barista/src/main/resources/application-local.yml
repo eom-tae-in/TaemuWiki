@@ -1,0 +1,8 @@
+spring:
+  flyway:
+    locations: classpath:db/migration, classpath:db/sample      # 연습용 메뉴 수첩과 후기까지
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
