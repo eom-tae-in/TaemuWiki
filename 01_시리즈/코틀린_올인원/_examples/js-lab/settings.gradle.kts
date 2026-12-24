@@ -17,3 +17,4 @@ include("kiosk")   // 41-01 실행 순서, 41-03 자바스크립트 패키지 �
 include("menu")    // 41-02 모듈, 41-03 코틀린을 내보내기
 include("numbers") // 41-04 같은 코드를 JVM과 JS에서 견주기
 include("output")  // 41-06 만들어진 코드 읽기
+include("orders")  // 62-15 JSON을 지나며 바뀌는 주문 번호

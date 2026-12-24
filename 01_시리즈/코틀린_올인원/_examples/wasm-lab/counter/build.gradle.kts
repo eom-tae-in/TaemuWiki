@@ -13,4 +13,6 @@ kotlin {
 }
 // endregion
 
-kotlin.sourceSets.wasmJsTest.dependencies { implementation(kotlin("test")) }
+kotlin {
+    sourceSets.wasmJsTest.dependencies { implementation(kotlin("test")) }
+}

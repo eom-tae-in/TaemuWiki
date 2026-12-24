@@ -72,6 +72,7 @@ tasks.register("verifyAll") {
         gradle.includedBuild("js-lab").task(":menu:check"),
         gradle.includedBuild("js-lab").task(":numbers:check"),
         gradle.includedBuild("js-lab").task(":output:check"),
+        gradle.includedBuild("js-lab").task(":orders:check"),
         gradle.includedBuild("wasm-lab").task(":counter:check"),
         gradle.includedBuild("wasm-lab").task(":clock:check"),
         gradle.includedBuild("wasm-lab").task(":door:check"),
@@ -86,5 +87,6 @@ tasks.register("verifyAll") {
         gradle.includedBuild("library-lab").task(":bangeum:check"),
         gradle.includedBuild("library-lab").task(":chat:check"),
         gradle.includedBuild("library-lab").task(":compat:check"),
+        gradle.includedBuild("case-lab").task(":cafe:check"),
     )
 }

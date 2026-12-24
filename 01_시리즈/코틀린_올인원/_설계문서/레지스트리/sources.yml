@@ -468,6 +468,8 @@ sources:
   gradle-docs:build-cache: { url: "https://docs.gradle.org/current/userguide/build_cache.html", kind: docs, checked: 2026-12-24, note: "기본은 꺼짐" }
   gradle-docs:daemon: { url: "https://docs.gradle.org/current/userguide/gradle_daemon.html", kind: docs, checked: 2026-12-24, note: "3시간 쉬면 꺼짐" }
   gradle-docs:performance: { url: "https://docs.gradle.org/current/userguide/performance.html", kind: docs, checked: 2026-12-24 }
+  gradle-docs:configuration-cache-requirements: { url: "https://docs.gradle.org/current/userguide/configuration_cache_requirements.html", kind: docs, checked: 2026-12-25, note: "구성하는 동안 바깥 프로그램을 부르지 않기" }
+  gradle-docs:task-best-practices: { url: "https://docs.gradle.org/current/userguide/best_practices_tasks.html", kind: docs, checked: 2026-12-25, note: "구성하는 동안 의존성을 풀지 않기" }
   gradle-docs:structuring-best-practices: { url: "https://docs.gradle.org/current/userguide/best_practices_structuring_builds.html", kind: docs, checked: 2026-12-24, note: "buildSrc보다 build-logic" }
   gradle-docs:sharing-build-logic: { url: "https://docs.gradle.org/current/userguide/sharing_build_logic_between_subprojects.html", kind: docs, checked: 2026-12-24, note: "subprojects 피하기" }
   gradle-docs:precompiled-plugins: { url: "https://docs.gradle.org/current/userguide/implementing_gradle_plugins_precompiled.html", kind: docs, checked: 2026-12-24 }
@@ -550,6 +552,8 @@ sources:
   mdn:cors: { url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS", kind: docs, checked: 2026-12-24 }
   mdn:dom: { url: "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model", kind: docs, checked: 2026-12-24 }
   mdn:microtask-guide: { url: "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide", kind: docs, checked: 2026-12-24 }
+  mdn:json-parse: { url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse", kind: docs, checked: 2026-12-25, note: "큰 수는 글자로 보내라는 안내" }
+  mdn:max-safe-integer: { url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER", kind: docs, checked: 2026-12-25 }
   ietf:idempotency-key: { url: "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/", kind: spec, checked: 2026-12-24, note: "표준 초안" }
   kotlin-docs:time-measurement: { url: "https://kotlinlang.org/docs/time-measurement.html", kind: docs, checked: 2026-12-24 }
   kotlin-docs:uuids: { url: "https://kotlinlang.org/docs/uuids.html", kind: docs, checked: 2026-12-24, note: "2.5.0에서도 generateV4·V7을 실험적이라고 적어 둠. API 레퍼런스와 다름" }
@@ -576,6 +580,8 @@ sources:
   repo:kotlinx-serialization: { url: "https://github.com/Kotlin/kotlinx.serialization", kind: repo, checked: 2026-12-24 }
   repo:kotlinx-serialization-formats: { url: "https://github.com/Kotlin/kotlinx.serialization/blob/v1.13.0/formats/README.md", kind: repo, checked: 2026-12-24 }
   repo:kotlinx-serialization-json: { url: "https://github.com/Kotlin/kotlinx.serialization/blob/v1.13.0/formats/json/commonMain/src/kotlinx/serialization/json/Json.kt", kind: repo, checked: 2026-12-24 }
+  serialization-api:long-as-string: { url: "https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-core/kotlinx.serialization.builtins/-long-as-string-serializer/", kind: api, checked: 2026-12-25 }
+  serialization-api:decode-from-dynamic: { url: "https://kotlinlang.org/api/kotlinx.serialization/kotlinx-serialization-json/kotlinx.serialization.json/decode-from-dynamic.html", kind: api, checked: 2026-12-25, note: "2^53-1보다 큰 Long은 거절" }
   repo:kotlinx-datetime: { url: "https://github.com/Kotlin/kotlinx-datetime", kind: repo, checked: 2026-12-24, note: "0.9.1, 베타. 타입 고르기, 이전 안내, 시간대 자료" }
   repo:kotlinx-datetime-changelog: { url: "https://github.com/Kotlin/kotlinx-datetime/blob/master/CHANGELOG.md", kind: repo, checked: 2026-12-24, note: "0.7.0 Instant 이전, 0.9.0 시간대·TransitionHandler" }
   kotlin-api:kotlin.time.Instant: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-instant/", kind: api, checked: 2026-12-24 }
