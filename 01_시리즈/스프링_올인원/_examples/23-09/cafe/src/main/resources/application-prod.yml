@@ -1,0 +1,20 @@
+management:
+  tracing:
+    sampling:
+      probability: 0.1                    # 열에 하나만. 오류가 난 요청을 다 남기려면 수집기에서 골라요
+
+logging:
+  structured:
+    format:
+      console: ecs                        # 한 줄에 JSON 하나. 수집기가 읽기 좋아요
+  level:
+    cafe: info
+
+server:
+  request:
+    header:
+      forwarded:
+        strategy: web-server            # 앞단이 알려 준 원래 주소(https)를 믿어요
+
+cafe:
+  shutdown-delay: 5s                      # 손님을 그만 보내라는 소식이 퍼질 시간

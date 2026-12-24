@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: payment
+  datasource:
+    url: jdbc:postgresql://localhost:5432/payment        # 카페와 다른 DB예요. 서로의 표를 못 봐요
+    username: payment
+    password: payment
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      auto-offset-reset: earliest
+    listener:
+      observation-enabled: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:8080/oauth2/jwks    # 카페의 공개 키. 확인만 할 수 있어요
+  task:
+    scheduling:
+      pool:
+        size: 3                                             # 카드사를 기다리는 동안에도 편지는 나가요
+  cloud:
+    circuitbreaker:
+      resilience4j:
+        disable-thread-pool: true                           # 시간 제한은 HTTP 클라이언트가 맡아요
+
+server:
+  port: 8082
+
+management:
+  server:
+    port: 8083
+  endpoints:
+    web:
+      exposure:
+        include: health, metrics
+  observations:
+    enable:
+      tasks.scheduled.execution: false
+  opentelemetry:
+    resource-attributes:
+      service.instance.id: ${HOSTNAME:local}
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      card:
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        slow-call-duration-threshold: 2s
+        slow-call-rate-threshold: 80
+        wait-duration-in-open-state: 10s
+        automatic-transition-from-open-to-half-open-enabled: true     # 열려 있는 동안은 부르지 않으니 시계가 닫아 줘야 해요
+
+payment:
+  card:
+    url: http://localhost:8099
+    connect-timeout: 1s
+    read-timeout: 3s
+  worker-interval: 200ms
+  outbox-interval: 200ms

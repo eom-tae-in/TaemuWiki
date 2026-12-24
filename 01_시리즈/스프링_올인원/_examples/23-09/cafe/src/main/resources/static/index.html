@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Spring Café</title>
+<h1>☕ Spring Café</h1>
+<p id="who"><a href="/login">로그인</a></p>
+<ul id="menus"></ul>
+<h2>내 주문</h2>
+<ul id="orders"></ul>
+<h2>바리스타에게 묻기</h2>
+<div id="chat"></div>
+<form id="ask"><input name="text" maxlength="500" size="40" placeholder="많이 안 단 음료 있어요?" required> <button>묻기</button></form>
+
+<script type="module">
+let accessToken = null;                                       // 메모리에만 둬요. 새로고침하면 다시 받아요
+
+const cookie = name => document.cookie.split('; ').find(c => c.startsWith(name + '='))?.split('=')[1];
+
+async function renew() {                                      // 세션이 살아 있으면 새 출입증을 받아요
+    const response = await fetch('/auth/token', { method: 'POST', headers: { 'X-XSRF-TOKEN': cookie('XSRF-TOKEN') ?? '' } });
+    accessToken = response.ok ? (await response.json()).accessToken : null;
+    return response.ok;
+}
+
+async function api(path, options = {}, retry = true) {
+    const headers = { 'Content-Type': 'application/json', ...(accessToken && { Authorization: `Bearer ${accessToken}` }) };
+    const response = await fetch(path, { ...options, headers });
+    if (response.status === 401 && retry && await renew()) return api(path, options, false);
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.detail);
+    return body;
+}
+
+const item = (text, label, onclick) => {
+    const li = document.createElement('li');
+    li.append(text + ' ', Object.assign(document.createElement('button'), { textContent: label, onclick }));
+    return li;                                                // textContent와 append는 글자를 태그로 읽지 않아요
+};
+
+async function showOrders() {
+    const { orders } = await api('/api/orders');
+    document.querySelector('#orders').replaceChildren(...orders.map(o =>
+        item(`${o.id}번 ${o.lines.map(l => l.menuName).join(', ')} ${o.finalPrice}원 ${o.status}`, '취소',
+            () => api(`/api/orders/${o.id}/cancel`, { method: 'POST' }).then(showOrders, e => alert(e.message)))));
+}
+
+async function* events(response) {                             // EventSource는 GET만 할 수 있어서 직접 읽어요
+    const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+    let rest = '';
+    for (let part = await reader.read(); !part.done; part = await reader.read()) {
+        const blocks = (rest + part.value).split('\n\n');
+        rest = blocks.pop();
+        for (const block of blocks) {
+            const data = block.match(/^data:(.*)$/m);         // 심장 박동(":beat")에는 data가 없어요
+            if (data) yield [block.match(/^event:(.*)$/m)[1], JSON.parse(data[1])];
+        }
+    }
+}
+
+const say = (who, text) => {
+    const p = Object.assign(document.createElement('p'), { textContent: `${who}: ${text}` });
+    document.querySelector('#chat').append(p);
+    return p;
+};
+
+let room = null;
+async function ask(text) {
+    say('나', text);
+    let answer = say('바리스타', '');
+    room ??= (await api('/api/chats', { method: 'POST' })).id;
+    const send = () => fetch(`/api/chats/${room}/messages`, { method: 'POST', body: JSON.stringify({ text }),
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken}` } });
+    let response = await send();
+    if (response.status === 401 && await renew()) response = await send();
+    if (!response.ok) return answer.append((await response.json()).detail);
+    for await (const [event, data] of events(response)) {
+        if (event === 'words') answer.append(data.text);
+        if (event === 'sorry') say('⚠️', data.text);
+        if (event === 'sources') answer = say('바리스타', '');       // 도구를 쓴 뒤의 말은 새 줄에
+        if (event === 'cards') data.menus.forEach(m => say('📋', `${m.name} ${m.price}원 · 알레르기 재료: ${m.allergens || (m.allergens === null ? '직원에게 확인' : '없음')}`));
+        if (event === 'order') showDraft(data.draft);
+    }
+}
+
+function showDraft({ lines, total }) {                        // 주문은 모델이 아니라 이 버튼이 해요
+    const text = lines.map(l => `${l.menu} ${l.quantity}개${l.allergens ? ` (${l.allergens})` : ''}`).join(', ');
+    const body = JSON.stringify({ lines: lines.map(l => ({ menuId: l.menuId, quantity: l.quantity })) });
+    const row = item(`🧾 ${text} 합계 ${total}원`, '이대로 주문', event => {
+        event.target.disabled = true;
+        api('/api/orders', { method: 'POST', body }).then(showOrders, e => alert(e.message));
+    });
+    document.querySelector('#chat').append(row);
+}
+
+document.querySelector('#ask').onsubmit = event => {
+    event.preventDefault();
+    const text = event.target.text.value;
+    event.target.reset();
+    ask(text).catch(e => say('바리스타', e.message));
+};
+
+const menus = await api('/api/menus');
+document.querySelector('#menus').replaceChildren(...menus.map(m => item(`${m.name} ${m.price}원`, '주문',
+    () => api('/api/orders', { method: 'POST', body: JSON.stringify({ lines: [{ menuId: m.id, quantity: 1 }] }) })
+        .then(showOrders, e => alert(e.message)))));
+
+if (await renew()) {
+    const me = await api('/api/members/me');
+    document.querySelector('#who').textContent = `${me.name}님 (${me.grade})`;
+    await showOrders();
+}
+</script>
+</html>

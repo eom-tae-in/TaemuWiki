@@ -11,7 +11,10 @@ logging:
     cafe: info
 
 server:
-  forward-headers-strategy: native        # 앞단이 알려 준 원래 주소(https)를 믿어요
+  request:
+    header:
+      forwarded:
+        strategy: web-server            # 앞단이 알려 준 원래 주소(https)를 믿어요
 
 cafe:
   shutdown-delay: 5s                      # 손님을 그만 보내라는 소식이 퍼질 시간

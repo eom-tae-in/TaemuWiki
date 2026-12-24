@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: barista
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/barista
+    username: barista
+    password: barista
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:8080/oauth2/jwks
+  mvc:
+    problemdetails:
+      enabled: true                                         # 거절한 이유를 detail에 담아 화면까지 보내요
+    async:
+      request-timeout: 2m                                   # 모델의 답은 길어요. 기본은 30초(톰캣)
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: qwen3.5:4b
+        think: false
+        temperature: 0
+        num-predict: 300                                    # 답의 최대 길이. 작은 모델은 끝없이 말할 때가 있어요
+      embedding:
+        model: qwen3-embedding:0.6b
+    session:
+      repository:
+        jdbc:
+          initialize-schema: never                          # 표는 Flyway가 만들어요
+    mcp:
+      server:
+        name: spring-cafe
+        version: 0.9.0
+        protocol: MODERN
+
+server:
+  port: 8084
+
+management:
+  server:
+    port: 8085
+  endpoints:
+    web:
+      exposure:
+        include: health, metrics
+  observations:
+    enable:
+      tasks.scheduled.execution: false
+  opentelemetry:
+    resource-attributes:
+      service.instance.id: ${HOSTNAME:local}
+
+barista:
+  cafe:
+    url: http://localhost:8080
+  index-interval: 1s
+  budget:
+    daily-tokens: 50000
