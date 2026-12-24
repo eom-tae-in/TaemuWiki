@@ -1,0 +1,8 @@
+public final class masking/MaskingKt {
+	public static final fun mask (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun mask (Ljava/lang/String;I)Ljava/lang/String;
+}
+
+public abstract interface annotation class masking/Secret : java/lang/annotation/Annotation {
+}
+

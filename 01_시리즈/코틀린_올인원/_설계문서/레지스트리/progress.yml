@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 52
+  planned: 51
   draft: 1
-  review: 423
+  review: 424
   verified: 0
   outdated: 0
 byPhase:
@@ -66,9 +66,9 @@ byPhase:
     outdated: 0
   '8':
     total: 14
-    planned: 1
+    planned: 0
     draft: 0
-    review: 13
+    review: 14
     verified: 0
     outdated: 0
   '9':
@@ -111,6 +111,11 @@ written:
     checked_on: '2026-12-25'
   - id: 00-09
     file: 00-09_안드로이드·Compose_경로
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 00-11
+    file: 00-11_라이브러리·컴파일러_심화_경로
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-25'
