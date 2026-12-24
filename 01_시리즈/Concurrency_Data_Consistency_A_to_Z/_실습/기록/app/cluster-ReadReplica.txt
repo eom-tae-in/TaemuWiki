@@ -1,0 +1,4 @@
+[PostgreSQL 17, 복제본은 2초 늦음]
+  원본에 승인한 직후: 원본 HELD·8, 복제본 AVAILABLE·7
+  위치를 확인하며 기다린 뒤: 복제본 HELD·8, 2.1초 걸림
+  반납한 뒤 번갈아 읽기: 원본 AVAILABLE·9, 복제본 HELD·8, 원본 AVAILABLE·9

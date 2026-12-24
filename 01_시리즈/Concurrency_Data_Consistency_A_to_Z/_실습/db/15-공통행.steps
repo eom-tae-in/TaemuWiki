@@ -1,0 +1,19 @@
+levels: READ COMMITTED, REPEATABLE READ
+note: 공통 행의 번호를 먼저 읽고, 닫기 전에 그 번호가 그대로인지 확인하며 올려요
+setup: stations.sql
+A: BEGIN
+B: BEGIN
+A: SELECT gate_version FROM service_area WHERE tenant_id='A'
+B: SELECT gate_version FROM service_area WHERE tenant_id='A'
+A: SELECT COUNT(*) FROM station_service WHERE tenant_id='A' AND is_open=1
+B: SELECT COUNT(*) FROM station_service WHERE tenant_id='A' AND is_open=1
+A: UPDATE service_area SET gate_version=gate_version+1 WHERE tenant_id='A' AND gate_version=0
+B: UPDATE service_area SET gate_version=gate_version+1 WHERE tenant_id='A' AND gate_version=0
+A: UPDATE station_service SET is_open=0, revision=revision+1 WHERE tenant_id='A' AND station_id='S1' AND is_open=1 AND revision=0
+A: COMMIT
+B: ROLLBACK
+B: BEGIN
+B: SELECT gate_version FROM service_area WHERE tenant_id='A'
+B: SELECT COUNT(*) FROM station_service WHERE tenant_id='A' AND is_open=1
+B: ROLLBACK
+end: SELECT COUNT(*) FROM station_service WHERE tenant_id='A' AND is_open=1

@@ -1,0 +1,10 @@
+[재진입] outer() = 2
+[시간 한도] 락을 500ms 동안 쥔 스레드가 있을 때
+   200ms만 기다림: false (200ms대)
+   1000ms까지 기다림: true
+[인터럽트] 락을 기다리는 스레드에 interrupt()를 보냈을 때
+   synchronized:      계속 기다려요 (BLOCKED)
+   lockInterruptibly: 바로 그만뒀어요
+[finally 없음] 예외가 난 스레드가 끝난 뒤
+   예외: 승인 기록 실패
+   스레드는 TERMINATED, 락은 아직 잠김=true, 다른 스레드의 tryLock=false

@@ -1,0 +1,11 @@
+levels: REPEATABLE READ
+note: 조회는 옛 사진을, 갱신은 지금 값을 봐요
+setup: schema.sql
+A: BEGIN
+A: SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+B: UPDATE bike SET version_no=20 WHERE tenant_id='A' AND bike_id='B17'
+A: SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+A: UPDATE bike SET version_no=version_no+1 WHERE tenant_id='A' AND bike_id='B17'
+A: SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+A: COMMIT
+end: SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'

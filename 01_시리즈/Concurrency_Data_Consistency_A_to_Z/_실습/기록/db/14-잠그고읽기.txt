@@ -1,0 +1,14 @@
+[MySQL 8.4 · REPEATABLE READ]
+  A  BEGIN
+  A  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  7
+  B  UPDATE bike SET version_no=8 WHERE tenant_id='A' AND bike_id='B17'  →  1행
+  A  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  7
+  A  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR UPDATE  →  8
+  A  ROLLBACK
+[PostgreSQL 17 · REPEATABLE READ]
+  A  BEGIN ISOLATION LEVEL REPEATABLE READ
+  A  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  7
+  B  UPDATE bike SET version_no=8 WHERE tenant_id='A' AND bike_id='B17'  →  1행
+  A  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  7
+  A  SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR UPDATE  →  오류 40001: could not serialize access due to concurrent update
+  A  ROLLBACK

@@ -1,0 +1,8 @@
+[MySQL 8.4]
+  자전거가 바뀜: 방송을 들은 서버 1대, A가 보는 값 8:HELD, C가 보는 값 7:AVAILABLE
+  C가 다시 이으며 비우면: 8:HELD
+  끊긴 줄 모르고 3초가 지나면(유효기간): 바로는 8:HELD, 3초 뒤 9:AVAILABLE
+[PostgreSQL 17]
+  자전거가 바뀜: 방송을 들은 서버 1대, A가 보는 값 8:HELD, C가 보는 값 7:AVAILABLE
+  C가 다시 이으며 비우면: 8:HELD
+  끊긴 줄 모르고 3초가 지나면(유효기간): 바로는 8:HELD, 3초 뒤 9:AVAILABLE

@@ -1,0 +1,12 @@
+[MySQL 8.4]
+  락: 그대로 부르면 200번 중 한 대가 사라진 적 0번
+  락: 이미 열린 트랜잭션 안에서 부르면 200번 중 198번
+  락: NEVER로 막아 두면: IllegalTransactionStateException
+  화면 번호: 엔티티의 번호를 7로 바꿔 둠             결과 성공                       DB 사용 불가·9
+  화면 번호: 읽은 번호를 직접 견줌                 결과 OptimisticLockException  DB 사용 가능·8
+[PostgreSQL 17]
+  락: 그대로 부르면 200번 중 한 대가 사라진 적 0번
+  락: 이미 열린 트랜잭션 안에서 부르면 200번 중 196번
+  락: NEVER로 막아 두면: IllegalTransactionStateException
+  화면 번호: 엔티티의 번호를 7로 바꿔 둠             결과 성공                       DB 사용 불가·9
+  화면 번호: 읽은 번호를 직접 견줌                 결과 OptimisticLockException  DB 사용 가능·8

@@ -1,0 +1,12 @@
+levels: READ COMMITTED, REPEATABLE READ
+note: 열린 대여소를 모두 잠그고 나서 세요. 먼저 사진을 찍어 두면 어떻게 될까요
+setup: stations.sql
+A: BEGIN
+B: BEGIN
+A: SELECT station_id FROM station_service WHERE tenant_id='A' AND is_open=1 ORDER BY station_id FOR UPDATE
+B: SELECT station_id FROM station_service WHERE tenant_id='A' AND is_open=1 ORDER BY station_id FOR UPDATE
+A: UPDATE station_service SET is_open=0, revision=revision+1 WHERE tenant_id='A' AND station_id='S1' AND is_open=1 AND revision=0
+A: COMMIT
+B: SELECT COUNT(*) FROM station_service WHERE tenant_id='A' AND is_open=1
+B: ROLLBACK
+end: SELECT COUNT(*) FROM station_service WHERE tenant_id='A' AND is_open=1

@@ -1,0 +1,12 @@
+levels: READ COMMITTED, REPEATABLE READ, SERIALIZABLE
+note: 저마다 두 곳이 열려 있는 것을 보고 자기 쪽을 닫아요. 한 곳은 남아야 해요
+setup: stations.sql
+A: BEGIN
+B: BEGIN
+A: SELECT COUNT(*) FROM station_service WHERE tenant_id='A' AND is_open=1
+B: SELECT COUNT(*) FROM station_service WHERE tenant_id='A' AND is_open=1
+A: UPDATE station_service SET is_open=0, revision=revision+1 WHERE tenant_id='A' AND station_id='S1' AND is_open=1 AND revision=0
+B: UPDATE station_service SET is_open=0, revision=revision+1 WHERE tenant_id='A' AND station_id='S2' AND is_open=1 AND revision=0
+A: COMMIT
+B: COMMIT
+end: SELECT COUNT(*) FROM station_service WHERE tenant_id='A' AND is_open=1

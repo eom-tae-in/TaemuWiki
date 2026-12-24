@@ -1,0 +1,4 @@
+끝나기 전에 thenApply        : 주문 풀
+끝난 뒤에 thenApply          : main
+thenApplyAsync, 실행기 없이  : ForkJoinPool.commonPool
+thenApplyAsync, 알림 풀 지정 : 알림 풀

@@ -1,0 +1,36 @@
+[MySQL 8.4 · READ COMMITTED]
+  A  BEGIN
+  B  BEGIN
+  A  INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B17',8)  →  1행
+  B  INSERT INTO approval VALUES ('A','R2','U1','APPROVE','k1','B18',8)  →  기다림: A의 잠금
+  A  COMMIT
+  B  (기다림이 끝남)  →  오류 23000 (1062): Duplicate entry 'A-U1-APPROVE-k1' for key 'approval.uk_approval_command'
+  B  ROLLBACK
+  B  SELECT approval_id, bike_id FROM approval WHERE tenant_id='A' AND rider_id='U1' AND operation_name='APPROVE' AND idem_key='k1'  →  R1 B17
+[MySQL 8.4 · REPEATABLE READ]
+  A  BEGIN
+  B  BEGIN
+  A  INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B17',8)  →  1행
+  B  INSERT INTO approval VALUES ('A','R2','U1','APPROVE','k1','B18',8)  →  기다림: A의 잠금
+  A  COMMIT
+  B  (기다림이 끝남)  →  오류 23000 (1062): Duplicate entry 'A-U1-APPROVE-k1' for key 'approval.uk_approval_command'
+  B  ROLLBACK
+  B  SELECT approval_id, bike_id FROM approval WHERE tenant_id='A' AND rider_id='U1' AND operation_name='APPROVE' AND idem_key='k1'  →  R1 B17
+[PostgreSQL 17 · READ COMMITTED]
+  A  BEGIN ISOLATION LEVEL READ COMMITTED
+  B  BEGIN ISOLATION LEVEL READ COMMITTED
+  A  INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B17',8)  →  1행
+  B  INSERT INTO approval VALUES ('A','R2','U1','APPROVE','k1','B18',8)  →  기다림: A의 잠금
+  A  COMMIT
+  B  (기다림이 끝남)  →  오류 23505: duplicate key value violates unique constraint "uk_approval_command"
+  B  ROLLBACK
+  B  SELECT approval_id, bike_id FROM approval WHERE tenant_id='A' AND rider_id='U1' AND operation_name='APPROVE' AND idem_key='k1'  →  R1 B17
+[PostgreSQL 17 · REPEATABLE READ]
+  A  BEGIN ISOLATION LEVEL REPEATABLE READ
+  B  BEGIN ISOLATION LEVEL REPEATABLE READ
+  A  INSERT INTO approval VALUES ('A','R1','U1','APPROVE','k1','B17',8)  →  1행
+  B  INSERT INTO approval VALUES ('A','R2','U1','APPROVE','k1','B18',8)  →  기다림: A의 잠금
+  A  COMMIT
+  B  (기다림이 끝남)  →  오류 23505: duplicate key value violates unique constraint "uk_approval_command"
+  B  ROLLBACK
+  B  SELECT approval_id, bike_id FROM approval WHERE tenant_id='A' AND rider_id='U1' AND operation_name='APPROVE' AND idem_key='k1'  →  R1 B17

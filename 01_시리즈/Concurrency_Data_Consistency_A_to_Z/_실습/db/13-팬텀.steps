@@ -1,0 +1,7 @@
+levels: READ COMMITTED, REPEATABLE READ
+setup: schema.sql
+A: BEGIN
+A: SELECT COUNT(*) FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE'
+B: INSERT INTO bike VALUES ('A','B19','AVAILABLE',0)
+A: SELECT COUNT(*) FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE'
+A: COMMIT

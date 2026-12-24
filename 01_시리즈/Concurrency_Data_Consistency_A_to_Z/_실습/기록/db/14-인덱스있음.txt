@@ -1,0 +1,28 @@
+[MySQL 8.4 · READ COMMITTED]
+  A  EXPLAIN FORMAT=TREE SELECT * FROM fleet WHERE station_id=3 FOR UPDATE  →  -> Index lookup on fleet using ix_station (station_id=3)  (cost=13 rows=100)
+  A  BEGIN
+  A  UPDATE fleet SET bike_state='REPAIR' WHERE station_id=3  →  100행
+  A  SELECT index_name, lock_mode, COUNT(*) FROM performance_schema.data_locks WHERE thread_id=PS_CURRENT_THREAD_ID() AND lock_type='RECORD' GROUP BY index_name, lock_mode ORDER BY index_name, lock_mode  →  ix_station X,REC_NOT_GAP 100 / PRIMARY X,REC_NOT_GAP 100
+  B  UPDATE fleet SET bike_state='REPAIR' WHERE id=4  →  1행
+  A  ROLLBACK
+[MySQL 8.4 · REPEATABLE READ]
+  A  EXPLAIN FORMAT=TREE SELECT * FROM fleet WHERE station_id=3 FOR UPDATE  →  -> Index lookup on fleet using ix_station (station_id=3)  (cost=13 rows=100)
+  A  BEGIN
+  A  UPDATE fleet SET bike_state='REPAIR' WHERE station_id=3  →  100행
+  A  SELECT index_name, lock_mode, COUNT(*) FROM performance_schema.data_locks WHERE thread_id=PS_CURRENT_THREAD_ID() AND lock_type='RECORD' GROUP BY index_name, lock_mode ORDER BY index_name, lock_mode  →  ix_station X 100 / ix_station X,GAP 1 / PRIMARY X,REC_NOT_GAP 100
+  B  UPDATE fleet SET bike_state='REPAIR' WHERE id=4  →  1행
+  A  ROLLBACK
+[PostgreSQL 17 · READ COMMITTED]
+  A  EXPLAIN (COSTS OFF) UPDATE fleet SET bike_state='REPAIR' WHERE station_id=3  →  Update on fleet /   ->  Bitmap Heap Scan on fleet /         Recheck Cond: (station_id = 3) /         ->  Bitmap Index Scan on ix_station /               Index Cond: (station_id = 3)
+  A  BEGIN ISOLATION LEVEL READ COMMITTED
+  A  UPDATE fleet SET bike_state='REPAIR' WHERE station_id=3  →  100행
+  B  SELECT COUNT(*) FROM pgrowlocks('fleet')  →  100
+  B  UPDATE fleet SET bike_state='REPAIR' WHERE id=4  →  1행
+  A  ROLLBACK
+[PostgreSQL 17 · REPEATABLE READ]
+  A  EXPLAIN (COSTS OFF) UPDATE fleet SET bike_state='REPAIR' WHERE station_id=3  →  Update on fleet /   ->  Bitmap Heap Scan on fleet /         Recheck Cond: (station_id = 3) /         ->  Bitmap Index Scan on ix_station /               Index Cond: (station_id = 3)
+  A  BEGIN ISOLATION LEVEL REPEATABLE READ
+  A  UPDATE fleet SET bike_state='REPAIR' WHERE station_id=3  →  100행
+  B  SELECT COUNT(*) FROM pgrowlocks('fleet')  →  100
+  B  UPDATE fleet SET bike_state='REPAIR' WHERE id=4  →  1행
+  A  ROLLBACK

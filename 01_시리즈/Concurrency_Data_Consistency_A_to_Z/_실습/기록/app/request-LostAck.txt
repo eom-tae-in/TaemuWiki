@@ -1,0 +1,26 @@
+[MySQL 8.4]
+  COMMIT이 DB에 닿기 전에 끊김
+    앱이 본 것 : RecoverableDataAccessException, 할 일 UNKNOWN
+    DB의 진실  : 자전거 AVAILABLE·7, 승인 0건
+    같은 키로 다시: 201 → 자전거 HELD·8, 승인 1건
+  DB는 커밋했는데 답이 오다가 끊김
+    앱이 본 것 : RecoverableDataAccessException, 할 일 UNKNOWN
+    DB의 진실  : 자전거 HELD·8, 승인 1건
+    같은 키로 다시: 201 → 자전거 HELD·8, 승인 1건
+  손님이 0.15초만 기다림
+    손님이 본 것: 응답 없음
+    DB의 진실  : 자전거 HELD·8, 승인 1건
+    같은 키로 다시: 201 → 자전거 HELD·8, 승인 1건
+[PostgreSQL 17]
+  COMMIT이 DB에 닿기 전에 끊김
+    앱이 본 것 : DataAccessResourceFailureException, 할 일 UNKNOWN
+    DB의 진실  : 자전거 AVAILABLE·7, 승인 0건
+    같은 키로 다시: 201 → 자전거 HELD·8, 승인 1건
+  DB는 커밋했는데 답이 오다가 끊김
+    앱이 본 것 : DataAccessResourceFailureException, 할 일 UNKNOWN
+    DB의 진실  : 자전거 HELD·8, 승인 1건
+    같은 키로 다시: 201 → 자전거 HELD·8, 승인 1건
+  손님이 0.15초만 기다림
+    손님이 본 것: 응답 없음
+    DB의 진실  : 자전거 HELD·8, 승인 1건
+    같은 키로 다시: 201 → 자전거 HELD·8, 승인 1건

@@ -1,0 +1,32 @@
+[MySQL 8.4 · READ UNCOMMITTED]
+  A  BEGIN
+  B  BEGIN
+  A  UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'  →  1행
+  B  SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  HELD 8
+  A  ROLLBACK
+  B  SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  AVAILABLE 7
+  B  COMMIT
+[MySQL 8.4 · READ COMMITTED]
+  A  BEGIN
+  B  BEGIN
+  A  UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'  →  1행
+  B  SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  AVAILABLE 7
+  A  ROLLBACK
+  B  SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  AVAILABLE 7
+  B  COMMIT
+[PostgreSQL 17 · READ UNCOMMITTED]
+  A  BEGIN ISOLATION LEVEL READ UNCOMMITTED
+  B  BEGIN ISOLATION LEVEL READ UNCOMMITTED
+  A  UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'  →  1행
+  B  SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  AVAILABLE 7
+  A  ROLLBACK
+  B  SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  AVAILABLE 7
+  B  COMMIT
+[PostgreSQL 17 · READ COMMITTED]
+  A  BEGIN ISOLATION LEVEL READ COMMITTED
+  B  BEGIN ISOLATION LEVEL READ COMMITTED
+  A  UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'  →  1행
+  B  SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  AVAILABLE 7
+  A  ROLLBACK
+  B  SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'  →  AVAILABLE 7
+  B  COMMIT

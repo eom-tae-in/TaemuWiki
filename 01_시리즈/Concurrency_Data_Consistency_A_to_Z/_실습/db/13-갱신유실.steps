@@ -1,0 +1,12 @@
+levels: READ COMMITTED, REPEATABLE READ, SERIALIZABLE
+note: 읽은 값으로 계산해서 그대로 써요. 두 번 더했으니 9가 돼야 해요
+setup: schema.sql
+A: BEGIN
+B: BEGIN
+A: SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+B: SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+A: UPDATE bike SET version_no=8 WHERE tenant_id='A' AND bike_id='B17'
+B: UPDATE bike SET version_no=8 WHERE tenant_id='A' AND bike_id='B17'
+A: COMMIT
+B: COMMIT
+end: SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'

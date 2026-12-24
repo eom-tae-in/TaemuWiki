@@ -1,0 +1,3 @@
+  응답을 한 번 잃고 다시 보냄: 화면 Rented(id=R1), 부른 수 2, 쓴 키 1개, 1.1초
+  이미 나간 자전거: 화면 NotRented(reason=BIKE_UNAVAILABLE), 부른 수 1, 쓴 키 1개, 0.0초
+  서버가 끝내 답이 없음: 화면 Checking(key=rental-1), 부른 수 3, 쓴 키 1개, 3.0초

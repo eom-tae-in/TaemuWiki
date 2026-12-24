@@ -1,0 +1,15 @@
+dependencies {
+    implementation "org.openjdk.jcstress:jcstress-core:${jcstressVersion}"
+    annotationProcessor "org.openjdk.jcstress:jcstress-core:${jcstressVersion}"
+}
+
+// ./gradlew :jcstress:stress            모두 실행 (몇 분)
+// ./gradlew :jcstress:stress -Pt=Dekker  이름이 맞는 것만
+tasks.register('stress', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.openjdk.jcstress.Main'
+    workingDir = layout.buildDirectory.dir('stress').get().asFile
+    doFirst { workingDir.mkdirs() }
+    environment.remove('JAVA_TOOL_OPTIONS'); environment.remove('_JAVA_OPTIONS')
+    args '-t', project.findProperty('t') ?: '.*', '-m', project.findProperty('mode') ?: 'quick', '-v', '-r', 'report'
+}

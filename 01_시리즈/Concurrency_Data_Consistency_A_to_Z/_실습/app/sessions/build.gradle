@@ -1,0 +1,24 @@
+dependencies {
+    // 버전은 Spring Boot 4.1.3이 정한 것과 같아요
+    implementation platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion}")
+    implementation 'com.mysql:mysql-connector-j'
+    implementation 'org.postgresql:postgresql'
+}
+
+// 먼저 _실습에서: docker compose up -d mysql postgres
+// ./gradlew :sessions:play                 _실습/db/의 사건표를 두 DB에서 모두 실행
+// ./gradlew :sessions:play -Pt=T3          이름이 맞는 것만
+tasks.register('play', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'Sessions'
+    environment.remove('JAVA_TOOL_OPTIONS'); environment.remove('_JAVA_OPTIONS')
+    args rootProject.file('../db'), rootProject.file('../기록/db'), project.findProperty('t') ?: ''
+}
+
+// ./gradlew -q :sessions:go -Pmain=LastStation   되풀이해서 확인하는 프로그램
+tasks.register('go', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = project.findProperty('main') ?: 'LastStation'
+    environment.remove('JAVA_TOOL_OPTIONS'); environment.remove('_JAVA_OPTIONS')
+    args rootProject.file('../db')
+}

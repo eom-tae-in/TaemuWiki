@@ -1,0 +1,8 @@
+levels: READ COMMITTED, REPEATABLE READ
+note: 두 자전거의 번호를 나눠 읽는 사이에 둘 다 바뀌었어요
+setup: schema.sql
+A: BEGIN
+A: SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'
+B: UPDATE bike SET version_no=8 WHERE tenant_id='A'
+A: SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B18'
+A: COMMIT
