@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 40
+  planned: 36
   draft: 1
-  review: 435
+  review: 439
   verified: 0
   outdated: 0
 byPhase:
@@ -73,9 +73,9 @@ byPhase:
     outdated: 0
   '9':
     total: 26
-    planned: 15
+    planned: 11
     draft: 0
-    review: 11
+    review: 15
     verified: 0
     outdated: 0
 written:
@@ -2174,6 +2174,26 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
+  - id: 61-01
+    file: 61-01_대화형·노트북_환경
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 61-02
+    file: 61-02_DataFrame과_Kandy
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 61-03
+    file: 61-03_코틀린_스크립트_활용
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 61-04
+    file: 61-04_명령줄_도구_만들기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
   - id: 62-01
     file: 62-01_kapt에서_KSP로_이전하기
     status: review

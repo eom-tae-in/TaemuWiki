@@ -88,5 +88,9 @@ tasks.register("verifyAll") {
         gradle.includedBuild("library-lab").task(":chat:check"),
         gradle.includedBuild("library-lab").task(":compat:check"),
         gradle.includedBuild("case-lab").task(":cafe:check"),
+        gradle.includedBuild("data-lab").task(":notebook:check"),
+        gradle.includedBuild("data-lab").task(":table:check"),
+        gradle.includedBuild("data-lab").task(":automation:check"),
+        gradle.includedBuild("data-lab").task(":tool:check"),
     )
 }

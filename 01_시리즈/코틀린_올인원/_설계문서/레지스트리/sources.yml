@@ -595,7 +595,7 @@ sources:
   repo:kotlinx-benchmark-tasks: { url: "https://github.com/Kotlin/kotlinx-benchmark/blob/v0.6.0/docs/tasks-overview.md", kind: repo, checked: 2026-12-24 }
   repo:kotlinx-benchmark-writing: { url: "https://github.com/Kotlin/kotlinx-benchmark/blob/v0.6.0/docs/writing-benchmarks.md", kind: repo, checked: 2026-12-24 }
   repo:dataframe: { url: "https://github.com/Kotlin/dataframe", kind: repo, checked: 2026-12-24, note: "1.0.0, Stable. JVM" }
-  repo:kandy: { url: "https://github.com/Kotlin/kandy", kind: repo, checked: 2026-12-24, note: "0.8.3, Experimental" }
+  repo:kandy: { url: "https://github.com/Kotlin/kandy", kind: repo, checked: 2026-12-25, note: "0.8.6(Maven Central 2026-10-14), Experimental" }
   repo:multik: { url: "https://github.com/Kotlin/multik", kind: repo, checked: 2026-12-24, note: "0.4.0, Alpha" }
   repo:kotlinx-rpc: { url: "https://github.com/Kotlin/kotlinx-rpc", kind: repo, checked: 2026-12-24, note: "0.10.4, Experimental" }
   kotlinx-rpc:versions: { url: "https://kotlin.github.io/kotlinx-rpc/versions.html", kind: docs, checked: 2026-12-24, note: "컴파일러 플러그인 좌표는 코틀린 버전-라이브러리 버전" }
@@ -834,3 +834,19 @@ sources:
   gradle-docs:version-ordering: { url: "https://docs.gradle.org/current/userguide/dependency_versions.html", kind: docs, checked: 2026-12-25, note: "버전 순서 규칙" }
   keep-a-changelog:spec: { url: "https://keepachangelog.com/en/1.1.0/", kind: docs, checked: 2026-12-25, note: "1.1.0" }
   repo:kotlinx-knit: { url: "https://github.com/Kotlin/kotlinx-knit", kind: repo, checked: 2026-12-25, note: "0.5.1, 실험적" }
+  dataframe-docs:read: { url: "https://kotlin.github.io/dataframe/read.html", kind: docs, checked: 2026-12-25, note: "CSV의 타입 짐작, colTypes, 로케일에 따라 쉼표의 뜻이 달라짐" }
+  dataframe-docs:schemas: { url: "https://kotlin.github.io/dataframe/schemas.html", kind: docs, checked: 2026-12-25, note: "@DataSchema와 확장 프로퍼티" }
+  dataframe-docs:compiler-plugin: { url: "https://kotlin.github.io/dataframe/compiler-plugin.html", kind: docs, checked: 2026-12-25, note: "2.4.0 미만에서만 증분 컴파일을 꺼야 함" }
+  dataframe-docs:convert-to: { url: "https://kotlin.github.io/dataframe/convertto.html", kind: docs, checked: 2026-12-25, note: "excessiveColumns" }
+  dataframe-docs:cast: { url: "https://kotlin.github.io/dataframe/cast.html", kind: docs, checked: 2026-12-25, note: "verify" }
+  kandy-docs:quick-start: { url: "https://kotlin.github.io/kandy/quick-start-guide.html", kind: docs, checked: 2026-12-25 }
+  repo:clikt: { url: "https://github.com/ajalt/clikt", kind: repo, checked: 2026-12-25, note: "5.2.1. 서드파티" }
+  clikt-docs:exceptions: { url: "https://ajalt.github.io/clikt/exceptions/", kind: docs, checked: 2026-12-25, note: "종료 코드" }
+  clikt-docs:testing: { url: "https://ajalt.github.io/clikt/testing/", kind: docs, checked: 2026-12-25, note: "stdin 인자는 prompt용" }
+  clikt-docs:advanced: { url: "https://ajalt.github.io/clikt/advanced/", kind: docs, checked: 2026-12-25, note: "clikt-core에 없는 것" }
+  java-docs:jpackage: { url: "https://docs.oracle.com/en/java/javase/21/docs/specs/man/jpackage.html", kind: docs, checked: 2026-12-25, note: "app-image" }
+  java-docs:class-data-sharing: { url: "https://docs.oracle.com/en/java/javase/21/vm/class-data-sharing.html", kind: docs, checked: 2026-12-25, note: "AutoCreateSharedArchive" }
+  jupyter-docs:kernels: { url: "https://docs.jupyter.org/en/latest/projects/kernels.html", kind: docs, checked: 2026-12-25, note: "커널의 뜻" }
+  nbconvert-docs:execute: { url: "https://nbconvert.readthedocs.io/en/latest/execute_api.html", kind: docs, checked: 2026-12-25, note: "처음부터 다시 돌리기" }
+  kotlin-repo:main-kts: { url: "https://github.com/JetBrains/kotlin/blob/v2.5.0/libraries/tools/kotlin-main-kts/src/org/jetbrains/kotlin/mainKts/scriptDef.kt", kind: repo, checked: 2026-12-25, note: ".main.kts의 정의, 번역 결과를 저장하는 이름" }
+  github-images:ubuntu-2404: { url: "https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md", kind: docs, checked: 2026-12-25, note: "Kotlin 2.4.21" }
