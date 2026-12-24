@@ -17,8 +17,9 @@ class PaperScreen(scope: CoroutineScope, private val settle: () -> Unit) {
     private val job = Job(scope.coroutineContext[Job])
     private val context = scope.coroutineContext + job + clock
     private val recomposer = Recomposer(context)
-    private val composition = Composition(NodeApplier(root), recomposer)
+    private val composition = Composition(NodeApplier(root) { edits += it }, recomposer)
     private var time = 0L
+    val edits = mutableListOf<String>()   // 마지막 frame()에서 화면에 한 일
 
     init {
         CoroutineScope(context).launch(start = CoroutineStart.UNDISPATCHED) {
@@ -27,11 +28,13 @@ class PaperScreen(scope: CoroutineScope, private val settle: () -> Unit) {
     }
 
     fun show(content: @Composable () -> Unit) {
+        edits.clear()
         composition.setContent(content)
-        frame()
+        settle()
     }
 
     fun frame() {
+        edits.clear()
         Snapshot.sendApplyNotifications()
         settle()
         clock.sendFrame(time)
@@ -45,6 +48,9 @@ class PaperScreen(scope: CoroutineScope, private val settle: () -> Unit) {
     }
 
     fun text(): String = root.lines().joinToString("\n")
+
+    /** 이렇게 끝나는 줄만 */
+    fun lines(ending: String): List<String> = root.lines().filter { it.endsWith(ending) }
 
     fun close() {
         composition.dispose()

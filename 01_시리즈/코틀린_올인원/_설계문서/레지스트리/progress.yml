@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 97
+  planned: 91
   draft: 1
-  review: 378
+  review: 384
   verified: 0
   outdated: 0
 byPhase:
@@ -52,9 +52,9 @@ byPhase:
     outdated: 0
   '6':
     total: 42
-    planned: 13
+    planned: 7
     draft: 0
-    review: 29
+    review: 35
     verified: 0
     outdated: 0
   '7':
@@ -1941,6 +1941,36 @@ written:
     checked_on: '2026-12-24'
   - id: 59-04
     file: 59-04_수명_주기를_고려한_Flow_수집
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 59-05
+    file: 59-05_선언형_UI
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 59-06
+    file: 59-06_컴포지션과_재구성
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 59-07
+    file: 59-07_Compose_상태와_끌어올리기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 59-08
+    file: 59-08_Compose_부수_효과
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 59-09
+    file: 59-09_Compose_컴파일러
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 59-10
+    file: 59-10_Compose_재구성_최적화
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'

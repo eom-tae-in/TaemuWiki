@@ -1,0 +1,7 @@
+## value
+처음 | OrderScreen Title Cups Ice | 넣기 태무 카페, 넣기 라테 0잔, 넣기 얼음 넣음, 넣기 [한 잔 더], 넣기 [얼음], 넣기 column
+한 잔 더 | OrderScreen Cups | 고치기 라테 0잔 → 라테 1잔
+얼음 | OrderScreen Ice | 고치기 얼음 넣음 → 얼음 뺌
+## lambda
+처음 | LazyOrderScreen Title LazyCups | 넣기 태무 카페, 넣기 라테 0잔, 넣기 [한 잔 더], 넣기 column
+한 잔 더 | LazyCups | 고치기 라테 0잔 → 라테 1잔
