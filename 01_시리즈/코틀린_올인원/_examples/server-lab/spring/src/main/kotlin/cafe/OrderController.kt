@@ -43,6 +43,7 @@ class OrderController(private val orders: OrderService) {
 
 // region greeting
 @RestController
+@RequestMapping(produces = ["text/plain;charset=UTF-8"])
 class GreetingController(private val cafe: CafeProperties) {
     @GetMapping("/hello")
     fun hello(@RequestParam guest: String?): String =
