@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 101
+  planned: 97
   draft: 1
-  review: 374
+  review: 378
   verified: 0
   outdated: 0
 byPhase:
@@ -52,9 +52,9 @@ byPhase:
     outdated: 0
   '6':
     total: 42
-    planned: 17
+    planned: 13
     draft: 0
-    review: 25
+    review: 29
     verified: 0
     outdated: 0
   '7':
@@ -1921,6 +1921,26 @@ written:
     checked_on: '2026-12-24'
   - id: 58-20
     file: 58-20_AOT_네이티브_이미지
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 59-01
+    file: 59-01_안드로이드_앱_모델과_수명_주기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 59-02
+    file: 59-02_안드로이드의_코틀린_지원
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 59-03
+    file: 59-03_수명_주기_연동_스코프
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 59-04
+    file: 59-04_수명_주기를_고려한_Flow_수집
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
