@@ -1,0 +1,7 @@
+다른 컨테이너> redis-cli -h redis CONFIG GET protected-mode
+protected-mode
+no
+다른 컨테이너> redis-cli -h redis ACL LIST
+user default on nopass sanitize-payload ~* &* +@all
+다른 컨테이너> redis-cli -h redis SET lab05:x 누구나
+OK

@@ -1,0 +1,9 @@
+# 포인트를 세 사람에게 주는 묶음. 둘째 사람의 값이 깨져 있어요
+$ docker exec $LAB bash -c 'exec 3<>/dev/tcp/127.0.0.1/6379; printf "INCRBY lab05:{shop}:pt:1 100\r\nINCRBY lab05:{shop}:pt:2 100\r\nINCRBY lab05:{shop}:pt:3 100\r\n" >&3; timeout 0.3 cat <&3'
+:100
+-ERR value is not an integer or out of range
+:100
+> MGET lab05:{shop}:pt:1 lab05:{shop}:pt:2 lab05:{shop}:pt:3
+1) "100"
+2) "many"
+3) "100"

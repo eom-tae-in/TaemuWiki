@@ -1,0 +1,29 @@
+> ZADD lab05:{music}:plays 10 song-9 12 song-1 10 song-10 10 song-2
+(integer) 4
+> ZRANGE lab05:{music}:plays 0 2 REV WITHSCORES
+1) "song-1"
+2) "12"
+3) "song-9"
+4) "10"
+5) "song-2"
+6) "10"
+# 대기열: 뒤에 넣고 앞에서 꺼내요
+> RPUSH lab05:{music}:queue song-1 song-2 song-1
+(integer) 3
+> LPOP lab05:{music}:queue
+"song-1"
+> LRANGE lab05:{music}:queue 0 -1
+1) "song-2"
+2) "song-1"
+# 둘 다 좋아한 곡
+> SADD lab05:{music}:like:kim song-1 song-2
+(integer) 2
+> SADD lab05:{music}:like:lee song-2 song-9
+(integer) 2
+> SINTER lab05:{music}:like:kim lab05:{music}:like:lee
+1) "song-2"
+# 이미 센 재생이면 0, 처음이면 1
+> SADD lab05:{music}:counted play-7781
+(integer) 1
+> SADD lab05:{music}:counted play-7781
+(integer) 0

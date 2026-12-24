@@ -1,0 +1,10 @@
+# 찾는 것은 403개 가운데 셋뿐이에요
+> SCAN 0 MATCH lab05:{A:* COUNT 10
+1) "96"
+2) (empty array)
+# 빈 답이어도 커서가 0이 아니면 이어 가요. COUNT를 키우면 한 번에 더 훑어요
+> SCAN 0 MATCH lab05:{A:* COUNT 1000
+1) "0"
+2) 1) "lab05:{A:S3}:info"
+   2) "lab05:{A:S2}:info"
+   3) "lab05:{A:S1}:info"

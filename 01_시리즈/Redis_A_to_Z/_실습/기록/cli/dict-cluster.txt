@@ -1,0 +1,49 @@
+N1> CLUSTER KEYSLOT lab05:{A:B17}:rev
+(integer) 15526
+N3> SET lab05:{A:B17}:rev 7
+OK
+N1> GET lab05:{A:B17}:rev
+(error) MOVED 15526 127.0.0.1:7003
+N1> MGET lab05:{A:B17}:rev lab05:{A:B18}:rev
+(error) CROSSSLOT Keys in request don't hash to the same slot
+N3> CLUSTER COUNTKEYSINSLOT 15526
+(integer) 1
+N3> CLUSTER GETKEYSINSLOT 15526 10
+1) "lab05:{A:B17}:rev"
+N3> CLUSTER SLOT-STATS SLOTSRANGE 15526 15526
+1) 1) (integer) 15526
+   2) 1) "key-count"
+      2) (integer) 1
+N1> CLUSTER INFO
+cluster_state:ok
+cluster_slots_assigned:16384
+cluster_slots_ok:16384
+N1> CLUSTER MYID
+21219084…
+N1> CLUSTER SHARDS
+slots
+5461
+10922
+nodes
+id
+18d96eee…
+port
+7002
+N1> ASKING
+OK
+R2> GET lab05:{A:B17}:rev
+(error) MOVED 15526 127.0.0.1:7003
+R2> READONLY
+OK
+R2> GET lab05:{A:B17}:rev
+"7"
+R2> CLUSTER FAILOVER
+OK
+R2> CLUSTER SETSLOT 15526 MIGRATING (N1의 id)
+OK
+R2> GET lab05:{A:B17}:none
+(error) ASK 15526 127.0.0.1:7001
+R2> MIGRATE 127.0.0.1 7001 lab05:{A:B17}:none 0 1000
+NOKEY
+R2> CLUSTER SETSLOT 15526 STABLE
+OK

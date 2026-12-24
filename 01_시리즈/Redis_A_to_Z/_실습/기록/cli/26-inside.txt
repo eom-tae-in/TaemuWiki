@@ -1,0 +1,17 @@
+$ for i in $(seq 1000); do echo "XADD lab05:{A}:many * event E$i ride R$i points 200"; echo "RPUSH lab05:{A}:list E$i,R$i,200"; done | docker exec -i $LAB redis-cli --pipe | tail -1
+errors: 0, replies: 2000
+$ docker exec $LAB redis-cli --raw XINFO STREAM 'lab05:{A}:many' | paste - - | grep -E 'length|radix|last'
+length	1000
+radix-tree-keys	10
+radix-tree-nodes	24
+last-generated-id	1798115483396-115
+last-entry	1798115483396-115
+> MEMORY USAGE lab05:{A}:many SAMPLES 0
+(integer) 33304
+> MEMORY USAGE lab05:{A}:list SAMPLES 0
+(integer) 15520
+> CONFIG GET stream-node-max-*
+1) "stream-node-max-entries"
+2) "100"
+3) "stream-node-max-bytes"
+4) "4096"

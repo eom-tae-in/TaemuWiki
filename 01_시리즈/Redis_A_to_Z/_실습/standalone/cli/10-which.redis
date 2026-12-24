@@ -1,0 +1,22 @@
+# 기한을 지키는 명령
+SET lab05:{A:S1}:a 1 EX 100
+INCR lab05:{A:S1}:a
+TTL lab05:{A:S1}:a
+APPEND lab05:{A:S1}:a 0
+TTL lab05:{A:S1}:a
+# 기한을 없애는 명령
+GETSET lab05:{A:S1}:a 5
+TTL lab05:{A:S1}:a
+EXPIRE lab05:{A:S1}:a 100
+PERSIST lab05:{A:S1}:a
+TTL lab05:{A:S1}:a
+# 0은 이제 거의 끝났다는 뜻이에요
+SET lab05:{A:S1}:b 1 PX 400
+TTL lab05:{A:S1}:b
+PTTL lab05:{A:S1}:b
+# 없을 때만, 늘어날 때만
+SET lab05:{A:S1}:c 1 EX 100
+EXPIRE lab05:{A:S1}:c 500 NX
+EXPIRE lab05:{A:S1}:c 50 GT
+EXPIRE lab05:{A:S1}:c 200 GT
+TTL lab05:{A:S1}:c

@@ -1,0 +1,20 @@
+# B는 두 지역을 듣다가 A만 그만 들어요. 연결은 그대로예요
+B> SUBSCRIBE lab05:tenant:A
+1) "subscribe"
+2) "lab05:tenant:A"
+3) (integer) 1
+B> SUBSCRIBE lab05:tenant:B
+1) "subscribe"
+2) "lab05:tenant:B"
+3) (integer) 2
+B> UNSUBSCRIBE lab05:tenant:A
+1) "unsubscribe"
+2) "lab05:tenant:A"
+3) (integer) 1
+A> PUBLISH lab05:tenant:A v9
+(integer) 0
+A> PUBLISH lab05:tenant:B v3
+(integer) 1
+B│ 1) "message"
+B│ 2) "lab05:tenant:B"
+B│ 3) "v3"

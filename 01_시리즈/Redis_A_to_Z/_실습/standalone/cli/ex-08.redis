@@ -1,0 +1,14 @@
+# 가방에 든 물건 300개
+EVAL "for i=1,300 do redis.call('HSET',KEYS[1],'item'..i,'sword-of-dawn-'..i) end return redis.call('HLEN',KEYS[1])" 1 lab05:{game:7}:bag
+OBJECT ENCODING lab05:{game:7}:bag
+MEMORY USAGE lab05:{game:7}:bag
+# 물건 하나에 70바이트 설명을 넣으면
+HSET lab05:{game:7}:bag item1 abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij
+OBJECT ENCODING lab05:{game:7}:bag
+MEMORY USAGE lab05:{game:7}:bag
+# 친구 번호: 512명과 513명
+EVAL "for i=1,512 do redis.call('SADD',KEYS[1],i) end return redis.call('OBJECT','ENCODING',KEYS[1])" 1 lab05:{game:7}:friends
+MEMORY USAGE lab05:{game:7}:friends
+SADD lab05:{game:7}:friends 513
+OBJECT ENCODING lab05:{game:7}:friends
+MEMORY USAGE lab05:{game:7}:friends

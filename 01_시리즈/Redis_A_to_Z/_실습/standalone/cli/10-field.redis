@@ -1,0 +1,10 @@
+HSET lab05:{A:S1}:info name Station-1 available 2
+HEXPIRE lab05:{A:S1}:info 1 FIELDS 1 available
+HTTL lab05:{A:S1}:info FIELDS 3 name available memo
+@sleep 1.2
+HGETALL lab05:{A:S1}:info
+# 값을 다시 쓰면 칸의 기한도 사라져요
+HSETEX lab05:{A:S1}:info EX 60 FIELDS 1 available 3
+HTTL lab05:{A:S1}:info FIELDS 1 available
+HSET lab05:{A:S1}:info available 2
+HTTL lab05:{A:S1}:info FIELDS 1 available

@@ -1,0 +1,15 @@
+RPUSH lab05:{A}:jobs j1 j2 j3
+LPUSH lab05:{A}:jobs j0
+LRANGE lab05:{A}:jobs 0 -1
+LINDEX lab05:{A}:jobs 0
+LLEN lab05:{A}:jobs
+LPOP lab05:{A}:jobs
+RPOP lab05:{A}:jobs 2
+LMOVE lab05:{A}:jobs lab05:{A}:doing LEFT RIGHT
+LREM lab05:{A}:doing 1 j1
+LPOP lab05:{A}:jobs
+BLPOP lab05:{A}:jobs 0.1
+BLMOVE lab05:{A}:jobs lab05:{A}:doing LEFT RIGHT 0.1
+RPUSH lab05:{A}:recent a b c d
+LTRIM lab05:{A}:recent -2 -1
+LRANGE lab05:{A}:recent 0 -1

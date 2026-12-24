@@ -1,0 +1,27 @@
+A> SET lab05:{A:B17}:rev 7
+A> WATCH lab05:{A:B17}:rev
+B> SET lab05:{A:B17}:rev 8
+A> MULTI
+A> SET lab05:{A:B17}:rev 9
+A> EXEC
+A> MULTI
+A> INCR lab05:{A:B17}:rev
+A> GET lab05:{A:B17}:rev
+A> EXEC
+A> MULTI
+A> DISCARD
+A> WATCH lab05:{A:B17}:rev
+A> UNWATCH
+A> EXEC
+# 스크립트
+EVAL "return redis.call('GET', KEYS[1])" 1 lab05:{A:B17}:rev
+SCRIPT LOAD "return ARGV[1] + 1"
+EVALSHA 84834ee62a493ae7cb74fa5841a3a02222e583ba 0 7
+EVALSHA 0000000000000000000000000000000000000000 0
+EVAL_RO "return redis.call('SET', KEYS[1], 1)" 1 lab05:{A:B17}:rev
+SCRIPT KILL
+# 함수
+FUNCTION LOAD "#!lua name=bike\nredis.register_function('rev', function(k) return redis.call('GET', k[1]) end)"
+FCALL rev 1 lab05:{A:B17}:rev
+FUNCTION LIST
+FCALL none 0

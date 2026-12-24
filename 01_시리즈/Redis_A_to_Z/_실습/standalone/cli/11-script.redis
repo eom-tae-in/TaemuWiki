@@ -1,0 +1,7 @@
+# 한계는 3MB인데, 스크립트 하나가 5MB를 써요
+CONFIG GET maxmemory
+EVAL "for i=1,5000 do redis.call('SET','lab05:{x'..i..'}:v',string.rep('x',1000)) end return redis.call('DBSIZE')" 0
+# 다음 명령이 오면 그제야 밀어내요
+DBSIZE
+@only evicted_keys :: INFO stats
+@only used_memory_peak_human|maxmemory_human :: INFO memory

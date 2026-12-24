@@ -1,0 +1,3 @@
+그냥 지우기                지운 수 1 → 남은 주인 null, C 잡기 true
+읽어서 확인, 따로 지우기   확인 때 owner-A, 지운 수 1 → 남은 주인 null, C 잡기 true
+확인과 삭제를 한 번에      지운 수 0 → 남은 주인 owner-B, C 잡기 false

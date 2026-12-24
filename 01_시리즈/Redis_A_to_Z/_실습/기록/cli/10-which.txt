@@ -1,0 +1,40 @@
+# 기한을 지키는 명령
+> SET lab05:{A:S1}:a 1 EX 100
+OK
+> INCR lab05:{A:S1}:a
+(integer) 2
+> TTL lab05:{A:S1}:a
+(integer) 100
+> APPEND lab05:{A:S1}:a 0
+(integer) 2
+> TTL lab05:{A:S1}:a
+(integer) 100
+# 기한을 없애는 명령
+> GETSET lab05:{A:S1}:a 5
+"20"
+> TTL lab05:{A:S1}:a
+(integer) -1
+> EXPIRE lab05:{A:S1}:a 100
+(integer) 1
+> PERSIST lab05:{A:S1}:a
+(integer) 1
+> TTL lab05:{A:S1}:a
+(integer) -1
+# 0은 이제 거의 끝났다는 뜻이에요
+> SET lab05:{A:S1}:b 1 PX 400
+OK
+> TTL lab05:{A:S1}:b
+(integer) 0
+> PTTL lab05:{A:S1}:b
+(integer) 295
+# 없을 때만, 늘어날 때만
+> SET lab05:{A:S1}:c 1 EX 100
+OK
+> EXPIRE lab05:{A:S1}:c 500 NX
+(integer) 0
+> EXPIRE lab05:{A:S1}:c 50 GT
+(integer) 0
+> EXPIRE lab05:{A:S1}:c 200 GT
+(integer) 1
+> TTL lab05:{A:S1}:c
+(integer) 200

@@ -1,0 +1,15 @@
+admin> ACL LIST
+user default on nopass sanitize-payload ~* &* +@all
+user region-a on sanitize-payload #4f913d ~lab05:{A:* resetchannels -@all +get
+# 파일을 글자로 열어 봐요
+$ grep -a -o '010-[0-9]*-[0-9]*' /data/R/dump.rdb
+010-0000-0417
+# 그 파일로 다른 서버를 켜 봐요
+other> ACL LIST
+1) "user default on nopass sanitize-payload ~* &* +@all"
+other> GET lab05:{B:R7}:phone
+"010-0000-0417"
+# 느린 명령 기록에도 값이 남아요 (hide-user-data-from-log를 켰는데도)
+R> SLOWLOG GET
+  lab05:{B:R8}:phone
+  010-0000-0418

@@ -1,0 +1,18 @@
+# 같은 키에 1을 십만 번 더해요
+aof> GET lab05:n
+"100000"
+$ cd /data/aof/appendonlydir && ls -l | awk 'NR>1{print $5, $9}'
+89 appendonly.aof.1.base.rdb
+2700023 appendonly.aof.1.incr.aof
+102 appendonly.aof.manifest
+# 지금 상태만 남기도록 다시 써요
+aof> BGREWRITEAOF
+Background append only file rewriting started
+$ cd /data/aof/appendonlydir && ls -l | awk 'NR>1{print $5, $9}'
+108 appendonly.aof.2.base.rdb
+0 appendonly.aof.2.incr.aof
+107 appendonly.aof.manifest
+# 어떤 파일을 어떤 순서로 읽을지 적힌 목록
+$ cat /data/aof/appendonlydir/appendonly.aof.manifest
+file appendonly.aof.2.base.rdb seq 2 type b
+file appendonly.aof.2.incr.aof seq 2 type i startoffset 100000

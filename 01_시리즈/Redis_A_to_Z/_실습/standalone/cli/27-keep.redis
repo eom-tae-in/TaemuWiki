@@ -1,0 +1,13 @@
+@quiet XGROUP CREATE lab05:{A}:events rewards 0-0 MKSTREAM
+@quiet XADD lab05:{A}:events 1000-0 event E1 ride R1 points 200
+@quiet XADD lab05:{A}:events 1001-0 event E2 ride R2 points 200
+@quiet XADD lab05:{A}:events 1002-0 event E3 ride R3 points 200
+@quiet XREADGROUP GROUP rewards w1 COUNT 2 STREAMS lab05:{A}:events >
+# 셋 가운데 E1만 확인했어요. E2는 처리 중, E3은 아직 안 읽었어요
+XACK lab05:{A}:events rewards 1000-0
+# 모든 그룹이 확인한 것만 잘라요 (8.2부터)
+XTRIM lab05:{A}:events MAXLEN = 0 ACKED
+XRANGE lab05:{A}:events - +
+# 확인하면서 바로 지우기 (8.2부터)
+XACKDEL lab05:{A}:events rewards ACKED IDS 1 1001-0
+XLEN lab05:{A}:events

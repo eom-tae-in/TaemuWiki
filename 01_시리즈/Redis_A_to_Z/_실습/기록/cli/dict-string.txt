@@ -1,0 +1,46 @@
+> SET lab05:{A:B17}:rev 7 EX 60
+OK
+> SET lab05:{A:B17}:rev 8 NX
+(nil)
+> SET lab05:{A:B17}:rev 8 XX GET KEEPTTL
+"7"
+> TTL lab05:{A:B17}:rev
+(integer) 60
+> GET lab05:{A:B17}:rev
+"8"
+> GET lab05:{A:B99}:rev
+(nil)
+> MSET lab05:{A:S1}:bikes 12 lab05:{A:S2}:bikes 3
+OK
+> MGET lab05:{A:S1}:bikes lab05:{A:S9}:bikes lab05:{A:S2}:bikes
+1) "12"
+2) (nil)
+3) "3"
+> INCR lab05:{A}:rides
+(integer) 1
+> INCRBY lab05:{A}:rides 10
+(integer) 11
+> DECRBY lab05:{A}:rides 1
+(integer) 10
+> INCRBYFLOAT lab05:{A}:km 1.5
+"1.5"
+> STRLEN lab05:{A:S1}:bikes
+(integer) 2
+> SET lab05:{A:S1}:name A역
+OK
+> STRLEN lab05:{A:S1}:name
+(integer) 4
+> INCR lab05:{A:S1}:name
+(error) ERR value is not an integer or out of range
+> GETEX lab05:{A:S1}:bikes EX 30
+"12"
+> GETDEL lab05:{A:S1}:bikes
+"12"
+> SETEX lab05:{A:S2}:bikes 30 4
+OK
+> APPEND lab05:{A}:log ab
+(integer) 2
+> GETRANGE lab05:{A}:log 0 0
+"a"
+> LPUSH lab05:{A}:rides 1
+(error) WRONGTYPE Operation against a key holding the wrong kind of value

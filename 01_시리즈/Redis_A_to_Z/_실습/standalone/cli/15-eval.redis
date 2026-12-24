@@ -1,0 +1,12 @@
+@quiet SET lab05:{A:S1}:left 1
+$ docker cp -q standalone/scripts/rent.lua $C:/tmp/rent.lua && echo 넣음
+
+$ docker exec $C redis-cli --eval /tmp/rent.lua 'lab05:{A:S1}:left'
+$ docker exec $C redis-cli --eval /tmp/rent.lua 'lab05:{A:S1}:left'
+GET lab05:{A:S1}:left
+
+# 글 대신 이름표(해시)로 불러요
+SCRIPT LOAD "return redis.call('GET', KEYS[1])"
+EVALSHA d3c21d0c2b9ca22f82737626a27bcaf5d288f99f 1 lab05:{A:S1}:left
+SCRIPT FLUSH
+EVALSHA d3c21d0c2b9ca22f82737626a27bcaf5d288f99f 1 lab05:{A:S1}:left

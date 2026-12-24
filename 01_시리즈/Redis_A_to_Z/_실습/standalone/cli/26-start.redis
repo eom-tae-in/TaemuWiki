@@ -1,0 +1,10 @@
+@quiet XADD lab05:{A}:events 1000-0 event E1 ride R1 points 200
+# 이미 한 건이 있는 Stream에 그룹 둘을 만들어요
+XGROUP CREATE lab05:{A}:events from-now $
+XGROUP CREATE lab05:{A}:events from-start 0
+@quiet XADD lab05:{A}:events 1001-0 event E2 ride R2 points 200
+XREADGROUP GROUP from-now w1 STREAMS lab05:{A}:events >
+XREADGROUP GROUP from-start w1 STREAMS lab05:{A}:events >
+# 다시 켜진 w1은 > 대신 0으로 자기가 못 끝낸 것부터 읽어요
+XREADGROUP GROUP from-now w1 STREAMS lab05:{A}:events >
+XREADGROUP GROUP from-now w1 STREAMS lab05:{A}:events 0

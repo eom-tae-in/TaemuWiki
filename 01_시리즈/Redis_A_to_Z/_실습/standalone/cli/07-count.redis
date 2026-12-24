@@ -1,0 +1,18 @@
+SETBIT lab05:{A}:day 1 1
+SETBIT lab05:{A}:day 5 1
+SETBIT lab05:{A}:day 1 1
+BITCOUNT lab05:{A}:day
+PFADD lab05:{A}:visits U1 U2 U1
+PFCOUNT lab05:{A}:visits
+# 이틀 모두 온 사람, 이틀 동안 온 사람
+SETBIT lab05:{A}:day2 5 1
+SETBIT lab05:{A}:day2 7 1
+BITOP AND lab05:{A}:both lab05:{A}:day lab05:{A}:day2
+BITCOUNT lab05:{A}:both
+PFADD lab05:{A}:visits2 U2 U3
+PFCOUNT lab05:{A}:visits lab05:{A}:visits2
+# 번호가 큰 사람 하나
+SETBIT lab05:{A}:sparse 800000000 1
+STRLEN lab05:{A}:sparse
+TYPE lab05:{A}:day
+TYPE lab05:{A}:visits

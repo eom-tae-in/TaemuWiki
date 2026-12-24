@@ -1,0 +1,8 @@
+처음                       원본 7:AVAILABLE, 안 알린 일 0건, Redis 7:AVAILABLE
+커밋 직후 앱이 죽음(137)   원본 8:HELD, 안 알린 일 1건, Redis 7:AVAILABLE
+새 앱이 남은 줄을 알림     원본 8:HELD, 안 알린 일 0건, Redis 8:HELD
+Redis가 멈춘 동안: 반납해서 버전 9, U2의 승인 201 R2 버전 10, 알린 일 0건
+Redis가 돌아온 직후        원본 10:HELD, 안 알린 일 2건, Redis null
+다시 알린 뒤               원본 10:HELD, 안 알린 일 0건, Redis 10:HELD
+이미 알린 8과 9를 또 알리면: 2건 보냄
+또 알린 뒤                 원본 10:HELD, 안 알린 일 0건, Redis 10:HELD

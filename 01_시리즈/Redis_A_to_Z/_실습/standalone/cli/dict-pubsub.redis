@@ -1,0 +1,11 @@
+S> SUBSCRIBE lab05:{A}:changed
+P> PSUBSCRIBE lab05:{A}:*
+A> PUBLISH lab05:{A}:changed B17
+@listen S
+@listen P
+A> PUBLISH lab05:{B}:changed B17
+A> PUBSUB NUMSUB lab05:{A}:changed
+A> PUBSUB NUMPAT
+A> PUBSUB CHANNELS lab05:*
+T> SSUBSCRIBE lab05:{A}:shard
+A> SPUBLISH lab05:{A}:shard B17

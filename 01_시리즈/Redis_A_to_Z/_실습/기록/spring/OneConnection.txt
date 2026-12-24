@@ -1,0 +1,5 @@
+스레드 200개가 GET 10,000번: Redis에 열린 연결 1개
+Lettuce의 한 연결에서 BLPOP 1초와 GET을 함께: GET이 1.0초 걸림
+스프링 템플릿으로 BLPOP 10개와 GET을 함께: GET은 0.1초 안, 열린 연결 11개
+풀이 4개일 때 BLPOP 10개: {끝까지 기다림=3, 오류 NoSuchElementException=7}
+풀이 4개여도 함께 쓰는 연결의 GET 10개: [GET 성공]

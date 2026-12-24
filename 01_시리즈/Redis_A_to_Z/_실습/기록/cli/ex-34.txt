@@ -1,0 +1,12 @@
+# R2의 복제가 끊긴 사이에 글을 하나 올려요
+P> INCR lab05:post:count
+(integer) 8
+P> WAIT 1 1000
+(integer) 1
+R1> GET lab05:post:count
+"8"
+R2> GET lab05:post:count
+"7"
+# 끊긴 복제본은 옛값을 답하지 못하게 정하면
+R2> GET lab05:post:count
+(error) MASTERDOWN Link with MASTER is down and replica-serve-stale-data is set to 'no'.

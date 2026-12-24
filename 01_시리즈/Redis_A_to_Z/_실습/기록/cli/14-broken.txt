@@ -1,0 +1,11 @@
+# 명령마다 새 연결로 보내면 지켜보기가 이어지지 않아요
+$ docker exec $LAB redis-cli WATCH lab05:watch
+OK
+$ docker exec $LAB redis-cli SET lab05:watch 8
+OK
+$ printf 'MULTI\nSET lab05:watch 9\nEXEC\n' | docker exec -i $LAB redis-cli
+OK
+QUEUED
+OK
+> GET lab05:watch
+"9"

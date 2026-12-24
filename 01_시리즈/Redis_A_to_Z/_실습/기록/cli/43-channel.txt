@@ -1,0 +1,29 @@
+admin> ACL SETUSER region-a on >******** ~lab05:{A:* &* -@all +get +subscribe +psubscribe
+OK
+region-a> AUTH region-a ********
+OK
+region-a> GET lab05:{B:B17}:status
+(error) NOPERM No permissions to access a key
+region-a> SUBSCRIBE lab05:{B:events}
+1) "subscribe"
+2) "lab05:{B:events}"
+3) (integer) 1
+admin> PUBLISH lab05:{B:events} "B17 HELD member-0417"
+1
+region-a 에 온 것: B17 HELD member-0417
+# 채널에도 범위를 정해요
+admin> ACL SETUSER region-a resetchannels &lab05:{A:*
+OK
+region-a> PING
+(연결이 끊겼어요)
+region-a 의 구독 연결: 끊겼어요
+region-a> AUTH region-a ********
+OK
+region-a> SUBSCRIBE lab05:{B:events}
+(error) NOPERM No permissions to access a channel
+region-a> PSUBSCRIBE lab05:*
+(error) NOPERM No permissions to access a channel
+region-a> SUBSCRIBE lab05:{A:events}
+1) "subscribe"
+2) "lab05:{A:events}"
+3) (integer) 1

@@ -1,0 +1,3 @@
+1만 글자짜리를 634번 보냈을 때 받는 연결이 0개가 됐어요
+그전까지 PUBLISH의 답은 줄곧 1이었어요. 읽었다는 뜻이 아니에요
+서버가 끊은 까닭: client_output_buffer_limit_disconnections:1

@@ -1,0 +1,16 @@
+> HSET lab05:{A:S1}:info available 1 capacity 15
+(integer) 2
+> HINCRBY lab05:{A:S1}:info available -1
+(integer) 0
+> HINCRBY lab05:{A:S1}:info available -1
+(integer) -1
+> HGETALL lab05:{A:S1}:none
+(empty array)
+> JSON.SET lab05:{A:S1}:doc $ '{"available":2,"capacity":15}'
+OK
+> JSON.NUMINCRBY lab05:{A:S1}:doc $.available -1
+"[1]"
+> JSON.GET lab05:{A:S1}:doc
+"{\"available\":1,\"capacity\":15}"
+> TYPE lab05:{A:S1}:doc
+ReJSON-RL

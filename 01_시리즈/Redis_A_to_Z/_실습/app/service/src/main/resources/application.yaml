@@ -1,0 +1,31 @@
+# 비밀값은 여기에 적지 않아요. 켤 때 환경 변수로 넣어요.
+server:
+  address: 127.0.0.1                        # 실습이라 이 컴퓨터에서만 열어요
+  port: ${BIKE_PORT:8080}
+spring:
+  datasource:
+    # connectTimeout과 socketTimeout은 밀리초. 원본이 말이 없을 때 얼마나 기다릴지 정해요
+    url: jdbc:mysql://127.0.0.1:${BIKE_DB_PORT:3306}/bike?connectTimeout=300&socketTimeout=2000&allowPublicKeyRetrieval=true&sslMode=DISABLED
+    username: bike
+    password: ${BIKE_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10                 # 서버마다예요. 서버가 4대면 원본은 40개를 받아요
+      connection-timeout: 300               # 밀리초. 빈 연결을 기다리는 시간
+      validation-timeout: 250
+      connection-test-query: SELECT 1       # 없으면 죽은 연결을 확인하는 데 1초까지 걸려요
+  data:
+    redis:
+      host: 127.0.0.1
+      port: ${BIKE_REDIS_PORT:6379}
+      timeout: 200ms                        # 이보다 늦으면 원본으로 가요
+      connect-timeout: 200ms
+  sql:
+    init:
+      mode: always                          # 표가 없으면 만들어요. 운영에서는 Flyway 같은 도구로 해요
+bike:
+  relay: { on: true, every: 200ms }         # 적어 둔 알림을 Redis로 옮기는 간격
+  map: { db-seats: 4, near: 1s }            # 지도가 원본에 함께 갈 수 있는 수, 서버 안에 두는 시간
+  settle: { cron: "0 10 2 * * *", lease: 30 }   # 매일 새벽 2시 10분(한국), 맡는 기한은 초
+management:
+  endpoints: { web: { exposure: { include: health } } }
+  health: { redis: { enabled: false } }     # Redis가 없어도 승인은 돼요. 서버를 내리지 않아요

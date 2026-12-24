@@ -1,0 +1,7 @@
+# B는 두 지역을 듣다가 A만 그만 들어요. 연결은 그대로예요
+B> SUBSCRIBE lab05:tenant:A
+B> SUBSCRIBE lab05:tenant:B
+B> UNSUBSCRIBE lab05:tenant:A
+A> PUBLISH lab05:tenant:A v9
+A> PUBLISH lab05:tenant:B v3
+@listen B

@@ -1,0 +1,15 @@
+# 주문 O7의 결제. 진행 중 표시는 5초, 끝난 답은 하루 동안 남겨요
+> SET lab05:{shop:U1}:pay:O7 DOING|a1 NX PX 5000
+OK
+# 답을 못 받은 앱이 1초 뒤 다시 보내요
+> SET lab05:{shop:U1}:pay:O7 DOING|b2 NX PX 5000
+(nil)
+> GET lab05:{shop:U1}:pay:O7
+"DOING|a1"
+# 첫 요청이 끝났어요
+> SET lab05:{shop:U1}:pay:O7 DONE|12000|P31 EX 86400
+OK
+> GET lab05:{shop:U1}:pay:O7
+"DONE|12000|P31"
+> SET lab05:{shop:U1}:pay:O7 DOING|c3 NX PX 5000
+(nil)

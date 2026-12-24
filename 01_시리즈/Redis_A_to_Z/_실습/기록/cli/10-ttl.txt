@@ -1,0 +1,29 @@
+> TTL lab05:{A:S1}:ttl
+(integer) -2
+> SET lab05:{A:S1}:ttl 17 EX 120
+OK
+> PTTL lab05:{A:S1}:ttl
+(integer) 119947
+# 값만 바꿨는데
+> SET lab05:{A:S1}:ttl 16
+OK
+> TTL lab05:{A:S1}:ttl
+(integer) -1
+# 다시 정하고, 이번에는 지키면서 바꿔요
+> EXPIRE lab05:{A:S1}:ttl 120
+(integer) 1
+> SET lab05:{A:S1}:ttl 15 KEEPTTL
+OK
+> PTTL lab05:{A:S1}:ttl
+(integer) 119896
+> DEL lab05:{A:S1}:ttl
+(integer) 1
+> TTL lab05:{A:S1}:ttl
+(integer) -2
+# 기한이 없던 키에 KEEPTTL을 붙이면
+> SET lab05:{A:S1}:plain 1
+OK
+> SET lab05:{A:S1}:plain 2 KEEPTTL
+OK
+> TTL lab05:{A:S1}:plain
+(integer) -1

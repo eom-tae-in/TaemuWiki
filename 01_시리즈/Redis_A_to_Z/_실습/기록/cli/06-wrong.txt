@@ -1,0 +1,23 @@
+# 위도와 경도를 바꿔 넣으면
+> GEOADD lab05:{A}:geo 37.5000 127.0000 S1
+(error) ERR invalid longitude,latitude pair 37.500000,127.000000
+# 두 값이 모두 85 아래인 곳이면 오류 없이 엉뚱한 곳에 들어가요
+> GEOADD lab05:{Z}:geo 41.9028 12.4964 rome
+(integer) 1
+> GEOADD lab05:{Z}:geo 12.4964 41.9028 rome-right
+(integer) 1
+> GEODIST lab05:{Z}:geo rome rome-right km
+"4333.8639"
+# 단위를 km로 적으면
+> GEOADD lab05:{A}:geo 127.0000 37.5000 S1 127.0010 37.5000 S2 127.0100 37.5000 S3
+(integer) 3
+> GEOSEARCH lab05:{A}:geo FROMLONLAT 127 37.5 BYRADIUS 150 km ASC
+1) "S1"
+2) "S2"
+3) "S3"
+# 폐쇄한 대여소는 멤버를 지워요
+> ZREM lab05:{A}:geo S3
+(integer) 1
+> GEOSEARCH lab05:{A}:geo FROMLONLAT 127 37.5 BYRADIUS 5 km ASC COUNT 10
+1) "S1"
+2) "S2"

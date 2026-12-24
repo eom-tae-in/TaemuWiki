@@ -1,0 +1,16 @@
+admin> ACL SETUSER region-a on >******** ~lab05:{A:* resetchannels -@all +get
+OK
+region-a> AUTH region-a ********
+OK
+region-a> GET lab05:{A:B17}:status
+"AVAILABLE"
+region-a> SET lab05:{A:B17}:status HELD
+(error) NOPERM User region-a has no permissions to run the 'set' command
+region-a> GET lab05:{B:B17}:status
+(error) NOPERM No permissions to access a key
+admin> ACL LOG
+  까닭 key      막힌 것 lab05:{B:B17}:status     사용자 region-a
+  까닭 command  막힌 것 set                      사용자 region-a
+admin> ACL LIST
+user default on nopass sanitize-payload ~* &* +@all
+user region-a on sanitize-payload #0ce54f ~lab05:{A:* resetchannels -@all +get

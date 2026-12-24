@@ -1,0 +1,17 @@
+# 실습용이에요. 포트는 이 컴퓨터에서만 열리고, 내리면 자료도 사라져요.
+services:
+  mysql:
+    image: mysql:8.4.13
+    environment:
+      MYSQL_DATABASE: bike
+      MYSQL_USER: bike
+      MYSQL_PASSWORD: ${BIKE_DB_PASSWORD:?먼저 BIKE_DB_PASSWORD를 정해요}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    ports: ["127.0.0.1:${BIKE_DB_PORT:-3306}:3306"]
+    tmpfs: ["/var/lib/mysql"]
+    healthcheck: { test: ["CMD-SHELL", "mysql -h127.0.0.1 -ubike -p$$MYSQL_PASSWORD -e 'SELECT 1' bike"], interval: 2s, retries: 60 }
+  redis:
+    image: redis:8.2.13
+    # 버전 기억(rev)은 밀어내면 안 돼요. 그래서 메모리가 차면 쓰기를 거절해요(11장)
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "noeviction"]
+    ports: ["127.0.0.1:${BIKE_REDIS_PORT:-6379}:6379"]

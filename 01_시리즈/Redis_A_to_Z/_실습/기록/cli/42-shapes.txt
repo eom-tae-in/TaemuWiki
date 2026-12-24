@@ -1,0 +1,7 @@
+평소                      곧바로   12
+연결 자리가 꽉 참         곧바로   ERR max number of clients reached
+끝나지 않는 스크립트      곧바로   BUSY Redis is busy running a script. You can only call SCRIPT KILL or SHUTDOWN NOSAVE.
+얼어 있음                 1초 뒤   답이 없어서 1초 만에 그만둠
+꺼짐                      곧바로   Connection refused
+켜지며 파일을 읽는 중     곧바로   LOADING Redis is loading the dataset in memory
+다 읽은 뒤                곧바로   12

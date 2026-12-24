@@ -1,0 +1,16 @@
+app> SET lab05:session:U1 on EX 1800
+OK
+app> SET lab05:session:U2 on EX 1800
+OK
+app> SET lab05:session:U3 on EX 2
+OK
+# 백업한 뒤 U1이 로그아웃했어요
+app> DEL lab05:session:U1
+(integer) 1
+# 3초 뒤 새 서버에 백업을 되살려요
+new> EXISTS lab05:session:U1
+(integer) 1
+new> EXISTS lab05:session:U2
+(integer) 1
+new> EXISTS lab05:session:U3
+(integer) 0

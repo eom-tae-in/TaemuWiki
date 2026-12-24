@@ -1,0 +1,10 @@
+XGROUP CREATE lab05:{A}:events rewards 0-0 MKSTREAM
+XADD lab05:{A}:events 1000-0 event E1 ride R1 points 200
+XREADGROUP GROUP rewards w1 COUNT 1 STREAMS lab05:{A}:events >
+XPENDING lab05:{A}:events rewards
+# w1이 멈췄어요. w2가 넘겨받아요
+XAUTOCLAIM lab05:{A}:events rewards w2 0 0-0 COUNT 10
+XPENDING lab05:{A}:events rewards - + 10
+XACK lab05:{A}:events rewards 1000-0
+XPENDING lab05:{A}:events rewards
+XLEN lab05:{A}:events

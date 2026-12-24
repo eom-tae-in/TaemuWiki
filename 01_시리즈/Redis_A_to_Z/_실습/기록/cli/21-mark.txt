@@ -1,0 +1,8 @@
+# 같은 요청이 세 번 왔어요. 표시는 2초만 남겨요
+> SET lab05:{A:U1}:idem:k1 1 NX PX 2000
+OK
+> SET lab05:{A:U1}:idem:k1 1 NX PX 2000
+(nil)
+# 3초 뒤에 온 재시도
+> SET lab05:{A:U1}:idem:k1 1 NX PX 2000
+OK

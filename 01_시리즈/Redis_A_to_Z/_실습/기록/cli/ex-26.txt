@@ -1,0 +1,20 @@
+$ for i in 1 2 3 4; do docker exec $LAB redis-cli XADD 'lab05:{shop}:orders' $i-0 order O$i > /dev/null; done; echo 네 건 넣음
+네 건 넣음
+$ docker exec $LAB redis-cli --raw XREADGROUP GROUP kitchen k1 COUNT 2 STREAMS 'lab05:{shop}:orders' '>' | grep O
+O1
+O2
+$ docker exec $LAB redis-cli --raw XREADGROUP GROUP kitchen k2 COUNT 2 STREAMS 'lab05:{shop}:orders' '>' | grep O
+O3
+O4
+$ docker exec $LAB redis-cli --raw XREADGROUP GROUP stats s1 COUNT 10 STREAMS 'lab05:{shop}:orders' '>' | grep O | paste -sd' '
+O1 O2 O3 O4
+> XACK lab05:{shop}:orders kitchen 1-0
+(integer) 1
+> XPENDING lab05:{shop}:orders kitchen
+1) (integer) 3
+2) "2-0"
+3) "4-0"
+4) 1) 1) "k1"
+      2) "1"
+   2) 1) "k2"
+      2) "2"

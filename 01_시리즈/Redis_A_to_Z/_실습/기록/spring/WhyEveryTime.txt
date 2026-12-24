@@ -1,0 +1,6 @@
+고른 CacheManager: RedisCacheManager
+주입받은 BikeQuery의 진짜 종류: WhyEveryTime$BikeQuery$$...
+같은 객체 안에서 세 번:  원본 3번, Redis의 키 없음
+밖에서 세 번:            원본 1번, Redis의 키 lab05:v2:bikes::{A:B17}
+다른 빈을 거쳐 세 번:    원본 0번
+값 {"version":8,"state":"HELD"}, 남은 시간 30초

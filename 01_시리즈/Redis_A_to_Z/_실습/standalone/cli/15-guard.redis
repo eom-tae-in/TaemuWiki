@@ -1,0 +1,6 @@
+$ docker cp -q standalone/scripts/guard.lua $C:/tmp/guard.lua && echo 넣음
+
+$ for a in 'seed 7' 'fill 7 AVAILABLE' 'advance 8' 'fill 7 AVAILABLE' 'fill 8 HELD' 'fill 8 HELD' 'fill 8 AVAILABLE' 'advance 7' 'fill 9 AVAILABLE'; do printf '%-18s → ' "$a"; docker exec $C redis-cli --raw --eval /tmp/guard.lua 'lab05:{A:B17}:rev' 'lab05:{A:B17}:snap' , $a; done
+
+MGET lab05:{A:B17}:rev lab05:{A:B17}:snap
+TTL lab05:{A:B17}:rev

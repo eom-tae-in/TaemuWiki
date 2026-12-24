@@ -1,0 +1,8 @@
+XGROUP CREATE lab05:{A}:events rewards 0-0 MKSTREAM
+XADD lab05:{A}:events 1000-0 event E1 ride R1 points 200
+XREADGROUP GROUP rewards w1 COUNT 1 STREAMS lab05:{A}:events >
+# 읽었지만 아직 확인하지 않았어요
+XPENDING lab05:{A}:events rewards
+XACK lab05:{A}:events rewards 1000-0
+XPENDING lab05:{A}:events rewards
+XLEN lab05:{A}:events

@@ -1,0 +1,7 @@
+# 지우는 때를 뒤로 미룬 경우: 늦은 저장이 먼저 끝났으니 지워져요
+SET lab05:{A:B17}:order 7:AVAILABLE EX 30
+DEL lab05:{A:B17}:order
+GET lab05:{A:B17}:order
+# 하지만 더 늦은 조회가 하나 더 있었다면
+SET lab05:{A:B17}:order 7:AVAILABLE EX 30
+GET lab05:{A:B17}:order

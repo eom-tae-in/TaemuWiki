@@ -1,0 +1,19 @@
+# 로그인 정보: 30분 동안 살아요
+> SET lab05:{web}:session:9 '{"user":7}' EX 1800
+OK
+> SET lab05:{web}:session:9 '{"user":7,"cart":1}'
+OK
+> TTL lab05:{web}:session:9
+(integer) -1
+# 읽으면서 다시 30분으로
+> GETEX lab05:{web}:session:9 EX 1800
+"{\"user\":7,\"cart\":1}"
+> TTL lab05:{web}:session:9
+(integer) 1800
+# 인증 번호를 틀린 횟수: 처음 정한 3분이 그대로예요
+> SET lab05:{web}:otp:9 0 EX 180
+OK
+> INCR lab05:{web}:otp:9
+(integer) 1
+> TTL lab05:{web}:otp:9
+(integer) 180

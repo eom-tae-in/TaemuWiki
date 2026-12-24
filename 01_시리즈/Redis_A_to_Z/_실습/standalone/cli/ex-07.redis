@@ -1,0 +1,6 @@
+SETBIT lab05:{ad}:day1 50000000 1
+STRLEN lab05:{ad}:day1
+SETBIT lab05:{ad}:day2 50000000 1
+SETBIT lab05:{ad}:day2 3 1
+BITOP OR lab05:{ad}:any lab05:{ad}:day1 lab05:{ad}:day2
+BITCOUNT lab05:{ad}:any

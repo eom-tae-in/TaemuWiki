@@ -1,0 +1,5 @@
+<!-- 실험의 출력만 보이게 해요. 경고를 보고 싶으면 OFF를 WARN으로 바꿔요 -->
+<configuration>
+    <appender name="OUT" class="ch.qos.logback.core.ConsoleAppender"><encoder><pattern>%level %logger{0} %msg%n%nopex</pattern></encoder></appender>
+    <root level="OFF"><appender-ref ref="OUT"/></root>
+</configuration>

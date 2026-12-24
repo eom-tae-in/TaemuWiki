@@ -1,0 +1,6 @@
+# 네 명령을 한 번에 보내요. 가운데 하나는 글자라서 더할 수 없어요
+@quiet SET lab05:{A}:text HELD
+$ docker exec $C bash -c 'exec 3<>/dev/tcp/127.0.0.1/6379; printf "SET lab05:{A}:p 1\r\nINCR lab05:{A}:p\r\nINCR lab05:{A}:text\r\nINCR lab05:{A}:p\r\n" >&3; timeout 0.3 cat <&3'
+
+# 오류 뒤의 명령도 실행됐어요
+GET lab05:{A}:p

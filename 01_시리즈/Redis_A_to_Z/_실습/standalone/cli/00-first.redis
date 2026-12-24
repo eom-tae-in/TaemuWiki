@@ -1,0 +1,8 @@
+GET lab05:{A:B17}:naive
+DEL lab05:{A:B17}:naive
+SET lab05:{A:B17}:naive 7:AVAILABLE EX 30
+GET lab05:{A:B17}:naive
+SET lab05:{A:B17}:naive 8:HELD EX 30
+DEL lab05:{A:B17}:naive
+SET lab05:{A:B17}:naive 7:AVAILABLE EX 30
+GET lab05:{A:B17}:naive

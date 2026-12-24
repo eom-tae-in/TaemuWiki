@@ -1,0 +1,32 @@
+# 충돌은 (nil), 할 일이 없던 것은 빈 배열이에요
+A> SET lab05:watch 7
+OK
+A> WATCH lab05:watch
+OK
+B> SET lab05:watch 7
+OK
+A> MULTI
+OK
+A(TX)> SET lab05:watch 9
+QUEUED
+A(TX)> EXEC
+(nil)
+
+A> MULTI
+OK
+A(TX)> EXEC
+(empty array)
+
+# 지켜보기를 그만두면 충돌하지 않아요
+A> WATCH lab05:watch
+OK
+B> SET lab05:watch 8
+OK
+A> UNWATCH
+OK
+A> MULTI
+OK
+A(TX)> SET lab05:watch 9
+QUEUED
+A(TX)> EXEC
+1) OK

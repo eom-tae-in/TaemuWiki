@@ -1,0 +1,20 @@
+admin> ACL SETUSER region-a on >******** ~lab05:{A* -@all +@read
+region-a> AUTH region-a ********
+OK
+region-a> GET lab05:{B:B17}:status
+(error) NOPERM No permissions to access a key
+region-a> GET lab05:{AB:B17}:status
+"x"
+region-a> KEYS *
+1) "lab05:{AB:B17}:status"
+2) "lab05:{B:member-0417}:rental"
+3) "lab05:{B:B17}:status"
+4) "lab05:{A:B17}:status"
+# 고친 뒤
+admin> ACL SETUSER region-a resetkeys ~lab05:{A:* -@all +get +mget +hget +hgetall
+region-a> GET lab05:{A:B17}:status
+"x"
+region-a> GET lab05:{AB:B17}:status
+(error) NOPERM No permissions to access a key
+region-a> KEYS *
+(error) NOPERM User region-a has no permissions to run the 'keys' command

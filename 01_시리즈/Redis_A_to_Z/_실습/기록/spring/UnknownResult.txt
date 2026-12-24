@@ -1,0 +1,6 @@
+답이 사라진 INCR: 오류 RedisCommandTimeoutException, Redis의 값 1
+앱이 한 번 더:     오류 RedisCommandTimeoutException, Redis의 값 2
+기본값: 한 번 부른 INCR의 답 2, Redis의 값 2
+INCR은 다시 안 보내기: 한 번 부른 INCR의 답 오류 RedisException, Redis의 값 1
+끊겨 있는 동안의 GET, 기본값: 오류 RedisCommandTimeoutException, 0.3초를 기다림
+끊겨 있는 동안의 GET, 바로 거절: 오류 RedisException, 바로

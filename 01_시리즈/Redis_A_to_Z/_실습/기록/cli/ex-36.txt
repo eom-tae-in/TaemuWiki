@@ -1,0 +1,2 @@
+둘이 한꺼번에 죽음: 슬롯을 맡은 산 주 노드 1개, cluster_state:fail
+하나가 이어받은 뒤 또 하나가 죽음: 슬롯을 맡은 산 주 노드 3개, cluster_state:ok

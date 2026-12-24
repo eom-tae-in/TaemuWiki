@@ -1,0 +1,14 @@
+SADD lab05:{A:U1}:fav S1 S2 S2
+SADD lab05:{A:U1}:fav S1
+SISMEMBER lab05:{A:U1}:fav S1
+SMISMEMBER lab05:{A:U1}:fav S1 S9
+SCARD lab05:{A:U1}:fav
+SADD lab05:{A:U1}:near S2 S3
+SINTER lab05:{A:U1}:fav lab05:{A:U1}:near
+SINTERCARD 2 lab05:{A:U1}:fav lab05:{A:U1}:near LIMIT 1
+SDIFF lab05:{A:U1}:fav lab05:{A:U1}:near
+SMEMBERS lab05:{A:U1}:near
+SSCAN lab05:{A:U1}:near 0
+SREM lab05:{A:U1}:near S3 S9
+SRANDMEMBER lab05:{A:U1}:near
+SPOP lab05:{A:U1}:near

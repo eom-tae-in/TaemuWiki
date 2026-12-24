@@ -1,0 +1,15 @@
+# 파티션 하나짜리 토픽에 세 건을 보내요. 자전거 번호가 키예요
+Created topic rides.
+# 그룹 rewards가 읽어요
+Partition:0	Offset:0	B17	E1
+Partition:0	Offset:1	B17	E2
+Partition:0	Offset:2	B18	E3
+   파티션 0, 다음에 읽을 자리 3, 끝 3, 남은 것 0
+# 그룹 stats도 처음부터 모두 읽어요. 읽었다고 지워지지 않아요
+Partition:0	Offset:0	B17	E1
+Partition:0	Offset:1	B17	E2
+Partition:0	Offset:2	B18	E3
+# rewards를 E2부터 다시 읽게 되돌려요
+   파티션 0, 다음에 읽을 자리 1, 끝 3, 남은 것 2
+Partition:0	Offset:1	B17	E2
+Partition:0	Offset:2	B18	E3

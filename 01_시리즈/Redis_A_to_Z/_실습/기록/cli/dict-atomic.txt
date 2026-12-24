@@ -1,0 +1,63 @@
+A> SET lab05:{A:B17}:rev 7
+OK
+A> WATCH lab05:{A:B17}:rev
+OK
+B> SET lab05:{A:B17}:rev 8
+OK
+A> MULTI
+OK
+A(TX)> SET lab05:{A:B17}:rev 9
+QUEUED
+A(TX)> EXEC
+(nil)
+A> MULTI
+OK
+A(TX)> INCR lab05:{A:B17}:rev
+QUEUED
+A(TX)> GET lab05:{A:B17}:rev
+QUEUED
+A(TX)> EXEC
+1) (integer) 9
+2) "9"
+A> MULTI
+OK
+A(TX)> DISCARD
+OK
+A> WATCH lab05:{A:B17}:rev
+OK
+A> UNWATCH
+OK
+A> EXEC
+(error) ERR EXEC without MULTI
+# 스크립트
+> EVAL "return redis.call('GET', KEYS[1])" 1 lab05:{A:B17}:rev
+"9"
+> SCRIPT LOAD "return ARGV[1] + 1"
+"84834ee62a493ae7cb74fa5841a3a02222e583ba"
+> EVALSHA 84834ee62a493ae7cb74fa5841a3a02222e583ba 0 7
+(integer) 8
+> EVALSHA 0000000000000000000000000000000000000000 0
+(error) NOSCRIPT No matching script. Please use EVAL.
+> EVAL_RO "return redis.call('SET', KEYS[1], 1)" 1 lab05:{A:B17}:rev
+(error) ERR Write commands are not allowed from read-only scripts. script: 897afd4d23ee70efe0ede1685c1c94834429da77, on @user_script:1.
+> SCRIPT KILL
+(error) NOTBUSY No scripts in execution right now.
+# 함수
+> FUNCTION LOAD "#!lua name=bike\nredis.register_function('rev', function(k) return redis.call('GET', k[1]) end)"
+"bike"
+> FCALL rev 1 lab05:{A:B17}:rev
+"9"
+> FUNCTION LIST
+1) 1) "library_name"
+   2) "bike"
+   3) "engine"
+   4) "LUA"
+   5) "functions"
+   6) 1) 1) "name"
+         2) "rev"
+         3) "description"
+         4) (nil)
+         5) "flags"
+         6) (empty array)
+> FCALL none 0
+(error) ERR Function not found

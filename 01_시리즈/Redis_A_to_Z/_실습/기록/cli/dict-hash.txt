@@ -1,0 +1,46 @@
+> HSET lab05:{A:B17}:bike status AVAILABLE version 7
+(integer) 2
+> HSET lab05:{A:B17}:bike version 8
+(integer) 0
+> HGET lab05:{A:B17}:bike status
+"AVAILABLE"
+> HMGET lab05:{A:B17}:bike version battery
+1) "8"
+2) (nil)
+> HGETALL lab05:{A:B17}:bike
+1) "status"
+2) "AVAILABLE"
+3) "version"
+4) "8"
+> HINCRBY lab05:{A:B17}:bike version 1
+(integer) 9
+> HSETNX lab05:{A:B17}:bike version 1
+(integer) 0
+> HEXISTS lab05:{A:B17}:bike battery
+(integer) 0
+> HLEN lab05:{A:B17}:bike
+(integer) 2
+> HSCAN lab05:{A:B17}:bike 0 MATCH v* NOVALUES
+1) "0"
+2) 1) "version"
+> HDEL lab05:{A:B17}:bike status battery
+(integer) 1
+# 필드마다의 유효기간
+> HSET lab05:{A:B17}:bike hold U1
+(integer) 1
+> HEXPIRE lab05:{A:B17}:bike 60 FIELDS 2 hold none
+1) (integer) 1
+2) (integer) -2
+> HTTL lab05:{A:B17}:bike FIELDS 2 hold version
+1) (integer) 60
+2) (integer) -1
+> HPERSIST lab05:{A:B17}:bike FIELDS 1 hold
+1) (integer) 1
+> HSETEX lab05:{A:B17}:bike EX 60 FIELDS 1 hold U2
+(integer) 1
+> HGETEX lab05:{A:B17}:bike PERSIST FIELDS 1 hold
+1) "U2"
+> HGETDEL lab05:{A:B17}:bike FIELDS 1 hold
+1) "U2"
+> HINCRBY lab05:{A:B17}:bike version x
+(error) ERR value is not an integer or out of range

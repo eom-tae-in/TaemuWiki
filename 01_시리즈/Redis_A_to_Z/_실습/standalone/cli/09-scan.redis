@@ -1,0 +1,5 @@
+@quiet EVAL "for i=1,400 do redis.call('SET','lab05:{x'..i..'}:v','1') end for i=1,3 do redis.call('SET','lab05:{A:S'..i..'}:info','1') end return 1" 0
+# 찾는 것은 403개 가운데 셋뿐이에요
+SCAN 0 MATCH lab05:{A:* COUNT 10
+# 빈 답이어도 커서가 0이 아니면 이어 가요. COUNT를 키우면 한 번에 더 훑어요
+SCAN 0 MATCH lab05:{A:* COUNT 1000

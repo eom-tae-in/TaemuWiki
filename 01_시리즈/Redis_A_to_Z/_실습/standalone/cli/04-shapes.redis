@@ -1,0 +1,17 @@
+# 한 덩어리 문자열: 통째로 읽고 통째로 바꿔요
+SET lab05:{A:S1}:json '{"name":"Station-1","available":2,"capacity":15}'
+GET lab05:{A:S1}:json
+STRLEN lab05:{A:S1}:json
+# Hash: 필드마다 읽고 바꿔요
+HSET lab05:{A:S1}:info name Station-1 available 2 capacity 15
+HINCRBY lab05:{A:S1}:info available -1
+HMGET lab05:{A:S1}:info available capacity
+HGET lab05:{A:S1}:info phone
+GET lab05:{A:S1}:info
+TYPE lab05:{A:S1}:info
+HGETALL lab05:{A:S1}:info
+# 숫자 문자열은 그 자리에서 더할 수 있어요
+SET lab05:{A:S1}:count 17
+INCRBY lab05:{A:S1}:count -1
+SET lab05:{A:S1}:count 열일곱
+INCR lab05:{A:S1}:count

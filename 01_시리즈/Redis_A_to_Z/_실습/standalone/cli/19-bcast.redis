@@ -1,0 +1,6 @@
+# 읽지 않았어도, 이 이름으로 시작하는 키가 바뀌면 모두 알려 달라고 해요
+A> CLIENT TRACKING ON BCAST PREFIX lab05:{A:
+B> SET lab05:{A:B17}:info 8:HELD
+B> SET lab05:{B:B17}:info 8:HELD
+A> PING
+@only tracking_total_keys|tracking_total_prefixes :: INFO stats

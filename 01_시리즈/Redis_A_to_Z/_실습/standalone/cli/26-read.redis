@@ -1,0 +1,7 @@
+XADD lab05:{A}:log 1000-0 bike B17 state HELD
+XADD lab05:{A}:log 1001-0 bike B18 state HELD
+XADD lab05:{A}:log 1000-5 bike B19 state HELD
+XRANGE lab05:{A}:log 1000 1000
+# 1000-0 다음부터 읽기. 몇 번을 읽어도 그대로 있어요
+XREAD STREAMS lab05:{A}:log 1000-0
+XLEN lab05:{A}:log

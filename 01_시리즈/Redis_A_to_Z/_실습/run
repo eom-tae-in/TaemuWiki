@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# 자바 실험 하나를 골라 돌려요.   ./run probe ch01.CostOfHit   (probe 자리에는 service, events도 올 수 있어요)
+#   RUN_BUILT=1 을 앞에 붙이면 다시 빌드하지 않아요.
+cd "$(dirname "$0")" || exit 2
+export LC_ALL=C.UTF-8; HERE=$PWD
+case "$1" in events) dir=events;; *) dir=app/$1;; esac; shift
+[ -n "$RUN_BUILT" ] || (cd "$dir" && "$HERE/gradlew" -q classpath) || exit 2
+props=(); rest=(); for a in "$@"; do case "$a" in -D*|-X*) props+=("$a");; *) rest+=("$a");; esac; done
+exec java "${props[@]}" -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -cp "$(cat "$dir/build/run.path")" "${rest[@]}"

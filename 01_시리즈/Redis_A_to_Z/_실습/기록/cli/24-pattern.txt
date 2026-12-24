@@ -1,0 +1,25 @@
+# B는 채널 하나와, 그 채널도 맞는 무늬를 함께 들어요
+B> SUBSCRIBE lab05:tenant:A
+1) "subscribe"
+2) "lab05:tenant:A"
+3) (integer) 1
+B> PSUBSCRIBE lab05:tenant:*
+1) "psubscribe"
+2) "lab05:tenant:*"
+3) (integer) 2
+A> PUBLISH lab05:tenant:A v8
+(integer) 2
+B│ 1) "message"
+B│ 2) "lab05:tenant:A"
+B│ 3) "v8"
+B│ 1) "pmessage"
+B│ 2) "lab05:tenant:*"
+B│ 3) "lab05:tenant:A"
+B│ 4) "v8"
+A> PUBSUB NUMSUB lab05:tenant:A
+1) "lab05:tenant:A"
+2) (integer) 1
+A> PUBSUB NUMPAT
+(integer) 1
+A> PUBSUB CHANNELS lab05:*
+1) "lab05:tenant:A"

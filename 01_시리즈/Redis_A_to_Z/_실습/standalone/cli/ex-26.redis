@@ -1,0 +1,8 @@
+@quiet XGROUP CREATE lab05:{shop}:orders kitchen 0 MKSTREAM
+@quiet XGROUP CREATE lab05:{shop}:orders stats 0
+$ for i in 1 2 3 4; do docker exec $C redis-cli XADD 'lab05:{shop}:orders' $i-0 order O$i > /dev/null; done; echo 네 건 넣음
+$ docker exec $C redis-cli --raw XREADGROUP GROUP kitchen k1 COUNT 2 STREAMS 'lab05:{shop}:orders' '>' | grep O
+$ docker exec $C redis-cli --raw XREADGROUP GROUP kitchen k2 COUNT 2 STREAMS 'lab05:{shop}:orders' '>' | grep O
+$ docker exec $C redis-cli --raw XREADGROUP GROUP stats s1 COUNT 10 STREAMS 'lab05:{shop}:orders' '>' | grep O | paste -sd' '
+XACK lab05:{shop}:orders kitchen 1-0
+XPENDING lab05:{shop}:orders kitchen

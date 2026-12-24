@@ -1,0 +1,47 @@
+# 처음 상태
+> CONFIG GET slowlog-log-slower-than
+1) "slowlog-log-slower-than"
+2) "10000"
+> CONFIG GET latency-monitor-threshold
+1) "latency-monitor-threshold"
+2) "0"
+> SLOWLOG LEN
+(integer) 1
+> LATENCY LATEST
+(empty array)
+# 지연 기록을 켜고 한 번 더
+> CONFIG SET latency-monitor-threshold 10
+OK
+> LATENCY LATEST
+1) 1) "command"
+   2) (integer) 1798121982
+   3) (integer) 67
+   4) (integer) 67
+> SLOWLOG GET 1
+1) 1) (integer) 2
+   2) (integer) 1798121982
+   3) (integer) 67068
+   4) 1) "HGETALL"
+      2) "lab05:rides:all"
+   5) "127.0.0.1:59688"
+   6) "night-report"
+# 명령마다의 분포
+> INFO latencystats
+latency_percentiles_usec_get:p50=0.001,p99=1.003,p99.9=3.007
+latency_percentiles_usec_hgetall:p50=67108.863,p99=69730.303,p99.9=69730.303
+> INFO commandstats
+cmdstat_get:calls=20000,usec=2909,usec_per_call=0.15,rejected_calls=0,failed_calls=0
+cmdstat_hgetall:calls=2,usec=136331,usec_per_call=68165.50,rejected_calls=0,failed_calls=0
+$ timeout 5 redis-cli --intrinsic-latency 2 | tail -3
+
+39226204 total runs (avg latency: 0.0510 microseconds / 50.99 nanoseconds per run).
+Worst run took 104793x longer than the average latency.
+> LATENCY DOCTOR
+Dave, I have observed latency spikes in this Redis instance. You don't mind talking about it, do you Dave?
+
+1. command: 1 latency spikes (average 67ms, mean deviation 0ms, period 3.00 sec). Worst all time event 67ms.
+
+I have a few advices for you:
+
+- Check your Slow Log to understand what are the commands you are running which are too slow to execute. Please check https://redis.io/commands/slowlog for more information.
+- Deleting, expiring or evicting (because of maxmemory policy) large objects is a blocking operation. If you have very large objects that are often deleted, expired, or evicted, try to fragment those objects into multiple smaller objects.

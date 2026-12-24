@@ -1,0 +1,35 @@
+# 권한은 바로 바뀌어요
+old> AUTH region-a ********
+OK
+old> GET lab05:{A:B17}:status
+"AVAILABLE"
+admin> ACL SETUSER region-a -get +strlen
+OK
+old> GET lab05:{A:B17}:status
+(error) NOPERM User region-a has no permissions to run the 'get' command
+# 비밀값은 바꿔도 들어와 있는 연결이 남아요
+admin> ACL SETUSER region-a >새값 <옛값
+OK
+new> AUTH region-a ********
+(error) WRONGPASS invalid username-password pair or user is disabled.
+old> GET lab05:{A:B17}:status
+"AVAILABLE"
+# 사용자를 꺼도 마찬가지예요
+admin> ACL SETUSER region-a off
+OK
+new> AUTH region-a ********
+(error) WRONGPASS invalid username-password pair or user is disabled.
+old> GET lab05:{A:B17}:status
+"AVAILABLE"
+# 연결까지 끊어야 끝나요
+admin> CLIENT KILL USER region-a
+1
+old> GET lab05:{A:B17}:status
+(연결이 끊겼어요)
+# 사용자를 지우면 연결도 함께 끊겨요
+old> AUTH region-a ********
+OK
+admin> ACL DELUSER region-a
+1
+old> GET lab05:{A:B17}:status
+(연결이 끊겼어요)

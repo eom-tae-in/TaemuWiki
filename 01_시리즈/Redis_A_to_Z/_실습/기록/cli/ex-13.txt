@@ -1,0 +1,12 @@
+# 보낸 사람에게서 빼고 받는 사람에게 더해요
+> MULTI
+OK
+(TX)> DECRBY lab05:{bank}:kim 300
+QUEUED
+(TX)> INCRBY lab05:{bank}:lee 300
+QUEUED
+(TX)> EXEC
+1) (integer) 700
+2) (error) WRONGTYPE Operation against a key holding the wrong kind of value
+> GET lab05:{bank}:kim
+"700"

@@ -1,0 +1,4 @@
+없는 키: null
+CLI로 본 값: {"version":8,"state":"HELD","battery":90}
+읽은 값: Bike(version=8, state=HELD, battery=90)
+battery 칸이 없던 옛값: Bike(version=7, state=AVAILABLE, battery=100)

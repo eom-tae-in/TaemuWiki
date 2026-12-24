@@ -1,0 +1,11 @@
+lab05:{A:S1}:notice
+  redis-cli --no-raw GET: ""
+  redis-cli --raw GET:    []
+  자바 get():             "" (길이 0)
+  EXISTS 1, STRLEN 0
+lab05:{A:S2}:notice
+  redis-cli --no-raw GET: (nil)
+  redis-cli --raw GET:    []
+  자바 get():             null
+  EXISTS 0, STRLEN 0
+빈 공지를 미스로 볼까요? 섞은 판단 true, 나눈 판단 false

@@ -1,0 +1,12 @@
+@quiet SET lab05:{A:S1}:left 1
+$ docker exec -i $C redis-cli -x FUNCTION LOAD < standalone/scripts/bike.lua
+FCALL rent_one 1 lab05:{A:S1}:left
+FCALL rent_one 1 lab05:{A:S1}:left
+
+# 같은 이름을 다시 넣으려면 REPLACE가 필요해요
+$ docker exec -i $C redis-cli -x FUNCTION LOAD < standalone/scripts/bike.lua
+$ docker exec -i $C redis-cli -x FUNCTION LOAD REPLACE < standalone/scripts/bike.lua
+
+# SCRIPT FLUSH로는 함수가 지워지지 않아요
+SCRIPT FLUSH
+FCALL rent_one 1 lab05:{A:S1}:left

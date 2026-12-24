@@ -1,0 +1,16 @@
+A> SET lab05:watch 7
+A> WATCH lab05:watch
+A> GET lab05:watch
+B> SET lab05:watch 8
+A> MULTI
+A> SET lab05:watch 9
+A> EXEC
+A> GET lab05:watch
+
+# 이번에는 아무도 끼어들지 않아요. 지켜보기부터 다시 해요
+A> WATCH lab05:watch
+A> GET lab05:watch
+A> MULTI
+A> SET lab05:watch 9
+A> EXEC
+A> GET lab05:watch

@@ -1,0 +1,14 @@
+# R2가 20,000건 밀려 있는 사이에 v8을 쓰고, 복제본 하나의 확인을 받았어요
+P> SET lab05:{A:B17}:view 8:HELD
+OK
+P> WAIT 1 1000
+(integer) 1
+# 주 노드가 죽었어요. 두 복제본이 어디까지 받았는지
+R1이 R2보다 더 많이 받았어요
+R1> GET lab05:{A:B17}:view
+"8:HELD"
+# 그런데 R2를 새 주 노드로 세우면
+R2> REPLICAOF NO ONE
+OK
+R2> GET lab05:{A:B17}:view
+"7:AVAILABLE"

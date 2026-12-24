@@ -1,0 +1,26 @@
+MSET lab05:{A:B17}:status AVAILABLE lab05:{A:B18}:status HELD
+HSET lab05:{A:S1}:info name A역 rack 20
+EXISTS lab05:{A:B17}:status lab05:{A:B99}:status
+TYPE lab05:{A:S1}:info
+RENAME lab05:{A:B18}:status lab05:{A:B19}:status
+COPY lab05:{A:B17}:status lab05:{A:B17}:copy
+DEL lab05:{A:B19}:status lab05:{A:B99}:status
+UNLINK lab05:{A:B17}:copy
+SCAN 0 MATCH lab05:{A:S*}:* COUNT 100
+KEYS lab05:{A:S*
+DBSIZE
+# 유효기간
+EXPIRE lab05:{A:B17}:status 60
+EXPIRE lab05:{A:B17}:status 90 NX
+TTL lab05:{A:B17}:status
+PEXPIRE lab05:{A:B17}:status 60000 LT
+TTL lab05:{A:S1}:info
+PTTL lab05:{A:B99}:status
+PERSIST lab05:{A:B17}:status
+EXPIREAT lab05:{A:B17}:status 4102444800
+EXPIRETIME lab05:{A:B17}:status
+# 속을 들여다보기
+OBJECT ENCODING lab05:{A:S1}:info
+OBJECT IDLETIME lab05:{A:S1}:info
+OBJECT FREQ lab05:{A:S1}:info
+MEMORY USAGE lab05:{A:S1}:info

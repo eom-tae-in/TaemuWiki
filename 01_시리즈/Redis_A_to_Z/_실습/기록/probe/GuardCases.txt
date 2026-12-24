@@ -1,0 +1,22 @@
+A03 새 버전을 본 뒤에 늦은 7이 오면
+   advance 8              → ADVANCED
+   fill 7:AVAILABLE       → STALE
+   fill 8:HELD            → FILLED
+   화면이 보는 값: 8:HELD
+A04 중복, 역순, 다른 본문, 앞선 버전
+   advance 8 한 번 더        → UNCHANGED
+   fill 8:HELD 한 번 더      → UNCHANGED
+   advance 7              → STALE
+   fill 8:AVAILABLE       → CONFLICT
+   fill 9:AVAILABLE       → AHEAD
+   값 8:HELD, 끝나는 시각이 그대로인가: true
+A05 버전 기억만 사라지면
+   남은 스냅샷 8:HELD, 화면이 보는 값 null
+   fill 7:AVAILABLE       → NEED_REBUILD
+A06 원본은 9인데 변경 소식이 아직 안 왔으면
+   fill 8:HELD            → FILLED
+   원본 9:AVAILABLE, 화면이 보는 값 8:HELD
+   옛 화면으로 승인: 바꾼 행 0
+   늦게 온 advance 9         → ADVANCED
+   fill                   → FILLED
+   화면이 보는 값: 9:AVAILABLE

@@ -1,0 +1,5 @@
+방법                                원본 조회     모두 끝나기  받은 답
+Caffeine의 get(키, 읽는 법)             20번     4,022ms  [오류 IllegalStateException]
+실패도 함께 받기                           1번       207ms  [오류 IllegalStateException]
+0.1초만 기다리기                          1번       103ms  [오류 TimeoutException]
+첫 사람이 떠난 뒤 둘째 사람: 8:HELD

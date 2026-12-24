@@ -1,0 +1,6 @@
+트랜잭션 안에서 쓰기,  뒤에서 실패:  원본 7:AVAILABLE   Redis 8:HELD
+트랜잭션 안에서 쓰기,  끝까지 성공:  원본 8:HELD        Redis 8:HELD
+커밋 뒤에 쓰기,        뒤에서 실패:  원본 7:AVAILABLE   Redis 7:AVAILABLE
+커밋 뒤에 쓰기,        끝까지 성공:  원본 8:HELD        Redis 8:HELD
+트랜잭션 안에서 쓰기, Redis 끊김: 원본 7:AVAILABLE  Redis 7:AVAILABLE  답은 오류
+커밋 뒤에 쓰기,       Redis 끊김: 원본 8:HELD       Redis 7:AVAILABLE  답은 성공

@@ -1,0 +1,6 @@
+RESP2
+   연결하고 GET: AVAILABLE
+   그사이 거절된 명령: [client|setinfo]
+RESP3
+   연결하고 GET: AVAILABLE
+   그사이 거절된 명령: [client|setinfo]

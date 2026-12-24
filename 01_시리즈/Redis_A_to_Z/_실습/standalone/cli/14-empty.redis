@@ -1,0 +1,18 @@
+# 충돌은 (nil), 할 일이 없던 것은 빈 배열이에요
+A> SET lab05:watch 7
+A> WATCH lab05:watch
+B> SET lab05:watch 7
+A> MULTI
+A> SET lab05:watch 9
+A> EXEC
+
+A> MULTI
+A> EXEC
+
+# 지켜보기를 그만두면 충돌하지 않아요
+A> WATCH lab05:watch
+B> SET lab05:watch 8
+A> UNWATCH
+A> MULTI
+A> SET lab05:watch 9
+A> EXEC

@@ -1,0 +1,21 @@
+> CONFIG GET notify-keyspace-events
+1) "notify-keyspace-events"
+2) "xE"
+B> SUBSCRIBE __keyevent@0__:expired
+1) "subscribe"
+2) "__keyevent@0__:expired"
+3) (integer) 1
+A> SET lab05:notice ok PX 500
+OK
+B│ 1) "message"
+B│ 2) "__keyevent@0__:expired"
+B│ 3) "lab05:notice"
+# 값은 오지 않아요. 이미 지워졌어요
+A> GET lab05:notice
+(nil)
+# 지우거나 덮어쓴 것은 만료가 아니라 소식도 없어요
+A> SET lab05:notice ok PX 500
+OK
+A> DEL lab05:notice
+(integer) 1
+B│ (아무것도 오지 않음)

@@ -1,0 +1,13 @@
+# 원본에서 7을 읽은 조회가 2초 동안 멈췄다가 저장했다고 해요. 유효기간은 3초예요
+> SET lab05:{A:B17}:age 7:AVAILABLE EX 3
+OK
+> PTTL lab05:{A:B17}:age
+(integer) 2948
+> GET lab05:{A:B17}:age
+"7:AVAILABLE"
+> PTTL lab05:{A:B17}:age
+(integer) 1344
+> GET lab05:{A:B17}:age
+(nil)
+> PTTL lab05:{A:B17}:age
+(integer) -2

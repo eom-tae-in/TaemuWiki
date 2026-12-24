@@ -1,0 +1,10 @@
+GEOADD lab05:{A}:geo 127.0000 37.5000 S1 127.0010 37.5000 S2 127.0100 37.5000 S3
+GEOSEARCH lab05:{A}:geo FROMLONLAT 127.0000 37.5000 BYRADIUS 150 m ASC WITHDIST
+# 대여 가능 수는 다른 곳에 있어요
+HSET lab05:{A}:available S1 0 S2 1 S3 7
+HMGET lab05:{A}:available S1 S2
+# 속을 보면 Sorted Set이에요
+TYPE lab05:{A}:geo
+ZRANGE lab05:{A}:geo 0 -1 WITHSCORES
+GEOPOS lab05:{A}:geo S2
+GEODIST lab05:{A}:geo S1 S3 m

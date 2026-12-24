@@ -1,0 +1,24 @@
+XADD lab05:{A}:events 1-0 type RETURNED ride R1
+XADD lab05:{A}:events MAXLEN ~ 1000 2-0 type RETURNED ride R2
+XADD lab05:{A}:events 2-0 type RETURNED ride R3
+XLEN lab05:{A}:events
+XRANGE lab05:{A}:events - + COUNT 1
+XREVRANGE lab05:{A}:events + - COUNT 1
+XREAD COUNT 1 STREAMS lab05:{A}:events 1-0
+# 그룹
+XGROUP CREATE lab05:{A}:events rewards 0
+XGROUP CREATE lab05:{A}:events rewards 0
+XREADGROUP GROUP rewards w1 COUNT 2 STREAMS lab05:{A}:events >
+XPENDING lab05:{A}:events rewards
+XACK lab05:{A}:events rewards 1-0 9-0
+XCLAIM lab05:{A}:events rewards w2 0 2-0 JUSTID
+XAUTOCLAIM lab05:{A}:events rewards w3 0 0 COUNT 10 JUSTID
+XINFO GROUPS lab05:{A}:events
+XINFO CONSUMERS lab05:{A}:events rewards
+# 지우기
+XACKDEL lab05:{A}:events rewards ACKED IDS 1 2-0
+XDELEX lab05:{A}:events DELREF IDS 1 1-0
+XLEN lab05:{A}:events
+XDEL lab05:{A}:events 1-0
+XADD lab05:{A}:events 3-0 type RETURNED ride R3
+XTRIM lab05:{A}:events MAXLEN 0

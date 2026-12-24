@@ -1,0 +1,13 @@
+# 사고 전
+P> DBSIZE
+(integer) 1000
+R> DBSIZE
+(integer) 1000
+# 주 노드가 죽은 직후. 복제본에는 아직 다 있어요
+R> DBSIZE
+(integer) 1000
+# 자동 재시작으로 빈 주 노드가 켜졌고, 복제본이 다시 이어졌어요
+P> DBSIZE
+(integer) 0
+R> DBSIZE
+(integer) 0

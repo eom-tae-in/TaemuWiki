@@ -1,0 +1,32 @@
+S> SUBSCRIBE lab05:{A}:changed
+1) "subscribe"
+2) "lab05:{A}:changed"
+3) (integer) 1
+P> PSUBSCRIBE lab05:{A}:*
+1) "psubscribe"
+2) "lab05:{A}:*"
+3) (integer) 1
+A> PUBLISH lab05:{A}:changed B17
+(integer) 2
+S│ 1) "message"
+S│ 2) "lab05:{A}:changed"
+S│ 3) "B17"
+P│ 1) "pmessage"
+P│ 2) "lab05:{A}:*"
+P│ 3) "lab05:{A}:changed"
+P│ 4) "B17"
+A> PUBLISH lab05:{B}:changed B17
+(integer) 0
+A> PUBSUB NUMSUB lab05:{A}:changed
+1) "lab05:{A}:changed"
+2) (integer) 1
+A> PUBSUB NUMPAT
+(integer) 1
+A> PUBSUB CHANNELS lab05:*
+1) "lab05:{A}:changed"
+T> SSUBSCRIBE lab05:{A}:shard
+1) "ssubscribe"
+2) "lab05:{A}:shard"
+3) (integer) 1
+A> SPUBLISH lab05:{A}:shard B17
+(integer) 1

@@ -1,0 +1,23 @@
+> GET lab05:{A}:jobs
+(error) WRONGTYPE Operation against a key holding the wrong kind of value
+> XREADGROUP GROUP rewards w1 STREAMS lab05:{A}:events >
+(error) NOGROUP No such key 'lab05:{A}:events' or consumer group 'rewards' in XREADGROUP with GROUP option
+> XGROUP CREATE lab05:{A}:events rewards 0 MKSTREAM
+OK
+> XGROUP CREATE lab05:{A}:events rewards 0
+(error) BUSYGROUP Consumer Group name already exists
+# 모으는 중에 틀린 명령
+R> MULTI
+OK
+R> INCRR lab05:{A}:n
+(error) ERR unknown command 'INCRR', with args beginning with: 'lab05:{A}:n' 
+R> EXEC
+(error) EXECABORT Transaction discarded because of previous errors.
+# 사진 저장이 실패하게 만들어요
+> SET lab05:{A:B17}:rev 7
+(error) MISCONF Redis is configured to save RDB snapshots, but it's currently unable to persist to disk. Commands that may modify the data set are disabled, because this instance is configured to report errors during writes if RDB snapshotting fails (stop-writes-on-bgsave-error option). Please check the Redis logs for details about the RDB error.
+# 비밀값을 켜고, 안 들어온 연결로
+> GET lab05:{A:B17}:rev
+(error) NOAUTH Authentication required.
+> AUTH wrong
+(error) WRONGPASS invalid username-password pair or user is disabled.

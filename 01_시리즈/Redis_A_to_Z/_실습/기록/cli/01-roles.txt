@@ -1,0 +1,17 @@
+> SET lab05:{A:B17}:view 7:AVAILABLE EX 60
+OK
+> GET lab05:{A:B17}:view
+"7:AVAILABLE"
+> GET lab05:{A:B18}:view
+(nil)
+> INFO stats
+keyspace_hits:1
+keyspace_misses:1
+# 캐시가 통째로 비면
+> FLUSHDB
+OK
+> GET lab05:{A:B17}:view
+(nil)
+> INFO stats
+keyspace_hits:1
+keyspace_misses:2

@@ -1,0 +1,44 @@
+> XGROUP CREATE lab05:{A}:events rewards 0-0 MKSTREAM
+OK
+> XADD lab05:{A}:events 1000-0 event E1 ride R1 points 200
+"1000-0"
+> XREADGROUP GROUP rewards w1 COUNT 1 STREAMS lab05:{A}:events >
+1) 1) "lab05:{A}:events"
+   2) 1) 1) "1000-0"
+         2) 1) "event"
+            2) "E1"
+            3) "ride"
+            4) "R1"
+            5) "points"
+            6) "200"
+> XPENDING lab05:{A}:events rewards
+1) (integer) 1
+2) "1000-0"
+3) "1000-0"
+4) 1) 1) "w1"
+      2) "1"
+# w1이 멈췄어요. w2가 넘겨받아요
+> XAUTOCLAIM lab05:{A}:events rewards w2 0 0-0 COUNT 10
+1) "0-0"
+2) 1) 1) "1000-0"
+      2) 1) "event"
+         2) "E1"
+         3) "ride"
+         4) "R1"
+         5) "points"
+         6) "200"
+3) (empty array)
+> XPENDING lab05:{A}:events rewards - + 10
+1) 1) "1000-0"
+   2) "w2"
+   3) (integer) 52
+   4) (integer) 2
+> XACK lab05:{A}:events rewards 1000-0
+(integer) 1
+> XPENDING lab05:{A}:events rewards
+1) (integer) 0
+2) (nil)
+3) (nil)
+4) (nil)
+> XLEN lab05:{A}:events
+(integer) 1

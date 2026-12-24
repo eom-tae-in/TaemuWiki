@@ -1,0 +1,32 @@
+> SADD lab05:{A:U1}:fav S1 S2 S2
+(integer) 2
+> SADD lab05:{A:U1}:fav S1
+(integer) 0
+> SISMEMBER lab05:{A:U1}:fav S1
+(integer) 1
+> SMISMEMBER lab05:{A:U1}:fav S1 S9
+1) (integer) 1
+2) (integer) 0
+> SCARD lab05:{A:U1}:fav
+(integer) 2
+> SADD lab05:{A:U1}:near S2 S3
+(integer) 2
+> SINTER lab05:{A:U1}:fav lab05:{A:U1}:near
+1) "S2"
+> SINTERCARD 2 lab05:{A:U1}:fav lab05:{A:U1}:near LIMIT 1
+(integer) 1
+> SDIFF lab05:{A:U1}:fav lab05:{A:U1}:near
+1) "S1"
+> SMEMBERS lab05:{A:U1}:near
+1) "S2"
+2) "S3"
+> SSCAN lab05:{A:U1}:near 0
+1) "0"
+2) 1) "S2"
+   2) "S3"
+> SREM lab05:{A:U1}:near S3 S9
+(integer) 1
+> SRANDMEMBER lab05:{A:U1}:near
+"S2"
+> SPOP lab05:{A:U1}:near
+"S2"

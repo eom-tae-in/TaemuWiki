@@ -1,0 +1,11 @@
+@quiet XGROUP CREATE lab05:{A}:events rewards 0-0 MKSTREAM
+@quiet XADD lab05:{A}:events 1000-0 event E1 ride R1 points 200
+@quiet XREADGROUP GROUP rewards w1 COUNT 1 STREAMS lab05:{A}:events >
+@quiet XACK lab05:{A}:events rewards 1000-0
+XADD lab05:{A}:events 1001-0 event E2 ride R2 points 200
+XREADGROUP GROUP rewards w1 COUNT 1 STREAMS lab05:{A}:events >
+# w1이 확인하기 전에 본문을 모두 잘라내요
+XTRIM lab05:{A}:events MAXLEN = 0
+XPENDING lab05:{A}:events rewards
+XAUTOCLAIM lab05:{A}:events rewards w2 0 0-0 COUNT 10
+XPENDING lab05:{A}:events rewards

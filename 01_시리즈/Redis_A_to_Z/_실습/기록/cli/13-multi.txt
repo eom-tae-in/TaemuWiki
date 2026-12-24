@@ -1,0 +1,32 @@
+> SET lab05:{A:tx}:text HELD
+OK
+> MULTI
+OK
+(TX)> SET lab05:{A:tx}:before 1
+QUEUED
+(TX)> INCR lab05:{A:tx}:text
+QUEUED
+(TX)> SET lab05:{A:tx}:after 1
+QUEUED
+(TX)> EXEC
+1) OK
+2) (error) ERR value is not an integer or out of range
+3) OK
+
+> MGET lab05:{A:tx}:before lab05:{A:tx}:text lab05:{A:tx}:after
+1) "1"
+2) "HELD"
+3) "1"
+
+# 이번에는 값 하나를 빠뜨린 명령을 넣어요
+> MULTI
+OK
+(TX)> SET lab05:{A:tx}:queued yes
+QUEUED
+(TX)> SET lab05:{A:tx}:missing
+(error) ERR wrong number of arguments for 'set' command
+(TX)> EXEC
+(error) EXECABORT Transaction discarded because of previous errors.
+
+> EXISTS lab05:{A:tx}:queued
+(integer) 0

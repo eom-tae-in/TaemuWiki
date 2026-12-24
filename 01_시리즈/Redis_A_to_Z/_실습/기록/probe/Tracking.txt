@@ -1,0 +1,3 @@
+처음 7:AVAILABLE, 그 뒤 1,000번 읽는 동안 Redis가 받은 GET: 0번
+Redis가 기억하는 키: tracking_total_keys:1
+바뀐 뒤 서버 안: null, 다시 읽으면: 8:HELD

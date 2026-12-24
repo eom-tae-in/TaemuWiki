@@ -1,0 +1,21 @@
+# 비트맵
+SETBIT lab05:{A}:visit:d1 7 1
+SETBIT lab05:{A}:visit:d2 7 1
+SETBIT lab05:{A}:visit:d2 9 1
+GETBIT lab05:{A}:visit:d1 8
+BITCOUNT lab05:{A}:visit:d2
+BITOP AND lab05:{A}:visit:both lab05:{A}:visit:d1 lab05:{A}:visit:d2
+BITCOUNT lab05:{A}:visit:both
+BITPOS lab05:{A}:visit:d2 1
+# HyperLogLog
+PFADD lab05:{A}:hll:d1 U1 U2 U3
+PFADD lab05:{A}:hll:d1 U1
+PFADD lab05:{A}:hll:d2 U3 U4
+PFCOUNT lab05:{A}:hll:d1 lab05:{A}:hll:d2
+PFMERGE lab05:{A}:hll:both lab05:{A}:hll:d1 lab05:{A}:hll:d2
+# GEO
+GEOADD lab05:{A}:geo 126.9780 37.5665 S1 126.9820 37.5700 S2
+GEODIST lab05:{A}:geo S1 S2 m
+GEOPOS lab05:{A}:geo S1
+GEOSEARCH lab05:{A}:geo FROMLONLAT 126.978 37.566 BYRADIUS 300 m ASC COUNT 5 WITHDIST
+GEOADD lab05:{A}:geo 37.5665 126.9780 S3

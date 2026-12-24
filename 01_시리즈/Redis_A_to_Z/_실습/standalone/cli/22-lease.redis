@@ -1,0 +1,18 @@
+# A가 1초짜리 임대를 잡고 멈췄어요
+SET lab05:{A:B17}:lease owner-A NX PX 1000
+@sleep 1.1
+SET lab05:{A:B17}:lease owner-B NX PX 30000
+# 깨어난 A가 조건 없이 지우면
+DEL lab05:{A:B17}:lease
+GET lab05:{A:B17}:lease
+SET lab05:{A:B17}:lease owner-C NX PX 30000
+# 처음부터 다시. 이번에는 내 것일 때만 지워요
+@quiet DEL lab05:{A:B17}:lease
+SET lab05:{A:B17}:lease owner-A NX PX 1000
+@sleep 1.1
+SET lab05:{A:B17}:lease owner-B NX PX 30000
+$ docker cp -q standalone/scripts/release.lua $C:/tmp/release.lua && echo 넣음
+$ docker exec $C redis-cli --eval /tmp/release.lua 'lab05:{A:B17}:lease' , owner-A
+GET lab05:{A:B17}:lease
+$ docker exec $C redis-cli --eval /tmp/release.lua 'lab05:{A:B17}:lease' , owner-B
+GET lab05:{A:B17}:lease

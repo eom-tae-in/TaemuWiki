@@ -1,0 +1,34 @@
+> SETBIT lab05:{A}:day 1 1
+(integer) 0
+> SETBIT lab05:{A}:day 5 1
+(integer) 0
+> SETBIT lab05:{A}:day 1 1
+(integer) 1
+> BITCOUNT lab05:{A}:day
+(integer) 2
+> PFADD lab05:{A}:visits U1 U2 U1
+(integer) 1
+> PFCOUNT lab05:{A}:visits
+(integer) 2
+# 이틀 모두 온 사람, 이틀 동안 온 사람
+> SETBIT lab05:{A}:day2 5 1
+(integer) 0
+> SETBIT lab05:{A}:day2 7 1
+(integer) 0
+> BITOP AND lab05:{A}:both lab05:{A}:day lab05:{A}:day2
+(integer) 1
+> BITCOUNT lab05:{A}:both
+(integer) 1
+> PFADD lab05:{A}:visits2 U2 U3
+(integer) 1
+> PFCOUNT lab05:{A}:visits lab05:{A}:visits2
+(integer) 3
+# 번호가 큰 사람 하나
+> SETBIT lab05:{A}:sparse 800000000 1
+(integer) 0
+> STRLEN lab05:{A}:sparse
+(integer) 100000001
+> TYPE lab05:{A}:day
+string
+> TYPE lab05:{A}:visits
+string

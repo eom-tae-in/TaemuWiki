@@ -1,0 +1,9 @@
+SET lab05:{A:B17}:view 7:AVAILABLE
+# 한계를 지금 쓰는 것보다 작게 낮춰요
+CONFIG SET maxmemory 1mb
+SET lab05:{A:B18}:view 7:AVAILABLE
+GET lab05:{A:B17}:view
+EXPIRE lab05:{A:B17}:view 100
+DEL lab05:{A:B17}:view
+@only errorstat_OOM :: INFO errorstats
+@only evicted_keys|expired_keys :: INFO stats

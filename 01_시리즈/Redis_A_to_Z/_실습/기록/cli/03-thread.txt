@@ -1,0 +1,25 @@
+> CONFIG GET io-threads
+1) "io-threads"
+2) "1"
+> INFO commandstats
+# Commandstats
+cmdstat_ping:calls=1,usec=3,usec_per_call=3.00,rejected_calls=0,failed_calls=0
+cmdstat_info:calls=6,usec=79,usec_per_call=13.17,rejected_calls=0,failed_calls=0
+cmdstat_config|get:calls=2,usec=17,usec_per_call=8.50,rejected_calls=0,failed_calls=0
+cmdstat_command|docs:calls=1,usec=1642,usec_per_call=1642.00,rejected_calls=0,failed_calls=0
+> CONFIG SET slowlog-log-slower-than 5000
+OK
+> SLOWLOG RESET
+OK
+> SCARD lab05:{A}:huge
+(integer) 200000
+> SISMEMBER lab05:{A}:huge member-7
+(integer) 1
+> SLOWLOG GET 1
+1) 1) (integer) 1
+   2) (integer) 1798111282
+   3) (integer) 29589
+   4) 1) "SMEMBERS"
+      2) "lab05:{A}:huge"
+   5) "127.0.0.1:42318"
+   6) ""

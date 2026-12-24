@@ -1,0 +1,6 @@
+Redis: 취소됨=false, 답 2개
+   1
+   오류 ERR value is not an integer or out of range
+   S1=1, S2=고장  → 한 대가 사라졌어요
+MySQL: 둘째 변경이 실패 (Check constraint 'station_chk_1' is violated.)
+   [S1=2, S2=15]  → 롤백해서 처음 그대로예요

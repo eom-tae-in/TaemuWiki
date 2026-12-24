@@ -1,0 +1,17 @@
+# 세 노드에서 저마다 구독하고, N1에서 방송해요
+N1> PUBLISH lab05:notice hello
+(integer) 1
+받은 구독자: N1, N2, N3
+# 샤드 Pub/Sub은 채널도 슬롯이 있어요
+N1> CLUSTER KEYSLOT lab05:notice
+(integer) 6878
+N2> SPUBLISH lab05:notice hello
+(integer) 1
+받은 구독자: N2
+# 맡지 않은 노드에서는
+N1> SPUBLISH lab05:notice hello
+(error) MOVED 6878 127.0.0.1:7002
+# 만료 알림은 그 키를 가진 노드만 해요. B17의 임시 키는 N3에 있어요
+N3> SET lab05:{A:B17}:hold U1 PX 300
+OK
+받은 구독자: N3

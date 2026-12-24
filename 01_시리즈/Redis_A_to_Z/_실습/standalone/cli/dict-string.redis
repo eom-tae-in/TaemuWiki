@@ -1,0 +1,22 @@
+SET lab05:{A:B17}:rev 7 EX 60
+SET lab05:{A:B17}:rev 8 NX
+SET lab05:{A:B17}:rev 8 XX GET KEEPTTL
+TTL lab05:{A:B17}:rev
+GET lab05:{A:B17}:rev
+GET lab05:{A:B99}:rev
+MSET lab05:{A:S1}:bikes 12 lab05:{A:S2}:bikes 3
+MGET lab05:{A:S1}:bikes lab05:{A:S9}:bikes lab05:{A:S2}:bikes
+INCR lab05:{A}:rides
+INCRBY lab05:{A}:rides 10
+DECRBY lab05:{A}:rides 1
+INCRBYFLOAT lab05:{A}:km 1.5
+STRLEN lab05:{A:S1}:bikes
+SET lab05:{A:S1}:name A역
+STRLEN lab05:{A:S1}:name
+INCR lab05:{A:S1}:name
+GETEX lab05:{A:S1}:bikes EX 30
+GETDEL lab05:{A:S1}:bikes
+SETEX lab05:{A:S2}:bikes 30 4
+APPEND lab05:{A}:log ab
+GETRANGE lab05:{A}:log 0 0
+LPUSH lab05:{A}:rides 1

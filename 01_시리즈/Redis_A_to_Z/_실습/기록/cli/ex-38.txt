@@ -1,0 +1,12 @@
+# MOVED를 받고 알려 준 곳에 다시
+N1> INCR lab05:{A:B17}:count
+(error) MOVED 15526 127.0.0.1:7003
+N3> INCR lab05:{A:B17}:count
+(integer) 1
+N3> DEL lab05:{A:B17}:count
+(integer) 1
+# 시간 안에 답을 못 받고 다시. N3이 1초 멈춰 있었어요
+$ timeout 0.3 redis-cli -p 7003 INCR lab05:{A:B17}:count
+(답 없음)
+N3> INCR lab05:{A:B17}:count
+(integer) 2

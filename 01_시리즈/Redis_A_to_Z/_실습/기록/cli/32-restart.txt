@@ -1,0 +1,32 @@
+# RDB만: v1을 넣고 사진을 찍은 뒤 v2를 넣어요
+rdb> SET lab05:recover v1
+OK
+rdb> SAVE
+OK
+rdb> SET lab05:recover v2
+OK
+rdb> SHUTDOWN NOSAVE
+# 같은 폴더로 다시 켜요
+rdb> GET lab05:recover
+"v1"
+# AOF만: 똑같이 v1, v2를 넣어요. SAVE는 없어요
+aof> SET lab05:recover v1
+OK
+aof> SET lab05:recover v2
+OK
+aof> SHUTDOWN
+# 같은 폴더로 다시 켜요
+aof> GET lab05:recover
+"v2"
+# 폴더에 있는 것
+$ cd /data && find rdb aof -type f ! -name log ! -name pid | sort
+aof/appendonlydir/appendonly.aof.1.base.rdb
+aof/appendonlydir/appendonly.aof.1.incr.aof
+aof/appendonlydir/appendonly.aof.manifest
+rdb/dump.rdb
+# AOF 파일에는 친 명령이 글자 그대로 있어요
+$ tail -c 60 /data/aof/appendonlydir/*.incr.aof | tr -d '\r' | paste -sd' '
+5:recover $2 v1 *3 $3 SET $13 lab05:recover $2 v2
+# 두 서버의 실제 저장 설정
+rdb: appendfsync everysec, appendonly no, save (없음)
+aof: appendfsync always, appendonly yes, save (없음)

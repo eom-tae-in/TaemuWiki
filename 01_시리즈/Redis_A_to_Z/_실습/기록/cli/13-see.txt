@@ -1,0 +1,21 @@
+A> MULTI
+OK
+A(TX)> DECR lab05:{A:S1}:left
+QUEUED
+A(TX)> GET lab05:{A:S1}:left
+QUEUED
+B> GET lab05:{A:S1}:left
+"2"
+A(TX)> EXEC
+1) (integer) 1
+2) "1"
+
+# 넣어 둔 것을 버릴 수도 있어요
+A> MULTI
+OK
+A(TX)> SET lab05:{A:S1}:left 99
+QUEUED
+A(TX)> DISCARD
+OK
+A> GET lab05:{A:S1}:left
+"1"

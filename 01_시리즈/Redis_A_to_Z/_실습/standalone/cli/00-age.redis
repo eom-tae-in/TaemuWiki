@@ -1,0 +1,9 @@
+# 원본에서 7을 읽은 조회가 2초 동안 멈췄다가 저장했다고 해요. 유효기간은 3초예요
+SET lab05:{A:B17}:age 7:AVAILABLE EX 3
+PTTL lab05:{A:B17}:age
+@sleep 1.5
+GET lab05:{A:B17}:age
+PTTL lab05:{A:B17}:age
+@sleep 1.8
+GET lab05:{A:B17}:age
+PTTL lab05:{A:B17}:age

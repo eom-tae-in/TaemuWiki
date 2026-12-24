@@ -1,0 +1,32 @@
+# 파일로 남기기
+P> BGSAVE
+Background saving started
+P> BGREWRITEAOF
+Background append only file rewriting started
+P> SAVE
+OK
+P> LASTSAVE
+(integer) 1798127810
+# 복제
+R> REPLICAOF 127.0.0.1 7001
+OK
+R> SET lab05:{A:B17}:rev 8
+(error) READONLY You can't write against a read only replica.
+P> ROLE
+1) "master"
+2) (integer) 1
+3) 1) 1) "127.0.0.1"
+      2) "7002"
+      3) "1"
+P> WAIT 1 1000
+(integer) 1
+P> WAIT 2 100
+(integer) 1
+P> WAITAOF 1 1 2000
+1) (integer) 1
+2) (integer) 1
+P> FAILOVER TO 127.0.0.1 7002 TIMEOUT 5000
+OK
+R> REPLICAOF NO ONE
+OK
+R> SHUTDOWN NOSAVE

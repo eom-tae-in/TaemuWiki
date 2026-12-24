@@ -1,0 +1,5 @@
+코루틴, 기다릴 수 있는 호출:  0.1초쯤에 오류 TimeoutCancellationException, Redis의 값 1
+코루틴, 스레드를 막는 호출:   0.6초쯤에 오류 TimeoutCancellationException, Redis의 값 1
+Reactor의 timeout:            0.1초쯤에 오류 TimeoutException, Redis의 값 1
+runCatching으로 감싼 반복: 취소한 뒤에도 5번째까지 돌아요
+취소를 다시 던지는 반복:   1번째에서 멈춰요

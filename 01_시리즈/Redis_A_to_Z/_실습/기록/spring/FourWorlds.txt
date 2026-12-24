@@ -1,0 +1,17 @@
+Redis 됨, 원본 됨
+   지도 수량    보여 줌, 1초 전 값           50 ms
+   자전거 조회  7:AVAILABLE                  37 ms
+   대여 승인    201 R1 버전 8                94 ms
+Redis 말이 없음, 원본 됨
+   지도 수량    보여 줌, 0초 전 값          431 ms
+   자전거 조회  7:AVAILABLE                 414 ms
+   대여 승인    201 R2 버전 8                22 ms
+Redis 됨, 원본 말이 없음
+   지도 수량    보여 줌, 6초 전 값          318 ms
+   자전거 조회  7:AVAILABLE                   8 ms
+   대여 승인    503 NOT_STARTED             308 ms
+Redis 말이 없음, 원본 말이 없음
+   지도 수량    빈칸                        713 ms
+   자전거 조회  503                         516 ms
+   대여 승인    503 NOT_STARTED             309 ms
+모두 돌아온 뒤 승인 2건: [B1, B2]

@@ -1,0 +1,8 @@
+# 다시 본 것은 앞으로 옮기고, 세 개만 남겨요
+RPUSH lab05:{A:U1}:recent S1 S2 S3
+LREM lab05:{A:U1}:recent 0 S2
+LPUSH lab05:{A:U1}:recent S2
+LTRIM lab05:{A:U1}:recent 0 2
+LPUSH lab05:{A:U1}:recent S4
+LTRIM lab05:{A:U1}:recent 0 2
+LRANGE lab05:{A:U1}:recent 0 -1

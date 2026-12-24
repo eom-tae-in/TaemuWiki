@@ -1,0 +1,8 @@
+@quiet SET lab05:{bank}:kim 1000
+@quiet LPUSH lab05:{bank}:lee 500
+# 보낸 사람에게서 빼고 받는 사람에게 더해요
+MULTI
+DECRBY lab05:{bank}:kim 300
+INCRBY lab05:{bank}:lee 300
+EXEC
+GET lab05:{bank}:kim
