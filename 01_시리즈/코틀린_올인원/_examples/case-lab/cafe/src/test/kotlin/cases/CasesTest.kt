@@ -107,7 +107,7 @@ class PriceTest {
     @Test
     fun screenAndReceiptDisagree() {
         assertEquals("할인가 4090원", screenLine(4_550))
-        assertEquals("할인가 4095원", ReceiptPrinter(4_550).line())   // 1.0의 몸이 남아 있다
+        assertEquals("할인가 4095원", ReceiptPrinter(4_550).line())   // 옛 몸
         assertEquals("할인가 4090원", ThinReceiptPrinter(4_550).line())
     }
     // endregion

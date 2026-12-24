@@ -17,7 +17,9 @@ class Cart {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     var id: Long? = null
 
-    @OneToMany(mappedBy = "cart", cascade = [CascadeType.ALL], orphanRemoval = true)
+    @OneToMany(
+        mappedBy = "cart", cascade = [CascadeType.ALL], orphanRemoval = true,
+    )
     var lines: MutableSet<CartLine> = mutableSetOf()
 }
 
@@ -60,7 +62,8 @@ class SafeCartLine(
     var id: Long? = null
 
     override fun equals(other: Any?): Boolean =
-        this === other || (other is SafeCartLine && id != null && id == other.id)
+        this === other ||
+            (other is SafeCartLine && id != null && id == other.id)
 
     override fun hashCode(): Int = SafeCartLine::class.hashCode()
 }
