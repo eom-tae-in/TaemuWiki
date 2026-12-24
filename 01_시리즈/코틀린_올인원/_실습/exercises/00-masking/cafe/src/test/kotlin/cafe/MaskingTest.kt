@@ -4,6 +4,7 @@ import masking.mask
 import java.lang.reflect.InvocationTargetException
 import java.lang.reflect.Method
 import kotlin.test.Test
+import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNotNull
@@ -31,6 +32,14 @@ class MaskingTest {
     }
 
     @Test
+    fun `2 - 물려받은 비밀도 가린다`() {
+        val safeText = assertNotNull(generated("Staff"), "Staff.safeText()가 아직 없어요")
+        val text = safeText(null, Staff(3_000_000, "010-1234-5678")) as String
+        assertContains(text, "phone=***")
+        assertContains(text, "pay=***")
+    }
+
+    @Test
     fun `3 - 무심코 찍어도 가려진다`() {
         assertEquals("Guest(name=콩이, phone=***, birthYear=***)", "$guest")
     }
@@ -41,6 +50,11 @@ class MaskingTest {
         assertEquals("010-1234-5678", guest.phone)
         assertEquals(guest, guest.copy())
         assertEquals("Coffee(name=라떼, price=4500)", "${Coffee("라떼", 4500)}")
+    }
+
+    @Test
+    fun `3 - 표시를 빠뜨리고 덮어써도 가린다`() {
+        assertEquals("Courier(name=콩이, phone=***)", "${Courier("콩이", "010-1234-5678")}")
     }
 
     @Test
