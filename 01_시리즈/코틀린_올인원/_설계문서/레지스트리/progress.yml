@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 51
+  planned: 40
   draft: 1
-  review: 424
+  review: 435
   verified: 0
   outdated: 0
 byPhase:
@@ -73,9 +73,9 @@ byPhase:
     outdated: 0
   '9':
     total: 26
-    planned: 26
+    planned: 15
     draft: 0
-    review: 0
+    review: 11
     verified: 0
     outdated: 0
 written:
@@ -2174,6 +2174,21 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
+  - id: 62-01
+    file: 62-01_kapt에서_KSP로_이전하기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 62-02
+    file: 62-02_느린_Gradle_구성_단계
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 62-03
+    file: 62-03_공개_inline_함수_변경의_호환성_문제
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
   - id: 62-04
     file: 62-04_Default_디스패처에서의_블로킹_호출
     status: review
@@ -2199,6 +2214,46 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
+  - id: 62-09
+    file: 62-09_JPA_엔티티를_data_class로_만든_문제
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 62-10
+    file: 62-10_플랫폼_타입으로_인한_NPE
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 62-11
+    file: 62-11_초기화_순서와_open_멤버의_null
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 62-12
+    file: 62-12_스마트_캐스트_불가_오류
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 62-13
+    file: 62-13_리스트보다_느린_시퀀스
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 62-14
+    file: 62-14_예상치_못한_박싱
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 62-15
+    file: 62-15_JS에서_Long_정밀도_손실
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 62-16
+    file: 62-16_직렬화_플러그인_누락_런타임_오류
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
   - id: 99-03
     file: 99-03_자바-코틀린_대응표
     status: review

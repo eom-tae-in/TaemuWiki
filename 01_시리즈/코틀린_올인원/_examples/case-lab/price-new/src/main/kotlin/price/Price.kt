@@ -8,8 +8,10 @@ inline fun discounted(percent: Int, price: () -> Int): Int =
 // endregion
 
 // region thin
-inline fun discountedThin(percent: Int, price: () -> Int): Int = cut(price(), percent)
+inline fun discountedThin(percent: Int, price: () -> Int): Int =
+    cut(price(), percent)
 
 @PublishedApi
-internal fun cut(price: Int, percent: Int): Int = price * (100 - percent) / 100 / 10 * 10
+internal fun cut(price: Int, percent: Int): Int =
+    price * (100 - percent) / 100 / 10 * 10
 // endregion
