@@ -1,0 +1,16 @@
+## :many-expects:compileKotlinJvm
+컴파일됨
+## :many-expects:compileKotlinJs
+e: many-expects/src/commonMain/kotlin/Platform.kt:2:1 The 'expect' declaration 'AppContext' from '<commonMain> for JS' has no 'actual' declaration in module '<broken:many-expects> for JS'.
+e: many-expects/src/commonMain/kotlin/Platform.kt:4:1 The 'expect' declaration 'toast' from '<commonMain> for JS' has no 'actual' declaration in module '<broken:many-expects> for JS'.
+e: many-expects/src/commonMain/kotlin/Platform.kt:5:1 The 'expect' declaration 'saveDraft' from '<commonMain> for JS' has no 'actual' declaration in module '<broken:many-expects> for JS'.
+e: many-expects/src/commonMain/kotlin/Platform.kt:6:1 The 'expect' declaration 'today' from '<commonMain> for JS' has no 'actual' declaration in module '<broken:many-expects> for JS'.
+e: many-expects/src/commonMain/kotlin/Platform.kt:7:1 The 'expect' declaration 'orderNumber' from '<commonMain> for JS' has no 'actual' declaration in module '<broken:many-expects> for JS'.
+## :io-in-common:compileKotlinJvm
+컴파일됨
+## :io-in-common:compileKotlinJs
+e: io-in-common/src/commonMain/kotlin/Load.kt:2:27 Unresolved reference 'IO'.
+e: io-in-common/src/commonMain/kotlin/Load.kt:3:27 Unresolved reference 'runBlocking'.
+e: io-in-common/src/commonMain/kotlin/Load.kt:7:54 Unresolved reference 'IO'.
+e: io-in-common/src/commonMain/kotlin/Load.kt:9:25 Unresolved reference 'runBlocking'.
+e: io-in-common/src/commonMain/kotlin/Load.kt:9:39 Suspend function 'suspend fun load(): String' can only be called from a coroutine or another suspend function.

@@ -85,6 +85,7 @@ tasks.register("verifyAll") {
         gradle.includedBuild("kmp-lab").task(":stand:check"),
         gradle.includedBuild("kmp-lab").task(":points:check"),
         gradle.includedBuild("kmp-lab").task(":pickup:check"),
+        gradle.includedBuild("kmp-lab").task(":slip:check"),
         gradle.includedBuild("library-lab").task(":first-draft:check"),
         gradle.includedBuild("library-lab").task(":bangeum:check"),
         gradle.includedBuild("library-lab").task(":chat:check"),
