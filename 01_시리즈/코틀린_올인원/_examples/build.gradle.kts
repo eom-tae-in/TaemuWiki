@@ -31,5 +31,9 @@ tasks.register("verifyAll") {
         gradle.includedBuild("convention-lab").task(":planner:test"),
         gradle.includedBuild("convention-lab").task(":app:jar"),
         gradle.includedBuild("recompile-lab").task(":kiosk:classes"),
+        gradle.includedBuild("codegen-lab").task(":app:test"),
+        gradle.includedBuild("codegen-lab").task(":old-app:test"),
+        gradle.includedBuild("codegen-lab").task(":plugin-app:test"),
+        gradle.includedBuild("codegen-lab").task(":official:test"),
     )
 }

@@ -555,3 +555,21 @@ sources:
   kotlinx-rpc:versions: { url: "https://kotlin.github.io/kotlinx-rpc/versions.html", kind: docs, checked: 2026-12-24, note: "컴파일러 플러그인 좌표는 코틀린 버전-라이브러리 버전" }
   repo:kotlinx-cli: { url: "https://github.com/Kotlin/kotlinx-cli", kind: repo, checked: 2026-12-24, note: "0.3.6. obsolete, 관리하지 않음" }
   jetbrains:github-badges: { url: "https://github.com/JetBrains", kind: docs, checked: 2026-12-24, note: "official, team, incubator, research, obsolete 배지의 뜻" }
+  kotlin-docs:ksp-quickstart: { url: "https://kotlinlang.org/docs/ksp-quickstart.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:ksp-incremental: { url: "https://kotlinlang.org/docs/ksp-incremental.html", kind: docs, checked: 2026-12-24, note: "isolating과 aggregating 출력" }
+  kotlin-docs:ksp-multi-round: { url: "https://kotlinlang.org/docs/ksp-multi-round.html", kind: docs, checked: 2026-12-24, note: "미룬 심볼을 오류로 알린다는 설명은 2.3.16의 동작과 다름" }
+  kotlin-docs:ksp-multiplatform: { url: "https://kotlinlang.org/docs/ksp-multiplatform.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:ksp-kapt-migration: { url: "https://kotlinlang.org/docs/ksp-kapt-migration.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:ksp-reference: { url: "https://kotlinlang.org/docs/ksp-reference.html", kind: docs, checked: 2026-12-24, note: "자바 어노테이션 처리 API와의 대응표" }
+  kotlin-docs:kapt: { url: "https://kotlinlang.org/docs/kapt.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:no-arg-plugin: { url: "https://kotlinlang.org/docs/no-arg-plugin.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:kotlin-spring-plugin: { url: "https://kotlinlang.org/docs/kotlin-spring-plugin.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:kotlin-jpa-plugin: { url: "https://kotlinlang.org/docs/kotlin-jpa-plugin.html", kind: docs, checked: 2026-12-24, note: "all-open과 no-arg를 함께 감쌈" }
+  kotlin-docs:sam-with-receiver-plugin: { url: "https://kotlinlang.org/docs/sam-with-receiver-plugin.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:power-assert: { url: "https://kotlinlang.org/docs/power-assert.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:js-plain-objects: { url: "https://kotlinlang.org/docs/js-plain-objects.html", kind: docs, checked: 2026-12-24 }
+  repo:ksp: { url: "https://github.com/google/ksp", kind: repo, checked: 2026-12-24, note: "2.3.16. KGP 2.2.10 이상, 처리기가 두 배까지 빠르다는 README" }
+  repo:ksp-releases: { url: "https://github.com/google/ksp/releases/tag/2.3.0", kind: repo, checked: 2026-12-24, note: "KSP1 제거 표시, 버전이 코틀린과 분리됨" }
+  repo:compiler-plugin-template: { url: "https://github.com/Kotlin/compiler-plugin-template", kind: repo, checked: 2026-12-24 }
+  android-docs:built-in-kotlin: { url: "https://developer.android.com/build/migrate-to-built-in-kotlin", kind: docs, checked: 2026-12-24, note: "AGP 9.0부터 내장 코틀린, kotlin-kapt와 함께 못 씀" }
+  android-docs:migrate-to-ksp: { url: "https://developer.android.com/build/migrate-to-ksp", kind: docs, checked: 2026-12-24, note: "kapt는 유지보수 모드" }

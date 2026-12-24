@@ -1,0 +1,2 @@
+# Windows의 cmd는 CRLF가 아닌 배치 파일을 잘못 읽을 수 있어요
+*.bat text eol=crlf
