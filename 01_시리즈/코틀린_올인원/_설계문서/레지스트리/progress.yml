@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 104
+  planned: 101
   draft: 1
-  review: 371
+  review: 374
   verified: 0
   outdated: 0
 byPhase:
@@ -52,9 +52,9 @@ byPhase:
     outdated: 0
   '6':
     total: 42
-    planned: 20
+    planned: 17
     draft: 0
-    review: 22
+    review: 25
     verified: 0
     outdated: 0
   '7':
@@ -1906,6 +1906,21 @@ written:
     checked_on: '2026-12-24'
   - id: 58-17
     file: 58-17_JDBC·R2DBC와_코루틴
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 58-18
+    file: 58-18_그_밖의_서버_프레임워크
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 58-19
+    file: 58-19_서버_관측_가능성
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 58-20
+    file: 58-20_AOT_네이티브_이미지
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'

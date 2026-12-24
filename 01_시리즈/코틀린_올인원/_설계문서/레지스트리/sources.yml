@@ -708,3 +708,20 @@ sources:
   hikaricp:pool-sizing: { url: "https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing", kind: docs, checked: 2026-12-24, note: "서드파티. 연결 수 정하기" }
   r2dbc-docs:home: { url: "https://r2dbc.io/", kind: docs, checked: 2026-12-24 }
   spring-docs:r2dbc: { url: "https://docs.spring.io/spring-framework/reference/data-access/r2dbc.html", kind: docs, checked: 2026-12-24 }
+  micronaut-docs:core: { url: "https://docs.micronaut.io/5.2.x/core/", kind: docs, checked: 2026-12-24, note: "서드파티. JDK 25 기준선, KSP와 kapt, suspend 컨트롤러, final 클래스와 AOP" }
+  quarkus-docs:kotlin: { url: "https://quarkus.io/guides/kotlin", kind: docs, checked: 2026-12-24, note: "서드파티. Quarkus 4.0. 코틀린 버전, all-open, 코루틴 지원 확장" }
+  quarkus-docs:writing-extensions: { url: "https://quarkus.io/guides/writing-extensions", kind: docs, checked: 2026-12-24, note: "서드파티. 빌드 때 메타데이터를 읽는 구조" }
+  http4k-docs:core: { url: "https://www.http4k.org/ecosystem/http4k/", kind: docs, checked: 2026-12-24, note: "서드파티" }
+  http4k-docs:faq: { url: "https://www.http4k.org/faq/", kind: docs, checked: 2026-12-24, note: "서드파티. 코루틴 대신 가상 스레드" }
+  http4k-docs:distribution: { url: "https://http4k.org/distribution/", kind: docs, checked: 2026-12-24, note: "서드파티. 2026-10-01부터 메이븐 중앙 저장소에는 분기마다" }
+  ktor-docs:call-id: { url: "https://ktor.io/docs/server-call-id.html", kind: docs, checked: 2026-12-24, note: "받은 번호는 정해진 글자만 허용, callIdMdc" }
+  ktor-docs:micrometer: { url: "https://ktor.io/docs/server-metrics-micrometer.html", kind: docs, checked: 2026-12-24 }
+  opentelemetry:signals: { url: "https://opentelemetry.io/docs/concepts/signals/", kind: docs, checked: 2026-12-24 }
+  opentelemetry:kotlin-extension: { url: "https://github.com/open-telemetry/opentelemetry-java/blob/main/extensions/kotlin/README.md", kind: docs, checked: 2026-12-24, note: "asContextElement" }
+  prometheus:naming: { url: "https://prometheus.io/docs/practices/naming/", kind: docs, checked: 2026-12-24, note: "이름표 값의 가짓수" }
+  openjdk:jep-483: { url: "https://openjdk.org/jeps/483", kind: docs, checked: 2026-12-24, note: "AOT 캐시. 같은 JDK와 같은 클래스 경로가 필요" }
+  openjdk:jep-514: { url: "https://openjdk.org/jeps/514", kind: docs, checked: 2026-12-24, note: "JDK 25. AOTCacheOutput 한 단계로 만들기" }
+  spring-docs:aot-cache: { url: "https://docs.spring.io/spring-boot/reference/packaging/aot-cache.html", kind: docs, checked: 2026-12-24, note: "Spring Boot 4.2" }
+  spring-docs:aot: { url: "https://docs.spring.io/spring-framework/reference/core/aot.html", kind: docs, checked: 2026-12-24, note: "AOT 처리와 RuntimeHints" }
+  spring-docs:native-image: { url: "https://docs.spring.io/spring-boot/reference/packaging/native-image/introducing-graalvm-native-images.html", kind: docs, checked: 2026-12-24, note: "닫힌 세상 가정과 제한" }
+  ktor-docs:graalvm: { url: "https://ktor.io/docs/graalvm.html", kind: docs, checked: 2026-12-24, note: "CIO 엔진만, 리플렉션 설정 필요" }
