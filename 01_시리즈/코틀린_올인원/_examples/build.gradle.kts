@@ -9,6 +9,7 @@ tasks.register("verifyAll") {
         ":metaprogramming:test",
         ":previews:test",
         ":compiler-lab:test",
+        ":web-basics:test",
         ":benchmarks:compileKotlin",
         ":verifier:verifyCompileErrors",
         ":verifier:verifyBytecodeSnapshots",
