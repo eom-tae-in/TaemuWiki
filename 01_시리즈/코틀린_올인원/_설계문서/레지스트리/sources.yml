@@ -805,3 +805,19 @@ sources:
   android-docs:compose-testing-v2: { url: "https://developer.android.com/develop/ui/compose/testing/migrate-v2", kind: docs, checked: 2026-12-24, note: "StandardTestDispatcher가 기본" }
   kotlin-docs:compose-compiler-options: { url: "https://kotlinlang.org/docs/compose-compiler-options.html", kind: docs, checked: 2026-12-24 }
   kotlin-repo:compose-stability: { url: "https://github.com/JetBrains/kotlin/blob/v2.5.0/plugins/compose/compiler-hosted/src/main/java/androidx/compose/compiler/plugins/kotlin/analysis/Stability.kt", kind: repo, checked: 2026-12-24, note: "인터페이스는 Unknown으로 다뤄요" }
+  kotlin-docs:api-guidelines-introduction: { url: "https://kotlinlang.org/docs/api-guidelines-introduction.html", kind: docs, checked: 2026-12-25 }
+  kotlin-docs:api-guidelines-minimizing-mental-complexity: { url: "https://kotlinlang.org/docs/api-guidelines-minimizing-mental-complexity.html", kind: docs, checked: 2026-12-25 }
+  kotlin-docs:api-guidelines-simplicity: { url: "https://kotlinlang.org/docs/api-guidelines-simplicity.html", kind: docs, checked: 2026-12-25 }
+  kotlin-docs:api-guidelines-readability: { url: "https://kotlinlang.org/docs/api-guidelines-readability.html", kind: docs, checked: 2026-12-25 }
+  kotlin-docs:api-guidelines-consistency: { url: "https://kotlinlang.org/docs/api-guidelines-consistency.html", kind: docs, checked: 2026-12-25 }
+  kotlin-docs:api-guidelines-predictability: { url: "https://kotlinlang.org/docs/api-guidelines-predictability.html", kind: docs, checked: 2026-12-25 }
+  kotlin-docs:api-guidelines-debuggability: { url: "https://kotlinlang.org/docs/api-guidelines-debuggability.html", kind: docs, checked: 2026-12-25 }
+  kotlin-docs:api-guidelines-testability: { url: "https://kotlinlang.org/docs/api-guidelines-testability.html", kind: docs, checked: 2026-12-25 }
+  kotlin-docs:api-guidelines-backward-compatibility: { url: "https://kotlinlang.org/docs/api-guidelines-backward-compatibility.html", kind: docs, checked: 2026-12-25 }
+  kotlin-docs:api-guidelines-informative-documentation: { url: "https://kotlinlang.org/docs/api-guidelines-informative-documentation.html", kind: docs, checked: 2026-12-25 }
+  kotlin-docs:api-guidelines-build-for-multiplatform: { url: "https://kotlinlang.org/docs/api-guidelines-build-for-multiplatform.html", kind: docs, checked: 2026-12-25 }
+  kmp-docs:multiplatform-publish-libraries-to-maven: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-publish-libraries-to-maven.html", kind: docs, checked: 2026-12-25 }
+  maven-central:requirements: { url: "https://central.sonatype.org/publish/requirements/", kind: docs, checked: 2026-12-25, note: "게시에 필요한 파일과 POM 항목" }
+  maven-central:namespace: { url: "https://central.sonatype.org/register/namespace/", kind: docs, checked: 2026-12-25 }
+  maven-central:immutable: { url: "https://central.sonatype.org/faq/can-i-change-a-component/", kind: docs, checked: 2026-12-25, note: "한 번 올린 것은 못 고쳐요" }
+  maven-central:snapshots: { url: "https://central.sonatype.org/publish/publish-portal-snapshots/", kind: docs, checked: 2026-12-25 }

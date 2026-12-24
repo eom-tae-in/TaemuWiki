@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 65
+  planned: 60
   draft: 1
-  review: 410
+  review: 415
   verified: 0
   outdated: 0
 byPhase:
@@ -66,9 +66,9 @@ byPhase:
     outdated: 0
   '8':
     total: 14
-    planned: 14
+    planned: 9
     draft: 0
-    review: 0
+    review: 5
     verified: 0
     outdated: 0
   '9':
@@ -1889,6 +1889,31 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
+  - id: 53-01
+    file: 53-01_라이브러리_API_가이드라인
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 53-02
+    file: 53-02_명시적_API_모드
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 53-03
+    file: 53-03_코틀린·자바_겸용_API_설계
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 53-04
+    file: 53-04_공개_API에_opt-in_요구하기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 53-05
+    file: 53-05_API_단계적_폐기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
   - id: 53-06
     file: 53-06_모듈_경계_설계
     status: review
