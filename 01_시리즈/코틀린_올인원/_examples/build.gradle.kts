@@ -44,5 +44,8 @@ tasks.register("verifyAll") {
         gradle.includedBuild("debug-lab").task(":traces:test"),
         gradle.includedBuild("debug-lab").task(":logging:test"),
         gradle.includedBuild("debug-lab").task(":till:test"),
+        gradle.includedBuild("quality-lab").task(":style:check"),
+        gradle.includedBuild("quality-lab").task(":lint:check"),
+        gradle.includedBuild("quality-lab").task(":handbook:check"),
     )
 }

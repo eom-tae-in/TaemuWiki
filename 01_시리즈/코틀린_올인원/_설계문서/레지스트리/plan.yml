@@ -2907,7 +2907,7 @@ docs:
     key: tool.quality.static-analysis
     type: concept
     phase: 5
-    summary: "컴파일러 경고 제어(`-Werror`, `-Wextra`, 경고 수준 지정), IDE 검사, 외부 린터(detekt·ktlint: K2 기반 2.x는 아직 알파) (상태)"
+    summary: "컴파일러 경고 제어(`-Werror`, `-Wextra`, 경고 수준 지정), IDE 검사, 외부 린터(ktlint 2.0은 정식, detekt 2.0은 아직 알파) (상태)"
     status_sensitive: true
   - id: 51-03
     file: 51-03_코드_포매팅

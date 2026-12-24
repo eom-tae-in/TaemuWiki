@@ -1,0 +1,5 @@
+# region rules
+standard-library:
+  MissingUseCall:
+    active: true
+# endregion

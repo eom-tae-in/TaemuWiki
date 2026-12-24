@@ -604,3 +604,22 @@ sources:
   gradle-docs:troubleshooting: { url: "https://docs.gradle.org/current/userguide/troubleshooting.html", kind: docs, checked: 2026-12-24, note: "help로 단계 가르기, 빌드 스캔 공개 범위" }
   gradle-docs:viewing-dependencies: { url: "https://docs.gradle.org/current/userguide/viewing_debugging_dependencies.html", kind: docs, checked: 2026-12-24, note: "나무의 기호, 고른 까닭" }
   gradle-docs:logging: { url: "https://docs.gradle.org/current/userguide/logging.html", kind: docs, checked: 2026-12-24, note: "--debug의 민감 정보" }
+  kotlin-docs:code-style-migration-guide: { url: "https://kotlinlang.org/docs/code-style-migration-guide.html", kind: docs, checked: 2026-12-24, note: "kotlin.code.style" }
+  kotlin-docs:dokka-gradle: { url: "https://kotlinlang.org/docs/dokka-gradle.html", kind: docs, checked: 2026-12-24, note: "플러그인 v2만 지원, Javadoc 형식은 알파" }
+  kotlin-docs:dokka-migration: { url: "https://kotlinlang.org/docs/dokka-migration.html", kind: docs, checked: 2026-12-24, note: "2.1.0부터 플러그인 v2가 기본" }
+  kotlin-docs:dokka-module-docs: { url: "https://kotlinlang.org/docs/dokka-module-and-package-docs.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:abi-validation: { url: "https://kotlinlang.org/docs/gradle-binary-compatibility-validation.html", kind: docs, checked: 2026-12-24, note: "KGP의 abiValidation, 2.5.0에서 실험적" }
+  jetbrains-blog:kotlinconf26-keynote: { url: "https://blog.jetbrains.com/kotlin/2026/05/kotlinconf26-keynote-highlights/", kind: blog, checked: 2026-12-24, note: "ktfmt 표준화 시작, Kotlin LSP 알파, 문서 모델 발표" }
+  ktfmt:repo: { url: "https://github.com/Kotlin/ktfmt", kind: repo, checked: 2026-12-24, note: "0.65.1. 좌표가 org.jetbrains.kotlinx로 바뀜" }
+  ktlint-docs:code-styles: { url: "https://ktlint.github.io/ktlint/latest/rules/code-styles/", kind: docs, checked: 2026-12-24, note: "서드파티. 2.0.0" }
+  ktlint-docs:configuration: { url: "https://ktlint.github.io/ktlint/latest/rules/configuration-ktlint/", kind: docs, checked: 2026-12-24, note: "서드파티. 읽는 .editorconfig 설정" }
+  ktlint-docs:standard-rules: { url: "https://ktlint.github.io/ktlint/latest/rules/standard/", kind: docs, checked: 2026-12-24, note: "서드파티. no-unused-imports는 1.7.0부터 꺼짐" }
+  ktlint-docs:faq: { url: "https://ktlint.github.io/ktlint/latest/faq/", kind: docs, checked: 2026-12-24, note: "서드파티. 2.x의 좌표와 옮겨 가기" }
+  detekt-docs:type-resolution: { url: "https://detekt.dev/docs/gettingstarted/type-resolution", kind: docs, checked: 2026-12-24, note: "서드파티. 2.0.0-alpha.8" }
+  detekt-docs:compatibility: { url: "https://detekt.dev/docs/introduction/compatibility/", kind: docs, checked: 2026-12-24, note: "서드파티. 판마다 함께 만든 코틀린 버전" }
+  detekt-docs:baseline: { url: "https://detekt.dev/docs/introduction/baseline", kind: docs, checked: 2026-12-24, note: "서드파티" }
+  spotless:gradle: { url: "https://github.com/diffplug/spotless/tree/main/plugin-gradle", kind: repo, checked: 2026-12-24, note: "서드파티. 8.12.0" }
+  idea-docs:code-inspection: { url: "https://www.jetbrains.com/help/idea/code-inspection.html", kind: docs, checked: 2026-12-24, note: "검사와 Qodana" }
+  github-docs:blame-ignore-revs: { url: "https://docs.github.com/en/repositories/working-with-files/using-files/viewing-and-understanding-files", kind: docs, checked: 2026-12-24, note: ".git-blame-ignore-revs" }
+  github-docs:actions-secure-use: { url: "https://docs.github.com/en/actions/reference/security/secure-use", kind: docs, checked: 2026-12-24, note: "최소 권한, 액션을 커밋 해시로 고정" }
+  gradle-docs:github-actions: { url: "https://docs.gradle.org/current/userguide/github-actions.html", kind: docs, checked: 2026-12-24, note: "setup-gradle v6, 캐시는 기본 브랜치에서만 저장" }
