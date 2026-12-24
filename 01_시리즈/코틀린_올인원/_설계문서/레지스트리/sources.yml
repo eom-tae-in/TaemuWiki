@@ -356,7 +356,8 @@ sources:
   jetbrains-marketplace:kotlin-notebook: { url: "https://plugins.jetbrains.com/plugin/16340-kotlin-notebook", kind: docs, checked: 2026-12-23, note: "플러그인 설명에 종료 공지" }
   repo:kotlinx-collections-immutable: { url: "https://github.com/Kotlin/kotlinx.collections.immutable", kind: repo, checked: 2026-12-23 }
   kotlin-api:kotlin-test: { url: "https://kotlinlang.org/api/core/kotlin-test/", kind: api, checked: 2026-12-23 }
-  kotlin-docs:multiplatform-run-tests: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-run-tests.html", kind: docs, checked: 2026-12-23 }
+  kotlin-docs:multiplatform-run-tests: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-run-tests.html", kind: docs, checked: 2026-12-25 }
+  kotlin-docs:js-running-tests: { url: "https://kotlinlang.org/docs/js-running-tests.html", kind: docs, checked: 2026-12-25 }
   kotlin-docs:jvm-test-using-junit: { url: "https://kotlinlang.org/docs/jvm-test-using-junit.html", kind: docs, checked: 2026-12-23 }
   kotlin-api:kotlin.time.Clock: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-clock/", kind: api, checked: 2026-12-23 }
   jetbrains-repo:kotlin-compiler-server: { url: "https://github.com/JetBrains/kotlin-compiler-server", kind: repo, checked: 2026-12-23 }

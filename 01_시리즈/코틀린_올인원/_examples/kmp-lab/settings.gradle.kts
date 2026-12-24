@@ -1,4 +1,4 @@
-// 노트: 44-01~44-05, 44-99. 같은 코틀린을 JVM, JS, Wasm에서 돌리며 소스셋, expect/actual, 의존성, 산출물을 보는 독립 프로젝트.
+// 노트: 44-01~44-05, 44-99, 45-04. 같은 코틀린을 JVM, JS, Wasm에서 돌리며 소스셋, expect/actual, 의존성, 산출물을 보는 독립 프로젝트.
 // 실행: ../gradlew -p . check
 pluginManagement {
     repositories {
@@ -18,3 +18,4 @@ include("till")    // 44-02 소스셋 나누기
 include("printer") // 44-03 expect와 actual, 인터페이스
 include("ledger")  // 44-04 공통 의존성과 플랫폼 의존성
 include("stand")   // 44-99 모듈끼리 이어 쓰기
+include("points")  // 45-04 멀티플랫폼 테스트
