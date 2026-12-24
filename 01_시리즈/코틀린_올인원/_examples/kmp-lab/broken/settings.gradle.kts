@@ -16,3 +16,5 @@ rootProject.name = "broken"
 include("no-actual")      // js에 actual이 없다
 include("wrong-shape")    // actual의 인자 타입이 다르다
 include("java-in-common") // 공통 코드에서 java.io.File을 쓴다
+include("many-expects")   // 45-06 expect 다섯, js에 actual이 없다
+include("io-in-common")   // 45-06 공통 코드에서 Dispatchers.IO와 runBlocking을 쓴다

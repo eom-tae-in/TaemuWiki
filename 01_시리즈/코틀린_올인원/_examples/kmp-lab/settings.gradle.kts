@@ -20,3 +20,4 @@ include("ledger")  // 44-04 공통 의존성과 플랫폼 의존성
 include("stand")   // 44-99 모듈끼리 이어 쓰기
 include("points")  // 45-04 멀티플랫폼 테스트
 include("pickup")  // 45-02 코드 공유 전략
+include("slip")    // 45-06 몸마다 규칙이 달라 1원이 어긋나는 예
