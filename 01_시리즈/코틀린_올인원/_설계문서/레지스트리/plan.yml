@@ -2938,7 +2938,7 @@ docs:
     key: tool.ide.intellij-for-kotlin
     type: concept
     phase: 5
-    summary: K2 모드(2025.1부터 기본, K1 모드는 2025.3에서 사용 중단 — 제거 버전 미정), 리팩터링, 검사, 바이트코드 보기 (상태)
+    summary: K2 모드(2025.1부터 기본, K1 모드는 2026.2에서 제거), 리팩터링, 검사, 바이트코드 보기 (상태)
     status_sensitive: true
   - id: 52-02
     file: 52-02_Android_Studio와_VS_Code
@@ -2946,7 +2946,7 @@ docs:
     key: tool.ide.other-editors
     type: concept
     phase: 5
-    summary: Android Studio, VS Code용 Kotlin LSP(Alpha, JVM 프로젝트만) (상태)
+    summary: Android Studio, VS Code용 공식 확장 둘(무료 Alpha, 구독이 필요한 1.0), LSP의 원리 (상태)
     status_sensitive: true
   - id: 52-03
     file: 52-03_IDE의_스크립팅과_노트북_지원

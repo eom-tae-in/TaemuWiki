@@ -108,6 +108,29 @@ class CommandLineTest {
     }
 
     @Test
+    fun scriptShowsOnlyTheLastValue() {
+        assertEquals("6000", kotlinc("-script", script("sales.kts")).output)
+    }
+
+    @Test
+    fun explainModeRecordsEveryValue() {
+        val definition = File(explain.ExplainScript::class.java.protectionDomain.codeSource.location.toURI())
+        val classPath = listOf(definition, kotlinHome.resolve("lib/kotlin-scripting-jvm.jar"))
+        val result = kotlinc(
+            "-cp", classPath.joinToString(File.pathSeparator),
+            "-script", script("sales.kts"),
+            "-Xplugin=$kotlinHome/lib/kotlin-power-assert-compiler-plugin.jar",
+            "-Xallow-any-scripts-in-source-roots",
+            "-P", "plugin:kotlin.scripting:script-templates=${explain.ExplainScript::class.java.name}",
+            "-P", "plugin:kotlin.scripting:disable-script-definitions-autoloading=true",
+            "-P", "plugin:kotlin.scripting:disable-standard-script=true",
+            "-P", "plugin:kotlin.scripting:enable-script-explanation=true",
+        )
+        val values = result.output.lines().filter { " = " in it }.map { it.substringAfter(" = ") }
+        assertEquals(listOf("[4500, 3000, 6000]", "13500", "6000"), values.distinct(), result.output)
+    }
+
+    @Test
     fun mainKtsResolvesLibrary() {
         val mainKts = kotlinHome.resolve("lib/kotlin-main-kts.jar").absolutePath
         val result = kotlinc("-cp", mainKts, "-script", script("days-left.main.kts"), "--", "2026-01-01", "2026-12-31")

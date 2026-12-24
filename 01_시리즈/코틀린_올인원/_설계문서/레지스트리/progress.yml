@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 129
+  planned: 126
   draft: 1
-  review: 346
+  review: 349
   verified: 0
   outdated: 0
 byPhase:
@@ -45,9 +45,9 @@ byPhase:
     outdated: 0
   '5':
     total: 59
-    planned: 3
+    planned: 0
     draft: 0
-    review: 56
+    review: 59
     verified: 0
     outdated: 0
   '6':
@@ -288,7 +288,7 @@ written:
     file: 08-02_JDK와_IDE_준비
     status: review
     checked_kotlin: 2.5.0
-    checked_on: '2026-12-23'
+    checked_on: '2026-12-24'
   - id: 08-03
     file: 08-03_첫_Gradle_프로젝트
     status: review
@@ -1766,6 +1766,21 @@ written:
     checked_on: '2026-12-24'
   - id: 51-05
     file: 51-05_CI_파이프라인_구성
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 52-01
+    file: 52-01_IntelliJ_IDEA_활용
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 52-02
+    file: 52-02_Android_Studio와_VS_Code
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 52-03
+    file: 52-03_IDE의_스크립팅과_노트북_지원
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'

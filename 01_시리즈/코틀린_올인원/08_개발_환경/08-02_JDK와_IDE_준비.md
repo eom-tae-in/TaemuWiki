@@ -25,10 +25,11 @@ sources:
   - kotlin-docs:whatsnew25
   - java-spec:class-file-format
   - jetbrains-blog:idea-2025-1
-  - jetbrains-blog:k1-mode-deprecation
+  - jetbrains-blog:idea-2026-2-fixes
+  - jetbrains-blog:idea-lsp-1-0
   - gradle-docs:compatibility
 checked_kotlin: "2.5.0"
-checked_on: 2026-12-23
+checked_on: 2026-12-24
 status: review
 tags: [kotlin/intro]
 ---
@@ -76,7 +77,7 @@ tags: [kotlin/intro]
 - **JDK(Java Development Kit)**: JVM에 자바 표준 라이브러리와 개발 도구(`java`, `javac`, `javap`, 디버거 연결 기능 등)를 더한 묶음이에요. 실행에 필요한 부분만 따로 부를 때는 **JRE**라고 해요.
 - **코틀린 컴파일러**: `.kt`를 `.class`(JVM 바이트코드) 등으로 번역해요. JDK에 들어 있지 않고, IDE나 Gradle이 필요할 때 가져와요.
 - **IDE(통합 개발 환경)**: 편집기에 컴파일, 실행, 디버깅, 검색을 합친 프로그램이에요.
-- **K2 모드**: IntelliJ IDEA가 코드를 분석할 때 컴파일러와 같은 새 분석 엔진(K2)을 쓰는 방식이에요. [2025.1부터 기본](https://blog.jetbrains.com/idea/2025/04/intellij-idea-2025-1/)이고, 예전 방식인 K1 모드는 [2025.3에서 공식적으로 사용 중단](https://blog.jetbrains.com/idea/2025/12/the-deprecation-of-k1-mode/)됐어요. 새로 설치했다면 따로 할 일이 없어요.
+- **K2 모드**: IntelliJ IDEA가 코드를 분석할 때 컴파일러와 같은 새 분석 엔진(K2)을 쓰는 방식이에요. [2025.1부터 기본](https://blog.jetbrains.com/idea/2025/04/intellij-idea-2025-1/)이고, 예전 방식인 K1 모드는 [2026.2에서 완전히 없어졌어요](https://blog.jetbrains.com/idea/2026/07/whats-fixed-intellij-idea-2026-2/). 새로 설치했다면 따로 할 일이 없어요.
 
 > [!tip] 🧩 비유가 깨지는 지점
 > 식당에는 보통 가스레인지가 하나지만, 컴퓨터에는 JDK를 **여러 개** 둘 수 있어요. 그리고 번역할 때 쓰는 JDK와 실행할 때 쓰는 JDK가 달라도 돼요. 문제는 비유와 달리 "불의 세기"가 아니라 **버전 숫자**에서 생겨요. 번역 결과에 "Java 21 이상에서 실행하세요"라는 표시가 찍히고, 그보다 낮은 JVM은 실행을 거절해요.
@@ -164,17 +165,18 @@ IDE도 하는 일이 둘로 나뉘어요. 글자를 치는 동안 빨간 줄을 
 
 ## 8. 실전 판단 기준과 대안
 
-**어떤 편집기를 쓸까** (2026년 12월 23일 확인, [공식 안내](https://kotlinlang.org/docs/kotlin-ide.html))
+**어떤 편집기를 쓸까** (2026년 12월 24일 확인, [공식 안내](https://kotlinlang.org/docs/kotlin-ide.html))
 
 | 도구 | 코틀린 지원 | 이럴 때 |
 |---|---|---|
 | IntelliJ IDEA | JetBrains 공식. 플러그인이 함께 들어 있어요 | 처음 배울 때, 서버·콘솔 프로그램. **이 시리즈의 기본 선택**이에요 |
 | Android Studio | 공식. IntelliJ IDEA를 바탕으로 해요 | 안드로이드 앱을 만들 때 |
-| VS Code + Kotlin by JetBrains 확장 | 공식이지만 **Alpha** | 이미 VS Code에 익숙하고 바뀌는 것을 감수할 때 |
+| VS Code + Kotlin by JetBrains 확장 | 공식이지만 **Alpha**. 무료 | 이미 VS Code에 익숙하고 바뀌는 것을 감수할 때 |
+| VS Code + Java and Kotlin by IntelliJ IDEA 확장 | [공식. 1.0 정식](https://blog.jetbrains.com/idea/2026/10/intellij-idea-s-java-and-kotlin-for-cursor-and-vs-code-hits-1-0/). 30일 뒤에는 구독이 필요해요 | 자바와 섞인 회사 프로젝트를 VS Code에서 열 때 |
 | 그 밖의 편집기 | 커뮤니티 지원 또는 언어 서버 연결 | 그 편집기를 꼭 써야 할 때 |
 
 > [!warning] 🧪 Alpha · 2.5.0 기준 — [Kotlin Language Server](https://kotlinlang.org/docs/kotlin-lsp.html)
-> VS Code 확장이 쓰는 언어 서버는 Alpha 단계예요. Gradle과 Maven을 쓰는 JVM 프로젝트를 지원하고, 멀티플랫폼 지원은 개발 중이에요. 공식 문서도 가장 좋은 개발 경험은 IntelliJ IDEA와 Android Studio라고 안내해요.
+> 무료 확장이 쓰는 언어 서버는 Alpha 단계예요. Gradle과 Maven을 쓰는 JVM 프로젝트를 지원하고, 멀티플랫폼 지원은 개발 중이에요. 공식 문서도 가장 좋은 개발 경험은 IntelliJ IDEA와 Android Studio라고 안내해요. 편집기를 고르는 이야기는 [[52-02_Android_Studio와_VS_Code|Android Studio와 VS Code]]에서 이어져요.
 
 **어떤 JDK를 쓸까**
 
@@ -224,3 +226,4 @@ IDE도 하는 일이 둘로 나뉘어요. 글자를 치는 동안 빨간 줄을 
 - [[08-03_첫_Gradle_프로젝트]] — `jvmToolchain(21)`을 적는 자리
 - [[08-04_명령줄_컴파일과_실행]] — `java`로 직접 실행하고 `-jvm-target` 바꿔 보기
 - [[09-01_프로그램의_기본_구조]] — IDE에서 실행할 첫 프로그램
+- [[52-01_IntelliJ_IDEA_활용]] — 이름 바꾸기, 빠른 수정, 바이트코드 창
