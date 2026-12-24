@@ -2,9 +2,9 @@
 generated_on: '2026-12-24'
 total: 476
 byStatus:
-  planned: 164
+  planned: 157
   draft: 1
-  review: 311
+  review: 318
   verified: 0
   outdated: 0
 byPhase:
@@ -45,9 +45,9 @@ byPhase:
     outdated: 0
   '5':
     total: 59
-    planned: 38
+    planned: 31
     draft: 0
-    review: 21
+    review: 28
     verified: 0
     outdated: 0
   '6':
@@ -1461,6 +1461,41 @@ written:
     checked_on: '2026-12-24'
   - id: 37-04
     file: 37-04_시간_의존_코드_테스트
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 38-01
+    file: 38-01_kotlinx-io_멀티플랫폼_입출력
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 38-02
+    file: 38-02_atomicfu_라이브러리
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 38-03
+    file: 38-03_영속_컬렉션_라이브러리
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 38-04
+    file: 38-04_kotlinx.html로_HTML_만들기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 38-05
+    file: 38-05_kotlinx-benchmark_사용법
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 38-06
+    file: 38-06_그_밖의_공식_라이브러리
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-24'
+  - id: 38-07
+    file: 38-07_공식_라이브러리_목록과_안정성
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'

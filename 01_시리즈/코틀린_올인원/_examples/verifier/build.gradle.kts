@@ -10,11 +10,18 @@ dependencies {
     implementation(project(":concurrency"))
     implementation(project(":java-interop"))
     implementation(project(":serialization"))
+    implementation(project(":libraries"))
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.datetime)
     implementation(libs.jspecify)
     implementation(libs.kotlin.compiler.embeddable)
     implementation(libs.kotlin.serialization.compiler.plugin)
+    implementation(libs.kotlin.atomicfu.compiler.plugin)
+    implementation(libs.kotlin.dataframe.compiler.plugin)
+    implementation(libs.atomicfu)
+    implementation(libs.kotlinx.collections.immutable)
+    implementation(libs.kotlinx.html)
+    implementation(libs.kotlinx.dataframe.core)
 }
 
 val kotlinVersion = libs.versions.kotlin.get()
@@ -25,7 +32,7 @@ val legacyClasses = project(":platform-jvm").extensions
 fun libraryJar(prefix: String): String =
     sourceSets["main"].runtimeClasspath.files.first { it.name.startsWith(prefix) && it.name.endsWith(".jar") }.absolutePath
 
-val compileErrorModules = listOf("core", "concurrency", "java-interop", "previews", "serialization", "datetime")
+val compileErrorModules = listOf("core", "concurrency", "java-interop", "previews", "serialization", "datetime", "libraries", "official-tour")
 
 fun compileErrorArguments(): List<String> =
     compileErrorModules.flatMap { listOf("--dir", examplesDir.resolve("$it/src/compileErrors/kotlin").absolutePath) } + listOf(
@@ -37,7 +44,13 @@ fun compileErrorArguments(): List<String> =
         "--library", libraryJar("kotlinx-serialization-core-jvm-"),
         "--library", libraryJar("kotlinx-serialization-json-jvm-"),
         "--library", libraryJar("kotlinx-datetime-jvm-"),
+        "--library", libraryJar("atomicfu-jvm-"),
+        "--library", libraryJar("kotlinx-collections-immutable-jvm-"),
+        "--library", libraryJar("kotlinx-html-jvm-"),
+        "--library", libraryJar("dataframe-core-"),
         "--plugin", libraryJar("kotlin-serialization-compiler-plugin-embeddable-"),
+        "--plugin", libraryJar("kotlin-atomicfu-compiler-plugin-embeddable-"),
+        "--plugin", libraryJar("kotlin-dataframe-compiler-plugin-embeddable-"),
     )
 
 tasks.register<JavaExec>("verifyCompileErrors") {

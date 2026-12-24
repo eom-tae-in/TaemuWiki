@@ -8,9 +8,15 @@ kotlin: 2.5.0
 kotlinx-coroutines: 1.11.0
 kotlinx-serialization: 1.13.0
 kotlinx-datetime: 0.9.1
+kotlinx-io: 0.9.3                      # 38-01
+kotlinx-atomicfu: 0.33.0               # 38-02
+kotlinx-collections-immutable: 0.5.2   # 38-03
+kotlinx-html: 0.12.0                   # 38-04
+kotlinx-dataframe: 1.0.0               # 38-06
+kotlinx-rpc: 0.10.4                    # 38-06
 gradle: 9.7.0          # KGP 2.5.0의 확인된 호환 범위(8.14~9.8.1) 안
 jdk: 21                # 툴체인. 2.5.0부터 컴파일러 실행에 JDK 17 이상 필요
-kotlinx-benchmark: 0.6.0   # JMH 1.37 위에서 도는 벤치마크 도구 (40-08)
+kotlinx-benchmark: 0.6.0   # JMH 1.37 위에서 도는 벤치마크 도구 (38-05, 40-08)
 junit: 6.0.3           # 공식 JVM 테스트 튜토리얼 기준
 compose-multiplatform: 1.13.0
 ktor: 3.6.3
