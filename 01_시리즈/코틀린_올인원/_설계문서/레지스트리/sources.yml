@@ -495,3 +495,16 @@ sources:
   mdn:dom: { url: "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model", kind: docs, checked: 2026-12-24 }
   mdn:microtask-guide: { url: "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide", kind: docs, checked: 2026-12-24 }
   ietf:idempotency-key: { url: "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/", kind: spec, checked: 2026-12-24, note: "표준 초안" }
+  kotlin-docs:time-measurement: { url: "https://kotlinlang.org/docs/time-measurement.html", kind: docs, checked: 2026-12-24 }
+  kotlin-docs:uuids: { url: "https://kotlinlang.org/docs/uuids.html", kind: docs, checked: 2026-12-24, note: "2.5.0에서도 generateV4·V7을 실험적이라고 적어 둠. API 레퍼런스와 다름" }
+  kotlin-docs:read-standard-input: { url: "https://kotlinlang.org/docs/read-standard-input.html", kind: docs, checked: 2026-12-24 }
+  kotlin-api:duration: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.time/-duration/", kind: api, checked: 2026-12-24, note: "범위 ±146년(나노초), 넘치면 무한" }
+  kotlin-api:random: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.random/-random/", kind: api, checked: 2026-12-24 }
+  kotlin-api:random-seed: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.random/-random.html", kind: api, checked: 2026-12-24, note: "같은 씨앗은 같은 런타임 버전에서만 같은 순서" }
+  kotlin-api:uuid: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.uuid/-uuid/", kind: api, checked: 2026-12-24 }
+  kotlin-api:uuid-v7: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.uuid/-uuid/-companion/generate-v7.html", kind: api, checked: 2026-12-24 }
+  kotlin-api:base64: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.io.encoding/-base64/", kind: api, checked: 2026-12-24 }
+  kotlin-api:readln-or-null: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.io/readln-or-null.html", kind: api, checked: 2026-12-24, note: "JS와 WasmJS에서는 지원하지 않음" }
+  kotlin-api:io-path: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.io.path/", kind: api, checked: 2026-12-24 }
+  repo:kotlinx-io: { url: "https://github.com/Kotlin/kotlinx-io", kind: repo, checked: 2026-12-24, note: "0.9.3. Alpha" }
+  kotlin-api:stdlib: { url: "https://kotlinlang.org/api/core/kotlin-stdlib/", kind: api, checked: 2026-12-24 }
