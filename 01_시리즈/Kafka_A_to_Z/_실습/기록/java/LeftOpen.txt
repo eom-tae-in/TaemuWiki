@@ -1,0 +1,2 @@
+transaction.timeout.ms 3,000 → 뒤의 레코드 P2가 4초 만에 보임
+transaction.timeout.ms 10,000 → 뒤의 레코드 P2가 10초 만에 보임

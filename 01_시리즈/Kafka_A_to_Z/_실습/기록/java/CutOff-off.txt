@@ -1,0 +1,5 @@
+connections.max.reauth.ms = 0 (기본값)
+한 일                 이미 붙어 있던 소비자                     옛 비밀번호로 새로
+비밀번호를 바꿈       15초가 지나도 계속 읽어요                 거절
+계정을 지움           15초가 지나도 계속 읽어요                 거절
+권한(ACL)을 뺌        0.2초 뒤 GroupAuthorizationException      들어감

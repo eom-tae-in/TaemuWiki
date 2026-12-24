@@ -1,0 +1,26 @@
+[세 대 모두 켜짐]
+ha      리더 1번, ISR [1, 2, 3], 최소 2
+strict  리더 1번, ISR [1, 2, 3], 최소 3
+ha      쓰기: 성공, 오프셋 0
+strict  쓰기: 성공, 오프셋 0
+
+[1번이 죽고 새 리더가 정해지기까지 12초] 모두 실패
+  ha      TimeoutException 4번
+  strict  NotEnoughReplicasException 1번
+  strict  TimeoutException 3번
+
+[새 리더가 정해진 뒤]
+ha      리더 2번, ISR [2, 3], 최소 2
+strict  리더 2번, ISR [2, 3], 최소 3
+  ha      성공 5번
+  strict  NotEnoughReplicasException 5번
+
+[1번이 돌아온 뒤]
+ha      리더 2번, ISR [1, 2, 3], 최소 2
+strict  리더 2번, ISR [1, 2, 3], 최소 3
+ha      끝 위치 7, 쓰기: 성공, 오프셋 7
+strict  끝 위치 1, 쓰기: 성공, 오프셋 1
+
+[성공이라고 들은 것과 토픽에 있는 것]
+ha      성공 8건, 토픽 8건, 빠진 것 []
+strict  성공 2건, 토픽 2건, 빠진 것 []

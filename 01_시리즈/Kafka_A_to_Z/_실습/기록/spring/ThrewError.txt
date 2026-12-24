@@ -1,0 +1,8 @@
+ERROR KafkaMessageListenerContainer - Stopping container due to an Error
+java.lang.ExceptionInInitializerError: 설정 파일이 없어요
+ERROR KafkaMessageListenerContainer - Error while stopping the container
+java.util.concurrent.CompletionException: java.lang.ExceptionInInitializerError: 설정 파일이 없어요
+Caused by: java.lang.ExceptionInInitializerError: 설정 파일이 없어요
+앱은 켜져 있나요?        예
+리스너는 돌고 있나요?    아니요 (멈춘 까닭: ERROR)
+받은 것 [R1, R2], 저장된 위치 1, 토픽의 끝 4

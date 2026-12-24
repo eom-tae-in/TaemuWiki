@@ -1,0 +1,2 @@
+halt 로 끝냄 → send 3번, 저장된 줄 0
+close로 끝냄 → send 3번, 저장된 줄 3

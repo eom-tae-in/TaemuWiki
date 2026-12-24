@@ -1,0 +1,27 @@
+[transaction-id-prefix 없음]
+  관리자 빈: transactionManager
+  표시 없음                                   열린 트랜잭션 없음
+  @Transactional                              DB
+  같은 클래스 안에서 부름                     열린 트랜잭션 없음
+  @Transactional("transactionManager")        DB
+  @Transactional("kafkaTransactionManager")   NoSuchBeanDefinitionException
+  DB에 쓰고 예외를 던진 뒤 남은 줄 0개
+
+[transaction-id-prefix 있음]
+  관리자 빈: kafkaTransactionManager
+  표시 없음                                   열린 트랜잭션 없음
+  @Transactional                              Kafka
+  같은 클래스 안에서 부름                     열린 트랜잭션 없음
+  @Transactional("transactionManager")        NoSuchBeanDefinitionException
+  @Transactional("kafkaTransactionManager")   Kafka
+  DB에 쓰고 예외를 던진 뒤 남은 줄 1개
+
+[transaction-id-prefix 있음 + DB 관리자를 직접 만듦]
+  관리자 빈: transactionManager, kafkaTransactionManager
+  표시 없음                                   열린 트랜잭션 없음
+  @Transactional                              DB
+  같은 클래스 안에서 부름                     열린 트랜잭션 없음
+  @Transactional("transactionManager")        DB
+  @Transactional("kafkaTransactionManager")   Kafka
+  DB에 쓰고 예외를 던진 뒤 남은 줄 0개
+

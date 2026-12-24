@@ -1,0 +1,9 @@
+before ISR=3 leaders=[1, 1]
+lab06-ha ack offset=0
+lab06-strict ack offset=0
+during ISR=2 leaders=[2, 2]
+lab06-ha ack offset=1
+lab06-strict NotEnoughReplicasException
+after ISR=3 leaders=[2, 2]
+lab06-ha ack offset=2
+lab06-strict ack offset=1

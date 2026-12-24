@@ -1,0 +1,5 @@
+ConsumerRecord<String, String>    실패  NullPointerException
+ConsumerRecord<String, String?>   받음, 길이 0
+String                            실패  MethodArgumentNotValidException
+String?                           실패  MethodArgumentNotValidException
+@Payload(required=false) String?  받음, 길이 0

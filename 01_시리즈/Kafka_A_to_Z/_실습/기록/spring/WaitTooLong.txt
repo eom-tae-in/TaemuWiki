@@ -1,0 +1,49 @@
+ERROR DefaultErrorHandler - Backoff FixedBackOffExecution[interval=3000, currentAttempts=5, maxAttempts=4] exhausted for lab06-long-8528-0@0
+org.springframework.kafka.listener.ListenerExecutionFailedException: Listener method 'void ch32.WaitTooLong$App.on(org.apache.kafka.clients.consumer.ConsumerRecord<java.lang.String, java.lang.String>)' threw exception
+	Suppressed: org.springframework.kafka.listener.ListenerExecutionFailedException: Restored Stack Trace
+Caused by: java.lang.IllegalStateException: 아직 안 돼요
+[3초씩 네 번 쉼: 합은 12초지만 한 번은 3초]
+     0초 R1 받음 (소비자 0)
+     3초 R1 받음 (소비자 0)
+     6초 R1 받음 (소비자 0)
+     9초 R1 받음 (소비자 0)
+    12초 R1 받음 (소비자 0)
+    13초 R2 받음 (소비자 0)
+  저장된 위치 2
+
+WARN  ConsumerCoordinator - [Consumer clientId=consumer-lab06-long-50224ba3-2, groupId=lab06-long-50224ba3] consumer poll timeout has expired. This means the time between subsequent calls to poll() was longer than the configured max.poll.interval.ms, which typically implies that the poll loop is spending too much time processing messages. You can address this either by increasing max.poll.interval.ms or by reducing the maximum size of batches returned in poll() with max.poll.records.
+ERROR DefaultErrorHandler - Backoff FixedBackOffExecution[interval=10000, currentAttempts=2, maxAttempts=1] exhausted for lab06-long-db83-0@0
+org.springframework.kafka.listener.ListenerExecutionFailedException: Listener method 'void ch32.WaitTooLong$App.on(org.apache.kafka.clients.consumer.ConsumerRecord<java.lang.String, java.lang.String>)' threw exception
+	Suppressed: org.springframework.kafka.listener.ListenerExecutionFailedException: Restored Stack Trace
+Caused by: java.lang.IllegalStateException: 아직 안 돼요
+[10초를 한 번에 쉼: 자면서 기다리기]
+     0초 R1 받음 (소비자 0)
+    10초 그룹에서 쫓겨남 (소비자 0)
+    10초 R1 받음 (소비자 0)
+    11초 R2 받음 (소비자 0)
+  저장된 위치 2
+
+WARN  ConsumerCoordinator - [Consumer clientId=consumer-lab06-long-bd4435c7-3, groupId=lab06-long-bd4435c7] consumer poll timeout has expired. This means the time between subsequent calls to poll() was longer than the configured max.poll.interval.ms, which typically implies that the poll loop is spending too much time processing messages. You can address this either by increasing max.poll.interval.ms or by reducing the maximum size of batches returned in poll() with max.poll.records.
+WARN  ConsumerCoordinator - [Consumer clientId=consumer-lab06-long-bd4435c7-4, groupId=lab06-long-bd4435c7] consumer poll timeout has expired. This means the time between subsequent calls to poll() was longer than the configured max.poll.interval.ms, which typically implies that the poll loop is spending too much time processing messages. You can address this either by increasing max.poll.interval.ms or by reducing the maximum size of batches returned in poll() with max.poll.records.
+ERROR DefaultErrorHandler - Backoff FixedBackOffExecution[interval=10000, currentAttempts=2, maxAttempts=1] exhausted for lab06-long-bf9d-0@0
+org.springframework.kafka.listener.ListenerExecutionFailedException: Listener method 'void ch32.WaitTooLong$App.on(org.apache.kafka.clients.consumer.ConsumerRecord<java.lang.String, java.lang.String>)' threw exception
+	Suppressed: org.springframework.kafka.listener.ListenerExecutionFailedException: Restored Stack Trace
+Caused by: java.lang.IllegalStateException: 아직 안 돼요
+[같은 설정, 소비자 둘]
+     0초 R1 받음 (소비자 0)
+     9초 R1 받음 (소비자 1)
+    10초 그룹에서 쫓겨남 (소비자 0)
+    15초 R1 받음 (소비자 0)
+    15초 R2 받음 (소비자 0)
+  저장된 위치 2
+
+ERROR DefaultErrorHandler - Backoff FixedBackOffExecution[interval=10000, currentAttempts=2, maxAttempts=1] exhausted for lab06-long-67a5-0@0
+org.springframework.kafka.listener.ListenerExecutionFailedException: Listener method 'void ch32.WaitTooLong$App.on(org.apache.kafka.clients.consumer.ConsumerRecord<java.lang.String, java.lang.String>)' threw exception
+	Suppressed: org.springframework.kafka.listener.ListenerExecutionFailedException: Restored Stack Trace
+Caused by: java.lang.IllegalStateException: 아직 안 돼요
+[10초를 한 번에 쉼: 멈춤을 걸고 기다리기]
+     0초 R1 받음 (소비자 0)
+    10초 R1 받음 (소비자 0)
+    11초 R2 받음 (소비자 0)
+  저장된 위치 2
+

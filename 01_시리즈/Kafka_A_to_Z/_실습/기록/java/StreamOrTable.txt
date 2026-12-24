@@ -1,0 +1,8 @@
+넣은 값           KStream이 센 수   KTable의 칸       KTable이 센 수
+"반납됨"          1                 "반납됨"          1
+"null"            2                 "null"            1
+빈 값(null)       2                 없음              0
+KStream의 peek에 온 것 [반납됨, null, null]
+
+저장소에 물으면 A:B17 = null, 변경 기록 토픽에는 3줄 [8 대여 중, 9 반납됨, 빈 값]
+브로커가 청소한 뒤에야 0줄 (4.6초 뒤)

@@ -1,0 +1,54 @@
+
+[시작]
+  metadata.version                   지금 수준 20, 할 수 있는 최대 수준 20
+  group.version                      지금 0, 할 수 있는 최대 모름
+  eligible.leader.replicas.version   지금 0, 할 수 있는 최대 모름
+  kraft.version                      지금 0, 할 수 있는 최대 모름
+  새 소비자 프로토콜(group.protocol=consumer): UnsupportedVersionException
+
+바꾼 차례: [1, 2, 3]
+
+[모두 4.2.2로 켬]
+  metadata.version                   지금 수준 20, 할 수 있는 최대 수준 29
+  group.version                      지금 0, 할 수 있는 최대 1
+  eligible.leader.replicas.version   지금 0, 할 수 있는 최대 1
+  kraft.version                      지금 0, 할 수 있는 최대 1
+  새 소비자 프로토콜(group.protocol=consumer): UnsupportedVersionException
+  3번만 3.8.1로 되돌리기: 켜짐
+  3번을 다시 4.2.2로: 켜짐
+
+$ kafka-features.sh upgrade --release-version 4.2
+  Broker 2 does not support this feature.
+  7 out of 7 operation(s) failed.
+  → 2번을 한 번 더 껐다 켜요
+
+$ kafka-features.sh upgrade --release-version 4.2
+  Broker 1 does not support this feature.
+  7 out of 7 operation(s) failed.
+  → 1번을 한 번 더 껐다 켜요
+
+$ kafka-features.sh upgrade --release-version 4.2
+  eligible.leader.replicas.version was upgraded to 1.
+  group.version was upgraded to 1.
+  kraft.version was upgraded to 1.
+  metadata.version was upgraded to 29.
+  share.version was upgraded to 1.
+  streams.version was upgraded to 1.
+  transaction.version was upgraded to 2.
+
+[확정한 뒤]
+  metadata.version                   지금 수준 29, 할 수 있는 최대 수준 29
+  group.version                      지금 1, 할 수 있는 최대 1
+  eligible.leader.replicas.version   지금 1, 할 수 있는 최대 1
+  kraft.version                      지금 1, 할 수 있는 최대 1
+  새 소비자 프로토콜(group.protocol=consumer): 됨
+
+$ kafka-features.sh downgrade --release-version 3.8
+  Invalid update version 0 for feature kraft.version.
+  Can't downgrade the version of this feature.
+  7 out of 7 operation(s) failed.
+  3번을 3.8.1로 되돌리기: 못 켜짐
+    java.lang.IllegalArgumentException: No MetadataVersion with feature level 29
+  3번을 다시 4.2.2로: 켜짐
+
+그동안 보낸 것: 성공 1,000건 넘게, 실패 0건, 성공했는데 토픽에 없는 것 0건

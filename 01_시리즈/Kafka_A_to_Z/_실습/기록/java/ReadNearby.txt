@@ -1,0 +1,2 @@
+client.rack (없음)  받은 곳(KB) {node-1=225}, 받기까지 중앙값 4.7 ms
+client.rack rack-3  받은 곳(KB) {node-3=224}, 받기까지 중앙값 3.3 ms

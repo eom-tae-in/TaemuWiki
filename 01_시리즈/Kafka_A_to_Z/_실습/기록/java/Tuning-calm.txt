@@ -1,0 +1,4 @@
+linger.ms=0                        | p50   0.4ms | p99   0.8ms | 요청 1,000개
+기본값                                | p50   3.5ms | p99   6.0ms | 요청   333개
+linger.ms=50                       | p50  25.3ms | p99  51.1ms | 요청    39개
+linger.ms=50, batch.size=131072    | p50  25.3ms | p99  51.1ms | 요청    39개

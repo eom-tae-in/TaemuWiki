@@ -1,0 +1,9 @@
+실패하면 무조건 다시 보내기
+  5 실패: RetriableCommitFailedException
+  10 저장됨
+  5 저장됨
+  마지막에 저장한 위치 5, 다시 켜면 또 처리할 것 5건
+더 나중 커밋이 없을 때만 다시 보내기
+  5 실패: RetriableCommitFailedException
+  10 저장됨
+  마지막에 저장한 위치 10, 다시 켜면 또 처리할 것 0건

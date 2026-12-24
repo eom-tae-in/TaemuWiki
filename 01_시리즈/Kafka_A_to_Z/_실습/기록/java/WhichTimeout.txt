@@ -1,0 +1,7 @@
+토픽 안내를 못 받음 → send는 0.7초, 결과는 0.7초 만에. 요청을 보낸 횟수 0
+  Topic lab06-… not present in metadata after 700 ms.
+브로커가 대답 안 함 → send는 0.0초, 결과는 2.2초 만에. 요청을 보낸 횟수 3
+  Expiring 1 record(s) for lab06-…-0:2201 ms has passed since batch creation
+앞뒤가 안 맞는 설정 → 시작 실패
+  delivery.timeout.ms should be equal to or
+  larger than linger.ms + request.timeout.ms

@@ -1,0 +1,7 @@
+[토픽이 없을 때]
+WARN NetworkClient - [Producer clientId=producer-1] The metadata response from the cluster reported a recoverable issue with correlation id 1 : {lab06-nowhere=UNKNOWN_TOPIC_OR_PARTITION}
+못 보냄: TimeoutException: Topic lab06-nowhere not present in metadata after 4000 ms.
+[처음 주소에 아무도 없을 때]
+WARN NetworkClient - [Producer clientId=producer-1] Connection to node -1 (/127.0.0.1:9) could not be established. Node may not be available.
+WARN NetworkClient - [Producer clientId=producer-1] Bootstrap broker 127.0.0.1:9 (id: -1 rack: null isFenced: false) disconnected
+못 보냄: TimeoutException: Topic lab06-nowhere not present in metadata after 4000 ms.

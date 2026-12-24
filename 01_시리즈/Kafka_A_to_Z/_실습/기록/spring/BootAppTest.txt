@@ -1,0 +1,2 @@
+BootAppTest > 보낸_반납을_리스너가_받는다() PASSED
+BUILD SUCCESSFUL

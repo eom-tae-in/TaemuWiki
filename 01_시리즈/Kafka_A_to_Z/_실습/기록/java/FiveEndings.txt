@@ -1,0 +1,10 @@
+값을 바이트로 못 바꿈
+  send에서 SerializationException, send 못 돌아옴, 결과를 안 때 바로, 저장된 줄 0
+너무 큼(2MB)
+  Future에서 RecordTooLargeException, send 바로, 결과를 안 때 바로, 저장된 줄 0
+토픽이 없음
+  Future에서 TimeoutException, send 1.0초, 결과를 안 때 1.0초, 저장된 줄 없음
+요청이 브로커에 못 감
+  Future에서 TimeoutException, send 바로, 결과를 안 때 1.5초, 저장된 줄 0
+저장했는데 답이 안 옴
+  Future에서 TimeoutException, send 바로, 결과를 안 때 1.5초, 저장된 줄 1

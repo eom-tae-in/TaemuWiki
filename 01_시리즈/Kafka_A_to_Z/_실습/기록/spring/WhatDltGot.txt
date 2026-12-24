@@ -1,0 +1,7 @@
+보낸 원본           {"eventId":"E2","tenantId":"A","ri
+
+StringSerializer    격리 0건, 저장된 위치 null (되풀이 중)
+JSON 변환기         "eyJldmVudElkIjoiRTIiLCJ0ZW5hbnRJZCI6IkEiLCJyaQ=="
+                    원본과 다름
+타입마다 다르게     {"eventId":"E2","tenantId":"A","ri
+                    원본과 같음

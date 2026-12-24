@@ -1,0 +1,2 @@
+[classic]   그룹의 종류 Classic    앱마다 일감 2개, 대기 사본 2개
+[streams]   그룹의 종류 Streams    앱마다 일감 2개, 대기 사본 2개

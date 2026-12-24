@@ -1,0 +1,13 @@
+                      로그          예외 메시지  스택 헤더  DLT 값     헤더 크기
+아무것도 안 붙임      한 줄도 없음  번호 있음    번호 있음  번호 있음  4,707바이트
+레코드를 통째로 적음  번호 있음     번호 있음    번호 있음  번호 있음  4,713바이트
+자리와 까닭만 적음    없음          없음         뺐음       번호 있음  602바이트
+
+레코드를 통째로 적은 로그
+  격리함 ConsumerRecord(topic = lab06-phone-f32f, partition = 0,
+  leaderEpoch = 0, offset = 0, CreateTime = 1798124600738,
+  deliveryCount = null, serialized key size = 4, serialized value
+  size = 20, headers = RecordHeaders(headers = [], isReadOnly =
+  false), key = A:R1, value = E1,200,010-0000-1234)
+자리와 까닭만 적은 로그
+  격리함 lab06-phone-9385-0@0 20바이트 까닭 처리 못 함: 모르는 형식

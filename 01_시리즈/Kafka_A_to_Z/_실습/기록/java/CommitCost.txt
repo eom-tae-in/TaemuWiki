@@ -1,0 +1,3 @@
+한 건마다 commitSync → 1,247ms, 꺼지면 다시 할 것 최대 1건
+한 건마다 commitAsync → 19ms, 꺼지면 다시 할 것 답을 못 받은 커밋만큼
+poll마다 commitSync → 23ms, 꺼지면 다시 할 것 최대 500건

@@ -1,0 +1,10 @@
+ContractTest > 약속한 글자로 쓴다 PASSED
+ContractTest > 쓴 것을 그대로 되읽는다 PASSED
+ContractTest > 자전거 상태도 되읽는다 PASSED
+ContractTest > 모르는 필드가 늘어도 읽는다 PASSED
+ContractTest > 모르는 판과 빠진 필드, 빈 값은 읽지 않는다 PASSED
+JudgeTest > 규칙이 없는 지역은 예외가 나서 격리로 간다 PASSED
+JudgeTest > 네 줄을 읽으면 한 번만 지급하고 하나는 보관한다 PASSED
+JudgeTest > 같은 반납에 손님이 다르면 보관한다 PASSED
+JudgeTest > 어제 반납은 오늘 처리해도 어제 규칙으로 준다 PASSED
+JudgeTest > 지역이 다르면 대여 번호가 같아도 따로 지급한다 PASSED

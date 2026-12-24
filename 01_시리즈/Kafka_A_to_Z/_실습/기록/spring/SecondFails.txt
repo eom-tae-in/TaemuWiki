@@ -1,0 +1,44 @@
+[두 번째에서 예외, ack-mode=record]
+  A:R1 받음 (지금 저장된 위치 null)
+     지급 APPLIED
+  A:R2 받음 (지금 저장된 위치 1)
+  A:R2 받음 (지금 저장된 위치 1)
+     지급 APPLIED
+  A:R3 받음 (지금 저장된 위치 2)
+     지급 APPLIED
+  끝: 저장된 위치 3, 지급 3건, 잔액 600점
+
+[두 번째에서 예외, ack-mode=batch]
+  A:R1 받음 (지금 저장된 위치 null)
+     지급 APPLIED
+  A:R2 받음 (지금 저장된 위치 null)
+  A:R2 받음 (지금 저장된 위치 1)
+     지급 APPLIED
+  A:R3 받음 (지금 저장된 위치 1)
+     지급 APPLIED
+  끝: 저장된 위치 3, 지급 3건, 잔액 600점
+
+[두 번째에서 프로세스가 죽음, ack-mode=record]
+  A:R1 받음 (지금 저장된 위치 null)
+     지급 APPLIED
+  A:R2 받음 (지금 저장된 위치 1)
+  -- 다시 켬 --
+  A:R2 받음 (지금 저장된 위치 1)
+     지급 APPLIED
+  A:R3 받음 (지금 저장된 위치 2)
+     지급 APPLIED
+  끝: 저장된 위치 3, 지급 3건, 잔액 600점
+
+[두 번째에서 프로세스가 죽음, ack-mode=batch]
+  A:R1 받음 (지금 저장된 위치 null)
+     지급 APPLIED
+  A:R2 받음 (지금 저장된 위치 null)
+  -- 다시 켬 --
+  A:R1 받음 (지금 저장된 위치 null)
+     지급 REPLAY
+  A:R2 받음 (지금 저장된 위치 null)
+     지급 APPLIED
+  A:R3 받음 (지금 저장된 위치 null)
+     지급 APPLIED
+  끝: 저장된 위치 3, 지급 3건, 잔액 600점
+

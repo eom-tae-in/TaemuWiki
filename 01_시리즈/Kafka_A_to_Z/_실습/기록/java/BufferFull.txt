@@ -1,0 +1,2 @@
+96건까지는 send가 바로 돌아왔어요
+97번째 send는 1.0초 동안 멈췄다가 BufferExhaustedException

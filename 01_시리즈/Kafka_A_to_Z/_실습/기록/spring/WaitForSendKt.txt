@@ -1,0 +1,3 @@
+자바   future.get()       ExecutionException          원인 KafkaProducerException
+자바   future.join()      CompletionException         원인 KafkaProducerException
+코틀린 future.await()     KafkaProducerException      원인 RecordTooLargeException

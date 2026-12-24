@@ -1,0 +1,20 @@
+켠 버그       단위       Topology   내장       컨테이너   실습       죽이기     
+없음          통과       통과       통과       통과       통과       통과       
+계산          잡음       통과       통과       통과       통과       통과       
+    단위       expected: <200> but was: <0>
+변환기        통과       통과       잡음       잡음       잡음       통과       
+    내장       SerializationException
+               Size of data received by IntegerDeserializer is not 4
+    컨테이너   SerializationException
+               Size of data received by IntegerDeserializer is not 4
+    실습       SerializationException
+               Size of data received by IntegerDeserializer is not 4
+파티션 수     통과       통과       잡음       잡음       잡음       통과       
+    내장       이름이 붙어 나온 반납 ==> expected: <12> but was: <4>
+    컨테이너   이름이 붙어 나온 반납 ==> expected: <12> but was: <4>
+    실습       이름이 붙어 나온 반납 ==> expected: <12> but was: <4>
+빠진 토픽     통과       통과       통과       통과       잡음       통과       
+    실습       UnknownTopicOrPartitionException
+               This server does not host this topic-partition.
+저장 먼저     통과       통과       통과       통과       통과       잡음       
+    죽이기     expected: <1> but was: <0>

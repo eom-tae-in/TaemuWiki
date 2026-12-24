@@ -1,0 +1,9 @@
+반납 3칸, 손님은                  이름이 붙은 반납
+6칸, KTable                       8건 / 12건
+6칸, 반납을 6칸으로 다시 나눔     12건 / 12건
+6칸, GlobalKTable                 12건 / 12건
+3칸, KTable                       12건 / 12건
+3칸이지만 다른 방법으로 나눔      3건 / 12건
+
+6칸, KTable, 세는 줄을 더함       안 켜짐: TopologyException
+  Invalid topology: Topics not co-partitioned: [{…=3, …=6}]

@@ -1,0 +1,6 @@
+                                DB        토픽    부른 쪽이 본 것
+정상                            RETURNED  1건     성공
+메서드 안에서 예외              RIDING    0건     IllegalStateException
+DB 커밋이 실패                  RIDING    0건     DuplicateKeyException
+DB 커밋 뒤 Kafka 커밋이 실패    RETURNED  0건     ProducerFencedException
+두 커밋 사이에서 죽음           RETURNED  0건     프로세스가 죽음

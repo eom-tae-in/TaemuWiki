@@ -1,0 +1,9 @@
+$ kafka-console-consumer.sh --bootstrap-server $BS --topic lab06-returns \
+    --partition 0 --offset earliest --max-messages 3 --timeout-ms 15000 \
+    --formatter-property print.partition=true \
+    --formatter-property print.offset=true \
+    --formatter-property print.key=true
+Partition:0	Offset:0	A:R1	E1,200
+Partition:0	Offset:1	A:R1	E2,200
+Partition:0	Offset:2	A:R1	E1,900
+Processed a total of 3 messages

@@ -1,0 +1,6 @@
+브로커 없음                       켜짐 (3.9초) 리스너 켜짐=true, 맡은 파티션 0개
+브로커 없음 + admin.fail-fast     안 켜짐
+    Timed out waiting for a node assignment. Call: listNodes
+토픽 없음                         켜짐 (0.1초) 리스너 켜짐=true, 맡은 파티션 0개
+토픽 없음 + missing-topics-fatal  안 켜짐
+    Topic(s) [lab06-typo] is/are not present and missingTopicsFatal is true

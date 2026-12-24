@@ -1,0 +1,4 @@
+acks=1    E2를 보낸 답: 성공, 오프셋 1
+          새 리더 2번에 남은 것: [E1]
+acks=all  E2를 보낸 답: TimeoutException
+          새 리더 2번에 남은 것: [E1]

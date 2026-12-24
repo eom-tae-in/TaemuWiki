@@ -1,0 +1,15 @@
+$ kafka-topics.sh --bootstrap-server $BS --create --topic lab06-index --partitions 1 --replication-factor 1
+Created topic lab06-index.
+$ kafka-producer-perf-test.sh --topic lab06-index --num-records 2000 --record-size 200 --throughput -1 \
+      --bootstrap-server $BS --command-property batch.size=1000 | tail -1 | cut -d, -f1
+2000 records sent
+$ (cd $RUN/data/lab06-index-0 && ls -l --block-size=1 *.log | awk '{print $5, $9}')
+448500 00000000000000000000.log
+$ kafka-dump-log.sh --files $RUN/data/lab06-index-0/00000000000000000000.index | sed -n 2,5p
+offset: 23 position: 4485
+offset: 43 position: 8970
+offset: 63 position: 13455
+offset: 83 position: 17940
+$ kafka-dump-log.sh --files $RUN/data/lab06-index-0/00000000000000000000.timeindex | sed -n 2,3p | sed 's/timestamp: [0-9]*/timestamp: …/'
+timestamp: … offset: 15
+timestamp: … offset: 31

@@ -1,0 +1,2 @@
+librdkafka 2.6.1 consistent_random: A:B17→0, A:B18→0, A:B19→1, A:B20→2, B:B17→1
+librdkafka 2.6.1 murmur2_random: A:B17→2, A:B18→1, A:B19→1, A:B20→2, B:B17→1

@@ -1,0 +1,27 @@
+
+[토픽 만들기 (파티션 1, 복제본 3)]
+  TOPIC_RECORD                       name=lab06-meta-af2c
+  PARTITION_RECORD                   replicas=[3,1,2] isr=[3,1,2] leader=3 leaderEpoch=0
+
+[설정 바꾸기 (min.insync.replicas=2)]
+  CONFIG_RECORD                      name=min.insync.replicas value=2
+
+[레코드 세 건 보내기]
+  적힌 것 없음
+
+[소비자 그룹으로 읽고 커밋하기]
+  (내부 토픽 __consumer_offsets에 대한 것 7줄)
+
+[리더인 3번 죽이기]
+  PARTITION_CHANGE_RECORD            isr=[1,2] leader=1
+  BROKER_REGISTRATION_CHANGE_RECORD  brokerId=3 fenced=1
+  (내부 토픽 __consumer_offsets에 대한 것 3줄)
+
+[3번 다시 켜기]
+  REGISTER_CONTROLLER_RECORD         controllerId=3
+  REGISTER_BROKER_RECORD             brokerId=3 brokerEpoch=87
+  BROKER_REGISTRATION_CHANGE_RECORD  brokerId=3 fenced=-1
+  PARTITION_CHANGE_RECORD            isr=[1,2,3]
+  (내부 토픽 __consumer_offsets에 대한 것 3줄)
+
+지금 상태: 리더 1번, ISR [1, 2, 3]

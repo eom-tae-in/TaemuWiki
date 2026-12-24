@@ -1,0 +1,5 @@
+켠 버그       내장       
+없음          통과       
+빠진 토픽     잡음       
+    내장       UnknownTopicOrPartitionException
+               This server does not host this topic-partition.

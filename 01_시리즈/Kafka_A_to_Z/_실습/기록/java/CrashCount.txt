@@ -1,0 +1,7 @@
+[at_least_once]
+  저장소의 U1 = 20, 결과 토픽의 마지막 값 = 20
+  문자 20통
+ERROR TaskManager - stream-thread [lab06-crash-1b17bab8-e6956d0c-a402-43e2-97f4-dc0788b61d8d-StreamThread-1] Get exceptions for the following tasks: {0_0=org.apache.kafka.streams.errors.TaskCorruptedException: Tasks [0_0] are corrupted and hence need to be re-initialized}
+[exactly_once_v2]
+  저장소의 U1 = 10, 결과 토픽의 마지막 값 = 10
+  문자 20통

@@ -1,0 +1,40 @@
+ERROR DefaultErrorHandler - Backoff FixedBackOffExecution[interval=0, currentAttempts=10, maxAttempts=9] exhausted for lab06-poison-c6b9-0@1
+org.springframework.kafka.listener.ListenerExecutionFailedException: Listener method 'void ch32.PoisonPill$App.on(org.apache.kafka.clients.consumer.ConsumerRecord<java.lang.String, java.lang.String>)' threw exception
+	Suppressed: org.springframework.kafka.listener.ListenerExecutionFailedException: Restored Stack Trace
+Caused by: java.lang.IllegalStateException: 늘 실패해요
+[아무 설정도 안 함]
+  R1 1번 부름    0.1초에 끝남
+  R2 10번 부름   끝내 실패
+  R3 1번 부름    4.4초에 끝남
+  S1 1번 부름    0.3초에 끝남
+  저장된 위치: 0번 파티션 3 / 1번 파티션 1
+
+ERROR DefaultErrorHandler - Backoff FixedBackOffExecution[interval=1000, currentAttempts=3, maxAttempts=2] exhausted for lab06-poison-580d-0@1
+org.springframework.kafka.listener.ListenerExecutionFailedException: Listener method 'void ch32.PoisonPill$App.on(org.apache.kafka.clients.consumer.ConsumerRecord<java.lang.String, java.lang.String>)' threw exception
+	Suppressed: org.springframework.kafka.listener.ListenerExecutionFailedException: Restored Stack Trace
+Caused by: java.lang.IllegalStateException: 늘 실패해요
+[1초 쉬고 두 번 더]
+  R1 1번 부름    0.0초에 끝남
+  R2 3번 부름    끝내 실패
+  R3 1번 부름    2.5초에 끝남
+  S1 1번 부름    2.5초에 끝남
+  저장된 위치: 0번 파티션 3 / 1번 파티션 1
+
+ERROR DefaultErrorHandler - Backoff FixedBackOffExecution[interval=1000, currentAttempts=3, maxAttempts=2] exhausted for lab06-poison-27e4-0@1
+org.springframework.kafka.listener.ListenerExecutionFailedException: Listener method 'void ch32.PoisonPill$App.on(org.apache.kafka.clients.consumer.ConsumerRecord<java.lang.String, java.lang.String>)' threw exception
+	Suppressed: org.springframework.kafka.listener.ListenerExecutionFailedException: Restored Stack Trace
+Caused by: java.lang.IllegalStateException: 늘 실패해요
+[1초 쉬고 두 번 더, 스레드 둘]
+  R1 1번 부름    0.0초에 끝남
+  R2 3번 부름    끝내 실패
+  R3 1번 부름    2.5초에 끝남
+  S1 1번 부름    0.3초에 끝남
+  저장된 위치: 0번 파티션 3 / 1번 파티션 1
+
+[1초마다 끝없이, 6초 동안]
+  R1 1번 부름    0.0초에 끝남
+  R2 7번 부름    끝내 실패
+  R3 0번 부름    한 번도 못 받음
+  S1 0번 부름    한 번도 못 받음
+  저장된 위치: 0번 파티션 1 / 1번 파티션 null
+

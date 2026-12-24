@@ -1,0 +1,5 @@
+commitTransaction → TimeoutException
+  이때 확정된 것만 읽으면 [200점]
+abortTransaction → IllegalStateException
+commitTransaction을 되풀이 → 2번 더 불러 됨
+  마지막에 확정된 것만 읽으면 [200점]

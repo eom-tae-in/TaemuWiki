@@ -1,0 +1,22 @@
+앱     해 본 것                          결과
+반납   반납 토픽에 쓰기                  됨
+반납   트랜잭션 returns-1로 쓰기         됨
+반납   반납 토픽 읽기(그룹 rewards)      GroupAuthorizationException
+반납   트랜잭션 rewards-1로 쓰기         TransactionalIdAuthorizationException
+보상   반납 읽기(그룹 rewards)           됨
+보상   격리 토픽에 쓰기                  됨
+보상   가짜 반납을 만들어 쓰기           TopicAuthorizationException
+보상   격리 토픽 읽기                    TopicAuthorizationException
+통계   반납 읽기(그룹 stats)             됨
+통계   그룹 rewards로 끼어들기           GroupAuthorizationException
+통계   그룹 rewards의 위치 옮기기        GroupAuthorizationException
+통계   토픽 만들기                       TopicAuthorizationException
+통계   반납 토픽 지우기                  TopicAuthorizationException
+
+통계 서비스에게 보이는 토픽 → 2개 가운데 1개
+기대와 다른 것 0건
+
+브로커가 남긴 거절 기록 한 줄
+INFO Principal = User:stats is Denied operation = DESCRIBE from host = 127.0.0.1
+  on resource = Group:LITERAL:rewards for request = FindCoordinator with resourceRefCount
+  = 1 based on rule DefaultDeny (kafka.authorizer.logger)
