@@ -35,3 +35,9 @@ kotlin {
     sourceSets.jvmMain.dependencies { implementation(libs.coroutines.swing) }
 }
 // endregion
+
+// region preview
+kotlin {
+    sourceSets.commonMain.dependencies { implementation(libs.preview) }
+}
+// endregion

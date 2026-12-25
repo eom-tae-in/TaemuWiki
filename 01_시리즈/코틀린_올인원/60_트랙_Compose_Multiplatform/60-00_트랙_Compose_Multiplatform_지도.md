@@ -24,7 +24,7 @@ tags: [kotlin]
 | 60-05 | [[60-05_플랫폼_UI_상호운용\|플랫폼 UI 상호운용]] | 개념 | 검토 중 | UIKit/SwiftUI·데스크톱·웹 상호운용 |
 | 60-06 | [[60-06_Compose_웹_타깃\|Compose 웹 타깃]] | 개념 | 검토 중 | 웹 타깃 (상태) |
 | 60-07 | [[60-07_Compose_데스크톱_배포\|Compose 데스크톱 배포]] | 개념 | 검토 중 | 데스크톱 배포 |
-| 60-08 | [[60-08_Compose_미리보기와_Hot_Reload\|Compose 미리보기와 Hot Reload]] | 개념 | 계획 | 미리보기, Compose Hot Reload(데스크톱 타깃 전용) (상태) |
+| 60-08 | [[60-08_Compose_미리보기와_Hot_Reload\|Compose 미리보기와 Hot Reload]] | 개념 | 검토 중 | 미리보기, Compose Hot Reload(데스크톱 타깃 전용) (상태) |
 
 ---
 
