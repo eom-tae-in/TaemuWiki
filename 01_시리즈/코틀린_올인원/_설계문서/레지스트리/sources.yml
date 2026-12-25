@@ -130,6 +130,9 @@ sources:
   kotlin-docs:wasm-wasi: { url: "https://kotlinlang.org/docs/wasm-wasi.html", kind: docs, checked: 2026-12-25, note: "WASI 0.1, 실행기 넷" }
   kotlin-docs:wasm-faq: { url: "https://kotlinlang.org/docs/wasm-faq.html", kind: docs, checked: 2026-12-25, note: "브라우저 최소 버전, 예외 처리 버전, 범위 확인 옵션" }
   compose-docs:whats-new-190: { url: "https://kotlinlang.org/docs/multiplatform/whats-new-compose-190.html", kind: docs, checked: 2026-12-25, note: "composeCompatibilityBrowserDistribution" }
+  android-docs:navigation-3: { url: "https://developer.android.com/guide/navigation/navigation-3", kind: docs, checked: 2026-12-25, note: "목록에 더하고 빼서 이동" }
+  android-docs:navigation-3-basics: { url: "https://developer.android.com/guide/navigation/navigation-3/basics", kind: docs, checked: 2026-12-25, note: "NavDisplay, 항목의 수명 주기" }
+  android-docs:navigation-3-save-state: { url: "https://developer.android.com/guide/navigation/navigation-3/save-state", kind: docs, checked: 2026-12-25, note: "ViewModel을 항목에 묶기" }
   compose-docs:whats-new-1130: { url: "https://kotlinlang.org/docs/multiplatform/whats-new-compose-113.html", kind: docs, checked: 2026-12-25, note: "currentOs 사용 중단, AOT, skiko 7.4MB" }
   compose-docs:versions: { url: "https://kotlinlang.org/docs/multiplatform/compose-compatibility-and-versioning.html", kind: docs, checked: 2026-12-25, note: "1.13.0" }
   compose-docs:and-jetpack: { url: "https://kotlinlang.org/docs/multiplatform/compose-multiplatform-and-jetpack-compose.html", kind: docs, checked: 2026-12-25 }
