@@ -28,3 +28,11 @@ tasks.register("origin") {
     }
 }
 // endregion
+
+// region interop
+tasks.register<JavaExec>("interop") {
+    classpath = sourceSets.main.get().runtimeClasspath
+    mainClass = "InteropKt"
+    jvmArgs("-Dapple.awt.UIElement=true")
+}
+// endregion

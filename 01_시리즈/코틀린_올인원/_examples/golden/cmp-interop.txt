@@ -1,0 +1,7 @@
+# region interop
+ComposePanel > SwingInteropViewGroup > JEditorPane
+  라떼 3잔 남았어요
+ComposePanel > SwingInteropViewGroup > JEditorPane
+  라떼 2잔 남았어요
+같은 JEditorPane인가: true
+# endregion

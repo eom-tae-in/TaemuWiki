@@ -1,4 +1,3 @@
-// 노트: 60-02.
 // region build
 plugins {
     alias(libs.plugins.multiplatform)
@@ -14,17 +13,25 @@ kotlin {
         commonMain.dependencies {
             api(libs.runtime)
             implementation(libs.foundation)
-            implementation(libs.resources)
-            implementation(libs.bundles.navigation)
         }
-        jvmMain.dependencies { implementation(libs.coroutines.swing) }
         commonTest.dependencies { implementation(libs.bundles.ui.test) }
     }
 }
 // endregion
 
 // region resources
+kotlin {
+    sourceSets.commonMain.dependencies { implementation(libs.resources) }
+}
+
 compose.resources {
     packageOfResClass = "cafe.res"
+}
+// endregion
+
+// region navigation
+kotlin {
+    sourceSets.commonMain.dependencies { implementation(libs.bundles.navigation) }
+    sourceSets.jvmMain.dependencies { implementation(libs.coroutines.swing) }
 }
 // endregion

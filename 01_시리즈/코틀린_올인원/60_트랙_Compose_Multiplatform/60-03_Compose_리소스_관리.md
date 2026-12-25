@@ -149,9 +149,13 @@ fun frenchFallsBackToTheDefault() = welcomeIn(Locale.FRENCH, count = 2) {
 
 빌드가 만든 코드를 열어 보면 `Res.drawable.cup` 안에 파일 두 개의 경로와 꼬리표가 들어 있어요. 실행할 때 지금 환경과 견줘 하나를 골라요. 글은 언어마다 작은 묶음 파일로 바뀌어요.
 
-**코드: 만들어지는 패키지의 이름을 정할 수 있어요.**
+**코드: 라이브러리를 더하고, 만들어지는 패키지의 이름을 정해요.**
 
 ```kotlin title="shared/build.gradle.kts" snippet="_examples/cmp-lab/shared/build.gradle.kts#resources"
+kotlin {
+    sourceSets.commonMain.dependencies { implementation(libs.resources) }
+}
+
 compose.resources {
     packageOfResClass = "cafe.res"
 }

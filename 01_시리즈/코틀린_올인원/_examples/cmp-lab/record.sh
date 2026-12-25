@@ -11,6 +11,13 @@ gradle() { "$here/../gradlew" -p "$here" --console=plain -q "$@" </dev/null; }
     echo "# endregion"
 } > "$golden/cmp-origin.txt"
 
+# 창이 2초쯤 떴다가 닫힌다
+{
+    echo "# region interop"
+    gradle :desktopApp:interop | sed 's/ : /\n  /'
+    echo "# endregion"
+} > "$golden/cmp-interop.txt"
+
 gradle :webApp:wasmJsBrowserDistribution >/dev/null 2>&1
 {
     echo "# region web"
