@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# 과제 60개 가운데 하나를 고르면 필요한 것을 켜고, 돌리고, 지워요.
+#   ./lab            목록
+#   ./lab A03        하나 돌리기. 결과를 실습 기록의 카드 A03과 견줘 보세요
+#   KEEP=1 ./lab D04 끝나도 DB를 남겨요. 다 보면 BOX=lab ./box down
+cd "$(dirname "$0")" || exit 2
+export LC_ALL="${LC_ALL:-C.UTF-8}"
+if [ -z "$1" ]; then awk '!/^#/ && NF {id=$1; need=$2; $1=$2=""; printf "%s  %-3s %s\n", id, (need=="-"?"":need), $0}' labs.txt | sort; exit 0; fi
+line=$(grep "^$1 " labs.txt) || { echo "그런 과제가 없어요: $1"; exit 2; }
+need=$(echo "$line" | awk '{print $2}'); todo=$(echo "$line" | cut -d' ' -f3-)
+if [ "$need" = write ]; then
+  echo "[$1] 적어서 답하는 과제예요. 먼저 답을 적고 나서 SA_실습_과제와_기록의 같은 번호 카드와 견줘 보세요."
+  [ -n "$todo" ] || exit 0
+  echo "견줘 볼 프로그램이 있어요:"; need=-
+fi
+mvn -q -B -ntp -DskipTests process-classes 2>&1 | grep -v '^Picked' ; export RUN_BUILT=1 BOX=lab
+if [ "$need" != - ]; then [ -n "$KEEP" ] || trap './box down > /dev/null' EXIT; ./box up "$need" > /dev/null || exit 2; fi
+code=0
+for t in $todo; do echo "== ./run $t"; ./run "$t" 2>&1 | grep -v '^Picked'; [ "${PIPESTATUS[0]}" = 0 ] || code=1; done
+exit $code

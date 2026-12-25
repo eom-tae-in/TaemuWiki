@@ -1,0 +1,13 @@
+{
+  "specversion": "1.0",
+  "id": "E1",
+  "type": "com.example.ride.rental-returned.v1",
+  "time": "2026-03-31T14:59:59.999Z",
+  "datacontenttype": "application/json",
+  "data": {
+    "tenant": "A",
+    "rentalId": "R1",
+    "rider": "U1",
+    "returnedAt": "2026-03-31T14:59:59.999Z"
+  }
+}

@@ -1,0 +1,5 @@
+<configuration>
+  <!-- 실험의 출력만 보이게 해요. 스프링의 기록을 보고 싶으면 OFF를 INFO로 바꾸세요 -->
+  <appender name="OUT" class="ch.qos.logback.core.ConsoleAppender"><encoder><pattern>%-5level %logger{20} %msg%n</pattern></encoder></appender>
+  <root level="${LAB_LOG:-OFF}"><appender-ref ref="OUT"/></root>
+</configuration>
