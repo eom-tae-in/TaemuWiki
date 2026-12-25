@@ -1,0 +1,14 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <!-- 기준 코드(lab09)와 장별 실험(java)을 함께 빌드하는 묶음이에요. 기준 코드는 고치지 않아요 -->
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>study</groupId>
+  <artifactId>architecture-labs</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <modules>
+    <module>lab09</module>
+    <module>java</module>
+  </modules>
+</project>

@@ -1,0 +1,13 @@
+번호,요청,부탁한 사람,고친 파일
+1,반납 단가 변경,보상,ReturnService;PointScreen;MonthlyReport
+2,반납 위치 확인 강화,대여 운영,ReturnService
+3,적립 안내 문구 변경,마케팅,PointScreen
+4,지역 B 전용 단가,보상,ReturnService;PointScreen;MonthlyReport
+5,잠금 신호 재확인,대여 운영,ReturnService;LockClient
+6,월 보고 칸 추가,정산,MonthlyReport
+7,주말 두 배 행사,보상,ReturnService;PointScreen;MonthlyReport
+8,반납 시각 정정 규칙,대여 운영,ReturnService
+9,장치 새 모델 지원,대여 운영,LockClient
+10,행사 종료,보상,ReturnService;PointScreen;MonthlyReport
+11,안내 문구에 지역 이름,마케팅,PointScreen
+12,잠금 실패 안내,대여 운영,ReturnService;LockClient

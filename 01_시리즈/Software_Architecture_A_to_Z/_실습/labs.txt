@@ -1,0 +1,61 @@
+# 번호  켤 것(- 는 없음, write는 적어서 답하는 과제)  돌릴 것
+A01 - java/TwoBalances java/FiveBalances
+A02 - scripts/lab09-first
+A03 - scripts/00-zones java/Midnight
+A04 - java/StationOnly
+A05 - scripts/01-spread
+A06 - java/ThreeVersions java/WhoFixedIt
+B01 write java/Available
+B02 write models/09_board
+B03 - java/CityCodes
+B05 - java/SameNumber
+B06 write java/OneBike
+B04 pg java/OneBig java/TooSmall
+C03 - java/Edges
+D01 - java/Transitions
+C01 write java/Rings java/CallOrder
+D02 - java/SamePromise
+C02 write java/Untie
+C06 - scripts/21-maven scripts/21-gradle
+G01 - scripts/lab09-verify java/Doors
+G02 - java/Modules scripts/lab09-changes
+C05 - java/RenameField java/Exposed
+D03 - java/BeforeOutbox
+D04 - java/TwoThreads
+D05 - java/SelfCall java/Rollback
+D06 pg java/SplitCommit
+E05 pg java/AfterConflict
+H01 pg java/WhoMayWrite
+C04 - java/ReturnApi scripts/28-contracts
+J03 - java/FourPairs java/KindsOfChange java/OneStep
+E01 - java/LateArrival
+E02 - java/FiveArrivals
+E03 - java/FiveArrivals java/WhichKey
+E04 - java/FiveArrivals java/WhatNext
+E06 - java/TwoFailures
+F04 - java/TwoFailures
+I01 - scripts/lab09-projection java/NewestOnly
+I02 - scripts/lab09-projection java/NewestOnly
+I03 - java/HeldBack
+I04 - scripts/lab09-projection java/OrderMatters
+I05 - scripts/lab09-projection java/HeldBack java/WalletStream
+I06 pg java/Rebuild java/SwitchOver
+J01 pg java/TwoProcesses
+J02 pg java/LostAnswer
+J04 pg java/RewardDown java/FourCorners
+H04 - scripts/lab09-roles
+G03 - scripts/lab09-changes
+G04 - scripts/48-price
+G05 - scripts/48-price
+G06 - java/BlindSpots
+F01 - java/Moments
+F02 - java/Moments
+F03 - java/Moments
+F05 - java/TableOwners
+F06 pg java/TwoEngines
+H02 - scripts/lab09-roles
+H03 - scripts/lab09-roles
+H05 - scripts/lab09-suite
+H06 pg java/RowPolicy
+J05 - java/Shadow
+J06 pg java/Handover

@@ -1,0 +1,4 @@
+dependencies {
+    api project(':rental')                              // Credits.post(RentalReturned)에 나와요
+    implementation 'org.springframework:spring-jdbc'    // 안에서만 써요
+}

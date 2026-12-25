@@ -1,0 +1,23 @@
+asyncapi: 3.0.0
+info:
+  title: 대여가 알리는 사실
+  version: 1.0.0
+#region channel
+channels:
+  rentalReturned:
+    address: ride.rental-returned
+    messages:
+      rentalReturnedV1: { $ref: '#/components/messages/RentalReturnedV1' }
+operations:
+  announceReturn:
+    action: send            # 대여가 보내요. 누가 듣는지는 적지 않아요
+    channel: { $ref: '#/channels/rentalReturned' }
+#endregion
+components:
+  messages:
+    RentalReturnedV1:
+      name: com.example.ride.rental-returned.v1
+      title: 반납이 확정됐어요
+      contentType: application/cloudevents+json
+      description: 같은 사실이 두 번 올 수 있어요. source와 id를 함께 보고 걸러요
+      payload: { $ref: './schemas/rental-returned.v1.json' }

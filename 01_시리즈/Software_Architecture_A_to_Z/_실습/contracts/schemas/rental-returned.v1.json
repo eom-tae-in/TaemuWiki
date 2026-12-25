@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "반납이 확정됐어요 (v1)",
+  "type": "object",
+  "required": ["specversion", "id", "source", "type", "data"],
+  "properties": {
+    "specversion": { "const": "1.0" },
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,32}$" },
+    "source": { "type": "string", "pattern": "^/tenants/[A-Za-z0-9_-]{1,32}/rental$" },
+    "type": { "const": "com.example.ride.rental-returned.v1" },
+    "data": {
+      "type": "object",
+      "required": ["tenant", "rentalId", "rider", "returnedAt"],
+      "properties": {
+        "tenant": { "type": "string" },
+        "rentalId": { "type": "string" },
+        "rider": { "type": "string" },
+        "returnedAt": {
+          "type": "string",
+          "description": "자물쇠가 잠긴 것을 대여가 받아들인 시각. 보낸 시각이 아니에요",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,3})?Z$"
+        }
+      }
+    }
+  }
+}

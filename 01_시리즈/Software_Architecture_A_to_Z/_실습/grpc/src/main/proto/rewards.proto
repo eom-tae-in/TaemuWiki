@@ -1,0 +1,20 @@
+syntax = "proto3";
+package rewards.v1;
+option java_package = "rewards.v1";
+option java_multiple_files = true;
+
+// #region proto
+service Rewards {
+  rpc Post(RentalReturned) returns (Posted);
+}
+
+message RentalReturned {
+  string tenant = 1;        // 이름이 아니라 번호가 전송돼요
+  string event_id = 2;
+  string rental_id = 3;
+  string rider = 4;
+  int64 returned_at_ms = 5;
+}
+
+message Posted { string result = 1; int32 points = 2; }
+// #endregion
