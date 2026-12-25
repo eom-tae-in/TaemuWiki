@@ -1,4 +1,6 @@
 // 노트: 60-02.
+import org.jetbrains.compose.desktop.application.dsl.TargetFormat
+
 // region build
 plugins {
     alias(libs.plugins.jvm)
@@ -13,6 +15,21 @@ dependencies {
 
 compose.desktop {
     application { mainClass = "MainKt" }
+}
+// endregion
+
+// region package
+compose.desktop {
+    application {
+        nativeDistributions {
+            targetFormats(
+                TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb,
+            )
+            packageName = "HanJanDeo"
+            packageVersion = "1.0.0"
+            macOS { bundleID = "cafe.hanjandeo" }
+        }
+    }
 }
 // endregion
 
