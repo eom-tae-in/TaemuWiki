@@ -1,0 +1,97 @@
+"""60 Compose Multiplatform의 그림이에요. 시리즈 폴더에서 python3 _설계문서/그림/코틀린_그림_60.py"""
+from kotlin_figure import Figure, Part
+
+part = Part("60_트랙_Compose_Multiplatform")
+
+canvas = Figure("화면 코드는 하나, 그리는 곳은 넷", height=372, desc="공통 화면 함수 하나를 안드로이드, iOS, 데스크톱, 웹이 저마다의 화면에 그리는 그림")
+canvas.box(230, 56, 260, 60, "@Composable 함수", "commonMain에 한 번만 적어요", "shared")
+for left, name, draws, tone in (
+    (24, "안드로이드", "구글의 Compose", "main"),
+    (198, "iOS", "Skia로 그려요", "main"),
+    (372, "데스크톱", "Skia로 그려요", "main"),
+    (546, "웹 · 베타", "Skia로 그려요", "plan"),
+):
+    canvas.box(left, 206, 150, 60, name, draws, tone)
+    canvas.arrow(360 + (left - 285) / 4, 116, left + 75, 206)
+canvas.note("운영체제의 버튼을 빌리지 않아요. 버튼도 글자도 직접 그려요.")
+part.save(canvas, "60-01_canvas")
+
+part.compare(
+    "60-01_origin",
+    "같은 한 줄이 받아 오는 파일",
+    [
+        ("안드로이드에서", "main", ["androidx의 파일을 받아요", "젯브레인스 것은 껍데기 6KB"]),
+        ("데스크톱에서", "shared", ["젯브레인스의 화면 코드", "Skia를 품은 43MB"]),
+    ],
+    note="적는 의존성은 같아요. Gradle이 타깃을 보고 골라요.",
+    desc="안드로이드와 데스크톱에서 Compose 의존성이 가리키는 실제 파일",
+)
+
+part.chain(
+    "60-01_release",
+    "구글이 먼저, 젯브레인스가 뒤따라요",
+    [
+        ("Jetpack Compose", "안드로이드용", "main"),
+        ("한 달에서 석 달", "다른 플랫폼에 맞춰요", "rest"),
+        ("젯브레인스가 발표", "번호를 맞춰 내요", "shared"),
+    ],
+    note="새 기능 소개 글이 안드로이드 이야기인지 먼저 봐요.",
+    desc="Jetpack Compose가 나온 뒤 Compose Multiplatform이 나오는 차례",
+)
+
+part.branch(
+    "60-01_choose",
+    "화면까지 함께 쓸까요?",
+    "무엇이 더 중요한가요?",
+    [
+        ("화면도 함께", "빠르게 여러 곳에", "Compose Multiplatform", "good"),
+        ("규칙만 함께", "플랫폼다운 화면", "화면은 SwiftUI로 따로", "main"),
+        ("HTML로", "검색과 첫 화면 속도", "글이 많은 웹사이트", "plan"),
+    ],
+    note="앱 하나 안에서 섞어도 돼요. 화면마다 고를 수 있어요.",
+    desc="화면을 함께 쓸지, 규칙만 함께 쓸지, HTML로 만들지 고르는 갈림길",
+)
+
+handoff = Figure("화면은 부탁만, 일은 앱이", height=300, desc="공유 화면이 함수를 받아 부르고 앱 모듈이 플랫폼 기능으로 그 함수를 채우는 그림")
+handoff.box(24, 118, 220, 64, "OrderScreen(share)", "shared · 누르면 불러요", "shared", code=True)
+for top, name, job in ((62, "데스크톱 앱", "클립보드에 복사해요"), (132, "웹 앱", "브라우저 알림창을 띄워요"), (202, "테스트", "목록에 담아 확인해요")):
+    handoff.box(440, top, 256, 56, name, job, "good" if name == "테스트" else "main")
+    handoff.arrow(440, top + 28, 244, 150)
+part.save(handoff, "60-02_handoff")
+
+part.rows(
+    "60-02_entries",
+    "앱마다 화면을 거는 못이 달라요",
+    [
+        ("안드로이드", "Activity의 setContent { }", "main"),
+        ("iOS", "ComposeUIViewController { }", "main"),
+        ("데스크톱", "application { Window { } }", "main"),
+        ("웹", "ComposeViewport { }", "main"),
+    ],
+    note="중괄호 안은 넷이 같아요. 공유한 화면 함수를 불러요.",
+    desc="플랫폼마다 Compose 화면을 시작하는 함수",
+)
+
+part.rows(
+    "60-02_plugins",
+    "플러그인 셋이 하는 일",
+    [
+        ("multiplatform", "타깃과 소스셋을 만들어요", "shared"),
+        ("plugin.compose", "@Composable 함수를 바꿔 컴파일해요", "main"),
+        ("org.jetbrains.compose", "리소스, 앱 묶음, 핫 리로드", "plan"),
+    ],
+    note="위의 둘은 코틀린과 같은 번호, 아래 하나는 자기 번호를 써요.",
+    desc="공유 화면 모듈에 켜는 Gradle 플러그인 세 가지",
+    left=210,
+)
+
+part.compare(
+    "60-02_width",
+    "같은 화면, 다른 너비",
+    [
+        ("360dp", "main", ["라떼", "모카", "녹차"]),
+        ("900dp", "good", ["라떼      모카      녹차"]),
+    ],
+    note="기기 이름을 묻지 않고 지금 너비를 물어요.",
+    desc="좁은 화면은 메뉴를 한 줄로, 넓은 화면은 세 칸으로 놓는 비교",
+)

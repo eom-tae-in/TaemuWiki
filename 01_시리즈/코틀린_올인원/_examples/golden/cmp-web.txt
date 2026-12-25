@@ -1,0 +1,5 @@
+# region web
+skiko.wasm    7241KB, 압축하면 2964KB
+webApp.wasm   2136KB, 압축하면  738KB
+webApp.js      706KB, 압축하면  101KB
+# endregion

@@ -1,0 +1,10 @@
+# region origin
+org.jetbrains.skiko:skiko-awt-runtime-all:0.156.1 43866KB
+org.jetbrains.compose.foundation:foundation-desktop:1.13.0 5086KB
+org.jetbrains.compose.ui:ui-desktop:1.13.0 3722KB
+androidx.compose.runtime:runtime-desktop:1.13.0 2006KB
+org.jetbrains.skiko:skiko-awt:0.156.1 1281KB
+org.jetbrains.compose.foundation:foundation-layout-desktop:1.13.0 673KB
+org.jetbrains.compose.ui:ui-graphics-desktop:1.13.0 639KB
+org.jetbrains.compose.ui:ui-text-desktop:1.13.0 566KB
+# endregion
