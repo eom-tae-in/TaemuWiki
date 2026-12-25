@@ -1,0 +1,14 @@
+{
+  "result": "POSTED",
+  "status": "PAID",
+  "policy": "v3",
+  "line": {
+    "rental": "R1",
+    "purpose": "RETURN",
+    "rider": "U1",
+    "fact": "R1|U1|B17|1777593600000",
+    "policy": "v3",
+    "points": 350,
+    "seq": 1
+  }
+}
