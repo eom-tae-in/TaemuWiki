@@ -1,10 +1,10 @@
 # 자동 생성 — npm run plan:report. 손으로 고치지 마세요.
-generated_on: '2026-12-24'
+generated_on: '2026-12-25'
 total: 476
 byStatus:
-  planned: 20
+  planned: 12
   draft: 0
-  review: 456
+  review: 464
   verified: 0
   outdated: 0
 byPhase:
@@ -59,9 +59,9 @@ byPhase:
     outdated: 0
   '7':
     total: 44
-    planned: 20
+    planned: 12
     draft: 0
-    review: 24
+    review: 32
     verified: 0
     outdated: 0
   '8':
@@ -2209,6 +2209,46 @@ written:
     status: review
     checked_kotlin: 2.5.0
     checked_on: '2026-12-24'
+  - id: 60-01
+    file: 60-01_Compose_Multiplatform_개요와_안정성
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 60-02
+    file: 60-02_공유_UI_프로젝트_구성
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 60-03
+    file: 60-03_Compose_리소스_관리
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 60-04
+    file: 60-04_Compose_내비게이션과_수명_주기
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 60-05
+    file: 60-05_플랫폼_UI_상호운용
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 60-06
+    file: 60-06_Compose_웹_타깃
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 60-07
+    file: 60-07_Compose_데스크톱_배포
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
+  - id: 60-08
+    file: 60-08_Compose_미리보기와_Hot_Reload
+    status: review
+    checked_kotlin: 2.5.0
+    checked_on: '2026-12-25'
   - id: 61-01
     file: 61-01_대화형·노트북_환경
     status: review
