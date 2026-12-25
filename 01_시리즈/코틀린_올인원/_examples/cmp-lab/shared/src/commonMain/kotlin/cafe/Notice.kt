@@ -25,7 +25,10 @@ fun NoticeBoard() {
 
     Column {
         BasicText("주문하기", Modifier.clickable { left-- })
-        HtmlNotice("<b>라떼</b> ${left}잔 남음", Modifier.size(240.dp, 60.dp))
+        HtmlNotice(
+            html = "<b>라떼</b> ${left}잔 남았어요",
+            modifier = Modifier.size(240.dp, 60.dp),
+        )
     }
 }
 // endregion

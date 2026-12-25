@@ -237,3 +237,47 @@ part.compare(
     note="새 앱은 왼쪽, 이미 있는 앱은 오른쪽부터 시작해요.",
     desc="Compose 안에 플랫폼 부품을 넣는 길과 플랫폼 앱 안에 Compose를 넣는 길",
 )
+
+layers = Figure("브라우저 탭 안의 세 겹", height=300, desc="Compose 웹 앱의 페이지에 캔버스와 낭독기용 요소, HTML 부품이 겹쳐 있는 그림")
+for top, name, job, tone in (
+    (62, "iframe", "우리가 끼워 넣은 HTML 부품", "plan"),
+    (120, "canvas", "눈에 보이는 화면 전부. 글도 그림이에요", "main"),
+    (178, "div role=button", "화면 낭독기만 읽는 보이지 않는 단추", "good"),
+):
+    layers.box(24, top, 220, 46, name, "", tone, code=True)
+    layers.text(264, top + 28, job, 15)
+layers.note("페이지 소스에는 script 한 줄뿐이에요. 글은 실행한 뒤에 생겨요.")
+part.save(layers, "60-06_layers")
+
+weight = Figure("처음 열 때 받는 것", height=290, desc="압축한 크기로 skiko 2964KB, 우리 코드 736KB, 시작 스크립트 101KB를 견준 막대")
+for top, name, size, tone in ((62, "그리는 엔진", 2964, "rest"), (118, "우리 코드", 736, "main"), (174, "시작 스크립트", 101, "good")):
+    weight.text(24, top + 27, name, 15, bold=True)
+    width = 400 * size / 2964
+    weight.box(150, top, width, 42, "", "", tone)
+    weight.text(150 + width + 12, top + 27, f"{size:,}KB", 15)
+weight.note("화면이 하나뿐이어도 엔진은 통째로 받아요. 압축한 크기예요.")
+part.save(weight, "60-06_weight")
+
+part.chain(
+    "60-06_first",
+    "첫 화면이 나오기까지",
+    [
+        ("webApp.js", "가장 먼저", "plain"),
+        (".wasm 둘", "엔진과 우리 코드", "main"),
+        ("그림과 글", "화면이 부를 때", "shared"),
+        ("한글 글꼴", "글자를 만난 뒤", "bad"),
+    ],
+    note="뒤의 둘은 화면이 뜬 다음에 와요. 그동안 빈칸이 보여요.",
+    desc="웹 앱이 파일을 내려받는 차례",
+)
+
+part.compare(
+    "60-06_fit",
+    "어떤 웹에 어울릴까요",
+    [
+        ("어울려요", "good", ["로그인해서 쓰는 관리 화면", "그림판, 편집기, 상황판", "휴대폰 앱의 웹 판"]),
+        ("다른 길로", "bad", ["검색으로 들어오는 글", "한 번 보고 나가는 소개 화면", "느린 회선의 첫 방문"]),
+    ],
+    note="오래 켜 두고 쓰는 앱이면 처음 받는 값을 갚아요.",
+    desc="Compose 웹이 어울리는 앱과 어울리지 않는 페이지",
+)
