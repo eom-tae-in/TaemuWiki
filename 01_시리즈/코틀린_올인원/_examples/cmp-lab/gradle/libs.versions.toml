@@ -6,6 +6,7 @@ compose = "1.13.0"
 [libraries]
 runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose" }
 foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose" }
+resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose" }
 ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "compose" }

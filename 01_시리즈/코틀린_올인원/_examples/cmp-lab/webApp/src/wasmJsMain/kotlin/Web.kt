@@ -5,6 +5,6 @@ import kotlinx.browser.window
 
 // region main
 fun main() = ComposeViewport {
-    OrderScreen(listOf("라떼", "모카", "녹차"), share = { window.alert(it) })
+    OrderScreen(listOf("라떼", "모카"), share = { window.alert(it) })
 }
 // endregion
