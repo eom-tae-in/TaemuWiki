@@ -19,6 +19,7 @@ aliases: [Navigation 3, NavDisplay, 뒤로 가기 목록, back stack, 공통 Vie
 examples:
   - _examples/cmp-lab/shared/src/commonMain/kotlin/cafe/CafeApp.kt
   - _examples/cmp-lab/shared/src/commonTest/kotlin/cafe/CafeAppTest.kt
+  - _examples/cmp-lab/shared/build.gradle.kts
 sources:
   - compose-docs:navigation-3
   - compose-docs:navigation
@@ -111,6 +112,17 @@ fun CafeApp(screens: MutableList<Screen> = rememberScreens()) = NavDisplay(
 ```
 
 이동하는 코드는 `screens += …`뿐이에요. 우리가 가진 목록이라서 [[18-01_컬렉션_계층과_읽기_전용|컬렉션]] 다루듯 고쳐요.
+
+**코드: 라이브러리는 이만큼 더해요.**
+
+```kotlin title="shared/build.gradle.kts" snippet="_examples/cmp-lab/shared/build.gradle.kts#navigation"
+kotlin {
+    sourceSets.commonMain.dependencies { implementation(libs.bundles.navigation) }
+    sourceSets.jvmMain.dependencies { implementation(libs.coroutines.swing) }
+}
+```
+
+묶음 `navigation`에는 `navigation3-ui`와 [[59-01_안드로이드_앱_모델과_수명_주기|수명 주기]] 라이브러리 셋이 들어 있어요.
 
 ## 5. 실행 과정 따라가기
 

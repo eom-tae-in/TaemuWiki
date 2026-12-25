@@ -191,3 +191,49 @@ part.rows(
     note="서버를 계속 묻는 일은 보이는 동안에만 해요.",
     desc="화면의 수명 주기 상태 세 가지",
 )
+
+part.rows(
+    "60-05_wrappers",
+    "감싸는 함수는 이름만 달라요",
+    [
+        ("안드로이드", "AndroidView에 View를 담아요", "main"),
+        ("iOS", "UIKitView에 UIView를 담아요", "main"),
+        ("데스크톱", "SwingPanel에 Swing 부품을 담아요", "main"),
+        ("웹", "HtmlElementView에 HTML 요소를 담아요", "main"),
+    ],
+    note="넷 다 factory로 한 번 만들고 update로 값을 넣어요.",
+    desc="Compose 화면 안에 플랫폼 부품을 넣는 함수 네 가지",
+)
+
+calls = Figure("만들기는 한 번, 고치기는 여러 번", height=270, desc="상태가 바뀔 때마다 factory는 한 번만 불리고 update는 매번 불리는 그림")
+calls.box(24, 74, 150, 60, "3잔", "처음 그려요", "plain")
+calls.box(24, 170, 150, 60, "2잔", "주문했어요", "plain")
+calls.box(272, 74, 170, 60, "factory", "부품을 만들어요", "main", code=True)
+calls.box(530, 74, 166, 60, "update", "3잔을 넣어요", "good", code=True)
+calls.box(530, 170, 166, 60, "update", "2잔을 넣어요", "good", code=True)
+calls.arrow(174, 104, 272, 104)
+calls.arrow(442, 104, 530, 104)
+calls.arrow(174, 200, 530, 200)
+part.save(calls, "60-05_calls")
+
+part.compare(
+    "60-05_layer",
+    "겹쳐 놓으면 누가 위일까요",
+    [
+        ("Compose끼리", "good", ["나중에 그린 것이 위예요", "메뉴가 글을 덮어요"]),
+        ("플랫폼 부품과", "bad", ["부품이 늘 위예요", "메뉴가 부품에 가려요"]),
+    ],
+    note="데스크톱과 웹 이야기예요. 부품 위에는 아무것도 겹치지 않게 놓아요.",
+    desc="데스크톱과 웹에서 플랫폼 부품이 Compose보다 위에 그려지는 비교",
+)
+
+part.compare(
+    "60-05_ways",
+    "들이는 길과 들어가는 길",
+    [
+        ("Compose 앱에 부품을", "main", ["SwingPanel, UIKitView", "지도, 카메라, 웹 문서"]),
+        ("옛 앱에 Compose를", "shared", ["ComposePanel, ComposeView", "화면을 하나씩 옮길 때"]),
+    ],
+    note="새 앱은 왼쪽, 이미 있는 앱은 오른쪽부터 시작해요.",
+    desc="Compose 안에 플랫폼 부품을 넣는 길과 플랫폼 앱 안에 Compose를 넣는 길",
+)
