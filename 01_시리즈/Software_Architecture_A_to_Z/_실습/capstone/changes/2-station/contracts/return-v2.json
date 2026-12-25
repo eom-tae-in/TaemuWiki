@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 2,
+  "epoch": 2,
+  "eventId": "E1",
+  "tenant": "A",
+  "rentalId": "R1",
+  "rider": "U1",
+  "bike": "B17",
+  "returnedAt": "2026-05-01T00:00:00Z",
+  "station": "S1"
+}
