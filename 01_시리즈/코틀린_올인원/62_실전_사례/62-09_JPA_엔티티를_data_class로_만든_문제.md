@@ -187,7 +187,7 @@ fun theLineIsGone() {
 
 - **`@Entity data class`를 막아요.** 저장소에서 `@Entity` 다음 줄의 `data class`를 찾는 짧은 테스트면 돼요.
 - **`remove`의 답을 봐요.** `check(lines.remove(line))`이라면 첫날 예외로 알았을 거예요.
-- **테스트에서 `flush`와 `clear`**를 불러요. 안 부르면 메모리에 있는 같은 객체를 다시 받아서 표가 틀린 것을 못 봐요.
+- **테스트에서 `flush`와 `clear`를** 불러요. 안 부르면 메모리에 있는 같은 객체를 다시 받아서 표가 틀린 것을 못 봐요.
 
 ## 6. 확인 문제
 

@@ -12,3 +12,5 @@ details.kai-callout[open] > summary.kai-callout__title { margin-bottom: 0.5rem !
 .kai-viz { margin: 1.5rem 0; }
 .kai-viz figcaption { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
 .kai-figure { display: block; width: 100%; max-width: 720px; height: auto; margin: 1.25rem auto; }
+.sl-markdown-content :not(pre) > code, .sl-markdown-content a { overflow-wrap: anywhere; }
+.sl-markdown-content :is(td, th) :is(code, a) { overflow-wrap: break-word; }
