@@ -130,6 +130,8 @@ sources:
   kotlin-docs:wasm-wasi: { url: "https://kotlinlang.org/docs/wasm-wasi.html", kind: docs, checked: 2026-12-25, note: "WASI 0.1, 실행기 넷" }
   kotlin-docs:wasm-faq: { url: "https://kotlinlang.org/docs/wasm-faq.html", kind: docs, checked: 2026-12-25, note: "브라우저 최소 버전, 예외 처리 버전, 범위 확인 옵션" }
   compose-docs:whats-new-190: { url: "https://kotlinlang.org/docs/multiplatform/whats-new-compose-190.html", kind: docs, checked: 2026-12-25, note: "composeCompatibilityBrowserDistribution" }
+  compose-docs:viewport: { url: "https://kotlinlang.org/docs/multiplatform/compose-css-styles.html", kind: docs, checked: 2026-12-25, note: "ComposeViewport는 CSS를 넣어 주지 않음" }
+  compose-docs:accessibility: { url: "https://kotlinlang.org/docs/multiplatform/compose-accessibility.html", kind: docs, checked: 2026-12-25, note: "의미 정보로 낭독기에 알리기" }
   compose-docs:webgl: { url: "https://kotlinlang.org/docs/multiplatform/compose-webgl-interop.html", kind: docs, checked: 2026-12-25, note: "1.13.0의 실험적 WebGL 연동" }
   android-docs:views-in-compose: { url: "https://developer.android.com/develop/ui/compose/migrate/interoperability-apis/views-in-compose", kind: docs, checked: 2026-12-25, note: "AndroidView의 factory와 update" }
   github:compose-html-element-view: { url: "https://github.com/JetBrains/compose-multiplatform-core/blob/v1.13.0/compose/ui/ui/src/webMain/kotlin/androidx/compose/ui/viewinterop/InteropView.web.kt", kind: repo, checked: 2026-12-25, note: "HtmlElementView의 KDoc, 캔버스 위에 덮임" }
