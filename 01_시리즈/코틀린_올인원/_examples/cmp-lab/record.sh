@@ -18,6 +18,17 @@ gradle() { "$here/../gradlew" -p "$here" --console=plain -q "$@" </dev/null; }
     echo "# endregion"
 } > "$golden/cmp-interop.txt"
 
+gradle :desktopApp:createDistributable >/dev/null
+{
+    echo "# region package"
+    cd "$here/desktopApp/build/compose/binaries/main/app/HanJanDeo.app/Contents"
+    for part in runtime app; do
+        printf '%-8s %3dMB\n' "$part" $(($(du -sk "$part" | cut -f1) / 1024))
+    done
+    sed -n 's/^MODULES="\(.*\)"/\1/p' runtime/Contents/Home/release | fold -s -w 60
+    echo "# endregion"
+} > "$golden/cmp-package.txt"
+
 gradle :webApp:wasmJsBrowserDistribution >/dev/null 2>&1
 {
     echo "# region web"
