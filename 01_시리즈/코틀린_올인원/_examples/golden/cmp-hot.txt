@@ -1,0 +1,18 @@
+# region start
+상태를 만듦
+한 잔 더: 0잔 남음
+한 잔 더: 3잔 남음
+# endregion
+# region label
+한 잔 더: 3잔 있어요
+# endregion
+# region top
+두 잔 더: 3잔 있어요
+# endregion
+# region effect
+# endregion
+# region board
+상태를 만듦
+두 잔 더: 0잔 있어요
+두 잔 더: 50잔 있어요
+# endregion
