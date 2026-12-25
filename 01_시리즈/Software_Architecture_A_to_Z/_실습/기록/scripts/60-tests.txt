@@ -1,0 +1,32 @@
+[v1]
+  FirstTest: 같은 반납이 또 와도 한 번만 줘요
+  FirstTest: 같은 요청 번호로 다른 자전거는 거절해요
+  FirstTest: 남의 대여는 없다고 말해요
+  FirstTest: 빌리고 반납하면 포인트를 받아요
+  FirstTest: 자정 1밀리초 전은 200점 정각은 300점
+  FirstTest: 지역이 다르면 같은 번호도 다른 대여예요
+[v2]
+  ArchitectureTest: 대여는 보상을 몰라요
+  ArchitectureTest: 모듈은 남의 속을 쓰지 않고 고리도 없어요
+  ArchitectureTest: 보상이 대여에서 아는 것은 반납 사실뿐이에요
+  ArchitectureTest: 업무 규칙은 스프링도 DB도 몰라요
+  FlowTest: 반납은 먼저 끝나고 포인트는 뒤따라요
+  FlowTest: 사월의 반납은 300점이에요
+  FlowTest: 알림이 고장 나도 지급은 끝나요
+  PolicyTest: 잠근 시각이 정책을 골라요 (2가지 값)
+  RentalRulesTest: 같은 시각으로 또 반납하면 그대로예요
+  RentalRulesTest: 늦게 온 성공도 타는 중이 돼요
+  RentalRulesTest: 다른 시각으로 또 반납하면 거절해요
+  RentalRulesTest: 시작보다 이른 시각은 받지 않아요
+[v3-app]
+  AskTest: 견본과 같은 부탁을 보내고 견본의 답을 읽어요
+  AskTest: 충돌은 다시 하지 않을 실패로 바꿔요
+[v3-reward]
+  AnswerTest: 같은 소식이 또 와도 한 줄이에요
+  AnswerTest: 같은 지급의 내용이 다르면 409예요
+  AnswerTest: 견본의 부탁에 견본의 답을 해요
+  AnswerTest: 내 차례가 아니면 423이에요
+  AnswerTest: 모르는 칸이 더 있어도 읽어요
+  AnswerTest: 모르는 판은 422로 돌려보내요
+  AnswerTest: 사월의 반납은 300점이에요
+모두 28건, 실패 0건

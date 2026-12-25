@@ -1,0 +1,5 @@
+자바 파일(시험 빼고)      16
+꾸러미(package)           10
+업무 모듈                 3  (delivery rental rewards)
+빌드 산출물(jar)          1  (ride-boundaries-1.0.0.jar)
+저장소(DB)                2

@@ -1,0 +1,15 @@
+[한 줄을 고치고 다시 빌드하면 컴파일되는 모듈]
+  보상의 산식 300 → 350: rewards
+  대여의 속 메서드 안쪽: rental
+  대여의 공개 이벤트에 메서드 추가: rental rewards delivery
+
+[전달이 대여를 의존에서 뺌. 코드에서는 계속 씀]
+  보상의 build.gradle에 api: 컴파일됨
+  보상의 build.gradle에 implementation: 컴파일 안 됨
+    package ride.rental does not exist
+
+[대여가 보상에도 의존하게 함]
+  Circular dependency between the following tasks:
+  :rental:compileJava
+  +--- :rental:compileJava
+  \--- :rewards:compileJava

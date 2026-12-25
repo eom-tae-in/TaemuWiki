@@ -1,0 +1,12 @@
+모듈        타입      자바 public   모듈의 문     밖에서 쓰는 것
+rental      8         6             3             2
+rewards     6         4             1             1
+delivery    1         1             1             0
+
+대여의 타입       모듈의 문인가         이름을 아는 다른 모듈
+PendingReturns    문                    delivery
+RentalReturned    문                    rewards
+ReturnBike        문                    없음
+CloseRental       속 (public)           없음
+Rental            속 (public)           없음
+ReturnStore       속 (public)           없음

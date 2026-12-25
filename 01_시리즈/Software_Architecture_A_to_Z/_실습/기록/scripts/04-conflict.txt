@@ -1,0 +1,7 @@
+[한 클래스]
+보상이 고친 파일 ReturnDesk.java, 운영이 고친 파일 ReturnDesk.java
+합치기: CONFLICT (content): Merge conflict in ReturnDesk.java
+부딪힌 줄: 4줄
+[셋으로 나눈 판]
+보상이 고친 파일 ReturnPoints.java, 운영이 고친 파일 ReturnRule.java
+합치기: 그대로 합쳐짐

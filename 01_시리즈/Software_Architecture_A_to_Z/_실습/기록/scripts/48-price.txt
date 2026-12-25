@@ -1,0 +1,17 @@
+[1. 산식만 바꿈]
+exactCutoffUsesNewPolicy expected: <1300> but was: <1350>
+sameLocalIdsStaySeparate expected: <1300> but was: <1350>
+
+[2. 새 단가가 승인됐다고 가정하고 기대값 두 곳을 고침]
+종료 0
+Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+
+[3. 원본과 달라진 파일]
+ride/rewards/domain/ReturnPolicy.java
+proof/FlowTest.java
+
+[4. 배포할 산출물]
+1개: ride-boundaries-1.0.0.jar
+   ride/delivery/ 클래스 2개
+   ride/rental/ 클래스 12개
+   ride/rewards/ 클래스 13개

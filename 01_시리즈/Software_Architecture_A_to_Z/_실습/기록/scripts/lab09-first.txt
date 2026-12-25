@@ -1,0 +1,2 @@
+late R1: processed=300 returned=200
+at cutoff R2: published=300 alternative=350

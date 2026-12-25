@@ -1,0 +1,32 @@
+[지도 보기]
+{"station":"S1", "bikes":["B17", "B18"], "version":1,
+"observedAt":"2026-03-31T14:00:00Z", "note":"보인다고 빌린 것은 아니에요. 요청이 받아들여져야 내
+것이에요"}
+
+[B17 빌리기]
+{"rental":"R1", "command":"C1", "bike":"B17", "status":"UNLOCKING",
+"asOf":"2026-03-31T14:00:00Z"}
+
+[자물쇠가 "열렸어요"라고 말하기(가짜 장치)]
+{"status":"RIDING"}
+
+[반납하기]
+{"rental":"R1", "command":"C1", "bike":"B17", "status":"RETURNED",
+"asOf":"2026-03-31T14:00:00Z", "returnedAt":"2026-03-31T14:00:10Z",
+"reward":{"status":"PENDING"}}
+
+[어떻게 됐나]
+{"rental":"R1", "command":"C1", "bike":"B17", "status":"RETURNED",
+"asOf":"2026-03-31T14:00:00Z", "returnedAt":"2026-03-31T14:00:10Z",
+"reward":{"status":"PAID", "points":200, "policy":"v1"}}
+
+[내 포인트]
+{"status":"OK", "balance":1200, "items":[{"rental":"OPEN-U1",
+"purpose":"OPENING", "policy":"-", "points":1000},{"rental":"R1",
+"purpose":"RETURN", "policy":"v1", "points":200}]}
+
+[B 지역의 나는 누구인가요]
+{"detail":"다른 지역의 일이에요", "instance":"/tenants/B/me/rewards", "status":403,
+"title":"Forbidden", "code":"OTHER_REGION", "retry":"DO_NOT_RETRY"}
+
+껐어요

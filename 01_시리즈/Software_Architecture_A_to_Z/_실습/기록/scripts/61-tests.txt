@@ -1,0 +1,4 @@
+처음          v1 6건  v2 13건  v3-app 2건  v3-reward 7건
+단가          v1 6건  v2 13건  v3-app 2건  v3-reward 7건
+지정 대여소   v1 7건  v2 22건  v3-app 2건  v3-reward 10건
+통합 지갑     v1 7건  v2 26건  v3-app 2건  v3-reward 10건

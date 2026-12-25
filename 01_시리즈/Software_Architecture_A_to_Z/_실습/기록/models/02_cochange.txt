@@ -1,0 +1,10 @@
+함께 고친 비율(둘 중 하나라도 고친 변경 가운데)
+  MonthlyReport PointScreen   4/7  57%
+  MonthlyReport ReturnService 4/9  44%
+  PointScreen   ReturnService 4/10  40%
+  LockClient    ReturnService 2/9  22%
+고쳐 달라고 한 사람
+  MonthlyReport 보상 4, 정산 1
+  PointScreen   보상 4, 마케팅 2
+  ReturnService 보상 4, 대여 운영 4
+  LockClient    대여 운영 3

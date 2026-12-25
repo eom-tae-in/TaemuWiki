@@ -1,0 +1,9 @@
+Bike의 칸 12개
+고치는 곳이 둘 이상인 칸: [status [Device, Rental, Repair]]
+고치는 곳이 하나인 칸
+  Device  battery, lat, lon
+  Map     mapLabel
+  Rental  renter, station
+  Repair  repairNote
+상태 칸 하나를 함께 고치면: U1 대여 true, U2 대여 true, 지금 타는 사람 기록 U2
+저마다 자기 상태를 가지면: U1 대여 false, U2 대여 true

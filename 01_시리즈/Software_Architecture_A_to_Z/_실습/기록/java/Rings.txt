@@ -1,0 +1,11 @@
+[안쪽으로만 아는 판]
+  소스에서 아는 방향: db → domain, db → usecase, usecase → domain, web → usecase
+  고리 규칙: 지킴
+  유스케이스가 아는 바깥 라이브러리: []
+[HTTP를 아는 판]
+  소스에서 아는 방향: db → domain, usecase → db, usecase → domain
+  고리 규칙: 어김 4건
+    Constructor CloseRentalForWeb.init(TableStoreDirect) has parameter of...
+    Field CloseRentalForWeb.store has type TableStoreDirect
+    Method CloseRentalForWeb.close(java.lang.String, java.time.Instant) c...
+  유스케이스가 아는 바깥 라이브러리: [org.springframework.http]

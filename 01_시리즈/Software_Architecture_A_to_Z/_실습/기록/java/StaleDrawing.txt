@@ -1,0 +1,12 @@
+[from-memory.mmd]
+  그림에만 있음  delivery → map       코드에 이런 의존이 없음
+  그림에만 있음  rental → rewards     코드는 반대 방향
+  코드에만 있음  delivery → rewards
+  코드에만 있음  rewards → rental
+  맞는 화살표 1개, 다른 것 4개
+[pretty.mmd]
+  그림에만 있음  rental → rewards     코드는 반대 방향
+  코드에만 있음  rewards → rental
+  맞는 화살표 2개, 다른 것 2개
+[checked.mmd]
+  맞는 화살표 3개, 다른 것 0개

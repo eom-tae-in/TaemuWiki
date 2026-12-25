@@ -1,0 +1,5 @@
+안쪽으로만 아는 판: 됨. 필요한 라이브러리 0개
+HTTP를 아는 판: 안 됨. 모르는 이름 7개
+    5번: cannot find symbol
+    1번: package org.springframework.http does not exist
+    1번: package org.springframework.jdbc.core does not exist

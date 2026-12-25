@@ -1,0 +1,8 @@
+옛 보상(대여소 조건을 몰라요)
+  S2에 반납, 판 번호 1: 200 350점 지급
+  S2에 반납, 판 번호 2: 422 UNSUPPORTED_VERSION
+  S1에 반납, 판 번호 2: 422 UNSUPPORTED_VERSION
+새 보상
+  S2에 반납, 판 번호 1: 422 NEEDS_V2
+  S2에 반납, 판 번호 2: 200 NOT_ELIGIBLE
+  S1에 반납, 판 번호 2: 200 350점 지급

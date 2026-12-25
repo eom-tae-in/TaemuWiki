@@ -1,0 +1,5 @@
+1. web이 usecase를 부름
+2. usecase가 db를 부름(꺼내기)
+3. usecase가 domain에 판단시킨 뒤 db를 부름(저장)
+4. web이 응답 200을 만듦
+야간 작업이 받은 답: CONFLICT (HTTP 없이)

@@ -1,0 +1,8 @@
+[엔티티, 세션 안에서] SQL 2번
+  closedAt, id, riderName, staffMemo
+  bike 안에 hibernateLazyInitializer, id, lockSecret
+[엔티티, 세션이 닫힌 뒤] SQL 1번
+  실패: DatabindException: Could not initialize proxy
+    [ch25.Bike#B17] - no session
+[응답용 모양] SQL 1번
+  rentalId, closedAt

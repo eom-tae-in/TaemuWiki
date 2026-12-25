@@ -1,0 +1,4 @@
+v2 first: balance=1000 missing=[1]
+newest delta only=1300 newest full snapshot=1500
+12 distinct orders: A=1500 B=1200
+same version with different data: rejected

@@ -1,0 +1,7 @@
+부른 방법                         트랜잭션        고장 뒤에 남은 줄
+밖에서 close()                    있음            0줄
+밖에서 fromApp(), 안에서 close()  없음            1줄 (반납만 남음)
+TransactionTemplate으로 감쌈      있음            0줄
+
+스프링이 준 것  Returns 앞에 선 대리(CGLIB)
+그 안의 this    진짜 Returns

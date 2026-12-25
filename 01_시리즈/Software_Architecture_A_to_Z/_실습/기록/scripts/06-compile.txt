@@ -1,0 +1,4 @@
+안에서 만들기: 실패. package ch06.inside.db does not exist
+H2를 주입받기: 실패. package ch06.injected.db does not exist
+인터페이스가 DB 쪽에: 실패. package ch06.misplaced.db does not exist
+인터페이스가 규칙 쪽에: 컴파일됨
