@@ -1,0 +1,19 @@
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0 -- in proof.ArchitectureTest
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0 -- in proof.FlowTest
+Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+  통과 ArchitectureTest.rentalHasNoDownstreamKnowledge
+  통과 ArchitectureTest.modulesUseOnlyPublicContracts
+  통과 ArchitectureTest.domainUsesSelectedJdkPackages
+  통과 ArchitectureTest.applicationDoesNotReachAdapters
+  통과 FlowTest.missingAckRedeliversWithoutRepaying
+  통과 FlowTest.noCrossDatabaseTable
+  통과 FlowTest.consumerUnavailableLeavesWorkPending
+  통과 FlowTest.conflictingFactsAreRejectedAndNewReceiptRollsBack
+  통과 FlowTest.outboxInsertFailureRollsBackRental
+  통과 FlowTest.sameLocalIdsStaySeparate
+  통과 FlowTest.sameReturnKeepsOriginalFact
+  통과 FlowTest.exactCutoffUsesNewPolicy
+  통과 FlowTest.returnCommitsBeforeReward
+  통과 FlowTest.differentIdSameReturnIsOneGrant
+  통과 FlowTest.competingClosuresLeaveOneFact

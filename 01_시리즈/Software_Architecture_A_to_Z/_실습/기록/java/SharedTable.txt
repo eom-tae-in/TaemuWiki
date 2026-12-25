@@ -1,0 +1,6 @@
+[대여가 칸 이름을 at_ms에서 returned_ms로 바꾸기 전]
+  직접 읽는 보상     [R1 | 1774969199999]
+  받아서 쓰는 보상   [Returned[rental=R1, atMs=1774969199999]]
+[바꾼 뒤. 두 코드 모두 컴파일은 그대로 돼요]
+  직접 읽는 보상     실패: Column "AT_MS" not found
+  받아서 쓰는 보상   [Returned[rental=R1, atMs=1774969199999]]

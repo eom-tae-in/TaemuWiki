@@ -1,0 +1,8 @@
+[번호는 R1이 먼저, 커밋은 R2가 먼저, R3은 되돌림]
+  INSERT: id:2 rental_id:'R2'
+  INSERT: id:1 rental_id:'R1'
+
+[읽는 쪽이 멈춘 동안 DB가 못 지우는 기록]
+  읽은 직후           0 bytes
+  10만 건이 더 쌓임   14 MB
+  다시 읽음           0 bytes      (100000건을 받음)

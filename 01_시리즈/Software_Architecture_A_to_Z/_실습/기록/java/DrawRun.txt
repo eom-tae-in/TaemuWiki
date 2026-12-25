@@ -1,0 +1,13 @@
+    지나온 모듈          어디에   한 일
+ 1. rental               대여 DB  SELECT rental
+ 2. rental               대여 DB  UPDATE rental
+ 3. rental               대여 DB  INSERT outbox
+ 4. rental               대여 DB  커밋
+    (여기서 이용자에게 "반납됐어요"라고 답할 수 있어요)
+ 5. delivery → rental    대여 DB  SELECT outbox
+ 6. delivery → rewards   보상 DB  SELECT inbox
+ 7. delivery → rewards   보상 DB  INSERT inbox
+ 8. delivery → rewards   보상 DB  SELECT reward_ledger
+ 9. delivery → rewards   보상 DB  INSERT reward_ledger
+10. delivery → rewards   보상 DB  커밋
+11. delivery → rental    대여 DB  UPDATE outbox

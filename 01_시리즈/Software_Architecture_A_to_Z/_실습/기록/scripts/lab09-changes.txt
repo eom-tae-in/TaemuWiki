@@ -1,0 +1,5 @@
+baseline 15 passed
+internal type modulesUseOnlyPublicContracts
+JDBC in domain domainUsesSelectedJdkPackages
+new quote vs old tests exactCutoffUsesNewPolicy, sameLocalIdsStaySeparate
+approved hypothetical policy 15 passed

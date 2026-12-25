@@ -1,0 +1,16 @@
+만들어진 파일: components.puml, module-delivery.adoc, module-rental.adoc, module-rewards.adoc
+
+[components.puml에서 화살표만]
+Rel(Modules.Modules.Delivery, Modules.Modules.Rewards, "uses", $techn="", $tags="", $link="")
+Rel(Modules.Modules.Rewards, Modules.Modules.Rental, "depends on", $techn="", $tags="", $link="")
+Rel(Modules.Modules.Delivery, Modules.Modules.Rental, "uses", $techn="", $tags="", $link="")
+
+[module-rental.adoc]
+[%autowidth.stretch, cols="h,a"]
+|===
+|Base package
+|`ride.rental`
+|Spring components
+|* `r.r.ReturnBike`
+* `r.r.application.ReturnStore`, `r.r.PendingReturns` (via `r.r.adapter.JdbcReturns`)
+|===

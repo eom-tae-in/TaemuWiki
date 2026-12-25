@@ -1,0 +1,29 @@
+[계약 문서가 문법에 맞나]
+  openapi.v1.yaml (OpenAPI 3.1.1)                 통과
+  asyncapi.v1.yaml (AsyncAPI 3.0.0)               통과
+
+[예시가 약속대로 갈리나]
+  v1 정상                                         통과
+  v1, 반납 시각이 빠짐                            거절
+  v1, 마이크로초까지 적음                         거절
+  v1, 원천이 빠짐                                 거절
+  v2 정상                                         통과
+  v2, 대여소를 확인 못 함(null)                   통과
+  v2, 대여소 칸을 빠뜨림                          거절
+
+[진짜로 나온 답이 문서와 같나]
+  view-riding 200 application/json                통과
+  return-ok 200 application/json                  통과
+  return-again 200 application/json               통과
+  return-conflict 409 application/problem+json    통과
+  return-unknown 404 application/problem+json     통과
+  return-invalid 400 application/problem+json     통과
+  view-handed 200 application/json                통과
+  event.json                                      통과
+
+[구조만 보는 검사가 못 보는 것]
+  새 메시지(v2)를 옛 약속(v1)으로                 통과  칸 하나가 더 있음
+  옛 메시지(v1)를 새 약속(v2)으로                 거절  대여소가 없음
+  시각의 뜻이 바뀐 메시지를 v1으로                통과  90초 늦은 시각인데 통과
+
+예상과 다른 것: 0건

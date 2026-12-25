@@ -1,0 +1,4 @@
+공통 라이브러리를 쓰는 모듈     rental reward map stats 
+AreaId를 정말 쓰는 모듈         rental reward map 
+Money를 정말 쓰는 모듈          reward stats 
+공통 jar만 새것으로 바꾼 뒤     map은 "지역 A 폭 1"이라고 말해요 (새 값은 4)

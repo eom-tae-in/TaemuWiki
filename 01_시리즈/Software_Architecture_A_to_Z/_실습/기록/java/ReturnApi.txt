@@ -1,0 +1,24 @@
+보낸 것                           상태  답
+묻기: 반납 전                     200   RIDING, 보상 NONE
+반납해 주세요 (E1)                200   RETURNED, 보상 WAITING
+같은 부탁을 한 번 더 (E1)         200   RETURNED, 보상 WAITING
+다른 시각으로 부탁 (E9)           409   return-conflict, 다시 no
+없는 대여를 부탁                  404   unknown-rental, 다시 no
+빈칸이 든 번호로 부탁             400   invalid-request, 다시 no
+묻기: 보상에 넘긴 뒤              200   RETURNED, 보상 HANDED_OVER
+
+[보낸 이벤트]
+{
+  "data" : {
+    "rentalId" : "R1",
+    "returnedAt" : "2026-03-31T14:59:59.999Z",
+    "rider" : "U1",
+    "tenant" : "A"
+  },
+  "datacontenttype" : "application/json",
+  "id" : "E1",
+  "source" : "/tenants/A/rental",
+  "specversion" : "1.0",
+  "time" : "2026-03-31T14:59:59.999Z",
+  "type" : "com.example.ride.rental-returned.v1"
+}

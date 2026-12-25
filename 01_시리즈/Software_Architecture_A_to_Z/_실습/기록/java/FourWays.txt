@@ -1,0 +1,5 @@
+부르는 쪽 / 저장하는 쪽 처음          같은 시각     다른 시각         없는 대여
+시험 / 메모리           CLOSED        SAME          CONFLICT          NOT_FOUND
+시험 / JDBC(H2)         CLOSED        SAME          CONFLICT          NOT_FOUND
+HTTP / 메모리           200           200           409               404
+HTTP / JDBC(H2)         200           200           409               404

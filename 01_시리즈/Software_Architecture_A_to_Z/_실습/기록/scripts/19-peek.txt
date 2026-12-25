@@ -1,0 +1,5 @@
+계층별: 컴파일됨. 지도가 대여의 속을 읽어요
+폴더만 기능별로: 컴파일됨. 지도가 대여의 속을 읽어요
+public까지 지움: 컴파일 안 됨
+    RideRepository is not public in ch19.feature.rental
+    cannot be accessed from outside package

@@ -1,0 +1,5 @@
+던진 것                             부른 쪽이 받은 것           남은 줄
+RuntimeException 계열               IllegalStateException       0줄
+IOException                         IOException                 1줄
+IOException + rollbackFor           IOException                 0줄
+안쪽 실패를 바깥이 삼킴             UnexpectedRollbackException 0줄

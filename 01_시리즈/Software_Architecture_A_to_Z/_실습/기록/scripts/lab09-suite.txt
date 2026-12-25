@@ -1,0 +1,10 @@
+same local id: unscoped=2 scoped=1, credit=200
+rent reads credit SQLSTATE=42501
+points reads rental SQLSTATE=42501
+rent writes credit SQLSTATE=42501
+final credit rows=1
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.189 s -- in proof.ArchitectureTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.326 s -- in proof.FlowTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+PostgreSQL suite: 15 passed
+Tests run: 15, Failures: 0, Errors: 0, Skipped: 0

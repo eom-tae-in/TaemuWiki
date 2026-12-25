@@ -1,0 +1,33 @@
+[표시 없이 폴더만]
+  rental   문            RentalReturned, ReturnBike
+  rewards  문            Credits
+  어김: Module 'rewards' depends on non-exposed type rental.domain.Rental
+        within module 'rental'!
+        Field <rewards.Peek.other> has type <rental.domain.Rental> in
+        (Peek.java:0)
+
+[이름 붙인 문과 허락 목록]
+  rental   문            ReturnBike
+  rental   문 :: events  RentalReturned
+  rewards  문            Credits
+  어김: Module 'rewards' depends on module 'rental' via rewards.Extra ->
+        rental.ReturnBike. Allowed targets: rental :: events.
+
+[공통 모듈이 닫혀 있음]
+  common   문            Ids, Latest
+  rental   문            Rentals
+  rewards  문            Credits
+  어김: Cycle detected: Slice common ->
+        Slice rental ->
+        Slice common
+  어김: Module 'rental' depends on non-exposed type common.internal.Rules
+        within module 'common'!
+        Method <rental.Rentals.ok(java.lang.String)> gets field
+        <common.internal.Rules.ID> in (Rentals.java:3)
+
+[공통 모듈을 OPEN으로]
+  common   문            Ids, Latest, Rules
+  rental   문            Rentals
+  rewards  문            Credits
+  어김 없음
+

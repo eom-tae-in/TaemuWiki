@@ -1,0 +1,7 @@
+모듈            내가 아는 모듈    나를 아는 모듈    불안정도 I
+rental          0                 2                 0.00
+rewards         1                 1                 0.50
+delivery        2                 0                 1.00
+delivery → rental    아는 이름: PendingReturns
+delivery → rewards   아는 이름: Credits
+rewards → rental     아는 이름: RentalReturned

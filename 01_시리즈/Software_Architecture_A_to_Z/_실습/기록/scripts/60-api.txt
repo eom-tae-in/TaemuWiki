@@ -1,0 +1,168 @@
+## 지도 보기
+GET /tenants/A/stations/S1
+→ 200
+{
+ "station": "S1",
+ "bikes": [
+  "B17",
+  "B18"
+ ],
+ "version": 1,
+ "observedAt": "2026-03-31T14:00:00Z",
+ "note": "보인다고 빌린 것은 아니에요. 요청이 받아들여져야 내 것이에요"
+}
+
+## 빌리기
+POST /tenants/A/rentals
+Authorization: Bearer lab-A-U1
+Idempotency-Key: K1
+{"bike": "B17"}
+→ 202
+{
+ "rental": "R1",
+ "command": "C1",
+ "bike": "B17",
+ "status": "UNLOCKING",
+ "asOf": "2026-03-31T14:00:00Z"
+}
+
+## 빌리기: 같은 요청 번호, 다른 자전거
+POST /tenants/A/rentals
+Authorization: Bearer lab-A-U1
+Idempotency-Key: K1
+{"bike": "B18"}
+→ 409
+{
+ "detail": "같은 요청 번호로 다른 자전거를 골랐어요",
+ "instance": "/tenants/A/rentals",
+ "status": 409,
+ "title": "Conflict",
+ "code": "KEY_REUSED",
+ "retry": "DO_NOT_RETRY"
+}
+
+## 장치의 결과
+POST /device/results
+{"tenant": "A", "command": "C1", "outcome": "UNLOCKED"}
+→ 200
+{
+ "status": "RIDING"
+}
+
+## 반납하기
+POST /tenants/A/rentals/R1/returns
+Authorization: Bearer lab-A-U1
+{"lockedAt": "2026-03-31T14:00:10Z"}
+→ 200
+{
+ "rental": "R1",
+ "command": "C1",
+ "bike": "B17",
+ "status": "RETURNED",
+ "asOf": "2026-03-31T14:00:00Z",
+ "returnedAt": "2026-03-31T14:00:10Z",
+ "reward": {
+  "status": "PENDING"
+ }
+}
+
+## 반납하기: 같은 대여, 다른 시각
+POST /tenants/A/rentals/R1/returns
+Authorization: Bearer lab-A-U1
+{"lockedAt": "2026-03-31T14:00:11Z"}
+→ 409
+{
+ "detail": "이미 다른 시각으로 반납됐어요",
+ "instance": "/tenants/A/rentals/R1/returns",
+ "status": 409,
+ "title": "Conflict",
+ "code": "RETURN_CONFLICT",
+ "retry": "CHECK_STATUS"
+}
+
+## 운영자가 보기: 밀린 지급
+GET /ops/tenants/A/cases
+Authorization: Bearer lab-A-ops
+→ 200
+{
+ "pending": [
+  {
+   "event": "E1",
+   "rental": "R1",
+   "rider": "U1",
+   "ageSeconds": 0,
+   "attempts": 1,
+   "lastError": "보상이 답하지 않아요"
+  }
+ ],
+ "held": [],
+ "actions": []
+}
+
+## 대여 하나 보기
+GET /tenants/A/rentals/R1
+Authorization: Bearer lab-A-U1
+→ 200
+{
+ "rental": "R1",
+ "command": "C1",
+ "bike": "B17",
+ "status": "RETURNED",
+ "asOf": "2026-03-31T14:00:00Z",
+ "returnedAt": "2026-03-31T14:00:10Z",
+ "reward": {
+  "status": "PAID",
+  "points": 200,
+  "policy": "v1"
+ }
+}
+
+## 내 포인트
+GET /tenants/A/me/rewards
+Authorization: Bearer lab-A-U1
+→ 200
+{
+ "status": "OK",
+ "balance": 1200,
+ "items": [
+  {
+   "rental": "OPEN-U1",
+   "purpose": "OPENING",
+   "policy": "-",
+   "points": 1000
+  },
+  {
+   "rental": "R1",
+   "purpose": "RETURN",
+   "policy": "v1",
+   "points": 200
+  }
+ ]
+}
+
+## 다른 지역에 묻기
+GET /tenants/B/me/rewards
+Authorization: Bearer lab-A-U1
+→ 403
+{
+ "detail": "다른 지역의 일이에요",
+ "instance": "/tenants/B/me/rewards",
+ "status": 403,
+ "title": "Forbidden",
+ "code": "OTHER_REGION",
+ "retry": "DO_NOT_RETRY"
+}
+
+## 남의 대여 보기
+GET /tenants/A/rentals/R1
+Authorization: Bearer lab-A-U2
+→ 404
+{
+ "detail": "그런 대여가 없어요",
+ "instance": "/tenants/A/rentals/R1",
+ "status": 404,
+ "title": "Not Found",
+ "code": "NO_RENTAL",
+ "retry": "DO_NOT_RETRY"
+}
+

@@ -1,0 +1,24 @@
+[지금 판]
+  rental: 됨
+  rewards: 됨
+  map: 됨
+[메서드를 그 자리에서 바꾼 판]
+  rental: 빌드 실패
+  rewards: 빌드 실패
+  map: 빌드 실패
+[옛 부름을 남기고 새것을 더한 판]
+  rental: 됨, "옛 부름" 경고 1개
+  rewards: 됨, "옛 부름" 경고 1개
+  map: 됨, "옛 부름" 경고 1개
+[저마다 고른 판으로 빌드하고, 한 프로그램에 넣어 켬: 옛 판의 jar]
+  rental: 반납 완료, 200점
+  rewards: 3월 31일 200점
+  map: NoSuchMethodError
+[같은 것, 새 판의 jar]
+  rental: NoSuchMethodError
+  rewards: NoSuchMethodError
+  map: 여기에 세우면 300 P
+[같은 것, 옛 부름을 남긴 판의 jar]
+  rental: 반납 완료, 200점
+  rewards: 3월 31일 200점
+  map: 여기에 세우면 300 P

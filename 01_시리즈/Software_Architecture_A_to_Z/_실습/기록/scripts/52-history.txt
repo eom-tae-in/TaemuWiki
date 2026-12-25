@@ -1,0 +1,16 @@
+[자주 바뀐 파일]
+      6 ReturnService.java
+      3 returns.html
+      3 PointDao.java
+      1 Receipt.java
+
+[고친 기록과 함께 바뀐 파일]
+      3 ReturnService.java
+      3 PointDao.java
+      1 Receipt.java
+
+[이 줄은 언제, 왜 들어왔나]
+cnt >= 10
+   2021-05-20 fix: 같은 자전거로 하루 80번 반납한 계정 막기 (#1182)
+contains("비")
+   2024-06-30 장마 행사

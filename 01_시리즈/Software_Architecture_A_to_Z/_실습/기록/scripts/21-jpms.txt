@@ -1,0 +1,4 @@
+공개한 패키지의 RentalReturned: 컴파일됨
+속 패키지의 public Rental: 컴파일 안 됨
+    package ride.rental.domain does not exist
+같은 패키지를 exports에 더하면: 컴파일됨
