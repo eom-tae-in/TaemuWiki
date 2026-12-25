@@ -130,6 +130,29 @@ sources:
   kotlin-docs:wasm-wasi: { url: "https://kotlinlang.org/docs/wasm-wasi.html", kind: docs, checked: 2026-12-25, note: "WASI 0.1, 실행기 넷" }
   kotlin-docs:wasm-faq: { url: "https://kotlinlang.org/docs/wasm-faq.html", kind: docs, checked: 2026-12-25, note: "브라우저 최소 버전, 예외 처리 버전, 범위 확인 옵션" }
   compose-docs:whats-new-190: { url: "https://kotlinlang.org/docs/multiplatform/whats-new-compose-190.html", kind: docs, checked: 2026-12-25, note: "composeCompatibilityBrowserDistribution" }
+  compose-docs:whats-new-1130: { url: "https://kotlinlang.org/docs/multiplatform/whats-new-compose-113.html", kind: docs, checked: 2026-12-25, note: "currentOs 사용 중단, AOT, skiko 7.4MB" }
+  compose-docs:versions: { url: "https://kotlinlang.org/docs/multiplatform/compose-compatibility-and-versioning.html", kind: docs, checked: 2026-12-25, note: "1.13.0" }
+  compose-docs:and-jetpack: { url: "https://kotlinlang.org/docs/multiplatform/compose-multiplatform-and-jetpack-compose.html", kind: docs, checked: 2026-12-25 }
+  compose-docs:android-only: { url: "https://kotlinlang.org/docs/multiplatform/compose-android-only-components.html", kind: docs, checked: 2026-12-25 }
+  compose-docs:platform-specifics: { url: "https://kotlinlang.org/docs/multiplatform/compose-platform-specifics.html", kind: docs, checked: 2026-12-25 }
+  compose-docs:changelog: { url: "https://github.com/JetBrains/compose-multiplatform/blob/master/CHANGELOG.md", kind: repo, checked: 2026-12-25, note: "1.13.0은 2026-12-01" }
+  github:skiko: { url: "https://github.com/JetBrains/skiko", kind: repo, checked: 2026-12-25 }
+  compose-docs:resources: { url: "https://kotlinlang.org/docs/multiplatform/compose-multiplatform-resources.html", kind: docs, checked: 2026-12-25 }
+  compose-docs:resources-setup: { url: "https://kotlinlang.org/docs/multiplatform/compose-multiplatform-resources-setup.html", kind: docs, checked: 2026-12-25 }
+  compose-docs:resources-usage: { url: "https://kotlinlang.org/docs/multiplatform/compose-multiplatform-resources-usage.html", kind: docs, checked: 2026-12-25 }
+  compose-docs:web-resources: { url: "https://kotlinlang.org/docs/multiplatform/compose-web-resources.html", kind: docs, checked: 2026-12-25 }
+  compose-docs:navigation: { url: "https://kotlinlang.org/docs/multiplatform/compose-navigation.html", kind: docs, checked: 2026-12-25 }
+  compose-docs:navigation-routing: { url: "https://kotlinlang.org/docs/multiplatform/compose-navigation-routing.html", kind: docs, checked: 2026-12-25 }
+  compose-docs:navigation-3: { url: "https://kotlinlang.org/docs/multiplatform/compose-navigation-3.html", kind: docs, checked: 2026-12-25 }
+  compose-docs:lifecycle: { url: "https://kotlinlang.org/docs/multiplatform/compose-lifecycle.html", kind: docs, checked: 2026-12-25 }
+  compose-docs:viewmodel: { url: "https://kotlinlang.org/docs/multiplatform/compose-viewmodel.html", kind: docs, checked: 2026-12-25 }
+  compose-docs:swing: { url: "https://kotlinlang.org/docs/multiplatform/compose-desktop-swing-interoperability.html", kind: docs, checked: 2026-12-25 }
+  compose-docs:uikit: { url: "https://kotlinlang.org/docs/multiplatform/compose-uikit-integration.html", kind: docs, checked: 2026-12-25 }
+  compose-docs:swiftui: { url: "https://kotlinlang.org/docs/multiplatform/compose-swiftui-integration.html", kind: docs, checked: 2026-12-25 }
+  compose-docs:native-distribution: { url: "https://kotlinlang.org/docs/multiplatform/compose-native-distribution.html", kind: docs, checked: 2026-12-25 }
+  compose-docs:hot-reload: { url: "https://kotlinlang.org/docs/multiplatform/compose-hot-reload.html", kind: docs, checked: 2026-12-25 }
+  compose-docs:previews: { url: "https://kotlinlang.org/docs/multiplatform/compose-previews.html", kind: docs, checked: 2026-12-25 }
+  compose-docs:testing: { url: "https://kotlinlang.org/docs/multiplatform/compose-test.html", kind: docs, checked: 2026-12-25 }
   wasm-spec:core-introduction: { url: "https://webassembly.github.io/spec/core/intro/introduction.html", kind: spec, checked: 2026-12-25, note: "WebAssembly 3.0, 바깥에는 가져온 함수로만 닿음" }
   wasm-spec:gc-overview: { url: "https://github.com/WebAssembly/gc/blob/main/proposals/gc/Overview.md", kind: spec, checked: 2026-12-25 }
   wasm-docs:features: { url: "https://webassembly.org/features/", kind: docs, checked: 2026-12-25, note: "엔진별 기능 지원 표" }
