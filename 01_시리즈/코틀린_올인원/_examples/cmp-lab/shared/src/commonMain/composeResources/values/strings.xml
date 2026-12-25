@@ -1,0 +1,7 @@
+<resources>
+    <string name="order_title">주문하기</string>
+    <string name="greeting">%1$s 님, 어서 오세요</string>
+    <plurals name="cups">
+        <item quantity="other">%1$d잔</item>
+    </plurals>
+</resources>

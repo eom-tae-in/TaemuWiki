@@ -95,3 +95,51 @@ part.compare(
     note="기기 이름을 묻지 않고 지금 너비를 물어요.",
     desc="좁은 화면은 메뉴를 한 줄로, 넓은 화면은 세 칸으로 놓는 비교",
 )
+
+part.chain(
+    "60-03_flow",
+    "파일을 넣으면 이름이 생겨요",
+    [
+        ("cup.xml", "drawable 폴더에", "plan"),
+        ("Res.drawable.cup", "빌드가 만들어요", "main"),
+        ("painterResource", "화면에서 불러요", "shared"),
+    ],
+    note="파일을 지우면 이름도 없어져서 컴파일이 멈춰요.",
+    desc="리소스 파일에서 접근 코드가 생기고 화면이 그것을 부르는 차례",
+)
+
+part.rows(
+    "60-03_folders",
+    "종류마다 폴더가 정해져 있어요",
+    [
+        ("values", "글. 언어마다 번역을 둬요", "shared"),
+        ("drawable", "그림. PNG, WebP, 안드로이드 벡터 XML", "shared"),
+        ("font", "글꼴. TTF와 OTF", "shared"),
+        ("files", "그 밖의 파일. 이름 없이 경로로 읽어요", "bad"),
+    ],
+    note="files만 경로 글자로 읽어요. 틀리면 실행할 때 알게 돼요.",
+    desc="composeResources 아래의 네 폴더와 담는 것",
+)
+
+part.rows(
+    "60-03_pick",
+    "꼬리표가 맞는 폴더를 골라요",
+    [
+        ("영어 기기", "values-en을 읽어요", "main"),
+        ("프랑스어 기기", "values-fr이 없어서 values로 돌아가요", "good"),
+        ("어두운 화면", "drawable-dark를 읽어요", "main"),
+    ],
+    note="꼬리표 없는 폴더가 마지막 그물이에요. 빠짐없이 채워요.",
+    desc="기기의 언어와 테마에 따라 고르는 리소스 폴더",
+)
+
+part.compare(
+    "60-03_hole",
+    "번역 폴더에만 있는 글",
+    [
+        ("영어 기기", "good", ["values-en에 있어요", "Closed today"]),
+        ("한국어 기기", "bad", ["values에 없어요", "앱이 멈춰요"]),
+    ],
+    note="컴파일은 통과해요. 이름은 어느 폴더에 있든 생겨요.",
+    desc="기본 폴더에 없는 글이 다른 언어의 기기에서 앱을 멈추게 하는 비교",
+)

@@ -13,8 +13,15 @@ kotlin {
         commonMain.dependencies {
             api(libs.runtime)
             implementation(libs.foundation)
+            implementation(libs.resources)
         }
         commonTest.dependencies { implementation(libs.bundles.ui.test) }
     }
+}
+// endregion
+
+// region resources
+compose.resources {
+    packageOfResClass = "cafe.res"
 }
 // endregion
