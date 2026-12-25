@@ -7,7 +7,7 @@
 ```text
 TaemuWiki/
 ├── 00_TaemuWiki_홈.md    대시보드 (시리즈 · 분야별 보기 · 경험 표)
-├── 01_시리즈/             처음부터 끝까지 쓴 책: 자바_올인원 · 스프링_올인원 · 프론트엔드_기초 · 코틀린_올인원 · Concurrency_Data_Consistency_A_to_Z · Testing_Engineering_A_to_Z · Redis_A_to_Z · Kafka_A_to_Z
+├── 01_시리즈/             처음부터 끝까지 쓴 책: 자바_올인원 · 스프링_올인원 · 프론트엔드_기초 · 코틀린_올인원 · Concurrency_Data_Consistency_A_to_Z · Testing_Engineering_A_to_Z · Redis_A_to_Z · Kafka_A_to_Z · Software_Architecture_A_to_Z
 ├── 02_지식/               한 편짜리 개념·사용법, 분야 폴더별: 웹/ · 데이터베이스/ …
 ├── 03_경험/               직접 겪은 일: 프로젝트/ · 트러블슈팅/ · 면접/
 └── 99_가이드/             사용법 · 작성 규칙 · 템플릿 · 보기 설정
@@ -25,6 +25,7 @@ TaemuWiki/
 | 테스트 엔지니어링 A to Z | [TE_학습_로드맵](01_시리즈/Testing_Engineering_A_to_Z/TE_학습_로드맵.md) |
 | Redis A to Z | [RD_학습_로드맵](01_시리즈/Redis_A_to_Z/RD_학습_로드맵.md) |
 | Kafka A to Z | [KF_학습_로드맵](01_시리즈/Kafka_A_to_Z/KF_학습_로드맵.md) |
+| 소프트웨어 아키텍처 A to Z | [SA_학습_로드맵](01_시리즈/Software_Architecture_A_to_Z/SA_학습_로드맵.md) |
 
 ## 규칙
 
