@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ride-api-lab
+  namespace: argocd
+spec:
+  project: infra08
+  source:
+    repoURL: https://example.invalid/infra08/ride-config.git
+    targetRevision: main
+    path: deploy/overlays/lab
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: infra08-lab
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+      allowEmpty: false
+    syncOptions:
+      - PruneLast=true

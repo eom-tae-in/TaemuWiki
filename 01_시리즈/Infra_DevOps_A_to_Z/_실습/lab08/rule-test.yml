@@ -1,0 +1,38 @@
+rule_files:
+  - rules.yml
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'lab_map_requests_total{job="ride",outcome="ok"}'
+        values: '0+108x10'
+      - series: 'lab_map_requests_total{job="ride",outcome="failed"}'
+        values: '0+12x10'
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: MapFailureRatioHigh
+        exp_alerts: []
+      - eval_time: 8m
+        alertname: MapFailureRatioHigh
+        exp_alerts:
+          - exp_labels:
+              job: ride
+              severity: warning
+  - interval: 1m
+    input_series:
+      - series: 'lab_map_requests_total{job="ride",outcome="ok"}'
+        values: '0+119x10'
+      - series: 'lab_map_requests_total{job="ride",outcome="failed"}'
+        values: '0+1x10'
+    alert_rule_test:
+      - eval_time: 8m
+        alertname: MapFailureRatioHigh
+        exp_alerts: []
+  - interval: 1m
+    input_series:
+      - series: 'lab_map_requests_total{job="ride",outcome="failed"}'
+        values: '0+1x10'
+    alert_rule_test:
+      - eval_time: 8m
+        alertname: MapFailureRatioHigh
+        exp_alerts: []

@@ -1,0 +1,88 @@
+name: release-ride-api
+on:
+  push:
+    branches: [main]
+    paths: ["demo/**"]
+permissions: {}                          # 기본은 아무 권한도 없이. job마다 필요한 것만 더해요
+concurrency:
+  group: release-ride-api
+  cancel-in-progress: false              # 올리는 중에 끊지 않아요
+env:
+  REGION: ap-northeast-2
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with: { distribution: temurin, java-version: '21' }
+      - run: mvn -B -ntp clean verify
+        working-directory: demo
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: jar, path: demo/target/ride-api.jar, if-no-files-found: error, retention-days: 7 }
+#region publish
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: production              # main만 쓸 수 있게 설정에서 막아 둔 환경
+    permissions:
+      contents: read
+      id-token: write                    # AWS에 보여 줄 신분증을 받아요
+      attestations: write                # 어디서 만들었는지 적은 증명을 남겨요
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+#endregion publish
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: jar, path: demo/target }
+#region aws
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.PUSH_ROLE_ARN }}     # 비밀번호가 아니라 역할의 이름
+          aws-region: ${{ env.REGION }}
+          role-duration-seconds: 900
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47 # v2.2.1
+#endregion aws
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: demo
+          push: true
+          platforms: linux/amd64,linux/arm64
+          tags: ${{ steps.ecr.outputs.registry }}/ride-api:${{ github.sha }}
+          labels: org.opencontainers.image.revision=${{ github.sha }}
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ steps.ecr.outputs.registry }}/ride-api
+          subject-digest: ${{ steps.build.outputs.digest }}
+#region promote
+  promote:
+    needs: publish
+    runs-on: ubuntu-latest
+    environment: config-pr               # 승인할 사람과 브랜치를 여기에 걸어요
+    permissions: {}                      # 이 저장소에는 아무 권한도 필요 없어요
+    steps:
+      - id: app                          # 설정 저장소에만 PR을 열 수 있는 짧은 토큰
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.CONFIG_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CONFIG_APP_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ride-config
+#endregion promote
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/ride-config
+          token: ${{ steps.app.outputs.token }}
+      - env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          DIGEST: ${{ needs.publish.outputs.digest }}
+        run: ./promote.sh "$GITHUB_SHA" "$DIGEST"      # 더 새것이 있으면 멈추고, 아니면 PR을 열어요 (39장)
