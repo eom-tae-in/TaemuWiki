@@ -1,0 +1,19 @@
+name: inject
+on: pull_request
+permissions: {}
+jobs:
+  title:
+    runs-on: ubuntu-latest
+    steps:
+#region bad
+      - name: 제목을 글자 그대로 끼워 넣기
+        run: |
+          echo "제목: ${{ github.event.pull_request.title }}"
+#endregion bad
+#region good
+      - name: 환경 변수로 건네기
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          echo "제목: $TITLE"
+#endregion good

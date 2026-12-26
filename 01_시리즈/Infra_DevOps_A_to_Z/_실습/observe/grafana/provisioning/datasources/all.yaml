@@ -1,0 +1,9 @@
+apiVersion: 1
+datasources:
+  - { name: Prometheus, type: prometheus, uid: prom, url: "http://prometheus:9090", isDefault: true, jsonData: { timeInterval: 5s } }
+  - { name: Tempo, type: tempo, uid: tempo, url: "http://tempo:3200" }
+  - name: Loki
+    type: loki
+    uid: loki
+    url: http://loki:3100
+    jsonData: { derivedFields: [ { name: 추적, matcherType: label, matcherRegex: trace_id, datasourceUid: tempo, url: "$${__value.raw}" } ] }   # 로그 한 줄에서 추적으로

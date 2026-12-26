@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# 실습용 쿠버네티스를 켜고 꺼요(도커와 kind가 필요해요).
+#   ./cluster up [이름] [노드 설정]   기본 이름은 lab, 설정은 k8s/kind-lab.yaml
+#   ./cluster load 이미지...          도커의 이미지를 노드에 넣어요
+#   ./cluster gateway [이름]          Envoy Gateway 1.6.1을 얹어요(8부부터)
+#   ./cluster metrics [이름]          CPU와 메모리를 재는 metrics-server 0.8.0을 얹어요(9부부터)
+#   ./cluster node 컨테이너이름 라벨=값  일하는 노드를 하나 더 붙여요(34장)
+#   ./cluster registry [이름]         실습용 이미지 창고(if-registry:5000)를 켜고 노드가 거기서 받게 해요(10부부터)
+#   ./cluster argocd [이름]           Argo CD 3.2.0과 실습용 git 서버(if-git)를 얹어요(11부부터)
+#   ./cluster secrets [이름]          External Secrets 3.0.0을 얹어요(14부부터)
+#   ./cluster down [이름]             이 이름의 클러스터만 지워요
+# 접속 설정은 .runtime/이름/config에만 저장해요. ~/.kube/config는 건드리지 않아요.
+set -eu; cd "$(dirname "$0")"; export PATH=$PWD/.tools:$PATH
+what=${1:-help}; name=${2:-lab}; dir=.runtime/$name
+case $what in
+  up)   conf=${3:-k8s/kind-lab.yaml}; mkdir -p "$dir"; export KUBECONFIG=$PWD/$dir/config
+        if kind get clusters 2>/dev/null | grep -qx "if-$name"; then echo "이미 있어요: if-$name"; exit 0; fi
+        kind create cluster --name "if-$name" --image kindest/node:v1.35.0 --config "$conf" --wait 120s -q
+        test "$(kubectl config current-context)" = "kind-if-$name"
+        kubectl wait node --all --for=condition=Ready --timeout=120s > /dev/null
+        docker image inspect lab/ride-api:build-001 > /dev/null 2>&1 || docker build -q -t lab/ride-api:build-001 lab08/demo > /dev/null
+        kind load docker-image lab/ride-api:build-001 --name "if-$name" -q; echo "켰어요: if-$name";;
+  load) shift; name=${CLUSTER:-lab}; arch=$(docker version -f '{{.Server.Arch}}')
+        for i; do                      # 내 컴퓨터의 CPU 종류 하나만 골라 노드마다 넣어요
+          docker image inspect "$i" > /dev/null 2>&1 || docker pull -q "$i" > /dev/null
+          for n in $(kind get nodes --name "if-$name"); do
+            docker save --platform "linux/$arch" "$i" | docker exec -i "$n" ctr -n k8s.io images import --snapshotter=overlayfs - > /dev/null 2>&1 || { echo "못 넣었어요: $i"; exit 1; }
+          done
+        done;;
+  gateway) export KUBECONFIG=$PWD/$dir/config; f=.runtime/dl/envoy-gateway-v1.6.1.yaml; mkdir -p .runtime/dl
+        kubectl -n envoy-gateway-system get deploy envoy-gateway > /dev/null 2>&1 && exit 0
+        [ -s "$f" ] || curl -fsSL -o "$f" https://github.com/envoyproxy/gateway/releases/download/v1.6.1/install.yaml
+        echo "f82b6679d88a0bc61d735c37d239742e8f36d284ccf967e0a9636d4d60f886dd  $f" | sha256sum -c --quiet || exit 1      # 받은 파일이 그 파일인지
+        CLUSTER=$name ./cluster load envoyproxy/gateway:v1.6.1 envoyproxy/envoy:distroless-v1.36.3
+        kubectl apply --server-side -f "$f" > /dev/null
+        kubectl -n envoy-gateway-system rollout status deploy/envoy-gateway --timeout=180s > /dev/null
+        for r in class proxy; do sed -n "/^#region $r\$/,/^#endregion $r\$/p" k8s/door.yaml; echo ---; done | kubectl apply -f - > /dev/null; echo "얹었어요: Envoy Gateway 1.6.1";;
+  metrics) export KUBECONFIG=$PWD/$dir/config; f=.runtime/dl/metrics-server-v0.8.0.yaml; mkdir -p .runtime/dl
+        kubectl -n kube-system get deploy metrics-server > /dev/null 2>&1 && exit 0
+        [ -s "$f" ] || curl -fsSL -o "$f" https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.8.0/components.yaml
+        echo "ff64d1a13b9ac3b0635f0dd985815fb44c23eed4706c04e5db1daadf6bc0a83b  $f" | sha256sum -c --quiet || exit 1
+        img=${METRICS_IMAGE:-registry.k8s.io/metrics-server/metrics-server:v0.8.0}      # 못 받으면 같은 이미지의 거울로: METRICS_IMAGE=rancher/mirrored-metrics-server:v0.8.0
+        docker image inspect "$img" > /dev/null 2>&1 || docker pull -q "$img" > /dev/null 2>&1 || img=rancher/mirrored-metrics-server:v0.8.0
+        CLUSTER=$name ./cluster load "$img"
+        # kind의 kubelet은 스스로 서명한 인증서를 써서 확인을 꺼요. 진짜 클러스터에서는 끄지 않아요
+        sed "s#registry.k8s.io/metrics-server/metrics-server:v0.8.0#$img#; s#- --cert-dir=/tmp#- --cert-dir=/tmp\n        - --kubelet-insecure-tls#" "$f" | kubectl apply -f - > /dev/null
+        kubectl -n kube-system rollout status deploy/metrics-server --timeout=120s > /dev/null
+        # 떠 있어도 답을 못 할 때가 드물게 있어요(API 서버가 처음 맺은 연결이 403만 받아요). 다시 켜면 새로 이어져요
+        answers() { kubectl wait apiservice v1beta1.metrics.k8s.io --for=condition=Available --timeout=60s > /dev/null 2>&1; }
+        answers || { kubectl -n kube-system rollout restart deploy/metrics-server > /dev/null; kubectl -n kube-system rollout status deploy/metrics-server --timeout=120s > /dev/null
+          answers || { echo "metrics-server가 답을 안 해요. kubectl get apiservice v1beta1.metrics.k8s.io -o yaml로 까닭을 봐요"; exit 1; }; }
+        echo "얹었어요: metrics-server 0.8.0";;
+  node) new=$2; label=${3:-lab/group=extra}; c=if-${CLUSTER:-lab}; old=$c-worker      # kind가 노드를 켜는 방법을 그대로 따라 해요
+        docker run -d --name "$new" --hostname "$new" --label io.x-k8s.kind.cluster="$c" --label io.x-k8s.kind.role=worker --privileged --cgroupns private \
+          --security-opt seccomp=unconfined --security-opt apparmor=unconfined --tmpfs /tmp --tmpfs /run --volume /var --volume /lib/modules:/lib/modules:ro \
+          --network kind -e KIND_EXPERIMENTAL_CONTAINERD_SNAPSHOTTER -t kindest/node:v1.35.0 > /dev/null
+        for _ in $(seq 100); do docker exec "$new" systemctl is-active -q containerd 2>/dev/null && break; sleep 0.3; done
+        docker exec "$old" cat /etc/containerd/config.toml | docker exec -i "$new" sh -c 'cat > /etc/containerd/config.toml && systemctl restart containerd'
+        ip=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$new"); oldip=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$old"); t=$(docker exec "$c-control-plane" kubeadm token create --ttl 10m)
+        docker exec "$old" cat /kind/kubeadm.conf | sed "s/$oldip/$ip/g; s#kind://docker/$c/$old#kind://docker/$c/$new#; s#node-labels: .*#node-labels: $label#; s/token: abcdef.*/token: $t/" | docker exec -i "$new" sh -c 'cat > /kind/kubeadm.conf'
+        docker exec "$new" kubeadm join --config /kind/kubeadm.conf --skip-phases=preflight > "$dir.join" 2>&1 || { tail -5 "$dir.join"; exit 1; }; rm -f "$dir.join"; echo "붙였어요: $new";;
+  registry) docker inspect if-registry > /dev/null 2>&1 || docker run -d --name if-registry --network kind -e REGISTRY_STORAGE_DELETE_ENABLED=true -p 127.0.0.1::5000 registry:2 > /dev/null
+        for n in $(kind get nodes --name "if-$name"); do      # 암호화하지 않는 창고라 노드마다 "이 주소는 http"라고 적어요. 실습에서만 이렇게 해요
+          docker exec "$n" test -s /etc/containerd/certs.d/if-registry:5000/hosts.toml && continue
+          docker exec "$n" sh -c 'd=/etc/containerd/certs.d/if-registry:5000; mkdir -p $d; printf "server = \"http://if-registry:5000\"\n[host.\"http://if-registry:5000\"]\n  capabilities = [\"pull\", \"resolve\"]\n" > $d/hosts.toml
+            grep -q "certs.d" /etc/containerd/config.toml || printf "\n[plugins.\"io.containerd.cri.v1.images\".registry]\n  config_path = \"/etc/containerd/certs.d\"\n" >> /etc/containerd/config.toml; systemctl restart containerd'
+        done; echo "켰어요: 127.0.0.1:$(docker port if-registry 5000 | cut -d: -f2)";;
+  argocd) export KUBECONFIG=$PWD/$dir/config; d=.runtime/dl/argocd; mkdir -p "$d"
+        kubectl -n argocd get deploy argocd-repo-server > /dev/null 2>&1 && docker inspect if-git > /dev/null 2>&1 && exit 0
+        get() { [ -s "$d/$1" ] || curl -fsSL -o "$d/$1" "$2"; echo "$3  $d/$1" | sha256sum -c --quiet || exit 1; }      # 받은 파일이 그 파일인지
+        raw=https://raw.githubusercontent.com/argoproj/argo-cd/v3.2.0; get install.yaml $raw/manifests/install.yaml 51299a0ff760849a4b92bb6c0044875bc17f0725c0a475203cd555457b2e38a4
+        img=quay.io/argoproj/argocd:v3.2.0
+        if ! docker image inspect "$img" > /dev/null 2>&1 && ! docker pull -q "$img" > /dev/null 2>&1; then      # 못 받으면 공식 실행 파일로 만들어요
+          img=lab/argocd:v3.2.0; docker image inspect "$img" > /dev/null 2>&1 || { docker version -f '{{.Server.Arch}}' | grep -qx amd64 || { echo "이 길은 amd64에서만 돼요"; exit 1; }
+            get argocd https://github.com/argoproj/argo-cd/releases/download/v3.2.0/argocd-linux-amd64 b76ec97bedc59d1e1a0913d4fe3894d2f2a6f765e0cc1cabf362141636002051
+            get kustomize.tgz https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2Fv5.7.0/kustomize_v5.7.0_linux_amd64.tar.gz 0d98f06d6d2c2c0ff8923cc136a517af74aaa187f1b9f3e17ff370d0625ede84
+            tar xzf "$d/kustomize.tgz" -C "$d" kustomize; for f in hack/gpg-wrapper.sh hack/git-verify-wrapper.sh entrypoint.sh; do curl -fsSL -o "$d/${f##*/}" "$raw/$f"; done
+            docker build -q -t "$img" -f images/argocd/Dockerfile "$d" > /dev/null; }
+        fi
+        CLUSTER=$name ./cluster load "$img" redis:8.2.3-alpine
+        kubectl create namespace argocd --dry-run=client -o yaml | kubectl apply -f - > /dev/null
+        # 로그인(dex), 알림, ApplicationSet은 이 책의 실습에 안 써서 꺼 둬요
+        sed "s#quay.io/argoproj/argocd:v3.2.0#$img#; s#public.ecr.aws/docker/library/redis:8.2.2-alpine#redis:8.2.3-alpine#; s#imagePullPolicy: Always#imagePullPolicy: IfNotPresent#" "$d/install.yaml" | kubectl -n argocd apply --server-side --force-conflicts -f - > /dev/null
+        kubectl -n argocd scale deploy argocd-dex-server argocd-notifications-controller argocd-applicationset-controller --replicas=0 > /dev/null
+        # git 서버는 클러스터 밖, 도커의 kind 네트워크에 있어요
+        docker image inspect lab/git:dev > /dev/null 2>&1 || docker build -q -t lab/git:dev images/git > /dev/null
+        docker inspect if-git > /dev/null 2>&1 || docker run -d --name if-git --network kind -p 127.0.0.1::80 lab/git:dev > /dev/null
+        for w in deploy/argocd-repo-server deploy/argocd-server deploy/argocd-redis statefulset/argocd-application-controller; do kubectl -n argocd rollout status $w --timeout=180s > /dev/null; done; echo "얹었어요: Argo CD 3.2.0";;
+  secrets) export KUBECONFIG=$PWD/$dir/config; d=.runtime/dl/eso; mkdir -p "$d"; v=3.0.0; tgz=$d/external-secrets-$v.tgz; es=https://github.com/external-secrets/external-secrets
+        kubectl -n external-secrets get deploy external-secrets > /dev/null 2>&1 && exit 0
+        [ -s "$tgz" ] || curl -fsSL -o "$tgz" "$es/releases/download/helm-chart-$v/external-secrets-$v.tgz"
+        echo "94fd12937d82a2c26b809b1bf4b1d1425f89ee10d9e9ff420d45891f3cbed56a  $tgz" | sha256sum -c --quiet || exit 1
+        img=ghcr.io/external-secrets/external-secrets:v$v
+        if ! docker image inspect "$img" > /dev/null 2>&1 && ! docker pull -q "$img" > /dev/null 2>&1; then      # 못 받으면 같은 판의 소스를 Go 1.27로 빌드해요. AWS 쪽만 넣어요
+          img=lab/external-secrets:v$v
+          [ -s "$d/external-secrets" ] || { git clone -q --depth 1 --branch "v$v" "$es" "$d/src" && (cd "$d/src" && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -tags aws -o ../external-secrets main.go); } || exit 1
+          docker image inspect "$img" > /dev/null 2>&1 || printf 'FROM scratch\nCOPY external-secrets /bin/external-secrets\nUSER 65534\nENTRYPOINT ["/bin/external-secrets"]\n' | docker build -q -t "$img" -f - "$d" > /dev/null
+        fi
+        CLUSTER=$name ./cluster load "$img"; kubectl create namespace external-secrets --dry-run=client -o yaml | kubectl apply -f - > /dev/null
+        helm template external-secrets "$tgz" -n external-secrets --kube-version 1.35.0 --include-crds --set webhook.create=false --set certController.create=false --set crds.conversion.enabled=false \
+          --set image.repository="${img%:*}" --set image.tag="${img##*:}" --set "extraEnv[0].name=AWS_SSM_ENDPOINT" --set "extraEnv[0].value=http://if-aws:5000" | kubectl apply --server-side -f - > /dev/null      # 진짜 AWS가 아니라 가짜(if-aws)에게 물어요
+        kubectl -n external-secrets rollout status deploy/external-secrets --timeout=120s > /dev/null; echo "얹었어요: External Secrets $v";;
+  down) kind delete cluster --name "if-$name" --kubeconfig "$dir/config" -q; rm -rf "$dir"; echo "지웠어요: if-$name";;
+  *)    sed -n 2,13p "$0"; exit 2;;
+esac

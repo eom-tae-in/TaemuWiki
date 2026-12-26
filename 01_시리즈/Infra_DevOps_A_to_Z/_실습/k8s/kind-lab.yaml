@@ -1,0 +1,21 @@
+# 실습용 클러스터: 관리 노드 하나, 일하는 노드 둘
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+  - role: worker
+    labels: {topology.kubernetes.io/zone: zone-a}
+  - role: worker
+    labels: {topology.kubernetes.io/zone: zone-b}
+kubeadmConfigPatches:
+  - |
+    kind: KubeletConfiguration
+    # 이 책의 실습 컴퓨터는 옛 cgroup v1이라 켰어요. v2라면 없어도 돼요
+    failCgroupV1: false
+    # 노드에 이미 있는 이미지는 창고에 다시 묻지 않아요. 실습은 이미지를 손으로 넣거든요. 운영은 기본값을 써요 (37장)
+    imagePullCredentialsVerificationPolicy: NeverVerify
+containerdConfigPatches:
+  - |-
+    # 권한이 좁은 가상 머신에서도 켜지게 해요. 보통의 도커에서는 없어도 돼요
+    [plugins."io.containerd.cri.v1.runtime"]
+      restrict_oom_score_adj = true

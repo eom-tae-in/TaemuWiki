@@ -1,0 +1,19 @@
+groups:
+  - name: map-extra
+    interval: 1m
+    rules:
+      #region few
+      - alert: MapFailuresFew                  # 요청이 적어도, 실패가 쌓이면
+        expr: |
+          sum by (job) (
+            increase(lab_map_requests_total{job="ride",outcome="failed"}[30m])) >= 5
+          unless on (job)
+          sum by (job) (
+            rate(lab_map_requests_total{job="ride",outcome="ok"}[30m])) > 0
+        for: 2m
+        labels: { severity: warning }
+      - alert: MapNotMeasured                  # 재는 것 자체가 끊기면
+        expr: up{job="ride"} == 0 or absent(up{job="ride"})
+        for: 2m
+        labels: { severity: critical }
+      #endregion few

@@ -1,0 +1,23 @@
+rule_files: [ rules-extra.yml ]
+evaluation_interval: 1m
+tests:
+  - name: 1분에 한 번, 모두 실패
+    interval: 1m
+    input_series:
+      - { series: 'lab_map_requests_total{job="ride",outcome="failed"}', values: '0+1x20' }
+      - { series: 'up{job="ride"}', values: '1x20' }
+    alert_rule_test:
+      - { eval_time: 3m, alertname: MapFailuresFew, exp_alerts: [] }
+      - { eval_time: 12m, alertname: MapFailuresFew, exp_alerts: [ { exp_labels: { job: ride, severity: warning } } ] }
+      - { eval_time: 12m, alertname: MapNotMeasured, exp_alerts: [] }
+  - name: 5분에 수집이 끊김
+    interval: 1m
+    input_series: [ { series: 'up{job="ride"}', values: '1 1 1 1 1 0x10' } ]
+    alert_rule_test:
+      - { eval_time: 6m, alertname: MapNotMeasured, exp_alerts: [] }
+      - { eval_time: 8m, alertname: MapNotMeasured, exp_alerts: [ { exp_labels: { job: ride, severity: critical } } ] }
+  - name: 대상이 목록에서 사라짐
+    interval: 1m
+    input_series: [ { series: 'up{job="other"}', values: '1x10' } ]
+    alert_rule_test:
+      - { eval_time: 3m, alertname: MapNotMeasured, exp_alerts: [ { exp_labels: { job: ride, severity: critical } } ] }

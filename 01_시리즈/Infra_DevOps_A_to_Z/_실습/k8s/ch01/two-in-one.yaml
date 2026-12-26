@@ -1,0 +1,31 @@
+# Pod 하나에 컨테이너 둘: 지도 앱과, 앱의 기록을 읽는 보조 컨테이너
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ride
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: ride}
+  template:
+    metadata:
+      labels: {app: ride}
+    spec:
+      terminationGracePeriodSeconds: 5
+      tolerations:                        # 노드가 사라지면 5초 뒤에 옮겨요(기본은 300초)
+        - {key: node.kubernetes.io/unreachable, operator: Exists, effect: NoExecute, tolerationSeconds: 5}
+        - {key: node.kubernetes.io/not-ready, operator: Exists, effect: NoExecute, tolerationSeconds: 5}
+      containers:
+        - name: app
+          image: lab/ride-api:build-001
+          imagePullPolicy: IfNotPresent
+          env: [{name: RELEASE_ID, value: r1}, {name: MAP_ENABLED, value: "true"}]
+          volumeMounts: [{name: shared, mountPath: /shared}]
+        - name: helper
+          image: busybox:1.37
+          imagePullPolicy: IfNotPresent
+          command: [sh, -c, "trap 'exit 0' TERM; while :; do sleep 1; done"]
+          volumeMounts: [{name: shared, mountPath: /shared}]
+      volumes:
+        - name: shared
+          emptyDir: {}

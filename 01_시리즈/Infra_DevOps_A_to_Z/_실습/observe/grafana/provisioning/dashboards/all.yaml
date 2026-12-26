@@ -1,0 +1,2 @@
+apiVersion: 1
+providers: [ { name: boards, type: file, options: { path: /boards } } ]

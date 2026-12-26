@@ -1,0 +1,39 @@
+name: jobs
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions: {}                       # 기본은 아무 권한도 없이
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps: [{ run: 'sleep 2; test "$BREAK" != test' }]
+  lint:
+    runs-on: ubuntu-latest
+    steps: [{ run: 'test "$BREAK" != lint' }]
+  image:
+    needs: [test, lint]               # 둘 다 통과해야 시작해요
+    runs-on: ubuntu-latest
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+    steps:
+      - id: build
+        run: echo "digest=sha256:0a1b2c" >> "$GITHUB_OUTPUT"
+  promote:
+    needs: image
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          DIGEST: ${{ needs.image.outputs.digest }}
+        run: echo "설정 저장소에 $DIGEST 를 적어요"
+#region gate
+  gate:                               # 필수 검사로 지정할 것은 이것 하나
+    needs: [test, lint, image]
+    if: always()                      # 앞이 실패해도 꼭 돌아요
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: test "$RESULTS" = 'success success success'
+#endregion gate
