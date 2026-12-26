@@ -1,0 +1,3 @@
+동작,방법,길,본인,관리자,운영자,조건과 정할 사람
+반납 요청,POST,/regions/A/rentals/{대여}/return-requests,O,△,O,
+보상 내역,GET,/regions/A/compensations,200,200,미정 403,나중에 논의

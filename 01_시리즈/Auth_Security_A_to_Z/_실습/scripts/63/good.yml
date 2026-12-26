@@ -1,0 +1,22 @@
+# 커밋 번호는 예시예요. 그 저장소에서 직접 확인해 넣어요
+name: deploy
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@0123456789abcdef0123456789abcdef01234567
+      - run: ./mvnw --batch-mode verify
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment: production      # 사람이 승인해야 열려요
+    permissions:
+      contents: read
+      id-token: write            # 저장한 키 대신 짧은 자격을 받아요
+    steps:
+      - run: ./deploy.sh
