@@ -1,0 +1,62 @@
+# 통합 프로젝트에 관측을 얹어요. `OBSERVE=1 ./cap up`이 compose.yaml 위에 이 파일을 겹쳐요
+x-agent: &agent
+  volumes: ["${AGENT:-../.tools/otel-agent.jar}:/otel/agent.jar:ro"]
+#region agent
+x-otel: &otel
+  # 코드를 안 고치고 요청과 SQL을 span으로 남겨요
+  JAVA_TOOL_OPTIONS: "-javaagent:/otel/agent.jar"
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel:4318
+  OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+  OTEL_METRICS_EXPORTER: none             # 지표는 프로메테우스가 가져가요
+  OTEL_INSTRUMENTATION_HTTP_SERVER_CAPTURE_REQUEST_HEADERS: x-request-id
+#endregion agent
+services:
+  api-r1:
+    <<: *agent
+    environment: { <<: *otel, OTEL_SERVICE_NAME: api, OTEL_RESOURCE_ATTRIBUTES: service.version=r1 }
+  api-r2:
+    <<: *agent
+    environment: { <<: *otel, OTEL_SERVICE_NAME: api, OTEL_RESOURCE_ATTRIBUTES: service.version=r2 }
+  worker:
+    <<: *agent
+    environment: { <<: *otel, OTEL_SERVICE_NAME: worker, OTEL_RESOURCE_ATTRIBUTES: service.version=r1 }
+  device:
+    <<: *agent
+    environment: { <<: *otel, OTEL_SERVICE_NAME: device, OTEL_RESOURCE_ATTRIBUTES: service.version=r1 }
+  otel:
+    image: otel/opentelemetry-collector-contrib:0.140.0
+    command: ["--config=/etc/otel.yaml"]
+    volumes: ["../observe/otel.yaml:/etc/otel.yaml:ro"]
+    depends_on: [tempo, loki]
+  tempo:
+    image: grafana/tempo:2.9.0
+    command: ["-config.file=/etc/tempo.yaml"]
+    volumes: ["../observe/tempo.yaml:/etc/tempo.yaml:ro"]
+    tmpfs: ["/var/tempo:mode=1777"]
+    ports: ["127.0.0.1::3200"]
+  loki:
+    image: grafana/loki:3.6.0
+    command: ["-config.file=/etc/loki.yaml"]
+    volumes: ["../observe/loki.yaml:/etc/loki.yaml:ro"]
+    tmpfs: ["/loki:mode=1777"]
+    ports: ["127.0.0.1::3100"]
+  prometheus:
+    image: prom/prometheus:v2.53.3
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus", "--web.enable-lifecycle", "--enable-feature=exemplar-storage"]
+    volumes: ["../observe/prometheus:/etc/prometheus:ro"]
+    ports: ["127.0.0.1::9090"]
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    command: ["--config.file=/etc/alertmanager.yml", "--storage.path=/alertmanager", "--cluster.listen-address="]
+    volumes: ["../observe/alertmanager.yml:/etc/alertmanager.yml:ro"]
+    ports: ["127.0.0.1::9093"]
+  inbox:                      # 문자나 메신저 대신, 받은 경보를 적기만 해요. 밖으로 안 나가요
+    image: python:3.12-alpine
+    command: ["python", "-u", "/inbox.py"]
+    volumes: ["../observe/inbox.py:/inbox.py:ro"]
+    ports: ["127.0.0.1::8080"]
+  grafana:
+    image: grafana/grafana:12.3.0
+    environment: { GF_AUTH_ANONYMOUS_ENABLED: "true", GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer, GF_ANALYTICS_REPORTING_ENABLED: "false", GF_ANALYTICS_CHECK_FOR_UPDATES: "false", GF_PLUGINS_PREINSTALL_DISABLED: "true", GF_USERS_DEFAULT_THEME: light }
+    volumes: ["../observe/grafana/provisioning:/etc/grafana/provisioning:ro", "../observe/grafana/boards:/boards:ro"]
+    ports: ["127.0.0.1::3000"]

@@ -1,0 +1,19 @@
+#region project
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata: { name: pebble, namespace: argocd }
+spec:                                       # 이 저장소에서, 이 이름공간에만
+  sourceRepos: [ "http://if-git/pebble-deploy.git" ]
+  destinations: [ { server: https://kubernetes.default.svc, namespace: pebble } ]
+#endregion project
+---
+#region app
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: { name: pebble, namespace: argocd }
+spec:
+  project: pebble
+  source: { repoURL: "http://if-git/pebble-deploy.git", targetRevision: main, path: overlays/lab }
+  destination: { server: https://kubernetes.default.svc, namespace: pebble }
+  syncPolicy: { automated: { prune: true, selfHeal: true }, retry: { limit: 0 } }
+#endregion app
