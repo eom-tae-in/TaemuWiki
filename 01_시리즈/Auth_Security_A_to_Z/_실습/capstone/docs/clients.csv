@@ -1,0 +1,4 @@
+이름,누가 쓰나,종류,로그인,청할 수 있는 범위,토큰을 두는 곳,갱신,끊는 법,돌아올 주소
+ride-mobile,시민과 기사의 전화 앱,공개(비밀값 없음),전화의 브라우저에서 코드와 PKCE,rental.read rental.return rental.rent work.move,전화의 안전한 저장소(키체인·키스토어),앱이 직접. 한 번 쓰면 새것으로 바뀜,앱에서 로그아웃하거나 본인이 기기 하나 또는 모두 끊기,https://app.example.test/callback
+ride-web,시민과 직원의 웹 화면을 맡은 화면 서버,비밀(서버가 비밀값을 가짐),브라우저에서 코드와 PKCE,rental.read rental.return region.manage rental.inspect,화면 서버의 세션. 브라우저에는 세션 쿠키만,화면 서버가 대신,화면에서 로그아웃하거나 본인이 끊기,https://web.example.test/login/oauth2/code/ride
+ride-rental-api,로그인이 살아 있는지 묻는 대여 서비스,비밀(서버가 비밀값을 가짐),사람의 로그인 없음,없음,해당 없음(토큰을 받지 않고 묻기만 함),해당 없음,운영자가 비밀값을 바꿈,없음
