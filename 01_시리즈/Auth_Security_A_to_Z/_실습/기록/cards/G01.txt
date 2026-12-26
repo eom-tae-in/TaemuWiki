@@ -1,0 +1,26 @@
+== ./run cards.Access#G01
+누가  범위                    한 일         답    DB                        본문
+u1    read                    A의 R1 보기   200   적힌 요청 0건             {"tenant":"A","rentalId":"R1","bike":"B17","requested":false}
+u2    read                    A의 R1 보기   404   적힌 요청 0건             본문 없음
+u1    read                    A의 R2 보기   404   적힌 요청 0건             본문 없음
+== ./run ch56.Fields
+u1이 자기 정보를 볼 때 응답에 있는 칸
+  표 그대로    id nickname no phone points riskscore role staffmemo
+  정해 둔 칸   nickname points
+
+u1이 별명을 바꾸면서 role과 points를 끼워 보냄
+                            답    role        points
+표 그대로 받음              200   MANAGER     99999
+고칠 칸만 받음              200   RIDER       320
+모르는 칸이면 거절          400   RIDER       320
+
+u1의 대여는 2건, 모두 4건         길마다 따로             한곳에서
+남의 R2 한 건                     안 보임                 안 보임
+목록                              2건                     2건
+건수                              4건                     2건
+상담원 메모가 '부정'으로 시작     1건 있음                400
+내려받기의 줄과 칸                4줄, 7칸                2줄, 4칸
+
+같은 R1을 두 사람이 볼 때의 칸
+  u1(빌린 사람)     id bike startedat fee
+  m1(지역 관리자)   id bike startedat rider staffmemo

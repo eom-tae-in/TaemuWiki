@@ -1,0 +1,7 @@
+== ./run cards.Tokens#F03
+보낸 토큰                             답    WWW-Authenticate의 오류
+지금 되는 토큰                        200   -
+10분 전에 끝남                        401   invalid_token
+10분 뒤부터                           401   invalid_token
+30초 전에 끝남                        200   -
+시간은 맞고 소속이 끝난 u1            404   -

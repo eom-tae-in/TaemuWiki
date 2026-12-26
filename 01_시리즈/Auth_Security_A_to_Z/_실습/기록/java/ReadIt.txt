@@ -1,0 +1,21 @@
+첫 칸       키 없이 읽은 값
+typ         at+jwt
+alg         RS256
+
+가운데 칸   키 없이 읽은 값
+iss         https://auth.example.test
+sub         u1
+client_id   ride-mobile
+scope       rental.read
+aud         https://rental.example.test
+
+보낸 토큰               읽기만          토큰이 시키는 대로  정해 둔 대로
+그대로                  rental.read     rental.read         rental.read
+범위를 반납으로 고침    rental.return   거절                거절
+서명 없음(alg none)     rental.return   rental.return       거절
+공개키로 만든 HS256     rental.return   rental.return       거절
+
+토큰의 모양               칸 수   글자    키 없이 sub 읽기
+서명한 JWT(JWS)           3       746     u1
+암호화한 JWT(JWE)         5       1430    못 읽음
+뜻 없는 글자(불투명)      1       43      뜻이 없음

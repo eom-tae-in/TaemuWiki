@@ -1,0 +1,6 @@
+켠 확인 정상       훔친 코드 끼우기        남의 코드로 로그인시키기  옛 ID 토큰 끼우기
+없음    u1 로그인  u1로 로그인됨           u2로 로그인됨             u1로 로그인됨
+state만 u1 로그인  u1로 로그인됨           state에서 멈춤            u1로 로그인됨
+PKCE만  u1 로그인  PKCE에서 멈춤           PKCE에서 멈춤             u1로 로그인됨
+nonce만 u1 로그인  nonce에서 멈춤          nonce에서 멈춤            nonce에서 멈춤
+셋 다   u1 로그인  PKCE에서 멈춤           state에서 멈춤            nonce에서 멈춤

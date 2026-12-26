@@ -1,0 +1,30 @@
+MVC: 물어본 것                                  기억      실제
+아무것도 안 적으면 /open은                      열림      401 막힘
+로그인한 u1의 POST는                            200       401 (원래 403)
+세션 쿠키의 HttpOnly                            있음      있음
+세션 쿠키의 Secure (http로 온 요청)             있음      없음
+세션 쿠키의 SameSite                            Lax       안 적음
+HSTS 머리글 (http로 온 요청)                    있음      없음
+CSP 머리글                                      있음      없음
+새로 저장하는 비밀번호의 방식                   SHA-256   {bcrypt}
+내 사슬에 규칙을 안 적으면 로그인 없이 /open은  막힘      200 열림
+@PreAuthorize만 적은 /admin을 로그인 없이       막힘      200 열림
+  @EnableMethodSecurity를 더하면                막힘      401 막힘
+
+u1이 로그인한 요청에서 '지금 누구?'         MVC           WebFlux
+SecurityContextHolder                       u1            비어 있음
+ReactiveSecurityContextHolder               -             u1
+다른 스레드로 넘어간 뒤                     비어 있음     u1
+Callable을 돌려줌                           u1            -
+흐름 밖에서 따로 시작한 일(subscribe)       -             비어 있음
+
+WebFlux에서 u1이 관리자 메서드를            Mono          보통 값
+메서드 보안을 안 켬                         200           200
+@EnableMethodSecurity (서블릿용)            401           401
+@EnableReactiveMethodSecurity               403           500
+
+처음 설정에서 적어 둔 사실 5가지
+  필터 12개, 머리글 4개
+누가 설정 한 줄을 바꾼 뒤 달라진 것
+  머리글 x-frame-options: 빠진 것 DENY
+  문 1의 필터: 빠진 것 Csrf

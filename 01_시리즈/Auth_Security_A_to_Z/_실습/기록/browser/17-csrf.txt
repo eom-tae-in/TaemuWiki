@@ -1,0 +1,11 @@
+문과 세션 쿠키                                알림 메일             답
+CSRF 확인을 끔, SameSite=None                 도둑의 메일로 바뀜    200
+CSRF 확인을 끔, SameSite=Lax                  그대로                302
+같은 것을 blog.example.test에서               도둑의 메일로 바뀜    200
+CSRF 확인을 켬, SameSite=None                 그대로                403
+CSRF 확인을 켬, blog.example.test에서         그대로                403
+Sec-Fetch-Site를 봄, blog.example.test에서    그대로                403
+CSRF 확인을 켰지만 GET으로 바꾸는 주소        도둑의 메일로 바뀜    200
+JWT를 쿠키에 담고 확인을 끔                   도둑의 메일로 바뀜    200
+JWT를 머리글로 받는 문(세션 설정은 안 적음)   도둑의 메일로 바뀜    200
+JWT를 머리글로 받는 문, STATELESS             그대로                401

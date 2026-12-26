@@ -1,0 +1,12 @@
+== ./run scripts/C06-report
+통과 RentalTest directMethodWithoutWriteScopeIsDenied 
+통과 RentalTest localManagerCanReadButCannotReturn 
+통과 RentalTest outsideViewHasSameStatusAsAbsent 
+통과 RentalTest sameTokenAfterMembershipEnds 
+통과 RentalTest mockPrincipalIsNotAValidatedJwt 
+통과 RentalTest onlyOwnerCanRequestAndOnlyOneRowChanges 
+통과 RentalTest ownerReadsOnlyPublicFields 
+통과 RentalTest readScopeAloneCannotRequestReturn 
+통과 RentalTest sameLocalIdResolvesInsideTenant 
+시험 9개, 실패 0개
+원출력에 토큰 모양의 글자가 있나: 없음 / 이 보고서에는 넣지 않았어요

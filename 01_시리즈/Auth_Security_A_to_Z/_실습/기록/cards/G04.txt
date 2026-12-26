@@ -1,0 +1,8 @@
+== ./run cards.Access#G04
+누가  범위                    한 일         답    DB                        본문
+u1    read return             A의 R1 보기   200   적힌 요청 0건             {"tenant":"A","rentalId":"R1","bike":"B17","requested":false}
+-- A 지역 소속을 끝냄: 1줄
+u1    read return             A의 R1 보기   404   적힌 요청 0건             본문 없음
+u1    read return             A의 R1 반납   404   적힌 요청 0건             본문 없음
+-- 소속을 되살림: 1줄
+u1    read return             A의 R1 보기   200   적힌 요청 0건             {"tenant":"A","rentalId":"R1","bike":"B17","requested":false}

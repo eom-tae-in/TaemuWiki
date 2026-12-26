@@ -1,0 +1,9 @@
+== ./run ch60.Events#K05
+
+10분 동안               요청  401  403  404  횟수  몫    평소보다 는 것
+평소                    180   4    0    0    -     -     READ A EXPIRED 4/120
+행사로 5배              900   20   0    0    울림  -     -
+한 대만 다른 키         180   57   0    0    울림  울림  READ B BAD_SIGNATURE 14/40
+포털이 CSRF 값을 뺌     540   12   60   0    울림  울림  PORTAL_EDIT - CSRF 60/60
+B 지역 소속이 빠짐      360   8    0    80   울림  울림  READ B NOT_VISIBLE 80/80
+새벽, 4건 가운데 3건    4     3    0    0    -     -     READ A EXPIRED 3/4

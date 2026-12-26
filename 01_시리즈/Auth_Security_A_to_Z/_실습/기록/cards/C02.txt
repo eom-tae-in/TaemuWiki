@@ -1,0 +1,8 @@
+== ./run scripts/lab10-maven
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0 · TokenTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0 · CodeFlowTest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0 · PortalTest
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0 · RentalTest
+Tests run: 30, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+원본 파일: 19개가 처음 꺼낸 그대로

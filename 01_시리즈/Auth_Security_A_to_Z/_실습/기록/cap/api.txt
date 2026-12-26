@@ -1,0 +1,205 @@
+== 계약의 진짜 요청과 응답. 토큰과 번호는 이름표로 바꿈
+
+# 코드를 토큰으로
+POST /oauth2/token
+grant_type=authorization_code&client_id=ride-mobile
+&code=(코드)&code_verifier=(검증값)&redirect_uri=(등록한 주소)
+→ 200
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+{
+  "access_token": "(액세스 토큰)",
+  "refresh_token": "(갱신 토큰)",
+  "scope": "rental.rent rental.read openid rental.return",
+  "id_token": "(ID 토큰)",
+  "token_type": "Bearer",
+  "expires_in": 19
+}
+
+# 갱신
+POST /oauth2/token
+grant_type=refresh_token&client_id=ride-mobile
+&refresh_token=(갱신 토큰)
+→ 200
+{
+  "access_token": "(액세스 토큰)",
+  "refresh_token": "(갱신 토큰)",
+  "scope": "rental.rent rental.read openid rental.return",
+  "id_token": "(ID 토큰)",
+  "token_type": "Bearer",
+  "expires_in": 19
+}
+
+# 빌린 사람이 보는 대여
+GET /regions/A/rentals/RT2
+Authorization: Bearer (액세스 토큰)
+→ 200
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+{
+  "region": "A",
+  "id": "RT2",
+  "bike": "T2",
+  "state": "ACTIVE",
+  "fee": null
+}
+
+# 지역 관리자가 보는 같은 대여
+GET /regions/A/rentals/RT2
+Authorization: Bearer (액세스 토큰)
+→ 200
+{
+  "region": "A",
+  "id": "RT2",
+  "bike": "T2",
+  "state": "ACTIVE",
+  "rider": "r**"
+}
+
+# 새로 빌리기
+POST /regions/A/rentals
+Authorization: Bearer (액세스 토큰)
+Idempotency-Key: (요청 번호)
+{"bike":"T3"}
+→ 201
+{
+  "region": "A",
+  "id": "(새 번호)",
+  "bike": "T3",
+  "state": "ACTIVE",
+  "fee": null
+}
+
+# 같은 번호로 한 번 더
+POST /regions/A/rentals
+Authorization: Bearer (액세스 토큰)
+Idempotency-Key: (요청 번호)
+{"bike":"T3"}
+→ 200
+{
+  "region": "A",
+  "id": "(새 번호)",
+  "bike": "T3",
+  "state": "ACTIVE",
+  "fee": null
+}
+
+# 그사이 나간 자전거
+POST /regions/A/rentals
+Authorization: Bearer (액세스 토큰)
+Idempotency-Key: (요청 번호)
+{"bike":"T3"}
+→ 409
+{
+  "timestamp": "(시각)",
+  "status": 409,
+  "error": "Conflict",
+  "path": "/regions/A/rentals"
+}
+
+# 반납
+POST /regions/A/rentals/RT2/return-requests
+Authorization: Bearer (액세스 토큰)
+→ 202
+{"state": "RETURNING"}
+
+# 끝난 뒤 한 번 더 반납
+POST /regions/A/rentals/RT2/return-requests
+Authorization: Bearer (액세스 토큰)
+→ 200
+{"state": "CLOSED"}
+
+# 토큰 없이
+GET /regions/A/rentals
+→ 401
+WWW-Authenticate: Bearer
+  resource_metadata="/.well-known/oauth-protected-resource"
+
+# 못 받는 토큰(ID 토큰)
+GET /regions/A/rentals
+Authorization: Bearer (ID 토큰)
+→ 401
+WWW-Authenticate: Bearer error="invalid_token",
+  error_description="(영어 설명)",
+  error_uri="https://tools.ietf.org/html/rfc6750#section-3.1",
+  resource_metadata="/.well-known/oauth-protected-resource"
+
+# 범위가 없음(관리자의 반납)
+POST /regions/A/rentals/RT2/return-requests
+Authorization: Bearer (액세스 토큰)
+→ 403
+WWW-Authenticate: Bearer error="insufficient_scope",
+  error_description="(영어 설명)",
+  error_uri="https://tools.ietf.org/html/rfc6750#section-3.1"
+
+# 남의 대여
+GET /regions/A/rentals/RT6
+Authorization: Bearer (액세스 토큰)
+→ 404
+{
+  "timestamp": "(시각)",
+  "status": 404,
+  "error": "Not Found",
+  "path": "/regions/A/rentals/RT6"
+}
+
+# 없는 대여
+GET /regions/A/rentals/R-none
+Authorization: Bearer (액세스 토큰)
+→ 404
+{
+  "timestamp": "(시각)",
+  "status": 404,
+  "error": "Not Found",
+  "path": "/regions/A/rentals/R-none"
+}
+
+# 까닭 없는 위임
+POST /delegations
+Authorization: Bearer (액세스 토큰)
+{"region":"A","purpose":"","minutes":10}
+→ 400
+{
+  "timestamp": "(시각)",
+  "status": 400,
+  "error": "Bad Request",
+  "path": "/delegations"
+}
+
+# 오래된 로그인으로 승인
+POST /delegations/(번호)/approve
+Authorization: Bearer (액세스 토큰)
+→ 401
+WWW-Authenticate: Bearer error="insufficient_user_authentication", max_age="300"
+
+# 끊었다는 알림의 문에 액세스 토큰을 보냄
+POST /internal/events
+(액세스 토큰)
+→ 401
+
+# 다른 서비스 앞으로 온 알림을 보냄
+POST /internal/events
+(aud가 화면 서버인 알림)
+→ 401
+
+# 이어진 연결
+GET /me/stream
+Authorization: Bearer (액세스 토큰)
+→ 200
+data:open
+:beat
+(서버가 연결을 닫음)
+
+# 이미 쓴 갱신 토큰을 한 번 더
+POST /oauth2/token
+grant_type=refresh_token&client_id=ride-mobile
+&refresh_token=(이미 쓴 갱신 토큰)
+→ 400
+{"error": "invalid_grant"}
+
+# 그 뒤에는 새 갱신 토큰도
+POST /oauth2/token
+grant_type=refresh_token&client_id=ride-mobile
+&refresh_token=(새 갱신 토큰)
+→ 400
+{"error": "invalid_grant"}
+
+바란 것과 모두 같아요

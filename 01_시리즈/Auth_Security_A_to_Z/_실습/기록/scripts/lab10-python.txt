@@ -1,0 +1,27 @@
+# python3.12 quick.py
+not signed in 401
+own rental 200
+no write scope 403
+same region, other rider 404
+other region, same id 404
+local manager reads 200
+manager requests return 404
+owner requests return 204
+membership removed 404
+# python3.12 identity.py
+fresh confirmation missing NEED_CONFIRMATION
+first link LINKED
+repeat link LINKED
+other issuer same sub LINKED
+different account CONFLICT
+links 2
+# python3.12 rotation.py
+lost response: phone=closed tablet=active
+race: rotated=1 reuse=1 usable_phone_successors=0
+failed insert: initial marker usable after rollback
+# python3.12 channel.py
+subscription: A allowed B denied, removal drops A
+expiration: t59 deliver t60 closed
+logout: phone only, then all devices closed
+# python3.12 audit.py
+decision events=5 fields=4 invalid combinations rejected=4

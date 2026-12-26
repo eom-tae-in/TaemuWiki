@@ -1,0 +1,7 @@
+토큰                              /wrong/link   /right/link
+방금 로그인                       204           204
+2시간 전 로그인, 방금 갱신        204           401
+로그인 시각을 안 적은 토큰        204           401
+
+거절할 때 붙인 WWW-Authenticate:
+  Bearer error="insufficient_user_authentication", max_age=300

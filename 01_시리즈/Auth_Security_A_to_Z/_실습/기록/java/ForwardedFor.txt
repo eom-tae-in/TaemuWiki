@@ -1,0 +1,5 @@
+forward-headers-strategy          서버가 본 주소
+none                              127.0.0.1 http 127.0.0.1
+framework                         203.0.113.9 https bank.example.test
+native                            203.0.113.9 https bank.example.test
+native, 믿을 중계기 10.0.0.7만    127.0.0.1 http 127.0.0.1

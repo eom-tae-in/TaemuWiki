@@ -1,0 +1,5 @@
+== ./run cards.Portal#D01
+한 일                                         결과
+로그인 전 /portal                             302
+세션 번호                                     바뀜
+로그인 뒤 /portal                             200

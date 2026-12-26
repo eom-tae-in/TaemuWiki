@@ -1,0 +1,14 @@
+== ./run ch20.WhichChain
+문 3개, 필터 수 [25, 13, 15]
+요청                                 고른 문   답    마지막으로 간 필터
+/oauth2/jwks                         인가 서버 200   NimbusJwkSetEndpointFilter
+/api/tenants/A/rentals/R1            대여 API  401   AuthorizationFilter
+/portal                              포털      302   AuthorizationFilter
+/typo                                포털      302   AuthorizationFilter
+/api/tenants/A/rentals/R1 + 토큰     대여 API  200   컨트롤러 쪽으로
+/api/typo + 토큰                     대여 API  403   AuthorizationFilter
+
+문의 순서                     로그인 안 하고 관리자 목록    어느 문에도 없는 주소
+넓은 문이 먼저                200 회원 목록                 200 ok
+좁은 문이 먼저 + 나머지 닫음  403                           403
+모든 요청을 받는 문이 먼저면: 서버가 안 켜짐(UnreachableFilterChainException)

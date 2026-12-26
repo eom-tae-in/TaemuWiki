@@ -1,0 +1,7 @@
+== ./run cards.Portal#D05
+요청                                    답      Access-Control-Allow-Origin
+web이 미리 묻기                         200     https://web.example.test
+evil이 미리 묻기                        403     없음
+web이 토큰 없이 GET                     401     https://web.example.test
+evil이 토큰 없이 GET                    403     없음
+프로그램이 Origin 없이 토큰으로 GET     200     없음

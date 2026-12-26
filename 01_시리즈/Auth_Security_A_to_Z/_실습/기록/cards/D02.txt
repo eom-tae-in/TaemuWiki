@@ -1,0 +1,5 @@
+== ./run cards.Portal#D02
+한 일                                         답
+세션으로 /portal                              200
+같은 세션으로 /api/…/R1                       401
+액세스 토큰으로 /api/…/R1                     200

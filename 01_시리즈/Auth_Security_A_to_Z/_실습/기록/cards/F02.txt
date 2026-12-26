@@ -1,0 +1,7 @@
+== ./run cards.Tokens#F02
+보낸 토큰                             답    WWW-Authenticate의 오류
+그대로                                200   -
+발급자만 다름                         401   invalid_token
+대상만 다름                           401   invalid_token
+종류만 다름(JWT)                      401   invalid_token
+클라이언트만 다름                     401   invalid_token

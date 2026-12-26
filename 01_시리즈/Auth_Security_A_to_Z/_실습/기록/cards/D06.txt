@@ -1,0 +1,18 @@
+== ./run browser/10-cookies
+쿠키      같은곳    /api/x   포트만    하위이름  http로  남링크    남폼    fetch
+plain     보냄      보냄     보냄      -         보냄    보냄      보냄    -
+domain    보냄      보냄     보냄      보냄      보냄    보냄      보냄    -
+path      -         보냄     -         -         -       -         -       -
+secure    보냄      보냄     보냄      -         -       보냄      보냄    -
+lax       보냄      보냄     보냄      -         보냄    보냄      -       -
+strict    보냄      보냄     보냄      -         보냄    -         -       -
+none      보냄      보냄     보냄      -         -       보냄      보냄    보냄
+__Host-id 보냄      보냄     보냄      -         -       보냄      보냄    -
+
+이 페이지의 스크립트가 못 읽는 쿠키: path(길이 달라서), __Host-id(HttpOnly)
+
+쪽    구우려는 쿠키                                     결과
+blog  id=2; Domain=example.test                         저장됨 → .example.test
+blog  __Host-id=2; Domain=example.test; Path=/; Secure  브라우저가 버림
+rent  id=2; SameSite=None                               브라우저가 버림
+rent  id=2; Domain=other.test                           브라우저가 버림

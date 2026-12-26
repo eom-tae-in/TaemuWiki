@@ -1,0 +1,27 @@
+# 스프링의 처음 동작
+거절이 생긴 곳              답   마지막으로 간 곳    본문
+토큰 필터: 망가진 토큰      401  BearerToken…Filter  없음
+주소의 문: 토큰 없음        401  AuthorizationFilter 없음
+주소의 문: 범위 모자람      403  AuthorizationFilter 없음
+메서드의 문: 범위 모자람    403  컨트롤러            없음
+업무 코드의 오류            500  컨트롤러            JSON: status만
+방화벽: 이상한 주소(//)     401  AuthorizationFilter 없음
+
+# 모든 예외를 잡는 처리기를 더함
+거절이 생긴 곳              답   마지막으로 간 곳    본문
+토큰 필터: 망가진 토큰      401  BearerToken…Filter  없음
+주소의 문: 토큰 없음        401  AuthorizationFilter 없음
+주소의 문: 범위 모자람      403  AuthorizationFilter 없음
+메서드의 문: 범위 모자람    500  컨트롤러            서버 오류: Access Denied
+업무 코드의 오류            500  컨트롤러            서버 오류: db.internal 접속 실패
+방화벽: 이상한 주소(//)     401  AuthorizationFilter 없음
+
+# 보안 예외는 되던지고, 본문은 우리 모양으로
+거절이 생긴 곳              답   마지막으로 간 곳    본문
+토큰 필터: 망가진 토큰      401  BearerToken…Filter  JSON: LOGIN_REQUIRED
+주소의 문: 토큰 없음        401  AuthorizationFilter JSON: LOGIN_REQUIRED
+주소의 문: 범위 모자람      403  AuthorizationFilter JSON: NOT_ALLOWED
+메서드의 문: 범위 모자람    403  컨트롤러            JSON: NOT_ALLOWED
+업무 코드의 오류            500  컨트롤러            JSON: 잠시 뒤에 다시 해 주세요
+방화벽: 이상한 주소(//)     400  컨트롤러            JSON: status만
+
