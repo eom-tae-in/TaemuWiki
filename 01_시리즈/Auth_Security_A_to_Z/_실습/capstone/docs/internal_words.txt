@@ -1,0 +1,9 @@
+# 공개 문서에 나오면 안 되는 말. 한 줄에 하나씩, 정규식이에요
+/internal/
+/ops/
+used_refresh|outbox|audit 표|login 표
+RIDE_[A-Z]+
+시계 오차
+한도는? \d+
+키 번호
+담당자?: ?\S+

@@ -1,0 +1,115 @@
+#!/usr/bin/env bash
+# 통합 프로젝트를 켜고, 시험하고, 꺼요. 프로세스 넷이 따로 떠요.
+#   ./cap up            인증 기관, 비밀값, 포트를 새로 만들고 넷을 켜요
+#   ./cap accept [이름]  켜고, 인수 시험을 돌리고, 꺼요. 이름을 주면 그것만 (예: 9 또는 L03)
+#   ./cap browser       켜고, 진짜 브라우저로 로그인해서 반납하고, 꺼요
+#   ./cap boundary      프로세스끼리 서로의 클래스를 쓰지 않는지 봐요
+#   ./cap contract      켜고, 계약 문서와 진짜 문을 견주고, 꺼요
+#   ./cap down          끄고, 만든 키와 비밀값과 DB를 지워요
+cd "$(dirname "$0")" || exit 2
+export LC_ALL="${LC_ALL:-C.UTF-8}"; unset JAVA_TOOL_OPTIONS
+R="$PWD/.runtime${CAP_NAME:+-$CAP_NAME}"; J="${JAVA_HOME:+$JAVA_HOME/bin/}"
+say() { echo "$*" >&2; }
+free() { "${PY:-python3}" - <<'P'
+import socket
+s = [socket.socket() for _ in range(4)]
+for x in s: x.bind(('127.0.0.1', 0))
+print(*(x.getsockname()[1] for x in s))
+P
+}
+certs() {                                   # 이 컴퓨터에서만 쓰는 작은 인증 기관
+  local k="${J}keytool" c=(-storetype PKCS12 -storepass:env STORE_PASSWORD)
+  "$k" -genkeypair -alias ca -keyalg EC -groupname secp256r1 -dname "CN=local lab CA" -ext bc:c -validity 7 -keystore ca.p12 "${c[@]}" || return 1
+  "$k" -exportcert -alias ca -rfc -file ca.crt -keystore ca.p12 "${c[@]}" || return 1
+  "$k" -importcert -noprompt -alias ca -file ca.crt -keystore trust.p12 -storetype PKCS12 -storepass only-public-certs || return 1
+  for h in auth rental web outside; do
+    "$k" -genkeypair -alias it -keyalg EC -groupname secp256r1 -dname "CN=$h.example.test" -keystore $h.p12 "${c[@]}"
+    "$k" -certreq -alias it -file $h.csr -keystore $h.p12 "${c[@]}"
+    "$k" -gencert -alias ca -ext "SAN=dns:$h.example.test" -validity 7 -rfc -infile $h.csr -outfile $h.crt -keystore ca.p12 "${c[@]}"
+    "$k" -importcert -noprompt -alias ca -file ca.crt -keystore $h.p12 "${c[@]}"
+    "$k" -importcert -noprompt -alias it -file $h.crt -keystore $h.p12 "${c[@]}" || return 1
+  done
+}
+secret() { "${PY:-python3}" -c 'import secrets; print(secrets.token_urlsafe(24))'; }
+build() { [ -n "${RUN_BUILT:-}" ] && [ -f target/run.path ] || mvn -q -B -ntp process-classes >&2 || exit 2; }
+run_java() {                                # 껍질을 자바로 바꿔서, 적어 둔 번호가 자바의 번호예요
+  exec "${J}java" -XX:TieredStopAtLevel=1 -Xmx256m -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dh2.bindAddress=127.0.0.1 -Djdk.net.hosts.file="$R/hosts" \
+    -Djavax.net.ssl.trustStore="$R/trust.p12" -Djavax.net.ssl.trustStorePassword=only-public-certs -cp "$PWD/target/classes:$(cat target/run.path)" "$@"
+}
+one() {                                     # 이름 클래스 포트 "알려 줄 설정" [더할 설정]
+  local name=$1 main=$2 port=$3 know=$4 v; shift 4
+  for v in $(compgen -v RIDE_) AUTH_DB API_DB STORE_PASSWORD; do [[ " $know " == *" $v "* ]] || export -n "$v"; done     # 남의 비밀은 안 줘요
+  SERVER_SSL_KEYSTOREPASSWORD="$STORE_PASSWORD" run_java "$main" --server.port="$port" --server.address=127.0.0.1 --server.ssl.key-store="$R/$name.p12" \
+    --server.ssl.key-store-type=PKCS12 --server.servlet.session.cookie.name="__Host-$name" --server.servlet.session.cookie.secure=true --server.servlet.session.cookie.path=/ \
+    --server.servlet.session.cookie.same-site=lax --spring.main.banner-mode=off --logging.level.root=WARN "$@" >> "$R/$name.log" 2>&1 &
+  echo $! > "$R/$name.pid"
+}
+load() { set -a; . "$R/env"; set +a; }
+start() {
+  load; local make=always; [ -z "${KEEP_DB:-}" ] || make=never          # 다시 켤 때는 표를 만들지 않아요
+  case $1 in
+    auth)    one auth capstone.auth.AuthServer "$AUTH_PORT" "RIDE_AUTHURL RIDE_APIURL RIDE_WEBURL RIDE_OUTSIDEURL RIDE_WEBSECRET RIDE_APISECRET RIDE_LABPASSWORD RIDE_ACCESSSECONDS RIDE_KEYFILE RIDE_KEEPBROWSER" \
+               --spring.datasource.url="$AUTH_DB" --spring.sql.init.mode=$make \
+               --spring.sql.init.schema-locations="classpath:auth-schema.sql,classpath:org/springframework/security/oauth2/server/authorization/oauth2-authorization-schema.sql";;
+    rental)  one rental capstone.rental.RentalService "$API_PORT" "RIDE_AUTHURL RIDE_OUTSIDEURL RIDE_APISECRET" \
+               --spring.datasource.url="$API_DB" --spring.sql.init.mode=$make --spring.sql.init.schema-locations=classpath:rental-schema.sql;;
+    web)     one web capstone.web.WebServer "$WEB_PORT" "RIDE_AUTHURL RIDE_APIURL RIDE_WEBSECRET";;
+    outside) one outside capstone.outside.Outside "$OUTSIDE_PORT" "RIDE_OUTSIDEURL";;
+    *) say "모르는 이름: $1"; exit 2;;
+  esac
+}
+port_of() { case $1 in auth) echo "$AUTH_PORT";; rental) echo "$API_PORT";; web) echo "$WEB_PORT";; outside) echo "$OUTSIDE_PORT";; esac; }
+wait_for() {
+  local p; p=$(port_of "$1")
+  for _ in $(seq 300); do
+    (exec 3<> "/dev/tcp/127.0.0.1/$p") 2> /dev/null && return 0
+    kill -0 "$(cat "$R/$1.pid")" 2> /dev/null || break; sleep 0.2
+  done
+  say "안 켜졌어요: $1"; grep -E "Caused by|ERROR|Exception" "$R/$1.log" | head -8 >&2; down; exit 1
+}
+stop() {                                    # 우리가 켠 프로세스 번호만 멈춰요
+  local pid; [ -s "$R/$1.pid" ] || return 0; pid=$(cat "$R/$1.pid"); kill "$pid" 2> /dev/null
+  for _ in $(seq 50); do kill -0 "$pid" 2> /dev/null || break; sleep 0.1; done; : > "$R/$1.pid"
+}
+up() {
+  build; [ ! -d "$R" ] || down; mkdir -m 700 "$R"; read -r a b c d <<< "$(free)"
+  export STORE_PASSWORD; STORE_PASSWORD=$(secret)
+  echo "127.0.0.1 localhost $(hostname) auth.example.test rental.example.test web.example.test outside.example.test" > "$R/hosts"
+  (umask 077; cat > "$R/env" <<X
+AUTH_PORT=$a
+API_PORT=$b
+WEB_PORT=$c
+OUTSIDE_PORT=$d
+RIDE_AUTHURL=https://auth.example.test:$a
+RIDE_APIURL=https://rental.example.test:$b
+RIDE_WEBURL=https://web.example.test:$c
+RIDE_OUTSIDEURL=https://outside.example.test:$d
+RIDE_WEBSECRET=$(secret)
+RIDE_APISECRET=$(secret)
+RIDE_KEEPBROWSER=${KEEP_BROWSER:-false}
+RIDE_LABPASSWORD=$(secret)
+RIDE_ACCESSSECONDS=${ACCESS_SECONDS:-20}
+RIDE_DIR="$R"
+RIDE_KEYFILE="$R/signing.jwks"
+AUTH_DB="jdbc:h2:file:$R/auth;AUTO_SERVER=TRUE"
+API_DB="jdbc:h2:file:$R/rental;AUTO_SERVER=TRUE"
+STORE_PASSWORD=$STORE_PASSWORD
+X
+  )
+  (cd "$R" && certs) > "$R/certs.log" 2>&1 || { cat "$R/certs.log" >&2; exit 1; }
+  for n in outside auth rental web; do start $n; done
+  for n in outside auth rental web; do wait_for $n; done
+}
+down() { for n in web rental auth outside; do stop $n; done; rm -r "${R:?}"; }
+# CAP_NAME을 다르게 주면 여러 벌을 함께 켤 수 있어요
+case "${1:-}" in
+  up) up; say "켰어요. 주소는 ${R#"$PWD/"}/env에 있어요";;
+  down) [ ! -d "$R" ] || down;;
+  start) KEEP_DB=1 start "$2"; wait_for "$2";;
+  stop) stop "$2";;
+  accept) shift; up; load; (run_java capstone.accept.Accept "$@"); code=$?; if [ $code != 0 ] && [ -n "${KEEP:-}" ]; then say "살펴보게 켜 뒀어요: ${R#"$PWD/"}"; else down; fi; exit $code;;
+  browser) up; load; NODE_PATH="${NODE_PATH:-$(npm root -g 2> /dev/null)}" node browser/ride.mjs; code=$?; down; exit $code;;
+  contract) up; load; "${PY:-python3}" contract.py; code=$?; down; exit $code;;
+  boundary) "${PY:-python3}" boundary.py;;
+  *) sed -n '2,8p' "$0";;
+esac
