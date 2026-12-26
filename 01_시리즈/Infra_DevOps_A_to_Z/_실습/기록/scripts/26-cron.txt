@@ -1,0 +1,4 @@
+겹치면   4분 동안 만든 Job  함께 돈 최대  마친 것  남은 이벤트
+Allow    4개                2개           3개      SuccessfulCreate
+Forbid   3개                1개           2개      JobAlreadyActive SuccessfulCreate
+Replace  4개                2개           0개      SuccessfulCreate SuccessfulDelete

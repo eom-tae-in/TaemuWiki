@@ -1,0 +1,7 @@
+적은 것                        도구의 답                완성본
+이미지 이름이 맞음             오류 없음                lab/ride-api:build-002
+이미지 이름이 틀림 (ride-api)  오류 없음                lab/ride-api:build-001
+컨테이너 이름이 틀림 (app)     오류 없음                컨테이너 2개: app (이미지 없음), ride
+없는 앱에 덧쓰기 (ride)        멈춤: no matches for Id  완성본이 안 나와요
+고를 것이 없는 target          오류 없음                컨테이너 1개: ride
+없는 길을 지우기               멈춤: nonexistent key    완성본이 안 나와요

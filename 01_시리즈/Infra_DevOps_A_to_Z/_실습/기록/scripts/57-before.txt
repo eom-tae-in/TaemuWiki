@@ -1,0 +1,16 @@
+[아무 말도 안 붙이고 비우면. 진짜로 비우지는 않아요]
+  cannot delete DaemonSet-managed Pods
+  cannot delete Pods that declare no controller
+  cannot delete Pods with local storage
+
+[예전에 쓰던 YAML을 지금의 클러스터(1.35)에]
+  no matches for kind "PodDisruptionBudget" in version "policy/v1beta1"
+  이름만 v1로 고치면: poddisruptionbudget.policy/ride created
+
+[아직 되지만 떠날 준비를 하라는 API]
+  v1 ComponentStatus is deprecated in v1.19+
+  v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+
+[누가 옛 API를 부르는지 API 서버가 세고 있어요]
+  v1 componentstatuses 사라질 판: 아직 안 정함
+  v1 endpoints 사라질 판: 아직 안 정함

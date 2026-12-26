@@ -1,0 +1,8 @@
+종류         Pod의 이름                                 노드마다  하나를 지우면
+Deployment   web-bdfd496b-79rn7, web-bdfd496b-qkr6w, …  2+1       다른 이름
+StatefulSet  db-0, db-1, …                              2+1       같은 이름 db-1
+DaemonSet    agent-7slgx, agent-clvxf                   1+1       다른 이름
+Job          once-5g2js                                 1         끝났으니 0개
+
+[날짜만 찍고 끝나는 일을 Deployment로 돌리면]
+상태 Completed, 다시 켜짐 3번, 종료 코드 0 (Completed)

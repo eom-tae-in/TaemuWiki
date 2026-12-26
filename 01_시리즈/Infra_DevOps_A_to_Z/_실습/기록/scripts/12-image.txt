@@ -1,0 +1,40 @@
+[이미지에 담긴 층]
+  0B      ENTRYPOINT ["java" "-XX:MaxRAMPercentage=50" "-jar" "/app/
+  0B      EXPOSE 8080/tcp
+  0B      USER 10001:10001
+  24.5MB  COPY --chown=10001:10001 target/ride-api.jar /app/ride-api
+  8.19kB  WORKDIR /app
+  0B      ENTRYPOINT ["/__cacert_entrypoint.sh"]
+  12.3kB  COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # b
+  12.3kB  /bin/sh -c set -eux;     echo "Verifying install ...";
+  166MB   /bin/sh -c set -eux;     ARCH="$(dpkg --print-architecture
+
+[호스트의 JAR와 이미지 안의 JAR]
+  49cdd19ec214869f  호스트
+  49cdd19ec214869f  이미지 안
+
+[이미지 하나, 컨테이너 둘]
+  a: 이미지 2378e3b4839b, /tmp/note 메모
+  b: 이미지 2378e3b4839b, /tmp/note 없음
+
+[a가 이미지와 달라진 파일]
+  C /tmp
+  A /tmp/note
+  A /tmp/tomcat-docbase.8080.8234007876686666414
+  A /tmp/tomcat.8080.5952700451195254286
+  A /tmp/tomcat.8080.5952700451195254286/work
+
+[같은 프로세스, 번호 두 개]
+  컨테이너 안에서: PID 1 = java -XX:MaxRAMPercentage=50 -jar /app/ride-api.
+  호스트에서:      PID 21909 = java -XX:MaxRAMPercentage=50 -jar /app/ride-api.
+  /proc/21909/status의 NSpid: 21909 1
+
+[무엇이 나뉘어 있나]
+  이름공간  호스트  a     b
+  pid       1836    2469  2577
+  net       1833    2470  2578
+  mnt       1832    2466  2574
+  uts       1838    2467  2575
+  ipc       1839    2468  2576
+  user      1837    1837  1837
+  커널: 호스트 6.18.44-fc-v5705, a 6.18.44-fc-v5705

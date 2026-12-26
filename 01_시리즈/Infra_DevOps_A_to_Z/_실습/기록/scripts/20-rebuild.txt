@@ -1,0 +1,10 @@
+Apply complete! Resources: 41 added, 0 changed, 0 destroyed. (89초)
+VPC 번호: vpc-dbe02d0099b9e41f8
+환경이 통째로 사라졌어요
+계획: Plan: 41 to add, 0 to change, 0 to destroy.
+Apply complete! Resources: 41 added, 0 changed, 0 destroyed. (85초)
+VPC 번호: vpc-bde37ed2e22f1aa2e
+
+때            코드에 적은 자원  손으로 만든 버킷의 사진  손으로 뜬 DB 스냅샷  손으로 넣은 보안 그룹 규칙
+사라지기 전   41개              1개                      1개                  1개
+다시 만든 뒤  41개              0개                      0개                  0개

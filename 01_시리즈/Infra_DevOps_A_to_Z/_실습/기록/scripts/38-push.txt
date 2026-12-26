@@ -1,0 +1,4 @@
+누가                  올리기                      받기
+CI의 올리는 역할      됨                          됨
+클러스터의 받는 역할  막힘: 401 Unauthorized      됨
+신분증 없음           막힘: authorization failed  막힘: authorization failed

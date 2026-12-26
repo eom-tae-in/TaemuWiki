@@ -1,0 +1,27 @@
+[한도 512MB인 컨테이너에서 자바가 고르는 최대 힙]
+  아무것도 안 적음         128MB
+  -XX:MaxRAMPercentage=75  384MB
+  -Xmx256m                 256MB
+  한도 512m, CPU 4개에서 고른 수집기: UseSerialGC
+  한도 2g, CPU 4개에서 고른 수집기: UseG1GC
+
+[-Xmx256m인 앱이 잡은 메모리]
+  힙: 39MB
+  메타스페이스(클래스 정보): 33MB
+  클래스: 6MB
+  스레드 스택: 7MB
+  기계어로 바꾼 코드: 15MB
+  쓰레기 수집기: 0MB
+  심벌: 12MB
+  공유 클래스: 13MB
+  나머지: 13MB
+  JVM이 확보한 합계 140MB, 운영체제가 보는 실제 메모리(RSS) 182MB
+
+[힙을 600MB까지 채워 봐요. 둘 다 컨테이너 한도는 512MB]
+  -Xmx256m: 응답 200 200 500 500 500 500 
+    컨테이너: 실행 중=true, 종료 코드=0, OOMKilled=false
+    앱 로그:  java.lang.OutOfMemoryError: Java heap space] with root cause
+  -Xmx1g:   응답 200 200 000 000 000 000 
+    컨테이너: 실행 중=false, 종료 코드=137, OOMKilled=true
+    앱 로그:  OutOfMemoryError 0건
+  한도를 넘긴 뒤 다시 켠 횟수: 0 (재시작 정책 no)

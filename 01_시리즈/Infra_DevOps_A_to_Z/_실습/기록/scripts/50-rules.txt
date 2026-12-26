@@ -1,0 +1,21 @@
+
+[규칙과 시험]
+$ promtool check rules rules.yml
+  Checking rules.yml
+    SUCCESS: 1 rules found
+$ promtool test rules rule-test.yml
+  Unit Testing:  rule-test.yml
+    SUCCESS
+
+[몇 분에 울리고 몇 분에 그치나]
+보낸 숫자                       울린 때
+처음부터 실패 10%, 1초에 2번    5분부터 계속
+처음부터 실패 0.83%, 1초에 2번  안 울려요
+모두 실패, 1분에 1번            안 울려요
+10분부터 10분 동안만 실패 10%   15분부터 22분까지
+10분부터 2분 동안만 모두 실패   13분부터 16분까지
+
+[놓치는 것을 메우는 규칙 둘]
+$ promtool test rules rules-extra-test.yml
+  Unit Testing:  rules-extra-test.yml
+    SUCCESS

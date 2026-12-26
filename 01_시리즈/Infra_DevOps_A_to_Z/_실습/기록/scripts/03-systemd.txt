@@ -1,0 +1,31 @@
+[맡기고 켜기]
+상태 active, 주 프로세스 138, 부모 1번(systemd)
+
+[죽이는 방법에 따라 되살리나]
+한 일                        끝난 이유                   되살림       다시 답할 때까지
+kill -KILL (갑자기 죽음)     code=killed, status=9/KILL  해요(0 → 1)  4초
+kill -TERM (정상 종료 신호)  Deactivated successfully.   안 해요      -
+systemctl stop               Deactivated successfully.   안 해요      -
+
+[계속 실패하면 멈추기]
+상태 failed, 이유 exit-code, 되살린 횟수 5
+DB_URL이 없어요
+broken.service: Main process exited, code=exited, status=78/CONFIG
+broken.service: Start request repeated too quickly.
+
+[메모리 한도 100MB]
+90 MB
+hog.service: Main process exited, code=killed, status=9/KILL
+hog.service: Failed with result 'signal'.
+호스트의 남은 메모리는 13GB. 모자란 것은 컴퓨터가 아니라 이 서비스의 몫이에요
+
+[열 수 있는 파일 수 한도 40]
+소켓 37 개까지 열고: Too many open files
+
+[디스크가 가득 차면]
+No space left on device
+쓴 비율 100%
+No space left on device
+R1.json의 크기: 0 바이트
+큰 로그를 rm으로 지운 직후 쓴 비율 100%, 아직 연 프로세스 1개
+그 프로세스가 끝난 뒤 쓴 비율 0%

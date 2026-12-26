@@ -1,0 +1,21 @@
+[lab.release는 누가 정하나]
+아무것도 안 적음(JAR 안의 기본값)  r1 A:B17 AVAILABLE v7
+실행 폴더의 config/ 파일           config-dir A:B17 AVAILABLE v7
+  + 환경 변수 LAB_RELEASE          환경변수 A:B17 AVAILABLE v7
+  + -Dlab.release                  자바속성 A:B17 AVAILABLE v7
+  + 명령줄 --lab.release           명령줄 A:B17 AVAILABLE v7
+
+프로필 prod (JAR 안의 파일)  prod-in-jar A:B17 AVAILABLE v7
+  + JAR 밖의 공통 파일       beside-jar A:B17 AVAILABLE v7
+프로필 prod (JAR 밖의 파일)  prod A:B17 AVAILABLE v7
+
+[지도 기능을 끄려고 했어요]
+MAP_ENABLED를 안 줌             r1 A:B17 AVAILABLE v7
+MAP_ENABLED=false               r1 MAP_UNAVAILABLE
+MAP_ENABLE=false (이름을 틀림)  r1 A:B17 AVAILABLE v7
+MAP_ENABLED=flase (값을 틀림)   켜지지 않음: Invalid boolean value [flase]
+LAB_MAPENABLED=false            r1 MAP_UNAVAILABLE
+LAB_MAP_ENABLED=false           r1 MAP_UNAVAILABLE
+기본값을 없애고, 안 줌          켜지지 않음: Could not resolve placeholder 'MAP_ENABLED'
+
+[JAR는 내내 같은 파일이에요] 49cdd19ec214

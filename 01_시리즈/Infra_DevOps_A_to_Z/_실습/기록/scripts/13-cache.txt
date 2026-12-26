@@ -1,0 +1,12 @@
+Dockerfile             처음  소스 한 줄을 고친 뒤  다시 쓴 층  옮기는 크기
+한 단계, 모두 복사     10초  11초                  1           323MB
+두 단계, pom.xml 먼저  13초  6초                   4           138MB
+
+[고친 뒤 두 단계 빌드의 기록]
+  다시 씀   [빌드 2/6] WORKDIR /src
+  다시 씀   [빌드 3/6] COPY pom.xml .
+  다시 씀   [빌드 4/6] RUN mvn -B -ntp dependency:go-offline
+  새로 함   [빌드 5/6] COPY src ./src
+  새로 함   [빌드 6/6] RUN mvn -B -ntp package -DskipTests
+  다시 씀   [실행 2/3] WORKDIR /app
+  새로 함   [실행 3/3] COPY --from=빌드 /src/target/ride-api.jar /app/ride-api.jar

@@ -1,0 +1,19 @@
+첫 확인    정상일 때의 답
+이미지     모두 받았어요
+준비       2 1/1 Running | 실패한 검사 없음
+대상       2개가 줄에 있어요
+문의 기록  5xx 없음
+DB 연결    0개가 연결을 기다려요
+같은가     Synced []
+자리       기다리는 Pod 없음
+장부       어긋난 것 없음
+
+넣은 고장              같은 명령의 답
+없는 이미지            worker 0/1 ErrImagePull 0 1s
+틀린 준비 검사         1 0/1 Running | 2 1/1 Running | api Readiness … 404
+Service 이름표 오타    0개가 줄에 있어요
+  (같은 때 문의 기록)  3 "response_code":503
+  (같은 때 저장소와)   OutOfSync ['Service/api']
+너무 큰 요청량         worker 0/1 Pending 0 1s | 2 Insufficient cpu
+표를 잠근 트랜잭션     36개가 연결을 기다려요
+원장의 지역을 바꿈     원장의 지역이 대여와 다름 : 1

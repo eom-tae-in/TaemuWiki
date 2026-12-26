@@ -1,0 +1,5 @@
+개수를 적은 곳        60초 동안 바뀐 횟수  마지막 개수  Argo CD
+git에 2, HPA에 3부터  7번                  2개          Synced / Healthy
+HPA에만               0번                  3개          Synced / Healthy
+
+git에서 그 줄을 지운 순간의 개수: 3 → 1 → 3

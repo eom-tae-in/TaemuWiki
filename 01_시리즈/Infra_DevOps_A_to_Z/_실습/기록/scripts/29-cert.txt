@@ -1,0 +1,6 @@
+한 일             리스너의 ResolvedRefs        보여 준 인증서  첫 인증서를 믿는 손님
+Secret이 없음     False InvalidCertificateRef  없음            문이 없음
+첫 인증서를 넣음  True ResolvedRefs            CN first        200
+새 인증서로 바꿈  True ResolvedRefs            CN second       인증서를 못 믿음
+
+Secret을 바꾸고 0.1초 뒤부터 새 인증서를 보여 줬어요. 문(Envoy)은 같은 Pod 그대로예요

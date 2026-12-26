@@ -1,0 +1,9 @@
+틀린 곳                   받은 답                 답한 이  길(Route)에 적힌 까닭
+없음                      200 r1 A:B17 …          앱       -
+다른 Host로 부름          404                     문       -
+Route에 없는 경로         404                     문       -
+Gateway에 없는 Host       404                     문       NoMatchingListenerHostname
+Service 이름의 오타       500                     문       BackendNotFound
+허락 없이 옆 공간으로     500                     문       RefNotPermitted
+준비된 Pod가 0개          503                     문       -
+지도 기능을 끈 r2를 올림  503 r2 MAP_UNAVAILABLE  앱       -

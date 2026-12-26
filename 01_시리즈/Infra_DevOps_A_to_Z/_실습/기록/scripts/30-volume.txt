@@ -1,0 +1,14 @@
+NAME       PROVISIONER             RECLAIM   BINDING
+standard   rancher.io/local-path   Delete    WaitForFirstConsumer
+
+[PVC만 만들었을 때]
+  Pending: WaitForFirstConsumer waiting for first consumer to be created before binding
+  Pod를 만든 뒤: Bound
+
+[없앤 것마다]
+없앤 것                      컨테이너 안  emptyDir  PVC
+컨테이너 (다시 켜짐)         사라짐       있음      있음
+Pod                          사라짐       사라짐    있음
+PVC (reclaimPolicy: Delete)  사라짐       사라짐    사라짐
+  옛 PV: 함께 사라짐
+  reclaimPolicy: Retain이었다면: PV는 Released, 파일은 노드에 남아 있음

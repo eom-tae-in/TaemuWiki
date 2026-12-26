@@ -1,0 +1,14 @@
+ci.yml의 paths: demo/**, .github/workflows/ci.yml
+
+바뀐 파일                            워크플로   필수가 이 워크플로면  job만 건너뛰면
+demo/src/main/java/lab/RideApp.java  돌아요     성공                  성공
+demo/README.md                       돌아요     성공                  성공
+README.md                            안 돌아요  기다림: 병합 못 함    건너뜀 = 성공
+build-common/versions.xml            안 돌아요  기다림: 병합 못 함    건너뜀 = 성공
+.github/workflows/ci.yml             돌아요     성공                  성공
+
+[1분마다 셋이 와요. 하나에 5분 걸려요]
+정책                       A           B                          C
+cancel-in-progress: true   1분에 취소  2분에 취소                 7분에 끝
+적지 않음 (queue: single)  5분에 끝    2분에 취소 (시작도 못 함)  10분에 끝
+queue: max                 5분에 끝    10분에 끝                  15분에 끝

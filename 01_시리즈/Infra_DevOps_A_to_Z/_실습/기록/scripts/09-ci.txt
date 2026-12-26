@@ -1,0 +1,14 @@
+[자바 21 JRE: 실행 도구만 있어요]
+  OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+  javac 없음
+  No compiler is provided in this environment. Perhaps you are running on a JRE rather than a JDK?
+
+[자바 17에서 실행]
+  21로 컴파일:           UnsupportedClassVersionError, class file version 65.0 up to 61.0
+  --release 17로 컴파일: 안녕 17
+
+[같은 클래스, 다른 환경]
+환경                  기본 문자 집합  stdout          한글 이름 파일        오늘 날짜   "I"를 소문자로
+LC_ALL=C.UTF-8, 서울  UTF-8           UTF-8           찾음                  2026-12-25  i
+LC_ALL=POSIX, UTC     UTF-8           ANSI_X3.4-1968  InvalidPathException  2026-12-24  i
+터키어 로캘           UTF-8           UTF-8           찾음                  2026-12-24  ı

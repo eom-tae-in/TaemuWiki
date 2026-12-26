@@ -1,0 +1,12 @@
+[값이 빠지면]
+  required variable PW is missing a value: 비밀번호를 정해 주세요
+
+한 일                      rides의 줄 수
+처음                       1
+down 뒤에 up               1
+이름만 바꿔 한 벌 더 (-p)  표가 없어요
+down -v 뒤에 up            표가 없어요
+
+[POSTGRES_PASSWORD를 first에서 second로 바꾸고 다시 만든 뒤]
+  first로:  들어감
+  second로: password authentication failed

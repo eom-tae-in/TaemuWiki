@@ -1,0 +1,21 @@
+[지도가 꺼진 r2에게 세 번 물어요]
+  r2 MAP_UNAVAILABLE → 503
+  r2 MAP_UNAVAILABLE → 503
+  r2 MAP_UNAVAILABLE → 503
+
+[앱이 내놓은 지표에서 지도만]
+  lab_map_requests_total{outcome="failed"} 3.0
+
+[같은 때에 물어보면]
+물음                                      답
+지도 API                                  503
+준비 검사 /readyz                         200
+지표 /actuator/prometheus                 200
+up{job="ride"}                            1
+lab_map_requests_total{outcome="failed"}  3
+lab_map_requests_total{outcome="ok"}      (빈 답)
+
+[앱을 아예 죽이면]
+물음                                      답
+up{job="ride"}                            0
+lab_map_requests_total{outcome="failed"}  (빈 답)

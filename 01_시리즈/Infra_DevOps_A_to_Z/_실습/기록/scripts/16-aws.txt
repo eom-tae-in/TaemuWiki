@@ -1,0 +1,11 @@
+terraform validate: Success! The configuration is valid.
+Plan: 41 to add, 0 to change, 0 to destroy.
+Apply complete! Resources: 41 added, 0 changed, 0 destroyed.
+
+서브넷     영역             범위            쓸 수 있는 주소  바깥으로 가는 길
+public-a   ap-northeast-2a  10.20.0.0/24    251              IGW
+public-c   ap-northeast-2c  10.20.1.0/24    251              IGW
+private-a  ap-northeast-2a  10.20.16.0/20   4,091            NAT a
+private-c  ap-northeast-2c  10.20.32.0/20   4,091            NAT c
+data-a     ap-northeast-2a  10.20.240.0/24  251              없음
+data-c     ap-northeast-2c  10.20.241.0/24  251              없음

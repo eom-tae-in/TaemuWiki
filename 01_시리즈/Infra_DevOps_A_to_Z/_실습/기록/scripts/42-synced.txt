@@ -1,0 +1,9 @@
+한 일            설정의 커밋  Argo CD (같은가 / 건강한가)  준비된 Pod  이용자가 지도를 열면
+r1 배포          cb592d5      Synced / Healthy             2/2         200 r1 A:B17 AVAILABLE v7
+r2: 설정만 바꿈  f69e81a      Synced / Healthy             2/2         503 r2 MAP_UNAVAILABLE
+되돌림 커밋      3263556      Synced / Healthy             2/2         200 r1 A:B17 AVAILABLE v7
+
+[설정 저장소의 이력]
+  3263556 Revert "r2: 지도 끔"
+  f69e81a r2: 지도 끔
+  cb592d5 r1 배포

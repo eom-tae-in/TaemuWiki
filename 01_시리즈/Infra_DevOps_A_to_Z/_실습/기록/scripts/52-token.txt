@@ -1,0 +1,18 @@
+[Pod 안의 신분증]
+  iss       https://kubernetes.default.svc.cluster.local
+  aud       sts.amazonaws.com
+  sub       system:serviceaccount:ride:ride-api
+  기한      10분
+  묶인 Pod  ride
+
+[어디에 보이면 받아 주나]
+신분증                   API 서버  흉내 낸 STS
+AWS에 보일 것            401       빌려줌
+쿠버네티스에 보일 것     201       aud 다름
+서명을 바꿔 붙인 것      401       서명이 다름
+역할이 worker만 믿을 때  -         sub 다름
+
+[Pod를 지운 뒤에 훔친 신분증을 쓰면]
+신분증                API 서버  흉내 낸 STS
+AWS에 보일 것         -         빌려줌
+쿠버네티스에 보일 것  401       -

@@ -1,0 +1,9 @@
+건넨 길                          되찾아 본 곳                값이
+빌드 인자 (ARG)                  docker history              보임
+빌드 비밀 (--mount=type=secret)  docker history              안 보임
+환경 변수                        docker inspect              보임
+환경 변수                        그 안에서 켠 다른 프로그램  보임
+파일로 붙임                      docker inspect              안 보임
+git에서 지움                     git log -p                  보임
+Terraform, sensitive             apply가 화면에 쓴 것        안 보임
+Terraform, sensitive             상태 파일                   보임

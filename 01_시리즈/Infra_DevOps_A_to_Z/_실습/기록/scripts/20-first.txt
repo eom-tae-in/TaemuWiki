@@ -1,0 +1,22 @@
+terraform version: Terraform v1.13.5
+시작할 때의 파일: main.tf
+fmt -check: 종료 0
+init: terraform.io/builtin/terraform is built in to Terraform Terraform has been successfully initialized!
+쓰는 공급자: provider[terraform.io/builtin/terraform]
+validate: Success! The configuration is valid.
+
+[계획]
+  # terraform_data.capacity will be created
+  + resource "terraform_data" "capacity" {
+      + id     = (known after apply)
+      + input  = 144
+      + output = (known after apply)
+    }
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+[적용]
+terraform_data.capacity: Creation complete after 0s
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+output pool_ceiling: 144
+state list: terraform_data.capacity
+끝난 뒤의 파일: local.plan main.tf terraform.tfstate

@@ -1,0 +1,10 @@
+옆 네임스페이스  만들어진 Pod  도는 Pod  우리 Pod 하나
+할당량 없음      60개          29개      못 떴어요: Insufficient cpu
+할당량 있음      8개           8개       떴어요
+
+[더 못 만든 까닭]
+  exceeded quota: share
+  requested: requests.cpu=250m, used: requests.cpu=2, limited: requests.cpu=2
+
+[아무것도 안 적은 Pod에 채워진 값]
+  {"limits":{"memory":"128Mi"},"requests":{"cpu":"100m","memory":"64Mi"}}

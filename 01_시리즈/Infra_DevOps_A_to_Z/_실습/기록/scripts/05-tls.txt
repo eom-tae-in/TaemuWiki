@@ -1,0 +1,25 @@
+[서버가 건넨 인증서]
+  0 s:CN = ride.test
+  i:CN = lab middle
+  1 s:CN = lab middle
+  i:CN = lab root
+  DNS:ride.test
+  notBefore=Dec 23 22:42:56 2026 GMT
+  notAfter=Jan 13 22:42:56 2027 GMT
+
+[네 서버에 https://ride.test로 물었어요]
+올바름
+  curl  ✓ 200
+  자바  ✓ 200
+이름이 bike.test
+  curl  ✕ (60) no alternative certificate subject name matches target host name 'r
+  자바  ✕ No subject alternative DNS name matching ride.test found.
+어제 끝남
+  curl  ✕ (60) certificate has expired
+  자바  ✕ NotAfter: Wed Dec 23 22:42:57 UTC 2026
+중간 인증서를 빼먹음
+  curl  ✕ (60) unable to get local issuer certificate
+  자바  ✕ unable to find valid certification path to requested target
+
+[확인을 끄면(-k)]
+어제 끝난 인증서에 curl -k: 200

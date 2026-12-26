@@ -1,0 +1,8 @@
+job      정상 PR  lint가 깨진 PR  main에 올림
+test     통과     통과            통과
+lint     통과     실패            통과
+image    통과     건너뜀          통과
+promote  건너뜀   건너뜀          통과
+gate     통과     실패            통과
+
+promote가 받은 값: 설정 저장소에 sha256:0a1b2c 를 적어요

@@ -1,0 +1,13 @@
+보낸 것                           하던 요청  새 요청    코드  끝나기까지
+TERM, 기다림, 3초짜리 요청        200        연결 거절  143   2.6초
+TERM, 바로 끊음, 3초짜리 요청     끊김       연결 거절  143   0.5초
+TERM, 2초만 기다림, 6초짜리 요청  끊김       연결 거절  143   2.2초
+KILL, 3초짜리 요청                끊김       연결 거절  137   0.5초
+INT(Ctrl+C), 3초짜리 요청         200        연결 거절  130   2.6초
+
+[기다린 앱의 로그]
+  Commencing graceful shutdown. Waiting for active requests to complete
+  Graceful shutdown complete
+[2초만 기다린 앱의 로그]
+  Commencing graceful shutdown. Waiting for active requests to complete
+  Graceful shutdown aborted with one or more requests still active

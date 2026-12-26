@@ -1,0 +1,8 @@
+무엇이 틀렸나           이벤트의 말                        뜻
+태그가 틀림             not found                          그런 이름표가 없어요
+저장소 이름이 틀림      not found                          그런 이름표가 없어요
+주소가 틀림             no such host                       주소를 못 찾아요
+이름과 비밀번호가 없음  authorization failed               들어올 수 없어요
+이 CPU의 이미지가 없음  no match for platform in manifest  맞는 CPU가 없어요
+
+다섯 모두 상태는: ErrImagePull 5개

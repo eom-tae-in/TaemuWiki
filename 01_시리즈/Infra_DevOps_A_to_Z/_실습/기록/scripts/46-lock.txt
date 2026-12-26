@@ -1,0 +1,11 @@
+
+[6초짜리 보고서가 도는 중에 열을 더하면, 그사이 온 짧은 조회는]
+ALTER를 부르는 방법  짧은 조회가 걸린 시간  ALTER
+그냥                 4689ms                 바뀜
+0.5초만 기다리게     148ms                  포기함 (lock timeout). 다시 하면 돼요
+
+[표 전체를 훑는 일을 하는 동안 다른 요청이 고칠 수 있나 (80만 줄)]
+하는 일                             그사이 온 고치기가 걸린 시간
+CREATE INDEX                        938ms
+CREATE INDEX CONCURRENTLY           175ms
+ALTER … TYPE bigint (표를 다시 씀)  3343ms

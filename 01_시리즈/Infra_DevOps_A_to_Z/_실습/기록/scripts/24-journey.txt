@@ -1,0 +1,18 @@
+
+[이벤트에 적힌 이름과 한 일]
+누가                   무엇에      한 일              남긴 말
+deployment-controller  Deployment  ScalingReplicaSet  Scaled up replica set ride-7b769dcb9c from 0 to 2
+replicaset-controller  ReplicaSet  SuccessfulCreate   Created pod: ride-7b769dcb9c-m7lbq
+default-scheduler      Pod         Scheduled          ride-7b769dcb9c-m7lbq to if-lab-worker2
+kubelet                Pod         Pulled             Container image "busybox:1.37"
+kubelet                Pod         Created            Container created
+kubelet                Pod         Started            Container started
+
+[etcd에 적힌 열쇠]
+/registry/deployments/way-30689/ride
+/registry/pods/way-30689/ride-7b769dcb9c-m7lbq
+/registry/pods/way-30689/ride-7b769dcb9c-nc859
+/registry/replicasets/way-30689/ride-7b769dcb9c
+
+[kubectl이 부른 것]
+verb="GET" url="/apis/apps/v1/namespaces/way-30689/deployments/ride" status="200 OK"

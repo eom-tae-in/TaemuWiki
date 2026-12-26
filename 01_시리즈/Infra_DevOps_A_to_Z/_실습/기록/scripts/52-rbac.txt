@@ -1,0 +1,17 @@
+누가     Pod 보기  로그    Secret 읽기  Pod 안에서 명령  배포 고치기  Pod 지우기  옆 네임스페이스  역할 주기
+개발자   네        네      아니요       아니요           아니요       아니요      아니요           아니요
+당직     네        네      아니요       아니요           네           네          아니요           아니요
+CI       아니요    아니요  아니요       아니요           아니요       아니요      아니요           아니요
+Argo CD  네        아니요  아니요       아니요           네           아니요      아니요           아니요
+앱       아니요    아니요  아니요       아니요           아니요       아니요      아니요           아니요
+
+[당직이 진짜로 해 보면]
+배포의 개수를 2로              scaled
+비밀번호 읽기                  forbidden
+비밀을 읽는 역할 만들기        forbidden
+역할 만들 권한을 받은 뒤 다시  attempting to grant RBAC permissions
+
+[노드는 자기에게 온 Pod의 Secret만 읽어요]
+때                               worker  worker2
+Pod가 없을 때                    아니요  아니요
+그 Secret을 쓰는 Pod가 worker에  네      아니요

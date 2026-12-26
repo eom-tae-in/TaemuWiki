@@ -1,0 +1,7 @@
+빼는 방법                   결과                                 받는 수 최소
+내보내기 API (노드 비우기)  violate the pod's disruption budget  4개
+kubectl delete pod          지워짐                               3개
+배포 (maxUnavailable 1)     그대로 진행됨                        3개
+kubectl scale 2             줄어듦                               2개
+
+PDB가 말하는 지금: 지킬 수 4, 지금 2, 더 뺄 수 있는 수 0

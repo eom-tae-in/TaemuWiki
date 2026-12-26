@@ -1,0 +1,16 @@
+이런 Pod를 만들면     privileged  baseline  restricted
+아무것도 안 적음      받아 줌     받아 줌   막음
+root로 돌기           받아 줌     받아 줌   막음
+노드의 폴더 붙이기    받아 줌     막음      막음
+노드의 네트워크 쓰기  받아 줌     막음      막음
+특권 컨테이너         받아 줌     막음      막음
+이 책의 앱처럼 적음   받아 줌     받아 줌   받아 줌
+
+[restricted가 '아무것도 안 적음'을 막으며 한 말]
+  allowPrivilegeEscalation 
+  runAsNonRoot 
+  seccompProfile 
+  unrestricted capabilities 
+
+[등급이 없는 곳에서 노드의 폴더를 붙인 Pod가 본 것]
+  이 노드에 있는 다른 Pod의 폴더: 7개, 그중 신분증(token) 파일: 12개

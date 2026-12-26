@@ -1,0 +1,18 @@
+
+[나온 것 (E01)]
+  configmap/ride-options-8mtmch4g2c created (server dry run)
+  service/ride-api created (server dry run)
+  deployment.apps/ride-api created (server dry run)
+  ConfigMap의 이름: 2곳에 ride-options-8mtmch4g2c
+틀리게 적은 곳             API 서버  명단  포트       안에서 부르면
+없음                       받음      2/2   8080       r1 A:B17 AVAILABLE v7
+E02 Deployment selector    거절      -     -          does not match template labels
+E03 Service selector       받음      0/0   -          Connection refused
+E04 targetPort http → web  받음      2/2   -          Connection refused
+E04 targetPort 9090        받음      2/2   9090       Connection refused
+E04 Service port 8081      받음      2/2   8080       앱에 안 닿음
+E04 containerPort 9090     받음      2/3   8080,9090  r1 A:B17 AVAILABLE v7
+
+  1/1 Running 다시 켜짐 0
+  1/1 Running 다시 켜짐 0
+  0/1 Running 다시 켜짐 0

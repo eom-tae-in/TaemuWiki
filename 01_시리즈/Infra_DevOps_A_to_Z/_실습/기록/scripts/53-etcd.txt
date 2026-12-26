@@ -1,0 +1,7 @@
+켜기 전: old 그대로 보임
+때                 old (켜기 전에 적음)       new (켠 뒤에 적음)
+켠 직후            그대로 보임                잠김 (k8s:enc:secretbox…)
+모두 다시 적은 뒤  잠김 (k8s:enc:secretbox…)  잠김 (k8s:enc:secretbox…)
+
+권한이 있는 사람이 get secret으로 읽으면: lab-only
+열쇠가 있는 곳: 같은 노드의 /etc/kubernetes/pki/enc.yaml

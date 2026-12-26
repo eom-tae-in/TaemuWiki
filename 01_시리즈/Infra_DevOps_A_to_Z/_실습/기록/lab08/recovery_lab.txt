@@ -1,0 +1,5 @@
+before_release_rollback RETURNED ACTIVE 1200
+old_reader r1 RETURNED ACTIVE 1200
+restored_copy ACTIVE ACTIVE 1000
+reopen=BLOCKED
+old_reader_after_rename=FAILED

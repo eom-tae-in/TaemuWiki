@@ -1,0 +1,5 @@
+손으로 바꾼 것          selfHeal 끔                     selfHeal 켬
+개수 2 → 3              20초 뒤에도 그대로 (OutOfSync)  1.8초 만에 되돌아감
+이미지를 급한 고침으로  20초 뒤에도 그대로 (OutOfSync)  1.5초 만에 되돌아감
+git에 없는 라벨을 더함  20초 뒤에도 그대로 (Synced)     20초 뒤에도 그대로 (Synced)
+Service를 지움          20초 뒤에도 그대로 (OutOfSync)  0.5초 만에 되돌아감

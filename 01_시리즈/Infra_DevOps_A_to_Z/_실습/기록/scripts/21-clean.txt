@@ -1,0 +1,4 @@
+지우기 전: terraform_data.capacity
+Apply complete! Resources: 0 added, 0 changed, 1 destroyed.
+지운 뒤 남은 자원: 0개
+지운 뒤의 파일: clean.plan main.tf terraform.tfstate terraform.tfstate.backup

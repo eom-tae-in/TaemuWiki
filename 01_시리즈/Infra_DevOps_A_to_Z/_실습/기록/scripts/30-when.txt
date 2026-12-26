@@ -1,0 +1,12 @@
+몇 번째  폴더째 붙인 파일이 바뀌기까지
+1        85초
+2        62초
+3        63초
+4        49초
+5        48초
+
+[지금 ConfigMap은 false]
+읽는 방법                 보이는 값  다시 켠 뒤
+환경 변수                 true       false
+폴더째 붙인 파일          false      false
+subPath로 붙인 파일 하나  true       false
