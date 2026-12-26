@@ -1,0 +1,5 @@
+멈춘 것   이용자                     Argo CD가 보여 주는 것    새 커밋을 올리면
+없음      200 r1 A:B17 AVAILABLE v7  Synced / Healthy          반영돼요
+git 서버  200 r1 A:B17 AVAILABLE v7  Unknown / Healthy         올릴 곳이 없어요
+컨트롤러  200 r1 A:B17 AVAILABLE v7  Synced / Healthy (옛 답)  15초 뒤에도 그대로
+다시 켬   200 r2 A:B17 AVAILABLE v7  Synced / Healthy          밀린 것을 34초 만에 따라잡아요

@@ -1,0 +1,5 @@
+넣은 잘못              같은가 / 건강한가    이용자                     어디서 알 수 있나
+없는 이미지            Synced / Degraded    200 r1 A:B17 AVAILABLE v7  Health. 옛 Pod가 버텨요
+Service의 라벨이 틀림  Synced / Healthy     답이 없음                  이용자만 알아요
+파일 이름이 틀림       Unknown / Healthy    200 r1 A:B17 AVAILABLE v7  Sync. 완성본을 못 만들어요
+개수에 글자            OutOfSync / Healthy  200 r1 A:B17 AVAILABLE v7  Sync. API 서버가 거절해요

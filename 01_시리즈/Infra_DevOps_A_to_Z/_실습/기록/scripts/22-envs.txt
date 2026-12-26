@@ -1,0 +1,8 @@
+dev: Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+prod: Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+상태의 자리: dev/network/terraform.tfstate prod/network/terraform.tfstate
+
+때                    dev의 VPC  prod의 VPC
+처음                  1          1
+dev 폴더에서 destroy  0          1
+dev: Destroy complete! Resources: 2 destroyed.

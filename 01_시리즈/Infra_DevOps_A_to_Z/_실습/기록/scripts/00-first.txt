@@ -1,0 +1,11 @@
+[단위 테스트]
+tests="2" errors="0" skipped="0" failures="0"
+
+[같은 JAR, 설정 두 가지]
+r1 live=200 ready=200
+r2 live=200 ready=200
+edge 200 r1 A:B17 AVAILABLE v7
+edge 503 r2 MAP_UNAVAILABLE
+failed counter present, public metrics=404
+edge 200 r1 A:B17 AVAILABLE v7
+candidate blocked, serving=r1

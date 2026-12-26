@@ -1,0 +1,5 @@
+무엇이                 TARGETS        Pod  상태가 하는 말
+쉬는 앱 (요청 250m)    0%/65%         1    재고 있어요
+요청을 안 적음         <unknown>/65%  1    missing request for cpu
+이름이 틀림            <unknown>/65%       "nobody" not found
+metrics-server가 없음  <unknown>/65%  1    unable to get metrics

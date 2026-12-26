@@ -1,0 +1,21 @@
+[신뢰 조건마다 누가 역할을 빌리나]
+누가                   aud만        저장소까지 (…:*)  main만       환경 production만
+main에 올림            빌려줌       빌려줌            빌려줌       sub 다름
+main, 환경 production  빌려줌       빌려줌            sub 다름     빌려줌
+기능 브랜치            빌려줌       빌려줌            sub 다름     sub 다름
+PR                     빌려줌       빌려줌            sub 다름     sub 다름
+남의 저장소의 main     빌려줌       sub 다름          sub 다름     sub 다름
+10분 전에 받은 신분증  기한이 지남  기한이 지남       기한이 지남  기한이 지남
+다른 열쇠로 서명       서명이 다름  서명이 다름       서명이 다름  서명이 다름
+
+[2026-07-15 뒤에 만든 저장소의 신분증]
+sub                         이름만 적은 조건  번호까지 적은 조건
+옛 모양: 이름만             빌려줌            sub 다름
+새 모양: 이름@번호          sub 다름          빌려줌
+같은 이름을 다시 차지한 남  sub 다름          sub 다름
+
+[신분증 하나에 든 것]
+  iss  https://token.actions.githubusercontent.com
+  aud  sts.amazonaws.com
+  sub  repo:moduta-lab/ride-api:environment:production
+  쓸 수 있는 시간  5분 (이 실험에서 정한 값)

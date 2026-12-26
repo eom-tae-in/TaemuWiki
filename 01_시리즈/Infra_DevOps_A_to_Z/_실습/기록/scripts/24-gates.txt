@@ -1,0 +1,8 @@
+보낸 것                              답   까닭
+틀린 토큰으로 조회                   401  Unauthorized
+이름표 없이 조회                     403  User system:anonymous
+읽기 권한만 있는 계정으로 조회       200  (목록을 줬어요)
+같은 계정으로 만들기                 403  cannot create resource pods
+관리자가 root로 도는 Pod             403  violates PodSecurity restricted:latest
+관리자가 규칙에 맞는 둘째 Pod        403  exceeded quota: small, requested: pods=1, used: pods=1, limited: pods=1
+containers를 containerz로 잘못 적음  400  unknown field spec.containerz

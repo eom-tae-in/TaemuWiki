@@ -1,0 +1,20 @@
+지난 시간  평균 사용률  원하는 수  준비된 Pod
+0초        6%           2개        2개         요청이 몰려요
+15초       5%           2개        2개
+30초       5%           2개        2개
+45초       94%          3개        3개
+60초       159%         5개        5개
+75초       152%         5개        5개
+90초       75%          6개        5개
+102초      75%          6개        6개         요청이 끊겨요
+130초      62%          6개        6개
+160초      4%           6개        6개
+190초      3%           2개        2개
+220초      3%           2개        2개
+
+HPA가 남긴 말
+  New size: 2; reason: Current number of replicas below Spec.MinReplicas
+  New size: 3; reason: cpu resource utilization (percentage of request) above target
+  New size: 5; reason: cpu resource utilization (percentage of request) above target
+  New size: 6; reason: cpu resource utilization (percentage of request) above target
+  New size: 2; reason: All metrics below target

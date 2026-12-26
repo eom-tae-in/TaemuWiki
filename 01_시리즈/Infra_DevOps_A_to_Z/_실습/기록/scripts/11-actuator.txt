@@ -1,0 +1,16 @@
+주소                  이 책의 설정  include=*  관리 포트를 따로: 업무 포트  관리 포트
+/api/bikes/B17        200           200        200                          404
+/livez                200           200        200                          404
+/readyz               200           200        200                          404
+/actuator/health      200           200        404                          200
+/actuator/prometheus  200           200        404                          200
+/actuator/env         404           200        404                          404
+/actuator/heapdump    404           404        404                          404
+/actuator/loggers     404           200        404                          404
+/actuator/shutdown    404           404        404                          404
+
+[include=*일 때 env가 보여 주는 값]
+  DEMO_PASSWORD = ******
+
+[heapdump를 연 앱에서 받은 파일]
+  크기 32MB, 그 안에 비밀값이 그대로 1줄에서 보여요

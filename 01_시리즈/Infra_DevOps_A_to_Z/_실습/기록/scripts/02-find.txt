@@ -1,0 +1,64 @@
+[주소만 아는 프로그램 찾아가기]
+$ ss -ltnp 'sport = :8080'
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0  100  0.0.0.0:8080  0.0.0.0:*  users:(("java",pid=41,fd=9))
+$ ps -o pid,ppid,user,etime,cmd -p 41
+  PID  PPID USER  ELAPSED CMD
+  41  38 ride  00:03 java -Xmx128m -jar /opt/ride/ride-api.jar
+$ readlink /proc/41/cwd /proc/41/exe /proc/41/fd/1
+/srv/ride
+/usr/lib/jvm/java-21-openjdk-amd64/bin/java
+/srv/ride/app.log
+$ tr '\0' '\n' < /proc/41/environ | grep -E '^(RELEASE_ID|MAP_ENABLED)='
+MAP_ENABLED=false
+RELEASE_ID=r2
+$ tr '\0' '\n' < /proc/41/environ | cut -d= -f1 | sort | tr '\n' ' '; echo
+DB_PASSWORD MAP_ENABLED PATH PWD RELEASE_ID SHLVL 
+
+[다른 이용자가 같은 것을 보면]
+mina$ ss -ltnp 'sport = :8080' | tail -1
+LISTEN 0  100  0.0.0.0:8080  0.0.0.0:*  
+mina$ cat /proc/41/environ
+cat: /proc/41/environ: Permission denied
+mina$ cat /srv/ride/app.log
+cat: /srv/ride/app.log: Permission denied
+
+[켜진 뒤에 바꾼 환경 변수]
+$ export MAP_ENABLED=true; curl -s localhost:8080/api/bikes/B17
+r2 MAP_UNAVAILABLE
+
+
+[두 갈래의 출력]
+$ ls /opt/ride /nowhere > out.txt; echo '--- out.txt'; cat out.txt
+ls: cannot access '/nowhere': No such file or directory
+--- out.txt
+/opt/ride:
+ride-api.jar
+$ ls /opt/ride /nowhere > out.txt 2>&1; echo '--- out.txt'; cat out.txt
+--- out.txt
+ls: cannot access '/nowhere': No such file or directory
+/opt/ride:
+ride-api.jar
+
+[종료 코드]
+true                                           0
+ls /nowhere                                    2
+/srv/ride/run.sh                               126
+jaba -version                                  127
+sleep 30 & kill -TERM $!; wait $!              143
+sleep 30 & kill -KILL $!; wait $!              137
+false | cat                                    0
+set -o pipefail; false | cat                   1
+
+[권한 세 칸]
+$ ls -ld /srv/ride; ls -l /srv/ride/app.log
+drwxr-x--- 2 ride ops 4096 Dec 24 22:28 /srv/ride
+-rw-r--r-- 1 ride ride 2275 Dec 24 22:28 /srv/ride/app.log
+mina$ ls /srv/ride
+ls: cannot open directory '/srv/ride': Permission denied
+$ usermod -aG ops mina; id -nG mina
+mina ops
+mina$ tail -1 /srv/ride/app.log | grep -o 'Completed.*'
+Completed initialization in 1 ms
+mina$ echo x >> /srv/ride/app.log
+bash: line 1: /srv/ride/app.log: Permission denied

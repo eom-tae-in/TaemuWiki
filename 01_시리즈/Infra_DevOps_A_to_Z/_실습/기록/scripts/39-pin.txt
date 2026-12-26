@@ -1,0 +1,7 @@
+uses에 적은 것           지금 가리키는 커밋
+actions/checkout@v7.0.0  9c091bb21b7c
+actions/checkout@v7.0.1  3d3c42e5aac5
+actions/checkout@v7      3d3c42e5aac5
+
+우리 워크플로에 적은 것: actions/checkout@3d3c42e5aac5…
+커밋 번호가 아닌 uses: 0개

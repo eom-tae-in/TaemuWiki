@@ -1,0 +1,27 @@
+[나쁜 Dockerfile에 hadolint]
+  1번째 줄 DL3007: Using latest is prone to errors if the image will ever update. Pin t…
+  3번째 줄 DL3014: Use the `-y` switch to avoid manual input `apt-get -y install <packa…
+  3번째 줄 DL3009: Delete the apt lists (/var/lib/apt/lists) after installing something
+  3번째 줄 DL3015: Avoid additional packages by specifying `--no-install-recommends`
+  3번째 줄 DL3008: Pin versions in apt get install. Instead of `apt-get install <packag…
+  4번째 줄 DL3003: Use WORKDIR to switch to a directory
+  4번째 줄 SC2164: Use 'cd ... || exit' or 'cd ... || return' in case cd fails.
+  5번째 줄 DL3011: Valid UNIX ports range from 0 to 65535
+  6번째 줄 DL3025: Use arguments JSON notation for CMD and ENTRYPOINT arguments
+  종료 코드 1
+
+[이 책의 Dockerfile 셋]
+  lab08/demo/Dockerfile: 지적 0건
+  apps/labapp/Dockerfile: 지적 0건
+  capstone/app/Dockerfile: 지적 0건
+
+[Compose가 마지막에 쓰는 값]
+  MAP_ENABLED: "true"
+  RELEASE_ID: r1
+  image: lab/ride-api:build-001
+  mem_limit: "536870912"
+  read_only: true
+  stop_grace_period: 35s
+  host_ip: 127.0.0.1
+  target: 8080
+  published: "18080"

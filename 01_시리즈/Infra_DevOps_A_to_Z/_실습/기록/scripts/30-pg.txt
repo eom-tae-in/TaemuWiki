@@ -1,0 +1,6 @@
+한 일               db-0  db-1       PVC
+처음                1200  -          data-db-0
+Pod를 지움          1200  -          data-db-0
+replicas를 2로      1200  표가 없음  data-db-0 data-db-1
+StatefulSet을 지움  -     -          data-db-0 data-db-1
+다시 만듦           1200  -          data-db-0 data-db-1

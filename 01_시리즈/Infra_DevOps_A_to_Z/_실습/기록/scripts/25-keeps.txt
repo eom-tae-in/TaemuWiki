@@ -1,0 +1,9 @@
+때                       Pod의 이름  IP            컨테이너 안에 쓴 파일  emptyDir에 쓴 파일
+처음                     …rwg94      10.244.2.119  있음                   있음
+컨테이너가 다시 켜진 뒤  …rwg94      10.244.2.119  사라짐                 있음
+Pod가 새로 생긴 뒤       …7h4gh      10.244.1.101  사라짐                 사라짐
+
+[지웠는데 안 지워지는 것]
+error: timed out waiting for the condition on configmaps/held
+남아 있나: held, 지우기 시작한 때 2026-12-25T01:29:12Z, 기다리는 일 lab.example/wait
+기다리는 일을 없앤 뒤: 0개

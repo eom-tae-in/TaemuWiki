@@ -1,0 +1,20 @@
+올린 것              막은 곳             되돌리기  지도 실패  대여 실패  못 쓴 시간
+지도를 끈 r2         후보 점검, 25초     33초      0/637      0/64       없음
+대여가 7초인 r2      후보 점검, 36초     35초      0/762      0/77       없음
+Service 이름표 오타  바꾼 뒤 점검, 32초  33초      328/700    33/70      33초
+
+[지도를 끈 r2]
+r2 지도: 막음 (wget: server returned error: HTTP/1.1 503 )
+[대여가 7초인 r2]
+r2 대여: 막음 (2초 안에 wget: download timed out)
+[Service 이름표 오타]
+r1 지도: 막음 (wget: can't connect to remote host (10.96.53.31): Connection refused)
+
+[설정 저장소에 남은 것]
+37e71fd Revert "Service 이름표 오타"
+49f6296 Service 이름표 오타
+4a22ee1 Revert "대여가 7초인 r2"
+8680d30 대여가 7초인 r2
+9133f80 Revert "지도를 끈 r2"
+7f0f2bb 지도를 끈 r2
+cb388ff r1을 배포

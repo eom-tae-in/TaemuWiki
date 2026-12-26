@@ -1,0 +1,7 @@
+error: timed out waiting for the condition on namespaces/old
+NamespaceDeletionDiscoveryFailure: Discovery failed for some groups, 1 
+failing: unable to retrieve the complete list of server APIs: 
+nobody.lab.example/v1: stale GroupVersion discovery: nobody.lab.example/v1
+NAME SERVICE AVAILABLE AGE
+v1.nobody.lab.example stuck-11375/nobody False (ServiceNotFound) 9s
+답 없는 등록을 지우자 2초 안에 이름공간도 사라졌어요

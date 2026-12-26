@@ -1,0 +1,16 @@
+무엇으로 켰나              준비 검사  지도 API
+이미지의 기본값 (앱의 CI)  200        r1 A:B17 AVAILABLE v7 200
+지금 운영의 설정           200        r1 A:B17 AVAILABLE v7 200
+배포하려는 설정            200        r2 MAP_UNAVAILABLE 503
+
+[배포하려는 설정에서 달라진 것]
+  지금:  MAP_ENABLED=true
+  지금:  RELEASE_ID=r1
+  후보:  MAP_ENABLED=false
+  후보:  RELEASE_ID=r2
+
+[켜 보기 전에 글자로 거르기]
+  lab and scale pass
+  blocked selector
+  blocked map disabled
+  commits=3 render_restored=true

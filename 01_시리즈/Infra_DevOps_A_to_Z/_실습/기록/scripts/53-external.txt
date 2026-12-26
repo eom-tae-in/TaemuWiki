@@ -1,0 +1,14 @@
+[ExternalSecret 하나를 적었더니]
+종류            이름  상태          만든 이
+ExternalSecret  db    SecretSynced  내가 적음
+Secret          db    -             ExternalSecret
+
+[밖의 값을 lab-new로 바꾸면]
+어디                   새 값이 보인 때
+AWS의 Parameter Store  0초
+쿠버네티스 Secret      9초 뒤
+Pod 안의 파일          83초 뒤
+Pod 안의 환경 변수     83초가 지나도 옛 값. 다시 켜야 바뀌어요
+
+[밖의 창고가 멈추면]
+  ExternalSecret: SecretSyncedError, Secret의 값: lab-new

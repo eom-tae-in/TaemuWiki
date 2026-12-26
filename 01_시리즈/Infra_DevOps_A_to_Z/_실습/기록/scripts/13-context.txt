@@ -1,0 +1,21 @@
+[COPY . . 이 담는 것]
+.dockerignore  보낸 크기  이미지에 들어간 것
+없음           87.49MB    .env Dockerfile dump.sql target
+있음           24.53MB    /all/target/ride-api.jar
+
+[지운 비밀 파일]
+  컨테이너 안에서: ls: /key: No such file or directory
+  층에서 꺼내면:  NOT-A-REAL-KEY
+
+[바탕 이미지의 크기]
+  eclipse-temurin:21-jdk                     230MB  JDK                셸 있음
+  eclipse-temurin:21-jre                     121MB  JRE, 우분투        셸 있음
+  eclipse-temurin:21-jre-alpine              78MB   JRE, 알파인(musl)  셸 있음
+  gcr.io/distroless/java21-debian12:nonroot  63MB   JRE, 셸 없음       셸 없음
+
+[같은 태그, CPU마다 다른 이미지]
+  linux/amd64  sha256:aefbdc418c9b…
+  linux/arm64  sha256:a537de6c822c…
+  linux/ppc64le  sha256:610b28b12af9…
+  linux/s390x  sha256:eacbbf718ddd…
+  이 컴퓨터(x86_64)에서 arm64 이미지를 켜면: exec format error

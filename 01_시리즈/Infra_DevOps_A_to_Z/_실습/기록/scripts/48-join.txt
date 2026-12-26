@@ -1,0 +1,16 @@
+대여를 눌렀을 때 이용자가 받은 것: 202, 요청 번호 f0b23a27…, 대여 번호 R-4c267a39
+
+[그 요청 번호로 연 추적]
+시작    걸린 시간  누가    한 일                   코드
++0ms    130.6ms    api r1  POST /api/rides         202
++89ms   2.3ms      api r1  SELECT moduta.rides
++94ms   1.2ms      api r1  UPDATE moduta.bikes
++96ms   1.0ms      api r1  INSERT moduta.rides
++97ms   1.3ms      api r1  INSERT moduta.commands
++102ms  0.7ms      api r1  SELECT moduta.rides
+
+[대여 번호로 찾은 기록]
+때      누가       추적 번호  남긴 말
++0ms    api r1     f0b23a27   ride=R-4c267a39 command=C-4c267a39 region=A bike=B18 accepted
++550ms  worker r1  96d2a196   command=C-4c267a39 ride=R-4c267a39 before=READY said=UNLOCKED
++769ms  worker r1  95945f22   ride=R-4c267a39 event=E-13384 region=A paid=200

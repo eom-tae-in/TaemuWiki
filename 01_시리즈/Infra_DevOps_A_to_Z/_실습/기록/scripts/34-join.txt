@@ -1,0 +1,8 @@
+지난 시간  일어난 일
+0초        Pending: 2 node(s) didn't match Pod's node affinity/selector
+5초        새 노드를 켜기 시작 (여기서는 컨테이너, 클라우드에서는 가상 머신)
+16초       노드가 클러스터에 들어옴 (NotReady)
+29초       노드가 Ready (네트워크 부품까지 켜짐)
+29초       Pod에 자리가 정해짐
+38초       이미지를 노드에 넣음
+45초       앱 둘이 모두 준비됨

@@ -1,0 +1,10 @@
+동기화를 시작한 뒤  일어난 일
+1초                 이행(PreSync)을 켬
+6초                 이행이 끝남
+7초                 앱을 만듦
+25초                앱이 건강해져서 확인(PostSync)을 켬
+28초                확인이 끝남
+
+[이행이 실패하는 r2를 올리면]
+이행을 다시 해 본 횟수 1번 (안 적으면 5번), 동기화 Failed
+Argo CD OutOfSync / Missing, 이용자 200 r1 A:B17 AVAILABLE v7

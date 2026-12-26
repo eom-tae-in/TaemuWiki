@@ -1,0 +1,25 @@
+
+[동료가 apply하는 동안 내가 plan하면]
+버킷 안:
+  dev/network/terraform.tfstate.tflock
+내 종료 코드: 1
+Error: Error acquiring the state lock
+  Path:      moduta-tfstate/dev/network/terraform.tfstate
+  Operation: OperationTypeApply
+  Created:   2026-12-25 09:05:13.595202901 +0000 UTC
+동료: Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+버킷 안:
+  dev/network/terraform.tfstate
+
+[기다리게 하면]
+종료 코드 0: Plan: 1 to add, 0 to change, 1 to destroy.
+
+[apply가 강제로 죽으면 잠금이 남아요]
+버킷 안:
+  dev/network/terraform.tfstate
+  dev/network/terraform.tfstate.tflock
+내 종료 코드: 1
+successfully unlocked
+  # terraform_data.note must be replaced
+Plan: 1 to add, 0 to change, 1 to destroy.
+상태의 옛 판: 2개

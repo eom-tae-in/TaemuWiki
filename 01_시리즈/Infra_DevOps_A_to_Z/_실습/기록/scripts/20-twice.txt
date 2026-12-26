@@ -1,0 +1,15 @@
+방법              한 번 돌린 뒤 VPC  두 번 돌린 뒤 VPC
+명령을 적은 대본  1개                2개
+모습을 적은 코드  1개                1개
+
+두 번째 apply가 한 말:
+  No changes. Your infrastructure matches the configuration.
+  Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+
+[코드가 알아낸 순서]
+  data.aws_availability_zones.here: Reading...
+  data.aws_availability_zones.here: Read complete after 1s
+  aws_vpc.main: Creating...
+  aws_vpc.main: Creation complete after 0s
+  aws_subnet.app: Creating...
+  aws_subnet.app: Creation complete after 0s

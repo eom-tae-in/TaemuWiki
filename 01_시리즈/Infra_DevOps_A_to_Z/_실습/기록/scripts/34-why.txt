@@ -1,0 +1,6 @@
+Pod    상태         이벤트의 말                                    노드를 더하면
+busy   Pending      Insufficient cpu                               풀려요
+huge   Pending      Insufficient cpu                               안 풀려요 (더 큰 기종)
+gpu    Pending      didn't match Pod's node affinity/selector      안 풀려요 (라벨)
+disk   Pending      didn't match PersistentVolume's node affinity  zone-c면 풀려요
+quota  안 만들어짐  exceeded quota                                 안 풀려요 (할당량)

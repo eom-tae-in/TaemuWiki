@@ -1,0 +1,9 @@
+PR 제목: 오타 고침"; echo "남이 적은 명령이 돌았어요: $(id -un)
+
+[제목을 글자 그대로 끼워 넣기]
+  제목: 오타 고침
+  남이 적은 명령이 돌았어요: root
+[환경 변수로 건네기]
+  제목: 오타 고침"; echo "남이 적은 명령이 돌았어요: $(id -un)
+
+actionlint의 말: "github.event.pull_request.title" is potentially untrusted

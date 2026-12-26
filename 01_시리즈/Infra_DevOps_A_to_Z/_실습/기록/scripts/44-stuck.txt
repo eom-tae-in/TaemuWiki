@@ -1,0 +1,9 @@
+때               준비/원하는 수  배포의 상태
+10초 뒤          r1 4/4, r2 0/1  ReplicaSetUpdated
+30초가 지나      r1 4/4, r2 0/1  ProgressDeadlineExceeded
+30초를 더 두면   r1 4/4, r2 0/1  ProgressDeadlineExceeded
+rollout undo 뒤  r1 4/4, r2 0/0  NewReplicaSetAvailable
+
+$ kubectl rollout status deploy/ride --timeout=60s; echo $?
+error: deployment "ride" exceeded its progress deadline
+1

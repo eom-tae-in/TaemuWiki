@@ -1,0 +1,6 @@
+멈춘 부품                앱에 보낸 요청  조회     새 Pod                개수 늘리기
+없음                     20/20           돼요     Running (이벤트 4개)  늘어요
+kube-scheduler           20/20           돼요     Pending (이벤트 0개)  늘어요
+kube-controller-manager  20/20           돼요     Running (이벤트 4개)  안 늘어요
+kube-apiserver           20/20           안 돼요  못 만들어요           안 늘어요
+etcd                     20/20           안 돼요  못 만들어요           안 늘어요

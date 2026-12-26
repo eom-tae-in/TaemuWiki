@@ -1,0 +1,10 @@
+때    어디에 물었나  알게 된 것
+0초   (사고)         앞문이 지도가 꺼진 r2로 바뀜
+22초  경보           MapFailing, release=r2
+      지표           버전과 결과마다 1초에: ok r1 2.56, off r2 6.73
+      지표           r2가 살아 있나(up): 1
+      로그           release=r2 region=A map refused: MAP_ENABLED=false
+      추적           api r2 GET /api/bikes/{id} 503 (SQL 0개)
+27초  (조치)         앞문을 r1으로 되돌림
+27초  이용자         마지막 503
+82초  경보           풀림

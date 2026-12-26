@@ -1,0 +1,6 @@
+배포에 적은 것         노드     앱의 말         진짜 이미지
+stable (처음)          worker   사진 있는 지도  14955cf85421
+stable (다시 올린 뒤)  worker   사진 있는 지도  14955cf85421
+stable (다시 올린 뒤)  worker2  사진 없는 지도  2f4b1a87c00b
+@sha256:2f4b1a…        worker   사진 없는 지도  2f4b1a87c00b
+@sha256:2f4b1a…        worker2  사진 없는 지도  2f4b1a87c00b

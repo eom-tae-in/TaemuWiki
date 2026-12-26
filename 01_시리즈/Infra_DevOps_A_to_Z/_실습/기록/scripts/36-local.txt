@@ -1,0 +1,13 @@
+actionlint ci.yml: 끝낸 코드 0
+
+[같은 워크플로를 커밋 둘에]
+job     step                              첫 커밋      시험을 깬 커밋
+verify  actions/checkout@3d3c42e5aac5…    통과 0초     통과 0초
+verify  actions/setup-java@d1374f8ac744…  통과 0초     통과 0초
+verify  Test and package                  통과 5초     실패 4초
+verify  Build the local candidate         통과 2초     안 돌았어요
+verify  Check the default configuration   통과 5초     안 돌았어요
+        모두                              끝낸 코드 0  끝낸 코드 1
+
+깨진 시험의 말: expected: <r1 A:B17 AVAILABLE v7> but was: <r1 A:B17 AVAILABLE v8>
+이미지가 남았나: 첫 커밋 있음, 시험을 깬 커밋 없음

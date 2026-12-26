@@ -1,0 +1,9 @@
+만든 것                       상태가 하는 말                        밖에서 부르면
+Ingress (맡을 컨트롤러 없음)  ADDRESS 비어 있음                     연결 거절
+HTTPRoute만                   Accepted 아직 없음                    주소 없음
+Gateway (맡을 컨트롤러 없음)  Programmed Unknown Pending            주소 없음
+맡을 컨트롤러가 있는 Gateway  Programmed True, Route Accepted True  200 r1 A:B17
+
+[Gateway 하나를 만들자 생긴 것]
+  deployment.apps/envoy-내방-door-389e2672 1/1
+  service/envoy-내방-door-389e2672 NodePort 80:31026/TCP

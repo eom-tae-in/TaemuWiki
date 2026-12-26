@@ -1,0 +1,20 @@
+파일               손으로 쓴 줄  완성본의 줄
+공통(base)         97
+lab에만 있는 것    10            105
+scale에만 있는 것  34            127
+
+[RELEASE_ID와 MAP_ENABLED를 바꾼 뒤 완성본의 차이]
+  <   MAP_ENABLED: "true"
+  <   RELEASE_ID: r1
+  >   MAP_ENABLED: "false"
+  >   RELEASE_ID: r2
+  <   name: ride-options-8mtmch4g2c
+  >   name: ride-options-6975hgbmgh
+  <             name: ride-options-8mtmch4g2c
+  >             name: ride-options-6975hgbmgh
+
+[git에 되돌림 커밋을 만들고 검사까지]
+  lab and scale pass
+  blocked selector
+  blocked map disabled
+  commits=3 render_restored=true

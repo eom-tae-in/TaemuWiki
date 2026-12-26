@@ -1,0 +1,12 @@
+$ helm template ride-api chart --set mapEnabled=false | grep -E 'MAP_ENABLED|checksum'
+    MAP_ENABLED: "false"
+          checksum/config: 9fe34d4e4b7f…
+$ helm template ride-api chart | grep -E 'MAP_ENABLED|checksum'
+    MAP_ENABLED: "true"
+          checksum/config: 0ad4e70e8656…
+
+[실수 셋]
+실수                          Helm의 답  그다음
+값의 이름을 틀림 (mapEnable)  오류 없음  MAP_ENABLED는 true 그대로
+따옴표를 빼먹음 (quote)       오류 없음  검사기: got boolean, want null or string
+image를 비움 (required)       멈춤       image를 적으세요

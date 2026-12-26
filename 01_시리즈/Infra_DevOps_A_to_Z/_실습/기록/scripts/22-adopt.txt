@@ -1,0 +1,36 @@
+
+[1. 콘솔에서 손으로 만든 VPC가 있어요]
+들여오기 전의 계획:
+    # aws_subnet.app will be created
+    # aws_vpc.main will be created
+  Plan: 2 to add, 0 to change, 0 to destroy.
+들여오는 계획:
+    # aws_subnet.app will be created
+    # aws_vpc.main will be updated in-place
+  Plan: 1 to import, 1 to add, 1 to change, 0 to destroy.
+  Apply complete! Resources: 1 imported, 1 added, 1 changed, 0 destroyed.
+
+[2. 코드에서 이름을 main에서 core로 바꿔요]
+이름만 바꾸면:
+    # aws_subnet.app must be replaced
+    # aws_vpc.core will be created
+    # aws_vpc.main will be destroyed
+  Plan: 2 to add, 0 to change, 2 to destroy.
+moved를 적으면:
+    # aws_vpc.main has moved to aws_vpc.core
+  Plan: 0 to add, 0 to change, 0 to destroy.
+
+[3. 누가 콘솔에서 꼬리표를 바꿨어요]
+-refresh-only:
+    # aws_vpc.core has changed
+    ~ "Name" = "moduta-dev" -> "changed-by-hand"
+보통 계획:
+    # aws_vpc.core will be updated in-place
+  Plan: 0 to add, 1 to change, 0 to destroy.
+    ~ "Name" = "changed-by-hand" -> "moduta-dev"
+
+[4. 바꿀 수 없는 값을 바꾸면]
+    # aws_subnet.app must be replaced
+    # aws_vpc.core must be replaced
+  Plan: 2 to add, 0 to change, 2 to destroy.
+    ~ cidr_block = "10.30.0.0/16" -> "10.40.0.0/16" # forces replacement

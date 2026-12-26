@@ -1,0 +1,16 @@
+
+[세 걸음 가운데 둘째가 실패하게 하고 apply]
+종료 코드: 1
+Error running command 'exit 3': exit status 3. Output: 
+  진짜로 만든 것: network
+  상태에 적힌 것: database(더럽혀짐), network
+
+[원인을 고치고 다시 plan]
+  # terraform_data.database is tainted, so must be replaced
+  # terraform_data.entry will be created
+  Plan: 2 to add, 0 to change, 1 to destroy.
+
+[다시 apply]
+Apply complete! Resources: 2 added, 0 changed, 1 destroyed.
+  진짜로 만든 것: network database entry
+  상태에 적힌 것: database, entry, network

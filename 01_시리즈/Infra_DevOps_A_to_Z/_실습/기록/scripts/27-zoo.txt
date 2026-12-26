@@ -1,0 +1,24 @@
+
+[kubectl get pods]
+NAME        READY  STATUS                      RESTARTS
+a-image     0/1    ErrImagePull                0
+b-config    0/1    CreateContainerConfigError  0
+c-cpu       0/1    Pending                     0
+d-label     0/1    Pending                     0
+e-volume    0/1    Pending                     0
+f-crash     0/1    Error                       3
+g-memory    0/1    OOMKilled                   3
+h-liveness  1/1    Running                     4
+i-ready     0/1    Running                     0
+
+[까닭이 적힌 자리]
+Pod         어디서       적힌 말
+a-image     이벤트       Failed to pull image "lab/ride-api:no-such-tag"
+b-config    이벤트       configmap "ride-options" not found
+c-cpu       이벤트       Insufficient cpu
+d-label     이벤트       didn't match Pod's node affinity/selector
+e-volume    이벤트       persistentvolumeclaim "nothing" not found
+f-crash     로그         DB_URL is required (종료 코드 1)
+g-memory    마지막 종료  OOMKilled 137
+h-liveness  이벤트       Liveness probe failed connection refused
+i-ready     이벤트       Readiness probe failed statuscode: 404

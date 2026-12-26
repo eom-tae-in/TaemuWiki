@@ -1,0 +1,17 @@
+한 일                     종료 코드  마지막 말
+처음. 아직 아무것도 없음  2          Plan: 1 to add, 0 to change, 0 to destroy.
+적용한 뒤 그대로 (D03)    0          No changes.
+평시 9개로 바꿈           2          Plan: 0 to add, 1 to change, 0 to destroy.
+평시 11개로 바꿈 (D04)    1          Error: Resource precondition failed DB budget exceeded
+틀린 값 1.5개             1
+steady must be an integer >= 2
+
+[종료 중인 Pod가 3개라면 (D05)]
+  평시 10개: (10 + 1 + 3) × 12 = 168 → 거절
+  평시 9개: (9 + 1 + 3) × 12 = 156 → 거절
+  평시 8개: (8 + 1 + 3) × 12 = 144 → 통과
+
+[저장해 둔 계획이 낡으면]
+Error: Saved plan is stale
+The given plan file can no longer be applied because the state was changed by
+  지금 값: 120

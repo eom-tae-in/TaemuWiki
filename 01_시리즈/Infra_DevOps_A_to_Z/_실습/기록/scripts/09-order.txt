@@ -1,0 +1,19 @@
+[Maven: 이름을 대면 그 앞의 단계가 모두 돌아요]
+  mvn compile
+    resources:resources → compiler:compile
+  mvn test
+    resources:resources → compiler:compile → resources:test →
+      compiler:test → surefire:test
+  mvn package
+    resources:resources → compiler:compile → resources:test →
+      compiler:test → surefire:test → jar:jar → spring-boot:repackage
+
+[Gradle: 작업이 기대는 작업부터 돌아요]
+  gradle build --dry-run
+    compileJava → processResources → classes → jar → assemble →
+      compileTestJava → processTestResources → testClasses → test →
+      check → build
+  gradle build (두 번째)
+    > Task :compileJava UP-TO-DATE
+    > Task :jar UP-TO-DATE
+    2 actionable tasks: 2 up-to-date

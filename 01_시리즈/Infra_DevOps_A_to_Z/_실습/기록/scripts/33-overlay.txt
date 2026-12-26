@@ -1,0 +1,8 @@
+overlay  자원                                                  적힌 replicas
+lab      ConfigMap Deployment Service                          2
+scale    ConfigMap Deployment HorizontalPodAutoscaler Service  없음 (HPA의 몫)
+
+[HPA가 4개로 늘린 뒤 다시 apply]
+다시 올린 것            바로 뒤  30초 뒤
+replicas가 없는 scale   4개      4개
+replicas: 2가 적힌 lab  2개      4개

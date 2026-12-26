@@ -1,0 +1,16 @@
+[사내 CA를 모르는 자바]
+  curl --cacert ca.crt: 200
+  mvn: 종료 코드 1
+  PKIX path building failed:
+  sun.security.provider.certpath.SunCertPathBuilderException:
+  unable to find valid certification path to requested target
+
+[믿는 CA 목록에 넣은 뒤]
+  빈 캐시로 빌드:     종료 코드 0, 11초, 받은 파일 479개, 72MB
+  채워진 캐시로 빌드: 종료 코드 0, 2초, 받은 파일 0개
+  빈 캐시, 오프라인:  종료 코드 1, Cannot access company in offline mode
+
+[버전을 범위로 적은 pom.xml, 같은 소스]
+  월요일의 빌드: JAR 안에 fee-1.0.jar, 10분 요금 2000원
+  화요일의 빌드: JAR 안에 fee-1.1.jar, 10분 요금 2200원
+  버전을 1.0으로 못 박은 화요일: JAR 안에 fee-1.0.jar

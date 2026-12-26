@@ -1,0 +1,19 @@
+어디서                    부른 주소                      결과
+옆 컨테이너               ride:8080                      r1 A:B17 AVAILABLE v7
+옆 컨테이너               ride:(호스트 포트)             Connection refused
+옆 컨테이너               localhost:8080                 Connection refused
+호스트                    localhost:(호스트 포트)        r1 A:B17 AVAILABLE v7
+호스트                    ride:8080                      Could not resolve host: ride
+기본 네트워크의 컨테이너  ride:8080                      bad address 'ride:8080'
+옆 컨테이너               self:8080 (127.0.0.1에 연 앱)  Connection refused
+호스트                    localhost:(self의 포트)        Recv failure: Connection reset by peer
+
+[컨테이너 안의 이름 서버와 주소]
+  nameserver 127.0.0.11
+  172.19.0.2
+  docker port: 8080/tcp -> 127.0.0.1:18080
+
+[호스트 포트만 18080에서 18081로]
+  새 포트: r1 A:B17 AVAILABLE v7
+  옛 포트: Failed to connect to 127.0.0.1 port 18080 after 0 ms: Couldn't connect to server
+  옆 컨테이너가 부르는 주소는 그대로 ride:8080: r1 A:B17 AVAILABLE v7

@@ -1,0 +1,13 @@
+종류          이름이 돌려준 것         클러스터 안  노드의 주소로          EXTERNAL-IP
+ClusterIP     10.96.148.101            닿음         안 닿음                <none>
+headless      10.244.1.17 10.244.2.27  닿음         안 닿음                <none>
+NodePort      10.96.134.73             닿음         172.18.0.2:32492 닿음  <none>
+LoadBalancer  10.96.69.220             닿음         172.18.0.2:31773 닿음  <pending>
+ExternalName  → db.example.internal    안 닿음      안 닿음                db.example.internal
+
+[노드에 적힌 규칙 (inside)]
+-A KUBE-SERVICES -d 10.96.148.101/32 --dport 80 -j KUBE-SVC-AAZFADMGC7Z4ORL2
+-A KUBE-SVC-AAZFADMGC7Z4ORL2 --probability 0.5 -j KUBE-SEP-E3GV5T3ICLRAPEOT
+-A KUBE-SVC-AAZFADMGC7Z4ORL2 -j KUBE-SEP-GJBRBY66YKU2EZZ3
+-A KUBE-SEP-E3GV5T3ICLRAPEOT -j DNAT --to-destination 10.244.1.17:8080
+-A KUBE-SEP-GJBRBY66YKU2EZZ3 -j DNAT --to-destination 10.244.2.27:8080

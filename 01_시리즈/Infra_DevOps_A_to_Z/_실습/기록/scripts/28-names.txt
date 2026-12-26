@@ -1,0 +1,11 @@
+search name-a-9367.svc.cluster.local svc.cluster.local cluster.local
+nameserver 10.96.0.10
+options ndots:5
+
+부른 이름                         물은 횟수  찾은 이름
+ride-api                          1          ride-api.내방.svc.cluster.local
+ride-api.옆방                     2          ride-api.옆방.svc.cluster.local
+ride-api.옆방.svc.cluster.local   4          ride-api.옆방.svc.cluster.local
+ride-api.옆방.svc.cluster.local.  1          ride-api.옆방.svc.cluster.local.
+api.example.com                   4          (바깥 이름은 맨 마지막에)
+api.example.com.                  1          (바로)

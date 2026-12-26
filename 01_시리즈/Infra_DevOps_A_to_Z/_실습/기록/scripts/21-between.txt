@@ -1,0 +1,7 @@
+때                              VPC의 이름표
+처음                            moduta-dev
+plan을 저장한 뒤 콘솔에서 바꿈  do-not-touch
+저장한 계획을 적용              moduta-new
+
+적용의 종료 코드: 0, Apply complete! Resources: 0 added, 1 changed, 0 destroyed.
+화면에서 do-not-touch가 나온 줄: 0개

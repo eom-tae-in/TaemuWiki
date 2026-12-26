@@ -1,0 +1,5 @@
+Pod에 적은 것 (6개씩)       AI 노드  플랫폼 노드  Pending
+아무것도 안 적은 플랫폼 앱  0        6            0
+AI 앱: toleration만         3        3            0
+AI 앱: nodeSelector만       0        0            6
+AI 앱: 둘 다                6        0            0

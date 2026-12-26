@@ -1,0 +1,17 @@
+[저장소에 함께 넣는 파일]
+  gradle/wrapper/gradle-wrapper.jar
+  gradle/wrapper/gradle-wrapper.properties
+  gradlew
+  gradlew.bat
+
+[gradle-wrapper.properties]
+  distributionSha256Sum=72f44c9f8ebc…
+  distributionUrl=https\://services.gradle.org/distributions/gradle-9.2.1-bin.zip
+
+[누가 도나]
+  gradle     Gradle 8.14.3  (이 컴퓨터에 깔린 것)
+  ./gradlew  Gradle 9.2.1  (저장소에 적힌 것)
+
+[받은 파일의 해시가 적힌 것과 다르면]
+  종료 코드 1
+  Verification of Gradle distribution failed!

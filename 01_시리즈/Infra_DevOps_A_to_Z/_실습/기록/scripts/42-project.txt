@@ -1,0 +1,11 @@
+
+[지시서의 application.yaml을 그대로]
+형식 검사 (server dry-run): created (server dry run)
+진짜로 올리면: which does not exist
+
+[프로젝트가 허락한 것과 막은 것]
+Application이 하려는 일         Argo CD의 답
+허락한 저장소, 허락한 이름공간  successfully synced
+다른 저장소에서 읽기            not permitted in project
+kube-system에 적기              do not match any of the allowed destinations
+모든 권한을 가진 역할 만들기    not permitted in project

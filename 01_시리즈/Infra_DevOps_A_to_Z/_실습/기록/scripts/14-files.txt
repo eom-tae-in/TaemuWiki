@@ -1,0 +1,14 @@
+한 일             쓰기 층  tmpfs   볼륨    호스트 폴더
+쓴 직후           있음     있음    있음    있음
+컨테이너 재시작   있음     사라짐  있음    있음
+지우고 다시 만듦  사라짐   사라짐  있음    있음
+볼륨까지 지움     사라짐   사라짐  사라짐  있음
+
+어디에 쓰나  그냥               --read-only            --read-only와 tmpfs /tmp
+/app         Permission denied  Read-only file system  Read-only file system
+/tmp         써짐               Read-only file system  써짐
+/data        Permission denied  Permission denied      Permission denied
+
+[안에서 누구로 도나]
+  uid=10001(10001) gid=10001(10001) groups=10001(10001)
+  /data의 주인: 0:0 drwxr-xr-x

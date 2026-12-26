@@ -1,0 +1,3 @@
+prune  설정을 두 번 바꾼 뒤 남은 ConfigMap  Argo CD              kubectl rollout undo를 하면
+끔     3개                                  OutOfSync / Healthy  켜지는 중이거나 켜짐
+켬     1개                                  Synced / Healthy     CreateContainerConfigError

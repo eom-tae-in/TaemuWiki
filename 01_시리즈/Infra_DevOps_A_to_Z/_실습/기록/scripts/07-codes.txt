@@ -1,0 +1,21 @@
+[같은 요청 번호로 세 곳의 기록을 이었어요]
+한 일                     손님  앞문  upstream  앞문의 시간  앱의 기록
+앞문에 없는 주소          404   404   -         0.0초        없음
+앱에 없는 주소            404   404   404       0.1초        404, 전함, 38ms
+앱이 꺼짐                 502   502   502       0.0초        없음
+앱이 답하기 전에 끊음     502   502   502       0.0초        없음
+앱이 거절함               503   503   503       0.0초        503, 전함, 0ms
+앞문이 거절함(너무 잦음)  503   503   -         0.0초        없음
+앱이 2초 걸림             504   504   504       1.0초        200, 못_전함, 2002ms
+손님이 0.5초 만에 포기    없음  499   -         0.5초        200, 못_전함, 901ms
+정상                      200   200   200       0.0초        200, 전함, 0ms
+
+[앞문의 오류 기록에서 까닭만]
+  connect() failed (111: Connection refused) while connecting to upstream
+  upstream prematurely closed connection while reading response header from upstream
+  limiting requests, excess: 0.999 by zone "few"
+  upstream timed out (110: Connection timed out) while reading response header from upstream
+
+[요청 하나를 번호로 따라가기]
+앞문  7 504 504 127.0.0.1:앱 1.001 bca323087c7e608ce66f097b23619a13
+앱    r1 bca323087c7e608ce66f097b23619a13 /api/rent 200 못_전함 2002ms
