@@ -1,0 +1,73 @@
+# 번호 필요한것 돌릴것(여럿이면 빈칸으로)
+A01 - scripts/lab10-one#quick
+A02 - cards.Access#A02
+A03 - cards.Access#A03
+A04 - cards.Access#A04
+A05 - cards.Access#A05
+A06 - cards.Access#A06
+D06 - browser/10-cookies
+K03 - ch12.Encoders ch12.Upgrade
+K04 - cards.Recover
+D01 - cards.Portal#D01
+D02 - cards.Portal#D02
+D03 - cards.Portal#D03
+D04 - cards.Portal#D04
+D05 - cards.Portal#D05
+C05 - ch20.WhichChain
+C06 - scripts/C06-report
+F01 - cards.Tokens#F01
+F02 - cards.Tokens#F02
+F03 - cards.Tokens#F03
+F04 - cards.Tokens#F04
+F05 - cards.Tokens#F05
+G01 - cards.Access#G01 ch56.Fields
+G02 - cards.Access#G02
+G03 - cards.Access#G03
+G04 - cards.Access#G04
+G05 - cards.Access#G05
+G06 pg ch27.CheckThenAct
+E01 - cards.Oidc#E01
+E02 write ch30.ThreeValues
+E03 - cards.Oidc#E03
+E04 - cards.Oidc#E04
+E05 - cards.Oidc#E05
+E06 - ch32.OidcClient
+B01 write models/34_identity
+B02 - ch33.Linking#B02
+B03 - ch33.Linking#B03
+B04 - ch33.Linking#B04
+B05 - ch33.Linking#B05
+B06 - ch33.Linking#B06
+F06 - ch38.Rotation ch39.LocalOrAsk
+C01 - scripts/C01-versions
+C02 - scripts/lab10-maven
+C03 - cards.Baseline#C03
+C04 - ch43.WhatMocksSkip browser/43-real
+H01 - ch46.WhatEnds#H01
+H02 pg ch45.Family#H02
+H03 pg ch45.Family#H03
+H04 pg ch45.Family#H04
+H05 - ch45.OneRefresh
+H06 - ch46.WhatEnds
+J01 - browser/48-homes
+I01 - ch50.Live#I01
+I02 - ch50.Live#I02
+I03 - ch50.Live#I03
+I04 - ch50.Live#I04
+I05 - ch50.Live#I05
+I06 - ch50.Live#I06
+J02 - ch52.Gateway
+J03 - ch53.FourCalls
+J04 redis models/54_window ch54.StaleWindow#J04
+J05 - ch54.StaleWindow#J05
+J06 - ch55.MockLock
+K01 - scripts/lab10-one#audit
+K02 - ch60.Events#K02
+K05 - ch60.Events#K05
+K06 redis ch61.Outage ch62.Drill
+L01 - cap/L01
+L02 - cap/boundary cap/L02 cap/browser
+L03 - cap/L03
+L04 - cap/L04
+L05 - cap/L05
+L06 - models/67_handover cap/contract cap/table

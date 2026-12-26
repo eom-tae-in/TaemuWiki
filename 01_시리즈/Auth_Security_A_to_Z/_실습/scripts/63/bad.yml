@@ -1,0 +1,12 @@
+# 반례. 편하지만 넓어요
+name: deploy
+on: [push, pull_request_target]
+env:
+  DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: someone/setup-tool@main
+      - run: ./mvnw package && ./deploy.sh

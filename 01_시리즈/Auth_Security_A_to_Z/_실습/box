@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# 버려도 되는 PostgreSQL과 Redis를 Docker로 켜고 꺼요. 내 컴퓨터(127.0.0.1)의 빈 포트만 써요.
+#   ./box up pg redis   켜고 주소를 .runtime/box.env에 적어요
+#   ./box env        지금 켜진 것의 주소를 보여줘요
+#   ./box psql [파일] 켜진 PostgreSQL에 SQL을 쳐요
+#   ./box down       모두 끄고 데이터까지 지워요
+set -euo pipefail
+cd "$(dirname "$0")"; mkdir -p .runtime; STATE=.runtime/${BOX:-box}.env; touch "$STATE"; . "$STATE"
+port() { docker port "$1" "$2/tcp" | head -1 | sed 's/.*://'; }
+keep() { sed -i.bak "/^$1=/d" "$STATE"; rm -f "$STATE.bak"; echo "$1=$2" >> "$STATE"; printf -v "$1" %s "$2"; }
+ready() { for _ in $(seq 100); do "$@" > /dev/null 2>&1 && return 0; sleep 0.2; done; echo "준비되지 않았어요: $*"; exit 1; }
+up_pg() {      # 비밀번호 없이 쓰는 대신 127.0.0.1에만 열어요
+  local c; c=$(docker run -d --rm --label as-lab="${BOX:-box}" -e POSTGRES_HOST_AUTH_METHOD=trust -p 127.0.0.1::5432 --shm-size=256m postgres:17.12 postgres ${PG_OPTS:--c wal_level=logical})
+  ready docker exec "$c" psql -h 127.0.0.1 -U postgres -c 'select 1'
+  keep PG_BOX "$c"; keep PG_URL "jdbc:postgresql://127.0.0.1:$(port "$c" 5432)/postgres?user=postgres"; keep PG_PORT "$(port "$c" 5432)"
+}
+up_redis() {
+  local c; c=$(docker run -d --rm --label as-lab="${BOX:-box}" -p 127.0.0.1::6379 redis:8.2 redis-server --save "" --appendonly no)
+  ready docker exec "$c" redis-cli ping
+  keep REDIS_BOX "$c"; keep REDIS_URL "redis://127.0.0.1:$(port "$c" 6379)"
+}
+case "${1:-env}" in
+  up) shift; for k in "$@"; do case $k in pg) up_pg;; redis) up_redis;; *) echo "모르는 이름: $k"; exit 2;; esac; done; grep -v _BOX "$STATE";;
+  psql) shift; if [ $# = 0 ]; then docker exec -it "$PG_BOX" psql -U postgres; else docker exec -i -e PGOPTIONS="-c client_min_messages=warning" "$PG_BOX" psql -X -q -U postgres -v ON_ERROR_STOP="${STOP:-1}" < "$1"; fi;;
+  down) ids=$(docker ps -q --filter label=as-lab="${BOX:-box}"); [ -z "$ids" ] || docker rm -f $ids > /dev/null; : > "$STATE"; echo "껐어요";;
+  *) cat "$STATE";;
+esac
