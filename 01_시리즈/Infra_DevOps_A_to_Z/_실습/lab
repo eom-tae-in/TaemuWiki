@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+# 실습 60개 가운데 하나를 고르면 필요한 것을 켜고, 돌리고, 제가 만든 것을 지워요.
+#   ./lab            목록
+#   ./lab E03        하나 돌리기. 결과를 검증 기록의 카드 E03과 견줘 보세요
+#   ./lab clean      실습용 클러스터, git 서버, 이미지 창고까지 꺼요. 이름을 적은 것만 지워요
+# 쿠버네티스를 쓰는 실습은 클러스터를 남겨 둬요. 다음 실습이 1분 빨라져요.
+cd "$(dirname "$0")" || exit 2; export PATH=$PWD/.tools:$PATH LC_ALL=${LC_ALL:-C.UTF-8}; PY=${PY:-python3}
+# 번호  있어야 할 것  돌릴 것(차례대로)      up metrics argocd는 실습용 클러스터에 얹는 것이에요
+LABS="A01 java scripts/08-build
+A02 java,nginx scripts/00-first
+A03 java scripts/10-config
+A04 java scripts/10-config
+A05 java scripts/08-build
+A06 java,docker scripts/11-memory scripts/11-shutdown
+B01 java,nginx scripts/00-first
+B02 java,nginx scripts/00-first
+B03 java,nginx scripts/00-first
+B04 java,nginx scripts/00-first
+B05 java,nginx scripts/00-first scripts/00-counter
+B06 java,nginx scripts/07-codes
+C01 docker,hadolint scripts/13-context scripts/13-lint scripts/15-data
+C02 docker scripts/12-image
+C03 docker scripts/14-net
+C04 docker scripts/14-files
+C05 docker scripts/14-files scripts/15-data
+C06 docker scripts/12-pid1
+D01 terraform scripts/20-first
+D02 terraform scripts/20-first
+D03 terraform scripts/21-plan
+D04 terraform scripts/21-plan
+D05 terraform scripts/21-plan
+D06 docker,terraform scripts/22-lock scripts/22-envs scripts/21-clean
+E01 up scripts/28-connect
+E02 up scripts/28-connect
+E03 up scripts/28-connect scripts/28-layers
+E04 up scripts/28-connect
+E05 up scripts/31-probes scripts/31-shared
+E06 up scripts/31-order scripts/31-drain
+F01 metrics scripts/33-overlay
+F02 metrics models/hpa scripts/33-hpa
+F03 metrics scripts/33-metrics
+F04 up scripts/34-why scripts/34-join
+F05 up scripts/35-taint scripts/35-spread
+F06 up scripts/35-region
+G01 docker,act models/paths scripts/36-jobs
+G02 docker,act scripts/36-local
+G03 docker,act scripts/36-local
+G04 docker,kubectl scripts/37-candidate
+G05 docker,act,cosign models/trust scripts/38-push scripts/39-inject
+G06 git scripts/39-late
+H01 argocd scripts/42-project
+H02 kubectl scripts/41-render
+H03 argocd scripts/41-render scripts/42-synced
+H04 argocd scripts/42-synced
+H05 argocd scripts/43-heal scripts/43-prune scripts/40-when
+H06 docker scripts/46-expand scripts/46-backfill scripts/46-lock
+I01 docker,prometheus scripts/49-up
+I02 promtool scripts/50-rules
+I03 promtool scripts/50-rules
+I04 promtool scripts/50-rules
+I05 docker scripts/48-join scripts/51-walk
+I06 docker scripts/50-alert
+J01 - lab08/recovery_lab
+J02 - lab08/recovery_lab
+J03 - lab08/recovery_lab
+J04 - lab08/recovery_lab
+J05 docker scripts/55-pitr
+J06 docker scripts/56-drill"
+[ -n "${1:-}" ] || { echo "번호  있어야 할 것       돌릴 것"; echo "$LABS" | awk '{n = $1; e = $2; $1 = $2 = ""; printf "%s   %-19s%s\n", n, e, $0}'; exit 0; }
+[ "$1" != clean ] || { ./cluster down lab; docker rm -f -v if-git if-registry > /dev/null 2>&1; echo "껐어요: if-lab, if-git, if-registry"; exit 0; }
+read -r id need what <<< "$(echo "$LABS" | grep "^${1^^} ")"
+[ -n "$id" ] || { echo "그런 실습이 없어요: $1 (A01부터 J06까지)"; exit 2; }
+lack() { echo "$1. 실습 안내의 '무엇이 필요해요'를 보세요"; exit 2; }
+[ "$need" = - ] || "$PY" -c 'import yaml' 2> /dev/null || lack "$PY에 PyYAML이 없어요"
+cluster=
+for x in ${need//,/ }; do case $x in
+  -) ;;
+  java) java -version 2>&1 | grep -q 'version "21' && command -v mvn > /dev/null || lack "Java 21과 Maven이 있어야 해요";;
+  docker) docker info > /dev/null 2>&1 || lack "도커가 안 켜져 있어요";;
+  up|metrics|argocd) docker info > /dev/null 2>&1 || lack "도커가 안 켜져 있어요"; command -v kind > /dev/null || lack "kind가 없어요. ./tools.sh를 먼저 돌려요"
+    cluster=lab; ./cluster up lab || exit 1; [ $x = up ] || ./cluster $x lab > /dev/null || exit 1;;
+  *) command -v $x > /dev/null || lack "$x이(가) 없어요. ./tools.sh $x";; esac; done
+bad=0
+for one in $what; do echo; echo "== $id: $one"
+  if [ -s "$one.sh" ]; then bash "$one.sh"; else "$PY" "$one.py"; fi || { bad=1; echo "실패로 끝났어요: $one"; }
+done
+[ -z "$cluster" ] || { echo; echo "클러스터 if-lab은 켜 둬요. 다 봤으면 ./lab clean"; }
+exit $bad

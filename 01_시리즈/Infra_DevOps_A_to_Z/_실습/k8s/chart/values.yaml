@@ -1,0 +1,4 @@
+image: lab/ride-api:build-001
+replicas: 2
+mapEnabled: true
+releaseId: r1

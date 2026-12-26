@@ -1,0 +1,15 @@
+{
+  "_출처": "AWS Price List Bulk API, ap-northeast-2, On-Demand, 달러. 가격표가 나온 날 2026-12-10에서 24, 내려받은 날 2026-12-25",
+  "nat_hour": 0.059, "nat_gb": 0.059,
+  "alb_hour": 0.0225, "alb_lcu_hour": 0.008,
+  "ipv4_hour": 0.005,
+  "vpce_hour": 0.013, "vpce_gb": 0.01,
+  "cross_az_gb": 0.01, "out_gb": 0.126, "out_free_gb": 100,
+  "eks_hour": 0.10, "eks_extended_hour": 0.60,
+  "t3.medium": 0.052, "m7i.large": 0.1239,
+  "db.m7g.large": 0.2344, "db.m7g.large.multi": 0.4688,
+  "db.t4g.small": 0.051, "db.t4g.small.multi": 0.102, "fargate_vcpu": 0.04656, "fargate_gb": 0.00511,
+  "gp3_gb": 0.0912, "rds_gp3_gb": 0.131, "rds_gp3_gb.multi": 0.262, "s3_gb": 0.025,
+  "ecr_gb": 0.10, "ebs_snap_gb": 0.05, "rds_backup_gb": 0.095, "secret": 0.40,
+  "log_in_gb": 0.76, "log_keep_gb": 0.0314
+}

@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: moduta
+      POSTGRES_PASSWORD: lab-only
+    volumes:                               # 처음 켤 때 준비가 6초 걸리게 해요
+      - ./slow.sh:/docker-entrypoint-initdb.d/slow.sh:ro
+    healthcheck: { test: "${CHECK:-true}", interval: 1s, retries: 30 }
+  migrate:
+    image: lab/moduta:dev
+    environment:
+      APP_ROLE: migrate
+      DB_URL: jdbc:postgresql://db:5432/moduta
+      DB_USER: moduta
+      DB_PASSWORD: lab-only
+      DB_RETRIES: "${RETRIES:-0}"
+    depends_on:
+      db: { condition: "${WAIT:-service_started}" }

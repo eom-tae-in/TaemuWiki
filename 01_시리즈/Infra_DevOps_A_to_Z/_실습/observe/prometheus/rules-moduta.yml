@@ -1,0 +1,20 @@
+groups:
+  - name: moduta
+    interval: 5s
+    rules:
+      #region map
+      - record: release:map_fail:ratio1m            # 버전마다의 실패율. 대시보드와 경보가 같은 셈을 써요
+        expr: |
+          sum by (release) (rate(moduta_requests_total{what="map",outcome="off"}[1m]))
+          / sum by (release) (rate(moduta_requests_total{what="map"}[1m]))
+      - alert: MapFailing
+        expr: release:map_fail:ratio1m > 0.05 and on (release) sum by (release) (rate(moduta_requests_total{what="map"}[1m])) >= 1
+        for: 10s
+        labels: { service: map, severity: critical }
+        annotations: { summary: "지도 실패율이 5%를 넘었어요", runbook: "IF_운영_안내서의 '지도가 503'" }
+      #endregion map
+      - alert: CommandsStuck
+        expr: moduta_commands_oldest_seconds > 60
+        for: 30s
+        labels: { service: worker, severity: warning }
+        annotations: { summary: "장치가 답하지 않는 명령이 쌓여요" }

@@ -1,0 +1,8 @@
+{{- /* quote를 빼면 글자가 아니라 참거짓이 돼요. ConfigMap은 글자만 받아요 */}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-options
+data:
+  RELEASE_ID: {{ .Values.releaseId | quote }}
+  MAP_ENABLED: {{ .Values.mapEnabled | quote }}

@@ -1,0 +1,39 @@
+# 54장: NetworkPolicy를 지키게 하는 프로그램. kube-router 2.12.1에서 문지기만 켜요 (길 놓기와 Service는 원래 것이 해요)
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: guard, namespace: kube-system }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: { name: lab-guard }
+rules:
+  - { apiGroups: [ "" ], resources: [ namespaces, pods, services, nodes ], verbs: [ get, list, watch ] }
+  - { apiGroups: [ networking.k8s.io ], resources: [ networkpolicies ], verbs: [ get, list, watch ] }
+  - { apiGroups: [ discovery.k8s.io ], resources: [ endpointslices ], verbs: [ get, list, watch ] }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: { name: lab-guard }
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: lab-guard }
+subjects: [ { kind: ServiceAccount, name: guard, namespace: kube-system } ]
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata: { name: guard, namespace: kube-system, labels: { app: guard } }
+spec:
+  selector: { matchLabels: { app: guard } }
+  template:
+    metadata: { labels: { app: guard } }
+    spec:
+      serviceAccountName: guard
+      hostNetwork: true
+      tolerations: [ { operator: Exists } ]
+      containers:
+        - name: guard
+          image: cloudnativelabs/kube-router:v2.12.1
+          args: [ --run-firewall=true, --run-router=false, --run-service-proxy=false ]
+          env: [ { name: NODE_NAME, valueFrom: { fieldRef: { fieldPath: spec.nodeName } } } ]
+          readinessProbe: { httpGet: { path: /healthz, port: 20244 }, periodSeconds: 3 }
+          securityContext: { privileged: true }
+          volumeMounts: [ { name: modules, mountPath: /lib/modules, readOnly: true }, { name: lock, mountPath: /run/xtables.lock } ]
+      volumes: [ { name: modules, hostPath: { path: /lib/modules } }, { name: lock, hostPath: { path: /run/xtables.lock, type: FileOrCreate } } ]

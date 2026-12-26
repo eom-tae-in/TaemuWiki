@@ -1,0 +1,27 @@
+#region store
+apiVersion: external-secrets.io/v1
+kind: SecretStore                              # 어디에, 누구로 물을까
+metadata: { name: params }
+spec:
+  provider:
+    aws:
+      service: ParameterStore
+      region: ap-northeast-2
+      auth:                                    # 실습용 가짜 열쇠. EKS에서는 IRSA나 Pod Identity로 바꿔요
+        secretRef:
+          accessKeyIDSecretRef: { name: lab-aws, key: id }
+          secretAccessKeySecretRef: { name: lab-aws, key: key }
+#endregion store
+---
+#region want
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret                           # Git에는 값이 아니라 이름만 있어요
+metadata: { name: db }
+spec:
+  refreshInterval: 10s                         # 실습용. 보통 1시간쯤이에요
+  secretStoreRef: { name: params }
+  target: { name: db }
+  data:
+    - secretKey: password
+      remoteRef: { key: /moduta/lab/db-password }
+#endregion want

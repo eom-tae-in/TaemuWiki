@@ -1,0 +1,42 @@
+#region class
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass                       # 누가 만들어 주나 (인프라 담당)
+metadata: { name: lab }
+spec:
+  controllerName: gateway.envoyproxy.io/gatewayclass-controller
+  parametersRef: { group: gateway.envoyproxy.io, kind: EnvoyProxy, name: lab, namespace: envoy-gateway-system }
+#endregion class
+---
+#region gateway
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway                            # 어느 포트로 문을 여나 (플랫폼 담당)
+metadata: { name: door }
+spec:
+  gatewayClassName: lab
+  listeners:
+    - { name: web, protocol: HTTP, port: 80, hostname: "*.moduta.example" }
+#endregion gateway
+---
+#region route
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute                          # 어떤 요청을 어디로 보내나 (앱 담당)
+metadata: { name: ride }
+spec:
+  parentRefs: [ { name: door } ]
+  hostnames: [ api.moduta.example ]
+  rules:
+    - matches: [ { path: { type: PathPrefix, value: /api/ } } ]
+      backendRefs: [ { name: ride-api, port: 80 } ]
+#endregion route
+---
+#region proxy
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyProxy                         # Envoy Gateway만의 설정. 내 컴퓨터에는 로드 밸런서가 없어 노드의 포트로 열어요
+metadata: { name: lab, namespace: envoy-gateway-system }
+spec:
+  provider:
+    type: Kubernetes
+    kubernetes:
+      envoyService: { type: NodePort, externalTrafficPolicy: Cluster }
+      envoyDeployment: { container: { resources: { requests: { cpu: 50m, memory: 128Mi } } } }
+#endregion proxy

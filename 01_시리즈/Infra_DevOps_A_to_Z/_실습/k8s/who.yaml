@@ -1,0 +1,60 @@
+# 52장: 누가 무엇을 할 수 있나. 네임스페이스는 대본이 정해요
+#region dev
+apiVersion: rbac.authorization.k8s.io/v1      # 개발자: 보기만. Secret은 안 보여요
+kind: RoleBinding
+metadata: { name: dev-view }
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: view }
+subjects: [ { kind: Group, name: "moduta:dev", apiGroup: rbac.authorization.k8s.io } ]
+#endregion dev
+---
+#region oncall
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role                          # 당직: 되돌리고, 개수를 바꾸고, Pod를 지워요
+metadata: { name: oncall }
+rules:
+  - apiGroups: [ "" ]
+    resources: [ pods, pods/log, events ]
+    verbs: [ get, list, watch ]
+  - apiGroups: [ "" ]
+    resources: [ pods ]
+    verbs: [ delete ]
+  - apiGroups: [ apps ]
+    resources: [ deployments, replicasets ]
+    verbs: [ get, list, watch ]
+  - apiGroups: [ apps ]
+    resources: [ deployments, deployments/scale ]
+    verbs: [ patch, update ]
+#endregion oncall
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: { name: oncall }
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: Role, name: oncall }
+subjects: [ { kind: Group, name: "moduta:oncall", apiGroup: rbac.authorization.k8s.io } ]
+---
+#region deployer
+apiVersion: rbac.authorization.k8s.io/v1      # Argo CD: 이 네임스페이스의 앱만 고쳐요
+kind: Role
+metadata: { name: deployer }
+rules:
+  - { apiGroups: [ apps ], resources: [ deployments ], verbs: [ "*" ] }
+  - { apiGroups: [ "" ], resources: [ services, configmaps ], verbs: [ "*" ] }
+  - { apiGroups: [ "" ], resources: [ pods ], verbs: [ get, list, watch ] }
+#endregion deployer
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: { name: deployer }
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: Role, name: deployer }
+subjects: [ { kind: ServiceAccount, name: deployer } ]
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: deployer }
+---
+#region app
+apiVersion: v1                                # 앱: 쿠버네티스에 말을 걸 일이 없어요
+kind: ServiceAccount
+metadata: { name: ride-api }
+automountServiceAccountToken: false
+#endregion app
