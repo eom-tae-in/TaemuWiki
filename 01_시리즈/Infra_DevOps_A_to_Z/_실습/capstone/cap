@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# 통합 프로젝트를 이 컴퓨터에서 켜고, 바꾸고, 끄는 도구예요.
+#   ./cap build        JAR를 시험하고 이미지를 만들어요
+#   ./cap up           Compose로 켜고 이용자의 주소가 열릴 때까지 기다려요
+#   ./cap release r2   후보를 먼저 물어보고, 맞을 때만 앞문을 바꿔요
+#   ./cap freeze r1 "까닭"   r1으로 돌아가는 것만 빼고 배포를 잠가요. 푸는 것은 ./cap thaw
+#   ./cap sql "select 1"   이 실습의 DB에만 물어요
+#   OBSERVE=1 ./cap up 로그, 지표, 추적, 경보, Grafana까지 켜요
+#   ./cap down         컨테이너와 이 프로젝트의 볼륨만 지워요
+set -euo pipefail; cd "$(dirname "$0")"
+R=../.runtime/capstone; mkdir -p "$R/secret" "$R/release"; export SECRET_DIR=$(cd "$R/secret"; pwd) RELEASE_DIR=$(cd "$R/release"; pwd) EDGE_PORT=${EDGE_PORT:-18090} LC_ALL=C.UTF-8 NO_PROXY='*' no_proxy='*'
+[ -s "$SECRET_DIR/db-password" ] || { (umask 077; head -c 18 /dev/urandom | base64 | tr -d '/+=\n' > "$SECRET_DIR/db-password"); chmod 444 "$SECRET_DIR/db-password"; }   # 켤 때마다 새로 만들지 않게 한 번만
+[ -s "$RELEASE_DIR/now.conf" ] || cp edge/release/r1.conf "$RELEASE_DIR/now.conf"
+dc() { docker compose -f compose.yaml ${OBSERVE:+-f compose.observe.yaml} "$@"; }      # OBSERVE=1이면 관측까지
+map() { curl -s --max-time 3 "http://127.0.0.1:$EDGE_PORT/api/bikes/B17"; }
+inside() { dc exec -T edge curl -s --max-time 3 "$@"; }
+if [ "${1:-}" = release ] && [ -s "$R/freeze" ] && [ "${2:-}" != "$(cat "$R/freeze" | cut -d' ' -f1)" ]; then echo "배포가 잠겨 있어요: $(cut -d' ' -f2- "$R/freeze")"; exit 1; fi      # 사고 중에는 되돌아갈 버전만 통과해요 (56장)
+case "${1:-}" in
+  build) (cd app && mvn -B -ntp clean verify ${SKIP_TESTS:+-DskipTests}) > "$R/build.log" 2>&1 || { tail -30 "$R/build.log"; exit 1; }; grep -E "Tests run: [0-9]+, .*[0-9]$" "$R/build.log" | tail -1 | sed "s/.*Tests/Tests/" || true
+      docker build -q -t "${IMAGE:-lab/moduta:dev}" app;;
+  up) cp edge/release/r1.conf "$RELEASE_DIR/now.conf"; dc up -d --quiet-pull 2>&1 | grep -iE 'error|unhealthy' || true
+      for _ in $(seq 60); do map | grep -q AVAILABLE && { echo "열렸어요: http://127.0.0.1:$EDGE_PORT/api/bikes/B17"; exit 0; }; sleep 1; done; dc ps; exit 1;;
+  #region release
+  release) to=${2:?r1 또는 r2}; want="$to A:B17"
+      got=$(inside "http://api-$to:8080/api/bikes/B17"); echo "후보에게 먼저 물음: $got"
+      [[ $got == "$want AVAILABLE"* || $got == "$want HELD"* || $got == "$want RIDING"* ]] || { echo "안 바꿔요. 이용자는 계속 $(map | cut -d' ' -f1)을 봐요"; exit 1; }
+      echo "upstream ride_api { server api-$to:8080 max_fails=0; }" > "$RELEASE_DIR/now.conf"
+      dc exec -T edge nginx -t 2> /dev/null && dc exec -T edge nginx -s reload 2> /dev/null
+      for _ in $(seq 20); do [[ $(map) == "$want"* ]] && { echo "바꿨어요: $(map)"; exit 0; }; sleep 0.5; done; echo "바뀌지 않았어요"; exit 1;;
+  #endregion release
+  freeze) printf '%s %s\n' "${2:?돌아갈 버전}" "${3:?까닭}" > "$R/freeze"; echo "잠갔어요. $2로 돌아가는 것만 돼요";;
+  thaw) rm -f "$R/freeze"; echo "풀었어요";;
+  sql) dc exec -T db psql -U moduta -d moduta -At -F ' ' -c "$2";;
+  down) OBSERVE=1 dc down -v --remove-orphans 2>&1 | grep -iE 'error' || true; rm -rf "$R"; echo "이 프로젝트의 컨테이너와 볼륨, 만든 비밀번호를 지웠어요";;
+  dc) shift; dc "$@";;
+  *) sed -n 2,9p "$0"; exit 2;;
+esac

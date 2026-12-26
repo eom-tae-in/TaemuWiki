@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# 통합 프로젝트의 첫 단계: 이 컴퓨터에서 프로세스로 바로 켜요. 같은 JAR예요. DB만 컨테이너예요.
+#   ./host up            DB → 표 → 장치와 AI → 일꾼 → API 둘 → 앞문
+#   ./host start 이름     api-r1 api-r2 worker device ai 가운데 하나를 켜요. stop, kill(신호 없이)도 있어요
+#   ./host front r2      앞문이 보낼 곳을 바꿔요. 받던 요청은 옛 일꾼이 끝까지 해요
+#   ./host sql "질의"     이 실습의 DB에만 물어요
+#   ./host down          켠 프로세스와 DB만 꺼요
+set -euo pipefail; CAP=$(cd "$(dirname "$0")" && pwd); LAB=$(dirname "$CAP"); R=$LAB/.runtime/host; mkdir -p "$R"; export PATH=$LAB/.tools:$PATH NO_PROXY='*' no_proxy='*' LC_ALL=C.UTF-8
+declare -A PORT=([edge]=19080 [api-r1]=19081 [api-r2]=19082 [worker]=19083 [device]=19084 [ai]=19085); unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
+JAR=$CAP/app/target/moduta.jar; [ -s "$JAR" ] || "$CAP/cap" build > /dev/null
+[ -s "$R/pw" ] || (umask 077; head -c 18 /dev/urandom | base64 | tr -d '/+=\n' > "$R/pw")
+alive() { [ -s "$R/$1.pid" ] && ps -o stat= -p "$(cat "$R/$1.pid")" 2> /dev/null | grep -qv '^Z'; }      # Z는 죽었는데 아직 안 치워진 것
+settings() {      # 이름 → 그 프로세스에만 주는 환경 변수
+  echo "SERVER_PORT=${PORT[$1]:-0} MGMT_PORT=$((${PORT[$1]:-0} + 100)) DB_URL=jdbc:postgresql://127.0.0.1:19432/moduta DB_USER=moduta DB_PASSWORD=$(cat "$R/pw")"
+  case $1 in
+    api-*) echo "APP_ROLE=api RELEASE_ID=${1#api-} AI_URL=http://127.0.0.1:19085 LAB_FAULTS=${LAB_FAULTS:-true} RECEIPT_TIME=${RECEIPT_TIME:-0ms}";;
+    worker) echo "APP_ROLE=worker DB_POOL=4 DEVICE_URL=http://127.0.0.1:19084";;
+    migrate) echo "APP_ROLE=migrate FLYWAY_LOCATIONS=classpath:db/migration,classpath:db/lab";;
+    *) echo "APP_ROLE=$1";; esac; }
+ready() { for _ in $(seq 150); do curl -sf -o /dev/null "http://127.0.0.1:$((${PORT[$1]} + 100))/actuator/health/readiness" && return 0; sleep 0.2; done; tail -5 "$R/$1.log"; return 1; }
+front() { sed "s#listen 8080#listen 127.0.0.1:${PORT[edge]}#; s#/etc/nginx/release#$R/release#; s#/dev/stdout#$R/access.log#" "$CAP/edge/nginx.conf" > "$R/nginx.conf"
+  { [ "$(id -u)" = 0 ] && echo "user root;"; echo "pid $R/edge.pid; error_log $R/edge.log warn;"; cat "$R/nginx.conf"; } > "$R/n" && mv "$R/n" "$R/nginx.conf"
+  mkdir -p "$R/release"; echo "upstream ride_api { server 127.0.0.1:${PORT[api-$1]} max_fails=0; }" > "$R/release/now.conf"
+  if alive edge; then nginx -e stderr -p "$R" -c "$R/nginx.conf" -s reload 2> /dev/null; else nginx -e stderr -p "$R" -c "$R/nginx.conf"; fi; }
+case "${1:-}" in
+  up) docker run -d --name if-host-db -p 127.0.0.1:19432:5432 -e POSTGRES_USER=moduta -e POSTGRES_PASSWORD="$(cat "$R/pw")" postgres:17 > /dev/null
+      for _ in $(seq 60); do docker exec if-host-db pg_isready -q -h 127.0.0.1 -U moduta && break; sleep 0.5; done
+      env $(settings migrate) java -jar "$JAR" > "$R/migrate.log" 2>&1 || { tail -5 "$R/migrate.log"; exit 1; }
+      for x in device ai worker api-r1 api-r2; do "$0" start $x; done; for x in device ai worker api-r1 api-r2; do ready $x; done
+      front r1; sleep 0.3; echo "열렸어요: $(curl -s "http://127.0.0.1:${PORT[edge]}/api/bikes/B17")";;
+  start) alive "$2" || { env $(settings "$2") setsid java -jar "$JAR" > "$R/$2.log" 2>&1 < /dev/null & echo $! > "$R/$2.pid"; };;
+  ready) ready "$2";;
+  stop) alive "$2" && kill "$(cat "$R/$2.pid")" || true;;
+  kill) alive "$2" && kill -9 "$(cat "$R/$2.pid")" || true;;
+  front) front "$2";;
+  port) echo "${PORT[$2]}";;
+  sql) docker exec if-host-db psql -U moduta -d moduta -At -F ' ' -c "$2";;
+  down) for x in edge api-r1 api-r2 worker device ai; do alive $x && kill "$(cat "$R/$x.pid")" || true; done
+      for _ in $(seq 50); do n=0; for x in edge api-r1 api-r2 worker device ai; do alive $x && n=1; done; [ $n = 0 ] && break; sleep 0.5; done
+      docker rm -f -v if-host-db > /dev/null 2>&1 || true; rm -rf "$R"; echo "프로세스 여섯과 이 실습의 DB를 껐어요";;
+  *) sed -n 2,8p "$0"; exit 2;;
+esac

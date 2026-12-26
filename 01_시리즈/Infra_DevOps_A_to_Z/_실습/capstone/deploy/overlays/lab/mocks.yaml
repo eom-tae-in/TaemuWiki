@@ -1,0 +1,59 @@
+# 자물쇠와 AI 대신 답하는 가짜예요. 진짜 장치를 열지 않아요
+apiVersion: v1
+kind: Service
+metadata: { name: device }
+spec: { selector: { app: device }, ports: [ { port: 8080 } ] }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: ai }
+spec: { selector: { app: ai }, ports: [ { port: 8080 } ] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: device }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }                              # 열린 횟수를 메모리에 적어요. 그래서 하나만
+  selector: { matchLabels: { app: device } }
+  template:
+    metadata: { labels: { app: device } }
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: app
+          image: moduta-mock
+          env: [ { name: APP_ROLE, value: device } ]
+          resources: { requests: { cpu: 50m, memory: 160Mi }, limits: { memory: 384Mi } }
+          readinessProbe: { httpGet: { path: /actuator/health/readiness, port: 9090 }, periodSeconds: 2 }
+          volumeMounts: [ { name: tmp, mountPath: /tmp } ]
+      volumes: [ { name: tmp, emptyDir: {} } ]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: ai }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: ai } }
+  template:
+    metadata: { labels: { app: ai } }
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: app
+          image: moduta-mock
+          env: [ { name: APP_ROLE, value: ai }, { name: AI_COST, value: 60ms } ]
+          resources: { requests: { cpu: 100m, memory: 160Mi }, limits: { cpu: "1", memory: 384Mi } }
+          readinessProbe: { httpGet: { path: /actuator/health/readiness, port: 9090 }, periodSeconds: 2 }
+          volumeMounts: [ { name: tmp, mountPath: /tmp } ]
+      volumes: [ { name: tmp, emptyDir: {} } ]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: device }                                  # 자물쇠를 여는 것은 일꾼만
+spec: { podSelector: { matchLabels: { app: device } }, ingress: [ { from: [ { podSelector: { matchLabels: { app: worker } } } ], ports: [ { port: 8080 } ] } ] }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: ai }
+spec: { podSelector: { matchLabels: { app: ai } }, ingress: [ { from: [ { podSelector: { matchLabels: { db: "yes" } } } ], ports: [ { port: 8080 } ] } ] }

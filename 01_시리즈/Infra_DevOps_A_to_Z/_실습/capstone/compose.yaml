@@ -1,0 +1,87 @@
+name: if-moduta
+x-app: &app
+  image: ${IMAGE:-lab/moduta:dev}
+  read_only: true
+  tmpfs: ["/tmp:size=64m,mode=1777"]
+  cap_drop: ["ALL"]
+  security_opt: ["no-new-privileges:true"]
+  secrets: [db-password]
+  mem_limit: 512m
+  stop_grace_period: 30s
+x-db: &db
+  DB_URL: jdbc:postgresql://db:5432/moduta
+  DB_USER: moduta
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: moduta
+      POSTGRES_PASSWORD_FILE: /run/secrets/db-password
+    secrets: [db-password]
+    volumes: ["dbdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "moduta", "-h", "127.0.0.1"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+#region order
+  migrate:                    # 표를 만들고 끝나요
+    <<: *app
+    environment:
+      <<: *db
+      APP_ROLE: migrate
+      FLYWAY_LOCATIONS: classpath:db/migration,classpath:db/lab
+    depends_on:
+      db: { condition: service_healthy }
+  api-r1:
+    <<: *app
+    environment:
+      <<: *db
+      APP_ROLE: api
+      RELEASE_ID: r1
+      MAP_ENABLED: "true"
+      AI_URL: http://ai:8080
+      LAB_FAULTS: "${LAB_FAULTS:-false}"
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+#endregion order
+  api-r2:
+    <<: *app
+    environment:
+      <<: *db
+      APP_ROLE: api
+      RELEASE_ID: r2
+      MAP_ENABLED: "${R2_MAP:-false}"
+      RECEIPT_TIME: "${R2_RECEIPT:-0ms}"
+      AI_URL: http://ai:8080
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+  worker:
+    <<: *app
+    environment:
+      <<: *db
+      APP_ROLE: worker
+      RELEASE_ID: r1
+      DB_POOL: "4"
+      DEVICE_URL: http://device:8080
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    restart: unless-stopped
+  device:                     # 자전거 대신 답하는 가짜 장치
+    <<: *app
+    environment: { APP_ROLE: device }
+  ai:                         # AI 모델 대신 CPU를 쓰는 가짜 서버
+    <<: *app
+    environment: { APP_ROLE: ai, AI_COST: 60ms }
+    cpus: 1
+  edge:
+    image: nginx:1.26.3
+    ports: ["127.0.0.1:${EDGE_PORT:-18090}:8080"]
+    volumes:
+      - ./edge/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ${RELEASE_DIR:-./edge/release}:/etc/nginx/release:ro
+    depends_on: [api-r1, api-r2]
+secrets:
+  db-password: { file: "${SECRET_DIR:-./secret}/db-password" }
+volumes:
+  dbdata:

@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: worker }                 # 장치에 명령을 보내고 포인트를 줘요. 둘이 켜져도 한 일은 한 번이에요
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: worker } }
+  template:
+    metadata: { labels: { app: worker, db: "yes" } }
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: app
+          image: moduta
+          envFrom: [ { configMapRef: { name: api } } ]
+          env: [ { name: APP_ROLE, value: worker }, { name: DB_POOL, value: "4" }, { name: DEVICE_URL, value: "http://device:8080" } ]
+          resources: { requests: { cpu: 100m, memory: 256Mi }, limits: { cpu: 500m, memory: 384Mi } }
+          ports: [ { name: state, containerPort: 9090 } ]
+          startupProbe:   { httpGet: { path: /actuator/health/liveness, port: state }, periodSeconds: 2, failureThreshold: 60 }
+          livenessProbe:  { httpGet: { path: /actuator/health/liveness, port: state }, periodSeconds: 10, timeoutSeconds: 2 }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ ALL ] } }
+          volumeMounts: [ { name: tmp, mountPath: /tmp }, { name: db, mountPath: /run/secrets, readOnly: true } ]
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, seccompProfile: { type: RuntimeDefault } }
+      topologySpreadConstraints:
+        - { maxSkew: 1, topologyKey: kubernetes.io/hostname, whenUnsatisfiable: ScheduleAnyway, labelSelector: { matchLabels: { app: worker } } }
+      volumes: [ { name: tmp, emptyDir: { sizeLimit: 64Mi } }, { name: db, secret: { secretName: db } } ]

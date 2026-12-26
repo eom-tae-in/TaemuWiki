@@ -1,0 +1,19 @@
+#region project
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata: { name: moduta, namespace: argocd }
+spec:                                       # 이 저장소에서, 이 이름공간에만
+  sourceRepos: [ "http://if-git/moduta-deploy.git" ]
+  destinations: [ { server: https://kubernetes.default.svc, namespace: moduta } ]
+#endregion project
+---
+#region app
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata: { name: moduta, namespace: argocd }
+spec:
+  project: moduta
+  source: { repoURL: "http://if-git/moduta-deploy.git", targetRevision: main, path: overlays/lab }
+  destination: { server: https://kubernetes.default.svc, namespace: moduta }
+  syncPolicy: { automated: { prune: true, selfHeal: true }, retry: { limit: 0 } }
+#endregion app

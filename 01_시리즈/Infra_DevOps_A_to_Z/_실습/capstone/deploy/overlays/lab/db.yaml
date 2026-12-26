@@ -1,0 +1,37 @@
+# 실습용 PostgreSQL. 운영에서는 RDS가 이 자리에 와요
+apiVersion: v1
+kind: Service
+metadata: { name: db, annotations: { argocd.argoproj.io/sync-wave: "-3" } }
+spec: { clusterIP: None, selector: { app: db }, ports: [ { port: 5432 } ] }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: { name: db, annotations: { argocd.argoproj.io/sync-wave: "-3" } }
+spec:
+  serviceName: db
+  replicas: 1
+  selector: { matchLabels: { app: db } }
+  template:
+    metadata: { labels: { app: db } }
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: postgres
+          image: postgres:17
+          args: [ -c, max_connections=200, -c, superuser_reserved_connections=3 ]
+          env:
+            - { name: POSTGRES_USER, value: moduta }
+            - { name: POSTGRES_PASSWORD_FILE, value: /run/secrets/db-password }
+            - { name: PGDATA, value: /data/pg }
+          resources: { requests: { cpu: 100m, memory: 256Mi }, limits: { cpu: "2", memory: 512Mi } }
+          readinessProbe: { exec: { command: [ pg_isready, -U, moduta, -h, 127.0.0.1 ] }, periodSeconds: 2, timeoutSeconds: 5 }
+          volumeMounts: [ { name: data, mountPath: /data }, { name: db, mountPath: /run/secrets, readOnly: true } ]
+      volumes: [ { name: db, secret: { secretName: db } } ]
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec: { accessModes: [ ReadWriteOnce ], resources: { requests: { storage: 1Gi } } }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: db }
+spec: { podSelector: { matchLabels: { app: db } }, ingress: [ { from: [ { podSelector: { matchLabels: { db: "yes" } } } ], ports: [ { port: 5432 } ] } ] }

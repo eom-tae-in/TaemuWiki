@@ -1,0 +1,40 @@
+#region api
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: api }
+spec:                                      # replicas는 안 적어요. HPA의 것이에요
+  progressDeadlineSeconds: 120
+  strategy: { rollingUpdate: { maxSurge: 1, maxUnavailable: 0 } }
+  selector: { matchLabels: { app: api } }
+  template:
+    metadata: { labels: { app: api, db: "yes" } }
+    spec:
+      terminationGracePeriodSeconds: 40    # 줄에서 빠지기 5초 + 남은 요청 20초보다 길게
+      containers:
+        - name: app
+          image: moduta
+          envFrom: [ { configMapRef: { name: api } } ]
+          env: [ { name: APP_ROLE, value: api }, { name: DB_POOL, value: "12" } ]
+          resources:
+            requests: { cpu: 250m, memory: 320Mi }
+            limits: { cpu: "1", memory: 512Mi }
+#endregion api
+          ports: [ { name: http, containerPort: 8080 }, { name: state, containerPort: 9090 } ]
+#region probes
+          startupProbe:   { httpGet: { path: /actuator/health/liveness, port: state }, periodSeconds: 2, failureThreshold: 60 }
+          readinessProbe: { httpGet: { path: /actuator/health/readiness, port: state }, periodSeconds: 3, timeoutSeconds: 2 }
+          livenessProbe:  { httpGet: { path: /actuator/health/liveness, port: state }, periodSeconds: 10, timeoutSeconds: 2 }
+          lifecycle: { preStop: { sleep: { seconds: 5 } } }
+#endregion probes
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ ALL ] } }
+          volumeMounts: [ { name: tmp, mountPath: /tmp }, { name: db, mountPath: /run/secrets, readOnly: true } ]
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, seccompProfile: { type: RuntimeDefault } }
+      topologySpreadConstraints:
+        - { maxSkew: 1, topologyKey: kubernetes.io/hostname, whenUnsatisfiable: ScheduleAnyway, labelSelector: { matchLabels: { app: api } } }
+      volumes: [ { name: tmp, emptyDir: { sizeLimit: 64Mi } }, { name: db, secret: { secretName: db } } ]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: api }
+spec: { selector: { app: api }, ports: [ { name: http, port: 80, targetPort: http } ] }

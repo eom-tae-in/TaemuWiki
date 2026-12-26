@@ -1,0 +1,30 @@
+# AWS에 올릴 때의 모습. 진짜 계정이 없어 만들기까지만 했어요. ACCOUNT, DB_HOST, DIGEST는 바꿀 값이에요
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: moduta
+resources: [ ../../base, secret.yaml, ai.yaml ]
+#region prod
+images:
+  - name: moduta
+    newName: ACCOUNT.dkr.ecr.ap-northeast-2.amazonaws.com/moduta
+    digest: "sha256:DIGEST"
+configMapGenerator:
+  - name: api
+    behavior: merge                        # 실습에만 있는 LAB_FAULTS는 여기 없어요
+    literals:
+      - RELEASE_ID=r1
+      - DB_URL=jdbc:postgresql://DB_HOST:5432/moduta?sslmode=verify-full
+      - AI_URL=http://ai:8080
+patches:
+  - target: { kind: Gateway, name: door }
+    patch: |-
+      - { op: replace, path: /spec/gatewayClassName, value: alb }
+  - target: { kind: Deployment, name: api|worker }      # 영역 하나가 꺼져도 절반은 남게
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/topologySpreadConstraints/0/topologyKey
+        value: topology.kubernetes.io/zone
+      - op: replace
+        path: /spec/template/spec/topologySpreadConstraints/0/whenUnsatisfiable
+        value: DoNotSchedule
+#endregion prod

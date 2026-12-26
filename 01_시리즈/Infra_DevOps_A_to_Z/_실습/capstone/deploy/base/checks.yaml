@@ -1,0 +1,83 @@
+#region migrate
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate
+  annotations: { argocd.argoproj.io/hook: Sync, argocd.argoproj.io/sync-wave: "-2", argocd.argoproj.io/hook-delete-policy: BeforeHookCreation }
+#endregion migrate
+spec:
+  backoffLimit: 1
+  template:
+    metadata: { labels: { db: "yes" } }
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: app
+          image: moduta
+          envFrom: [ { configMapRef: { name: api } } ]
+          env: [ { name: APP_ROLE, value: migrate }, { name: DB_RETRIES, value: "20" } ]
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ ALL ] } }
+          volumeMounts: [ { name: tmp, mountPath: /tmp }, { name: db, mountPath: /run/secrets, readOnly: true } ]
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, seccompProfile: { type: RuntimeDefault } }
+      volumes: [ { name: tmp, emptyDir: {} }, { name: db, secret: { secretName: db } } ]
+---
+#region candidate
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: candidate          # 이용자 앞에 세우기 전에 같은 이미지로 켜서 물어요
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/sync-wave: "-1"
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 0
+  template:
+    metadata: { labels: { db: "yes", check: "yes" } }
+    spec:
+      restartPolicy: Never
+      initContainers:
+        - name: app
+          image: moduta
+          restartPolicy: Always            # 확인이 끝날 때까지 곁에 켜 둬요
+          envFrom: [ { configMapRef: { name: api } } ]
+          env: [ { name: APP_ROLE, value: api }, { name: DB_POOL, value: "2" } ]
+          startupProbe: { httpGet: { path: /actuator/health/readiness, port: 9090 }, periodSeconds: 2, failureThreshold: 60 }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ ALL ] } }
+          volumeMounts: [ { name: tmp, mountPath: /tmp }, { name: db, mountPath: /run/secrets, readOnly: true } ]
+      containers:
+        - name: check
+          image: busybox:1.37
+          envFrom: [ { configMapRef: { name: api } } ]
+          command: [ sh, -c, 'sh /checks/check.sh http://127.0.0.1:8080 "candidate-$RELEASE_ID-$HOSTNAME"' ]
+#endregion candidate
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, runAsUser: 10001, capabilities: { drop: [ ALL ] } }
+          volumeMounts: [ { name: checks, mountPath: /checks } ]
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, seccompProfile: { type: RuntimeDefault } }
+      volumes: [ { name: checks, configMap: { name: checks } }, { name: tmp, emptyDir: {} }, { name: db, secret: { secretName: db } } ]
+---
+#region smoke
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: smoke                              # 바꾼 뒤에 Service를 지나 한 번 더 물어요
+  annotations: { argocd.argoproj.io/hook: PostSync, argocd.argoproj.io/hook-delete-policy: BeforeHookCreation }
+#endregion smoke
+spec:
+  backoffLimit: 0
+  template:
+    metadata: { labels: { check: "yes" } }
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: check
+          image: busybox:1.37
+          envFrom: [ { configMapRef: { name: api } } ]
+          command: [ sh, -c, 'sh /checks/check.sh http://api "smoke-$RELEASE_ID-$HOSTNAME"' ]
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, runAsUser: 10001, capabilities: { drop: [ ALL ] } }
+          volumeMounts: [ { name: checks, mountPath: /checks } ]
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, seccompProfile: { type: RuntimeDefault } }
+      volumes: [ { name: checks, configMap: { name: checks } } ]

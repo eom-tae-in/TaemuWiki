@@ -1,0 +1,23 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: moduta
+resources: [ ../../base, db.yaml, mocks.yaml ]
+images:                                                     # kcap이 창고의 digest로 바꿔 적어요
+  - { name: moduta, newName: lab/moduta, newTag: dev }
+  - { name: moduta-mock, newName: lab/moduta, newTag: dev }
+configMapGenerator:
+  - name: api
+    behavior: merge
+    literals:
+      - RELEASE_ID=r1
+      - MAP_ENABLED=true
+      - RECEIPT_TIME=0ms
+      - DB_URL=jdbc:postgresql://db:5432/moduta
+      - AI_URL=http://ai:8080
+      - LAB_FAULTS=true                                     # 일부러 죽는 기능. 실습에만 있어요
+      - FLYWAY_LOCATIONS=classpath:db/migration,classpath:db/lab
+patches:                                                    # 내 컴퓨터는 CPU가 넷이라 작게
+  - target: { kind: HorizontalPodAutoscaler, name: api }
+    patch: |-
+      - { op: replace, path: /spec/maxReplicas, value: 5 }
+      - { op: add, path: /spec/behavior, value: { scaleDown: { stabilizationWindowSeconds: 30 } } }   # 보통은 5분
