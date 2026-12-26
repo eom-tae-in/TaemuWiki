@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 456" role="img" aria-labelledby="t d" font-family="Pretendard,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif">
+<style id="pretendard">@font-face{font-family:Pretendard;font-weight:400;src:url(data:font/woff2;base64,d09GMk9UVE8AAANEAAwAAAAABXgAAAL5AAFPGgAAAAAAAAAAAAAAAAAAAAAAAAAADYU4GhQbZhwqBmAATAE2AiQDFAQGBQYHIBuhBCCOlC7uFDz/5rS/cmzZp+MSa1IPENMHpBXjDpCeEyVtTA+ccxjFE5zYQAc8scpXUHtaNx/ooMefMsBaL3JwuW1LkojtJ+gyvCTYHiJsrsJ1UEoVj9+45JzEF2xc3KZ8ETfzPf3i6ticCpNxfRUnnbgmEVe49pMwITWh+1ZmuvGXG3+1l6xqf3NYY3qODRvKB/nyZdgkVR42lu8L0UrpvAeeff3jFDgpx6nEt/PFe7/Tfxi1YnU0fMeWtcvarFyxNoLTGv0tI799LrOh3LpTryoImdGUEdGCtYv1astCGzet2UTCSahmweNrjQr6lwIQg1HysFqgPgI4eXc0Czq+CQB4DorxTOJWlVCN0i2ktdFPlRr9vow0qfba/P++q8OjR+Vsp5/u4fzUX5SXyeZFOSaVJ221SfdNPVt6s63ypK30O3NBhtRkA2mfKvBlwCUZcp30v+2QhBWZ5LzM+BP2/xNB+glJl2ZXx0WpyVKS/Ttbls7ReUbfIVNLs9vj1rZtpnV2o60wera27Y37f2nmUzlp29qTmY9tWfyhPmnvt8/aBfaXSW/Yggp57Fm5VhqJJxvFtRvlWttIHp3+mhRU2J9esk/LgpNyfxB/qPPsnpQx3j2ldqS2GXvYsyN9+Vf2epeMLZGROg+lVGUchU2Tww+ePnfqlHTn0L+c6lxk9M8l6brSy8UopeoZ7Rg9ttS2rYcCQgBA4V63Qw6N6YgzeOjoyeStXrB5LXm48J4D0lYt2biWYCHC9Q4BigCHAgDKqEKRQBm0ooCIjphNaU5UlPBmV9+ozuOB19F9F7hepDhvcco5bccjEpwJUApaOGjylEk8T/RO4N9YWwSCR/0O+lzcvt49QEQIOEACKBmcSLp013O2lO0Q0eGJO94JgMnqtLqv6kbN7WjxyrWz1biqkyU/PT0vv/d/QSIA4Ks1a79A3LNhOv1re/vL/dWAH5Ag/k0gEwLoz1CDMSh4thfANY4D+mf632cNTxxkJYwHDwBNAmarreUUAAA=)}@font-face{font-family:Pretendard;font-weight:700;src:url(data:font/woff2;base64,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)}</style>
+<title id="t">단추마다 끝나는 것이 달라요</title>
+<desc id="d">화면 로그아웃, 앱 로그아웃, 기기 끊기, 모두 끊기, 비밀번호 바꾸기, 소속 끝, 외부 계정 연결 끊기를 눌렀을 때 여덟 가지가 끝났는지 남았는지 적은 표</desc>
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FFF5F5"/><path d="M0 0V7" stroke="#E03131" stroke-width="1.6" opacity=".45"/></pattern></defs>
+<rect x="1" y="1" width="718" height="454" rx="16" fill="#FBFAF7" stroke="#E7E3DA" stroke-width="1.5"/>
+<rect x="193" y="90" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="265.286" y="90" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="337.571" y="90" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="409.857" y="90" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="482.143" y="90" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="554.429" y="90" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="626.714" y="90" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="193" y="128" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="265.286" y="128" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="337.571" y="128" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="409.857" y="128" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="482.143" y="128" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="554.429" y="128" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="626.714" y="128" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="193" y="166" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="265.286" y="166" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="337.571" y="166" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="409.857" y="166" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="482.143" y="166" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="554.429" y="166" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="626.714" y="166" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="193" y="204" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="265.286" y="204" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="337.571" y="204" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="409.857" y="204" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="482.143" y="204" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="554.429" y="204" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="626.714" y="204" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="193" y="242" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="265.286" y="242" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="337.571" y="242" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="409.857" y="242" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="482.143" y="242" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="554.429" y="242" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="626.714" y="242" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="193" y="280" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="265.286" y="280" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="337.571" y="280" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="409.857" y="280" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="482.143" y="280" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="554.429" y="280" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="626.714" y="280" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="193" y="318" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="265.286" y="318" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="337.571" y="318" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="409.857" y="318" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="482.143" y="318" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="554.429" y="318" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="626.714" y="318" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="193" y="356" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="265.286" y="356" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="337.571" y="356" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="409.857" y="356" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="482.143" y="356" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="554.429" y="356" width="66.2857" height="32" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="626.714" y="356" width="66.2857" height="32" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="24" y="400" width="672" height="40" rx="8" fill="#FFF3BF" stroke="#F59F00"/>
+<text x="24" y="40" font-size="19" fill="#1F2328" text-anchor="start" font-weight="700">단추마다 끝나는 것이 달라요</text>
+<text x="24" y="80" font-size="13" fill="#4B5563" text-anchor="start">1초 뒤</text>
+<text x="226.143" y="80" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">화면 나감</text>
+<text x="298.429" y="80" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">앱 나감</text>
+<text x="370.714" y="80" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">기기 끊기</text>
+<text x="443" y="80" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">모두 끊기</text>
+<text x="515.286" y="80" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">비번 바꿈</text>
+<text x="587.571" y="80" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">소속 끝</text>
+<text x="659.857" y="80" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">연결 끊기</text>
+<text x="24" y="111" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">노트북의 화면 로그인</text>
+<text x="226.143" y="110.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="298.429" y="110.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="370.714" y="110.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="443" y="110.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="515.286" y="110.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="587.571" y="110.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="659.857" y="110.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="24" y="149" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">노트북: 비번 없이 다시</text>
+<text x="226.143" y="148.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="298.429" y="148.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="370.714" y="148.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="443" y="148.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="515.286" y="148.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="587.571" y="148.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="659.857" y="148.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="24" y="187" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">전화: 비번 없이 다시</text>
+<text x="226.143" y="186.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="298.429" y="186.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="370.714" y="186.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="443" y="186.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="515.286" y="186.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="587.571" y="186.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="659.857" y="186.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="24" y="225" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">갱신 토큰</text>
+<text x="226.143" y="224.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="298.429" y="224.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="370.714" y="224.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="443" y="224.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="515.286" y="224.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="587.571" y="224.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="659.857" y="224.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="24" y="263" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">액세스 토큰</text>
+<text x="226.143" y="262.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="298.429" y="262.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="370.714" y="262.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="443" y="262.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="515.286" y="262.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="587.571" y="262.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="659.857" y="262.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="24" y="301" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">이어진 연결</text>
+<text x="226.143" y="300.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="298.429" y="300.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="370.714" y="300.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="443" y="300.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="515.286" y="300.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="587.571" y="300.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="659.857" y="300.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="24" y="339" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">푸시 기기</text>
+<text x="226.143" y="338.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="298.429" y="338.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="370.714" y="338.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="443" y="338.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="515.286" y="338.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="587.571" y="338.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="659.857" y="338.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="24" y="377" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">내 대여 보기</text>
+<text x="226.143" y="376.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="298.429" y="376.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="370.714" y="376.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="443" y="376.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="515.286" y="376.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="587.571" y="376.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">끝남</text>
+<text x="659.857" y="376.83" font-size="14" fill="#4B5563" text-anchor="middle" font-weight="700">남음</text>
+<text x="40" y="425" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">소속이 끝나도 로그인은 남아요. 대신 그 지역의 대여만 못 봐요.</text>
+</svg>
