@@ -1,0 +1,11 @@
+설정과 부른 출처    보낸 요청        미리 묻기      서버가 일함 페이지가 받은 것
+설정 없음, evil     GET              안 함          예          못 읽음
+설정 없음, evil     POST text/plain  안 함          예          못 읽음
+설정 없음, evil     POST JSON        함(허락 없음)  아니요      못 읽음
+이름을 적음, web    GET              안 함          예          읽음: u1의 대여 기록
+이름을 적음, web    POST JSON        함(200)        예          읽음: u1의 대여 기록
+이름을 적음, evil   GET              안 함          아니요      못 읽음
+이름을 적음, evil   POST text/plain  안 함          아니요      못 읽음
+이름을 적음, evil   POST JSON        함(403)        아니요      못 읽음
+모두 되비춤, evil   GET              안 함          예          읽음: u1의 대여 기록
+모두 되비춤, evil   POST text/plain  안 함          예          읽음: u1의 대여 기록

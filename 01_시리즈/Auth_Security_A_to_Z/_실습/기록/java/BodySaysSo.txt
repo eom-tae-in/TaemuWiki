@@ -1,0 +1,3 @@
+토큰의 주인 u1, 본문 {"tenant":"A","rental":"R2","userId":"u2"}
+/wrong/returns    204   u2의 B28에 적힌 반납 요청 1건
+/right/returns    404   u2의 B28에 적힌 반납 요청 0건

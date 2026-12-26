@@ -1,0 +1,4 @@
+인가 서버의 자리              세션 쿠키   로그인
+같은 사이트 auth.example.test Strict      들어감
+다른 사이트 login.other.test  Strict      로그인 실패
+다른 사이트 login.other.test  Lax         들어감

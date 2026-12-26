@@ -1,0 +1,17 @@
+찾아온 손님                 이름 칸       종류    사람    앱              기계
+로그인 안 한 방문           anonymousUser 익명    -       -               -
+u1의 브라우저               u1            사람    u1      브라우저 포털   -
+u1의 휴대전화 앱            u1            사람    u1      ride-mobile     -
+대여소 태블릿에 로그인한 u1 u1            사람    u1      station-tablet  -
+밤마다 도는 통계            stats-batch   서비스  -       stats-batch     -
+자전거 자물쇠               lock-B17      장치    -       lock-gateway    lock-B17
+
+# 감사 기록에 이름 칸만 적으면
+다녀간 이용자 3명: u1, stats-batch, lock-B17
+사람 칸으로 세면 1명: u1
+
+# 스프링이 만든 객체의 종류
+로그인 안 한 방문           AnonymousAuthenticationToken
+u1의 브라우저               UsernamePasswordAuthenticationToken
+u1의 휴대전화 앱            JwtAuthenticationToken
+밤마다 도는 통계            JwtAuthenticationToken

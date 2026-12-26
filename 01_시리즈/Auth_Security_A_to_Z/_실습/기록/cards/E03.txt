@@ -1,0 +1,7 @@
+== ./run cards.Oidc#E03
+공개 클라이언트가 코드를 달라고 함          답    결과
+challenge를 넣음(S256)                      302   코드를 받음
+  그 코드와 verifier로 교환                 200   토큰을 받음
+challenge를 빼먹음                          302   invalid_request
+plain으로 보냄                              302   invalid_request
+verifier 없이 교환                          401   앱을 알아보지 못함

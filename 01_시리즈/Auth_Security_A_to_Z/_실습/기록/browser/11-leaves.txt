@@ -1,0 +1,16 @@
+주소에 적힌 next                "/"로 시작하는지 봄       이름만 받음
+/my/rentals                     /my/rentals               /portal
+rentals                         /portal                   /my/rentals
+https://evil.other.test/        /portal                   /portal
+//evil.other.test/              ✕ evil.other.test         /portal
+/\evil.other.test/              ✕ evil.other.test         /portal
+/(탭)/evil.other.test/          ✕ evil.other.test         /portal
+
+Referrer-Policy     다른 site가 받은 것       같은 주소가 받은 것
+(안 적음)           서버 이름만               토큰까지 통째로
+unsafe-url          토큰까지 통째로           토큰까지 통째로
+no-referrer         (없음)                    (없음)
+
+로그아웃 뒤 "뒤로 가기"         화면에 보인 것
+Cache-Control 없음              u1의 대여 기록
+스프링의 처음 값(no-store)      로그인해 주세요

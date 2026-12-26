@@ -1,0 +1,20 @@
+코드를 토큰으로 바꾸기                        답    결과
+처음 한 번                                    200   토큰을 받음
+같은 코드를 한 번 더                          400   invalid_grant
+돌아갈 주소를 다르게 적음                     400   invalid_grant
+다른 앱이 가져와서 바꿈                       400   invalid_grant
+verifier가 다름                               400   invalid_grant
+코드가 끝난 뒤(2초)                           400   invalid_grant
+
+두 번 쓴 코드로 먼저 받은 토큰                답
+인가 서버의 장부                              무효
+대여 API(서명과 기한만 봄)                    200
+
+등록 안 한 주소로 돌아가겠다고 함             답
+인가 서버                                     400   그 주소로 보내지 않음
+
+등록한 주소 …/callback과 견주는 방법                앞부분만  호스트만  글자까지
+https://client.example.test/callback                통과      통과      통과
+https://client.example.test.evil.example/callback   통과      거절      거절
+https://client.example.test/open?to=evil            통과      통과      거절
+http://client.example.test/callback                 거절      통과      거절

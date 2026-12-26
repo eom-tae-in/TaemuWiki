@@ -1,0 +1,5 @@
+== ./run cards.Portal#D03
+같은 세션으로 POST /portal/notice             답
+CSRF 값 없이                                  403
+틀린 CSRF 값                                  403
+맞는 CSRF 값                                  200

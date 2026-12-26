@@ -1,0 +1,27 @@
+자리                나온 것                         무엇이 들어 있나
+① 꺼내기            BearerTokenAuthenticationToken  인증됨 false
+② 확인              Jwt                             sub u1, scope 낱말 2개
+③ 권한으로 바꾸기   JwtAuthenticationToken          인증됨 true
+                                                    FACTOR_BEARER
+                                                    SCOPE_rental.read
+                                                    SCOPE_rental.return
+
+보낸 것                   마지막으로 닿은 자리  답    답에 적힌 까닭
+아무것도 없음             ④ 인가 규칙           401   Bearer만
+Basic 자격                ④ 인가 규칙           401   Bearer만
+Bearer 뒤가 빈 칸         ① 꺼내기              401   invalid_token
+주소에 붙임               ④ 인가 규칙           401   Bearer만
+다른 키로 서명            ② 확인                401   invalid_token
+다른 API의 토큰           ② 확인                401   invalid_token
+범위가 모자람             ④ 인가 규칙           403   insufficient_scope
+맞는 토큰                 ④ 인가 규칙           200   없음
+
+규칙에 적은 글자                        답
+hasAuthority("rental.read")             403
+hasRole("rental.read")                  403
+hasAuthority("SCOPE_rental.read")       200
+
+협력사 토큰의 groups          그대로 옮김     표로 바꿈
+partner-support               대여 조회 403   대여 조회 200
+partner-support, ROLE_ADMIN   관리자 200      관리자 403
+모르는 발급자                 대여 조회 401   대여 조회 401

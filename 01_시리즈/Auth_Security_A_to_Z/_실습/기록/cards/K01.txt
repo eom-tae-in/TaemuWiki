@@ -1,0 +1,2 @@
+== ./run scripts/lab10-one#audit
+decision events=5 fields=4 invalid combinations rejected=4

@@ -1,0 +1,17 @@
+GET  /map                                            200
+GET  /regions/{region}/rentals                       401
+POST /regions/{region}/rentals                       401
+GET  /regions/{region}/rentals/{id}                  401
+POST /regions/{region}/rentals/{id}/return-requests  401
+GET  /regions/{region}/compensations                 401
+PUT  /regions/{region}/rent-open                     401
+GET  /jobs                                           401
+POST /jobs/{region}/{id}/done                        401
+POST /delegations                                    401
+POST /delegations/{id}/approve                       401
+PUT  /me/push-device                                 401
+GET  /me/stream                                      401
+
+코드에만 있는 문: 없음
+문서에만 있는 문: 없음
+범위 이름이 같은가: True

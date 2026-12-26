@@ -1,0 +1,28 @@
+제공자로 보낸 칸          값
+response_type             code
+scope                     openid profile
+code_challenge_method     S256
+state                     무작위 44글자
+nonce                     무작위 43글자
+code_challenge            무작위 43글자
+
+돌아온 뒤                 도서관이 아는 것
+iss                       안내서의 발급자와 같음
+sub                       u1
+auth_time                 있음
+세션 번호                 바뀜
+
+제공자가 비튼 것                    도서관의 답
+비틀지 않음                         로그인됨
+ID 토큰의 발급자                    401 invalid_id_token
+ID 토큰을 받을 앱                   401 invalid_id_token
+끝난 ID 토큰                        401 invalid_id_token
+다른 로그인의 nonce                 401 invalid_nonce
+다른 키로 서명(번호는 같음)         401 invalid_id_token
+UserInfo의 sub                      401 invalid_user_info_response
+
+돌아오는 길에서                     도서관의 답
+허락 화면에서 취소                  401 access_denied
+남이 시작한 주소를 연 브라우저      401 authorization_request_not_found
+같은 주소를 한 번 더                401 authorization_request_not_found
+도서관의 세션이 끝난 뒤             401 authorization_request_not_found

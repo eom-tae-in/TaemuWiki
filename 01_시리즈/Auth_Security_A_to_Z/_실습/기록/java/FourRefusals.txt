@@ -1,0 +1,14 @@
+보낸 요청                 답    이동      WWW-Authenticate
+로그인 안 하고 화면 열기  302   /login    -
+토큰 없이 API             401   -         Bearer (+안내 주소)
+끝난 토큰으로 API         401   -         Bearer error="invalid_token" (+안내 주소)
+범위가 모자란 토큰        403   -         Bearer error="insufficient_scope"
+남의 대여 R2              404   -         -
+없는 대여 R9              404   -         -
+
+# 남의 것과 없는 것은 답이 같은가
+상태 같음, 본문 같음, Cache-Control 같음
+
+# 캐시에 남겨도 되나
+401  Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+404  Cache-Control: no-cache, no-store, max-age=0, must-revalidate

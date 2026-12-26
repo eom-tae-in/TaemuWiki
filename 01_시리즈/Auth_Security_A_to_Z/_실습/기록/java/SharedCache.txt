@@ -1,0 +1,8 @@
+API가 붙인 Cache-Control      앞단을 거쳐 u2가 받은 답
+없음                          u1의 대여  ← 남의 것
+public, max-age=60            u1의 대여  ← 남의 것
+private, max-age=60           u2의 대여
+스프링의 처음 값              u2의 대여
+
+토큰 없이 불러도: 200 u1의 대여
+스프링의 처음 값: no-cache, no-store, max-age=0, must-revalidate

@@ -1,0 +1,7 @@
+== ./run cards.Access#G03
+누가  범위                    한 일         답    DB                        본문
+m1    read                    A의 R1 보기   200   적힌 요청 0건             {"tenant":"A","rentalId":"R1","bike":"B17","requested":false}
+m1    read                    A의 R1 반납   403   적힌 요청 0건             본문 없음
+m1    read return             A의 R1 반납   404   적힌 요청 0건             본문 없음
+m1    read return             A의 R2 보기   200   적힌 요청 0건             {"tenant":"A","rentalId":"R2","bike":"B28","requested":false}
+m1    read return             B의 R1 보기   404   적힌 요청 0건             본문 없음

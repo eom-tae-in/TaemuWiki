@@ -1,0 +1,14 @@
+== ./run scripts/C01-versions
+무엇                                pom.xml에 적은 것   진짜로 쓰는 것
+JDK                                 21                  21.0.13.1
+Maven                               안 적음             3.9.11
+spring-boot-starter-parent          4.1.3               4.1.3
+spring-core                         안 적음             7.0.11
+spring-security-config              안 적음             7.1.3
+oauth2-authorization-server         안 적음             7.1.3
+spring-security-test                안 적음             7.1.3
+nimbus-jose-jwt                     안 적음             10.9.1
+h2                                  안 적음             2.4.240
+tomcat-embed-core                   안 적음             11.0.27
+
+시험이 쓰는 jar 79 개

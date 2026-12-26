@@ -1,0 +1,7 @@
+== ./run cards.Access#G05
+누가  범위                    한 일         답    DB                        본문
+u1    read                    A의 R1 반납   403   적힌 요청 0건             본문 없음
+u1    return                  A의 R2 반납   404   적힌 요청 0건             본문 없음
+u1    return                  B의 R1 반납   404   적힌 요청 0건             본문 없음
+u1    return                  A의 R1 반납   204   적힌 요청 1건             본문 없음
+표시가 바뀐 대여: [A의 R1]

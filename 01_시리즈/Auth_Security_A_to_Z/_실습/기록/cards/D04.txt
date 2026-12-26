@@ -1,0 +1,6 @@
+== ./run cards.Portal#D04
+한 일                                         답
+CSRF 값 없이 POST /logout                     403
+그 뒤 /portal                                 200
+맞는 값으로 POST /logout                      302
+적어 둔 옛 세션으로 /portal                   302

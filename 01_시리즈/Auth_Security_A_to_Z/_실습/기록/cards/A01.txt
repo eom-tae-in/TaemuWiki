@@ -1,0 +1,10 @@
+== ./run scripts/lab10-one#quick
+not signed in 401
+own rental 200
+no write scope 403
+same region, other rider 404
+other region, same id 404
+local manager reads 200
+manager requests return 404
+owner requests return 204
+membership removed 404

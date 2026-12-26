@@ -1,0 +1,6 @@
+== ./run cards.Oidc#E01
+안내서의 칸                 값                                          설정과
+issuer                      https://auth.example.test                   같음
+authorization_endpoint      https://auth.example.test/oauth2/authorize  같음
+token_endpoint              https://auth.example.test/oauth2/token      같음
+jwks_uri                    https://auth.example.test/oauth2/jwks       같음

@@ -1,0 +1,6 @@
+== ./run cards.Tokens#F04
+보낸 토큰                             답    WWW-Authenticate의 오류
+없음                                  401   오류 코드 없음
+끝난 토큰                             401   invalid_token
+조회 범위뿐인 토큰                    403   insufficient_scope
+반납 범위가 있는 토큰                 204   -

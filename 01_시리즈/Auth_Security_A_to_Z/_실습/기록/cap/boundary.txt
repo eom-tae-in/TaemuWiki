@@ -1,0 +1,6 @@
+auth     바깥에서 쓰는 것: contract
+rental   바깥에서 쓰는 것: contract
+web      바깥에서 쓰는 것: contract
+outside  바깥에서 쓰는 것: 없음
+accept   바깥에서 쓰는 것: contract
+어긋난 곳: 없음

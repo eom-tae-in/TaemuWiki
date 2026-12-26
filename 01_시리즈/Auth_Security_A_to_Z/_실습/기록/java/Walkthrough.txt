@@ -1,0 +1,29 @@
+필터(위에서 아래로)                   POST 로그인  화면 열기  API+토큰  API 맨손
+SecurityContextHolderFilter           지남         지남       지남      지남
+HeaderWriterFilter                    지남         지남       지남      지남
+CorsFilter                            -            -          지남      지남
+CsrfFilter                            지남         지남       -         -
+LogoutFilter                          지남         지남       지남      지남
+UsernamePasswordAuthenticationFilter  여기까지     지남       -         -
+BearerTokenAuthenticationFilter       -            -          지남      지남
+RequestCacheAwareFilter               -            지남       -         -
+AnonymousAuthenticationFilter         -            지남       지남      지남
+SessionManagementFilter               -            -          지남      지남
+ExceptionTranslationFilter            -            지남       지남      지남
+AuthorizationFilter                   -            지남       지남      여기까지
+컨트롤러 쪽으로                       -            여기까지   여기까지  -
+
+# 로그인 요청 하나
+AuthenticationManager: 받은 표 u1, 확인됨=false, 비밀번호 있음
+    권한 []
+  UserDetailsService: u1을 찾음
+  PasswordEncoder: 견줌 → 맞음
+AuthenticationManager: 내준 표 u1, 확인됨=true, 비밀번호 지워짐
+    권한 [FACTOR_PASSWORD, ROLE_RIDER]
+SecurityContextRepository: 세션에서 꺼냄 → 비어 있음
+SecurityContextRepository: 세션에 u1을 넣음
+
+# 다음 요청 GET /me
+AuthorizationFilter: 물어봄
+SecurityContextRepository: 세션에서 꺼냄 → u1
+컨트롤러: u1

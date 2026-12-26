@@ -1,0 +1,37 @@
+안내장의 칸                           값
+issuer                                https://auth.example.test
+authorization_endpoint                …/oauth2/authorize
+token_endpoint                        …/oauth2/token
+jwks_uri                              …/oauth2/jwks
+code_challenge_methods_supported      [S256]
+
+누가 어디로             보낸 것                       받은 것
+브라우저 → 인가 서버    앱, 범위, state, 도전값       302 코드와 state
+앱 안에서               돌아온 state                  내가 보낸 것과 같음
+앱 → 인가 서버          코드, 원래 값                 200 액세스 토큰, ID 토큰
+앱 안에서               ID 토큰의 nonce와 aud         내 로그인, 내 앱
+앱 → 대여 API           액세스 토큰                   200 B17
+앱 → 대여 API           ID 토큰                       401
+
+토큰            들어 있는 칸
+ID 토큰         aud, auth_time, azp, exp, iat, iss, jti, nonce, sid, sub
+액세스 토큰     aud, client_id, exp, iat, iss, jti, nbf, scope, sub
+
+등록한 주소: https://client.example.test/callback
+인가 요청에 적은 주소                       답        브라우저가 간 곳
+https://client…/callback                    302       앱으로, 코드와
+https://client…/callback/                   400       안 감
+https://client…/callback?next=home          400       안 감
+https://client…/Callback                    400       안 감
+http://client.example.test/callback         400       안 감
+https://evil.example.test/callback          400       안 감
+https://client…/callback#x                  400       안 감
+
+등록한 주소: http://127.0.0.1:8400/back
+인가 요청에 적은 주소                       답        브라우저가 간 곳
+http://127.0.0.1:8400/back                  302       앱으로, 코드와
+http://127.0.0.1:51234/back                 302       앱으로, 코드와
+http://127.0.0.1:51234/other                400       안 감
+http://localhost:8400/back                  400       안 감
+
+코드를 바꿀 때만 다른 주소를 적으면         400 invalid_grant

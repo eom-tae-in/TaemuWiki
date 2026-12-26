@@ -1,0 +1,14 @@
+== L02 넷으로 나눈 책임
+서로 다른 프로세스                            4
+인가 서버의 표                                login member social_link
+대여 서비스의 표                              ledger membership rental
+공개키 주소에 비밀 부분이 있나                false
+화면 서버로 로그인한 사람                     {"member":"r-1"}
+브라우저가 가진 쿠키                          [XSRF-TOKEN, __Host-web]
+쿠키와 답에 토큰(eyJ)이 있나                  false
+CSRF 값 없이 반납                             403
+화면에서 반납                                 202
+자물쇠까지 닿음                               true
+화면 서버의 쿠키로 API를 직접                 401
+
+바란 것과 모두 같아요

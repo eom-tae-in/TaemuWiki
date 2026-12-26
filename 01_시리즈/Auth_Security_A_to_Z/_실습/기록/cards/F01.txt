@@ -1,0 +1,5 @@
+== ./run cards.Tokens#F01
+보낸 토큰                             답    WWW-Authenticate의 오류
+없음                                  401   오류 코드 없음
+칸은 모두 맞고 다른 키로 서명         401   invalid_token
+맞는 키로 서명                        200   -

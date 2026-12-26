@@ -1,0 +1,16 @@
+후기를 화면에 그리는 방법                         후기 속 스크립트
+HTML에 그대로 이어 붙임                           돌았음
+HTML 글자로 바꿔서 붙임                           안 돌았음
+화면 코드에서 innerHTML로 넣음                    돌았음
+화면 코드에서 textContent로 넣음                  안 돌았음
+HTML 글자로 바꿔서 href에 넣음                    돌았음
+
+그대로 붙였지만 CSP가 있음                        후기 속 스크립트
+script-src에 'unsafe-inline'                      돌았음
+script-src 'nonce-…'                              안 돌았음
+innerHTML + script-src 'nonce-…'                  안 돌았음
+
+스크립트가 돈 다음에 해 본 일                     결과
+localStorage의 토큰 읽기                          읽음
+HttpOnly 세션 쿠키 읽기                           못 읽음
+그 쿠키로 알림 메일 바꾸기                        바뀜
