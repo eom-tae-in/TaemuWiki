@@ -1,0 +1,46 @@
+name: verify-ride-api
+on:
+  pull_request:
+    paths: ["demo/**", ".github/workflows/ci.yml"]
+  push:
+    branches: [main]
+    paths: ["demo/**", ".github/workflows/ci.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: verify-ride-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Test and package
+        working-directory: demo
+        run: mvn -B -ntp clean verify
+      - name: Build the local candidate
+        run: docker build -t "lab/ride-api:$GITHUB_SHA" demo
+      - name: Check the default configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          id=$(docker run -d --read-only --tmpfs /tmp:rw,size=64m,mode=1777 \
+            -p 127.0.0.1::8080 "lab/ride-api:$GITHUB_SHA")
+          trap 'docker rm -f "$id" >/dev/null' EXIT
+          url="http://$(docker port "$id" 8080/tcp)"
+          for i in {1..45}; do
+            if curl -fsS --max-time 2 "$url/readyz" >/dev/null 2>&1; then
+              body=$(curl -fsS --max-time 3 "$url/api/bikes/B17")
+              test "$body" = 'r1 A:B17 AVAILABLE v7'
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
