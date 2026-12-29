@@ -1,0 +1,63 @@
+서버 프로세스 2개, DB 하나. 첫 요청은 8181번, 다음 요청은 8182번 포트로 보내요
+
+[T1 승인 한 건]
+  처음     A/B17 AVAILABLE 7, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7 | 승인 없음 | 멱등 기록 0줄
+  req-1  U1 k1 A/B17 → 201 approval_id:R1,bike_id:B17,state:HELD
+  마지막   A/B17 HELD 8, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7 | 승인 R1(U1, B17) | 멱등 기록 1줄
+  판정     통과
+[T2 커밋 뒤 응답이 사라짐]
+  처음     A/B17 AVAILABLE 7, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7 | 승인 없음 | 멱등 기록 0줄
+  req-1  U1 k1 A/B17 → 응답 없음: 연결이 끊김
+  멈춘 곳  중계기가 서버에게서 받은 것: HTTP/1.1 201 Created. 앱에는 전하지 않고 끊었어요
+  req-2  U1 k1 A/B17 → 201 approval_id:R1,bike_id:B17,state:HELD
+  마지막   A/B17 HELD 8, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7 | 승인 R1(U1, B17) | 멱등 기록 1줄
+  판정     통과
+[T3 두 사람이 동시에]
+  처음     A/B17 AVAILABLE 7, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7 | 승인 없음 | 멱등 기록 0줄
+  멈춘 곳  B17의 줄을 시험이 잠가 둔 동안 DB 안에서 기다린 요청 2개. 그 뒤에 풀었어요
+  req-1  U1 k1 A/B17 → 201 approval_id:R1,bike_id:B17,state:HELD
+  req-2  U2 k2 A/B17 → 409 error:BIKE_UNAVAILABLE
+  마지막   A/B17 HELD 8, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7 | 승인 R1(U1, B17) | 멱등 기록 1줄
+  판정     통과
+[T4 같은 키, 다른 자전거]
+  처음     A/B17 AVAILABLE 7, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7 | 승인 없음 | 멱등 기록 0줄
+  req-1  U1 k1 A/B17 → 201 approval_id:R1,bike_id:B17,state:HELD
+  req-2  U1 k1 A/B18 → 409 error:KEY_REUSED
+  마지막   A/B17 HELD 8, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7 | 승인 R1(U1, B17) | 멱등 기록 1줄
+  판정     통과
+[T5 남의 지역]
+  처음     A/B17 AVAILABLE 7, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7 | 승인 없음 | 멱등 기록 0줄
+  req-1  U1 k1 B/B17 → 403 error:FORBIDDEN
+  마지막   A/B17 AVAILABLE 7, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7 | 승인 없음 | 멱등 기록 0줄
+  판정     통과
+[T6 자전거를 바꾼 뒤 고장]
+  처음     A/B17 AVAILABLE 7, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7 | 승인 없음 | 멱등 기록 0줄
+  멈춘 곳  승인 기록을 넣는 순간. 이때 밖에서 본 자전거: A/B17 AVAILABLE 7, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7
+  req-1  U1 k1 A/B17 → 500 error:INTERNAL
+  고장 뒤  A/B17 AVAILABLE 7, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7 | 승인 없음 | 멱등 기록 0줄
+  req-2  U1 k1 A/B17 → 201 approval_id:R2,bike_id:B17,state:HELD
+  마지막   A/B17 HELD 8, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7 | 승인 R2(U1, B17) | 멱등 기록 1줄
+  판정     통과
+[T7 같은 요청 두 통이 겹침]
+  처음     A/B17 AVAILABLE 7, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7 | 승인 없음 | 멱등 기록 0줄
+  멈춘 곳  B17의 줄을 시험이 잠가 둔 동안 DB 안에서 기다린 요청 2개. 그 뒤에 풀었어요
+  req-1  U1 k1 A/B17 → 201 approval_id:R1,bike_id:B17,state:HELD
+  req-2  U1 k1 A/B17 → 201 approval_id:R1,bike_id:B17,state:HELD
+  마지막   A/B17 HELD 8, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7 | 승인 R1(U1, B17) | 멱등 기록 1줄
+  판정     통과
+[덤 첫 요청이 3초 걸림]
+  처음     A/B17 AVAILABLE 7, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7 | 승인 없음 | 멱등 기록 0줄
+  멈춘 곳  승인 기록을 넣기 전에 3초 동안 재웠어요
+  조회   U1 k1 → 404 error:NOT_FOUND
+  req-2  U1 k1 A/B17 → 409 error:IN_PROGRESS
+  req-1  U1 k1 A/B17 → 201 approval_id:R1,bike_id:B17,state:HELD
+  조회   U1 k1 → 200 approval_id:R1,bike_id:B17,state:HELD
+  req-3  U1 k1 A/B17 → 201 approval_id:R1,bike_id:B17,state:HELD
+  마지막   A/B17 HELD 8, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7 | 승인 R1(U1, B17) | 멱등 기록 1줄
+  판정     통과
+
+[서버 기록]
+서버1 준비됨. 프로세스 2224, 포트 8181, 승인 방법 right, 처리한 요청 8개
+서버2 준비됨. 프로세스 2227, 포트 8182, 승인 방법 right, 처리한 요청 7개
+
+결과: 8개 중 8개 통과

@@ -1,0 +1,28 @@
+[1] 지도 보기 두 번. 같은 연결을 다시 써요
+{"available":2,"age_ms":1,"from":"db"}
+  이름 풀이 0.000031초, 연결 0.000235초, 첫 바이트 0.295242초, 새로 연 연결 1개
+{"available":2,"age_ms":39,"from":"cache"}
+  이름 풀이 0.000029초, 연결 0.000000초, 첫 바이트 0.002147초, 새로 연 연결 0개
+[2] 대여 승인 한 건
+{"approval_id":"R1","bike_id":"B17","state":"HELD"}
+  이름 풀이 0.000028초, 연결 0.000213초, 첫 바이트 0.025633초, 새로 연 연결 1개
+[3] 바로 다시 본 지도
+{"available":2,"age_ms":88,"from":"cache"}
+[4] DB의 줄마다 적힌 트랜잭션 번호(xmin)
+  자전거     | A/B17 HELD 8 | xmin 33216
+  승인       | R1 U1 | xmin 33216
+  멱등 기록  | k1 → R1 | xmin 33216
+  알릴 일    | BIKE_HELD req-1 | xmin 33216
+[5] 1.8초 뒤. 알림이 나간 다음의 통계와 지도
+  통계       | A 지역 확보 1건 | xmin 33217
+{"available":1,"age_ms":1,"from":"db"}
+[6] 결과 조회
+{"approval_id":"R1","bike_id":"B17","state":"HELD"}
+[7] 서버가 남긴 기록
+13:50:29.257 서버1 e4fd2ebe 가상스레드#34 | | 합계 242.8ms | 200 available:2,age_ms:1,from:db 
+13:50:29.293 서버1 c052997e 가상스레드#45 | | 합계 0.3ms | 200 available:2,age_ms:39,from:cache 
+13:50:29.331 서버1 req-1 가상스레드#47 | 풀 0.1ms 멱등 3.7ms 자전거 2.0ms 승인 1.9ms 커밋 2.4ms | 합계 19.1ms | 201 approval_id:R1,bike_id:B17,state:HELD 새 승인, 트랜잭션 33216
+13:50:29.342 서버1 70a5ecef 가상스레드#49 | | 합계 0.2ms | 200 available:2,age_ms:88,from:cache 
+13:50:30.300 서버1 req-1 알림 1번: A/B17 확보됨. 통계 +1, 지도 캐시 비움. 남긴 지 971ms 뒤
+13:50:31.388 서버1 3386c0e6 가상스레드#51 | | 합계 3.8ms | 200 available:1,age_ms:1,from:db 
+13:50:31.405 서버1 384ac8ef 가상스레드#53 | 풀 0.0ms | 합계 3.9ms | 200 approval_id:R1,bike_id:B17,state:HELD 조회

@@ -1,0 +1,30 @@
+○ 통과  × 실패  (읽고 나서 쓰는 두 구현은 DB의 유일 색인을 뺀 상태로 채점해요)
+
+서버  구현                   T1 T2 T3 T4 T5 T6 T7
+1개   올바른 구현            ○  ○  ○  ○  ○  ○  ○  
+2개   올바른 구현            ○  ○  ○  ○  ○  ○  ○  
+1개   표를 하나 줄인 구현    ○  ○  ○  ○  ○  ○  ○  
+2개   표를 하나 줄인 구현    ○  ○  ○  ○  ○  ○  ○  
+1개   읽고 나서 쓰기         ○  ○  ×  ○  ○  ○  ○  
+2개   읽고 나서 쓰기         ○  ○  ×  ○  ○  ○  ○  
+1개   읽고 쓰기 + 자바 락    ○  ○  ○  ○  ○  ○  ○  
+2개   읽고 쓰기 + 자바 락    ○  ○  ×  ○  ○  ○  ○  
+1개   멱등 기록 없음         ○  ×  ○  ×  ○  ○  ×  
+2개   멱등 기록 없음         ○  ×  ○  ×  ○  ○  ×  
+1개   커밋을 둘로 나눔       ○  ○  ○  ○  ○  ×  ×  
+2개   커밋을 둘로 나눔       ○  ○  ○  ○  ○  ×  ×  
+
+왜 실패했나
+  서버 1개, 읽고 나서 쓰기, T3: 성공이 2명 / 진 쪽의 답이 다름 / 승인이 2건 / 자전거 상태가 다름: A/B17 HELD 9, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7
+  서버 2개, 읽고 나서 쓰기, T3: 성공이 2명 / 진 쪽의 답이 다름 / 승인이 2건 / 자전거 상태가 다름: A/B17 HELD 9, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7
+  서버 2개, 읽고 쓰기 + 자바 락, T3: 성공이 2명 / 진 쪽의 답이 다름 / 승인이 2건 / 자전거 상태가 다름: A/B17 HELD 9, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7
+  서버 1개, 멱등 기록 없음, T2: 다시 보냈더니 409 error:BIKE_UNAVAILABLE
+  서버 1개, 멱등 기록 없음, T4: 같은 키로 B18을 요청했더니 201 approval_id:R2,bike_id:B18,state:HELD / 승인이 2건 / 자전거 상태가 다름: A/B17 HELD 8, A/B18 HELD 8, B/B17 AVAILABLE 7
+  서버 1개, 멱등 기록 없음, T7: 두 답이 다름: 201 approval_id:R1,bike_id:B17,state:HELD / 409 error:BIKE_UNAVAILABLE
+  서버 2개, 멱등 기록 없음, T2: 다시 보냈더니 409 error:BIKE_UNAVAILABLE
+  서버 2개, 멱등 기록 없음, T4: 같은 키로 B18을 요청했더니 201 approval_id:R2,bike_id:B18,state:HELD / 승인이 2건 / 자전거 상태가 다름: A/B17 HELD 8, A/B18 HELD 8, B/B17 AVAILABLE 7
+  서버 2개, 멱등 기록 없음, T7: 두 답이 다름: 201 approval_id:R1,bike_id:B17,state:HELD / 409 error:BIKE_UNAVAILABLE
+  서버 1개, 커밋을 둘로 나눔, T6: 자전거 상태가 다름: A/B17 HELD 8, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7 / 다시 처리했더니 409 error:BIKE_UNAVAILABLE / 승인이 0건
+  서버 1개, 커밋을 둘로 나눔, T7: 두 답이 다름: 201 approval_id:R1,bike_id:B17,state:HELD / 409 error:BIKE_UNAVAILABLE
+  서버 2개, 커밋을 둘로 나눔, T6: 자전거 상태가 다름: A/B17 HELD 8, A/B18 AVAILABLE 7, B/B17 AVAILABLE 7 / 다시 처리했더니 409 error:BIKE_UNAVAILABLE / 승인이 0건
+  서버 2개, 커밋을 둘로 나눔, T7: 두 답이 다름: 201 approval_id:R1,bike_id:B17,state:HELD / 409 error:BIKE_UNAVAILABLE

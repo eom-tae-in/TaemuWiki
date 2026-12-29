@@ -1,0 +1,5 @@
+req-1 처음               {"approval_id":"R1","bike_id":"B17","state":"HELD"}  (201)
+req-2 기록이 남아 있을 때 {"approval_id":"R1","bike_id":"B17","state":"HELD"}  (201)
+      (보관 기간이 지나 멱등 기록을 지웠어요)
+req-3 기록이 지워진 뒤    {"error":"BIKE_UNAVAILABLE"}  (409)
+DB의 승인: R1 U1 B17
