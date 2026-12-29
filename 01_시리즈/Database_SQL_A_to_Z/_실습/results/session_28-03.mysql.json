@@ -1,0 +1,42 @@
+{
+ "id": "28-03",
+ "title": "읽기와 저장을 나누면 결제가 기다리지 않아요 (MySQL, REPEATABLE READ)",
+ "engine": "MySQL 8.4.13",
+ "isolation": "REPEATABLE READ",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT SUM(amount_krw) AS counted FROM payment_attempt WHERE tenant_id = 'A' AND pay_state = 'CAPTURED'",
+   "result": "**2200**"
+  },
+  {
+   "s": "B",
+   "sql": "INSERT INTO payment_attempt VALUES ('A', 'P06', 'R04', 'CAPTURED', 300)",
+   "result": "1 row affected"
+  },
+  {
+   "s": "A",
+   "sql": "INSERT INTO stat_paid VALUES ('A', 2200)",
+   "result": "1 row affected"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT SUM(amount_krw) AS source FROM payment_attempt WHERE tenant_id = 'A' AND pay_state = 'CAPTURED'",
+   "result": "**2200**"
+  },
+  {
+   "s": "A",
+   "sql": "ROLLBACK",
+   "result": "성공"
+  }
+ ]
+}

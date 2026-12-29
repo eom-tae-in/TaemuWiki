@@ -1,0 +1,57 @@
+{
+ "id": "22-07",
+ "title": "교착: 서로 상대의 줄을 기다려요",
+ "engine": "MySQL 8.4.13",
+ "isolation": "REPEATABLE READ (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B18'",
+   "result": "1 row affected"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B18'",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "",
+   "result": "대기 끝: 1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "**오류**: ERROR 1213 (40001): Deadlock found when trying to get lock; try restarting transaction"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "COMMIT",
+   "result": "성공"
+  }
+ ]
+}

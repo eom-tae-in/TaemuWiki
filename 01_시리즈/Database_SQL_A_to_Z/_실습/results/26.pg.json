@@ -1,0 +1,157 @@
+{
+ "sig": "5f2c82bb5384849c",
+ "version": "17.12",
+ "results": {
+  "26-03": [
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE ride_p ( LIKE rental, PRIMARY KEY (tenant_id, rental_id, started_utc) ) PARTITION BY RANGE (started_utc)"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE ride_p01 PARTITION OF ride_p FOR VALUES FROM ('2026-01-01') TO ('2026-02-01')"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE ride_p02 PARTITION OF ride_p FOR VALUES FROM ('2026-02-01') TO ('2026-03-01')"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE ride_p03 PARTITION OF ride_p FOR VALUES FROM ('2026-03-01') TO ('2026-04-01')"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE ride_p04 PARTITION OF ride_p FOR VALUES FROM ('2026-04-01') TO ('2026-05-01')"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 100000",
+    "n": 100000,
+    "sql": "INSERT INTO ride_p SELECT * FROM rental"
+   },
+   {
+    "kind": "ok",
+    "text": "ANALYZE",
+    "n": -1,
+    "sql": "ANALYZE ride_p"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Aggregate"
+     ],
+     [
+      "  ->  Seq Scan on ride_p03 ride_p"
+     ],
+     [
+      "        Filter: ((started_utc >= '2026-03-01 00:00:00'::timestamp without time zone) AND (started_utc < '2026-03-08 00:00:00'::timestamp without time zone))"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (COSTS OFF) SELECT COUNT(*) FROM ride_p WHERE started_utc >= '2026-03-01' AND started_utc < '2026-03-08'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Aggregate"
+     ],
+     [
+      "  ->  Append"
+     ],
+     [
+      "        ->  Seq Scan on ride_p01 ride_p_1"
+     ],
+     [
+      "              Filter: (to_char(started_utc, 'YYYY-MM'::text) = '2026-03'::text)"
+     ],
+     [
+      "        ->  Seq Scan on ride_p02 ride_p_2"
+     ],
+     [
+      "              Filter: (to_char(started_utc, 'YYYY-MM'::text) = '2026-03'::text)"
+     ],
+     [
+      "        ->  Seq Scan on ride_p03 ride_p_3"
+     ],
+     [
+      "              Filter: (to_char(started_utc, 'YYYY-MM'::text) = '2026-03'::text)"
+     ],
+     [
+      "        ->  Seq Scan on ride_p04 ride_p_4"
+     ],
+     [
+      "              Filter: (to_char(started_utc, 'YYYY-MM'::text) = '2026-03'::text)"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (COSTS OFF) SELECT COUNT(*) FROM ride_p WHERE to_char(started_utc, 'YYYY-MM') = '2026-03'"
+   }
+  ],
+  "26-06": [
+   {
+    "kind": "ok",
+    "text": "ALTER TABLE",
+    "n": -1,
+    "sql": "ALTER TABLE ride_p DETACH PARTITION ride_p01"
+   },
+   {
+    "kind": "ok",
+    "text": "DROP TABLE",
+    "n": -1,
+    "sql": "DROP TABLE ride_p01"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "left_rows"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "69000"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT COUNT(*) AS left_rows FROM ride_p"
+   },
+   {
+    "kind": "ok",
+    "text": "ALTER TABLE",
+    "n": -1,
+    "sql": "ALTER TABLE ride_p ADD FOREIGN KEY (tenant_id, station_id) REFERENCES station (tenant_id, station_id)"
+   },
+   {
+    "kind": "ok",
+    "text": "DROP TABLE",
+    "n": -1,
+    "sql": "DROP TABLE ride_p"
+   }
+  ]
+ }
+}

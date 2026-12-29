@@ -1,0 +1,57 @@
+{
+ "id": "22-08",
+ "title": "같은 순서로 잠그면",
+ "engine": "PostgreSQL 17.12",
+ "isolation": "READ COMMITTED (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "UPDATE 1"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B18'",
+   "result": "UPDATE 1"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: UPDATE 1"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B18'",
+   "result": "UPDATE 1"
+  },
+  {
+   "s": "B",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  }
+ ]
+}

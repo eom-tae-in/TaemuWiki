@@ -1,0 +1,7 @@
+MySQL 8.4.13 · MySQL Connector/J mysql-connector-j-26.10.0
+접속 옵션: 기본값
+  이미 RENTED인 줄을 RENTED로 UPDATE   executeUpdate() = 1
+  조건에 맞는 줄이 없는 UPDATE         executeUpdate() = 0
+접속 옵션: useAffectedRows=true
+  이미 RENTED인 줄을 RENTED로 UPDATE   executeUpdate() = 0
+  조건에 맞는 줄이 없는 UPDATE         executeUpdate() = 0

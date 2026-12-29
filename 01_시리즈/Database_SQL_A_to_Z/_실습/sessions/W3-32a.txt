@@ -1,0 +1,14 @@
+# 두 기사가 일감을 하나씩 (SKIP LOCKED 없이)
+[db] dbdrill
+[setup]
+UPDATE repair_job SET job_state = 'READY' WHERE job_id IN (2, 3, 4)
+[steps]
+A> BEGIN;
+A> SELECT job_id FROM repair_job WHERE job_state = 'READY' ORDER BY job_id LIMIT 1 FOR UPDATE;
+B> BEGIN;
+B> SELECT job_id FROM repair_job WHERE job_state = 'READY' ORDER BY job_id LIMIT 1 FOR UPDATE;
+A> UPDATE repair_job SET job_state = 'WORKING' WHERE job_id = 2;
+A> COMMIT;
+B> COMMIT;
+[cleanup]
+UPDATE repair_job SET job_state = 'READY' WHERE job_id IN (2, 3, 4)

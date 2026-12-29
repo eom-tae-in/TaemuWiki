@@ -1,0 +1,14 @@
+# 공유 잠금끼리는 함께, 배타 잠금은 혼자
+[db] dbbike
+[setup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7
+[steps]
+A> BEGIN;
+A> SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR SHARE;
+B> BEGIN;
+B> SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR SHARE;
+B> UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17';
+A> COMMIT;
+B> ROLLBACK;
+[cleanup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7

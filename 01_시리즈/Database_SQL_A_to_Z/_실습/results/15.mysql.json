@@ -1,0 +1,556 @@
+{
+ "sig": "b3848033e23d1c0d",
+ "version": "8.4.13",
+ "results": {
+  "15-02": [
+   {
+    "kind": "rows",
+    "cols": [
+     "id",
+     "select_type",
+     "table",
+     "partitions",
+     "type",
+     "possible_keys",
+     "key",
+     "key_len",
+     "ref",
+     "rows",
+     "filtered",
+     "Extra"
+    ],
+    "num": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "1",
+      "SIMPLE",
+      "rental",
+      null,
+      "ALL",
+      null,
+      null,
+      null,
+      null,
+      "100087",
+      "10.00",
+      "Using where"
+     ]
+    ],
+    "sql": "EXPLAIN SELECT * FROM rental WHERE ride_state = 'CLOSED'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "Table",
+     "Op",
+     "Msg_type",
+     "Msg_text"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "dbperf.rental",
+      "histogram",
+      "status",
+      "Histogram statistics created for column 'ride_state'."
+     ]
+    ],
+    "sql": "ANALYZE TABLE rental UPDATE HISTOGRAM ON ride_state WITH 8 BUCKETS"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "id",
+     "select_type",
+     "table",
+     "partitions",
+     "type",
+     "possible_keys",
+     "key",
+     "key_len",
+     "ref",
+     "rows",
+     "filtered",
+     "Extra"
+    ],
+    "num": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "1",
+      "SIMPLE",
+      "rental",
+      null,
+      "ALL",
+      null,
+      null,
+      null,
+      null,
+      "100087",
+      "90.00",
+      "Using where"
+     ]
+    ],
+    "sql": "EXPLAIN SELECT * FROM rental WHERE ride_state = 'CLOSED'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "Table",
+     "Op",
+     "Msg_type",
+     "Msg_text"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "dbperf.rental",
+      "histogram",
+      "status",
+      "Histogram statistics removed for column 'ride_state'."
+     ]
+    ],
+    "sql": "ANALYZE TABLE rental DROP HISTOGRAM ON ride_state"
+   }
+  ],
+  "15-04": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "CREATE INDEX rental_started ON rental (started_utc)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "id",
+     "select_type",
+     "table",
+     "partitions",
+     "type",
+     "possible_keys",
+     "key",
+     "key_len",
+     "ref",
+     "rows",
+     "filtered",
+     "Extra"
+    ],
+    "num": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "1",
+      "SIMPLE",
+      "rental",
+      null,
+      "range",
+      "rental_started",
+      "rental_started",
+      "4",
+      null,
+      "1000",
+      "100.00",
+      "Using index condition"
+     ]
+    ],
+    "sql": "EXPLAIN SELECT SUM(fee_krw) FROM rental WHERE started_utc < '2026-01-02 00:00:00'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "id",
+     "select_type",
+     "table",
+     "partitions",
+     "type",
+     "possible_keys",
+     "key",
+     "key_len",
+     "ref",
+     "rows",
+     "filtered",
+     "Extra"
+    ],
+    "num": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "1",
+      "SIMPLE",
+      "rental",
+      null,
+      "range",
+      "rental_started",
+      "rental_started",
+      "4",
+      null,
+      "7000",
+      "100.00",
+      "Using index condition"
+     ]
+    ],
+    "sql": "EXPLAIN SELECT SUM(fee_krw) FROM rental WHERE started_utc < '2026-01-08 00:00:00'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "id",
+     "select_type",
+     "table",
+     "partitions",
+     "type",
+     "possible_keys",
+     "key",
+     "key_len",
+     "ref",
+     "rows",
+     "filtered",
+     "Extra"
+    ],
+    "num": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "1",
+      "SIMPLE",
+      "rental",
+      null,
+      "ALL",
+      "rental_started",
+      null,
+      null,
+      null,
+      "100087",
+      "50.00",
+      "Using where"
+     ]
+    ],
+    "sql": "EXPLAIN SELECT SUM(fee_krw) FROM rental WHERE started_utc < '2026-02-01 00:00:00'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "id",
+     "select_type",
+     "table",
+     "partitions",
+     "type",
+     "possible_keys",
+     "key",
+     "key_len",
+     "ref",
+     "rows",
+     "filtered",
+     "Extra"
+    ],
+    "num": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "1",
+      "SIMPLE",
+      "rental",
+      null,
+      "ALL",
+      "rental_started",
+      null,
+      null,
+      null,
+      "100087",
+      "50.00",
+      "Using where"
+     ]
+    ],
+    "sql": "EXPLAIN SELECT SUM(fee_krw) FROM rental WHERE started_utc < '2026-03-01 00:00:00'"
+   }
+  ],
+  "15-07": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE rider ( rider_id VARCHAR(24) PRIMARY KEY, grade VARCHAR(10) NOT NULL )"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 997 rows affected (Records: 997  Duplicates: 0  Warnings: 0)",
+    "n": 997,
+    "sql": "INSERT INTO rider SELECT DISTINCT rider_id, IF(CAST(SUBSTR(rider_id, 2) AS UNSIGNED) % 50 = 0, 'GOLD', 'BASIC') FROM rental"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "CREATE INDEX rental_rider ON rental (rider_id)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "Table",
+     "Op",
+     "Msg_type",
+     "Msg_text"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "dbperf.rider",
+      "analyze",
+      "status",
+      "OK"
+     ],
+     [
+      "dbperf.rental",
+      "analyze",
+      "status",
+      "OK"
+     ]
+    ],
+    "sql": "ANALYZE TABLE rider, rental"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Aggregate: sum(r.fee_krw)  (cost=4556 rows=1) (actual time=8.07..8.07 rows=1 loops=1)\n    -> Nested loop inner join  (cost=3566 rows=9901) (actual time=0.277..7.91 rows=2006 loops=1)\n        -> Filter: (d.grade = 'GOLD')  (cost=101 rows=99.7) (actual time=0.0206..0.279 rows=20 loops=1)\n            -> Table scan on d  (cost=101 rows=997) (actual time=0.0189..0.208 rows=997 loops=1)\n        -> Index lookup on r using rental_rider (rider_id=d.rider_id)  (cost=24.9 rows=99.3) (actual time=0.122..0.373 rows=100 loops=20)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT SUM(r.fee_krw) FROM rider AS d JOIN rental AS r ON r.rider_id = d.rider_id WHERE d.grade = 'GOLD'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Aggregate: sum(r.fee_krw)  (cost=46152 rows=1) (actual time=204..204 rows=1 loops=1)\n    -> Nested loop inner join  (cost=45151 rows=10010) (actual time=0.081..203 rows=2006 loops=1)\n        -> Table scan on r  (cost=10115 rows=100104) (actual time=0.0715..21.2 rows=100000 loops=1)\n        -> Filter: (d.grade = 'GOLD')  (cost=0.25 rows=0.1) (actual time=0.0017..0.00171 rows=0.0201 loops=100000)\n            -> Single-row index lookup on d using PRIMARY (rider_id=r.rider_id)  (cost=0.25 rows=1) (actual time=0.00147..0.00151 rows=1 loops=100000)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT /*+ JOIN_ORDER(r, d) */ SUM(r.fee_krw) FROM rider AS d JOIN rental AS r ON r.rider_id = d.rider_id WHERE d.grade = 'GOLD'"
+   }
+  ],
+  "15-09": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "FLUSH STATUS"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "R074045"
+     ]
+    ],
+    "sql": "SELECT rental_id FROM rental ORDER BY fee_krw, station_id, rental_id LIMIT 50000, 1"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "Variable_name",
+     "Value"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "Sort_merge_passes",
+      "5"
+     ]
+    ],
+    "sql": "SHOW SESSION STATUS LIKE 'Sort_merge_passes'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "SET SESSION sort_buffer_size = 33554432"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "FLUSH STATUS"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "R074045"
+     ]
+    ],
+    "sql": "SELECT rental_id FROM rental ORDER BY fee_krw, station_id, rental_id LIMIT 50000, 1"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "Variable_name",
+     "Value"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "Sort_merge_passes",
+      "0"
+     ]
+    ],
+    "sql": "SHOW SESSION STATUS LIKE 'Sort_merge_passes'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "SET SESSION sort_buffer_size = DEFAULT"
+   }
+  ],
+  "15-12": [
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Aggregate: sum(r.fee_krw)  (cost=44656 rows=1) (actual time=240..240 rows=1 loops=1)\n    -> Nested loop inner join  (cost=34755 rows=99012) (actual time=0.0836..233 rows=100000 loops=1)\n        -> Covering index scan on d using PRIMARY  (cost=101 rows=997) (actual time=0.0198..0.317 rows=997 loops=1)\n        -> Index lookup on r using rental_rider (rider_id=d.rider_id)  (cost=24.8 rows=99.3) (actual time=0.035..0.226 rows=100 loops=997)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT SUM(r.fee_krw) FROM rider AS d JOIN rental AS r ON r.rider_id = d.rider_id"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Aggregate: sum(r.fee_krw)  (cost=9.99e+6 rows=1) (actual time=36.5..36.5 rows=1 loops=1)\n    -> Inner hash join (r.rider_id = d.rider_id)  (cost=9.98e+6 rows=99012) (actual time=0.347..29.9 rows=100000 loops=1)\n        -> Table scan on r  (cost=0.153 rows=100104) (actual time=0.048..14 rows=100000 loops=1)\n        -> Hash\n            -> Table scan on d  (cost=101 rows=997) (actual time=0.0199..0.133 rows=997 loops=1)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT /*+ NO_INDEX(r) NO_INDEX(d) */ SUM(r.fee_krw) FROM rider AS d JOIN rental AS r ON r.rider_id = d.rider_id"
+   }
+  ]
+ }
+}

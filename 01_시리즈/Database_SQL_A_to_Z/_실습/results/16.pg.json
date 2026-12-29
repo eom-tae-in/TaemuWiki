@@ -1,0 +1,420 @@
+{
+ "sig": "f26fa2ca91bc09a7",
+ "version": "17.12",
+ "results": {
+  "16-01": [
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Limit  (cost=3252.91..3252.96 rows=20 width=20) (actual time=7.844..7.848 rows=20 loops=1)"
+     ],
+     [
+      "  Buffers: shared hit=925"
+     ],
+     [
+      "  ->  Sort  (cost=3252.91..3260.23 rows=2928 width=20) (actual time=7.842..7.844 rows=20 loops=1)"
+     ],
+     [
+      "        Sort Key: started_utc DESC, rental_id DESC"
+     ],
+     [
+      "        Sort Method: top-N heapsort  Memory: 27kB"
+     ],
+     [
+      "        Buffers: shared hit=925"
+     ],
+     [
+      "        ->  Seq Scan on rental  (cost=0.00..3175.00 rows=2928 width=20) (actual time=1.862..6.915 rows=3024 loops=1)"
+     ],
+     [
+      "              Filter: ((started_utc >= '2026-02-01 00:00:00'::timestamp without time zone) AND (started_utc < '2026-02-08 00:00:00'::timestamp without time zone) AND ((tenant_id)::text = 'A'::text) AND ((station_id)::text = 'S1'::text) AND ((ride_state)::text = 'CLOSED'::text))"
+     ],
+     [
+      "              Rows Removed by Filter: 96976"
+     ],
+     [
+      "              Buffers: shared hit=925"
+     ],
+     [
+      "Planning:"
+     ],
+     [
+      "  Buffers: shared hit=46"
+     ],
+     [
+      "Planning Time: 0.177 ms"
+     ],
+     [
+      "Execution Time: 7.865 ms"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (ANALYZE, BUFFERS) SELECT rental_id, started_utc, fee_krw FROM rental WHERE tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-02-01 00:00:00' AND started"
+   }
+  ],
+  "16-05": [
+   {
+    "kind": "ok",
+    "text": "CREATE INDEX",
+    "n": -1,
+    "sql": "CREATE INDEX rental_started ON rental (started_utc)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Limit  (cost=0.41..3.49 rows=20 width=20) (actual time=0.120..0.123 rows=20 loops=1)"
+     ],
+     [
+      "  ->  Incremental Sort  (cost=0.41..450.97 rows=2928 width=20) (actual time=0.118..0.119 rows=20 loops=1)"
+     ],
+     [
+      "        Sort Key: started_utc DESC, rental_id DESC"
+     ],
+     [
+      "        Presorted Key: started_utc"
+     ],
+     [
+      "        Full-sort Groups: 1  Sort Method: quicksort  Average Memory: 26kB  Peak Memory: 26kB"
+     ],
+     [
+      "        ->  Index Scan Backward using rental_started on rental  (cost=0.29..320.72 rows=2928 width=20) (actual time=0.078..0.096 rows=21 loops=1)"
+     ],
+     [
+      "              Index Cond: ((started_utc >= '2026-02-01 00:00:00'::timestamp without time zone) AND (started_utc < '2026-02-08 00:00:00'::timestamp without time zone))"
+     ],
+     [
+      "              Filter: (((tenant_id)::text = 'A'::text) AND ((station_id)::text = 'S1'::text) AND ((ride_state)::text = 'CLOSED'::text))"
+     ],
+     [
+      "              Rows Removed by Filter: 242"
+     ],
+     [
+      "Planning Time: 0.281 ms"
+     ],
+     [
+      "Execution Time: 0.144 ms"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN ANALYZE SELECT rental_id, started_utc, fee_krw FROM rental WHERE tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-02-01 00:00:00' AND started_utc < '202"
+   }
+  ],
+  "16-07": [
+   {
+    "kind": "ok",
+    "text": "CREATE INDEX",
+    "n": -1,
+    "sql": "CREATE INDEX rental_rider ON rental (rider_id)"
+   },
+   {
+    "kind": "ok",
+    "text": "VACUUM",
+    "n": -1,
+    "sql": "VACUUM ANALYZE rental"
+   },
+   {
+    "kind": "ok",
+    "text": "SET",
+    "n": -1,
+    "sql": "SET jit = off"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Index Scan using rental_started on rental r  (cost=0.29..203793.27 rows=690 width=16) (actual time=0.242..107.113 rows=1000 loops=1)"
+     ],
+     [
+      "  Index Cond: (started_utc >= '2026-04-10 00:00:00'::timestamp without time zone)"
+     ],
+     [
+      "  Buffers: shared hit=102229 read=89"
+     ],
+     [
+      "  SubPlan 1"
+     ],
+     [
+      "    ->  Aggregate  (cost=295.30..295.31 rows=1 width=8) (actual time=0.106..0.106 rows=1 loops=1000)"
+     ],
+     [
+      "          Buffers: shared hit=102217 read=86"
+     ],
+     [
+      "          ->  Bitmap Heap Scan on rental p  (cost=5.05..295.22 rows=33 width=0) (actual time=0.014..0.096 rows=99 loops=1000)"
+     ],
+     [
+      "                Recheck Cond: ((rider_id)::text = (r.rider_id)::text)"
+     ],
+     [
+      "                Filter: (started_utc < r.started_utc)"
+     ],
+     [
+      "                Rows Removed by Filter: 1"
+     ],
+     [
+      "                Heap Blocks: exact=100303"
+     ],
+     [
+      "                Buffers: shared hit=102217 read=86"
+     ],
+     [
+      "                ->  Bitmap Index Scan on rental_rider  (cost=0.00..5.04 rows=100 width=0) (actual time=0.006..0.006 rows=100 loops=1000)"
+     ],
+     [
+      "                      Index Cond: ((rider_id)::text = (r.rider_id)::text)"
+     ],
+     [
+      "                      Buffers: shared hit=1914 read=86"
+     ],
+     [
+      "Planning:"
+     ],
+     [
+      "  Buffers: shared hit=19 read=1"
+     ],
+     [
+      "Planning Time: 0.215 ms"
+     ],
+     [
+      "Execution Time: 107.257 ms"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (ANALYZE, BUFFERS) SELECT r.rental_id, (SELECT COUNT(*) FROM rental AS p WHERE p.rider_id = r.rider_id AND p.started_utc < r.started_utc) AS earlier_count FROM rental AS r WHERE r.started_utc "
+   }
+  ],
+  "16-08": [
+   {
+    "kind": "ok",
+    "text": "SET",
+    "n": -1,
+    "sql": "SET jit = on"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Index Scan using rental_started on rental r  (cost=0.29..203793.27 rows=690 width=16) (actual time=9.719..102.082 rows=1000 loops=1)"
+     ],
+     [
+      "  Index Cond: (started_utc >= '2026-04-10 00:00:00'::timestamp without time zone)"
+     ],
+     [
+      "  SubPlan 1"
+     ],
+     [
+      "    ->  Aggregate  (cost=295.30..295.31 rows=1 width=8) (actual time=0.092..0.092 rows=1 loops=1000)"
+     ],
+     [
+      "          ->  Bitmap Heap Scan on rental p  (cost=5.05..295.22 rows=33 width=0) (actual time=0.013..0.084 rows=99 loops=1000)"
+     ],
+     [
+      "                Recheck Cond: ((rider_id)::text = (r.rider_id)::text)"
+     ],
+     [
+      "                Filter: (started_utc < r.started_utc)"
+     ],
+     [
+      "                Rows Removed by Filter: 1"
+     ],
+     [
+      "                Heap Blocks: exact=100303"
+     ],
+     [
+      "                ->  Bitmap Index Scan on rental_rider  (cost=0.00..5.04 rows=100 width=0) (actual time=0.006..0.006 rows=100 loops=1000)"
+     ],
+     [
+      "                      Index Cond: ((rider_id)::text = (r.rider_id)::text)"
+     ],
+     [
+      "Planning Time: 0.163 ms"
+     ],
+     [
+      "JIT:"
+     ],
+     [
+      "  Functions: 16"
+     ],
+     [
+      "  Options: Inlining false, Optimization false, Expressions true, Deforming true"
+     ],
+     [
+      "  Timing: Generation 0.592 ms (Deform 0.296 ms), Inlining 0.000 ms, Optimization 0.510 ms, Emission 8.969 ms, Total 10.071 ms"
+     ],
+     [
+      "Execution Time: 122.322 ms"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN ANALYZE SELECT r.rental_id, (SELECT COUNT(*) FROM rental AS p WHERE p.rider_id = r.rider_id AND p.started_utc < r.started_utc) AS earlier_count FROM rental AS r WHERE r.started_utc >= '2026-04"
+   }
+  ],
+  "16-09": [
+   {
+    "kind": "ok",
+    "text": "SELECT 1000",
+    "n": 1000,
+    "sql": "CREATE TABLE scratch AS SELECT * FROM rental ORDER BY rental_id LIMIT 1000"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "before_count"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "1000"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT COUNT(*) AS before_count FROM scratch"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Delete on scratch (actual rows=0 loops=1)"
+     ],
+     [
+      "  ->  Seq Scan on scratch (actual rows=800 loops=1)"
+     ],
+     [
+      "        Filter: ((tenant_id)::text = 'A'::text)"
+     ],
+     [
+      "        Rows Removed by Filter: 200"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF) DELETE FROM scratch WHERE tenant_id = 'A'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "after_count"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "200"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT COUNT(*) AS after_count FROM scratch"
+   }
+  ],
+  "16-10": [
+   {
+    "kind": "ok",
+    "text": "BEGIN",
+    "n": -1,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Delete on scratch (actual rows=0 loops=1)"
+     ],
+     [
+      "  ->  Seq Scan on scratch (actual rows=200 loops=1)"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF) DELETE FROM scratch"
+   },
+   {
+    "kind": "ok",
+    "text": "ROLLBACK",
+    "n": -1,
+    "sql": "ROLLBACK"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "after_rollback"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "200"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT COUNT(*) AS after_rollback FROM scratch"
+   }
+  ],
+  "16-12": [
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Index Scan using rental_pkey on rental  (cost=0.42..8.44 rows=1 width=12) (actual time=0.022..0.022 rows=1 loops=1)"
+     ],
+     [
+      "  Index Cond: (((tenant_id)::text = 'A'::text) AND ((rental_id)::text = 'R037759'::text))"
+     ],
+     [
+      "Planning Time: 0.061 ms"
+     ],
+     [
+      "Execution Time: 0.032 ms"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN ANALYZE SELECT started_utc, fee_krw FROM rental WHERE tenant_id = 'A' AND rental_id = 'R037759'"
+   }
+  ]
+ }
+}

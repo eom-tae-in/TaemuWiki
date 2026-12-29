@@ -1,0 +1,13 @@
+# 없는 줄을 잠그면 빈틈이 잠겨요
+[db] dbbike
+[setup]
+DELETE FROM approval
+UPDATE bike SET bike_state='AVAILABLE', version_no=7
+[steps]
+A> BEGIN;
+A> SELECT approval_id FROM approval WHERE tenant_id='A' AND approval_id='AP005' FOR UPDATE;
+B> INSERT INTO approval VALUES ('A','AP001','U1','APPROVE','k1','B17',8);
+C> mysql: SELECT index_name, lock_mode, lock_data FROM performance_schema.data_locks WHERE object_name='approval' AND lock_type='RECORD' AND lock_status='GRANTED';
+A> COMMIT;
+[cleanup]
+DELETE FROM approval

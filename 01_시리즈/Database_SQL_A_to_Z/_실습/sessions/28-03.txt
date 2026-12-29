@@ -1,0 +1,15 @@
+# 읽기와 저장을 나누면 결제가 기다리지 않아요 (MySQL, REPEATABLE READ)
+[db] dblab
+[isolation] REPEATABLE READ
+[setup]
+CREATE TABLE stat_paid (tenant_id VARCHAR(8) PRIMARY KEY, paid_krw INTEGER NOT NULL)
+[steps]
+A> BEGIN;
+A> SELECT SUM(amount_krw) AS counted FROM payment_attempt WHERE tenant_id = 'A' AND pay_state = 'CAPTURED';
+B> INSERT INTO payment_attempt VALUES ('A', 'P06', 'R04', 'CAPTURED', 300);
+A> INSERT INTO stat_paid VALUES ('A', 2200);
+A> SELECT SUM(amount_krw) AS source FROM payment_attempt WHERE tenant_id = 'A' AND pay_state = 'CAPTURED';
+A> ROLLBACK;
+[cleanup]
+DELETE FROM payment_attempt WHERE attempt_id = 'P06'
+DROP TABLE stat_paid

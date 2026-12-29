@@ -1,0 +1,476 @@
+{
+ "sig": "815ca88f7f5a881b",
+ "version": "17.12",
+ "results": {
+  "24-05": [
+   {
+    "kind": "ok",
+    "text": "DROP TABLE",
+    "n": -1,
+    "warnings": [
+     "NOTICE:  table \"rental_mig\" does not exist, skipping"
+    ],
+    "sql": "DROP TABLE IF EXISTS rental_mig"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE rental_mig (LIKE rental INCLUDING ALL)"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 100000",
+    "n": 100000,
+    "sql": "INSERT INTO rental_mig SELECT * FROM rental"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "file_id"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "41247"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT pg_relation_filenode('rental_mig') AS file_id"
+   },
+   {
+    "kind": "ok",
+    "text": "ALTER TABLE",
+    "n": -1,
+    "sql": "ALTER TABLE rental_mig ADD COLUMN fee_amount BIGINT, ADD COLUMN currency_code CHAR(3)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "file_id"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "41247"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT pg_relation_filenode('rental_mig') AS file_id"
+   }
+  ],
+  "24-07": [
+   {
+    "kind": "ok",
+    "text": "ALTER TABLE",
+    "n": -1,
+    "sql": "ALTER TABLE rental_mig ALTER COLUMN fee_krw TYPE BIGINT"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "file_id"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "41254"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT pg_relation_filenode('rental_mig') AS file_id"
+   }
+  ],
+  "24-08": [
+   {
+    "kind": "ok",
+    "text": "BEGIN",
+    "n": -1,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR:  CREATE INDEX CONCURRENTLY cannot run inside a transaction block\n(SQLSTATE 25001)",
+    "sql": "CREATE INDEX CONCURRENTLY bike_state_idx ON bike (bike_state)"
+   },
+   {
+    "kind": "ok",
+    "text": "ROLLBACK",
+    "n": -1,
+    "sql": "ROLLBACK"
+   }
+  ],
+  "24-09": [
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO rental_mig (tenant_id, rental_id, station_id, rider_id, started_utc, ride_state, fee_krw) VALUES ('A', 'R900001', 'S1', 'U1', '2026-05-01 00:00:00', 'CLOSED', 1000)"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO rental_mig VALUES ('A', 'R900002', 'S1', 'U1', '2026-05-01 00:10:00', 'CLOSED', 1000)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "fee_krw",
+     "fee_amount",
+     "currency_code"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "R900001",
+      "1000",
+      null,
+      null
+     ],
+     [
+      "R900002",
+      "1000",
+      null,
+      null
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT rental_id, fee_krw, fee_amount, currency_code FROM rental_mig WHERE rental_id >= 'R900000' ORDER BY rental_id"
+   }
+  ],
+  "24-11": [
+   {
+    "kind": "ok",
+    "text": "CREATE FUNCTION",
+    "n": -1,
+    "sql": "CREATE FUNCTION rental_mig_sync() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF TG_OP = 'INSERT' THEN NEW.fee_amount := COALESCE(NEW.fee_amount, NEW.fee_krw); ELSIF NEW.fee_krw IS DISTINCT FROM OLD."
+   }
+  ],
+  "24-12": [
+   {
+    "kind": "ok",
+    "text": "CREATE TRIGGER",
+    "n": -1,
+    "sql": "CREATE TRIGGER rental_mig_sync BEFORE INSERT OR UPDATE ON rental_mig FOR EACH ROW EXECUTE FUNCTION rental_mig_sync()"
+   }
+  ],
+  "24-13": [
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO rental_mig (tenant_id, rental_id, station_id, rider_id, started_utc, ride_state, fee_krw) VALUES ('A', 'R900003', 'S1', 'U1', '2026-05-01 00:20:00', 'OPEN', NULL)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "ride_state",
+     "fee_krw",
+     "fee_amount",
+     "currency_code"
+    ],
+    "num": [
+     false,
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "R900003",
+      "OPEN",
+      null,
+      null,
+      null
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT rental_id, ride_state, fee_krw, fee_amount, currency_code FROM rental_mig WHERE rental_id = 'R900003'"
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 1",
+    "n": 1,
+    "sql": "UPDATE rental_mig SET ride_state = 'CLOSED', fee_krw = 1500 WHERE tenant_id = 'A' AND rental_id = 'R900003'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "ride_state",
+     "fee_krw",
+     "fee_amount",
+     "currency_code"
+    ],
+    "num": [
+     false,
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "R900003",
+      "CLOSED",
+      "1500",
+      "1500",
+      "KRW"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT rental_id, ride_state, fee_krw, fee_amount, currency_code FROM rental_mig WHERE rental_id = 'R900003'"
+   }
+  ],
+  "24-14": [
+   {
+    "kind": "ok",
+    "text": "UPDATE 90002",
+    "n": 90002,
+    "sql": "UPDATE rental_mig SET fee_amount = fee_krw, currency_code = 'KRW' WHERE fee_krw IS NOT NULL AND fee_amount IS NULL"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "all_rows",
+     "both_empty",
+     "both_same"
+    ],
+    "num": [
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "100003",
+      "10000",
+      "90003"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT COUNT(*) AS all_rows, SUM(CASE WHEN fee_krw IS NULL AND fee_amount IS NULL AND currency_code IS NULL THEN 1 ELSE 0 END) AS both_empty, SUM(CASE WHEN fee_krw = fee_amount AND currency_code = 'KR"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "mismatches"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "0"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT COUNT(*) AS mismatches FROM rental_mig WHERE NOT (fee_krw IS NULL AND fee_amount IS NULL AND currency_code IS NULL) AND NOT (fee_krw IS NOT NULL AND fee_amount IS NOT NULL AND fee_krw = fee_amo"
+   }
+  ],
+  "24-15": [
+   {
+    "kind": "ok",
+    "text": "ALTER TABLE",
+    "n": -1,
+    "sql": "ALTER TABLE rental_mig ADD CONSTRAINT rental_mig_fee_ck CHECK ((ride_state = 'OPEN' AND fee_amount IS NULL AND currency_code IS NULL) OR (ride_state = 'CLOSED' AND fee_amount >= 0 AND fee_amount IS NO"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "conname",
+     "convalidated"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "rental_check",
+      "t"
+     ],
+     [
+      "rental_mig_fee_ck",
+      "f"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT conname, convalidated FROM pg_constraint WHERE conrelid = 'rental_mig'::regclass AND contype = 'c' ORDER BY conname"
+   },
+   {
+    "kind": "ok",
+    "text": "ALTER TABLE",
+    "n": -1,
+    "sql": "ALTER TABLE rental_mig VALIDATE CONSTRAINT rental_mig_fee_ck"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "conname",
+     "convalidated"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "rental_check",
+      "t"
+     ],
+     [
+      "rental_mig_fee_ck",
+      "t"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT conname, convalidated FROM pg_constraint WHERE conrelid = 'rental_mig'::regclass AND contype = 'c' ORDER BY conname"
+   }
+  ],
+  "24-18": [
+   {
+    "kind": "ok",
+    "text": "DROP TRIGGER",
+    "n": -1,
+    "sql": "DROP TRIGGER rental_mig_sync ON rental_mig"
+   },
+   {
+    "kind": "ok",
+    "text": "DROP FUNCTION",
+    "n": -1,
+    "sql": "DROP FUNCTION rental_mig_sync()"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "conname"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "rental_check"
+     ],
+     [
+      "rental_mig_fee_ck"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT conname FROM pg_constraint WHERE conrelid = 'rental_mig'::regclass AND contype = 'c' ORDER BY conname"
+   },
+   {
+    "kind": "ok",
+    "text": "ALTER TABLE",
+    "n": -1,
+    "sql": "ALTER TABLE rental_mig DROP COLUMN fee_krw"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "conname"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "rental_mig_fee_ck"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT conname FROM pg_constraint WHERE conrelid = 'rental_mig'::regclass AND contype = 'c' ORDER BY conname"
+   }
+  ],
+  "24-19": [
+   {
+    "kind": "ok",
+    "text": "DROP TABLE",
+    "n": -1,
+    "sql": "DROP TABLE rental_mig"
+   }
+  ],
+  "24-21": [
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE daily_count ( tenant_id VARCHAR(8), business_date DATE, rentals INTEGER NOT NULL, PRIMARY KEY (tenant_id, business_date))"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO daily_count VALUES ('A', '2026-05-18', 5) ON CONFLICT (tenant_id, business_date) DO UPDATE SET rentals = excluded.rentals"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO daily_count VALUES ('A', '2026-05-18', 6) ON CONFLICT (tenant_id, business_date) DO UPDATE SET rentals = excluded.rentals"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO daily_count VALUES ('A', '2026-05-18', 6) ON CONFLICT (tenant_id, business_date) DO UPDATE SET rentals = excluded.rentals"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "business_date",
+     "rentals"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "2026-05-18",
+      "6"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT * FROM daily_count"
+   },
+   {
+    "kind": "ok",
+    "text": "DROP TABLE",
+    "n": -1,
+    "sql": "DROP TABLE daily_count"
+   }
+  ],
+  "24-23": [
+   {
+    "kind": "error",
+    "text": "ERROR:  insert or update on table \"payment_attempt\" violates foreign key constraint \"payment_attempt_tenant_id_rental_id_fkey\"\nDETAIL:  Key (tenant_id, rental_id)=(A, R99) is not present in table \"rental\".\n(SQLSTATE 23503)",
+    "sql": "INSERT INTO payment_attempt VALUES ('A', 'P98', 'R99', 'CAPTURED', 1000) ON CONFLICT DO NOTHING"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR:  new row for relation \"payment_attempt\" violates check constraint \"payment_attempt_pay_state_check\"\nDETAIL:  Failing row contains (A, P99, R02, DONE, 1000).\n(SQLSTATE 23514)",
+    "sql": "INSERT INTO payment_attempt VALUES ('A', 'P99', 'R02', 'DONE', 1000) ON CONFLICT DO NOTHING"
+   }
+  ]
+ }
+}

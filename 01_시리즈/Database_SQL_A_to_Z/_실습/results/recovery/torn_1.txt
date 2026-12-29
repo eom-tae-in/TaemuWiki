@@ -1,0 +1,14 @@
+■ MySQL: rental을 백업하고, 그사이 업무가 들어오고, payment_attempt를 백업해요
+   복원 종료 코드 0
+   대여가 없는 결제:
+     A P06 R09
+     B P03 R03
+   외래 키 수: 1
+■ PostgreSQL: 같은 순서
+   복원 종료 코드 0
+   ERROR:  insert or update on table "payment_attempt" violates foreign key constraint "payment_attempt_tenant_id_rental_id_fkey"
+   DETAIL:  Key (tenant_id, rental_id)=(A, R09) is not present in table "rental".
+   대여가 없는 결제:
+     A P06 R09
+     B P03 R03
+   외래 키 수: 0

@@ -1,0 +1,62 @@
+{
+ "id": "22-10",
+ "title": "대여 줄을 먼저 잠그고 결제 합계를 확인하기",
+ "engine": "MySQL 8.4.13",
+ "isolation": "REPEATABLE READ (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT fee_krw FROM rental WHERE tenant_id='A' AND rental_id='R91' FOR UPDATE",
+   "result": "**1000**"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT COALESCE(SUM(amount_krw), 0) FROM payment_attempt WHERE tenant_id='A' AND rental_id='R91' AND pay_state='CAPTURED'",
+   "result": "**0**"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT fee_krw FROM rental WHERE tenant_id='A' AND rental_id='R91' FOR UPDATE",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "INSERT INTO payment_attempt VALUES ('A','P91','R91','CAPTURED',1000)",
+   "result": "1 row affected"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: **1000**"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT COALESCE(SUM(amount_krw), 0) FROM payment_attempt WHERE tenant_id='A' AND rental_id='R91' AND pay_state='CAPTURED'",
+   "result": "**1000**"
+  },
+  {
+   "s": "B",
+   "sql": "ROLLBACK",
+   "result": "성공"
+  }
+ ]
+}

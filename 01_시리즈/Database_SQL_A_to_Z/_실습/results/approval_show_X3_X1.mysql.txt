@@ -1,0 +1,47 @@
+MySQL 8.4.13
+
+X3. 커밋은 됐는데 서버와 DB 사이가 끊김
+  시각(ms)  누가    한 일
+  49        U1      자전거 조회 → AVAILABLE·7
+  50        U1      키 조회 → 없음
+  50        U1      확보 UPDATE 보냄
+  54        U1      확보 UPDATE → 1행
+  55        U1      승인 INSERT 보냄
+  55        U1      승인 INSERT → 1행
+  57        U1      COMMIT
+  58        U1      DB 오류 08007 → 되돌리고 다시 판단
+  94        U1      자전거 조회 → HELD·8
+  95        U1      키 조회 → AP-E9274C9E
+  100       U1      응답 201 HELD AP-E9274C9E B17·8 (다시 돌려줌)
+  사후 확인: A/B17=HELD·8 A/B18=AVAILABLE·7 B/B17=AVAILABLE·7, A 지역 승인 1건
+  통과  201과 저장된 승인 ID
+  통과  승인 1건·버전 8
+
+X1. 반납 뒤: 다른 사람의 새 승인과 옛 키 재전송
+  시각(ms)  누가    한 일
+  15        U1      자전거 조회 → AVAILABLE·7
+  16        U1      키 조회 → 없음
+  17        U1      확보 UPDATE 보냄
+  18        U1      확보 UPDATE → 1행
+  18        U1      승인 INSERT 보냄
+  19        U1      승인 INSERT → 1행
+  20        U1      COMMIT
+  21        U1      응답 201 HELD AP-0FD44C2C B17·8
+  35        반납    반납 UPDATE 보냄
+  36        반납    반납 UPDATE → 1행
+  52        U2      자전거 조회 → AVAILABLE·9
+  53        U2      키 조회 → 없음
+  54        U2      확보 UPDATE 보냄
+  57        U2      확보 UPDATE → 1행
+  58        U2      승인 INSERT 보냄
+  61        U2      승인 INSERT → 1행
+  63        U2      COMMIT
+  65        U2      응답 201 HELD AP-794F8B0C B17·10
+  80        U1      자전거 조회 → HELD·10
+  81        U1      키 조회 → AP-0FD44C2C
+  82        U1      응답 201 HELD AP-0FD44C2C B17·8 (다시 돌려줌)
+  사후 확인: A/B17=HELD·10 A/B18=AVAILABLE·7 B/B17=AVAILABLE·7, A 지역 승인 2건
+  통과  반납됨
+  통과  U2의 새 승인은 버전 10
+  통과  옛 키는 최초 결과(버전 8)
+  통과  옛 키가 상태를 안 바꿈

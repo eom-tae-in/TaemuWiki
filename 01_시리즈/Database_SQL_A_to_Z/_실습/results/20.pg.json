@@ -1,0 +1,552 @@
+{
+ "sig": "6cd664aea0d2c63a",
+ "version": "17.12",
+ "results": {
+  "20-01": [
+   {
+    "kind": "ok",
+    "text": "UPDATE 1",
+    "n": 1,
+    "sql": "UPDATE bike SET bike_state = 'HELD', version_no = version_no + 1 WHERE tenant_id = 'A' AND bike_id = 'B17' AND bike_state = 'AVAILABLE'"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR:  insert or update on table \"approval\" violates foreign key constraint \"approval_tenant_id_bike_id_fkey\"\nDETAIL:  Key (tenant_id, bike_id)=(A, B99) is not present in table \"bike\".\n(SQLSTATE 23503)",
+    "sql": "INSERT INTO approval (tenant_id, approval_id, rider_id, operation_name, idem_key, bike_id, held_version) VALUES ('A', 'AP001', 'U1', 'APPROVE', 'k1', 'B99', 8)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "bike_id",
+     "bike_state",
+     "version_no",
+     "approval_count"
+    ],
+    "num": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "B17",
+      "HELD",
+      "8",
+      "0"
+     ],
+     [
+      "B18",
+      "AVAILABLE",
+      "7",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT bike_id, bike_state, version_no, (SELECT COUNT(*) FROM approval AS a WHERE a.tenant_id = b.tenant_id AND a.bike_id = b.bike_id ) AS approval_count FROM bike AS b WHERE tenant_id = 'A' ORDER BY "
+   }
+  ],
+  "20-02": [
+   {
+    "kind": "ok",
+    "text": "UPDATE 1",
+    "n": 1,
+    "sql": "UPDATE bike SET bike_state = 'AVAILABLE', version_no = 7 WHERE tenant_id = 'A' AND bike_id = 'B17'"
+   },
+   {
+    "kind": "ok",
+    "text": "BEGIN",
+    "n": -1,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 1",
+    "n": 1,
+    "sql": "UPDATE bike SET bike_state = 'HELD', version_no = version_no + 1 WHERE tenant_id = 'A' AND bike_id = 'B17' AND bike_state = 'AVAILABLE'"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR:  insert or update on table \"approval\" violates foreign key constraint \"approval_tenant_id_bike_id_fkey\"\nDETAIL:  Key (tenant_id, bike_id)=(A, B99) is not present in table \"bike\".\n(SQLSTATE 23503)",
+    "sql": "INSERT INTO approval (tenant_id, approval_id, rider_id, operation_name, idem_key, bike_id, held_version) VALUES ('A', 'AP001', 'U1', 'APPROVE', 'k1', 'B99', 8)"
+   },
+   {
+    "kind": "ok",
+    "text": "ROLLBACK",
+    "n": -1,
+    "sql": "ROLLBACK"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "bike_id",
+     "bike_state",
+     "version_no"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "B17",
+      "AVAILABLE",
+      "7"
+     ],
+     [
+      "B18",
+      "AVAILABLE",
+      "7"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT bike_id, bike_state, version_no FROM bike WHERE tenant_id = 'A' ORDER BY bike_id"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "approval_count"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "0"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT COUNT(*) AS approval_count FROM approval"
+   }
+  ],
+  "20-03": [
+   {
+    "kind": "ok",
+    "text": "BEGIN",
+    "n": -1,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 1",
+    "n": 1,
+    "sql": "UPDATE bike SET bike_state = 'HELD', version_no = version_no + 1 WHERE tenant_id = 'A' AND bike_id = 'B17' AND bike_state = 'AVAILABLE'"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO approval (tenant_id, approval_id, rider_id, operation_name, idem_key, bike_id, held_version) VALUES ('A', 'AP001', 'U1', 'APPROVE', 'k1', 'B17', 8)"
+   },
+   {
+    "kind": "ok",
+    "text": "COMMIT",
+    "n": -1,
+    "sql": "COMMIT"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "bike_id",
+     "bike_state",
+     "version_no",
+     "approval_id",
+     "rider_id"
+    ],
+    "num": [
+     false,
+     false,
+     true,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "B17",
+      "HELD",
+      "8",
+      "AP001",
+      "U1"
+     ],
+     [
+      "B18",
+      "AVAILABLE",
+      "7",
+      null,
+      null
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT b.bike_id, b.bike_state, b.version_no, a.approval_id, a.rider_id FROM bike AS b LEFT JOIN approval AS a ON a.tenant_id = b.tenant_id AND a.bike_id = b.bike_id WHERE b.tenant_id = 'A' ORDER BY b"
+   }
+  ],
+  "20-04": [
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE notice (notice_id INTEGER PRIMARY KEY, memo VARCHAR(40) NOT NULL)"
+   },
+   {
+    "kind": "ok",
+    "text": "BEGIN",
+    "n": -1,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO notice VALUES (1, '첫 번째')"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR:  duplicate key value violates unique constraint \"notice_pkey\"\nDETAIL:  Key (notice_id)=(1) already exists.\n(SQLSTATE 23505)",
+    "sql": "INSERT INTO notice VALUES (1, '번호가 겹쳐요')"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR:  current transaction is aborted, commands ignored until end of transaction block\n(SQLSTATE 25P02)",
+    "sql": "INSERT INTO notice VALUES (2, '두 번째')"
+   },
+   {
+    "kind": "ok",
+    "text": "ROLLBACK",
+    "n": -1,
+    "sql": "COMMIT"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "notice_id",
+     "memo"
+    ],
+    "num": [
+     true,
+     false
+    ],
+    "rows": [],
+    "tag": "SELECT 0",
+    "sql": "SELECT notice_id, memo FROM notice ORDER BY notice_id"
+   }
+  ],
+  "20-05": [
+   {
+    "kind": "ok",
+    "text": "DELETE 0",
+    "n": 0,
+    "sql": "DELETE FROM notice"
+   },
+   {
+    "kind": "ok",
+    "text": "BEGIN",
+    "n": -1,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO notice VALUES (1, '첫 번째')"
+   },
+   {
+    "kind": "ok",
+    "text": "SAVEPOINT",
+    "n": -1,
+    "sql": "SAVEPOINT before_second"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR:  duplicate key value violates unique constraint \"notice_pkey\"\nDETAIL:  Key (notice_id)=(1) already exists.\n(SQLSTATE 23505)",
+    "sql": "INSERT INTO notice VALUES (1, '번호가 겹쳐요')"
+   },
+   {
+    "kind": "ok",
+    "text": "ROLLBACK",
+    "n": -1,
+    "sql": "ROLLBACK TO SAVEPOINT before_second"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO notice VALUES (3, '세 번째')"
+   },
+   {
+    "kind": "ok",
+    "text": "COMMIT",
+    "n": -1,
+    "sql": "COMMIT"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "notice_id",
+     "memo"
+    ],
+    "num": [
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "1",
+      "첫 번째"
+     ],
+     [
+      "3",
+      "세 번째"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT notice_id, memo FROM notice ORDER BY notice_id"
+   }
+  ],
+  "20-07": [
+   {
+    "kind": "ok",
+    "text": "DELETE 2",
+    "n": 2,
+    "sql": "DELETE FROM notice"
+   },
+   {
+    "kind": "ok",
+    "text": "BEGIN",
+    "n": -1,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO notice VALUES (10, '되돌릴 거예요')"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE ddl_test (id INTEGER PRIMARY KEY)"
+   },
+   {
+    "kind": "ok",
+    "text": "ROLLBACK",
+    "n": -1,
+    "sql": "ROLLBACK"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "notice_id",
+     "memo"
+    ],
+    "num": [
+     true,
+     false
+    ],
+    "rows": [],
+    "tag": "SELECT 0",
+    "sql": "SELECT notice_id, memo FROM notice"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "table_exists"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "0"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT COUNT(*) AS table_exists FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'ddl_test'"
+   }
+  ],
+  "20-08": [
+   {
+    "kind": "ok",
+    "text": "BEGIN",
+    "n": -1,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 1",
+    "n": 1,
+    "sql": "UPDATE bike SET bike_state = 'HELD', version_no = version_no + 1 WHERE tenant_id = 'A' AND bike_id = 'B18' AND bike_state = 'AVAILABLE'"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR:  duplicate key value violates unique constraint \"approval_pkey\"\nDETAIL:  Key (tenant_id, approval_id)=(A, AP001) already exists.\n(SQLSTATE 23505)",
+    "sql": "INSERT INTO approval (tenant_id, approval_id, rider_id, operation_name, idem_key, bike_id, held_version) VALUES ('A', 'AP001', 'U2', 'APPROVE', 'k9', 'B18', 8)"
+   },
+   {
+    "kind": "ok",
+    "text": "ROLLBACK",
+    "n": -1,
+    "sql": "COMMIT"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "bike_state",
+     "version_no",
+     "approval_count"
+    ],
+    "num": [
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "AVAILABLE",
+      "7",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT bike_state, version_no, (SELECT COUNT(*) FROM approval WHERE tenant_id = 'A' AND bike_id = 'B18') AS approval_count FROM bike WHERE tenant_id = 'A' AND bike_id = 'B18'"
+   }
+  ],
+  "20-09": [
+   {
+    "kind": "ok",
+    "text": "DELETE 0",
+    "n": 0,
+    "sql": "DELETE FROM notice"
+   },
+   {
+    "kind": "ok",
+    "text": "BEGIN",
+    "n": -1,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO notice VALUES (1, 'a')"
+   },
+   {
+    "kind": "ok",
+    "text": "BEGIN",
+    "n": -1,
+    "warnings": [
+     "WARNING:  there is already a transaction in progress"
+    ],
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO notice VALUES (2, 'b')"
+   },
+   {
+    "kind": "ok",
+    "text": "ROLLBACK",
+    "n": -1,
+    "sql": "ROLLBACK"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "double_begin_rows",
+     "left_id"
+    ],
+    "num": [
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "0",
+      null
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT COUNT(*) AS double_begin_rows, MIN(notice_id) AS left_id FROM notice"
+   },
+   {
+    "kind": "ok",
+    "text": "DELETE 0",
+    "n": 0,
+    "sql": "DELETE FROM notice"
+   },
+   {
+    "kind": "ok",
+    "text": "BEGIN",
+    "n": -1,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO notice VALUES (1, 'a')"
+   },
+   {
+    "kind": "ok",
+    "text": "SAVEPOINT",
+    "n": -1,
+    "sql": "SAVEPOINT s"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO notice VALUES (2, 'b')"
+   },
+   {
+    "kind": "ok",
+    "text": "ROLLBACK",
+    "n": -1,
+    "sql": "ROLLBACK TO SAVEPOINT s"
+   },
+   {
+    "kind": "ok",
+    "text": "ROLLBACK",
+    "n": -1,
+    "sql": "ROLLBACK"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "savepoint_rows"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "0"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT COUNT(*) AS savepoint_rows FROM notice"
+   }
+  ],
+  "20-10": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "bike_id",
+     "version_no"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [],
+    "tag": "SELECT 0",
+    "sql": "SELECT b.tenant_id, b.bike_id, b.version_no FROM bike AS b WHERE b.bike_state = 'HELD' AND NOT EXISTS ( SELECT 1 FROM approval AS a WHERE a.tenant_id = b.tenant_id AND a.bike_id = b.bike_id AND a.held"
+   }
+  ]
+ }
+}

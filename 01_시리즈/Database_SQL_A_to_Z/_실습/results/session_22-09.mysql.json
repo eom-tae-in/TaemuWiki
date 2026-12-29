@@ -1,0 +1,32 @@
+{
+ "id": "22-09",
+ "title": "낙관적 방법: 바뀌지 않았을 때만 쓰기",
+ "engine": "MySQL 8.4.13",
+ "isolation": "REPEATABLE READ (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "(bike_state, version_no)<br>AVAILABLE, 7"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "(bike_state, version_no)<br>AVAILABLE, 7"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE bike SET bike_state='HELD', version_no = version_no + 1 WHERE tenant_id='A' AND bike_id='B17' AND version_no=7",
+   "result": "1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE bike SET bike_state='HELD', version_no = version_no + 1 WHERE tenant_id='A' AND bike_id='B17' AND version_no=7",
+   "result": "0 rows affected"
+  }
+ ]
+}

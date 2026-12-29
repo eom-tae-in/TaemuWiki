@@ -1,0 +1,4 @@
+MySQL 8.4.13
+뺀 유니크 제약                                T1    T2    T3    T4    T5    T6    T7    X1    X2    X3    X4
+tenant_id,rider_id,operation_name,idem_key    .     .     .     .     .     .     .     .     실패  .     .
+tenant_id,bike_id,held_version                .     .     .     .     .     .     .     .     .     .     .

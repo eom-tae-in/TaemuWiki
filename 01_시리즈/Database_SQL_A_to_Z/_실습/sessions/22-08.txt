@@ -1,0 +1,15 @@
+# 같은 순서로 잠그면
+[db] dbbike
+[setup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7
+[steps]
+A> BEGIN;
+A> UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17';
+B> BEGIN;
+B> UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17';
+A> UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B18';
+A> COMMIT;
+B> UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B18';
+B> COMMIT;
+[cleanup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7

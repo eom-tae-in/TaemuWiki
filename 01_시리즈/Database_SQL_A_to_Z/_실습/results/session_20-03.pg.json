@@ -1,0 +1,42 @@
+{
+ "id": "20-03",
+ "title": "커밋하기 전의 변경은 다른 세션에 보이지 않아요",
+ "engine": "PostgreSQL 17.12",
+ "isolation": "READ COMMITTED (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "UPDATE 1"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "(bike_state, version_no)<br>HELD, 8"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "(bike_state, version_no)<br>AVAILABLE, 7"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "(bike_state, version_no)<br>HELD, 8"
+  }
+ ]
+}

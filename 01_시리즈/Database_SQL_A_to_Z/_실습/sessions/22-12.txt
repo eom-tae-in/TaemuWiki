@@ -1,0 +1,18 @@
+# 자식 줄을 넣고 부모 줄을 고치면
+[db] dblab
+[setup]
+DELETE FROM payment_attempt WHERE tenant_id='A' AND rental_id='R91'
+DELETE FROM rental WHERE tenant_id='A' AND rental_id='R91'
+INSERT INTO rental VALUES ('A','R91','S1','U5','2026-05-19 01:00:00','CLOSED',1000)
+[steps]
+A> BEGIN;
+A> INSERT INTO payment_attempt VALUES ('A','P91','R91','FAILED',1000);
+B> BEGIN;
+B> INSERT INTO payment_attempt VALUES ('A','P92','R91','FAILED',1000);
+A> UPDATE rental SET fee_krw = 900 WHERE tenant_id='A' AND rental_id='R91';
+B> UPDATE rental SET fee_krw = 800 WHERE tenant_id='A' AND rental_id='R91';
+A> COMMIT;
+B> COMMIT;
+[cleanup]
+DELETE FROM payment_attempt WHERE tenant_id='A' AND rental_id='R91'
+DELETE FROM rental WHERE tenant_id='A' AND rental_id='R91'

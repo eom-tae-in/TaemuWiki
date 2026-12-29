@@ -1,0 +1,436 @@
+{
+ "sig": "6cb27a65001aa08e",
+ "version": "8.4.13",
+ "results": {
+  "03-01": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE rental_flat ( tenant_id VARCHAR(8) NOT NULL, rental_id VARCHAR(24) NOT NULL, rider_id VARCHAR(24) NOT NULL, station_id VARCHAR(8) NOT NULL, station_name VARCHAR(40) NOT NULL, district_cod"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 4 rows affected (Records: 4  Duplicates: 0  Warnings: 0)",
+    "n": 4,
+    "sql": "INSERT INTO rental_flat VALUES ('A', 'R02', 'U1', 'S1', '가람역', 'D1', '가람동'), ('A', 'R03', 'U2', 'S1', '가람역', 'D1', '가람동'), ('A', 'R04', 'U1', 'S2', '도서관', 'D1', '가람동'), ('A', 'R05', 'U3', 'S2', '도서관',"
+   }
+  ],
+  "03-02": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected (Rows matched: 1  Changed: 1  Warnings: 0)",
+    "n": 1,
+    "sql": "UPDATE rental_flat SET station_name = '가람중앙역' WHERE tenant_id = 'A' AND rental_id = 'R02'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "station_name",
+     "row_count"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "가람역",
+      "1"
+     ],
+     [
+      "S1",
+      "가람중앙역",
+      "1"
+     ],
+     [
+      "S2",
+      "도서관",
+      "2"
+     ]
+    ],
+    "sql": "SELECT station_id, station_name, COUNT(*) AS row_count FROM rental_flat WHERE tenant_id = 'A' GROUP BY station_id, station_name ORDER BY station_id, station_name"
+   }
+  ],
+  "03-03": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected (Records: 1  Duplicates: 0  Warnings: 0)",
+    "n": 1,
+    "sql": "CREATE TABLE district_n AS SELECT DISTINCT tenant_id, district_code, district_name FROM rental_flat"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 2 rows affected (Records: 2  Duplicates: 0  Warnings: 0)",
+    "n": 2,
+    "sql": "CREATE TABLE station_n AS SELECT DISTINCT tenant_id, station_id, station_name, district_code FROM rental_flat WHERE station_name <> '가람중앙역'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 4 rows affected (Records: 4  Duplicates: 0  Warnings: 0)",
+    "n": 4,
+    "sql": "CREATE TABLE rental_n AS SELECT tenant_id, rental_id, rider_id, station_id FROM rental_flat"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "table_name",
+     "row_count"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "district_n",
+      "1"
+     ],
+     [
+      "station_n",
+      "2"
+     ],
+     [
+      "rental_n",
+      "4"
+     ]
+    ],
+    "sql": "SELECT 'district_n' AS table_name, COUNT(*) AS row_count FROM district_n UNION ALL SELECT 'station_n', COUNT(*) FROM station_n UNION ALL SELECT 'rental_n', COUNT(*) FROM rental_n"
+   }
+  ],
+  "03-04": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "rider_id",
+     "station_id",
+     "station_name",
+     "district_name"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R02",
+      "U1",
+      "S1",
+      "가람역",
+      "가람동"
+     ],
+     [
+      "R03",
+      "U2",
+      "S1",
+      "가람역",
+      "가람동"
+     ],
+     [
+      "R04",
+      "U1",
+      "S2",
+      "도서관",
+      "가람동"
+     ],
+     [
+      "R05",
+      "U3",
+      "S2",
+      "도서관",
+      "가람동"
+     ]
+    ],
+    "sql": "SELECT r.rental_id, r.rider_id, s.station_id, s.station_name, d.district_name FROM rental_n AS r JOIN station_n AS s ON s.tenant_id = r.tenant_id AND s.station_id = r.station_id JOIN district_n AS d O"
+   }
+  ],
+  "03-05": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 4 rows affected (Records: 4  Duplicates: 0  Warnings: 0)",
+    "n": 4,
+    "sql": "CREATE TABLE who_part AS SELECT tenant_id, rental_id, rider_id FROM rental_n"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 2 rows affected (Records: 2  Duplicates: 0  Warnings: 0)",
+    "n": 2,
+    "sql": "CREATE TABLE where_part AS SELECT DISTINCT tenant_id, station_id FROM rental_n"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "rider_id",
+     "station_id"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R02",
+      "U1",
+      "S1"
+     ],
+     [
+      "R02",
+      "U1",
+      "S2"
+     ],
+     [
+      "R03",
+      "U2",
+      "S1"
+     ],
+     [
+      "R03",
+      "U2",
+      "S2"
+     ],
+     [
+      "R04",
+      "U1",
+      "S1"
+     ],
+     [
+      "R04",
+      "U1",
+      "S2"
+     ],
+     [
+      "R05",
+      "U3",
+      "S1"
+     ],
+     [
+      "R05",
+      "U3",
+      "S2"
+     ]
+    ],
+    "sql": "SELECT w.rental_id, w.rider_id, p.station_id FROM who_part AS w JOIN where_part AS p ON p.tenant_id = w.tenant_id ORDER BY w.rental_id, p.station_id"
+   }
+  ],
+  "03-06": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 1062 (23000): Duplicate entry 'A-R02' for key 'rental.PRIMARY'",
+    "sql": "INSERT INTO rental (tenant_id, rental_id, station_id, rider_id, started_utc, ride_state, fee_krw) VALUES ('A', 'R02', 'S2', 'U9', '2026-05-18 01:00:00', 'CLOSED', 100)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "ROLLBACK"
+   }
+  ],
+  "03-07": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`dblab`.`payment_attempt`, CONSTRAINT `payment_attempt_ibfk_1` FOREIGN KEY (`tenant_id`, `rental_id`) REFERENCES `rental` (`tenant_id`, `rental_id`))",
+    "sql": "INSERT INTO payment_attempt (tenant_id, attempt_id, rental_id, pay_state, amount_krw) VALUES ('A', 'P90', 'R99', 'CAPTURED', 100)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "ROLLBACK"
+   }
+  ],
+  "03-08": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 3819 (HY000): Check constraint 'rental_chk_1' is violated.",
+    "sql": "INSERT INTO rental (tenant_id, rental_id, station_id, rider_id, started_utc, ride_state, fee_krw) VALUES ('A', 'R91', 'S1', 'U1', '2026-05-18 01:00:00', 'CLOSED', NULL)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "ROLLBACK"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 3819 (HY000): Check constraint 'rental_chk_1' is violated.",
+    "sql": "INSERT INTO rental (tenant_id, rental_id, station_id, rider_id, started_utc, ride_state, fee_krw) VALUES ('A', 'R92', 'S1', 'U1', '2026-05-18 01:00:00', 'CLOSED', -100)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "ROLLBACK"
+   }
+  ],
+  "03-09": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 3819 (HY000): Check constraint 'rental_chk_1' is violated.",
+    "sql": "INSERT INTO rental (tenant_id, rental_id, station_id, rider_id, started_utc, ride_state, fee_krw) VALUES ('A', 'R92', 'S1', 'U1', '2026-05-18 01:00:00', 'CLOSED', -100)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_count"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "8"
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS rental_count FROM rental"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "ROLLBACK"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_count_after"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "8"
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS rental_count_after FROM rental"
+   }
+  ],
+  "03-11": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE station_s ( station_pk INTEGER NOT NULL PRIMARY KEY, tenant_id VARCHAR(8) NOT NULL, station_id VARCHAR(8) NOT NULL, UNIQUE (tenant_id, station_id) )"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE rental_s ( tenant_id VARCHAR(8) NOT NULL, rental_id VARCHAR(24) NOT NULL, station_pk INTEGER NOT NULL, PRIMARY KEY (tenant_id, rental_id), FOREIGN KEY (station_pk) REFERENCES station_s (s"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 2 rows affected (Records: 2  Duplicates: 0  Warnings: 0)",
+    "n": 2,
+    "sql": "INSERT INTO station_s VALUES (1, 'A', 'S1'), (2, 'B', 'S1')"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "INSERT INTO rental_s VALUES ('A', 'R02', 2)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_tenant",
+     "rental_id",
+     "station_tenant",
+     "station_id"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "A",
+      "R02",
+      "B",
+      "S1"
+     ]
+    ],
+    "sql": "SELECT r.tenant_id AS rental_tenant, r.rental_id, s.tenant_id AS station_tenant, s.station_id FROM rental_s AS r JOIN station_s AS s ON s.station_pk = r.station_pk"
+   }
+  ],
+  "03-12": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "DELETE FROM rental_s"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "ALTER TABLE station_s ADD CONSTRAINT uq_station_tenant UNIQUE (tenant_id, station_pk)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "ALTER TABLE rental_s ADD CONSTRAINT fk_rental_station_tenant FOREIGN KEY (tenant_id, station_pk) REFERENCES station_s (tenant_id, station_pk)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "INSERT INTO rental_s VALUES ('A', 'R02', 1)"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`dblab`.`rental_s`, CONSTRAINT `fk_rental_station_tenant` FOREIGN KEY (`tenant_id`, `station_pk`) REFERENCES `station_s` (`tenant_id`, `station_pk`))",
+    "sql": "INSERT INTO rental_s VALUES ('A', 'R03', 2)"
+   }
+  ],
+  "03-10": [
+   {
+    "kind": "error",
+    "text": "ERROR 6125 (HY000): Failed to add the foreign key constraint. Missing unique key for constraint 'rental_loose_ibfk_1' in the referenced table 'station'",
+    "sql": "CREATE TABLE rental_loose ( tenant_id VARCHAR(8) NOT NULL, rental_id VARCHAR(24) NOT NULL, station_id VARCHAR(8) NOT NULL, PRIMARY KEY (tenant_id, rental_id), FOREIGN KEY (station_id) REFERENCES stati"
+   }
+  ]
+ }
+}

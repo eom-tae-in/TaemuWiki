@@ -1,0 +1,57 @@
+{
+ "id": "21-10",
+ "title": "쓰기 편향: 서로 다른 줄을 바꿨는데 규칙이 깨져요 (REPEATABLE READ)",
+ "engine": "MySQL 8.4.13",
+ "isolation": "REPEATABLE READ",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT COUNT(*) FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE'",
+   "result": "**2**"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT COUNT(*) FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE'",
+   "result": "**2**"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B18'",
+   "result": "1 row affected"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "COMMIT",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT COUNT(*) FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE'",
+   "result": "**0**"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+# 오래 열린 스냅숏이 VACUUM을 막는 모습
+[db] dblab
+[engine] pg
+[setup]
+pg: CREATE EXTENSION IF NOT EXISTS pgstattuple
+[steps]
+A> BEGIN ISOLATION LEVEL REPEATABLE READ
+A> SELECT fee_krw FROM rental WHERE tenant_id = 'A' AND rental_id = 'R04'
+B> UPDATE rental SET fee_krw = fee_krw + 100 WHERE tenant_id = 'A' AND rental_id = 'R04'
+B> UPDATE rental SET fee_krw = fee_krw + 100 WHERE tenant_id = 'A' AND rental_id = 'R04'
+B> VACUUM rental
+B> SELECT tuple_count, dead_tuple_count FROM pgstattuple('rental')
+A> SELECT fee_krw FROM rental WHERE tenant_id = 'A' AND rental_id = 'R04'
+A> COMMIT
+B> VACUUM rental
+B> SELECT tuple_count, dead_tuple_count FROM pgstattuple('rental')
+[cleanup]
+pg: UPDATE rental SET fee_krw = 500 WHERE tenant_id = 'A' AND rental_id = 'R04'
+pg: DROP EXTENSION pgstattuple

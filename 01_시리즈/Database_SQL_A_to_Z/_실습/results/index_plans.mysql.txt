@@ -1,0 +1,28 @@
+MySQL 8.4.13 (InnoDB)
+살펴본 줄 수와 고른 인덱스
+조회                                          그대로                    후보 A                    후보 B
+대여소의 최근 반납 20건     80,001 (PRIMARY, 정렬함)                20 (idx_a)                62 (idx_b)
+위 조건의 전체 건수                 80,001 (PRIMARY)             3,025 (idx_a)             5,601 (idx_b)
+지역 전체의 최근 20건       80,001 (PRIMARY, 정렬함)     5,609 (idx_a, 정렬함)     5,601 (idx_b, 정렬함)
+대여소의 이용 중 건수               80,001 (PRIMARY)             4,801 (idx_a)          80,001 (PRIMARY)
+대여 번호로 한 건                        1 (PRIMARY)               1 (PRIMARY)               1 (PRIMARY)
+
+■ 그대로: 대여소의 최근 반납 20건
+  -> Limit: 20 row(s)  (cost=20.7 rows=20) (actual time=26.5..26.5 rows=20 loops=1)
+      -> Sort: rental.started_utc DESC, rental.rental_id DESC, limit input to 20 row(s) per chunk  (cost=20.7 rows=50043) (actual time=26.5..26.5 rows=20 loops=1)
+          -> Filter: ((rental.ride_state = 'CLOSED') and (rental.station_id = 'S1') and (rental.started_utc >= TIMESTAMP'2026-02-01 00:00:00') and (rental.started_utc < TIMESTAMP'2026-02-08 00:00:00'))  (cost=20.7 rows=50043) (actual time=7.88..25.8 rows=3024 loops=1)
+              -> Index lookup on rental using PRIMARY (tenant_id='A')  (cost=20.7 rows=50043) (actual time=0.0972..15.9 rows=80000 loops=1)
+
+■ 후보 A: 대여소의 최근 반납 20건
+  -> Limit: 20 row(s)  (cost=1361 rows=20) (actual time=1.02..1.03 rows=20 loops=1)
+      -> Index range scan on rental using idx_a over (tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND '2026-02-01 00:00:00' <= started_utc < '2026-02-08 00:00:00') (reverse), with index condition: ((rental.ride_state = 'CLOSED') and (rental.station_id = 'S1') and (rental.tenant_id = 'A') and (rental.started_utc >= TIMESTAMP'2026-02-01 00:00:00') and (rental.started_utc < TIMESTAMP'2026-02-08 00:00:00'))  (cost=1361 rows=3024) (actual time=1.02..1.03 rows=20 loops=1)
+
+■ 후보 B: 대여소의 최근 반납 20건
+  -> Limit: 20 row(s)  (cost=4534 rows=20) (actual time=1.44..1.45 rows=20 loops=1)
+      -> Index range scan on rental using idx_b over (tenant_id = 'A' AND '2026-02-01 00:00:00' <= started_utc <= '2026-02-08 00:00:00' AND 'S1' <= station_id AND 'CLOSED' <= ride_state) (reverse), with index condition: ((rental.ride_state = 'CLOSED') and (rental.station_id = 'S1') and (rental.tenant_id = 'A') and (rental.started_utc >= TIMESTAMP'2026-02-01 00:00:00') and (rental.started_utc < TIMESTAMP'2026-02-08 00:00:00'))  (cost=4534 rows=10076) (actual time=1.44..1.44 rows=20 loops=1)
+
+■ 후보 B: 지역 전체의 최근 20건
+  -> Limit: 20 row(s)  (cost=2436 rows=20) (actual time=3.53..3.53 rows=20 loops=1)
+      -> Sort: rental.started_utc DESC, rental.rental_id DESC, limit input to 20 row(s) per chunk  (cost=2436 rows=10076) (actual time=3.53..3.53 rows=20 loops=1)
+          -> Filter: ((rental.tenant_id = 'A') and (rental.started_utc >= TIMESTAMP'2026-02-01 00:00:00') and (rental.started_utc < TIMESTAMP'2026-02-08 00:00:00'))  (cost=2436 rows=10076) (actual time=0.0894..2.15 rows=5600 loops=1)
+              -> Covering index range scan on rental using idx_b over (tenant_id = 'A' AND '2026-02-01 00:00:00' <= started_utc < '2026-02-08 00:00:00')  (cost=2436 rows=10076) (actual time=0.0865..1.21 rows=5600 loops=1)

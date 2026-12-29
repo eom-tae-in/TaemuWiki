@@ -1,0 +1,4 @@
+MySQL 8.4.13 · MySQL Connector/J mysql-connector-j-26.10.0
+대여 한 건 조회, 100번의 중앙값 / p95
+  매번 새로 연결           12.9 ms     18.9 ms
+  풀에서 빌려 쓰기         0.57 ms     0.91 ms

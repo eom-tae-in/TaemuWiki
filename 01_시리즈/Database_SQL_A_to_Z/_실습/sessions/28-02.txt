@@ -1,0 +1,15 @@
+# 집계한 뒤 검산하기 전에 결제가 들어오면 (REPEATABLE READ)
+[db] dblab
+[isolation] REPEATABLE READ
+[setup]
+CREATE TABLE stat_paid (tenant_id VARCHAR(8) PRIMARY KEY, paid_krw INTEGER NOT NULL)
+[steps]
+A> BEGIN;
+A> INSERT INTO stat_paid SELECT tenant_id, SUM(amount_krw) FROM payment_attempt WHERE tenant_id = 'A' AND pay_state = 'CAPTURED' GROUP BY tenant_id;
+B> INSERT INTO payment_attempt VALUES ('A', 'P06', 'R04', 'CAPTURED', 300);
+A> SELECT paid_krw AS stat FROM stat_paid;
+A> SELECT SUM(amount_krw) AS source FROM payment_attempt WHERE tenant_id = 'A' AND pay_state = 'CAPTURED';
+A> ROLLBACK;
+[cleanup]
+DELETE FROM payment_attempt WHERE attempt_id = 'P06'
+DROP TABLE stat_paid

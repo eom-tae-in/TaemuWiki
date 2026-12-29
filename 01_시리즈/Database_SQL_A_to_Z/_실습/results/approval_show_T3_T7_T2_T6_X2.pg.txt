@@ -1,0 +1,112 @@
+PostgreSQL 17.12
+
+T3. 두 사람이 같은 자전거를 경쟁
+  시각(ms)  세션 A                                        세션 B
+  49        자전거 조회 → AVAILABLE·7
+  50                                                      자전거 조회 → AVAILABLE·7
+  51                                                      키 조회 → 없음
+  51        키 조회 → 없음
+  52                                                      확보 UPDATE 보냄
+  52        확보 UPDATE 보냄
+  55                                                      확보 UPDATE → 1행
+  79                                                      (상대가 잠금을 기다리는 것을 확인)
+  79                                                      승인 INSERT 보냄
+  80                                                      승인 INSERT → 1행
+  82                                                      COMMIT
+  83                                                      응답 201 HELD AP-C5CCA8B3 B17·8
+  83        확보 UPDATE → 0행 (31 ms 만에)
+  117       자전거 조회 → HELD·8
+  118       키 조회 → 없음
+  121       응답 409 BIKE_UNAVAILABLE
+  사후 확인: A/B17=HELD·8 A/B18=AVAILABLE·7 B/B17=AVAILABLE·7, A 지역 승인 1건
+  통과  한 명만 201
+  통과  다른 한 명은 409 BIKE_UNAVAILABLE
+  통과  승인 1건·버전 8
+
+T7. 한 사람의 같은 요청 두 건이 겹침
+  시각(ms)  세션 A                                        세션 B
+  12        자전거 조회 → AVAILABLE·7
+  13        키 조회 → 없음
+  14                                                      자전거 조회 → AVAILABLE·7
+  19                                                      키 조회 → 없음
+  20                                                      확보 UPDATE 보냄
+  20        확보 UPDATE 보냄
+  21        확보 UPDATE → 1행
+  32        (상대가 잠금을 기다리는 것을 확인)
+  32        승인 INSERT 보냄
+  35        승인 INSERT → 1행
+  36        COMMIT
+  37        응답 201 HELD AP-8A8FD551 B17·8
+  37                                                      확보 UPDATE → 0행
+  58                                                      자전거 조회 → HELD·8
+  59                                                      키 조회 → AP-8A8FD551
+  60                                                      응답 201 HELD AP-8A8FD551 B17·8 (다시 돌려줌)
+  사후 확인: A/B17=HELD·8 A/B18=AVAILABLE·7 B/B17=AVAILABLE·7, A 지역 승인 1건
+  통과  둘 다 201
+  통과  같은 승인 ID
+  통과  승인 1건·상태 전이 1회
+
+T2. 커밋 직후 응답 유실, 같은 요청 재전송
+  시각(ms)  누가    한 일
+  9         U1      자전거 조회 → AVAILABLE·7
+  10        U1      키 조회 → 없음
+  10        U1      확보 UPDATE 보냄
+  11        U1      확보 UPDATE → 1행
+  11        U1      승인 INSERT 보냄
+  12        U1      승인 INSERT → 1행
+  12        U1      COMMIT
+  12        U1      응답이 오는 길에 끊김
+  34        U1      자전거 조회 → HELD·8
+  35        U1      키 조회 → AP-F1E63231
+  36        U1      응답 201 HELD AP-F1E63231 B17·8 (다시 돌려줌)
+  사후 확인: A/B17=HELD·8 A/B18=AVAILABLE·7 B/B17=AVAILABLE·7, A 지역 승인 1건
+  통과  첫 응답은 못 받음
+  통과  재전송도 201
+  통과  최초 승인 ID
+  통과  총 1건·버전 8
+
+T6. 확보한 뒤 기록 전에 앱 예외, 이후 재시도
+  시각(ms)  누가    한 일
+  11        U1      자전거 조회 → AVAILABLE·7
+  12        U1      키 조회 → 없음
+  12        U1      확보 UPDATE 보냄
+  13        U1      확보 UPDATE → 1행
+  13        U1      앱 예외: 승인 기록 직전에 죽음
+  13        U1      응답 500 ERROR
+  47        U1      사이 확인 → A/B17=AVAILABLE·7, 승인 0건
+  55        U1      자전거 조회 → AVAILABLE·7
+  56        U1      키 조회 → 없음
+  56        U1      확보 UPDATE 보냄
+  57        U1      확보 UPDATE → 1행
+  57        U1      승인 INSERT 보냄
+  58        U1      승인 INSERT → 1행
+  59        U1      COMMIT
+  59        U1      응답 201 HELD AP-87C76C6F B17·8
+  사후 확인: A/B17=HELD·8 A/B18=AVAILABLE·7 B/B17=AVAILABLE·7, A 지역 승인 1건
+  통과  첫 시도는 500
+  통과  직후에 원래 상태·승인 0건
+  통과  재시도는 201
+  통과  재시도 후 1건·버전 8
+
+X2. 같은 키로 서로 다른 자전거 두 건이 겹침
+  시각(ms)  세션 A                                        세션 B
+  12        자전거 조회 → AVAILABLE·7
+  13        키 조회 → 없음
+  13        확보 UPDATE 보냄
+  14        확보 UPDATE → 1행
+  14                                                      자전거 조회 → AVAILABLE·7
+  15                                                      키 조회 → 없음
+  15                                                      확보 UPDATE 보냄
+  16                                                      확보 UPDATE → 1행
+  16                                                      승인 INSERT 보냄
+  16        승인 INSERT 보냄
+  17                                                      승인 INSERT → 1행
+  18                                                      COMMIT
+  18                                                      응답 201 HELD AP-9FB3C8BF B18·8
+  25        DB 오류 23505 → 되돌리고 다시 판단
+  43        자전거 조회 → AVAILABLE·7
+  44        키 조회 → AP-9FB3C8BF
+  44        응답 409 KEY_REUSED
+  사후 확인: A/B17=AVAILABLE·7 A/B18=HELD·8 B/B17=AVAILABLE·7, A 지역 승인 1건
+  통과  하나는 201, 하나는 KEY_REUSED
+  통과  승인 1건, HELD 1대

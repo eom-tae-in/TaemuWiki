@@ -1,0 +1,62 @@
+{
+ "id": "22-04",
+ "title": "기다리는 시간에 한도 두기 (1초)",
+ "engine": "MySQL 8.4.13",
+ "isolation": "REPEATABLE READ (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "SET SESSION innodb_lock_wait_timeout = 1",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B18'",
+   "result": "1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: **오류**: ERROR 1205 (HY000): Lock wait timeout exceeded; try restarting transaction"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT bike_id, bike_state FROM bike WHERE tenant_id='A' ORDER BY bike_id",
+   "result": "(bike_id, bike_state)<br>B17, AVAILABLE<br>B18, HELD"
+  },
+  {
+   "s": "B",
+   "sql": "ROLLBACK",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "ROLLBACK",
+   "result": "성공"
+  }
+ ]
+}

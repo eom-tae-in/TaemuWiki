@@ -1,0 +1,73 @@
+{
+ "id": "23-01",
+ "title": "잘못된 구현: 확인하고, 조건 없이 바꾸기",
+ "engine": "MySQL 8.4.13",
+ "isolation": "REPEATABLE READ (기본값)",
+ "sessions": [
+  "A",
+  "B",
+  "C"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "(bike_state, version_no)<br>AVAILABLE, 7"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "(bike_state, version_no)<br>AVAILABLE, 7"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE bike SET bike_state='HELD', version_no = version_no + 1 WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE bike SET bike_state='HELD', version_no = version_no + 1 WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "INSERT INTO approval VALUES ('A','AP001','U1','APPROVE','k1','B17',8)",
+   "result": "1 row affected"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: 1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "INSERT INTO approval VALUES ('A','AP002','U2','APPROVE','k2','B17',9)",
+   "result": "1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "COMMIT",
+   "result": "성공"
+  },
+  {
+   "s": "C",
+   "sql": "SELECT approval_id, rider_id, bike_id, held_version FROM approval ORDER BY approval_id",
+   "result": "(approval_id, rider_id, bike_id, held_version)<br>AP001, U1, B17, 8<br>AP002, U2, B17, 9"
+  }
+ ]
+}

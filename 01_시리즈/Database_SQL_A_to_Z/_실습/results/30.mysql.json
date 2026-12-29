@@ -1,0 +1,142 @@
+{
+ "sig": "83eaea8bb5efdde7",
+ "version": "8.4.13",
+ "results": {
+  "30-01": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected (Rows matched: 1  Changed: 1  Warnings: 0)",
+    "n": 1,
+    "sql": "UPDATE bike SET bike_state = 'HELD', version_no = 8 WHERE tenant_id = 'A' AND bike_id = 'B17'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected (Rows matched: 1  Changed: 1  Warnings: 0)",
+    "n": 1,
+    "sql": "UPDATE bike SET bike_state = 'HELD', version_no = 9 WHERE tenant_id = 'A' AND bike_id = 'B18'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 2 rows affected (Records: 2  Duplicates: 0  Warnings: 0)",
+    "n": 2,
+    "sql": "INSERT INTO approval VALUES ('A', 'AP01', 'U1', 'APPROVE', 'k1', 'B18', 8), ('A', 'AP02', 'U2', 'APPROVE', 'k2', 'B18', 9)"
+   }
+  ],
+  "30-02": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "bike_id",
+     "version_no"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "B17",
+      "8"
+     ]
+    ],
+    "sql": "SELECT b.tenant_id, b.bike_id, b.version_no FROM bike b WHERE b.bike_state = 'HELD' AND NOT EXISTS ( SELECT 1 FROM approval a WHERE a.tenant_id = b.tenant_id AND a.bike_id = b.bike_id AND a.held_versi"
+   }
+  ],
+  "30-03": [
+   {
+    "kind": "rows",
+    "cols": [
+     "bike_id",
+     "moved",
+     "approvals",
+     "should_be"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "B17",
+      "1",
+      "0",
+      "-1"
+     ],
+     [
+      "B18",
+      "2",
+      "2",
+      "3"
+     ]
+    ],
+    "sql": "SELECT bike_id, moved, approvals, 2 * approvals - held AS should_be FROM ( SELECT b.bike_id, b.version_no - 7 AS moved, COUNT(a.approval_id) AS approvals, CASE WHEN b.bike_state = 'HELD' THEN 1 ELSE 0"
+   }
+  ],
+  "30-04": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE rider_region ( rider_id VARCHAR(24) NOT NULL, tenant_id VARCHAR(8) NOT NULL, PRIMARY KEY (rider_id, tenant_id))"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 2 rows affected (Records: 2  Duplicates: 0  Warnings: 0)",
+    "n": 2,
+    "sql": "INSERT INTO rider_region VALUES ('U1', 'A'), ('U2', 'A')"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "INSERT INTO approval VALUES ('B', 'AP03', 'U1', 'APPROVE', 'k3', 'B17', 8)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "approval_id",
+     "rider_id"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "B",
+      "AP03",
+      "U1"
+     ]
+    ],
+    "sql": "SELECT a.tenant_id, a.approval_id, a.rider_id FROM approval a WHERE NOT EXISTS (SELECT 1 FROM rider_region r WHERE r.rider_id = a.rider_id AND r.tenant_id = a.tenant_id)"
+   }
+  ],
+  "30-05": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "DROP TABLE rider_region"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 3 rows affected",
+    "n": 3,
+    "sql": "DELETE FROM approval"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 2 rows affected (Rows matched: 3  Changed: 2  Warnings: 0)",
+    "n": 2,
+    "sql": "UPDATE bike SET bike_state = 'AVAILABLE', version_no = 7"
+   }
+  ]
+ }
+}

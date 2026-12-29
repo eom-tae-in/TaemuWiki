@@ -1,0 +1,201 @@
+{
+ "sig": "a8734605a0b9eb78",
+ "version": "17.12",
+ "results": {
+  "31-01": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "billed_krw"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "3000"
+     ],
+     [
+      "S2",
+      "500"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT r.station_id, SUM(r.fee_krw) AS billed_krw FROM rental r LEFT JOIN payment_attempt p ON p.tenant_id = r.tenant_id AND p.rental_id = r.rental_id AND p.pay_state = 'CAPTURED' WHERE r.tenant_id = "
+   }
+  ],
+  "31-02": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "lines_in_join",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "R02",
+      "2",
+      "1000"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT r.rental_id, COUNT(*) AS lines_in_join, MAX(r.fee_krw) AS fee_krw FROM rental r LEFT JOIN payment_attempt p ON p.tenant_id = r.tenant_id AND p.rental_id = r.rental_id AND p.pay_state = 'CAPTURE"
+   }
+  ],
+  "31-03": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "billed_krw",
+     "paid_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "2000",
+      "2000"
+     ],
+     [
+      "S2",
+      "500",
+      "200"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT r.station_id, SUM(r.fee_krw) AS billed_krw, COALESCE(SUM(p.paid_krw), 0) AS paid_krw FROM rental r LEFT JOIN ( SELECT tenant_id, rental_id, SUM(amount_krw) AS paid_krw FROM payment_attempt WHER"
+   }
+  ],
+  "31-05": [
+   {
+    "kind": "ok",
+    "text": "CREATE INDEX",
+    "n": -1,
+    "sql": "CREATE INDEX idx_a ON rental (tenant_id, station_id, ride_state, started_utc, rental_id)"
+   },
+   {
+    "kind": "ok",
+    "text": "ANALYZE",
+    "n": -1,
+    "sql": "ANALYZE rental"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Limit"
+     ],
+     [
+      "  ->  Index Scan Backward using idx_a on rental"
+     ],
+     [
+      "        Index Cond: (((tenant_id)::text = 'A'::text) AND ((station_id)::text = 'S1'::text) AND ((ride_state)::text = 'CLOSED'::text))"
+     ],
+     [
+      "        Filter: ((((started_utc + '09:00:00'::interval))::date >= '2026-02-01'::date) AND (((started_utc + '09:00:00'::interval))::date <= '2026-02-07'::date))"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (COSTS OFF) SELECT rental_id, started_utc, fee_krw FROM rental WHERE tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND (started_utc + INTERVAL '9 hours')::date BETWEEN '2026-"
+   }
+  ],
+  "31-06": [
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE daily_total ( tenant_id VARCHAR(8) NOT NULL, kst_date DATE NOT NULL, as_of_kst TIMESTAMP(0) NOT NULL, billed_krw INTEGER NOT NULL, PRIMARY KEY (tenant_id, kst_date, as_of_kst))"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO daily_total VALUES ('A', '2026-05-18', '2026-05-19 09:00:00', 3500)"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO daily_total VALUES ('A', '2026-05-18', '2026-05-19 10:00:00', 2500)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "billed_krw",
+     "as_of_kst"
+    ],
+    "num": [
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "2500",
+      "2026-05-19 10:00:00"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT billed_krw, as_of_kst FROM daily_total WHERE tenant_id = 'A' AND kst_date = '2026-05-18' ORDER BY as_of_kst DESC LIMIT 1"
+   },
+   {
+    "kind": "ok",
+    "text": "DROP TABLE",
+    "n": -1,
+    "sql": "DROP TABLE daily_total"
+   }
+  ],
+  "31-07": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R03",
+      "1000"
+     ],
+     [
+      "R04",
+      "500"
+     ],
+     [
+      "R05",
+      "0"
+     ],
+     [
+      "R07",
+      "700"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT rental_id, fee_krw FROM rental WHERE tenant_id = 'A' AND ride_state = 'CLOSED' AND started_utc >= '2026-05-18 00:00:00' AND started_utc < '2026-05-19 00:00:00' ORDER BY rental_id"
+   }
+  ]
+ }
+}

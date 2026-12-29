@@ -1,0 +1,12 @@
+# 한 줄도 안 바꾼 UPDATE가 모두를 막아요?
+[db] dbbike
+[setup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7
+[steps]
+A> BEGIN;
+A> UPDATE bike SET version_no = version_no + 1 WHERE bike_state = 'HELD';
+B> UPDATE bike SET bike_state='HELD' WHERE tenant_id='B' AND bike_id='B17';
+C> mysql: SELECT index_name, lock_mode, lock_data FROM performance_schema.data_locks WHERE object_name='bike' AND lock_type='RECORD' AND lock_status='GRANTED';
+A> COMMIT;
+[cleanup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7

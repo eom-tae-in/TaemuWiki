@@ -1,0 +1,16 @@
+# 팬텀: 없던 줄이 나타날까요? (REPEATABLE READ)
+[db] dbbike
+[isolation] REPEATABLE READ
+[setup]
+DELETE FROM approval
+UPDATE bike SET bike_state='AVAILABLE', version_no=7
+[steps]
+B> BEGIN;
+B> SELECT COUNT(*) FROM approval WHERE tenant_id='A';
+A> INSERT INTO approval VALUES ('A','AP001','U1','APPROVE','k1','B17',8);
+B> SELECT COUNT(*) FROM approval WHERE tenant_id='A';
+B> SELECT approval_id FROM approval WHERE tenant_id='A' FOR UPDATE;
+B> SELECT COUNT(*) FROM approval WHERE tenant_id='A';
+B> COMMIT;
+[cleanup]
+DELETE FROM approval

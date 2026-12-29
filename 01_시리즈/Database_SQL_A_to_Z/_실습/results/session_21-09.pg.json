@@ -1,0 +1,52 @@
+{
+ "id": "21-09",
+ "title": "계산을 UPDATE 안에서 하면",
+ "engine": "PostgreSQL 17.12",
+ "isolation": "READ COMMITTED (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE coupon SET remaining = remaining - 1 WHERE coupon_code='SPRING' AND remaining >= 1",
+   "result": "UPDATE 1"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE coupon SET remaining = remaining - 3 WHERE coupon_code='SPRING' AND remaining >= 3",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: UPDATE 1"
+  },
+  {
+   "s": "B",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT remaining FROM coupon WHERE coupon_code='SPRING'",
+   "result": "**6**"
+  }
+ ]
+}

@@ -1,0 +1,913 @@
+{
+ "sig": "b3848033e23d1c0d",
+ "version": "17.12",
+ "results": {
+  "15-01": [
+   {
+    "kind": "rows",
+    "cols": [
+     "attname",
+     "n_distinct",
+     "common_values",
+     "common_freqs",
+     "correlation"
+    ],
+    "num": [
+     false,
+     true,
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "ride_state",
+      "2",
+      "{CLOSED,OPEN}",
+      "{0.8993,0.1007}",
+      "0.821"
+     ],
+     [
+      "rider_id",
+      "997",
+      "{U561,U926,U252,U26,U288",
+      "{0.0015333333,0.0014666667,0.0014333",
+      "0.010"
+     ],
+     [
+      "started_utc",
+      "-0.4998",
+      null,
+      null,
+      "1.000"
+     ],
+     [
+      "station_id",
+      "2",
+      "{S1,S2}",
+      "{0.5995333,0.40046668}",
+      "0.524"
+     ],
+     [
+      "tenant_id",
+      "2",
+      "{A,B}",
+      "{0.7994,0.2006}",
+      "0.682"
+     ]
+    ],
+    "tag": "SELECT 5",
+    "sql": "SELECT attname, n_distinct, LEFT(most_common_vals::text, 24) AS common_values, LEFT(most_common_freqs::text, 36) AS common_freqs, ROUND(correlation::numeric, 3) AS correlation FROM pg_stats WHERE tabl"
+   }
+  ],
+  "15-03": [
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Seq Scan on rental  (cost=0.00..2175.00 rows=1014 width=35) (actual time=0.008..6.496 rows=10000 loops=1)"
+     ],
+     [
+      "  Filter: ((fee_krw IS NULL) AND ((ride_state)::text = 'OPEN'::text))"
+     ],
+     [
+      "  Rows Removed by Filter: 90000"
+     ],
+     [
+      "Planning Time: 0.093 ms"
+     ],
+     [
+      "Execution Time: 6.857 ms"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN ANALYZE SELECT * FROM rental WHERE ride_state = 'OPEN' AND fee_krw IS NULL"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE STATISTICS",
+    "n": -1,
+    "sql": "CREATE STATISTICS rental_state_fee (mcv) ON ride_state, fee_krw FROM rental"
+   },
+   {
+    "kind": "ok",
+    "text": "ANALYZE",
+    "n": -1,
+    "sql": "ANALYZE rental"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Seq Scan on rental  (cost=0.00..2175.00 rows=9813 width=35) (actual time=0.008..6.636 rows=10000 loops=1)"
+     ],
+     [
+      "  Filter: ((fee_krw IS NULL) AND ((ride_state)::text = 'OPEN'::text))"
+     ],
+     [
+      "  Rows Removed by Filter: 90000"
+     ],
+     [
+      "Planning Time: 0.116 ms"
+     ],
+     [
+      "Execution Time: 7.019 ms"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN ANALYZE SELECT * FROM rental WHERE ride_state = 'OPEN' AND fee_krw IS NULL"
+   }
+  ],
+  "15-05": [
+   {
+    "kind": "ok",
+    "text": "CREATE INDEX",
+    "n": -1,
+    "sql": "CREATE INDEX rental_started ON rental (started_utc)"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE INDEX",
+    "n": -1,
+    "sql": "CREATE INDEX rental_rider ON rental (rider_id)"
+   },
+   {
+    "kind": "ok",
+    "text": "VACUUM",
+    "n": -1,
+    "sql": "VACUUM (ANALYZE) rental"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Aggregate  (cost=45.05..45.06 rows=1 width=8)"
+     ],
+     [
+      "  ->  Index Scan using rental_started on rental  (cost=0.29..42.58 rows=988 width=4)"
+     ],
+     [
+      "        Index Cond: (started_utc < '2026-01-02 00:00:00'::timestamp without time zone)"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN SELECT SUM(fee_krw) FROM rental WHERE started_utc < '2026-01-02 00:00:00'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Aggregate  (cost=1240.57..1240.58 rows=1 width=8)"
+     ],
+     [
+      "  ->  Index Scan using rental_started on rental  (cost=0.29..1161.91 rows=31464 width=4)"
+     ],
+     [
+      "        Index Cond: (started_utc < '2026-02-01 00:00:00'::timestamp without time zone)"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN SELECT SUM(fee_krw) FROM rental WHERE started_utc < '2026-02-01 00:00:00'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Aggregate  (cost=2322.45..2322.46 rows=1 width=8)"
+     ],
+     [
+      "  ->  Seq Scan on rental  (cost=0.00..2175.00 rows=58981 width=4)"
+     ],
+     [
+      "        Filter: (started_utc < '2026-03-01 00:00:00'::timestamp without time zone)"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN SELECT SUM(fee_krw) FROM rental WHERE started_utc < '2026-03-01 00:00:00'"
+   }
+  ],
+  "15-06": [
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE rider ( rider_id VARCHAR(24) PRIMARY KEY, grade VARCHAR(10) NOT NULL )"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 997",
+    "n": 997,
+    "sql": "INSERT INTO rider SELECT DISTINCT rider_id, CASE WHEN CAST(SUBSTR(rider_id, 2) AS INTEGER) % 50 = 0 THEN 'GOLD' ELSE 'BASIC' END FROM rental"
+   },
+   {
+    "kind": "ok",
+    "text": "VACUUM",
+    "n": -1,
+    "sql": "VACUUM (ANALYZE) rider"
+   },
+   {
+    "kind": "ok",
+    "text": "SET",
+    "n": -1,
+    "sql": "SET max_parallel_workers_per_gather = 0"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Aggregate  (cost=2390.34..2390.35 rows=1 width=8) (actual time=26.237..26.240 rows=1 loops=1)"
+     ],
+     [
+      "  ->  Hash Join  (cost=28.73..2140.34 rows=100000 width=0) (actual time=0.166..21.566 rows=100000 loops=1)"
+     ],
+     [
+      "        Hash Cond: ((r.rider_id)::text = (d.rider_id)::text)"
+     ],
+     [
+      "        ->  Index Only Scan using rental_rider on rental r  (cost=0.29..1848.29 rows=100000 width=4) (actual time=0.003..7.154 rows=100000 loops=1)"
+     ],
+     [
+      "              Heap Fetches: 0"
+     ],
+     [
+      "        ->  Hash  (cost=15.97..15.97 rows=997 width=4) (actual time=0.158..0.159 rows=997 loops=1)"
+     ],
+     [
+      "              Buckets: 1024  Batches: 1  Memory Usage: 44kB"
+     ],
+     [
+      "              ->  Seq Scan on rider d  (cost=0.00..15.97 rows=997 width=4) (actual time=0.004..0.069 rows=997 loops=1)"
+     ],
+     [
+      "Planning Time: 0.221 ms"
+     ],
+     [
+      "Execution Time: 26.263 ms"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN ANALYZE SELECT COUNT(*) FROM rental AS r JOIN rider AS d ON d.rider_id = r.rider_id"
+   },
+   {
+    "kind": "ok",
+    "text": "SET",
+    "n": -1,
+    "sql": "SET enable_hashjoin = off"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Aggregate  (cost=3394.01..3394.03 rows=1 width=8) (actual time=26.036..26.037 rows=1 loops=1)"
+     ],
+     [
+      "  ->  Merge Join  (cost=0.57..3144.01 rows=100000 width=0) (actual time=0.013..19.272 rows=100000 loops=1)"
+     ],
+     [
+      "        Merge Cond: ((r.rider_id)::text = (d.rider_id)::text)"
+     ],
+     [
+      "        ->  Index Only Scan using rental_rider on rental r  (cost=0.29..1848.29 rows=100000 width=4) (actual time=0.004..7.562 rows=100000 loops=1)"
+     ],
+     [
+      "              Heap Fetches: 0"
+     ],
+     [
+      "        ->  Index Only Scan using rider_pkey on rider d  (cost=0.28..43.23 rows=997 width=4) (actual time=0.006..0.114 rows=997 loops=1)"
+     ],
+     [
+      "              Heap Fetches: 0"
+     ],
+     [
+      "Planning Time: 0.171 ms"
+     ],
+     [
+      "Execution Time: 26.060 ms"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN ANALYZE SELECT COUNT(*) FROM rental AS r JOIN rider AS d ON d.rider_id = r.rider_id"
+   },
+   {
+    "kind": "ok",
+    "text": "SET",
+    "n": -1,
+    "sql": "SET enable_mergejoin = off"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Aggregate  (cost=3647.34..3647.35 rows=1 width=8) (actual time=20.811..20.812 rows=1 loops=1)"
+     ],
+     [
+      "  ->  Nested Loop  (cost=0.29..3397.34 rows=100000 width=0) (actual time=0.020..16.130 rows=100000 loops=1)"
+     ],
+     [
+      "        ->  Seq Scan on rider d  (cost=0.00..15.97 rows=997 width=4) (actual time=0.007..0.072 rows=997 loops=1)"
+     ],
+     [
+      "        ->  Index Only Scan using rental_rider on rental r  (cost=0.29..2.39 rows=100 width=4) (actual time=0.002..0.008 rows=100 loops=997)"
+     ],
+     [
+      "              Index Cond: (rider_id = (d.rider_id)::text)"
+     ],
+     [
+      "              Heap Fetches: 0"
+     ],
+     [
+      "Planning Time: 0.111 ms"
+     ],
+     [
+      "Execution Time: 20.834 ms"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN ANALYZE SELECT COUNT(*) FROM rental AS r JOIN rider AS d ON d.rider_id = r.rider_id"
+   },
+   {
+    "kind": "ok",
+    "text": "RESET",
+    "n": -1,
+    "sql": "RESET enable_hashjoin"
+   },
+   {
+    "kind": "ok",
+    "text": "RESET",
+    "n": -1,
+    "sql": "RESET enable_mergejoin"
+   }
+  ],
+  "15-08": [
+   {
+    "kind": "rows",
+    "cols": [
+     "work_mem"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "4MB"
+     ]
+    ],
+    "tag": "SHOW",
+    "sql": "SHOW work_mem"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Sort (actual time=265.039..283.157 rows=100000 loops=1)"
+     ],
+     [
+      "  Sort Key: fee_krw, station_id, rental_id"
+     ],
+     [
+      "  Sort Method: external merge  Disk: 2416kB"
+     ],
+     [
+      "  Buffers: shared hit=925, temp read=302 written=303"
+     ],
+     [
+      "  ->  Seq Scan on rental (actual time=0.006..9.680 rows=100000 loops=1)"
+     ],
+     [
+      "        Buffers: shared hit=925"
+     ],
+     [
+      "Planning:"
+     ],
+     [
+      "  Buffers: shared hit=6"
+     ],
+     [
+      "Planning Time: 0.073 ms"
+     ],
+     [
+      "Execution Time: 289.596 ms"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (ANALYZE, BUFFERS, COSTS OFF) SELECT rental_id, fee_krw FROM rental ORDER BY fee_krw, station_id, rental_id"
+   },
+   {
+    "kind": "ok",
+    "text": "SET",
+    "n": -1,
+    "sql": "SET work_mem = '64MB'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Sort (actual time=363.878..371.084 rows=100000 loops=1)"
+     ],
+     [
+      "  Sort Key: fee_krw, station_id, rental_id"
+     ],
+     [
+      "  Sort Method: quicksort  Memory: 6198kB"
+     ],
+     [
+      "  Buffers: shared hit=925"
+     ],
+     [
+      "  ->  Seq Scan on rental (actual time=0.013..9.511 rows=100000 loops=1)"
+     ],
+     [
+      "        Buffers: shared hit=925"
+     ],
+     [
+      "Planning Time: 0.080 ms"
+     ],
+     [
+      "Execution Time: 380.949 ms"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (ANALYZE, BUFFERS, COSTS OFF) SELECT rental_id, fee_krw FROM rental ORDER BY fee_krw, station_id, rental_id"
+   },
+   {
+    "kind": "ok",
+    "text": "RESET",
+    "n": -1,
+    "sql": "RESET work_mem"
+   }
+  ],
+  "15-10": [
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE job ( job_id INTEGER, state VARCHAR(10) NOT NULL, rider_id VARCHAR(24) NOT NULL ) WITH (autovacuum_enabled = false)"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 20000",
+    "n": 20000,
+    "sql": "INSERT INTO job SELECT i, 'DONE', 'U' || (i % 997) FROM generate_series(1, 20000) AS g(i)"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE INDEX",
+    "n": -1,
+    "sql": "CREATE INDEX job_state ON job (state)"
+   },
+   {
+    "kind": "ok",
+    "text": "ANALYZE",
+    "n": -1,
+    "sql": "ANALYZE job"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 5000",
+    "n": 5000,
+    "sql": "INSERT INTO job SELECT i, 'WAIT', 'U' || (i % 997) FROM generate_series(20001, 25000) AS g(i)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Aggregate  (cost=300.54..300.55 rows=1 width=8) (actual time=362.898..362.900 rows=1 loops=1)"
+     ],
+     [
+      "  Buffers: shared hit=511548"
+     ],
+     [
+      "  ->  Nested Loop  (cost=5.36..300.29 rows=100 width=4) (actual time=0.040..334.599 rows=501515 loops=1)"
+     ],
+     [
+      "        Buffers: shared hit=511548"
+     ],
+     [
+      "        ->  Index Scan using job_state on job j  (cost=0.29..4.30 rows=1 width=4) (actual time=0.011..1.244 rows=5000 loops=1)"
+     ],
+     [
+      "              Index Cond: ((state)::text = 'WAIT'::text)"
+     ],
+     [
+      "              Buffers: shared hit=33"
+     ],
+     [
+      "        ->  Bitmap Heap Scan on rental r  (cost=5.07..294.98 rows=100 width=8) (actual time=0.009..0.054 rows=100 loops=5000)"
+     ],
+     [
+      "              Recheck Cond: ((rider_id)::text = (j.rider_id)::text)"
+     ],
+     [
+      "              Heap Blocks: exact=501515"
+     ],
+     [
+      "              Buffers: shared hit=511515"
+     ],
+     [
+      "              ->  Bitmap Index Scan on rental_rider  (cost=0.00..5.04 rows=100 width=0) (actual time=0.004..0.004 rows=100 loops=5000)"
+     ],
+     [
+      "                    Index Cond: ((rider_id)::text = (j.rider_id)::text)"
+     ],
+     [
+      "                    Buffers: shared hit=10000"
+     ],
+     [
+      "Planning:"
+     ],
+     [
+      "  Buffers: shared hit=13"
+     ],
+     [
+      "Planning Time: 0.257 ms"
+     ],
+     [
+      "Execution Time: 362.983 ms"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (ANALYZE, BUFFERS) SELECT SUM(r.fee_krw) FROM job AS j JOIN rental AS r ON r.rider_id = j.rider_id WHERE j.state = 'WAIT'"
+   },
+   {
+    "kind": "ok",
+    "text": "ANALYZE",
+    "n": -1,
+    "sql": "ANALYZE job"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Aggregate  (cost=10538.78..10538.79 rows=1 width=8) (actual time=156.178..156.179 rows=1 loops=1)"
+     ],
+     [
+      "  Buffers: shared hit=102027"
+     ],
+     [
+      "  ->  Nested Loop  (cost=0.59..9285.46 rows=501328 width=4) (actual time=0.025..128.894 rows=501515 loops=1)"
+     ],
+     [
+      "        Buffers: shared hit=102027"
+     ],
+     [
+      "        ->  Index Scan using job_state on job j  (cost=0.29..138.79 rows=5000 width=4) (actual time=0.010..0.774 rows=5000 loops=1)"
+     ],
+     [
+      "              Index Cond: ((state)::text = 'WAIT'::text)"
+     ],
+     [
+      "              Buffers: shared hit=33"
+     ],
+     [
+      "        ->  Memoize  (cost=0.30..2.86 rows=100 width=8) (actual time=0.001..0.016 rows=100 loops=5000)"
+     ],
+     [
+      "              Cache Key: j.rider_id"
+     ],
+     [
+      "              Cache Mode: logical"
+     ],
+     [
+      "              Hits: 4003  Misses: 997  Evictions: 0  Overflows: 0  Memory Usage: 4022kB"
+     ],
+     [
+      "              Buffers: shared hit=101994"
+     ],
+     [
+      "              ->  Index Scan using rental_rider on rental r  (cost=0.29..2.85 rows=100 width=8) (actual time=0.003..0.044 rows=100 loops=997)"
+     ],
+     [
+      "                    Index Cond: ((rider_id)::text = (j.rider_id)::text)"
+     ],
+     [
+      "                    Buffers: shared hit=101994"
+     ],
+     [
+      "Planning:"
+     ],
+     [
+      "  Buffers: shared hit=22"
+     ],
+     [
+      "Planning Time: 0.258 ms"
+     ],
+     [
+      "Execution Time: 156.339 ms"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (ANALYZE, BUFFERS) SELECT SUM(r.fee_krw) FROM job AS j JOIN rental AS r ON r.rider_id = j.rider_id WHERE j.state = 'WAIT'"
+   }
+  ],
+  "15-11": [
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Aggregate  (cost=2212.34..2212.35 rows=1 width=8) (actual time=16.464..16.467 rows=1 loops=1)"
+     ],
+     [
+      "  ->  Hash Join  (cost=18.71..2207.33 rows=2006 width=4) (actual time=0.085..16.341 rows=2006 loops=1)"
+     ],
+     [
+      "        Hash Cond: ((r.rider_id)::text = (d.rider_id)::text)"
+     ],
+     [
+      "        ->  Seq Scan on rental r  (cost=0.00..1925.00 rows=100000 width=8) (actual time=0.008..6.178 rows=100000 loops=1)"
+     ],
+     [
+      "        ->  Hash  (cost=18.46..18.46 rows=20 width=4) (actual time=0.072..0.073 rows=20 loops=1)"
+     ],
+     [
+      "              Buckets: 1024  Batches: 1  Memory Usage: 9kB"
+     ],
+     [
+      "              ->  Seq Scan on rider d  (cost=0.00..18.46 rows=20 width=4) (actual time=0.007..0.066 rows=20 loops=1)"
+     ],
+     [
+      "                    Filter: ((grade)::text = 'GOLD'::text)"
+     ],
+     [
+      "                    Rows Removed by Filter: 977"
+     ],
+     [
+      "Planning Time: 0.235 ms"
+     ],
+     [
+      "Execution Time: 16.500 ms"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN ANALYZE SELECT SUM(r.fee_krw) FROM rider AS d JOIN rental AS r ON r.rider_id = d.rider_id WHERE d.grade = 'GOLD'"
+   },
+   {
+    "kind": "ok",
+    "text": "SET",
+    "n": -1,
+    "sql": "SET random_page_cost = 1.1"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Aggregate  (cost=1121.50..1121.51 rows=1 width=8) (actual time=1.566..1.567 rows=1 loops=1)"
+     ],
+     [
+      "  ->  Nested Loop  (cost=0.29..1116.48 rows=2006 width=4) (actual time=0.023..1.475 rows=2006 loops=1)"
+     ],
+     [
+      "        ->  Seq Scan on rider d  (cost=0.00..18.46 rows=20 width=4) (actual time=0.011..0.061 rows=20 loops=1)"
+     ],
+     [
+      "              Filter: ((grade)::text = 'GOLD'::text)"
+     ],
+     [
+      "              Rows Removed by Filter: 977"
+     ],
+     [
+      "        ->  Index Scan using rental_rider on rental r  (cost=0.29..53.90 rows=100 width=8) (actual time=0.004..0.060 rows=100 loops=20)"
+     ],
+     [
+      "              Index Cond: ((rider_id)::text = (d.rider_id)::text)"
+     ],
+     [
+      "Planning Time: 0.202 ms"
+     ],
+     [
+      "Execution Time: 1.594 ms"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN ANALYZE SELECT SUM(r.fee_krw) FROM rider AS d JOIN rental AS r ON r.rider_id = d.rider_id WHERE d.grade = 'GOLD'"
+   },
+   {
+    "kind": "ok",
+    "text": "RESET",
+    "n": -1,
+    "sql": "RESET random_page_cost"
+   }
+  ],
+  "15-13": [
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Bitmap Heap Scan on rental  (cost=467.62..1744.94 rows=808 width=8) (actual time=0.951..3.945 rows=800 loops=1)"
+     ],
+     [
+      "  Recheck Cond: ((tenant_id)::text = 'B'::text)"
+     ],
+     [
+      "  Filter: (((station_id)::text = 'S2'::text) AND ((ride_state)::text = 'OPEN'::text))"
+     ],
+     [
+      "  Rows Removed by Filter: 19200"
+     ],
+     [
+      "  Heap Blocks: exact=275"
+     ],
+     [
+      "  ->  Bitmap Index Scan on rental_pkey  (cost=0.00..467.42 rows=20133 width=0) (actual time=0.841..0.841 rows=20000 loops=1)"
+     ],
+     [
+      "        Index Cond: ((tenant_id)::text = 'B'::text)"
+     ],
+     [
+      "Planning Time: 0.092 ms"
+     ],
+     [
+      "Execution Time: 4.000 ms"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN ANALYZE SELECT rental_id FROM rental WHERE tenant_id = 'B' AND station_id = 'S2' AND ride_state = 'OPEN'"
+   }
+  ],
+  "15-14": [
+   {
+    "kind": "ok",
+    "text": "INSERT 0 5000",
+    "n": 5000,
+    "sql": "INSERT INTO job SELECT i, 'HOLD', 'U' || (i % 997) FROM generate_series(25001, 30000) AS g(i)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Aggregate  (cost=300.83..300.84 rows=1 width=32) (actual time=98.445..98.448 rows=1 loops=1)"
+     ],
+     [
+      "  Buffers: shared hit=102027"
+     ],
+     [
+      "  ->  Nested Loop  (cost=9.38..300.33 rows=100 width=12) (actual time=5.101..90.686 rows=100000 loops=1)"
+     ],
+     [
+      "        Buffers: shared hit=102027"
+     ],
+     [
+      "        ->  GroupAggregate  (cost=4.31..4.33 rows=1 width=12) (actual time=5.069..6.720 rows=997 loops=1)"
+     ],
+     [
+      "              Group Key: job.rider_id"
+     ],
+     [
+      "              Buffers: shared hit=33"
+     ],
+     [
+      "              ->  Sort  (cost=4.31..4.32 rows=1 width=4) (actual time=5.062..5.553 rows=5000 loops=1)"
+     ],
+     [
+      "                    Sort Key: job.rider_id"
+     ],
+     [
+      "                    Sort Method: quicksort  Memory: 232kB"
+     ],
+     [
+      "                    Buffers: shared hit=33"
+     ],
+     [
+      "                    ->  Index Scan using job_state on job  (cost=0.29..4.30 rows=1 width=4) (actual time=0.015..1.276 rows=5000 loops=1)"
+     ],
+     [
+      "                          Index Cond: ((state)::text = 'HOLD'::text)"
+     ],
+     [
+      "                          Buffers: shared hit=33"
+     ],
+     [
+      "        ->  Bitmap Heap Scan on rental r  (cost=5.07..294.98 rows=100 width=8) (actual time=0.011..0.068 rows=100 loops=997)"
+     ],
+     [
+      "              Recheck Cond: ((rider_id)::text = (job.rider_id)::text)"
+     ],
+     [
+      "              Heap Blocks: exact=100000"
+     ],
+     [
+      "              Buffers: shared hit=101994"
+     ],
+     [
+      "              ->  Bitmap Index Scan on rental_rider  (cost=0.00..5.04 rows=100 width=0) (actual time=0.005..0.005 rows=100 loops=997)"
+     ],
+     [
+      "                    Index Cond: ((rider_id)::text = (job.rider_id)::text)"
+     ],
+     [
+      "                    Buffers: shared hit=1994"
+     ],
+     [
+      "Planning:"
+     ],
+     [
+      "  Buffers: shared hit=9"
+     ],
+     [
+      "Planning Time: 0.182 ms"
+     ],
+     [
+      "Execution Time: 98.490 ms"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (ANALYZE, BUFFERS) SELECT SUM(r.fee_krw * j.job_count) FROM (SELECT rider_id, COUNT(*) AS job_count FROM job WHERE state = 'HOLD' GROUP BY rider_id) AS j JOIN rental AS r ON r.rider_id = j.rid"
+   }
+  ]
+ }
+}

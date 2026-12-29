@@ -1,0 +1,57 @@
+{
+ "id": "21-15",
+ "title": "세는 줄을 먼저 잠그면 (제품 기본 격리 수준)",
+ "engine": "MySQL 8.4.13",
+ "isolation": "REPEATABLE READ (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT bike_id FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE' ORDER BY bike_id FOR UPDATE",
+   "result": "(bike_id)<br>B17<br>B18"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT bike_id FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE' ORDER BY bike_id FOR UPDATE",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "1 row affected"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: **B18**"
+  },
+  {
+   "s": "B",
+   "sql": "ROLLBACK",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT COUNT(*) FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE'",
+   "result": "**1**"
+  }
+ ]
+}

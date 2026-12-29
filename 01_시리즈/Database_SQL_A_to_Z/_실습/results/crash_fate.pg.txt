@@ -1,0 +1,12 @@
+PostgreSQL 17.12
+끄기 전, 다른 연결이 보는 note: [('1', '커밋함')]
+끄기 전, 커밋하지 않은 연결이 보는 줄 수: [('901',)]
+--- 서버를 죽이고 다시 켬. 서버가 남긴 기록 ---
+13:27:39.667 database system was not properly shut down; automatic recovery in progress
+13:27:39.669 redo starts at 0/15017E0
+13:27:39.682 redo done at 0/195DF78 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.01 s
+13:27:39.705 database system is ready to accept connections
+--- 다시 켠 뒤 ---
+note: [('1', '커밋함')]
+테이블 파일 속 (산 줄, 죽은 줄): ('1', '720')
+VACUUM 뒤        (산 줄, 죽은 줄): ('1', '0')

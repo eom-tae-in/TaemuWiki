@@ -1,0 +1,1295 @@
+{
+ "sig": "50b3f7a37581fa51",
+ "version": "8.4.13",
+ "results": {
+  "W0-01": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "station_id",
+     "name_ko"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "A",
+      "S1",
+      "가람역"
+     ],
+     [
+      "A",
+      "S2",
+      "도서관"
+     ],
+     [
+      "A",
+      "S3",
+      "시청"
+     ],
+     [
+      "A",
+      "S4",
+      "공원"
+     ],
+     [
+      "B",
+      "S1",
+      "강변"
+     ]
+    ],
+    "sql": "SELECT * FROM station ORDER BY tenant_id, station_id"
+   }
+  ],
+  "W0-01~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "station_id",
+     "name_ko"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "A",
+      "S1",
+      "가람역"
+     ],
+     [
+      "A",
+      "S2",
+      "도서관"
+     ],
+     [
+      "A",
+      "S3",
+      "시청"
+     ],
+     [
+      "A",
+      "S4",
+      "공원"
+     ],
+     [
+      "A",
+      "S5",
+      "강변"
+     ],
+     [
+      "B",
+      "S1",
+      "강변"
+     ],
+     [
+      "B",
+      "S2",
+      "시장"
+     ],
+     [
+      "C",
+      "S1",
+      "항구"
+     ]
+    ],
+    "sql": "SELECT * FROM station ORDER BY tenant_id, station_id"
+   }
+  ],
+  "W0-02": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "rental_id",
+     "station_id",
+     "rider_id",
+     "started_utc",
+     "ride_state",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "R01",
+      "S1",
+      "U1",
+      "2026-05-17 14:59:59",
+      "CLOSED",
+      "900"
+     ],
+     [
+      "A",
+      "R02",
+      "S1",
+      "U1",
+      "2026-05-17 15:00:00",
+      "CLOSED",
+      "1000"
+     ],
+     [
+      "A",
+      "R03",
+      "S1",
+      "U2",
+      "2026-05-18 00:00:00",
+      "CLOSED",
+      "1000"
+     ],
+     [
+      "A",
+      "R04",
+      "S2",
+      "U1",
+      "2026-05-18 00:00:00",
+      "CLOSED",
+      "500"
+     ],
+     [
+      "A",
+      "R05",
+      "S2",
+      "U3",
+      "2026-05-18 14:59:59",
+      "CLOSED",
+      "0"
+     ],
+     [
+      "A",
+      "R06",
+      "S3",
+      "U4",
+      "2026-05-18 06:00:00",
+      "OPEN",
+      null
+     ],
+     [
+      "A",
+      "R07",
+      "S1",
+      "U1",
+      "2026-05-18 15:00:00",
+      "CLOSED",
+      "700"
+     ],
+     [
+      "B",
+      "R02",
+      "S1",
+      "U1",
+      "2026-05-17 15:00:00",
+      "CLOSED",
+      "8000"
+     ]
+    ],
+    "sql": "SELECT * FROM rental ORDER BY tenant_id, rental_id"
+   }
+  ],
+  "W0-02~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "rental_id",
+     "station_id",
+     "rider_id",
+     "started_utc",
+     "ride_state",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "R01",
+      "S1",
+      "U1",
+      "2026-05-17 14:59:59",
+      "CLOSED",
+      "1200"
+     ],
+     [
+      "A",
+      "R02",
+      "S1",
+      "U1",
+      "2026-05-17 15:00:00",
+      "CLOSED",
+      "1500"
+     ],
+     [
+      "A",
+      "R03",
+      "S1",
+      "U2",
+      "2026-05-18 00:00:00",
+      "CLOSED",
+      "1500"
+     ],
+     [
+      "A",
+      "R04",
+      "S2",
+      "U1",
+      "2026-05-18 00:00:00",
+      "CLOSED",
+      "1500"
+     ],
+     [
+      "A",
+      "R05",
+      "S2",
+      "U3",
+      "2026-05-18 00:00:00",
+      "CLOSED",
+      "0"
+     ],
+     [
+      "A",
+      "R06",
+      "S3",
+      "U4",
+      "2026-05-18 06:00:00",
+      "OPEN",
+      null
+     ],
+     [
+      "A",
+      "R07",
+      "S3",
+      "U2",
+      "2026-05-18 14:59:59",
+      "CLOSED",
+      "500"
+     ],
+     [
+      "A",
+      "R08",
+      "S1",
+      "U5",
+      "2026-05-18 15:00:00",
+      "CLOSED",
+      "700"
+     ],
+     [
+      "A",
+      "R09",
+      "S1",
+      "U1",
+      "2026-05-18 15:30:00",
+      "CLOSED",
+      "800"
+     ],
+     [
+      "A",
+      "R10",
+      "S5",
+      "U2",
+      "2026-05-20 15:00:00",
+      "CLOSED",
+      "2000"
+     ],
+     [
+      "A",
+      "R11",
+      "S2",
+      "U5",
+      "2026-05-21 01:00:00",
+      "OPEN",
+      null
+     ],
+     [
+      "A",
+      "R12",
+      "S3",
+      "U3",
+      "2026-05-16 20:00:00",
+      "CLOSED",
+      "700"
+     ],
+     [
+      "B",
+      "R02",
+      "S1",
+      "U1",
+      "2026-05-17 15:00:00",
+      "CLOSED",
+      "8000"
+     ],
+     [
+      "B",
+      "R03",
+      "S2",
+      "U9",
+      "2026-05-18 02:00:00",
+      "OPEN",
+      null
+     ],
+     [
+      "B",
+      "R06",
+      "S1",
+      "U2",
+      "2026-05-18 04:00:00",
+      "OPEN",
+      null
+     ]
+    ],
+    "sql": "SELECT * FROM rental ORDER BY tenant_id, rental_id"
+   }
+  ],
+  "W0-03": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "attempt_id",
+     "rental_id",
+     "pay_state",
+     "amount_krw"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "P01",
+      "R02",
+      "FAILED",
+      "1000"
+     ],
+     [
+      "A",
+      "P02",
+      "R02",
+      "CAPTURED",
+      "600"
+     ],
+     [
+      "A",
+      "P03",
+      "R02",
+      "CAPTURED",
+      "400"
+     ],
+     [
+      "A",
+      "P04",
+      "R03",
+      "CAPTURED",
+      "1000"
+     ],
+     [
+      "A",
+      "P05",
+      "R04",
+      "CAPTURED",
+      "200"
+     ],
+     [
+      "B",
+      "P02",
+      "R02",
+      "CAPTURED",
+      "8000"
+     ]
+    ],
+    "sql": "SELECT * FROM payment_attempt ORDER BY tenant_id, attempt_id"
+   }
+  ],
+  "W0-03~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "attempt_id",
+     "rental_id",
+     "pay_state",
+     "amount_krw"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "P01",
+      "R01",
+      "CAPTURED",
+      "1200"
+     ],
+     [
+      "A",
+      "P02",
+      "R02",
+      "FAILED",
+      "1500"
+     ],
+     [
+      "A",
+      "P03",
+      "R02",
+      "CAPTURED",
+      "500"
+     ],
+     [
+      "A",
+      "P04",
+      "R02",
+      "CAPTURED",
+      "500"
+     ],
+     [
+      "A",
+      "P05",
+      "R02",
+      "CAPTURED",
+      "500"
+     ],
+     [
+      "A",
+      "P06",
+      "R03",
+      "CAPTURED",
+      "1500"
+     ],
+     [
+      "A",
+      "P07",
+      "R04",
+      "FAILED",
+      "1500"
+     ],
+     [
+      "A",
+      "P08",
+      "R07",
+      "CAPTURED",
+      "500"
+     ],
+     [
+      "A",
+      "P09",
+      "R08",
+      "CAPTURED",
+      "300"
+     ],
+     [
+      "A",
+      "P10",
+      "R08",
+      "FAILED",
+      "400"
+     ],
+     [
+      "A",
+      "P11",
+      "R09",
+      "CAPTURED",
+      "800"
+     ],
+     [
+      "A",
+      "P12",
+      "R10",
+      "CAPTURED",
+      "1000"
+     ],
+     [
+      "A",
+      "P13",
+      "R12",
+      "CAPTURED",
+      "700"
+     ],
+     [
+      "B",
+      "P02",
+      "R02",
+      "FAILED",
+      "8000"
+     ]
+    ],
+    "sql": "SELECT * FROM payment_attempt ORDER BY tenant_id, attempt_id"
+   }
+  ],
+  "W0-04": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "rider_id",
+     "invited_by"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "A",
+      "U1",
+      null
+     ],
+     [
+      "A",
+      "U2",
+      "U1"
+     ],
+     [
+      "A",
+      "U3",
+      "U2"
+     ],
+     [
+      "A",
+      "U4",
+      "U1"
+     ],
+     [
+      "A",
+      "U5",
+      "U3"
+     ],
+     [
+      "B",
+      "U1",
+      null
+     ],
+     [
+      "B",
+      "U7",
+      "U1"
+     ]
+    ],
+    "sql": "SELECT * FROM rider ORDER BY tenant_id, rider_id"
+   }
+  ],
+  "W0-04~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "rider_id",
+     "invited_by"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "A",
+      "U1",
+      null
+     ],
+     [
+      "A",
+      "U2",
+      "U1"
+     ],
+     [
+      "A",
+      "U3",
+      "U2"
+     ],
+     [
+      "A",
+      "U4",
+      "U3"
+     ],
+     [
+      "A",
+      "U5",
+      "U4"
+     ],
+     [
+      "A",
+      "U6",
+      "U1"
+     ],
+     [
+      "A",
+      "U7",
+      null
+     ],
+     [
+      "A",
+      "U8",
+      "U7"
+     ],
+     [
+      "B",
+      "U1",
+      null
+     ],
+     [
+      "B",
+      "U2",
+      "U1"
+     ],
+     [
+      "B",
+      "U9",
+      "U2"
+     ]
+    ],
+    "sql": "SELECT * FROM rider ORDER BY tenant_id, rider_id"
+   }
+  ],
+  "W0-05": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "station_id",
+     "checked_utc",
+     "check_state"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "A",
+      "S1",
+      "2026-05-18 00:00:00",
+      "OK"
+     ],
+     [
+      "A",
+      "S1",
+      "2026-05-18 01:00:00",
+      "DOWN"
+     ],
+     [
+      "A",
+      "S1",
+      "2026-05-18 02:00:00",
+      "DOWN"
+     ],
+     [
+      "A",
+      "S1",
+      "2026-05-18 03:00:00",
+      "OK"
+     ],
+     [
+      "A",
+      "S1",
+      "2026-05-18 04:00:00",
+      "DOWN"
+     ],
+     [
+      "A",
+      "S2",
+      "2026-05-18 00:00:00",
+      "OK"
+     ],
+     [
+      "A",
+      "S2",
+      "2026-05-18 01:00:00",
+      "OK"
+     ],
+     [
+      "A",
+      "S3",
+      "2026-05-18 00:30:00",
+      "DOWN"
+     ],
+     [
+      "B",
+      "S1",
+      "2026-05-18 05:00:00",
+      "OK"
+     ]
+    ],
+    "sql": "SELECT * FROM station_check ORDER BY tenant_id, station_id, checked_utc"
+   }
+  ],
+  "W0-05~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "station_id",
+     "checked_utc",
+     "check_state"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "A",
+      "S1",
+      "2026-05-18 00:00:00",
+      "DOWN"
+     ],
+     [
+      "A",
+      "S1",
+      "2026-05-18 01:00:00",
+      "DOWN"
+     ],
+     [
+      "A",
+      "S1",
+      "2026-05-18 02:00:00",
+      "OK"
+     ],
+     [
+      "A",
+      "S1",
+      "2026-05-18 03:00:00",
+      "DOWN"
+     ],
+     [
+      "A",
+      "S1",
+      "2026-05-18 05:00:00",
+      "DOWN"
+     ],
+     [
+      "A",
+      "S1",
+      "2026-05-18 06:00:00",
+      "DOWN"
+     ],
+     [
+      "A",
+      "S1",
+      "2026-05-18 07:00:00",
+      "OK"
+     ],
+     [
+      "A",
+      "S2",
+      "2026-05-18 03:00:00",
+      "DOWN"
+     ],
+     [
+      "A",
+      "S2",
+      "2026-05-18 04:00:00",
+      "DOWN"
+     ],
+     [
+      "A",
+      "S3",
+      "2026-05-18 00:30:00",
+      "OK"
+     ],
+     [
+      "A",
+      "S5",
+      "2026-05-18 09:00:00",
+      "DOWN"
+     ],
+     [
+      "B",
+      "S1",
+      "2026-05-18 08:00:00",
+      "DOWN"
+     ],
+     [
+      "B",
+      "S1",
+      "2026-05-18 09:00:00",
+      "OK"
+     ]
+    ],
+    "sql": "SELECT * FROM station_check ORDER BY tenant_id, station_id, checked_utc"
+   }
+  ],
+  "W0-06": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "attempt_id",
+     "amount_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "P02",
+      "600"
+     ],
+     [
+      "A",
+      "P04",
+      "1000"
+     ],
+     [
+      "A",
+      "P05",
+      "300"
+     ],
+     [
+      "A",
+      "P09",
+      "500"
+     ],
+     [
+      "B",
+      "P02",
+      "8000"
+     ]
+    ],
+    "sql": "SELECT * FROM settlement_line ORDER BY tenant_id, attempt_id"
+   }
+  ],
+  "W0-06~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "attempt_id",
+     "amount_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "P01",
+      "1200"
+     ],
+     [
+      "A",
+      "P02",
+      "1500"
+     ],
+     [
+      "A",
+      "P03",
+      "500"
+     ],
+     [
+      "A",
+      "P04",
+      "500"
+     ],
+     [
+      "A",
+      "P06",
+      "1500"
+     ],
+     [
+      "A",
+      "P08",
+      "500"
+     ],
+     [
+      "A",
+      "P09",
+      "300"
+     ],
+     [
+      "A",
+      "P11",
+      "880"
+     ],
+     [
+      "A",
+      "P12",
+      "1000"
+     ],
+     [
+      "A",
+      "P13",
+      "700"
+     ],
+     [
+      "B",
+      "P05",
+      "700"
+     ]
+    ],
+    "sql": "SELECT * FROM settlement_line ORDER BY tenant_id, attempt_id"
+   }
+  ],
+  "W0-07": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "station_id",
+     "kst_date",
+     "ride_count",
+     "billed_krw"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "S1",
+      "2026-05-17",
+      "1",
+      "900"
+     ],
+     [
+      "A",
+      "S1",
+      "2026-05-18",
+      "3",
+      "3000"
+     ],
+     [
+      "A",
+      "S2",
+      "2026-05-18",
+      "2",
+      "500"
+     ],
+     [
+      "B",
+      "S1",
+      "2026-05-18",
+      "1",
+      "8000"
+     ]
+    ],
+    "sql": "SELECT * FROM daily_station_total ORDER BY tenant_id, station_id, kst_date"
+   }
+  ],
+  "W0-07~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "station_id",
+     "kst_date",
+     "ride_count",
+     "billed_krw"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "S1",
+      "2026-05-17",
+      "1",
+      "1200"
+     ],
+     [
+      "A",
+      "S1",
+      "2026-05-18",
+      "2",
+      "3000"
+     ],
+     [
+      "A",
+      "S1",
+      "2026-05-19",
+      "2",
+      "1500"
+     ],
+     [
+      "A",
+      "S2",
+      "2026-05-18",
+      "1",
+      "1500"
+     ],
+     [
+      "A",
+      "S3",
+      "2026-05-18",
+      "1",
+      "500"
+     ],
+     [
+      "A",
+      "S4",
+      "2026-05-18",
+      "1",
+      "500"
+     ],
+     [
+      "B",
+      "S1",
+      "2026-05-18",
+      "1",
+      "8000"
+     ]
+    ],
+    "sql": "SELECT * FROM daily_station_total ORDER BY tenant_id, station_id, kst_date"
+   }
+  ],
+  "W0-08": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "rider_id",
+     "balance_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "U1",
+      "1000"
+     ],
+     [
+      "A",
+      "U2",
+      "300"
+     ],
+     [
+      "B",
+      "U1",
+      "1000"
+     ]
+    ],
+    "sql": "SELECT * FROM wallet ORDER BY tenant_id, rider_id"
+   }
+  ],
+  "W0-08~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "rider_id",
+     "balance_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "U1",
+      "500"
+     ],
+     [
+      "A",
+      "U2",
+      "900"
+     ],
+     [
+      "A",
+      "U3",
+      "0"
+     ],
+     [
+      "B",
+      "U1",
+      "5000"
+     ]
+    ],
+    "sql": "SELECT * FROM wallet ORDER BY tenant_id, rider_id"
+   }
+  ],
+  "W0-09": [
+   {
+    "kind": "rows",
+    "cols": [
+     "event_id",
+     "tenant_id",
+     "rider_id",
+     "amount_krw"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "E01",
+      "A",
+      "U1",
+      "1000"
+     ]
+    ],
+    "sql": "SELECT * FROM wallet_event ORDER BY event_id"
+   }
+  ],
+  "W0-09~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "event_id",
+     "tenant_id",
+     "rider_id",
+     "amount_krw"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "E01",
+      "A",
+      "U1",
+      "500"
+     ],
+     [
+      "E02",
+      "A",
+      "U2",
+      "900"
+     ]
+    ],
+    "sql": "SELECT * FROM wallet_event ORDER BY event_id"
+   }
+  ],
+  "W0-10": [
+   {
+    "kind": "rows",
+    "cols": [
+     "job_id",
+     "station_id",
+     "job_state"
+    ],
+    "num": [
+     true,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "1",
+      "S1",
+      "DONE"
+     ],
+     [
+      "2",
+      "S1",
+      "READY"
+     ],
+     [
+      "3",
+      "S2",
+      "READY"
+     ],
+     [
+      "4",
+      "S3",
+      "READY"
+     ]
+    ],
+    "sql": "SELECT * FROM repair_job ORDER BY job_id"
+   }
+  ],
+  "W0-10~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "job_id",
+     "station_id",
+     "job_state"
+    ],
+    "num": [
+     true,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "1",
+      "S1",
+      "READY"
+     ],
+     [
+      "2",
+      "S1",
+      "READY"
+     ],
+     [
+      "3",
+      "S2",
+      "DONE"
+     ],
+     [
+      "5",
+      "S3",
+      "READY"
+     ],
+     [
+      "8",
+      "S5",
+      "READY"
+     ]
+    ],
+    "sql": "SELECT * FROM repair_job ORDER BY job_id"
+   }
+  ]
+ }
+}

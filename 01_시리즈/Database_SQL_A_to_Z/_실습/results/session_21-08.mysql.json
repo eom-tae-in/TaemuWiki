@@ -1,0 +1,62 @@
+{
+ "id": "21-08",
+ "title": "같은 대본을 REPEATABLE READ로",
+ "engine": "MySQL 8.4.13",
+ "isolation": "REPEATABLE READ",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT remaining FROM coupon WHERE coupon_code='SPRING'",
+   "result": "**10**"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT remaining FROM coupon WHERE coupon_code='SPRING'",
+   "result": "**10**"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE coupon SET remaining = 9 WHERE coupon_code='SPRING'",
+   "result": "1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE coupon SET remaining = 7 WHERE coupon_code='SPRING'",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: 1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "COMMIT",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT remaining FROM coupon WHERE coupon_code='SPRING'",
+   "result": "**7**"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "24-03",
+ "title": "보통의 CREATE INDEX는 쓰기를 막아요 (PostgreSQL)",
+ "engine": "PostgreSQL 17.12",
+ "isolation": "READ COMMITTED (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "A",
+   "sql": "CREATE INDEX bike_state_idx ON bike (bike_state)",
+   "result": "CREATE INDEX"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT COUNT(*) FROM bike WHERE bike_state = 'AVAILABLE'",
+   "result": "**3**"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE bike SET version_no = version_no WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "ROLLBACK",
+   "result": "ROLLBACK"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: UPDATE 1"
+  }
+ ]
+}

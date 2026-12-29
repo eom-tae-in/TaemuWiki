@@ -1,0 +1,7 @@
+MySQL 8.4.13 (InnoDB)
+개수 제한 없이 모두 읽기, 준비 5번 뒤에 40번씩 번갈아 (중앙값 ms)
+기간         결과 줄                    그대로                    후보 A
+1일              432            23.4 (PRIMARY)               2.8 (idx_a)
+7일            3,024            26.9 (PRIMARY)              10.9 (idx_a)
+30일          12,960            33.7 (PRIMARY)            33.0 (PRIMARY)
+100일         43,200           104.4 (PRIMARY)           101.4 (PRIMARY)

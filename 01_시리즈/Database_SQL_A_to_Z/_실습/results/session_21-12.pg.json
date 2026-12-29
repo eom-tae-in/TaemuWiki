@@ -1,0 +1,47 @@
+{
+ "id": "21-12",
+ "title": "SELECT에는 7인데 UPDATE는 0행 (REPEATABLE READ)",
+ "engine": "PostgreSQL 17.12",
+ "isolation": "REPEATABLE READ",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "(bike_state, version_no)<br>AVAILABLE, 7"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "UPDATE 1"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "(bike_state, version_no)<br>AVAILABLE, 7"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17' AND version_no=7",
+   "result": "**오류**: ERROR:  could not serialize access due to concurrent update (SQLSTATE 40001)"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "**오류**: ERROR:  current transaction is aborted, commands ignored until end of transaction block (SQLSTATE 25P02)"
+  },
+  {
+   "s": "B",
+   "sql": "ROLLBACK",
+   "result": "ROLLBACK"
+  }
+ ]
+}

@@ -1,0 +1,499 @@
+{
+ "sig": "28f69e997c513479",
+ "version": "8.4.13",
+ "results": {
+  "04-01": [
+   {
+    "kind": "error",
+    "text": "ERROR 1054 (42S22): Unknown column 'double_fee' in 'where clause'",
+    "sql": "SELECT rental_id, fee_krw * 2 AS double_fee FROM rental WHERE double_fee > 1500"
+   }
+  ],
+  "04-02": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "fee_krw",
+     "fee_floor10",
+     "fee_band"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "R01",
+      "900",
+      "900.0000",
+      "1,000원 미만"
+     ],
+     [
+      "R02",
+      "1000",
+      "1000.0000",
+      "1,000원 이상"
+     ],
+     [
+      "R03",
+      "1000",
+      "1000.0000",
+      "1,000원 이상"
+     ],
+     [
+      "R04",
+      "500",
+      "500.0000",
+      "1,000원 미만"
+     ],
+     [
+      "R05",
+      "0",
+      "0.0000",
+      "무료"
+     ],
+     [
+      "R07",
+      "700",
+      "700.0000",
+      "1,000원 미만"
+     ]
+    ],
+    "sql": "SELECT rental_id, fee_krw, fee_krw / 10 * 10 AS fee_floor10, CASE WHEN fee_krw = 0 THEN '무료' WHEN fee_krw < 1000 THEN '1,000원 미만' ELSE '1,000원 이상' END AS fee_band FROM rental WHERE tenant_id = 'A' AND"
+   }
+  ],
+  "04-03": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "rental_id",
+     "station_id",
+     "ride_state"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "A",
+      "R01",
+      "S1",
+      "CLOSED"
+     ],
+     [
+      "A",
+      "R02",
+      "S1",
+      "CLOSED"
+     ],
+     [
+      "A",
+      "R03",
+      "S1",
+      "CLOSED"
+     ],
+     [
+      "A",
+      "R04",
+      "S2",
+      "CLOSED"
+     ],
+     [
+      "A",
+      "R05",
+      "S2",
+      "CLOSED"
+     ],
+     [
+      "A",
+      "R07",
+      "S1",
+      "CLOSED"
+     ],
+     [
+      "B",
+      "R02",
+      "S1",
+      "CLOSED"
+     ]
+    ],
+    "sql": "SELECT tenant_id, rental_id, station_id, ride_state FROM rental WHERE tenant_id = 'A' AND ride_state = 'CLOSED' AND station_id = 'S2' OR station_id = 'S1' ORDER BY tenant_id, rental_id"
+   }
+  ],
+  "04-04": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "rental_id",
+     "station_id",
+     "ride_state"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "A",
+      "R01",
+      "S1",
+      "CLOSED"
+     ],
+     [
+      "A",
+      "R02",
+      "S1",
+      "CLOSED"
+     ],
+     [
+      "A",
+      "R03",
+      "S1",
+      "CLOSED"
+     ],
+     [
+      "A",
+      "R04",
+      "S2",
+      "CLOSED"
+     ],
+     [
+      "A",
+      "R05",
+      "S2",
+      "CLOSED"
+     ],
+     [
+      "A",
+      "R07",
+      "S1",
+      "CLOSED"
+     ]
+    ],
+    "sql": "SELECT tenant_id, rental_id, station_id, ride_state FROM rental WHERE tenant_id = 'A' AND ride_state = 'CLOSED' AND station_id IN ('S1', 'S2') ORDER BY tenant_id, rental_id"
+   }
+  ],
+  "04-05": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "started_utc"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R02",
+      "2026-05-17 15:00:00"
+     ],
+     [
+      "R03",
+      "2026-05-18 00:00:00"
+     ],
+     [
+      "R04",
+      "2026-05-18 00:00:00"
+     ],
+     [
+      "R06",
+      "2026-05-18 06:00:00"
+     ],
+     [
+      "R05",
+      "2026-05-18 14:59:59"
+     ],
+     [
+      "R07",
+      "2026-05-18 15:00:00"
+     ]
+    ],
+    "sql": "SELECT rental_id, started_utc FROM rental WHERE tenant_id = 'A' AND started_utc BETWEEN '2026-05-17 15:00:00' AND '2026-05-18 15:00:00' ORDER BY started_utc, rental_id"
+   }
+  ],
+  "04-06": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "R01"
+     ],
+     [
+      "R02"
+     ],
+     [
+      "R03"
+     ],
+     [
+      "R04"
+     ],
+     [
+      "R05"
+     ],
+     [
+      "R06"
+     ],
+     [
+      "R07"
+     ]
+    ],
+    "sql": "SELECT rental_id FROM rental WHERE tenant_id = 'A' AND rental_id LIKE 'r0_' ORDER BY rental_id"
+   }
+  ],
+  "04-07": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rider_id"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "U1"
+     ],
+     [
+      "U2"
+     ],
+     [
+      "U3"
+     ],
+     [
+      "U4"
+     ]
+    ],
+    "sql": "SELECT DISTINCT rider_id FROM rental WHERE tenant_id = 'A' ORDER BY rider_id"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rider_id",
+     "station_id"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "U1",
+      "S1"
+     ],
+     [
+      "U1",
+      "S2"
+     ],
+     [
+      "U2",
+      "S1"
+     ],
+     [
+      "U3",
+      "S2"
+     ],
+     [
+      "U4",
+      "S3"
+     ]
+    ],
+    "sql": "SELECT DISTINCT rider_id, station_id FROM rental WHERE tenant_id = 'A' ORDER BY rider_id, station_id"
+   }
+  ],
+  "04-08": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "started_utc"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R05",
+      "2026-05-18 14:59:59"
+     ],
+     [
+      "R04",
+      "2026-05-18 00:00:00"
+     ],
+     [
+      "R03",
+      "2026-05-18 00:00:00"
+     ],
+     [
+      "R02",
+      "2026-05-17 15:00:00"
+     ]
+    ],
+    "sql": "SELECT rental_id, started_utc FROM rental WHERE tenant_id = 'A' AND ride_state = 'CLOSED' AND started_utc >= '2026-05-17 15:00:00' AND started_utc < '2026-05-18 15:00:00' ORDER BY started_utc DESC, re"
+   }
+  ],
+  "04-09": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R06",
+      null
+     ],
+     [
+      "R05",
+      "0"
+     ],
+     [
+      "R04",
+      "500"
+     ]
+    ],
+    "sql": "SELECT rental_id, fee_krw FROM rental WHERE tenant_id = 'A' AND station_id IN ('S2', 'S3') ORDER BY fee_krw, rental_id"
+   }
+  ],
+  "04-10": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "started_utc",
+     "date_in_utc"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R02",
+      "2026-05-17 15:00:00",
+      "2026-05-17"
+     ],
+     [
+      "R03",
+      "2026-05-18 00:00:00",
+      "2026-05-18"
+     ]
+    ],
+    "sql": "SELECT rental_id, started_utc, CAST(started_utc AS DATE) AS date_in_utc FROM rental WHERE tenant_id = 'A' AND rental_id IN ('R02', 'R03') ORDER BY rental_id"
+   }
+  ],
+  "04-11": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "rental_id",
+     "station_id",
+     "ride_state",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "R04",
+      "S2",
+      "CLOSED",
+      "500"
+     ],
+     [
+      "A",
+      "R06",
+      "S3",
+      "OPEN",
+      null
+     ]
+    ],
+    "sql": "SELECT tenant_id, rental_id, station_id, ride_state, fee_krw FROM rental WHERE (fee_krw >= 500 AND station_id <> 'S1') OR ride_state = 'OPEN' ORDER BY tenant_id, rental_id"
+   }
+  ],
+  "04-12": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "ride_state",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R06",
+      "OPEN",
+      null
+     ],
+     [
+      "R02",
+      "CLOSED",
+      "1000"
+     ],
+     [
+      "R03",
+      "CLOSED",
+      "1000"
+     ],
+     [
+      "R01",
+      "CLOSED",
+      "900"
+     ],
+     [
+      "R07",
+      "CLOSED",
+      "700"
+     ],
+     [
+      "R04",
+      "CLOSED",
+      "500"
+     ],
+     [
+      "R05",
+      "CLOSED",
+      "0"
+     ]
+    ],
+    "sql": "SELECT rental_id, ride_state, fee_krw FROM rental WHERE tenant_id = 'A' ORDER BY CASE WHEN ride_state = 'OPEN' THEN 0 ELSE 1 END, fee_krw DESC, rental_id"
+   }
+  ]
+ }
+}

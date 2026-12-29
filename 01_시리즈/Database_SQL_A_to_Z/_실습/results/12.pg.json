@@ -1,0 +1,436 @@
+{
+ "sig": "01d3f5fa1efb5b74",
+ "version": "17.12",
+ "results": {
+  "12-01": [
+   {
+    "kind": "error",
+    "text": "ERROR:  syntax error at or near \"SELEC\"\n(SQLSTATE 42601)",
+    "sql": "SELEC station_id FROM no_such_table"
+   }
+  ],
+  "12-02": [
+   {
+    "kind": "error",
+    "text": "ERROR:  relation \"no_such_table\" does not exist\n(SQLSTATE 42P01)",
+    "sql": "SELECT station_id FROM no_such_table"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR:  column \"no_such_column\" does not exist\n(SQLSTATE 42703)",
+    "sql": "SELECT no_such_column FROM station"
+   }
+  ],
+  "12-03": [
+   {
+    "kind": "error",
+    "text": "ERROR:  function sum(character varying) does not exist\nHINT:  No function matches the given name and argument types. You might need to add explicit type casts.\n(SQLSTATE 42883)",
+    "sql": "SELECT SUM(name_ko) FROM station"
+   }
+  ],
+  "12-04": [
+   {
+    "kind": "rows",
+    "cols": [
+     "name_ko"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [],
+    "tag": "SELECT 0",
+    "sql": "SELECT CAST(name_ko AS INTEGER) FROM station WHERE tenant_id = 'Z'"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR:  invalid input syntax for type integer: \"가람역\"\n(SQLSTATE 22P02)",
+    "sql": "SELECT CAST(name_ko AS INTEGER) FROM station WHERE tenant_id = 'A'"
+   }
+  ],
+  "12-06": [
+   {
+    "kind": "ok",
+    "text": "CREATE VIEW",
+    "n": -1,
+    "sql": "CREATE VIEW closed_a AS SELECT * FROM rental WHERE tenant_id = 'A' AND ride_state = 'CLOSED'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Index Scan using rental_pkey on rental"
+     ],
+     [
+      "  Index Cond: ((tenant_id)::text = 'A'::text)"
+     ],
+     [
+      "  Filter: ((fee_krw > 800) AND ((ride_state)::text = 'CLOSED'::text))"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (COSTS OFF) SELECT station_id, fee_krw FROM closed_a WHERE fee_krw > 800"
+   }
+  ],
+  "12-07": [
+   {
+    "kind": "rows",
+    "cols": [
+     "plan_name",
+     "rental_read",
+     "rows_joined",
+     "rows_out"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "join first",
+      "8",
+      "8",
+      "3"
+     ],
+     [
+      "filter first",
+      "8",
+      "3",
+      "3"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "WITH joined AS ( SELECT r.tenant_id, r.fee_krw FROM rental AS r JOIN station AS s ON s.tenant_id = r.tenant_id AND s.station_id = r.station_id ) SELECT 'join first' AS plan_name, (SELECT COUNT(*) FROM"
+   }
+  ],
+  "12-09": [
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Nested Loop"
+     ],
+     [
+      "  Join Filter: ((s.station_id)::text = (r.station_id)::text)"
+     ],
+     [
+      "  ->  Index Scan using rental_pkey on rental r"
+     ],
+     [
+      "        Index Cond: ((tenant_id)::text = 'A'::text)"
+     ],
+     [
+      "        Filter: (fee_krw >= 900)"
+     ],
+     [
+      "  ->  Bitmap Heap Scan on station s"
+     ],
+     [
+      "        Recheck Cond: ((tenant_id)::text = 'A'::text)"
+     ],
+     [
+      "        ->  Bitmap Index Scan on station_pkey"
+     ],
+     [
+      "              Index Cond: ((tenant_id)::text = 'A'::text)"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (COSTS OFF) SELECT r.rental_id, s.name_ko FROM rental AS r JOIN station AS s ON s.tenant_id = r.tenant_id AND s.station_id = r.station_id WHERE r.tenant_id = 'A' AND r.fee_krw >= 900 ORDER BY "
+   },
+   {
+    "kind": "ok",
+    "text": "SET",
+    "n": -1,
+    "sql": "SET enable_nestloop = off"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Sort"
+     ],
+     [
+      "  Sort Key: r.rental_id"
+     ],
+     [
+      "  ->  Hash Join"
+     ],
+     [
+      "        Hash Cond: ((r.station_id)::text = (s.station_id)::text)"
+     ],
+     [
+      "        ->  Index Scan using rental_pkey on rental r"
+     ],
+     [
+      "              Index Cond: ((tenant_id)::text = 'A'::text)"
+     ],
+     [
+      "              Filter: (fee_krw >= 900)"
+     ],
+     [
+      "        ->  Hash"
+     ],
+     [
+      "              ->  Bitmap Heap Scan on station s"
+     ],
+     [
+      "                    Recheck Cond: ((tenant_id)::text = 'A'::text)"
+     ],
+     [
+      "                    ->  Bitmap Index Scan on station_pkey"
+     ],
+     [
+      "                          Index Cond: ((tenant_id)::text = 'A'::text)"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (COSTS OFF) SELECT r.rental_id, s.name_ko FROM rental AS r JOIN station AS s ON s.tenant_id = r.tenant_id AND s.station_id = r.station_id WHERE r.tenant_id = 'A' AND r.fee_krw >= 900 ORDER BY "
+   },
+   {
+    "kind": "ok",
+    "text": "RESET",
+    "n": -1,
+    "sql": "RESET enable_nestloop"
+   }
+  ],
+  "12-11": [
+   {
+    "kind": "rows",
+    "cols": [
+     "backend_type",
+     "datname",
+     "state",
+     "query"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "autovacuum launcher",
+      null,
+      null,
+      ""
+     ],
+     [
+      "background writer",
+      null,
+      null,
+      ""
+     ],
+     [
+      "checkpointer",
+      null,
+      null,
+      ""
+     ],
+     [
+      "client backend",
+      "dblab",
+      "active",
+      "SELECT backend_type, datname, state, LEF"
+     ],
+     [
+      "logical replication launcher",
+      null,
+      null,
+      ""
+     ],
+     [
+      "walwriter",
+      null,
+      null,
+      ""
+     ]
+    ],
+    "tag": "SELECT 6",
+    "sql": "SELECT backend_type, datname, state, LEFT(query, 40) AS query FROM pg_stat_activity ORDER BY backend_type, datname"
+   }
+  ],
+  "12-12": [
+   {
+    "kind": "ok",
+    "text": "PREPARE",
+    "n": -1,
+    "sql": "PREPARE by_station (VARCHAR, VARCHAR) AS SELECT rental_id, fee_krw FROM rental WHERE tenant_id = $1 AND station_id = $2 ORDER BY rental_id"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R01",
+      "900"
+     ],
+     [
+      "R02",
+      "1000"
+     ],
+     [
+      "R03",
+      "1000"
+     ],
+     [
+      "R07",
+      "700"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "EXECUTE by_station('A', 'S1')"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R04",
+      "500"
+     ],
+     [
+      "R05",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "EXECUTE by_station('A', 'S2')"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "name",
+     "custom_plans",
+     "generic_plans"
+    ],
+    "num": [
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "by_station",
+      "2",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT name, custom_plans, generic_plans FROM pg_prepared_statements"
+   }
+  ],
+  "12-13": [
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE code_book (kind VARCHAR(10), val VARCHAR(10))"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 3",
+    "n": 3,
+    "sql": "INSERT INTO code_book VALUES ('num', '10'), ('txt', 'abc'), ('num', '3')"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR:  invalid input syntax for type integer: \"abc\"\n(SQLSTATE 22P02)",
+    "sql": "SELECT val FROM (SELECT val FROM code_book WHERE REPLACE(UPPER(TRIM(kind)), '-', '') = 'NUM') AS only_num WHERE CAST(val AS INTEGER) > 5"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Seq Scan on code_book"
+     ],
+     [
+      "  Filter: (((val)::integer > 5) AND (replace(upper(TRIM(BOTH FROM kind)), '-'::text, ''::text) = 'NUM'::text))"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (COSTS OFF) SELECT val FROM (SELECT val FROM code_book WHERE REPLACE(UPPER(TRIM(kind)), '-', '') = 'NUM') AS only_num WHERE CAST(val AS INTEGER) > 5"
+   }
+  ],
+  "12-15": [
+   {
+    "kind": "rows",
+    "cols": [
+     "val"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "10"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT val FROM code_book WHERE CASE WHEN REPLACE(UPPER(TRIM(kind)), '-', '') = 'NUM' THEN CAST(val AS DECIMAL(10, 0)) END > 5"
+   }
+  ],
+  "12-16": [
+   {
+    "kind": "error",
+    "text": "ERROR:  syntax error at or near \"FORM\"\n(SQLSTATE 42601)",
+    "sql": "SELECT * FORM station"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR:  column s.fee_krw does not exist\n(SQLSTATE 42703)",
+    "sql": "SELECT s.fee_krw FROM station s"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR:  division by zero\n(SQLSTATE 22012)",
+    "sql": "SELECT 10 / fee_krw FROM rental WHERE rental_id = 'R05'"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR:  operator does not exist: timestamp without time zone + integer\nHINT:  No operator matches the given name and argument types. You might need to add explicit type casts.\n(SQLSTATE 42883)",
+    "sql": "SELECT started_utc + 1 FROM rental"
+   }
+  ]
+ }
+}

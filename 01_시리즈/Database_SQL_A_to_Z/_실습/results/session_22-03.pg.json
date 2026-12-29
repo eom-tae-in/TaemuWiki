@@ -1,0 +1,37 @@
+{
+ "id": "22-03",
+ "title": "기다리지 않고 바로 답 받기",
+ "engine": "PostgreSQL 17.12",
+ "isolation": "READ COMMITTED (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT bike_id FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR UPDATE",
+   "result": "**B17**"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT bike_id FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR UPDATE NOWAIT",
+   "result": "**오류**: ERROR:  could not obtain lock on row in relation \"bike\" (SQLSTATE 55P03)"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT bike_id FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE' ORDER BY bike_id LIMIT 1 FOR UPDATE SKIP LOCKED",
+   "result": "**B18**"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  }
+ ]
+}

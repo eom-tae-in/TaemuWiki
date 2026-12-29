@@ -1,0 +1,53 @@
+{
+ "id": "22-13",
+ "title": "막고 있는 쪽은 놀고 있어요",
+ "engine": "PostgreSQL 17.12",
+ "isolation": "READ COMMITTED (기본값)",
+ "sessions": [
+  "A",
+  "B",
+  "C"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "UPDATE 1"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "C",
+   "sql": "SELECT pid, state, wait_event_type, left(query, 30) AS last_query FROM pg_stat_activity WHERE datname = 'dbbike' AND xact_start IS NOT NULL AND pid <> pg_backend_pid() ORDER BY xact_start",
+   "result": "(pid, state, wait_event_type, last_query)<br>2404, idle in transaction, Client, UPDATE bike SET bike_state='HE<br>2405, active, Lock, UPDATE bike SET bike_state='HE"
+  },
+  {
+   "s": "A",
+   "sql": "ROLLBACK",
+   "result": "ROLLBACK"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: UPDATE 1"
+  },
+  {
+   "s": "B",
+   "sql": "ROLLBACK",
+   "result": "ROLLBACK"
+  }
+ ]
+}

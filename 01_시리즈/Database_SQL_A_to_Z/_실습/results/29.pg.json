@@ -1,0 +1,205 @@
+{
+ "sig": "7be06626f5bae545",
+ "version": "17.12",
+ "results": {
+  "29-01": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "started_utc",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R037759",
+      "2026-02-07 12:38:00",
+      "1000"
+     ],
+     [
+      "R037758",
+      "2026-02-07 12:38:00",
+      "1000"
+     ],
+     [
+      "R037757",
+      "2026-02-07 12:36:00",
+      "1000"
+     ],
+     [
+      "R037756",
+      "2026-02-07 12:36:00",
+      "1000"
+     ],
+     [
+      "R037755",
+      "2026-02-07 12:34:00",
+      "1000"
+     ],
+     [
+      "R037754",
+      "2026-02-07 12:34:00",
+      "1000"
+     ],
+     [
+      "R037753",
+      "2026-02-07 12:32:00",
+      "1000"
+     ],
+     [
+      "R037752",
+      "2026-02-07 12:32:00",
+      "1000"
+     ],
+     [
+      "R037751",
+      "2026-02-07 12:30:00",
+      "1000"
+     ],
+     [
+      "R037749",
+      "2026-02-07 12:28:00",
+      "1000"
+     ],
+     [
+      "R037748",
+      "2026-02-07 12:28:00",
+      "1000"
+     ],
+     [
+      "R037747",
+      "2026-02-07 12:26:00",
+      "1000"
+     ],
+     [
+      "R037746",
+      "2026-02-07 12:26:00",
+      "1000"
+     ],
+     [
+      "R037745",
+      "2026-02-07 12:24:00",
+      "1000"
+     ],
+     [
+      "R037744",
+      "2026-02-07 12:24:00",
+      "1000"
+     ],
+     [
+      "R037743",
+      "2026-02-07 12:22:00",
+      "1000"
+     ],
+     [
+      "R037742",
+      "2026-02-07 12:22:00",
+      "1000"
+     ],
+     [
+      "R037741",
+      "2026-02-07 12:20:00",
+      "1000"
+     ],
+     [
+      "R037739",
+      "2026-02-07 12:18:00",
+      "1000"
+     ],
+     [
+      "R037738",
+      "2026-02-07 12:18:00",
+      "1000"
+     ]
+    ],
+    "tag": "SELECT 20",
+    "sql": "SELECT rental_id, started_utc, fee_krw FROM rental WHERE tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-02-01 00:00:00' AND started_utc < '2026-02-08 00:00:00"
+   }
+  ],
+  "29-03": [
+   {
+    "kind": "rows",
+    "cols": [
+     "indexname",
+     "cols"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "rental_pkey",
+      "(tenant_id, rental_id)"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT indexname, substring(indexdef FROM '\\(.*\\)') AS cols FROM pg_indexes WHERE tablename = 'rental'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "estimated_rows",
+     "n_mod_since_analyze",
+     "analyzed"
+    ],
+    "num": [
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "100000",
+      "0",
+      "t"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT n_live_tup AS estimated_rows, n_mod_since_analyze, last_analyze IS NOT NULL OR last_autoanalyze IS NOT NULL AS analyzed FROM pg_stat_user_tables WHERE relname = 'rental'"
+   }
+  ],
+  "29-07": [
+   {
+    "kind": "ok",
+    "text": "CREATE INDEX",
+    "n": -1,
+    "sql": "CREATE INDEX CONCURRENTLY idx_a ON rental (tenant_id, station_id, ride_state, started_utc, rental_id)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "index_name",
+     "indisvalid"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "rental_pkey",
+      "t"
+     ],
+     [
+      "idx_a",
+      "t"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT indexrelid::regclass AS index_name, indisvalid FROM pg_index WHERE indrelid = 'rental'::regclass"
+   },
+   {
+    "kind": "ok",
+    "text": "DROP INDEX",
+    "n": -1,
+    "sql": "DROP INDEX CONCURRENTLY idx_a"
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+# 교착: 서로 상대의 줄을 기다려요
+[db] dbbike
+[setup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7
+[steps]
+A> BEGIN;
+A> UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17';
+B> BEGIN;
+B> UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B18';
+A> UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B18';
+B> UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17';
+A> (대기가 끝날 때까지 기다림)
+B> (대기가 끝날 때까지 기다림)
+A> COMMIT;
+B> COMMIT;
+[cleanup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7

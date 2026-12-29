@@ -1,0 +1,47 @@
+{
+ "id": "21-12",
+ "title": "SELECT에는 7인데 UPDATE는 0행 (REPEATABLE READ)",
+ "engine": "MySQL 8.4.13",
+ "isolation": "REPEATABLE READ",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "(bike_state, version_no)<br>AVAILABLE, 7"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "(bike_state, version_no)<br>AVAILABLE, 7"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17' AND version_no=7",
+   "result": "0 rows affected"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "(bike_state, version_no)<br>AVAILABLE, 7"
+  },
+  {
+   "s": "B",
+   "sql": "ROLLBACK",
+   "result": "성공"
+  }
+ ]
+}

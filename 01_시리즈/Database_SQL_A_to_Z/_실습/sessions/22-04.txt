@@ -1,0 +1,18 @@
+# 기다리는 시간에 한도 두기 (1초)
+[db] dbbike
+[setup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7
+[steps]
+A> BEGIN;
+A> UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17';
+B> mysql: SET SESSION innodb_lock_wait_timeout = 1;
+B> pg: SET lock_timeout = '1s';
+B> BEGIN;
+B> UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B18';
+B> UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17';
+B> (대기가 끝날 때까지 기다림)
+B> SELECT bike_id, bike_state FROM bike WHERE tenant_id='A' ORDER BY bike_id;
+B> ROLLBACK;
+A> ROLLBACK;
+[cleanup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7

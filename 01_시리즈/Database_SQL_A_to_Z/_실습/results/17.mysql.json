@@ -1,0 +1,613 @@
+{
+ "sig": "c37f43b7ceeee78f",
+ "version": "8.4.13",
+ "results": {
+  "17-01": [
+   {
+    "kind": "rows",
+    "cols": [
+     "before_rows",
+     "after_rows",
+     "only_before",
+     "only_after"
+    ],
+    "num": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "1000",
+      "1000",
+      "0",
+      "0"
+     ]
+    ],
+    "sql": "WITH before_fix AS ( SELECT rental_id, fee_krw FROM rental WHERE CAST(started_utc AS DATE) = '2026-02-01' ), after_fix AS ( SELECT rental_id, fee_krw FROM rental WHERE started_utc >= '2026-02-01 00:00"
+   }
+  ],
+  "17-02": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "CREATE INDEX rental_started ON rental (started_utc)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Aggregate: count(0)  (cost=20115 rows=1) (actual time=29.2..29.2 rows=1 loops=1)\n    -> Filter: (cast(rental.started_utc as date) = '2026-02-01')  (cost=10110 rows=100053) (actual time=9.36..29.2 rows=1000 loops=1)\n        -> Covering index scan on rental using rental_started  (cost=10110 rows=100053) (actual time=0.201..21.3 rows=100000 loops=1)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT COUNT(*) FROM rental WHERE CAST(started_utc AS DATE) = '2026-02-01'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Aggregate: count(0)  (cost=317 rows=1) (actual time=0.328..0.328 rows=1 loops=1)\n    -> Filter: ((rental.started_utc >= TIMESTAMP'2026-02-01 00:00:00') and (rental.started_utc < TIMESTAMP'2026-02-02 00:00:00'))  (cost=217 rows=1000) (actual time=0.0343..0.277 rows=1000 loops=1)\n        -> Covering index range scan on rental using rental_started over ('2026-02-01 00:00:00' <= started_utc < '2026-02-02 00:00:00')  (cost=217 rows=1000) (actual time=0.0322..0.152 rows=1000 loops=1)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT COUNT(*) FROM rental WHERE started_utc >= '2026-02-01 00:00:00' AND started_utc < '2026-02-02 00:00:00'"
+   }
+  ],
+  "17-03": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "CREATE INDEX rental_day ON rental ((CAST(started_utc AS DATE)))"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Aggregate: count(0)  (cost=450 rows=1) (actual time=1.71..1.71 rows=1 loops=1)\n    -> Index lookup on rental using rental_day (cast(started_utc as date)='2026-02-01')  (cost=350 rows=1000) (actual time=0.198..1.67 rows=1000 loops=1)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT COUNT(*) FROM rental WHERE CAST(started_utc AS DATE) = '2026-02-01'"
+   }
+  ],
+  "17-04": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "DROP INDEX rental_day ON rental"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE locker_log ( log_id INTEGER PRIMARY KEY, locker_no VARCHAR(10) NOT NULL, KEY (locker_no) )"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 100000 rows affected (Records: 100000  Duplicates: 0  Warnings: 0)",
+    "n": 100000,
+    "sql": "INSERT INTO locker_log SELECT ROW_NUMBER() OVER (ORDER BY tenant_id, rental_id), CAST(MOD(CAST(SUBSTR(rental_id, 2) AS UNSIGNED), 5000) AS CHAR) FROM rental"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "Table",
+     "Op",
+     "Msg_type",
+     "Msg_text"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "dbperf.locker_log",
+      "analyze",
+      "status",
+      "OK"
+     ]
+    ],
+    "sql": "ANALYZE TABLE locker_log"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Aggregate: count(0)  (cost=11057 rows=1) (actual time=15.1..15.1 rows=1 loops=1)\n    -> Filter: (locker_log.locker_no = 7)  (cost=10057 rows=10001) (actual time=14.2..15.1 rows=20 loops=1)\n        -> Covering index scan on locker_log using locker_no  (cost=10057 rows=100008) (actual time=0.158..9.12 rows=100000 loops=1)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT COUNT(*) FROM locker_log WHERE locker_no = 7"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Aggregate: count(0)  (cost=4.28 rows=1) (actual time=0.0154..0.0154 rows=1 loops=1)\n    -> Covering index lookup on locker_log using locker_no (locker_no='7')  (cost=2.28 rows=20) (actual time=0.0107..0.0132 rows=20 loops=1)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT COUNT(*) FROM locker_log WHERE locker_no = '7'"
+   }
+  ],
+  "17-05": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 3 rows affected (Records: 3  Duplicates: 0  Warnings: 0)",
+    "n": 3,
+    "sql": "INSERT INTO locker_log VALUES (200001, '07'), (200002, '7호'), (200003, ' 7')"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "locker_no",
+     "row_count"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "7",
+      "20"
+     ],
+     [
+      " 7",
+      "1"
+     ],
+     [
+      "07",
+      "1"
+     ],
+     [
+      "7호",
+      "1"
+     ]
+    ],
+    "warnings": [
+     "Warning 1292: Truncated incorrect DOUBLE value: '7호'"
+    ],
+    "sql": "SELECT locker_no, COUNT(*) AS row_count FROM locker_log WHERE locker_no = 7 GROUP BY locker_no ORDER BY row_count DESC, locker_no"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "locker_no",
+     "row_count"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "7",
+      "20"
+     ]
+    ],
+    "sql": "SELECT locker_no, COUNT(*) AS row_count FROM locker_log WHERE locker_no = '7' GROUP BY locker_no"
+   }
+  ],
+  "17-07": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "CREATE INDEX rental_rider ON rental (rider_id)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Aggregate: count(0)  (cost=365 rows=1) (actual time=0.347..0.347 rows=1 loops=1)\n    -> Filter: (rental.rider_id like 'U25%')  (cost=254 rows=1111) (actual time=0.0257..0.293 rows=1111 loops=1)\n        -> Covering index range scan on rental using rental_rider over ('U25' <= rider_id <= 'U25????????????????????????????????????????????????????????????????????????????????????')  (cost=254 rows=1111) (actual time=0.024..0.191 rows=1111 loops=1)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT COUNT(*) FROM rental WHERE rider_id LIKE 'U25%'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Aggregate: count(0)  (cost=10789 rows=1) (actual time=26.9..26.9 rows=1 loops=1)\n    -> Filter: (rental.rider_id like '%25')  (cost=9720 rows=10683) (actual time=0.89..26.8 rows=1003 loops=1)\n        -> Covering index scan on rental using rental_rider  (cost=9720 rows=96160) (actual time=0.0634..19.2 rows=100000 loops=1)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT COUNT(*) FROM rental WHERE rider_id LIKE '%25'"
+   }
+  ],
+  "17-09": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE calendar (day_utc DATE PRIMARY KEY)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 7 rows affected (Records: 7  Duplicates: 0  Warnings: 0)",
+    "n": 7,
+    "sql": "INSERT INTO calendar VALUES ('2026-02-01'), ('2026-02-02'), ('2026-02-03'), ('2026-02-04'), ('2026-02-05'), ('2026-02-06'), ('2026-02-07')"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Table scan on <temporary>  (actual time=41.4..41.4 rows=7 loops=1)\n    -> Aggregate using temporary table  (actual time=41.4..41.4 rows=7 loops=1)\n        -> Left hash join (cast(r.started_utc as date) = c.day_utc)  (cost=68805 rows=673120) (actual time=33.6..40.2 rows=7000 loops=1)\n            -> Covering index scan on c using PRIMARY  (cost=0.95 rows=7) (actual time=0.00823..0.0139 rows=7 loops=1)\n            -> Hash\n                -> Covering index scan on r using rental_started  (cost=1389 rows=96160) (actual time=0.0959..14.7 rows=100000 loops=1)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT c.day_utc, COUNT(r.rental_id) AS rental_count FROM calendar AS c LEFT JOIN rental AS r ON CAST(r.started_utc AS DATE) = c.day_utc GROUP BY c.day_utc"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Group aggregate: count(r.rental_id)  (cost=134729 rows=7) (actual time=2.27..6.29 rows=7 loops=1)\n    -> Nested loop left join  (cost=67417 rows=673120) (actual time=0.0816..5.87 rows=7000 loops=1)\n        -> Covering index scan on c using PRIMARY  (cost=0.95 rows=7) (actual time=0.0132..0.0207 rows=7 loops=1)\n        -> Filter: ((r.started_utc >= cast(c.day_utc as datetime)) and (r.started_utc < cast((c.day_utc + interval '1' day) as datetime)))  (cost=1389 rows=96160) (actual time=0.0303..0.769 rows=1000 loops=7)\n            -> Index range scan on r (re-planned for each iteration)  (cost=1389 rows=96160) (actual time=0.0293..0.5 rows=1000 loops=7)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT c.day_utc, COUNT(r.rental_id) AS rental_count FROM calendar AS c LEFT JOIN rental AS r ON r.started_utc >= c.day_utc AND r.started_utc < c.day_utc + INTERVAL '1' DAY GROUP BY c."
+   }
+  ],
+  "17-11": [
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Filter: ((rental.rider_id = 'U258') or (rental.started_utc = TIMESTAMP'2026-02-01 00:00:00'))  (cost=55.5 rows=103) (actual time=0.0648..0.481 rows=103 loops=1)\n    -> Deduplicate rows sorted by row ID  (cost=55.5 rows=103) (actual time=0.0628..0.465 rows=103 loops=1)\n        -> Index range scan on rental using rental_rider over (rider_id = 'U258')  (cost=13.9 rows=101) (actual time=0.0359..0.0695 rows=101 loops=1)\n        -> Index range scan on rental using rental_started over (started_utc = '2026-02-01 00:00:00')  (cost=1.22 rows=2) (actual time=0.00981..0.0109 rows=2 loops=1)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT rental_id, fee_krw FROM rental WHERE rider_id = 'U258' OR started_utc = '2026-02-01 00:00:00'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Filter: ((rental.rider_id = 'U258') or (rental.fee_krw = 777))  (cost=9720 rows=9702) (actual time=0.133..26.3 rows=101 loops=1)\n    -> Table scan on rental  (cost=9720 rows=96160) (actual time=0.065..17 rows=100000 loops=1)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT rental_id, fee_krw FROM rental WHERE rider_id = 'U258' OR fee_krw = 777"
+   }
+  ],
+  "17-12": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE memo (tag VARCHAR(10), owner VARCHAR(10))"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 6 rows affected (Records: 6  Duplicates: 0  Warnings: 0)",
+    "n": 6,
+    "sql": "INSERT INTO memo VALUES ('빨강', '민지'), ('빨강', '민지'), ('빨강', '준호'), ('파랑', '민지'), ('파랑', NULL), (NULL, '민지')"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "how",
+     "row_count"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "OR",
+      "5"
+     ],
+     [
+      "UNION ALL",
+      "7"
+     ],
+     [
+      "UNION",
+      "4"
+     ],
+     [
+      "NOT으로 제외",
+      "4"
+     ],
+     [
+      "NULL까지 처리",
+      "5"
+     ]
+    ],
+    "sql": "SELECT 'OR' AS how, COUNT(*) AS row_count FROM memo WHERE tag = '빨강' OR owner = '민지' UNION ALL SELECT 'UNION ALL', COUNT(*) FROM ( SELECT tag, owner FROM memo WHERE tag = '빨강' UNION ALL SELECT tag, ow"
+   }
+  ],
+  "17-13": [
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Table scan on <temporary>  (actual time=137..137 rows=4 loops=1)\n    -> Aggregate using temporary table  (actual time=137..137 rows=4 loops=1)\n        -> Nested loop inner join  (cost=43376 rows=96160) (actual time=0.0576..67 rows=100000 loops=1)\n            -> Table scan on r  (cost=9720 rows=96160) (actual time=0.0508..24.9 rows=100000 loops=1)\n            -> Single-row index lookup on s using PRIMARY (tenant_id=r.tenant_id, station_id=r.station_id)  (cost=0.25 rows=1) (actual time=193e-6..227e-6 rows=1 loops=100000)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT s.name_ko, COUNT(*) AS rental_count, SUM(r.fee_krw) AS fee_sum FROM rental AS r JOIN station AS s ON s.tenant_id = r.tenant_id AND s.station_id = r.station_id GROUP BY s.tenant_"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Nested loop inner join  (cost=963 rows=12) (actual time=188..188 rows=4 loops=1)\n    -> Table scan on s  (cost=0.65 rows=4) (actual time=0.0283..0.0334 rows=4 loops=1)\n    -> Index lookup on g using <auto_key0> (tenant_id=s.tenant_id, station_id=s.station_id)  (cost=19337..19601 rows=962) (actual time=47..47 rows=1 loops=4)\n        -> Materialize  (cost=19337..19337 rows=3) (actual time=188..188 rows=4 loops=1)\n            -> Group aggregate: count(0), sum(rental.fee_krw)  (cost=19336 rows=3) (actual time=88.9..188 rows=4 loops=1)\n                -> Index scan on rental using tenant_id  (cost=9720 rows=96160) (actual time=0.865..177 rows=100000 loops=1)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT s.name_ko, g.rental_count, g.fee_sum FROM ( SELECT tenant_id, station_id, COUNT(*) AS rental_count, SUM(fee_krw) AS fee_sum FROM rental GROUP BY tenant_id, station_id ) AS g JOI"
+   }
+  ],
+  "17-14": [
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Filter: (rental.rider_id = 'U258')  (cost=10682 rows=1001) (actual time=38.6..320 rows=1 loops=1)\n    -> Group aggregate: count(0)  (cost=10682 rows=1001) (actual time=1.04..319 rows=997 loops=1)\n        -> Filter: (rental.ride_state = 'CLOSED')  (cost=9720 rows=9616) (actual time=1.02..310 rows=90000 loops=1)\n            -> Index scan on rental using rental_rider  (cost=9720 rows=96160) (actual time=1.01..297 rows=100000 loops=1)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT rider_id, COUNT(*) AS ride_count FROM rental WHERE ride_state = 'CLOSED' GROUP BY rider_id HAVING rider_id = 'U258'"
+   }
+  ],
+  "17-16": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "CREATE INDEX rental_rider_started ON rental (rider_id, started_utc)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Index lookup on rental using rental_rider_started (rider_id='U258') (reverse)  (cost=35.4 rows=101) (actual time=0.108..0.549 rows=101 loops=1)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT * FROM rental WHERE rider_id = 'U258' ORDER BY started_utc DESC"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Covering index lookup on rental using rental_rider_started (rider_id='U258') (reverse)  (cost=13.9 rows=101) (actual time=0.0143..0.0527 rows=101 loops=1)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT rider_id, started_utc FROM rental WHERE rider_id = 'U258' ORDER BY started_utc DESC"
+   }
+  ],
+  "17-17": [
+   {
+    "kind": "rows",
+    "cols": [
+     "original"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "10000"
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS original FROM rental WHERE COALESCE(fee_krw, 0) < 500"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "wrong_fix"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "0"
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS wrong_fix FROM rental WHERE fee_krw < 500"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "right_fix"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "10000"
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS right_fix FROM rental WHERE fee_krw < 500 OR fee_krw IS NULL"
+   }
+  ],
+  "17-18": [
+   {
+    "kind": "rows",
+    "cols": [
+     "kst_day_count"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "1000"
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS kst_day_count FROM rental WHERE started_utc >= '2026-01-31 15:00:00' AND started_utc < '2026-02-01 15:00:00'"
+   }
+  ],
+  "17-19": [
+   {
+    "kind": "rows",
+    "cols": [
+     "slow_count"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "1000"
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS slow_count FROM rental WHERE CAST(started_utc + INTERVAL 9 HOUR AS DATE) = '2026-02-01'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Aggregate: count(0)  (cost=317 rows=1) (actual time=0.509..0.509 rows=1 loops=1)\n    -> Filter: ((rental.started_utc >= TIMESTAMP'2026-01-31 15:00:00') and (rental.started_utc < TIMESTAMP'2026-02-01 15:00:00'))  (cost=217 rows=1000) (actual time=0.033..0.452 rows=1000 loops=1)\n        -> Covering index range scan on rental using rental_started over ('2026-01-31 15:00:00' <= started_utc < '2026-02-01 15:00:00')  (cost=217 rows=1000) (actual time=0.0302..0.228 rows=1000 loops=1)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT COUNT(*) FROM rental WHERE started_utc >= '2026-01-31 15:00:00' AND started_utc < '2026-02-01 15:00:00'"
+   }
+  ],
+  "17-20": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "INSERT INTO station VALUES ('A', 'S9', '새 대여소')"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "name_ko",
+     "rental_count"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "가람역",
+      "3360"
+     ],
+     [
+      "도서관",
+      "2240"
+     ],
+     [
+      "새 대여소",
+      "0"
+     ],
+     [
+      "강변",
+      "840"
+     ],
+     [
+      "나루",
+      "560"
+     ]
+    ],
+    "sql": "SELECT s.name_ko, COUNT(r.rental_id) AS rental_count FROM station AS s LEFT JOIN rental AS r ON r.tenant_id = s.tenant_id AND r.station_id = s.station_id AND r.started_utc >= '2026-02-01' AND r.starte"
+   }
+  ]
+ }
+}

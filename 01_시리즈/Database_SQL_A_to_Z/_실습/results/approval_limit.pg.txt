@@ -1,0 +1,2 @@
+PostgreSQL 17.12
+시도 3번, 응답 503 TRY_AGAIN, 승인 0건, B17 AVAILABLE·13

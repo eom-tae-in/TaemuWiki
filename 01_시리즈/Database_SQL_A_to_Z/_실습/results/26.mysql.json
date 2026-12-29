@@ -1,0 +1,384 @@
+{
+ "sig": "5f2c82bb5384849c",
+ "version": "8.4.13",
+ "results": {
+  "26-01": [
+   {
+    "kind": "error",
+    "text": "ERROR 1503 (HY000): A PRIMARY KEY must include all columns in the table's partitioning function (prefixed columns are not considered).",
+    "sql": "CREATE TABLE ride_p ( tenant_id VARCHAR(8) NOT NULL, rental_id VARCHAR(24) NOT NULL, started_utc DATETIME NOT NULL, PRIMARY KEY (tenant_id, rental_id) ) PARTITION BY RANGE COLUMNS (started_utc) ( PART"
+   }
+  ],
+  "26-02": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE ride_p ( tenant_id VARCHAR(8) NOT NULL, rental_id VARCHAR(24) NOT NULL, station_id VARCHAR(8) NOT NULL, started_utc DATETIME NOT NULL, ride_state VARCHAR(10) NOT NULL, fee_krw INTEGER, PR"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 100000 rows affected (Records: 100000  Duplicates: 0  Warnings: 0)",
+    "n": 100000,
+    "sql": "INSERT INTO ride_p SELECT tenant_id, rental_id, station_id, started_utc, ride_state, fee_krw FROM rental"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "Table",
+     "Op",
+     "Msg_type",
+     "Msg_text"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "dbperf.ride_p",
+      "analyze",
+      "status",
+      "OK"
+     ]
+    ],
+    "sql": "ANALYZE TABLE ride_p"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "id",
+     "select_type",
+     "table",
+     "partitions",
+     "type",
+     "possible_keys",
+     "key",
+     "key_len",
+     "ref",
+     "rows",
+     "filtered",
+     "Extra"
+    ],
+    "num": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "1",
+      "SIMPLE",
+      "ride_p",
+      "p03",
+      "index",
+      "PRIMARY",
+      "PRIMARY",
+      "137",
+      null,
+      "31284",
+      "11.11",
+      "Using where; Using index"
+     ]
+    ],
+    "sql": "EXPLAIN SELECT COUNT(*) FROM ride_p WHERE started_utc >= '2026-03-01' AND started_utc < '2026-03-08'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "id",
+     "select_type",
+     "table",
+     "partitions",
+     "type",
+     "possible_keys",
+     "key",
+     "key_len",
+     "ref",
+     "rows",
+     "filtered",
+     "Extra"
+    ],
+    "num": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "1",
+      "SIMPLE",
+      "ride_p",
+      "p01,p02,p03,p04",
+      "index",
+      null,
+      "PRIMARY",
+      "137",
+      null,
+      "100692",
+      "100.00",
+      "Using where; Using index"
+     ]
+    ],
+    "sql": "EXPLAIN SELECT COUNT(*) FROM ride_p WHERE DATE_FORMAT(started_utc, '%Y-%m') = '2026-03'"
+   }
+  ],
+  "26-04": [
+   {
+    "kind": "rows",
+    "cols": [
+     "name",
+     "file_size"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "dbperf/ride_p#p#p01",
+      "10485760"
+     ],
+     [
+      "dbperf/ride_p#p#p02",
+      "9437184"
+     ],
+     [
+      "dbperf/ride_p#p#p03",
+      "10485760"
+     ],
+     [
+      "dbperf/ride_p#p#p04",
+      "2097152"
+     ]
+    ],
+    "sql": "SELECT name, file_size FROM information_schema.innodb_tablespaces WHERE name LIKE 'dbperf/ride\\_p#%' ORDER BY name"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "ALTER TABLE ride_p DROP PARTITION p01"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "name",
+     "file_size"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "dbperf/ride_p#p#p02",
+      "9437184"
+     ],
+     [
+      "dbperf/ride_p#p#p03",
+      "10485760"
+     ],
+     [
+      "dbperf/ride_p#p#p04",
+      "2097152"
+     ]
+    ],
+    "sql": "SELECT name, file_size FROM information_schema.innodb_tablespaces WHERE name LIKE 'dbperf/ride\\_p#%' ORDER BY name"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "left_rows"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "69000"
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS left_rows FROM ride_p"
+   }
+  ],
+  "26-05": [
+   {
+    "kind": "error",
+    "text": "ERROR 1526 (HY000): Table has no partition for value from column_list",
+    "sql": "INSERT INTO ride_p VALUES ('A', 'R999999', 'S1', '2026-05-02', 'OPEN', NULL)"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 1506 (HY000): Foreign keys are not yet supported in conjunction with partitioning",
+    "sql": "ALTER TABLE ride_p ADD FOREIGN KEY (tenant_id, station_id) REFERENCES station (tenant_id, station_id)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "id",
+     "select_type",
+     "table",
+     "partitions",
+     "type",
+     "possible_keys",
+     "key",
+     "key_len",
+     "ref",
+     "rows",
+     "filtered",
+     "Extra"
+    ],
+    "num": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "1",
+      "SIMPLE",
+      "ride_p",
+      "p02,p03,p04",
+      "ref",
+      "PRIMARY",
+      "PRIMARY",
+      "132",
+      "const,const",
+      "1",
+      "100.00",
+      "Using index"
+     ]
+    ],
+    "sql": "EXPLAIN SELECT COUNT(*) FROM ride_p WHERE tenant_id = 'A' AND rental_id = 'R037759'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "DROP TABLE ride_p"
+   }
+  ],
+  "26-07": [
+   {
+    "kind": "rows",
+    "cols": [
+     "server_no",
+     "rentals"
+    ],
+    "num": [
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "1",
+      "20000"
+     ],
+     [
+      "3",
+      "80000"
+     ]
+    ],
+    "sql": "SELECT MOD(CRC32(tenant_id), 4) AS server_no, COUNT(*) AS rentals FROM rental GROUP BY server_no ORDER BY server_no"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "server_no",
+     "rentals"
+    ],
+    "num": [
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "0",
+      "25008"
+     ],
+     [
+      "1",
+      "25038"
+     ],
+     [
+      "2",
+      "24910"
+     ],
+     [
+      "3",
+      "25044"
+     ]
+    ],
+    "sql": "SELECT MOD(CRC32(CONCAT(tenant_id, rider_id)), 4) AS server_no, COUNT(*) AS rentals FROM rental GROUP BY server_no ORDER BY server_no"
+   }
+  ],
+  "26-08": [
+   {
+    "kind": "rows",
+    "cols": [
+     "total",
+     "moved_by_modulo"
+    ],
+    "num": [
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "80000",
+      "63991"
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS total, SUM(MOD(CRC32(rental_id), 4) <> MOD(CRC32(rental_id), 5)) AS moved_by_modulo FROM rental WHERE tenant_id = 'A'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "total",
+     "moved_by_slot"
+    ],
+    "num": [
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "80000",
+      "16009"
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS total, SUM(MOD(FLOOR(slot / 4), 5) = 0) AS moved_by_slot FROM ( SELECT MOD(CRC32(rental_id), 1000) AS slot FROM rental WHERE tenant_id = 'A' ) AS s"
+   }
+  ]
+ }
+}

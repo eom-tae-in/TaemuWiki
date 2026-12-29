@@ -1,0 +1,2064 @@
+{
+ "sig": "9dcb44b2371ff176",
+ "version": "17.12",
+ "results": {
+  "W1-01": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "name_ko"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "S1",
+      "가람역"
+     ],
+     [
+      "S2",
+      "도서관"
+     ],
+     [
+      "S3",
+      "시청"
+     ],
+     [
+      "S4",
+      "공원"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT station_id, name_ko FROM station WHERE tenant_id = 'A' ORDER BY station_id"
+   }
+  ],
+  "W1-01~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "name_ko"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "S1",
+      "가람역"
+     ],
+     [
+      "S2",
+      "도서관"
+     ],
+     [
+      "S3",
+      "시청"
+     ],
+     [
+      "S4",
+      "공원"
+     ],
+     [
+      "S5",
+      "강변"
+     ]
+    ],
+    "tag": "SELECT 5",
+    "sql": "SELECT station_id, name_ko FROM station WHERE tenant_id = 'A' ORDER BY station_id"
+   }
+  ],
+  "W1-01x": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "name_ko"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "S1",
+      "가람역"
+     ],
+     [
+      "S1",
+      "강변"
+     ],
+     [
+      "S2",
+      "도서관"
+     ],
+     [
+      "S3",
+      "시청"
+     ],
+     [
+      "S4",
+      "공원"
+     ]
+    ],
+    "tag": "SELECT 5",
+    "sql": "SELECT station_id, name_ko FROM station ORDER BY station_id, tenant_id"
+   }
+  ],
+  "W1-01x~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "name_ko"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "S1",
+      "가람역"
+     ],
+     [
+      "S1",
+      "강변"
+     ],
+     [
+      "S1",
+      "항구"
+     ],
+     [
+      "S2",
+      "도서관"
+     ],
+     [
+      "S2",
+      "시장"
+     ],
+     [
+      "S3",
+      "시청"
+     ],
+     [
+      "S4",
+      "공원"
+     ],
+     [
+      "S5",
+      "강변"
+     ]
+    ],
+    "tag": "SELECT 8",
+    "sql": "SELECT station_id, name_ko FROM station ORDER BY station_id, tenant_id"
+   }
+  ],
+  "W1-01c": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "name_ko"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "S1",
+      "가람역"
+     ],
+     [
+      "S4",
+      "공원"
+     ],
+     [
+      "S2",
+      "도서관"
+     ],
+     [
+      "S3",
+      "시청"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT station_id, name_ko FROM station WHERE tenant_id = 'A' ORDER BY name_ko COLLATE \"ko-x-icu\""
+   }
+  ],
+  "W1-01c~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "name_ko"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "S1",
+      "가람역"
+     ],
+     [
+      "S5",
+      "강변"
+     ],
+     [
+      "S4",
+      "공원"
+     ],
+     [
+      "S2",
+      "도서관"
+     ],
+     [
+      "S3",
+      "시청"
+     ]
+    ],
+    "tag": "SELECT 5",
+    "sql": "SELECT station_id, name_ko FROM station WHERE tenant_id = 'A' ORDER BY name_ko COLLATE \"ko-x-icu\""
+   }
+  ],
+  "W1-02": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "station_id",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R02",
+      "S1",
+      "1000"
+     ],
+     [
+      "R03",
+      "S1",
+      "1000"
+     ],
+     [
+      "R01",
+      "S1",
+      "900"
+     ],
+     [
+      "R07",
+      "S1",
+      "700"
+     ],
+     [
+      "R04",
+      "S2",
+      "500"
+     ]
+    ],
+    "tag": "SELECT 5",
+    "sql": "SELECT rental_id, station_id, fee_krw FROM rental WHERE tenant_id = 'A' AND ride_state = 'CLOSED' AND fee_krw BETWEEN 500 AND 1000 ORDER BY fee_krw DESC, rental_id"
+   }
+  ],
+  "W1-02~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "station_id",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R09",
+      "S1",
+      "800"
+     ],
+     [
+      "R08",
+      "S1",
+      "700"
+     ],
+     [
+      "R12",
+      "S3",
+      "700"
+     ],
+     [
+      "R07",
+      "S3",
+      "500"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT rental_id, station_id, fee_krw FROM rental WHERE tenant_id = 'A' AND ride_state = 'CLOSED' AND fee_krw BETWEEN 500 AND 1000 ORDER BY fee_krw DESC, rental_id"
+   }
+  ],
+  "W1-02x": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "station_id",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R01",
+      "S1",
+      "900"
+     ],
+     [
+      "R07",
+      "S1",
+      "700"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT rental_id, station_id, fee_krw FROM rental WHERE tenant_id = 'A' AND ride_state = 'CLOSED' AND fee_krw > 500 AND fee_krw < 1000 ORDER BY fee_krw DESC, rental_id"
+   }
+  ],
+  "W1-02x~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "station_id",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R09",
+      "S1",
+      "800"
+     ],
+     [
+      "R08",
+      "S1",
+      "700"
+     ],
+     [
+      "R12",
+      "S3",
+      "700"
+     ]
+    ],
+    "tag": "SELECT 3",
+    "sql": "SELECT rental_id, station_id, fee_krw FROM rental WHERE tenant_id = 'A' AND ride_state = 'CLOSED' AND fee_krw > 500 AND fee_krw < 1000 ORDER BY fee_krw DESC, rental_id"
+   }
+  ],
+  "W1-03": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "fee_kind"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R01",
+      "유료"
+     ],
+     [
+      "R02",
+      "유료"
+     ],
+     [
+      "R03",
+      "유료"
+     ],
+     [
+      "R04",
+      "유료"
+     ],
+     [
+      "R05",
+      "무료"
+     ],
+     [
+      "R06",
+      "미정"
+     ],
+     [
+      "R07",
+      "유료"
+     ]
+    ],
+    "tag": "SELECT 7",
+    "sql": "SELECT rental_id, CASE WHEN fee_krw IS NULL THEN '미정' WHEN fee_krw = 0 THEN '무료' ELSE '유료' END AS fee_kind FROM rental WHERE tenant_id = 'A' ORDER BY rental_id"
+   }
+  ],
+  "W1-03~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "fee_kind"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R01",
+      "유료"
+     ],
+     [
+      "R02",
+      "유료"
+     ],
+     [
+      "R03",
+      "유료"
+     ],
+     [
+      "R04",
+      "유료"
+     ],
+     [
+      "R05",
+      "무료"
+     ],
+     [
+      "R06",
+      "미정"
+     ],
+     [
+      "R07",
+      "유료"
+     ],
+     [
+      "R08",
+      "유료"
+     ],
+     [
+      "R09",
+      "유료"
+     ],
+     [
+      "R10",
+      "유료"
+     ],
+     [
+      "R11",
+      "미정"
+     ],
+     [
+      "R12",
+      "유료"
+     ]
+    ],
+    "tag": "SELECT 12",
+    "sql": "SELECT rental_id, CASE WHEN fee_krw IS NULL THEN '미정' WHEN fee_krw = 0 THEN '무료' ELSE '유료' END AS fee_kind FROM rental WHERE tenant_id = 'A' ORDER BY rental_id"
+   }
+  ],
+  "W1-03x": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "fee_kind"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R01",
+      "유료"
+     ],
+     [
+      "R02",
+      "유료"
+     ],
+     [
+      "R03",
+      "유료"
+     ],
+     [
+      "R04",
+      "유료"
+     ],
+     [
+      "R05",
+      "무료"
+     ],
+     [
+      "R06",
+      "유료"
+     ],
+     [
+      "R07",
+      "유료"
+     ]
+    ],
+    "tag": "SELECT 7",
+    "sql": "SELECT rental_id, CASE fee_krw WHEN NULL THEN '미정' WHEN 0 THEN '무료' ELSE '유료' END AS fee_kind FROM rental WHERE tenant_id = 'A' ORDER BY rental_id"
+   }
+  ],
+  "W1-03x~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "fee_kind"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R01",
+      "유료"
+     ],
+     [
+      "R02",
+      "유료"
+     ],
+     [
+      "R03",
+      "유료"
+     ],
+     [
+      "R04",
+      "유료"
+     ],
+     [
+      "R05",
+      "무료"
+     ],
+     [
+      "R06",
+      "유료"
+     ],
+     [
+      "R07",
+      "유료"
+     ],
+     [
+      "R08",
+      "유료"
+     ],
+     [
+      "R09",
+      "유료"
+     ],
+     [
+      "R10",
+      "유료"
+     ],
+     [
+      "R11",
+      "유료"
+     ],
+     [
+      "R12",
+      "유료"
+     ]
+    ],
+    "tag": "SELECT 12",
+    "sql": "SELECT rental_id, CASE fee_krw WHEN NULL THEN '미정' WHEN 0 THEN '무료' ELSE '유료' END AS fee_kind FROM rental WHERE tenant_id = 'A' ORDER BY rental_id"
+   }
+  ],
+  "W1-04": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "started_utc",
+     "started_kst"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R02",
+      "2026-05-17 15:00:00",
+      "2026-05-18 00:00:00"
+     ],
+     [
+      "R03",
+      "2026-05-18 00:00:00",
+      "2026-05-18 09:00:00"
+     ],
+     [
+      "R04",
+      "2026-05-18 00:00:00",
+      "2026-05-18 09:00:00"
+     ],
+     [
+      "R06",
+      "2026-05-18 06:00:00",
+      "2026-05-18 15:00:00"
+     ],
+     [
+      "R05",
+      "2026-05-18 14:59:59",
+      "2026-05-18 23:59:59"
+     ]
+    ],
+    "tag": "SELECT 5",
+    "sql": "SELECT rental_id, started_utc, started_utc + INTERVAL '9' HOUR AS started_kst FROM rental WHERE tenant_id = 'A' AND started_utc >= '2026-05-17 15:00:00' AND started_utc < '2026-05-18 15:00:00' ORDER B"
+   }
+  ],
+  "W1-04~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "started_utc",
+     "started_kst"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R02",
+      "2026-05-17 15:00:00",
+      "2026-05-18 00:00:00"
+     ],
+     [
+      "R03",
+      "2026-05-18 00:00:00",
+      "2026-05-18 09:00:00"
+     ],
+     [
+      "R04",
+      "2026-05-18 00:00:00",
+      "2026-05-18 09:00:00"
+     ],
+     [
+      "R05",
+      "2026-05-18 00:00:00",
+      "2026-05-18 09:00:00"
+     ],
+     [
+      "R06",
+      "2026-05-18 06:00:00",
+      "2026-05-18 15:00:00"
+     ],
+     [
+      "R07",
+      "2026-05-18 14:59:59",
+      "2026-05-18 23:59:59"
+     ]
+    ],
+    "tag": "SELECT 6",
+    "sql": "SELECT rental_id, started_utc, started_utc + INTERVAL '9' HOUR AS started_kst FROM rental WHERE tenant_id = 'A' AND started_utc >= '2026-05-17 15:00:00' AND started_utc < '2026-05-18 15:00:00' ORDER B"
+   }
+  ],
+  "W1-04x": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "started_utc"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R02",
+      "2026-05-17 15:00:00"
+     ],
+     [
+      "R03",
+      "2026-05-18 00:00:00"
+     ],
+     [
+      "R04",
+      "2026-05-18 00:00:00"
+     ],
+     [
+      "R06",
+      "2026-05-18 06:00:00"
+     ],
+     [
+      "R05",
+      "2026-05-18 14:59:59"
+     ],
+     [
+      "R07",
+      "2026-05-18 15:00:00"
+     ]
+    ],
+    "tag": "SELECT 6",
+    "sql": "SELECT rental_id, started_utc FROM rental WHERE tenant_id = 'A' AND started_utc BETWEEN '2026-05-17 15:00:00' AND '2026-05-18 15:00:00' ORDER BY started_utc, rental_id"
+   }
+  ],
+  "W1-04x~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "started_utc"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R02",
+      "2026-05-17 15:00:00"
+     ],
+     [
+      "R03",
+      "2026-05-18 00:00:00"
+     ],
+     [
+      "R04",
+      "2026-05-18 00:00:00"
+     ],
+     [
+      "R05",
+      "2026-05-18 00:00:00"
+     ],
+     [
+      "R06",
+      "2026-05-18 06:00:00"
+     ],
+     [
+      "R07",
+      "2026-05-18 14:59:59"
+     ],
+     [
+      "R08",
+      "2026-05-18 15:00:00"
+     ]
+    ],
+    "tag": "SELECT 7",
+    "sql": "SELECT rental_id, started_utc FROM rental WHERE tenant_id = 'A' AND started_utc BETWEEN '2026-05-17 15:00:00' AND '2026-05-18 15:00:00' ORDER BY started_utc, rental_id"
+   }
+  ],
+  "W1-05": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "rider_id"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "A",
+      "U1"
+     ],
+     [
+      "A",
+      "U2"
+     ],
+     [
+      "A",
+      "U3"
+     ],
+     [
+      "A",
+      "U4"
+     ],
+     [
+      "B",
+      "U1"
+     ]
+    ],
+    "tag": "SELECT 5",
+    "sql": "SELECT DISTINCT tenant_id, rider_id FROM rental ORDER BY tenant_id, rider_id"
+   }
+  ],
+  "W1-05~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "rider_id"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "A",
+      "U1"
+     ],
+     [
+      "A",
+      "U2"
+     ],
+     [
+      "A",
+      "U3"
+     ],
+     [
+      "A",
+      "U4"
+     ],
+     [
+      "A",
+      "U5"
+     ],
+     [
+      "B",
+      "U1"
+     ],
+     [
+      "B",
+      "U2"
+     ],
+     [
+      "B",
+      "U9"
+     ]
+    ],
+    "tag": "SELECT 8",
+    "sql": "SELECT DISTINCT tenant_id, rider_id FROM rental ORDER BY tenant_id, rider_id"
+   }
+  ],
+  "W1-05x": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rider_id"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "U1"
+     ],
+     [
+      "U2"
+     ],
+     [
+      "U3"
+     ],
+     [
+      "U4"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT DISTINCT rider_id FROM rental ORDER BY rider_id"
+   }
+  ],
+  "W1-05x~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rider_id"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "U1"
+     ],
+     [
+      "U2"
+     ],
+     [
+      "U3"
+     ],
+     [
+      "U4"
+     ],
+     [
+      "U5"
+     ],
+     [
+      "U9"
+     ]
+    ],
+    "tag": "SELECT 6",
+    "sql": "SELECT DISTINCT rider_id FROM rental ORDER BY rider_id"
+   }
+  ],
+  "W1-06": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "started_utc"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R04",
+      "2026-05-18 00:00:00"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT rental_id, started_utc FROM rental WHERE tenant_id = 'A' AND ride_state = 'CLOSED' AND started_utc < '2026-05-18 09:00:00' ORDER BY started_utc DESC, rental_id DESC LIMIT 1"
+   }
+  ],
+  "W1-06~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "started_utc"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R05",
+      "2026-05-18 00:00:00"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT rental_id, started_utc FROM rental WHERE tenant_id = 'A' AND ride_state = 'CLOSED' AND started_utc < '2026-05-18 09:00:00' ORDER BY started_utc DESC, rental_id DESC LIMIT 1"
+   }
+  ],
+  "W1-06x": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "started_utc"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R03",
+      "2026-05-18 00:00:00"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT rental_id, started_utc FROM rental WHERE tenant_id = 'A' AND ride_state = 'CLOSED' AND started_utc < '2026-05-18 09:00:00' ORDER BY started_utc DESC LIMIT 1"
+   }
+  ],
+  "W1-06x~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "started_utc"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R03",
+      "2026-05-18 00:00:00"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT rental_id, started_utc FROM rental WHERE tenant_id = 'A' AND ride_state = 'CLOSED' AND started_utc < '2026-05-18 09:00:00' ORDER BY started_utc DESC LIMIT 1"
+   }
+  ],
+  "W1-07": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "started_count",
+     "closed_count",
+     "billed_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "4",
+      "4",
+      "3600"
+     ],
+     [
+      "S2",
+      "2",
+      "2",
+      "500"
+     ],
+     [
+      "S3",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 3",
+    "sql": "SELECT station_id, COUNT(*) AS started_count, COUNT(fee_krw) AS closed_count, COALESCE(SUM(fee_krw), 0) AS billed_krw FROM rental WHERE tenant_id = 'A' GROUP BY station_id ORDER BY station_id"
+   }
+  ],
+  "W1-07~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "started_count",
+     "closed_count",
+     "billed_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "5",
+      "5",
+      "5700"
+     ],
+     [
+      "S2",
+      "3",
+      "2",
+      "1500"
+     ],
+     [
+      "S3",
+      "3",
+      "2",
+      "1200"
+     ],
+     [
+      "S5",
+      "1",
+      "1",
+      "2000"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT station_id, COUNT(*) AS started_count, COUNT(fee_krw) AS closed_count, COALESCE(SUM(fee_krw), 0) AS billed_krw FROM rental WHERE tenant_id = 'A' GROUP BY station_id ORDER BY station_id"
+   }
+  ],
+  "W1-07x": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "started_count",
+     "closed_count",
+     "billed_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "4",
+      "4",
+      "3600"
+     ],
+     [
+      "S2",
+      "2",
+      "2",
+      "500"
+     ],
+     [
+      "S3",
+      "1",
+      "1",
+      null
+     ]
+    ],
+    "tag": "SELECT 3",
+    "sql": "SELECT station_id, COUNT(*) AS started_count, COUNT(*) AS closed_count, SUM(fee_krw) AS billed_krw FROM rental WHERE tenant_id = 'A' GROUP BY station_id ORDER BY station_id"
+   }
+  ],
+  "W1-07x~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "started_count",
+     "closed_count",
+     "billed_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "5",
+      "5",
+      "5700"
+     ],
+     [
+      "S2",
+      "3",
+      "3",
+      "1500"
+     ],
+     [
+      "S3",
+      "3",
+      "3",
+      "1200"
+     ],
+     [
+      "S5",
+      "1",
+      "1",
+      "2000"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT station_id, COUNT(*) AS started_count, COUNT(*) AS closed_count, SUM(fee_krw) AS billed_krw FROM rental WHERE tenant_id = 'A' GROUP BY station_id ORDER BY station_id"
+   }
+  ],
+  "W1-08": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rider_id",
+     "ride_count",
+     "billed_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "U1",
+      "4",
+      "3100"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT rider_id, COUNT(*) AS ride_count, SUM(fee_krw) AS billed_krw FROM rental WHERE tenant_id = 'A' AND ride_state = 'CLOSED' GROUP BY rider_id HAVING COUNT(*) >= 2 ORDER BY ride_count DESC, rider_i"
+   }
+  ],
+  "W1-08~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rider_id",
+     "ride_count",
+     "billed_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "U1",
+      "4",
+      "5000"
+     ],
+     [
+      "U2",
+      "3",
+      "4000"
+     ],
+     [
+      "U3",
+      "2",
+      "700"
+     ]
+    ],
+    "tag": "SELECT 3",
+    "sql": "SELECT rider_id, COUNT(*) AS ride_count, SUM(fee_krw) AS billed_krw FROM rental WHERE tenant_id = 'A' AND ride_state = 'CLOSED' GROUP BY rider_id HAVING COUNT(*) >= 2 ORDER BY ride_count DESC, rider_i"
+   }
+  ],
+  "W1-08x": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rider_id",
+     "ride_count",
+     "billed_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "U1",
+      "4",
+      "3100"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT rider_id, COUNT(*) AS ride_count, SUM(fee_krw) AS billed_krw FROM rental WHERE tenant_id = 'A' GROUP BY rider_id HAVING COUNT(*) >= 2 ORDER BY ride_count DESC, rider_id"
+   }
+  ],
+  "W1-08x~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rider_id",
+     "ride_count",
+     "billed_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "U1",
+      "4",
+      "5000"
+     ],
+     [
+      "U2",
+      "3",
+      "4000"
+     ],
+     [
+      "U3",
+      "2",
+      "700"
+     ],
+     [
+      "U5",
+      "2",
+      "700"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT rider_id, COUNT(*) AS ride_count, SUM(fee_krw) AS billed_krw FROM rental WHERE tenant_id = 'A' GROUP BY rider_id HAVING COUNT(*) >= 2 ORDER BY ride_count DESC, rider_id"
+   }
+  ],
+  "W1-09": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "try_count",
+     "ok_count",
+     "ok_percent"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "5",
+      "4",
+      "80.0"
+     ],
+     [
+      "B",
+      "1",
+      "1",
+      "100.0"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT tenant_id, COUNT(*) AS try_count, SUM(CASE WHEN pay_state = 'CAPTURED' THEN 1 ELSE 0 END) AS ok_count, ROUND(100.0 * SUM(CASE WHEN pay_state = 'CAPTURED' THEN 1 ELSE 0 END) / COUNT(*), 1) AS ok"
+   }
+  ],
+  "W1-09~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "try_count",
+     "ok_count",
+     "ok_percent"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "13",
+      "10",
+      "76.9"
+     ],
+     [
+      "B",
+      "1",
+      "0",
+      "0.0"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT tenant_id, COUNT(*) AS try_count, SUM(CASE WHEN pay_state = 'CAPTURED' THEN 1 ELSE 0 END) AS ok_count, ROUND(100.0 * SUM(CASE WHEN pay_state = 'CAPTURED' THEN 1 ELSE 0 END) / COUNT(*), 1) AS ok"
+   }
+  ],
+  "W1-09x": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "try_count",
+     "ok_count"
+    ],
+    "num": [
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "5",
+      "5"
+     ],
+     [
+      "B",
+      "1",
+      "1"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT tenant_id, COUNT(*) AS try_count, COUNT(pay_state = 'CAPTURED') AS ok_count FROM payment_attempt GROUP BY tenant_id ORDER BY tenant_id"
+   }
+  ],
+  "W1-09x~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "try_count",
+     "ok_count"
+    ],
+    "num": [
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "13",
+      "13"
+     ],
+     [
+      "B",
+      "1",
+      "1"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT tenant_id, COUNT(*) AS try_count, COUNT(pay_state = 'CAPTURED') AS ok_count FROM payment_attempt GROUP BY tenant_id ORDER BY tenant_id"
+   }
+  ],
+  "W1-09y": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "ok_percent"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "0"
+     ],
+     [
+      "B",
+      "100"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT tenant_id, SUM(CASE WHEN pay_state = 'CAPTURED' THEN 1 ELSE 0 END) / COUNT(*) * 100 AS ok_percent FROM payment_attempt GROUP BY tenant_id ORDER BY tenant_id"
+   }
+  ],
+  "W1-09y~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "ok_percent"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "0"
+     ],
+     [
+      "B",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT tenant_id, SUM(CASE WHEN pay_state = 'CAPTURED' THEN 1 ELSE 0 END) / COUNT(*) * 100 AS ok_percent FROM payment_attempt GROUP BY tenant_id ORDER BY tenant_id"
+   }
+  ],
+  "W1-10": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "name_ko"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R01",
+      "가람역"
+     ],
+     [
+      "R02",
+      "가람역"
+     ],
+     [
+      "R03",
+      "가람역"
+     ],
+     [
+      "R04",
+      "도서관"
+     ],
+     [
+      "R05",
+      "도서관"
+     ],
+     [
+      "R07",
+      "가람역"
+     ]
+    ],
+    "tag": "SELECT 6",
+    "sql": "SELECT r.rental_id, s.name_ko FROM rental r JOIN station s ON s.tenant_id = r.tenant_id AND s.station_id = r.station_id WHERE r.tenant_id = 'A' AND r.ride_state = 'CLOSED' ORDER BY r.rental_id"
+   }
+  ],
+  "W1-10~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "name_ko"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R01",
+      "가람역"
+     ],
+     [
+      "R02",
+      "가람역"
+     ],
+     [
+      "R03",
+      "가람역"
+     ],
+     [
+      "R04",
+      "도서관"
+     ],
+     [
+      "R05",
+      "도서관"
+     ],
+     [
+      "R07",
+      "시청"
+     ],
+     [
+      "R08",
+      "가람역"
+     ],
+     [
+      "R09",
+      "가람역"
+     ],
+     [
+      "R10",
+      "강변"
+     ],
+     [
+      "R12",
+      "시청"
+     ]
+    ],
+    "tag": "SELECT 10",
+    "sql": "SELECT r.rental_id, s.name_ko FROM rental r JOIN station s ON s.tenant_id = r.tenant_id AND s.station_id = r.station_id WHERE r.tenant_id = 'A' AND r.ride_state = 'CLOSED' ORDER BY r.rental_id"
+   }
+  ],
+  "W1-10x": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "tenant_id",
+     "name_ko"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R01",
+      "A",
+      "가람역"
+     ],
+     [
+      "R01",
+      "B",
+      "강변"
+     ],
+     [
+      "R02",
+      "A",
+      "가람역"
+     ],
+     [
+      "R02",
+      "B",
+      "강변"
+     ],
+     [
+      "R03",
+      "A",
+      "가람역"
+     ],
+     [
+      "R03",
+      "B",
+      "강변"
+     ],
+     [
+      "R04",
+      "A",
+      "도서관"
+     ],
+     [
+      "R05",
+      "A",
+      "도서관"
+     ],
+     [
+      "R07",
+      "A",
+      "가람역"
+     ],
+     [
+      "R07",
+      "B",
+      "강변"
+     ]
+    ],
+    "tag": "SELECT 10",
+    "sql": "SELECT r.rental_id, s.tenant_id, s.name_ko FROM rental r JOIN station s ON s.station_id = r.station_id WHERE r.tenant_id = 'A' AND r.ride_state = 'CLOSED' ORDER BY r.rental_id, s.tenant_id"
+   }
+  ],
+  "W1-10x~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "tenant_id",
+     "name_ko"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R01",
+      "A",
+      "가람역"
+     ],
+     [
+      "R01",
+      "B",
+      "강변"
+     ],
+     [
+      "R01",
+      "C",
+      "항구"
+     ],
+     [
+      "R02",
+      "A",
+      "가람역"
+     ],
+     [
+      "R02",
+      "B",
+      "강변"
+     ],
+     [
+      "R02",
+      "C",
+      "항구"
+     ],
+     [
+      "R03",
+      "A",
+      "가람역"
+     ],
+     [
+      "R03",
+      "B",
+      "강변"
+     ],
+     [
+      "R03",
+      "C",
+      "항구"
+     ],
+     [
+      "R04",
+      "A",
+      "도서관"
+     ],
+     [
+      "R04",
+      "B",
+      "시장"
+     ],
+     [
+      "R05",
+      "A",
+      "도서관"
+     ],
+     [
+      "R05",
+      "B",
+      "시장"
+     ],
+     [
+      "R07",
+      "A",
+      "시청"
+     ],
+     [
+      "R08",
+      "A",
+      "가람역"
+     ],
+     [
+      "R08",
+      "B",
+      "강변"
+     ],
+     [
+      "R08",
+      "C",
+      "항구"
+     ],
+     [
+      "R09",
+      "A",
+      "가람역"
+     ],
+     [
+      "R09",
+      "B",
+      "강변"
+     ],
+     [
+      "R09",
+      "C",
+      "항구"
+     ],
+     [
+      "R10",
+      "A",
+      "강변"
+     ],
+     [
+      "R12",
+      "A",
+      "시청"
+     ]
+    ],
+    "tag": "SELECT 22",
+    "sql": "SELECT r.rental_id, s.tenant_id, s.name_ko FROM rental r JOIN station s ON s.station_id = r.station_id WHERE r.tenant_id = 'A' AND r.ride_state = 'CLOSED' ORDER BY r.rental_id, s.tenant_id"
+   }
+  ],
+  "W1-11": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "station_id",
+     "name_ko"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "A",
+      "S4",
+      "공원"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT s.tenant_id, s.station_id, s.name_ko FROM station s LEFT JOIN rental r ON r.tenant_id = s.tenant_id AND r.station_id = s.station_id WHERE r.rental_id IS NULL ORDER BY s.tenant_id, s.station_id"
+   }
+  ],
+  "W1-11~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "station_id",
+     "name_ko"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "A",
+      "S4",
+      "공원"
+     ],
+     [
+      "C",
+      "S1",
+      "항구"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT s.tenant_id, s.station_id, s.name_ko FROM station s LEFT JOIN rental r ON r.tenant_id = s.tenant_id AND r.station_id = s.station_id WHERE r.rental_id IS NULL ORDER BY s.tenant_id, s.station_id"
+   }
+  ],
+  "W1-11b": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "station_id",
+     "name_ko"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "A",
+      "S4",
+      "공원"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT s.tenant_id, s.station_id, s.name_ko FROM station s WHERE NOT EXISTS ( SELECT 1 FROM rental r WHERE r.tenant_id = s.tenant_id AND r.station_id = s.station_id) ORDER BY s.tenant_id, s.station_id"
+   }
+  ],
+  "W1-11b~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "station_id",
+     "name_ko"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "A",
+      "S4",
+      "공원"
+     ],
+     [
+      "C",
+      "S1",
+      "항구"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT s.tenant_id, s.station_id, s.name_ko FROM station s WHERE NOT EXISTS ( SELECT 1 FROM rental r WHERE r.tenant_id = s.tenant_id AND r.station_id = s.station_id) ORDER BY s.tenant_id, s.station_id"
+   }
+  ],
+  "W1-11x": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "station_id",
+     "name_ko"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "A",
+      "S4",
+      "공원"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT s.tenant_id, s.station_id, s.name_ko FROM station s WHERE s.station_id NOT IN (SELECT station_id FROM rental) ORDER BY s.tenant_id, s.station_id"
+   }
+  ],
+  "W1-11x~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "station_id",
+     "name_ko"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "A",
+      "S4",
+      "공원"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT s.tenant_id, s.station_id, s.name_ko FROM station s WHERE s.station_id NOT IN (SELECT station_id FROM rental) ORDER BY s.tenant_id, s.station_id"
+   }
+  ],
+  "W1-12": [
+   {
+    "kind": "ok",
+    "text": "UPDATE 1",
+    "n": 1,
+    "sql": "UPDATE rental SET ride_state = 'CLOSED', fee_krw = 1500 WHERE tenant_id = 'A' AND rental_id = 'R06' AND ride_state = 'OPEN'"
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 0",
+    "n": 0,
+    "sql": "UPDATE rental SET ride_state = 'CLOSED', fee_krw = 9900 WHERE tenant_id = 'A' AND rental_id = 'R06' AND ride_state = 'OPEN'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "ride_state",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R06",
+      "CLOSED",
+      "1500"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT rental_id, ride_state, fee_krw FROM rental WHERE tenant_id = 'A' AND rental_id = 'R06'"
+   }
+  ],
+  "W1-12~v": [
+   {
+    "kind": "ok",
+    "text": "UPDATE 1",
+    "n": 1,
+    "sql": "UPDATE rental SET ride_state = 'CLOSED', fee_krw = 1500 WHERE tenant_id = 'A' AND rental_id = 'R06' AND ride_state = 'OPEN'"
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 0",
+    "n": 0,
+    "sql": "UPDATE rental SET ride_state = 'CLOSED', fee_krw = 9900 WHERE tenant_id = 'A' AND rental_id = 'R06' AND ride_state = 'OPEN'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "ride_state",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R06",
+      "CLOSED",
+      "1500"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT rental_id, ride_state, fee_krw FROM rental WHERE tenant_id = 'A' AND rental_id = 'R06'"
+   }
+  ],
+  "W1-12x": [
+   {
+    "kind": "ok",
+    "text": "UPDATE 1",
+    "n": 1,
+    "sql": "UPDATE rental SET ride_state = 'CLOSED', fee_krw = 1500 WHERE rental_id = 'R06'"
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 1",
+    "n": 1,
+    "sql": "UPDATE rental SET ride_state = 'CLOSED', fee_krw = 9900 WHERE rental_id = 'R06'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "ride_state",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R06",
+      "CLOSED",
+      "9900"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT rental_id, ride_state, fee_krw FROM rental WHERE tenant_id = 'A' AND rental_id = 'R06'"
+   }
+  ],
+  "W1-12x~v": [
+   {
+    "kind": "ok",
+    "text": "UPDATE 2",
+    "n": 2,
+    "sql": "UPDATE rental SET ride_state = 'CLOSED', fee_krw = 1500 WHERE rental_id = 'R06'"
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 2",
+    "n": 2,
+    "sql": "UPDATE rental SET ride_state = 'CLOSED', fee_krw = 9900 WHERE rental_id = 'R06'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "ride_state",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R06",
+      "CLOSED",
+      "9900"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT rental_id, ride_state, fee_krw FROM rental WHERE tenant_id = 'A' AND rental_id = 'R06'"
+   }
+  ]
+ }
+}

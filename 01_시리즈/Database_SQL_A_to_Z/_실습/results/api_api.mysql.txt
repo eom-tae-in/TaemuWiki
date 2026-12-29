@@ -1,0 +1,5 @@
+MySQL 8.4.13 · MySQL Connector/J mysql-connector-j-26.10.0
+GET /rides (대여 100건 + 이용자별 총 대여 수), DB까지 왕복 약 1 ms 더함. 30번의 중앙값(DB 안에서만 평균)
+  방법      쿼리    풀 대기   SQL 왕복 (DB 안에서)    줄 읽기       JSON      그 밖   응답 전체
+  하나씩     101    0.03 ms   226.4 ms   (26.3 ms)    0.67 ms    0.07 ms    52.8 ms    280.0 ms
+  모아서       2    0.03 ms    11.5 ms   (7.15 ms)    0.09 ms    0.04 ms    44.5 ms     56.2 ms

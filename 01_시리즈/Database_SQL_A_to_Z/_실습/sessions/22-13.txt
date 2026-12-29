@@ -1,0 +1,15 @@
+# 막고 있는 쪽은 놀고 있어요
+[db] dbbike
+[setup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7
+[steps]
+A> BEGIN;
+A> UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17';
+B> BEGIN;
+B> UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17';
+C> mysql: SELECT trx_mysql_thread_id AS conn, trx_state, left(trx_query, 30) AS now_running FROM information_schema.innodb_trx ORDER BY trx_started;
+C> pg: SELECT pid, state, wait_event_type, left(query, 30) AS last_query FROM pg_stat_activity WHERE datname = 'dbbike' AND xact_start IS NOT NULL AND pid <> pg_backend_pid() ORDER BY xact_start;
+A> ROLLBACK;
+B> ROLLBACK;
+[cleanup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7

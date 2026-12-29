@@ -1,0 +1,62 @@
+{
+ "id": "25-01",
+ "title": "오래 열린 스냅숏이 VACUUM을 막는 모습",
+ "engine": "PostgreSQL 17.12",
+ "isolation": "READ COMMITTED (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ",
+   "result": "BEGIN"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT fee_krw FROM rental WHERE tenant_id = 'A' AND rental_id = 'R04'",
+   "result": "**500**"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE rental SET fee_krw = fee_krw + 100 WHERE tenant_id = 'A' AND rental_id = 'R04'",
+   "result": "UPDATE 1"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE rental SET fee_krw = fee_krw + 100 WHERE tenant_id = 'A' AND rental_id = 'R04'",
+   "result": "UPDATE 1"
+  },
+  {
+   "s": "B",
+   "sql": "VACUUM rental",
+   "result": "VACUUM"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT tuple_count, dead_tuple_count FROM pgstattuple('rental')",
+   "result": "(tuple_count, dead_tuple_count)<br>8, 2"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT fee_krw FROM rental WHERE tenant_id = 'A' AND rental_id = 'R04'",
+   "result": "**500**"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  },
+  {
+   "s": "B",
+   "sql": "VACUUM rental",
+   "result": "VACUUM"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT tuple_count, dead_tuple_count FROM pgstattuple('rental')",
+   "result": "(tuple_count, dead_tuple_count)<br>8, 0"
+  }
+ ]
+}

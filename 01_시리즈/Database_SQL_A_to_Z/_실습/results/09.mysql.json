@@ -1,0 +1,431 @@
+{
+ "sig": "37780760929dd813",
+ "version": "8.4.13",
+ "results": {
+  "09-01": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R01",
+      "900"
+     ],
+     [
+      "R02",
+      "1000"
+     ],
+     [
+      "R03",
+      "1000"
+     ],
+     [
+      "R07",
+      "700"
+     ]
+    ],
+    "sql": "SELECT rental_id, fee_krw FROM rental WHERE tenant_id = 'A' AND fee_krw > (SELECT AVG(fee_krw) FROM rental WHERE tenant_id = 'A') ORDER BY rental_id"
+   }
+  ],
+  "09-02": [
+   {
+    "kind": "error",
+    "text": "ERROR 1242 (21000): Subquery returns more than 1 row",
+    "sql": "SELECT (SELECT station_id FROM station WHERE tenant_id = 'A') AS one_station"
+   }
+  ],
+  "09-03": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "name_ko",
+     "last_started_utc"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "S1",
+      "가람역",
+      "2026-05-18 15:00:00"
+     ],
+     [
+      "S2",
+      "도서관",
+      "2026-05-18 14:59:59"
+     ],
+     [
+      "S3",
+      "시청",
+      "2026-05-18 06:00:00"
+     ],
+     [
+      "S4",
+      "공원",
+      null
+     ]
+    ],
+    "sql": "SELECT s.station_id, s.name_ko, (SELECT MAX(r.started_utc) FROM rental AS r WHERE r.tenant_id = s.tenant_id AND r.station_id = s.station_id) AS last_started_utc FROM station AS s WHERE s.tenant_id = '"
+   }
+  ],
+  "09-04": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R02",
+      "1000"
+     ],
+     [
+      "R03",
+      "1000"
+     ],
+     [
+      "R04",
+      "500"
+     ]
+    ],
+    "sql": "SELECT r.rental_id, r.fee_krw FROM rental AS r WHERE r.tenant_id = 'A' AND EXISTS ( SELECT 1 FROM payment_attempt AS p WHERE p.tenant_id = r.tenant_id AND p.rental_id = r.rental_id AND p.pay_state = '"
+   }
+  ],
+  "09-05": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "name_ko",
+     "reason"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "S3",
+      "시청",
+      "이용 중 있음"
+     ],
+     [
+      "S4",
+      "공원",
+      "이력 없음"
+     ]
+    ],
+    "sql": "SELECT s.station_id, s.name_ko, CASE WHEN NOT EXISTS ( SELECT 1 FROM rental AS r WHERE r.tenant_id = s.tenant_id AND r.station_id = s.station_id ) THEN '이력 없음' WHEN EXISTS ( SELECT 1 FROM rental AS r "
+   }
+  ],
+  "09-06": [
+   {
+    "kind": "rows",
+    "cols": [
+     "op",
+     "row_count"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "UNION ALL",
+      "6"
+     ],
+     [
+      "UNION",
+      "3"
+     ],
+     [
+      "INTERSECT",
+      "1"
+     ],
+     [
+      "EXCEPT",
+      "1"
+     ]
+    ],
+    "sql": "SELECT 'UNION ALL' AS op, COUNT(*) AS row_count FROM ( SELECT rider_id FROM rental WHERE tenant_id = 'A' AND station_id = 'S1' UNION ALL SELECT rider_id FROM rental WHERE tenant_id = 'A' AND station_i"
+   }
+  ],
+  "09-07": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "name_ko",
+     "ride_count",
+     "rider_count",
+     "billed_krw",
+     "paid_krw",
+     "due_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "가람역",
+      "2",
+      "2",
+      "2000",
+      "2000",
+      "0"
+     ],
+     [
+      "S2",
+      "도서관",
+      "2",
+      "2",
+      "500",
+      "200",
+      "300"
+     ],
+     [
+      "S3",
+      "시청",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "S4",
+      "공원",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "sql": "WITH target AS ( SELECT tenant_id, rental_id, station_id, rider_id, fee_krw FROM rental WHERE tenant_id = 'A' AND ride_state = 'CLOSED' AND started_utc >= '2026-05-17 15:00:00' AND started_utc < '2026"
+   }
+  ],
+  "09-08": [
+   {
+    "kind": "rows",
+    "cols": [
+     "only_in_join",
+     "only_in_subquery"
+    ],
+    "num": [
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "0",
+      "0"
+     ]
+    ],
+    "sql": "WITH by_join AS ( SELECT s.station_id, COALESCE(SUM(r.fee_krw), 0) AS billed_krw FROM station AS s LEFT JOIN rental AS r ON r.tenant_id = s.tenant_id AND r.station_id = s.station_id AND r.ride_state ="
+   }
+  ],
+  "09-09": [
+   {
+    "kind": "rows",
+    "cols": [
+     "day_no"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "1"
+     ],
+     [
+      "2"
+     ],
+     [
+      "3"
+     ],
+     [
+      "4"
+     ],
+     [
+      "5"
+     ]
+    ],
+    "sql": "WITH RECURSIVE day_list (day_no) AS ( SELECT 1 UNION ALL SELECT day_no + 1 FROM day_list WHERE day_no < 5 ) SELECT day_no FROM day_list ORDER BY day_no"
+   }
+  ],
+  "09-10": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE zone ( zone_id VARCHAR(8) NOT NULL PRIMARY KEY, parent_id VARCHAR(8), name_ko VARCHAR(20) NOT NULL )"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 4 rows affected (Records: 4  Duplicates: 0  Warnings: 0)",
+    "n": 4,
+    "sql": "INSERT INTO zone (zone_id, parent_id, name_ko) VALUES ('Z0', NULL, '가람시'), ('Z1', 'Z0', '동부'), ('Z2', 'Z0', '서부'), ('Z3', 'Z1', '역 앞')"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "zone_id",
+     "name_ko",
+     "depth"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "Z0",
+      "가람시",
+      "1"
+     ],
+     [
+      "Z1",
+      "동부",
+      "2"
+     ],
+     [
+      "Z2",
+      "서부",
+      "2"
+     ],
+     [
+      "Z3",
+      "역 앞",
+      "3"
+     ]
+    ],
+    "sql": "WITH RECURSIVE tree (zone_id, name_ko, depth) AS ( SELECT zone_id, name_ko, 1 FROM zone WHERE zone_id = 'Z0' UNION ALL SELECT z.zone_id, z.name_ko, t.depth + 1 FROM zone AS z JOIN tree AS t ON z.paren"
+   }
+  ],
+  "09-11": [
+   {
+    "kind": "error",
+    "text": "ERROR 3636 (HY000): Recursive query aborted after 1001 iterations. Try increasing @@cte_max_recursion_depth to a larger value.",
+    "sql": "WITH RECURSIVE no_end (n) AS ( SELECT 1 UNION ALL SELECT n + 1 FROM no_end ) SELECT COUNT(*) FROM no_end"
+   }
+  ],
+  "09-12": [
+   {
+    "kind": "rows",
+    "cols": [
+     "found"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "7"
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS found FROM rental WHERE tenant_id = 'A' AND rental_id IN (SELECT rental_id FROM station)"
+   }
+  ],
+  "09-13": [
+   {
+    "kind": "error",
+    "text": "ERROR 1054 (42S22): Unknown column 's.rental_id' in 'field list'",
+    "sql": "SELECT COUNT(*) AS found FROM rental AS r WHERE r.tenant_id = 'A' AND r.rental_id IN (SELECT s.rental_id FROM station AS s)"
+   }
+  ],
+  "09-14": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 2 rows affected (Records: 2  Duplicates: 0  Warnings: 0)",
+    "n": 2,
+    "sql": "INSERT INTO payment_attempt (tenant_id, attempt_id, rental_id, pay_state, amount_krw) VALUES ('A', 'P06', 'R03', 'FAILED', 1000), ('A', 'P07', 'R05', 'FAILED', 100)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "R05"
+     ]
+    ],
+    "sql": "SELECT r.rental_id FROM rental AS r WHERE r.tenant_id = 'A' AND EXISTS ( SELECT 1 FROM payment_attempt AS p WHERE p.tenant_id = r.tenant_id AND p.rental_id = r.rental_id AND p.pay_state = 'FAILED') AN"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "ROLLBACK"
+   }
+  ],
+  "09-15": [
+   {
+    "kind": "rows",
+    "cols": [
+     "step",
+     "zone_id",
+     "name_ko"
+    ],
+    "num": [
+     true,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "1",
+      "Z3",
+      "역 앞"
+     ],
+     [
+      "2",
+      "Z1",
+      "동부"
+     ],
+     [
+      "3",
+      "Z0",
+      "가람시"
+     ]
+    ],
+    "sql": "WITH RECURSIVE up (zone_id, name_ko, parent_id, step) AS ( SELECT zone_id, name_ko, parent_id, 1 FROM zone WHERE zone_id = 'Z3' UNION ALL SELECT z.zone_id, z.name_ko, z.parent_id, u.step + 1 FROM zone"
+   }
+  ]
+ }
+}

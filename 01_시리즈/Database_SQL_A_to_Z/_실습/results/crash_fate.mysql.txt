@@ -1,0 +1,14 @@
+MySQL 8.4.13
+끄기 전, 다른 연결이 보는 note: [('1', '커밋함')]
+끄기 전, 커밋하지 않은 연결이 보는 줄 수: [('901',)]
+--- 서버를 죽이고 다시 켬. 서버가 남긴 기록 ---
+13:27:31.387 The latest found checkpoint is at lsn = 29475342 in redo log file ./#innodb_redo/#ib_redo8.
+13:27:31.388 Database was not shutdown normally!
+13:27:31.457 Doing recovery: scanned up to log sequence number 29619914
+13:27:31.472 Applying a batch of 79 redo log records ...
+13:27:32.119 1 transaction(s) which must be rolled back or cleaned up in total 901 row operations to undo
+13:27:32.247 Rolling back trx with id 1813, 901 rows to undo
+13:27:32.251 Rollback of trx with id 1813 completed
+13:27:32.339 /usr/sbin/mysqld: ready for connections. Version: '8.4.13'
+--- 다시 켠 뒤 ---
+note: [('1', '커밋함')]

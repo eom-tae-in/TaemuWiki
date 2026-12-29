@@ -1,0 +1,41 @@
+MySQL 8.4.13
+
+올바른 구현 · T3 두 사람이 같은 자전거를 경쟁
+  응답  201 HELD AP-07D459AF B17·8 | 409 BIKE_UNAVAILABLE
+  기록  A/B17=HELD·8 A/B18=AVAILABLE·7 B/B17=AVAILABLE·7, 승인 A 1건 B 0건
+  판정  통과
+
+조건 없이 UPDATE · T3 두 사람이 같은 자전거를 경쟁
+  응답  201 HELD AP-7E69B89B B17·8 | 201 HELD AP-2DD8FC68 B17·8
+  기록  A/B17=HELD·9 A/B18=AVAILABLE·7 B/B17=AVAILABLE·7, 승인 A 2건 B 0건
+  판정  떨어짐: 한 명만 201 / 다른 한 명은 409 BIKE_UNAVAILABLE / 승인 1건·버전 8
+
+0행이면 바로 품절 · T7 한 사람의 같은 요청 두 건이 겹침
+  응답  409 BIKE_UNAVAILABLE | 201 HELD AP-C0877DCB B17·8
+  기록  A/B17=HELD·8 A/B18=AVAILABLE·7 B/B17=AVAILABLE·7, 승인 A 1건 B 0건
+  판정  떨어짐: 둘 다 201 / 같은 승인 ID
+
+멱등 키를 안 찾음 · T2 커밋 직후 응답 유실, 같은 요청 재전송
+  응답  409 BIKE_UNAVAILABLE
+  기록  A/B17=HELD·8 A/B18=AVAILABLE·7 B/B17=AVAILABLE·7, 승인 A 1건 B 0건
+  판정  떨어짐: 재전송도 201 / 최초 승인 ID
+
+키가 같으면 자전거는 안 봄 · T4 같은 키로 다른 자전거
+  응답  201 HELD AP-486E46A7 B17·8 | 201 HELD AP-486E46A7 B18·8 (다시 돌려줌)
+  기록  A/B17=HELD·8 A/B18=AVAILABLE·7 B/B17=AVAILABLE·7, 승인 A 1건 B 0건
+  판정  떨어짐: 409 KEY_REUSED
+
+트랜잭션으로 안 묶음 · T6 확보한 뒤 기록 전에 앱 예외, 이후 재시도
+  응답  500 ERROR | 409 BIKE_UNAVAILABLE
+  기록  A/B17=HELD·8 A/B18=AVAILABLE·7 B/B17=AVAILABLE·7, 승인 A 0건 B 0건
+  판정  떨어짐: 직후에 원래 상태·승인 0건 / 재시도는 201 / 재시도 후 1건·버전 8
+
+요청에 적힌 지역을 믿음 · T5 권한 없는 지역
+  응답  201 HELD AP-A8838785 B17·8
+  기록  A/B17=AVAILABLE·7 A/B18=AVAILABLE·7 B/B17=HELD·8, 승인 A 0건 B 1건
+  판정  떨어짐: 403 / 응답에 다른 지역 정보 없음 / B 지역은 그대로
+
+재전송에 지금 버전을 돌려줌 · X1 반납 뒤: 다른 사람의 새 승인과 옛 키 재전송
+  응답  201 HELD AP-DAE4F8D2 B17·8 | 201 HELD AP-052C592D B17·10 | 201 HELD AP-DAE4F8D2 B17·10 (다시 돌려줌)
+  기록  A/B17=HELD·10 A/B18=AVAILABLE·7 B/B17=AVAILABLE·7, 승인 A 2건 B 0건
+  판정  떨어짐: 옛 키는 최초 결과(버전 8)

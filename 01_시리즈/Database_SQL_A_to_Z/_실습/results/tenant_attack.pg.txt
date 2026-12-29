@@ -1,0 +1,22 @@
+PostgreSQL 17.12
+■ 평범한 입력
+    R02
+  이어 붙이기  1줄: A·R02·1000
+  따로 보내기  1줄: A·R02·1000
+■ 조건을 무너뜨리는 입력
+    R02' OR '1'='1
+  이어 붙이기  10줄, A가 아닌 줄 3: B·R02·8000 B·R06·null B·R77·3000
+  따로 보내기  0줄
+■ 다른 표를 붙이는 입력
+    x' UNION SELECT login_id, secret_hash, 0 FROM staff --
+  이어 붙이기  2줄, A가 아닌 줄 2: kim@a·hash-of-kim·0 lee@b·hash-of-lee·0
+  따로 보내기  0줄
+■ 문장을 하나 더 넣는 입력
+    R02'; UPDATE rental SET fee_krw = 0 WHERE rental_id = 'R77' --
+  이어 붙이기  오류 0100E Multiple ResultSets were returned by the query…
+    이때 B·R77의 요금: 0원
+  따로 보내기  0줄
+    이때 B·R77의 요금: 3000원
+■ 정렬할 열 이름을 ?로 보내면
+  ORDER BY ?        [900, 1000, 1000, 500, 0, 700]
+  허용 목록에서 고름  [0, 500, 700, 900, 1000, 1000]

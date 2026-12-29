@@ -1,0 +1,10 @@
+PostgreSQL 17.12
+■ hot_standby_feedback = off (기본값)
+  복제 서버의 6초짜리 조회: 3.1초 만에 끊김
+    ERROR:  canceling statement due to conflict with recovery
+    DETAIL:  User query might have needed to see row versions that
+                 must be removed.
+    (SQLSTATE 40001)
+■ hot_standby_feedback = on
+  복제 서버의 6초짜리 조회: 6.0초 만에 성공
+  대신 원본의 VACUUM이 치우지 못한 죽은 줄: 20000개

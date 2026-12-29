@@ -1,0 +1,127 @@
+{
+ "sig": "b66e3c97a0ab6927",
+ "version": "17.12",
+ "results": {
+  "01-01": [
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE rider ( tenant_id VARCHAR(8) NOT NULL, rider_id VARCHAR(24) NOT NULL, nickname VARCHAR(40) NOT NULL, PRIMARY KEY (tenant_id, rider_id) )"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE favorite_station ( tenant_id VARCHAR(8) NOT NULL, rider_id VARCHAR(24) NOT NULL, station_id VARCHAR(8) NOT NULL, added_utc TIMESTAMP(0) NOT NULL, PRIMARY KEY (tenant_id, rider_id, station"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 3",
+    "n": 3,
+    "sql": "INSERT INTO rider (tenant_id, rider_id, nickname) VALUES ('A', 'U1', '바람'), ('A', 'U2', '구름'), ('B', 'U1', '노을')"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 3",
+    "n": 3,
+    "sql": "INSERT INTO favorite_station (tenant_id, rider_id, station_id, added_utc) VALUES ('A', 'U1', 'S1', '2026-05-01 00:00:00'), ('A', 'U1', 'S4', '2026-05-02 00:00:00'), ('A', 'U2', 'S1', '2026-05-03 00:00"
+   }
+  ],
+  "01-02": [
+   {
+    "kind": "error",
+    "text": "ERROR:  duplicate key value violates unique constraint \"favorite_station_pkey\"\nDETAIL:  Key (tenant_id, rider_id, station_id)=(A, U1, S1) already exists.\n(SQLSTATE 23505)",
+    "sql": "INSERT INTO favorite_station (tenant_id, rider_id, station_id, added_utc) VALUES ('A', 'U1', 'S1', '2026-05-09 00:00:00')"
+   }
+  ],
+  "01-03": [
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE station_bad ( station_id VARCHAR(8) NOT NULL PRIMARY KEY, tenant_id VARCHAR(8) NOT NULL, name_ko VARCHAR(40) NOT NULL )"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO station_bad (station_id, tenant_id, name_ko) VALUES ('S1', 'A', '가람역')"
+   }
+  ],
+  "01-04": [
+   {
+    "kind": "error",
+    "text": "ERROR:  duplicate key value violates unique constraint \"station_bad_pkey\"\nDETAIL:  Key (station_id)=(S1) already exists.\n(SQLSTATE 23505)",
+    "sql": "INSERT INTO station_bad (station_id, tenant_id, name_ko) VALUES ('S1', 'B', '강변')"
+   }
+  ],
+  "01-05": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "station_id",
+     "name_ko"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "A",
+      "S1",
+      "가람역"
+     ],
+     [
+      "B",
+      "S1",
+      "강변"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT tenant_id, station_id, name_ko FROM station WHERE station_id = 'S1' ORDER BY tenant_id"
+   }
+  ],
+  "01-06": [
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE part_type ( part_code VARCHAR(16) NOT NULL PRIMARY KEY, name_ko VARCHAR(40) NOT NULL )"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE damage_report ( tenant_id VARCHAR(8) NOT NULL, report_id VARCHAR(24) NOT NULL, bike_id VARCHAR(24) NOT NULL, rider_id VARCHAR(24) NOT NULL, mechanic_id VARCHAR(24), reported_utc TIMESTAMP"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE damage_report_part ( tenant_id VARCHAR(8) NOT NULL, report_id VARCHAR(24) NOT NULL, part_code VARCHAR(16) NOT NULL, PRIMARY KEY (tenant_id, report_id, part_code), FOREIGN KEY (tenant_id, "
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 2",
+    "n": 2,
+    "sql": "INSERT INTO part_type (part_code, name_ko) VALUES ('BRAKE', '브레이크'), ('TIRE', '타이어')"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO damage_report (tenant_id, report_id, bike_id, rider_id, mechanic_id, reported_utc) VALUES ('A', 'D1', 'B17', 'U1', NULL, '2026-05-18 01:00:00')"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 2",
+    "n": 2,
+    "sql": "INSERT INTO damage_report_part (tenant_id, report_id, part_code) VALUES ('A', 'D1', 'BRAKE'), ('A', 'D1', 'TIRE')"
+   }
+  ]
+ }
+}

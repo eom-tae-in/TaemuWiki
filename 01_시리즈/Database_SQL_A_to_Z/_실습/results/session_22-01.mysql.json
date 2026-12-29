@@ -1,0 +1,48 @@
+{
+ "id": "22-01",
+ "title": "누가 누구를 기다릴까요?",
+ "engine": "MySQL 8.4.13",
+ "isolation": "REPEATABLE READ (기본값)",
+ "sessions": [
+  "A",
+  "B",
+  "C"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR UPDATE",
+   "result": "**7**"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "**7**"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "C",
+   "sql": "SELECT waiting_pid, blocking_pid, locked_index, waiting_lock_mode FROM sys.innodb_lock_waits",
+   "result": "(waiting_pid, blocking_pid, locked_index, waiting_lock_mode)<br>580, 579, PRIMARY, X,REC_NOT_GAP"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: 1 row affected"
+  }
+ ]
+}

@@ -1,0 +1,436 @@
+{
+ "sig": "31fb66816319571a",
+ "version": "17.12",
+ "results": {
+  "00-01": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "rental_id",
+     "station_id",
+     "rider_id",
+     "started_utc",
+     "ride_state",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "R01",
+      "S1",
+      "U1",
+      "2026-05-17 14:59:59",
+      "CLOSED",
+      "900"
+     ],
+     [
+      "A",
+      "R02",
+      "S1",
+      "U1",
+      "2026-05-17 15:00:00",
+      "CLOSED",
+      "1000"
+     ],
+     [
+      "A",
+      "R03",
+      "S1",
+      "U2",
+      "2026-05-18 00:00:00",
+      "CLOSED",
+      "1000"
+     ],
+     [
+      "A",
+      "R04",
+      "S2",
+      "U1",
+      "2026-05-18 00:00:00",
+      "CLOSED",
+      "500"
+     ],
+     [
+      "A",
+      "R05",
+      "S2",
+      "U3",
+      "2026-05-18 14:59:59",
+      "CLOSED",
+      "0"
+     ],
+     [
+      "A",
+      "R06",
+      "S3",
+      "U4",
+      "2026-05-18 06:00:00",
+      "OPEN",
+      null
+     ],
+     [
+      "A",
+      "R07",
+      "S1",
+      "U1",
+      "2026-05-18 15:00:00",
+      "CLOSED",
+      "700"
+     ],
+     [
+      "B",
+      "R02",
+      "S1",
+      "U1",
+      "2026-05-17 15:00:00",
+      "CLOSED",
+      "8000"
+     ]
+    ],
+    "tag": "SELECT 8",
+    "sql": "SELECT tenant_id, rental_id, station_id, rider_id, started_utc, ride_state, fee_krw FROM rental ORDER BY tenant_id, rental_id"
+   }
+  ],
+  "00-04": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "station_id",
+     "rider_id",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R02",
+      "S1",
+      "U1",
+      "1000"
+     ],
+     [
+      "R03",
+      "S1",
+      "U2",
+      "1000"
+     ],
+     [
+      "R04",
+      "S2",
+      "U1",
+      "500"
+     ],
+     [
+      "R05",
+      "S2",
+      "U3",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT rental_id, station_id, rider_id, fee_krw FROM rental WHERE tenant_id = 'A' AND ride_state = 'CLOSED' AND started_utc >= '2026-05-17 15:00:00' AND started_utc < '2026-05-18 15:00:00' ORDER BY re"
+   }
+  ],
+  "00-02": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "started_utc",
+     "ride_state",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R01",
+      "2026-05-17 14:59:59",
+      "CLOSED",
+      "900"
+     ],
+     [
+      "R02",
+      "2026-05-17 15:00:00",
+      "CLOSED",
+      "1000"
+     ],
+     [
+      "R03",
+      "2026-05-18 00:00:00",
+      "CLOSED",
+      "1000"
+     ],
+     [
+      "R04",
+      "2026-05-18 00:00:00",
+      "CLOSED",
+      "500"
+     ],
+     [
+      "R05",
+      "2026-05-18 14:59:59",
+      "CLOSED",
+      "0"
+     ],
+     [
+      "R06",
+      "2026-05-18 06:00:00",
+      "OPEN",
+      null
+     ],
+     [
+      "R07",
+      "2026-05-18 15:00:00",
+      "CLOSED",
+      "700"
+     ]
+    ],
+    "tag": "SELECT 7",
+    "sql": "SELECT rental_id, started_utc, ride_state, fee_krw FROM rental WHERE tenant_id = 'A' ORDER BY rental_id"
+   }
+  ],
+  "00-03": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "started_utc",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R01",
+      "2026-05-17 14:59:59",
+      "900"
+     ],
+     [
+      "R02",
+      "2026-05-17 15:00:00",
+      "1000"
+     ],
+     [
+      "R03",
+      "2026-05-18 00:00:00",
+      "1000"
+     ],
+     [
+      "R04",
+      "2026-05-18 00:00:00",
+      "500"
+     ],
+     [
+      "R05",
+      "2026-05-18 14:59:59",
+      "0"
+     ],
+     [
+      "R07",
+      "2026-05-18 15:00:00",
+      "700"
+     ]
+    ],
+    "tag": "SELECT 6",
+    "sql": "SELECT rental_id, started_utc, fee_krw FROM rental WHERE tenant_id = 'A' AND ride_state = 'CLOSED' ORDER BY rental_id"
+   }
+  ],
+  "00-05": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_count",
+     "total_fee"
+    ],
+    "num": [
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "4",
+      "2500"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT COUNT(*) AS rental_count, SUM(fee_krw) AS total_fee FROM rental WHERE tenant_id = 'A' AND ride_state = 'CLOSED' AND started_utc >= '2026-05-17 15:00:00' AND started_utc < '2026-05-18 15:00:00'"
+   }
+  ],
+  "00-06": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "fee_krw",
+     "attempt_id",
+     "amount_krw"
+    ],
+    "num": [
+     false,
+     true,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R02",
+      "1000",
+      "P02",
+      "600"
+     ],
+     [
+      "R02",
+      "1000",
+      "P03",
+      "400"
+     ],
+     [
+      "R03",
+      "1000",
+      "P04",
+      "1000"
+     ],
+     [
+      "R04",
+      "500",
+      "P05",
+      "200"
+     ],
+     [
+      "R05",
+      "0",
+      null,
+      null
+     ]
+    ],
+    "tag": "SELECT 5",
+    "sql": "SELECT r.rental_id, r.fee_krw, p.attempt_id, p.amount_krw FROM rental AS r LEFT JOIN payment_attempt AS p ON p.tenant_id = r.tenant_id AND p.rental_id = r.rental_id AND p.pay_state = 'CAPTURED' WHERE "
+   }
+  ],
+  "00-07": [
+   {
+    "kind": "rows",
+    "cols": [
+     "line_count",
+     "rental_count",
+     "sum_all_lines",
+     "sum_distinct_values"
+    ],
+    "num": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "5",
+      "4",
+      "3500",
+      "1500"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT COUNT(*) AS line_count, COUNT(DISTINCT r.rental_id) AS rental_count, SUM(r.fee_krw) AS sum_all_lines, SUM(DISTINCT r.fee_krw) AS sum_distinct_values FROM rental AS r LEFT JOIN payment_attempt A"
+   }
+  ],
+  "00-09": [
+   {
+    "kind": "rows",
+    "cols": [
+     "my_session",
+     "my_database",
+     "my_version"
+    ],
+    "num": [
+     true,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "11135",
+      "dblab",
+      "17.12 (Debian 17.12-1.pgdg13+1)"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT pg_backend_pid() AS my_session, current_database() AS my_database, current_setting('server_version') AS my_version"
+   }
+  ],
+  "00-10": [
+   {
+    "kind": "rows",
+    "cols": [
+     "attempt_id",
+     "rental_id",
+     "pay_state",
+     "amount_krw"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "P01",
+      "R02",
+      "FAILED",
+      "1000"
+     ],
+     [
+      "P02",
+      "R02",
+      "CAPTURED",
+      "600"
+     ],
+     [
+      "P03",
+      "R02",
+      "CAPTURED",
+      "400"
+     ],
+     [
+      "P04",
+      "R03",
+      "CAPTURED",
+      "1000"
+     ],
+     [
+      "P05",
+      "R04",
+      "CAPTURED",
+      "200"
+     ]
+    ],
+    "tag": "SELECT 5",
+    "sql": "SELECT attempt_id, rental_id, pay_state, amount_krw FROM payment_attempt WHERE tenant_id = 'A' ORDER BY attempt_id"
+   }
+  ]
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "id": "22-06",
+ "title": "없는 줄을 잠그면 빈틈이 잠겨요",
+ "engine": "PostgreSQL 17.12",
+ "isolation": "READ COMMITTED (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT approval_id FROM approval WHERE tenant_id='A' AND approval_id='AP005' FOR UPDATE",
+   "result": "0행"
+  },
+  {
+   "s": "B",
+   "sql": "INSERT INTO approval VALUES ('A','AP001','U1','APPROVE','k1','B17',8)",
+   "result": "INSERT 0 1"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  }
+ ]
+}

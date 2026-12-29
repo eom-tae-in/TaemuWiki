@@ -1,0 +1,5 @@
+MySQL 8.4.13
+설정 | 연결 1개 (커밋/초) | 연결 16개 (커밋/초)
+flush_log=1, sync_binlog=1 (기본값) | 1,154 | 6,877
+flush_log=2, sync_binlog=0 | 3,855 | 9,108
+flush_log=0, sync_binlog=0 | 4,431 | 10,869

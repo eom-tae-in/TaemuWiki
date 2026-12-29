@@ -1,0 +1,278 @@
+{
+ "sig": "b681145a96b44105",
+ "version": "8.4.13",
+ "results": {
+  "05-01": [
+   {
+    "kind": "rows",
+    "cols": [
+     "all_rows",
+     "is_500",
+     "not_500",
+     "unknown_fee"
+    ],
+    "num": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "7",
+      "1",
+      "5",
+      "1"
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS all_rows, SUM(CASE WHEN fee_krw = 500 THEN 1 ELSE 0 END) AS is_500, SUM(CASE WHEN fee_krw <> 500 THEN 1 ELSE 0 END) AS not_500, SUM(CASE WHEN fee_krw IS NULL THEN 1 ELSE 0 END) AS u"
+   }
+  ],
+  "05-02": [
+   {
+    "kind": "rows",
+    "cols": [
+     "null_and_false",
+     "null_and_true",
+     "null_or_true",
+     "null_or_false",
+     "not_null_v",
+     "null_eq_null"
+    ],
+    "num": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "0",
+      null,
+      "1",
+      null,
+      null,
+      null
+     ]
+    ],
+    "sql": "SELECT (NULL AND FALSE) AS null_and_false, (NULL AND TRUE) AS null_and_true, (NULL OR TRUE) AS null_or_true, (NULL OR FALSE) AS null_or_false, (NOT NULL) AS not_null_v, (NULL = NULL) AS null_eq_null"
+   }
+  ],
+  "05-03": [
+   {
+    "kind": "rows",
+    "cols": [
+     "condition_text",
+     "found"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "fee_krw = NULL",
+      "0"
+     ],
+     [
+      "fee_krw IS NULL",
+      "1"
+     ]
+    ],
+    "sql": "SELECT 'fee_krw = NULL' AS condition_text, COUNT(*) AS found FROM rental WHERE tenant_id = 'A' AND fee_krw = NULL UNION ALL SELECT 'fee_krw IS NULL', COUNT(*) FROM rental WHERE tenant_id = 'A' AND fee"
+   }
+  ],
+  "05-04": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "fee_krw",
+     "plus_100",
+     "as_zero_plus_100"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "R05",
+      "0",
+      "100",
+      "100"
+     ],
+     [
+      "R06",
+      null,
+      null,
+      "100"
+     ]
+    ],
+    "sql": "SELECT rental_id, fee_krw, fee_krw + 100 AS plus_100, COALESCE(fee_krw, 0) + 100 AS as_zero_plus_100 FROM rental WHERE tenant_id = 'A' AND rental_id IN ('R05', 'R06') ORDER BY rental_id"
+   }
+  ],
+  "05-05": [
+   {
+    "kind": "rows",
+    "cols": [
+     "all_rows",
+     "known_fees",
+     "total_fee",
+     "avg_known",
+     "avg_as_zero"
+    ],
+    "num": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "7",
+      "6",
+      "4100",
+      "683.33",
+      "585.71"
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS all_rows, COUNT(fee_krw) AS known_fees, SUM(fee_krw) AS total_fee, ROUND(AVG(fee_krw), 2) AS avg_known, ROUND(AVG(COALESCE(fee_krw, 0)), 2) AS avg_as_zero FROM rental WHERE tenant_i"
+   }
+  ],
+  "05-06": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_count",
+     "total_fee",
+     "max_fee"
+    ],
+    "num": [
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "0",
+      null,
+      null
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS rental_count, SUM(fee_krw) AS total_fee, MAX(fee_krw) AS max_fee FROM rental WHERE tenant_id = 'C'"
+   }
+  ],
+  "05-07": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE inquiry ( inquiry_id INTEGER NOT NULL PRIMARY KEY, tenant_id VARCHAR(8) NOT NULL, rental_id VARCHAR(24) )"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 3 rows affected (Records: 3  Duplicates: 0  Warnings: 0)",
+    "n": 3,
+    "sql": "INSERT INTO inquiry (inquiry_id, tenant_id, rental_id) VALUES (1, 'A', 'R02'), (2, 'A', 'R04'), (3, 'A', NULL)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [],
+    "sql": "SELECT rental_id FROM rental WHERE tenant_id = 'A' AND rental_id NOT IN (SELECT rental_id FROM inquiry WHERE tenant_id = 'A') ORDER BY rental_id"
+   }
+  ],
+  "05-08": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "R01"
+     ],
+     [
+      "R03"
+     ],
+     [
+      "R05"
+     ],
+     [
+      "R06"
+     ],
+     [
+      "R07"
+     ]
+    ],
+    "sql": "SELECT r.rental_id FROM rental AS r WHERE r.tenant_id = 'A' AND NOT EXISTS ( SELECT 1 FROM inquiry AS q WHERE q.tenant_id = r.tenant_id AND q.rental_id = r.rental_id ) ORDER BY r.rental_id"
+   }
+  ],
+  "05-09": [
+   {
+    "kind": "rows",
+    "cols": [
+     "condition_text",
+     "found"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "NOT (fee >= 900)",
+      "3"
+     ],
+     [
+      "fee < 900 OR fee IS NULL",
+      "4"
+     ]
+    ],
+    "sql": "SELECT 'NOT (fee >= 900)' AS condition_text, COUNT(*) AS found FROM rental WHERE tenant_id = 'A' AND NOT (fee_krw >= 900) UNION ALL SELECT 'fee < 900 OR fee IS NULL', COUNT(*) FROM rental WHERE tenant"
+   }
+  ],
+  "05-10": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "fee_krw",
+     "paid_ratio"
+    ],
+    "num": [
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "R02",
+      "1000",
+      "1.00"
+     ],
+     [
+      "R05",
+      "0",
+      null
+     ]
+    ],
+    "sql": "SELECT rental_id, fee_krw, ROUND(CASE rental_id WHEN 'R02' THEN 1000.0 ELSE 0.0 END / NULLIF(fee_krw, 0), 2) AS paid_ratio FROM rental WHERE tenant_id = 'A' AND rental_id IN ('R02', 'R05') ORDER BY re"
+   }
+  ]
+ }
+}

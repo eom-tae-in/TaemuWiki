@@ -1,0 +1,42 @@
+{
+ "id": "W3-30",
+ "title": "같은 700원 결제가 동시에 두 번 (잔액 1,000원)",
+ "engine": "PostgreSQL 17.12",
+ "isolation": "READ COMMITTED (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE wallet SET balance_krw = balance_krw - 700 WHERE tenant_id = 'A' AND rider_id = 'U1' AND balance_krw >= 700",
+   "result": "UPDATE 1"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE wallet SET balance_krw = balance_krw - 700 WHERE tenant_id = 'A' AND rider_id = 'U1' AND balance_krw >= 700",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: UPDATE 0"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT balance_krw FROM wallet WHERE tenant_id = 'A' AND rider_id = 'U1'",
+   "result": "**300**"
+  }
+ ]
+}

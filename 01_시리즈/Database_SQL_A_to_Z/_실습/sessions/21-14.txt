@@ -1,0 +1,15 @@
+# 보고서를 사진 한 장으로 읽기 (PostgreSQL)
+[db] dblab
+[engine] pg
+[steps]
+B> BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
+B> SELECT SUM(fee_krw) FROM rental WHERE tenant_id='A' AND ride_state='CLOSED';
+A> BEGIN;
+A> INSERT INTO rental VALUES ('A','R90','S1','U5','2026-05-19 01:00:00','CLOSED',1500);
+A> INSERT INTO payment_attempt VALUES ('A','P90','R90','CAPTURED',1500);
+A> COMMIT;
+B> SELECT SUM(amount_krw) FROM payment_attempt WHERE tenant_id='A' AND pay_state='CAPTURED';
+B> COMMIT;
+[cleanup]
+DELETE FROM payment_attempt WHERE tenant_id='A' AND attempt_id='P90'
+DELETE FROM rental WHERE tenant_id='A' AND rental_id='R90'

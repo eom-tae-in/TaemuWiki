@@ -1,0 +1,15 @@
+# 누가 누구를 기다릴까요?
+[db] dbbike
+[setup]
+DELETE FROM approval
+UPDATE bike SET bike_state='AVAILABLE', version_no=7
+[steps]
+A> BEGIN;
+A> SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR UPDATE;
+B> SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17';
+B> UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17';
+C> mysql: SELECT waiting_pid, blocking_pid, locked_index, waiting_lock_mode FROM sys.innodb_lock_waits;
+C> pg: SELECT pid AS waiting_pid, pg_blocking_pids(pid) AS blocking_pids, wait_event_type, left(query, 40) AS query FROM pg_stat_activity WHERE cardinality(pg_blocking_pids(pid)) > 0;
+A> COMMIT;
+[cleanup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7

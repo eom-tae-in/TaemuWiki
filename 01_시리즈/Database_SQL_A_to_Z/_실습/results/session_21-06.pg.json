@@ -1,0 +1,47 @@
+{
+ "id": "21-06",
+ "title": "팬텀: 없던 줄이 나타날까요? (REPEATABLE READ)",
+ "engine": "PostgreSQL 17.12",
+ "isolation": "REPEATABLE READ",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT COUNT(*) FROM approval WHERE tenant_id='A'",
+   "result": "**0**"
+  },
+  {
+   "s": "A",
+   "sql": "INSERT INTO approval VALUES ('A','AP001','U1','APPROVE','k1','B17',8)",
+   "result": "INSERT 0 1"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT COUNT(*) FROM approval WHERE tenant_id='A'",
+   "result": "**0**"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT approval_id FROM approval WHERE tenant_id='A' FOR UPDATE",
+   "result": "0행"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT COUNT(*) FROM approval WHERE tenant_id='A'",
+   "result": "**0**"
+  },
+  {
+   "s": "B",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  }
+ ]
+}

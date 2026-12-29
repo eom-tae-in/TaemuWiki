@@ -1,0 +1,11 @@
+■ 6. 기본 백업에 WAL을 사고 직전까지 이어서 적용해요 (시점 복구)
+   (0.752초 걸림)
+   13:39:08.606 restored log file "000000010000000000000002" from archive
+   13:39:08.620 starting point-in-time recovery to XID 747
+   13:39:08.630 restored log file "000000010000000000000003" from archive
+   13:39:08.643 recovery stopping before commit of transaction 747, time 2026-12-23 13:39:04.943719+00
+   13:39:08.649 restored log file "000000010000000000000003" from archive
+   13:39:08.669 selected new timeline ID: 2
+   성공한 결제 7건, 12200원
+   사고 직전(왼쪽)과 비교:
+   같음: 모든 표의 모든 줄이 일치해요 (23줄)

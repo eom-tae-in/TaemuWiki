@@ -1,0 +1,52 @@
+{
+ "id": "22-02",
+ "title": "공유 잠금끼리는 함께, 배타 잠금은 혼자",
+ "engine": "MySQL 8.4.13",
+ "isolation": "REPEATABLE READ (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR SHARE",
+   "result": "**7**"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR SHARE",
+   "result": "**7**"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: 1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "ROLLBACK",
+   "result": "성공"
+  }
+ ]
+}

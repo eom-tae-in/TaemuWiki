@@ -1,0 +1,7 @@
+MySQL 8.4.13 · MySQL Connector/J mysql-connector-j-26.10.0
+java_lab_locker 100,000줄 · locker_no는 정수 열, locker_code는 글자 열
+  locker_no = ?   setInt(7)                 20건     1.07 ms
+  locker_no = ?   setBigDecimal(7.0)        20건     0.94 ms
+  locker_no = ?   setString("7")            20건     1.02 ms
+  locker_code = ? setString("7")            20건     0.83 ms
+  locker_code = ? setInt(7)                 20건     10.3 ms

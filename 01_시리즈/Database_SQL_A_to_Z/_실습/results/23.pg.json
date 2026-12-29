@@ -1,0 +1,371 @@
+{
+ "sig": "7fedcc25da940c56",
+ "version": "17.12",
+ "results": {
+  "23-05": [
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE approval_once ( tenant_id VARCHAR(8) NOT NULL, approval_id VARCHAR(24) NOT NULL, rider_id VARCHAR(24) NOT NULL, bike_id VARCHAR(24) NOT NULL, PRIMARY KEY (tenant_id, approval_id), UNIQUE "
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO approval_once VALUES ('A', 'AP001', 'U1', 'B17')"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR:  duplicate key value violates unique constraint \"approval_once_tenant_id_bike_id_key\"\nDETAIL:  Key (tenant_id, bike_id)=(A, B17) already exists.\n(SQLSTATE 23505)",
+    "sql": "INSERT INTO approval_once VALUES ('A', 'AP002', 'U2', 'B17')"
+   },
+   {
+    "kind": "ok",
+    "text": "DROP TABLE",
+    "n": -1,
+    "sql": "DROP TABLE approval_once"
+   }
+  ],
+  "23-06": [
+   {
+    "kind": "ok",
+    "text": "DELETE 0",
+    "n": 0,
+    "sql": "DELETE FROM approval"
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 3",
+    "n": 3,
+    "sql": "UPDATE bike SET bike_state = 'AVAILABLE', version_no = 7"
+   },
+   {
+    "kind": "ok",
+    "text": "BEGIN",
+    "n": -1,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 1",
+    "n": 1,
+    "sql": "UPDATE bike SET bike_state = 'HELD', version_no = version_no + 1 WHERE tenant_id = 'A' AND bike_id = 'B17' AND bike_state = 'AVAILABLE' AND version_no = 7"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO approval VALUES ('A', 'AP001', 'U1', 'APPROVE', 'k1', 'B17', 8)"
+   },
+   {
+    "kind": "ok",
+    "text": "COMMIT",
+    "n": -1,
+    "sql": "COMMIT"
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 1",
+    "n": 1,
+    "sql": "UPDATE bike SET bike_state = 'AVAILABLE', version_no = version_no + 1 WHERE tenant_id = 'A' AND bike_id = 'B17' AND bike_state = 'HELD' AND version_no = 8"
+   },
+   {
+    "kind": "ok",
+    "text": "BEGIN",
+    "n": -1,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 1",
+    "n": 1,
+    "sql": "UPDATE bike SET bike_state = 'HELD', version_no = version_no + 1 WHERE tenant_id = 'A' AND bike_id = 'B17' AND bike_state = 'AVAILABLE' AND version_no = 9"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO approval VALUES ('A', 'AP002', 'U2', 'APPROVE', 'k5', 'B17', 10)"
+   },
+   {
+    "kind": "ok",
+    "text": "COMMIT",
+    "n": -1,
+    "sql": "COMMIT"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "approval_id",
+     "rider_id",
+     "held_version",
+     "bike_state",
+     "version_no",
+     "now_valid"
+    ],
+    "num": [
+     false,
+     false,
+     true,
+     false,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "AP001",
+      "U1",
+      "8",
+      "HELD",
+      "10",
+      "지난 승인"
+     ],
+     [
+      "AP002",
+      "U2",
+      "10",
+      "HELD",
+      "10",
+      "유효"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT a.approval_id, a.rider_id, a.held_version, b.bike_state, b.version_no, CASE WHEN b.bike_state = 'HELD' AND b.version_no = a.held_version THEN '유효' ELSE '지난 승인' END AS now_valid FROM approval AS"
+   }
+  ],
+  "23-07": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "bike_id"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [],
+    "tag": "SELECT 0",
+    "sql": "SELECT b.tenant_id, b.bike_id FROM bike AS b WHERE b.bike_state = 'HELD' AND NOT EXISTS (SELECT 1 FROM approval AS a WHERE a.tenant_id = b.tenant_id AND a.bike_id = b.bike_id AND a.held_version = b.ve"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "bike_id",
+     "transitions",
+     "approvals",
+     "verdict"
+    ],
+    "num": [
+     false,
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "A",
+      "B17",
+      "3",
+      "2",
+      "일치"
+     ],
+     [
+      "A",
+      "B18",
+      "0",
+      "0",
+      "일치"
+     ],
+     [
+      "B",
+      "B17",
+      "0",
+      "0",
+      "일치"
+     ]
+    ],
+    "tag": "SELECT 3",
+    "sql": "SELECT b.tenant_id, b.bike_id, b.version_no - 7 AS transitions, COUNT(a.approval_id) AS approvals, CASE WHEN b.version_no - 7 = 2 * COUNT(a.approval_id) - CASE WHEN b.bike_state = 'HELD' THEN 1 ELSE 0"
+   }
+  ],
+  "23-08": [
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE idempotency_request ( tenant_id VARCHAR(8) NOT NULL, rider_id VARCHAR(24) NOT NULL, operation_name VARCHAR(16) NOT NULL, idem_key VARCHAR(64) NOT NULL, input_text VARCHAR(200) NOT NULL, w"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO idempotency_request VALUES ('A', 'U1', 'PAY', 'k9', 'rental=R02,amount=1000', 'PROCESSING', 1, '2026-05-18 10:00:30', NULL)"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR:  duplicate key value violates unique constraint \"idempotency_request_pkey\"\nDETAIL:  Key (tenant_id, rider_id, operation_name, idem_key)=(A, U1, PAY, k9) already exists.\n(SQLSTATE 23505)",
+    "sql": "INSERT INTO idempotency_request VALUES ('A', 'U1', 'PAY', 'k9', 'rental=R02,amount=1000', 'PROCESSING', 1, '2026-05-18 10:00:35', NULL)"
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 0",
+    "n": 0,
+    "sql": "UPDATE idempotency_request SET attempt_no = 2, lease_until_utc = '2026-05-18 10:00:50' WHERE tenant_id = 'A' AND rider_id = 'U1' AND operation_name = 'PAY' AND idem_key = 'k9' AND work_state = 'PROCES"
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 1",
+    "n": 1,
+    "sql": "UPDATE idempotency_request SET attempt_no = 2, lease_until_utc = '2026-05-18 10:01:10' WHERE tenant_id = 'A' AND rider_id = 'U1' AND operation_name = 'PAY' AND idem_key = 'k9' AND work_state = 'PROCES"
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 0",
+    "n": 0,
+    "sql": "UPDATE idempotency_request SET work_state = 'DONE', result_text = '첫 서버의 결과' WHERE tenant_id = 'A' AND rider_id = 'U1' AND operation_name = 'PAY' AND idem_key = 'k9' AND work_state = 'PROCESSING' AND "
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 1",
+    "n": 1,
+    "sql": "UPDATE idempotency_request SET work_state = 'DONE', result_text = 'PAID:PG-20260518-77' WHERE tenant_id = 'A' AND rider_id = 'U1' AND operation_name = 'PAY' AND idem_key = 'k9' AND work_state = 'PROCE"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "work_state",
+     "attempt_no",
+     "result_text"
+    ],
+    "num": [
+     false,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "DONE",
+      "2",
+      "PAID:PG-20260518-77"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT work_state, attempt_no, result_text FROM idempotency_request"
+   },
+   {
+    "kind": "ok",
+    "text": "DROP TABLE",
+    "n": -1,
+    "sql": "DROP TABLE idempotency_request"
+   }
+  ],
+  "23-09": [
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE coupon_stock ( coupon_code VARCHAR(10) PRIMARY KEY, remaining INTEGER NOT NULL, CHECK (remaining >= 0))"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE coupon_issue ( coupon_code VARCHAR(10) NOT NULL, rider_id VARCHAR(24) NOT NULL, PRIMARY KEY (coupon_code, rider_id))"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO coupon_stock VALUES ('SPRING', 1)"
+   },
+   {
+    "kind": "ok",
+    "text": "BEGIN",
+    "n": -1,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 1",
+    "n": 1,
+    "sql": "UPDATE coupon_stock SET remaining = remaining - 1 WHERE coupon_code = 'SPRING' AND remaining >= 1"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 1",
+    "n": 1,
+    "sql": "INSERT INTO coupon_issue VALUES ('SPRING', 'U1')"
+   },
+   {
+    "kind": "ok",
+    "text": "COMMIT",
+    "n": -1,
+    "sql": "COMMIT"
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 1",
+    "n": 1,
+    "sql": "UPDATE coupon_stock SET remaining = 1 WHERE coupon_code = 'SPRING'"
+   },
+   {
+    "kind": "ok",
+    "text": "BEGIN",
+    "n": -1,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 1",
+    "n": 1,
+    "sql": "UPDATE coupon_stock SET remaining = remaining - 1 WHERE coupon_code = 'SPRING' AND remaining >= 1"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR:  duplicate key value violates unique constraint \"coupon_issue_pkey\"\nDETAIL:  Key (coupon_code, rider_id)=(SPRING, U1) already exists.\n(SQLSTATE 23505)",
+    "sql": "INSERT INTO coupon_issue VALUES ('SPRING', 'U1')"
+   },
+   {
+    "kind": "ok",
+    "text": "ROLLBACK",
+    "n": -1,
+    "sql": "ROLLBACK"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "remaining",
+     "issued"
+    ],
+    "num": [
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "1",
+      "1"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT remaining, (SELECT COUNT(*) FROM coupon_issue) AS issued FROM coupon_stock"
+   },
+   {
+    "kind": "ok",
+    "text": "DROP TABLE",
+    "n": -1,
+    "sql": "DROP TABLE coupon_issue"
+   },
+   {
+    "kind": "ok",
+    "text": "DROP TABLE",
+    "n": -1,
+    "sql": "DROP TABLE coupon_stock"
+   }
+  ]
+ }
+}

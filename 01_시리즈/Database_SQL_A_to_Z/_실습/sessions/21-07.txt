@@ -1,0 +1,19 @@
+# 갱신 유실: 읽고, 앱에서 계산하고, 쓰기 (READ COMMITTED)
+[db] dbbike
+[isolation] READ COMMITTED
+[setup]
+DROP TABLE IF EXISTS coupon
+CREATE TABLE coupon (coupon_code VARCHAR(10) PRIMARY KEY, remaining INTEGER NOT NULL)
+INSERT INTO coupon VALUES ('SPRING', 10)
+[steps]
+A> BEGIN;
+A> SELECT remaining FROM coupon WHERE coupon_code='SPRING';
+B> BEGIN;
+B> SELECT remaining FROM coupon WHERE coupon_code='SPRING';
+A> UPDATE coupon SET remaining = 9 WHERE coupon_code='SPRING';
+B> UPDATE coupon SET remaining = 7 WHERE coupon_code='SPRING';
+A> COMMIT;
+B> COMMIT;
+A> SELECT remaining FROM coupon WHERE coupon_code='SPRING';
+[cleanup]
+DROP TABLE coupon

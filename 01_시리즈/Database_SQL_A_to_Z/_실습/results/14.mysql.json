@@ -1,0 +1,786 @@
+{
+ "sig": "083c9c063432d3b3",
+ "version": "8.4.13",
+ "results": {
+  "14-02": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "ride_state",
+     "started_utc",
+     "rental_id",
+     "wanted"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "S1",
+      "CLOSED",
+      "2026-05-17 14:59:59",
+      "R01",
+      ""
+     ],
+     [
+      "S1",
+      "CLOSED",
+      "2026-05-17 15:00:00",
+      "R02",
+      "hit"
+     ],
+     [
+      "S1",
+      "CLOSED",
+      "2026-05-18 00:00:00",
+      "R03",
+      "hit"
+     ],
+     [
+      "S1",
+      "CLOSED",
+      "2026-05-18 15:00:00",
+      "R07",
+      ""
+     ],
+     [
+      "S2",
+      "CLOSED",
+      "2026-05-18 00:00:00",
+      "R04",
+      ""
+     ],
+     [
+      "S2",
+      "CLOSED",
+      "2026-05-18 14:59:59",
+      "R05",
+      ""
+     ],
+     [
+      "S3",
+      "OPEN",
+      "2026-05-18 06:00:00",
+      "R06",
+      ""
+     ]
+    ],
+    "sql": "SELECT station_id, ride_state, started_utc, rental_id, CASE WHEN station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-05-17 15:00:00' AND started_utc < '2026-05-18 15:00:00' THEN 'hit'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "started_utc",
+     "station_id",
+     "ride_state",
+     "rental_id",
+     "wanted"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "2026-05-17 14:59:59",
+      "S1",
+      "CLOSED",
+      "R01",
+      ""
+     ],
+     [
+      "2026-05-17 15:00:00",
+      "S1",
+      "CLOSED",
+      "R02",
+      "hit"
+     ],
+     [
+      "2026-05-18 00:00:00",
+      "S1",
+      "CLOSED",
+      "R03",
+      "hit"
+     ],
+     [
+      "2026-05-18 00:00:00",
+      "S2",
+      "CLOSED",
+      "R04",
+      ""
+     ],
+     [
+      "2026-05-18 06:00:00",
+      "S3",
+      "OPEN",
+      "R06",
+      ""
+     ],
+     [
+      "2026-05-18 14:59:59",
+      "S2",
+      "CLOSED",
+      "R05",
+      ""
+     ],
+     [
+      "2026-05-18 15:00:00",
+      "S1",
+      "CLOSED",
+      "R07",
+      ""
+     ]
+    ],
+    "sql": "SELECT started_utc, station_id, ride_state, rental_id, CASE WHEN station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-05-17 15:00:00' AND started_utc < '2026-05-18 15:00:00' THEN 'hit'"
+   }
+  ],
+  "14-03": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "CREATE INDEX idx_a ON rental (tenant_id, station_id, ride_state, started_utc, rental_id)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "CREATE INDEX idx_b ON rental (tenant_id, started_utc, station_id, ride_state, rental_id)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "FLUSH STATUS"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "cnt"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "3024"
+     ]
+    ],
+    "sql": "SELECT COUNT(rental_id) AS cnt FROM rental FORCE INDEX (idx_a) WHERE tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-02-01' AND started_utc < '2026-02-08'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "Variable_name",
+     "Value"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "Handler_read_next",
+      "3024"
+     ]
+    ],
+    "sql": "SHOW SESSION STATUS LIKE 'Handler_read_next'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "FLUSH STATUS"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "cnt"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "3024"
+     ]
+    ],
+    "sql": "SELECT COUNT(rental_id) AS cnt FROM rental FORCE INDEX (idx_b) WHERE tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-02-01' AND started_utc < '2026-02-08'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "Variable_name",
+     "Value"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "Handler_read_next",
+      "5600"
+     ]
+    ],
+    "sql": "SHOW SESSION STATUS LIKE 'Handler_read_next'"
+   }
+  ],
+  "14-05": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_a",
+     "station_s1",
+     "state_closed",
+     "state_open",
+     "rider_u258",
+     "riders"
+    ],
+    "num": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "0.8000",
+      "0.6000",
+      "0.9000",
+      "0.1000",
+      "0.0010",
+      "997"
+     ]
+    ],
+    "sql": "SELECT ROUND(AVG(CASE WHEN tenant_id = 'A' THEN 1.0 ELSE 0 END), 4) AS tenant_a, ROUND(AVG(CASE WHEN station_id = 'S1' THEN 1.0 ELSE 0 END), 4) AS station_s1, ROUND(AVG(CASE WHEN ride_state = 'CLOSED'"
+   }
+  ],
+  "14-06": [
+   {
+    "kind": "rows",
+    "cols": [
+     "id",
+     "select_type",
+     "table",
+     "partitions",
+     "type",
+     "possible_keys",
+     "key",
+     "key_len",
+     "ref",
+     "rows",
+     "filtered",
+     "Extra"
+    ],
+    "num": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "1",
+      "SIMPLE",
+      "rental",
+      null,
+      "range",
+      "PRIMARY,idx_a,idx_b",
+      "idx_a",
+      "114",
+      null,
+      "3024",
+      "100.00",
+      "Using where; Using index"
+     ]
+    ],
+    "sql": "EXPLAIN SELECT rental_id, started_utc FROM rental WHERE tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-02-01' AND started_utc < '2026-02-08'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "id",
+     "select_type",
+     "table",
+     "partitions",
+     "type",
+     "possible_keys",
+     "key",
+     "key_len",
+     "ref",
+     "rows",
+     "filtered",
+     "Extra"
+    ],
+    "num": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "1",
+      "SIMPLE",
+      "rental",
+      null,
+      "range",
+      "PRIMARY,idx_a,idx_b",
+      "idx_a",
+      "114",
+      null,
+      "3024",
+      "100.00",
+      "Using index condition"
+     ]
+    ],
+    "sql": "EXPLAIN SELECT rental_id, started_utc, fee_krw FROM rental WHERE tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-02-01' AND started_utc < '2026-02-08'"
+   }
+  ],
+  "14-09": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "SET SESSION cte_max_recursion_depth = 200000"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE key_seq (id CHAR(32) PRIMARY KEY, pad VARCHAR(20) NOT NULL)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE key_rnd (id CHAR(32) PRIMARY KEY, pad VARCHAR(20) NOT NULL)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 100000 rows affected (Records: 100000  Duplicates: 0  Warnings: 0)",
+    "n": 100000,
+    "sql": "INSERT INTO key_seq WITH RECURSIVE n(i) AS ( SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 100000) SELECT LPAD(i, 32, '0'), REPEAT('a', 20) FROM n"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 100000 rows affected (Records: 100000  Duplicates: 0  Warnings: 0)",
+    "n": 100000,
+    "sql": "INSERT INTO key_rnd WITH RECURSIVE n(i) AS ( SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 100000) SELECT MD5(i), REPEAT('a', 20) FROM n"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "Table",
+     "Op",
+     "Msg_type",
+     "Msg_text"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "dbperf.key_seq",
+      "analyze",
+      "status",
+      "OK"
+     ],
+     [
+      "dbperf.key_rnd",
+      "analyze",
+      "status",
+      "OK"
+     ]
+    ],
+    "sql": "ANALYZE TABLE key_seq, key_rnd"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "table_name",
+     "leaf_pages"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "key_seq",
+      "477"
+     ],
+     [
+      "key_rnd",
+      "656"
+     ]
+    ],
+    "sql": "SELECT table_name, stat_value AS leaf_pages FROM mysql.innodb_index_stats WHERE database_name = DATABASE() AND table_name IN ('key_seq', 'key_rnd') AND stat_name = 'n_leaf_pages' ORDER BY table_name D"
+   }
+  ],
+  "14-12": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "CREATE INDEX idx_dup ON rental (tenant_id, station_id)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "redundant_index_name",
+     "redundant_index_columns",
+     "dominant_index_name"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "idx_dup",
+      "tenant_id,station_id",
+      "idx_a"
+     ]
+    ],
+    "sql": "SELECT redundant_index_name, redundant_index_columns, dominant_index_name FROM sys.schema_redundant_indexes WHERE table_schema = DATABASE()"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "DROP INDEX idx_dup ON rental"
+   }
+  ],
+  "14-11": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE ride_fk LIKE rental"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "ALTER TABLE ride_fk DROP INDEX idx_a, DROP INDEX idx_b"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "ALTER TABLE ride_fk ADD CONSTRAINT ride_fk_station FOREIGN KEY (tenant_id, station_id) REFERENCES station (tenant_id, station_id)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "INDEX_NAME"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "PRIMARY"
+     ],
+     [
+      "ride_fk_station"
+     ]
+    ],
+    "sql": "SELECT DISTINCT index_name FROM information_schema.statistics WHERE table_schema = DATABASE() AND table_name = 'ride_fk' ORDER BY index_name"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "CREATE INDEX idx_wide ON ride_fk (tenant_id, station_id, ride_state, started_utc)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "INDEX_NAME"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "idx_wide"
+     ],
+     [
+      "PRIMARY"
+     ]
+    ],
+    "sql": "SELECT DISTINCT index_name FROM information_schema.statistics WHERE table_schema = DATABASE() AND table_name = 'ride_fk' ORDER BY index_name"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 1553 (HY000): Cannot drop index 'idx_wide': needed in a foreign key constraint",
+    "sql": "DROP INDEX idx_wide ON ride_fk"
+   }
+  ],
+  "14-15": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE place ( id INTEGER PRIMARY KEY, name_ko VARCHAR(40) NOT NULL, FULLTEXT INDEX ft_name (name_ko) WITH PARSER ngram )"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 5 rows affected (Records: 5  Duplicates: 0  Warnings: 0)",
+    "n": 5,
+    "sql": "INSERT INTO place VALUES (1, '가람역 1번 출구'), (2, '가람역 4번 출구'), (3, '중앙도서관 정문'), (4, '시청 앞'), (5, '공원 북문')"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "id",
+     "name_ko"
+    ],
+    "num": [
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "3",
+      "중앙도서관 정문"
+     ]
+    ],
+    "sql": "SELECT id, name_ko FROM place WHERE MATCH(name_ko) AGAINST('도서관' IN BOOLEAN MODE)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "id",
+     "name_ko"
+    ],
+    "num": [
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "3",
+      "중앙도서관 정문"
+     ]
+    ],
+    "sql": "SELECT id, name_ko FROM place WHERE MATCH(name_ko) AGAINST('서관' IN BOOLEAN MODE)"
+   }
+  ],
+  "14-16": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE spot ( id INTEGER PRIMARY KEY, pos POINT NOT NULL SRID 4326, SPATIAL INDEX sp_pos (pos) )"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 3 rows affected (Records: 3  Duplicates: 0  Warnings: 0)",
+    "n": 3,
+    "sql": "INSERT INTO spot VALUES (1, ST_SRID(POINT(127.0276, 37.4979), 4326)), (2, ST_SRID(POINT(127.0286, 37.4985), 4326)), (3, ST_SRID(POINT(127.1000, 37.5133), 4326))"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "SET @here = ST_SRID(POINT(127.0276, 37.4979), 4326)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "id",
+     "meters"
+    ],
+    "num": [
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "2",
+      "111"
+     ]
+    ],
+    "sql": "SELECT id, ROUND(ST_Distance_Sphere(pos, @here)) AS meters FROM spot WHERE ST_Within(pos, ST_Buffer(@here, 500)) ORDER BY meters"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "id",
+     "select_type",
+     "table",
+     "partitions",
+     "type",
+     "possible_keys",
+     "key",
+     "key_len",
+     "ref",
+     "rows",
+     "filtered",
+     "Extra"
+    ],
+    "num": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "1",
+      "SIMPLE",
+      "spot",
+      null,
+      "range",
+      "sp_pos",
+      "sp_pos",
+      "34",
+      null,
+      "3",
+      "100.00",
+      "Using where"
+     ]
+    ],
+    "sql": "EXPLAIN SELECT id FROM spot WHERE ST_Within(pos, ST_Buffer(@here, 500))"
+   }
+  ],
+  "14-17": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE ride_single LIKE rental"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "ALTER TABLE ride_single DROP INDEX idx_a, DROP INDEX idx_b"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 100000 rows affected (Records: 100000  Duplicates: 0  Warnings: 0)",
+    "n": 100000,
+    "sql": "INSERT INTO ride_single SELECT * FROM rental"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "CREATE INDEX ix_station ON ride_single (station_id)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "CREATE INDEX ix_state ON ride_single (ride_state)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "CREATE INDEX ix_started ON ride_single (started_utc)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "Table",
+     "Op",
+     "Msg_type",
+     "Msg_text"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "dbperf.ride_single",
+      "analyze",
+      "status",
+      "OK"
+     ]
+    ],
+    "sql": "ANALYZE TABLE ride_single"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Aggregate: sum(ride_single.fee_krw)  (cost=3500 rows=1) (actual time=26.6..26.6 rows=1 loops=1)\n    -> Filter: ((ride_single.ride_state = 'CLOSED') and (ride_single.station_id = 'S1'))  (cost=3150 rows=3500) (actual time=1.31..26.3 rows=3024 loops=1)\n        -> Index range scan on ride_single using ix_started over ('2026-02-01 00:00:00' <= started_utc <= '2026-02-08 00:00:00' AND 'A' <= tenant_id), with index condition: ((ride_single.tenant_id = 'A') and (ride_single.started_utc >= TIMESTAMP'2026-02-01 00:00:00') and (ride_single.started_utc < TIMESTAMP'2026-02-08 00:00:00'))  (cost=3150 rows=7000) (actual time=1.3..25.3 rows=5600 loops=1)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT SUM(fee_krw) FROM ride_single WHERE tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-02-01' AND started_utc < '2026-02-08'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Aggregate: sum(rental.fee_krw)  (cost=1663 rows=1) (actual time=12.9..12.9 rows=1 loops=1)\n    -> Index range scan on rental using idx_a over (tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND '2026-02-01 00:00:00' <= started_utc < '2026-02-08 00:00:00'), with index condition: ((rental.ride_state = 'CLOSED') and (rental.station_id = 'S1') and (rental.tenant_id = 'A') and (rental.started_utc >= TIMESTAMP'2026-02-01 00:00:00') and (rental.started_utc < TIMESTAMP'2026-02-08 00:00:00'))  (cost=1361 rows=3024) (actual time=1.29..12.6 rows=3024 loops=1)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT SUM(fee_krw) FROM rental FORCE INDEX (idx_a) WHERE tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-02-01' AND started_utc < '2026-02-08'"
+   }
+  ]
+ }
+}

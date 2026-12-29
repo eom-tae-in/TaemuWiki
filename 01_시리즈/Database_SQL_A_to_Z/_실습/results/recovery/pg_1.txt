@@ -1,0 +1,6 @@
+■ 1. 전체 백업을 떠요 (pg_basebackup, 그리고 비교용 pg_dump)
+   START WAL LOCATION: 0/2000028 (file 000000010000000000000002)
+   START TIME: 2026-12-23 13:39:03 UTC
+   START TIMELINE: 1
+   47M	/backup/base
+   8.0K	/backup/dblab.dump

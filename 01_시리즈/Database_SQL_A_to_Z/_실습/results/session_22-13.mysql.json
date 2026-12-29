@@ -1,0 +1,53 @@
+{
+ "id": "22-13",
+ "title": "막고 있는 쪽은 놀고 있어요",
+ "engine": "MySQL 8.4.13",
+ "isolation": "REPEATABLE READ (기본값)",
+ "sessions": [
+  "A",
+  "B",
+  "C"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "C",
+   "sql": "SELECT trx_mysql_thread_id AS conn, trx_state, left(trx_query, 30) AS now_running FROM information_schema.innodb_trx ORDER BY trx_started",
+   "result": "(conn, trx_state, now_running)<br>660, LOCK WAIT, UPDATE bike SET bike_state='HE<br>659, RUNNING, NULL"
+  },
+  {
+   "s": "A",
+   "sql": "ROLLBACK",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: 1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "ROLLBACK",
+   "result": "성공"
+  }
+ ]
+}

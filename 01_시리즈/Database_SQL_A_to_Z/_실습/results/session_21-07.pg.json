@@ -1,0 +1,62 @@
+{
+ "id": "21-07",
+ "title": "갱신 유실: 읽고, 앱에서 계산하고, 쓰기 (READ COMMITTED)",
+ "engine": "PostgreSQL 17.12",
+ "isolation": "READ COMMITTED",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT remaining FROM coupon WHERE coupon_code='SPRING'",
+   "result": "**10**"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT remaining FROM coupon WHERE coupon_code='SPRING'",
+   "result": "**10**"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE coupon SET remaining = 9 WHERE coupon_code='SPRING'",
+   "result": "UPDATE 1"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE coupon SET remaining = 7 WHERE coupon_code='SPRING'",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: UPDATE 1"
+  },
+  {
+   "s": "B",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT remaining FROM coupon WHERE coupon_code='SPRING'",
+   "result": "**7**"
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "sig": "70dc4604f425acbd",
+ "version": "8.4.13",
+ "results": {
+  "13-05": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE pk_order (id INTEGER PRIMARY KEY, memo VARCHAR(10))"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 4 rows affected (Records: 4  Duplicates: 0  Warnings: 0)",
+    "n": 4,
+    "sql": "INSERT INTO pk_order VALUES (5, 'first'), (2, 'second'), (9, 'third'), (1, 'fourth')"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "id",
+     "memo"
+    ],
+    "num": [
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "1",
+      "fourth"
+     ],
+     [
+      "2",
+      "second"
+     ],
+     [
+      "5",
+      "first"
+     ],
+     [
+      "9",
+      "third"
+     ]
+    ],
+    "sql": "SELECT * FROM pk_order"
+   }
+  ],
+  "13-07": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "CREATE INDEX rental_rider ON rental (rider_id)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "SELECT variable_value INTO @before FROM performance_schema.global_status WHERE variable_name = 'Innodb_buffer_pool_read_requests'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R037759",
+      "1000"
+     ]
+    ],
+    "sql": "SELECT rental_id, fee_krw FROM rental WHERE tenant_id = 'A' AND rental_id = 'R037759'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "pages_pk"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "2"
+     ]
+    ],
+    "sql": "SELECT variable_value - @before AS pages_pk FROM performance_schema.global_status WHERE variable_name = 'Innodb_buffer_pool_read_requests'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "SELECT variable_value INTO @before FROM performance_schema.global_status WHERE variable_name = 'Innodb_buffer_pool_read_requests'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "cnt"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "101"
+     ]
+    ],
+    "sql": "SELECT COUNT(rental_id) AS cnt FROM rental WHERE rider_id = 'U258'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "pages_index_only"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "13"
+     ]
+    ],
+    "sql": "SELECT variable_value - @before AS pages_index_only FROM performance_schema.global_status WHERE variable_name = 'Innodb_buffer_pool_read_requests'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "SELECT variable_value INTO @before FROM performance_schema.global_status WHERE variable_name = 'Innodb_buffer_pool_read_requests'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "fee_sum"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "91000"
+     ]
+    ],
+    "sql": "SELECT SUM(fee_krw) AS fee_sum FROM rental WHERE rider_id = 'U258'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "pages_with_lookup"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "310"
+     ]
+    ],
+    "sql": "SELECT variable_value - @before AS pages_with_lookup FROM performance_schema.global_status WHERE variable_name = 'Innodb_buffer_pool_read_requests'"
+   }
+  ]
+ }
+}

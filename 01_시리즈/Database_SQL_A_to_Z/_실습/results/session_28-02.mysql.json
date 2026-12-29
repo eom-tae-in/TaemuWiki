@@ -1,0 +1,47 @@
+{
+ "id": "28-02",
+ "title": "집계한 뒤 검산하기 전에 결제가 들어오면 (REPEATABLE READ)",
+ "engine": "MySQL 8.4.13",
+ "isolation": "REPEATABLE READ",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "INSERT INTO stat_paid SELECT tenant_id, SUM(amount_krw) FROM payment_attempt WHERE tenant_id = 'A' AND pay_state = 'CAPTURED' GROUP BY tenant_id",
+   "result": "1 row affected (Records: 1  Duplicates: 0  Warnings: 0)"
+  },
+  {
+   "s": "B",
+   "sql": "INSERT INTO payment_attempt VALUES ('A', 'P06', 'R04', 'CAPTURED', 300)",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT paid_krw AS stat FROM stat_paid",
+   "result": "**2200**"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT SUM(amount_krw) AS source FROM payment_attempt WHERE tenant_id = 'A' AND pay_state = 'CAPTURED'",
+   "result": "**2200**"
+  },
+  {
+   "s": "A",
+   "sql": "ROLLBACK",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: 1 row affected"
+  }
+ ]
+}

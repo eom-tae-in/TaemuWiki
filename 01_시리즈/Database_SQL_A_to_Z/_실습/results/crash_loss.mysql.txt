@@ -1,0 +1,11 @@
+MySQL 8.4.13
+설정 | 손님이 "저장했다"는 답을 받은 마지막 번호 | 다시 켠 뒤 남은 마지막 번호 | 사라진 커밋
+flush_log=1, sync_binlog=1 (기본값) | 1656 | 1656 | 0
+flush_log=1, sync_binlog=1 (기본값) | 1780 | 1780 | 0
+flush_log=1, sync_binlog=1 (기본값) | 1596 | 1596 | 0
+flush_log=2, sync_binlog=0 | 5205 | 5205 | 0
+flush_log=2, sync_binlog=0 | 4433 | 4433 | 0
+flush_log=2, sync_binlog=0 | 5604 | 5604 | 0
+flush_log=0, sync_binlog=0 | 5808 | 5807 | 1
+flush_log=0, sync_binlog=0 | 4985 | 4982 | 3
+flush_log=0, sync_binlog=0 | 5887 | 5885 | 2

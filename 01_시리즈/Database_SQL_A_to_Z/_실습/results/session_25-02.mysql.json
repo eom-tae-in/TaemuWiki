@@ -1,0 +1,67 @@
+{
+ "id": "25-02",
+ "title": "오래 열린 스냅숏이 purge를 막는 모습",
+ "engine": "MySQL 8.4.13",
+ "isolation": "REPEATABLE READ (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "B",
+   "sql": "SELECT count AS history_len FROM information_schema.innodb_metrics WHERE name = 'trx_rseg_history_len'",
+   "result": "**0**"
+  },
+  {
+   "s": "A",
+   "sql": "START TRANSACTION WITH CONSISTENT SNAPSHOT",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT fee_krw FROM rental WHERE tenant_id = 'A' AND rental_id = 'R04'",
+   "result": "**500**"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE rental SET fee_krw = fee_krw + 100 WHERE tenant_id = 'A' AND rental_id = 'R04'",
+   "result": "1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE rental SET fee_krw = fee_krw + 100 WHERE tenant_id = 'A' AND rental_id = 'R04'",
+   "result": "1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "DO SLEEP(2)",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT count AS history_len FROM information_schema.innodb_metrics WHERE name = 'trx_rseg_history_len'",
+   "result": "**2**"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT fee_krw FROM rental WHERE tenant_id = 'A' AND rental_id = 'R04'",
+   "result": "**500**"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "DO SLEEP(2)",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT count AS history_len FROM information_schema.innodb_metrics WHERE name = 'trx_rseg_history_len'",
+   "result": "**0**"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "21-08",
+ "title": "같은 대본을 REPEATABLE READ로",
+ "engine": "PostgreSQL 17.12",
+ "isolation": "REPEATABLE READ",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT remaining FROM coupon WHERE coupon_code='SPRING'",
+   "result": "**10**"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT remaining FROM coupon WHERE coupon_code='SPRING'",
+   "result": "**10**"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE coupon SET remaining = 9 WHERE coupon_code='SPRING'",
+   "result": "UPDATE 1"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE coupon SET remaining = 7 WHERE coupon_code='SPRING'",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: **오류**: ERROR:  could not serialize access due to concurrent update (SQLSTATE 40001)"
+  },
+  {
+   "s": "B",
+   "sql": "COMMIT",
+   "result": "ROLLBACK"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT remaining FROM coupon WHERE coupon_code='SPRING'",
+   "result": "**9**"
+  }
+ ]
+}

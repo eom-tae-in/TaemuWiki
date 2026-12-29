@@ -1,0 +1,24 @@
+MySQL 8.4.13
+
+T3. 두 사람이 같은 자전거를 경쟁
+  시각(ms)  세션 A                                        세션 B
+  60        자전거 조회 → AVAILABLE·7
+  62        키 조회 → 없음
+  64                                                      자전거 조회 → AVAILABLE·7
+  66                                                      키 조회 → 없음
+  66                                                      확보 UPDATE 보냄
+  68        확보 UPDATE 보냄
+  71                                                      확보 UPDATE → 1행
+  90                                                      (상대가 잠금을 기다리는 것을 확인)
+  91                                                      승인 INSERT 보냄
+  92                                                      승인 INSERT → 1행
+  95                                                      COMMIT
+  99                                                      응답 201 HELD AP-05B7D1F7 B17·8
+  101       확보 UPDATE → 0행 (27 ms 만에)
+  129       자전거 조회 → HELD·8
+  130       키 조회 → 없음
+  134       응답 409 BIKE_UNAVAILABLE
+  사후 확인: A/B17=HELD·8 A/B18=AVAILABLE·7 B/B17=AVAILABLE·7, A 지역 승인 1건
+  통과  한 명만 201
+  통과  다른 한 명은 409 BIKE_UNAVAILABLE
+  통과  승인 1건·버전 8

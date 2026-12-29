@@ -1,0 +1,8 @@
+PostgreSQL 17.12
+설정 | 손님이 "저장했다"는 답을 받은 마지막 번호 | 다시 켠 뒤 남은 마지막 번호 | 사라진 커밋
+synchronous_commit=on (기본값) | 3417 | 3417 | 0
+synchronous_commit=on (기본값) | 3303 | 3303 | 0
+synchronous_commit=on (기본값) | 3386 | 3386 | 0
+synchronous_commit=off | 9909 | 8913 | 996
+synchronous_commit=off | 10458 | 9880 | 578
+synchronous_commit=off | 11056 | 10933 | 123

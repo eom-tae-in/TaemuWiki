@@ -1,0 +1,472 @@
+{
+ "sig": "2b978bd5d667c1af",
+ "version": "17.12",
+ "results": {
+  "28-01": [
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE daily_stats ( tenant_id VARCHAR(8) NOT NULL, kst_date DATE NOT NULL, station_id VARCHAR(8) NOT NULL, as_of_utc TIMESTAMP(0) NOT NULL, rides INTEGER NOT NULL, riders INTEGER NOT NULL, bill"
+   }
+  ],
+  "28-01a": [
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE stat_day ( kst_date DATE PRIMARY KEY, from_utc TIMESTAMP(0) NOT NULL, to_utc TIMESTAMP(0) NOT NULL )"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 4",
+    "n": 4,
+    "sql": "INSERT INTO stat_day VALUES ('2026-05-17', '2026-05-16 15:00:00', '2026-05-17 15:00:00'), ('2026-05-18', '2026-05-17 15:00:00', '2026-05-18 15:00:00'), ('2026-05-19', '2026-05-18 15:00:00', '2026-05-1"
+   }
+  ],
+  "28-02": [
+   {
+    "kind": "ok",
+    "text": "INSERT 0 10",
+    "n": 10,
+    "sql": "INSERT INTO daily_stats WITH target AS ( SELECT d.kst_date, r.tenant_id, r.rental_id, r.station_id, r.rider_id, r.fee_krw FROM stat_day d JOIN rental r ON r.started_utc >= d.from_utc AND r.started_utc"
+   }
+  ],
+  "28-02a": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "rides",
+     "riders",
+     "billed_krw",
+     "paid_krw",
+     "due_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "2",
+      "2",
+      "2000",
+      "2000",
+      "0"
+     ],
+     [
+      "S2",
+      "2",
+      "2",
+      "500",
+      "200",
+      "300"
+     ],
+     [
+      "S3",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "S4",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT station_id, rides, riders, billed_krw, paid_krw, billed_krw - paid_krw AS due_krw FROM daily_stats WHERE tenant_id = 'A' AND kst_date = DATE '2026-05-18' ORDER BY station_id"
+   }
+  ],
+  "28-03": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rides",
+     "billed_krw",
+     "riders_added"
+    ],
+    "num": [
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "4",
+      "2500",
+      "4"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT SUM(rides) AS rides, SUM(billed_krw) AS billed_krw, SUM(riders) AS riders_added FROM daily_stats WHERE tenant_id = 'A' AND kst_date = DATE '2026-05-18'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "riders_real"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "3"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT COUNT(DISTINCT r.rider_id) AS riders_real FROM rental r JOIN stat_day d ON r.started_utc >= d.from_utc AND r.started_utc < d.to_utc WHERE r.tenant_id = 'A' AND r.ride_state = 'CLOSED' AND d.kst"
+   }
+  ],
+  "28-04": [
+   {
+    "kind": "rows",
+    "cols": [
+     "item",
+     "from_source",
+     "from_stats",
+     "diff"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "rides",
+      "4",
+      "4",
+      "0"
+     ],
+     [
+      "billed_krw",
+      "2500",
+      "2500",
+      "0"
+     ],
+     [
+      "paid_krw",
+      "2200",
+      "2200",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 3",
+    "sql": "WITH src AS ( SELECT 1 AS n, 'rides' AS item, COUNT(*) AS value FROM rental r WHERE r.tenant_id = 'A' AND r.ride_state = 'CLOSED' AND r.started_utc >= '2026-05-17 15:00:00' AND r.started_utc < '2026-0"
+   }
+  ],
+  "28-05": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "rides",
+     "billed_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true
+    ],
+    "rows": [],
+    "tag": "SELECT 0",
+    "sql": "SELECT station_id, rides, billed_krw FROM daily_stats WHERE tenant_id = 'A' AND kst_date = DATE '2026-05-18' EXCEPT SELECT s.station_id, (SELECT COUNT(*) FROM rental r WHERE r.tenant_id = s.tenant_id "
+   }
+  ],
+  "28-06": [
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE pay_ledger ( tenant_id VARCHAR(8) NOT NULL, entry_id VARCHAR(8) NOT NULL, rental_id VARCHAR(24) NOT NULL, entry_kind VARCHAR(12) NOT NULL, amount_krw INTEGER NOT NULL, occurred_utc TIMEST"
+   }
+  ],
+  "28-06a": [
+   {
+    "kind": "ok",
+    "text": "INSERT 0 8",
+    "n": 8,
+    "sql": "INSERT INTO pay_ledger VALUES ('A','L01','R02','CAPTURE', 600, '2026-05-17 15:20:00', '2026-05-17 15:20:00'), ('A','L02','R02','CAPTURE', 400, '2026-05-17 15:21:00', '2026-05-17 15:21:00'), ('A','L03'"
+   }
+  ],
+  "28-07": [
+   {
+    "kind": "rows",
+    "cols": [
+     "as_of_utc",
+     "billed_krw",
+     "paid_krw",
+     "due_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "2026-05-19 00:00:00",
+      "2500",
+      "2200",
+      "300"
+     ],
+     [
+      "2026-05-20 01:30:00",
+      "2500",
+      "2500",
+      "0"
+     ],
+     [
+      "2026-05-21 00:00:00",
+      "2100",
+      "2100",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 3",
+    "sql": "WITH asof AS ( SELECT TIMESTAMP '2026-05-19 00:00:00' AS as_of_utc UNION ALL SELECT TIMESTAMP '2026-05-20 01:30:00' UNION ALL SELECT TIMESTAMP '2026-05-21 00:00:00' ), target AS ( SELECT tenant_id, re"
+   }
+  ],
+  "28-08": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "fee_krw",
+     "adjust_krw",
+     "paid_krw",
+     "due_without_adjust",
+     "due_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "R03",
+      "1000",
+      "-400",
+      "600",
+      "400",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT r.rental_id, r.fee_krw, SUM(CASE WHEN l.entry_kind = 'FEE_ADJUST' THEN l.amount_krw ELSE 0 END) AS adjust_krw, SUM(CASE WHEN l.entry_kind = 'FEE_ADJUST' THEN 0 ELSE l.amount_krw END) AS paid_kr"
+   }
+  ],
+  "28-09": [
+   {
+    "kind": "rows",
+    "cols": [
+     "kst_date",
+     "cash_krw"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "2026-05-18",
+      "2500"
+     ],
+     [
+      "2026-05-19",
+      "0"
+     ],
+     [
+      "2026-05-20",
+      "-400"
+     ]
+    ],
+    "tag": "SELECT 3",
+    "sql": "SELECT d.kst_date, COALESCE(SUM(l.amount_krw), 0) AS cash_krw FROM stat_day d LEFT JOIN pay_ledger l ON l.occurred_utc >= d.from_utc AND l.occurred_utc < d.to_utc AND l.tenant_id = 'A' AND l.entry_kin"
+   }
+  ],
+  "28-10": [
+   {
+    "kind": "rows",
+    "cols": [
+     "kst_date"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "2026-05-18"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT DISTINCT d.kst_date FROM pay_ledger l JOIN rental r ON r.tenant_id = l.tenant_id AND r.rental_id = l.rental_id JOIN stat_day d ON r.started_utc >= d.from_utc AND r.started_utc < d.to_utc WHERE "
+   }
+  ],
+  "28-11": [
+   {
+    "kind": "ok",
+    "text": "INSERT 0 5",
+    "n": 5,
+    "sql": "INSERT INTO daily_stats WITH target AS ( SELECT tenant_id, rental_id, station_id, rider_id, fee_krw FROM rental WHERE ride_state = 'CLOSED' AND started_utc >= '2026-05-17 15:00:00' AND started_utc < '"
+   }
+  ],
+  "28-11a": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "billed_19th",
+     "billed_21st",
+     "paid_19th",
+     "paid_21st"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "2000",
+      "1600",
+      "2000",
+      "1600"
+     ],
+     [
+      "S2",
+      "500",
+      "500",
+      "200",
+      "500"
+     ],
+     [
+      "S3",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "S4",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT o.station_id, o.billed_krw AS billed_19th, n.billed_krw AS billed_21st, o.paid_krw AS paid_19th, n.paid_krw AS paid_21st FROM daily_stats o JOIN daily_stats n ON n.tenant_id = o.tenant_id AND n"
+   }
+  ],
+  "28-11b": [
+   {
+    "kind": "rows",
+    "cols": [
+     "entry_id",
+     "rental_id",
+     "entry_kind",
+     "amount_krw",
+     "occurred_utc",
+     "recorded_utc"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     true,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "L05",
+      "R04",
+      "CAPTURE",
+      "300",
+      "2026-05-18 12:00:00",
+      "2026-05-20 01:10:00"
+     ],
+     [
+      "L06",
+      "R03",
+      "REFUND",
+      "-400",
+      "2026-05-20 02:00:00",
+      "2026-05-20 02:00:00"
+     ],
+     [
+      "L07",
+      "R03",
+      "FEE_ADJUST",
+      "-400",
+      "2026-05-20 02:00:00",
+      "2026-05-20 02:00:00"
+     ]
+    ],
+    "tag": "SELECT 3",
+    "sql": "SELECT entry_id, rental_id, entry_kind, amount_krw, occurred_utc, recorded_utc FROM pay_ledger WHERE tenant_id = 'A' AND recorded_utc > '2026-05-19 00:00:00' AND recorded_utc <= '2026-05-21 00:00:00' "
+   }
+  ],
+  "28-12": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "rides",
+     "not_counted_open"
+    ],
+    "num": [
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "2",
+      "0"
+     ],
+     [
+      "S2",
+      "2",
+      "0"
+     ],
+     [
+      "S3",
+      "0",
+      "1"
+     ],
+     [
+      "S4",
+      "0",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT s.station_id, SUM(CASE WHEN r.ride_state = 'CLOSED' THEN 1 ELSE 0 END) AS rides, SUM(CASE WHEN r.ride_state = 'OPEN' THEN 1 ELSE 0 END) AS not_counted_open FROM station s LEFT JOIN rental r ON "
+   }
+  ]
+ }
+}

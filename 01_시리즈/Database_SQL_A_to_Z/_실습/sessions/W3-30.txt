@@ -1,0 +1,12 @@
+# 같은 700원 결제가 동시에 두 번 (잔액 1,000원)
+[db] dbdrill
+[setup]
+UPDATE wallet SET balance_krw = 1000 WHERE tenant_id='A' AND rider_id='U1'
+[steps]
+A> BEGIN;
+A> UPDATE wallet SET balance_krw = balance_krw - 700 WHERE tenant_id = 'A' AND rider_id = 'U1' AND balance_krw >= 700;
+B> UPDATE wallet SET balance_krw = balance_krw - 700 WHERE tenant_id = 'A' AND rider_id = 'U1' AND balance_krw >= 700;
+A> COMMIT;
+A> SELECT balance_krw FROM wallet WHERE tenant_id = 'A' AND rider_id = 'U1';
+[cleanup]
+UPDATE wallet SET balance_krw = 1000 WHERE tenant_id='A' AND rider_id='U1'

@@ -1,0 +1,52 @@
+{
+ "id": "21-14",
+ "title": "보고서를 사진 한 장으로 읽기 (PostgreSQL)",
+ "engine": "PostgreSQL 17.12",
+ "isolation": "READ COMMITTED (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "B",
+   "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY",
+   "result": "BEGIN"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT SUM(fee_krw) FROM rental WHERE tenant_id='A' AND ride_state='CLOSED'",
+   "result": "**4100**"
+  },
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "A",
+   "sql": "INSERT INTO rental VALUES ('A','R90','S1','U5','2026-05-19 01:00:00','CLOSED',1500)",
+   "result": "INSERT 0 1"
+  },
+  {
+   "s": "A",
+   "sql": "INSERT INTO payment_attempt VALUES ('A','P90','R90','CAPTURED',1500)",
+   "result": "INSERT 0 1"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT SUM(amount_krw) FROM payment_attempt WHERE tenant_id='A' AND pay_state='CAPTURED'",
+   "result": "**2200**"
+  },
+  {
+   "s": "B",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  }
+ ]
+}

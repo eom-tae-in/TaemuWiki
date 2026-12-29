@@ -1,0 +1,57 @@
+{
+ "id": "22-12",
+ "title": "자식 줄을 넣고 부모 줄을 고치면",
+ "engine": "MySQL 8.4.13",
+ "isolation": "REPEATABLE READ (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "INSERT INTO payment_attempt VALUES ('A','P91','R91','FAILED',1000)",
+   "result": "1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "INSERT INTO payment_attempt VALUES ('A','P92','R91','FAILED',1000)",
+   "result": "1 row affected"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE rental SET fee_krw = 900 WHERE tenant_id='A' AND rental_id='R91'",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "",
+   "result": "대기 끝: 1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE rental SET fee_krw = 800 WHERE tenant_id='A' AND rental_id='R91'",
+   "result": "**오류**: ERROR 1213 (40001): Deadlock found when trying to get lock; try restarting transaction"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "COMMIT",
+   "result": "성공"
+  }
+ ]
+}

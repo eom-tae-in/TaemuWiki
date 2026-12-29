@@ -1,0 +1,88 @@
+{
+ "sig": "a90e4c5077f8f4f0",
+ "version": "17.12",
+ "results": {
+  "21-17": [
+   {
+    "kind": "ok",
+    "text": "SET",
+    "n": -1,
+    "warnings": [
+     "WARNING:  SET TRANSACTION can only be used in transaction blocks"
+    ],
+    "sql": "SET TRANSACTION ISOLATION LEVEL SERIALIZABLE"
+   },
+   {
+    "kind": "ok",
+    "text": "BEGIN",
+    "n": -1,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "transaction_isolation"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "read committed"
+     ]
+    ],
+    "tag": "SHOW",
+    "sql": "SHOW transaction_isolation"
+   },
+   {
+    "kind": "ok",
+    "text": "SET",
+    "n": -1,
+    "sql": "SET TRANSACTION ISOLATION LEVEL SERIALIZABLE"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "transaction_isolation"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "serializable"
+     ]
+    ],
+    "tag": "SHOW",
+    "sql": "SHOW transaction_isolation"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "bikes"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "3"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT COUNT(*) AS bikes FROM bike"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR:  SET TRANSACTION ISOLATION LEVEL must be called before any query\n(SQLSTATE 25001)",
+    "sql": "SET TRANSACTION ISOLATION LEVEL READ COMMITTED"
+   },
+   {
+    "kind": "ok",
+    "text": "ROLLBACK",
+    "n": -1,
+    "sql": "ROLLBACK"
+   }
+  ]
+ }
+}

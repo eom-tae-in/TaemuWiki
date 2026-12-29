@@ -1,0 +1,17 @@
+# ALTER에 기다리는 한도를 두면 (1초)
+[db] dbbike
+[setup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7
+[steps]
+A> BEGIN;
+A> SELECT COUNT(*) FROM bike;
+B> mysql: SET SESSION lock_wait_timeout = 1;
+B> pg: SET lock_timeout = '1s';
+B> ALTER TABLE bike ADD COLUMN memo VARCHAR(20);
+C> SELECT COUNT(*) FROM bike;
+B> (대기가 끝날 때까지 기다림)
+C> (대기가 끝날 때까지 기다림)
+A> COMMIT;
+B> ALTER TABLE bike ADD COLUMN memo VARCHAR(20);
+[cleanup]
+ALTER TABLE bike DROP COLUMN memo

@@ -1,0 +1,58 @@
+{
+ "id": "24-02",
+ "title": "ALTER에 기다리는 한도를 두면 (1초)",
+ "engine": "MySQL 8.4.13",
+ "isolation": "REPEATABLE READ (기본값)",
+ "sessions": [
+  "A",
+  "B",
+  "C"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT COUNT(*) FROM bike",
+   "result": "**3**"
+  },
+  {
+   "s": "B",
+   "sql": "SET SESSION lock_wait_timeout = 1",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "ALTER TABLE bike ADD COLUMN memo VARCHAR(20)",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "C",
+   "sql": "SELECT COUNT(*) FROM bike",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: **오류**: ERROR 1205 (HY000): Lock wait timeout exceeded; try restarting transaction"
+  },
+  {
+   "s": "C",
+   "sql": "",
+   "result": "대기 끝: **3**"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "ALTER TABLE bike ADD COLUMN memo VARCHAR(20)",
+   "result": "0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)"
+  }
+ ]
+}

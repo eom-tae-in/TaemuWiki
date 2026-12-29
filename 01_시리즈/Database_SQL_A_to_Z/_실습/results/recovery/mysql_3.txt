@@ -1,0 +1,5 @@
+■ 3. 사고: 실패한 결제 시도를 지우려다 FAILED 자리에 CAPTURED를 적었어요
+   DELETE FROM payment_attempt WHERE pay_state = 'CAPTURED'
+   성공한 결제 0건, 0원
+   사고를 모른 채 대여 1건, 결제 1건이 더 들어와요
+   성공한 결제 1건, 900원

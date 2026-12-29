@@ -1,0 +1,48 @@
+{
+ "id": "24-01",
+ "title": "조회 하나가 ALTER를 막고, ALTER가 모두를 막아요",
+ "engine": "PostgreSQL 17.12",
+ "isolation": "READ COMMITTED (기본값)",
+ "sessions": [
+  "A",
+  "B",
+  "C"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT COUNT(*) FROM bike",
+   "result": "**3**"
+  },
+  {
+   "s": "B",
+   "sql": "ALTER TABLE bike ADD COLUMN memo VARCHAR(20)",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "C",
+   "sql": "SELECT COUNT(*) FROM bike",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: ALTER TABLE"
+  },
+  {
+   "s": "C",
+   "sql": "",
+   "result": "대기 끝: **3**"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+PostgreSQL 17.12 · PostgreSQL JDBC Driver 42.7.15
+1,000줄 넣기, 왕복 지연 약 1 ms 더함. 3번의 중앙값
+      2261 ms  한 줄씩, 줄마다 커밋
+      1907 ms  한 줄씩, 마지막에 한 번 커밋
+        20 ms  addBatch, 드라이버 기본값
+        11 ms  addBatch + reWriteBatchedInserts=true

@@ -1,0 +1,414 @@
+{
+ "sig": "4616df4d7b9cce0b",
+ "version": "8.4.13",
+ "results": {
+  "06-01": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE workshop_bike ( id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY, bike_no VARCHAR(24) NOT NULL UNIQUE, condition_v VARCHAR(10) NOT NULL DEFAULT 'WAITING', battery_pct INTEGER, CHECK (conditi"
+   }
+  ],
+  "06-03": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "INSERT INTO workshop_bike (bike_no, battery_pct) VALUES ('B17', 80)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 3 rows affected (Records: 3  Duplicates: 0  Warnings: 0)",
+    "n": 3,
+    "sql": "INSERT INTO workshop_bike (bike_no, condition_v, battery_pct) VALUES ('B18', 'FIXING', 35), ('B19', 'WAITING', NULL), ('B20', 'DONE', 100)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "id",
+     "bike_no",
+     "condition_v",
+     "battery_pct"
+    ],
+    "num": [
+     true,
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "1",
+      "B17",
+      "WAITING",
+      "80"
+     ],
+     [
+      "2",
+      "B18",
+      "FIXING",
+      "35"
+     ],
+     [
+      "3",
+      "B19",
+      "WAITING",
+      null
+     ],
+     [
+      "4",
+      "B20",
+      "DONE",
+      "100"
+     ]
+    ],
+    "sql": "SELECT id, bike_no, condition_v, battery_pct FROM workshop_bike ORDER BY id"
+   }
+  ],
+  "06-04": [
+   {
+    "kind": "error",
+    "text": "ERROR 1062 (23000): Duplicate entry 'B17' for key 'workshop_bike.bike_no'",
+    "sql": "INSERT INTO workshop_bike (bike_no, battery_pct) VALUES ('B21', 50), ('B17', 60), ('B22', 70)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "row_count"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "4"
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS row_count FROM workshop_bike"
+   }
+  ],
+  "06-05": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "INSERT INTO workshop_bike (bike_no) VALUES ('B23')"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "new_id"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "8"
+     ]
+    ],
+    "sql": "SELECT LAST_INSERT_ID() AS new_id"
+   }
+  ],
+  "06-07": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected (Rows matched: 1  Changed: 1  Warnings: 0)",
+    "n": 1,
+    "sql": "UPDATE workshop_bike SET condition_v = 'FIXING' WHERE bike_no = 'B17'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Rows matched: 0  Changed: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "UPDATE workshop_bike SET condition_v = 'FIXING' WHERE bike_no = 'B99'"
+   }
+  ],
+  "06-08": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected (Rows matched: 1  Changed: 1  Warnings: 0)",
+    "n": 1,
+    "sql": "UPDATE workshop_bike SET condition_v = 'DONE' WHERE bike_no = 'B18' AND condition_v = 'FIXING'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Rows matched: 0  Changed: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "UPDATE workshop_bike SET condition_v = 'DONE' WHERE bike_no = 'B18' AND condition_v = 'FIXING'"
+   }
+  ],
+  "06-09": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Rows matched: 1  Changed: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "UPDATE workshop_bike SET condition_v = 'DONE' WHERE bike_no = 'B18'"
+   }
+  ],
+  "06-10": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE swap_test (id INTEGER NOT NULL PRIMARY KEY, a INTEGER, b INTEGER)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "INSERT INTO swap_test VALUES (1, 10, 20)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected (Rows matched: 1  Changed: 1  Warnings: 0)",
+    "n": 1,
+    "sql": "UPDATE swap_test SET a = b, b = a"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "a",
+     "b"
+    ],
+    "num": [
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "20",
+      "20"
+     ]
+    ],
+    "sql": "SELECT a, b FROM swap_test"
+   }
+  ],
+  "06-14": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE battery_check ( bike_no VARCHAR(24) NOT NULL PRIMARY KEY, measured_pct INTEGER NOT NULL )"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 3 rows affected (Records: 3  Duplicates: 0  Warnings: 0)",
+    "n": 3,
+    "sql": "INSERT INTO battery_check (bike_no, measured_pct) VALUES ('B19', 45), ('B23', 90), ('B99', 10)"
+   }
+  ],
+  "06-15": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 2 rows affected (Rows matched: 2  Changed: 2  Warnings: 0)",
+    "n": 2,
+    "sql": "UPDATE workshop_bike AS w JOIN battery_check AS c ON c.bike_no = w.bike_no SET w.battery_pct = c.measured_pct"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "bike_no",
+     "battery_pct"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "B17",
+      "80"
+     ],
+     [
+      "B18",
+      "35"
+     ],
+     [
+      "B19",
+      "45"
+     ],
+     [
+      "B20",
+      "100"
+     ],
+     [
+      "B23",
+      "90"
+     ]
+    ],
+    "sql": "SELECT bike_no, battery_pct FROM workshop_bike ORDER BY bike_no"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "ROLLBACK"
+   }
+  ],
+  "06-11": [
+   {
+    "kind": "rows",
+    "cols": [
+     "bike_no",
+     "condition_v",
+     "battery_pct"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "B18",
+      "DONE",
+      "35"
+     ],
+     [
+      "B19",
+      "WAITING",
+      null
+     ],
+     [
+      "B23",
+      "WAITING",
+      null
+     ]
+    ],
+    "sql": "SELECT bike_no, condition_v, battery_pct FROM workshop_bike WHERE battery_pct < 50 OR battery_pct IS NULL ORDER BY bike_no"
+   }
+  ],
+  "06-12": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 2 rows affected (Rows matched: 2  Changed: 2  Warnings: 0)",
+    "n": 2,
+    "sql": "UPDATE workshop_bike SET condition_v = 'FIXING' WHERE (battery_pct < 50 OR battery_pct IS NULL) AND condition_v = 'WAITING'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "bike_no",
+     "condition_v",
+     "battery_pct"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "B17",
+      "FIXING",
+      "80"
+     ],
+     [
+      "B18",
+      "DONE",
+      "35"
+     ],
+     [
+      "B19",
+      "FIXING",
+      null
+     ],
+     [
+      "B20",
+      "DONE",
+      "100"
+     ],
+     [
+      "B23",
+      "FIXING",
+      null
+     ]
+    ],
+    "sql": "SELECT bike_no, condition_v, battery_pct FROM workshop_bike ORDER BY bike_no"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "ROLLBACK"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "bike_no",
+     "condition_v"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "B19",
+      "WAITING"
+     ],
+     [
+      "B23",
+      "WAITING"
+     ]
+    ],
+    "sql": "SELECT bike_no, condition_v FROM workshop_bike WHERE bike_no IN ('B19', 'B23') ORDER BY bike_no"
+   }
+  ],
+  "06-13": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "DELETE FROM workshop_bike WHERE bike_no = 'B20' AND condition_v = 'DONE' AND battery_pct >= 90"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "DELETE FROM workshop_bike WHERE bike_no = 'B18' AND condition_v = 'DONE' AND battery_pct >= 90"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "ROLLBACK"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "row_count"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "5"
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS row_count FROM workshop_bike"
+   }
+  ]
+ }
+}

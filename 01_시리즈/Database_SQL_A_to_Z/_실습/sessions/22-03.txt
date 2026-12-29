@@ -1,0 +1,12 @@
+# 기다리지 않고 바로 답 받기
+[db] dbbike
+[setup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7
+[steps]
+A> BEGIN;
+A> SELECT bike_id FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR UPDATE;
+B> SELECT bike_id FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR UPDATE NOWAIT;
+B> SELECT bike_id FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE' ORDER BY bike_id LIMIT 1 FOR UPDATE SKIP LOCKED;
+A> COMMIT;
+[cleanup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7

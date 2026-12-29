@@ -1,0 +1,16 @@
+# 세는 줄을 먼저 잠그면 (제품 기본 격리 수준)
+[db] dbbike
+[setup]
+DELETE FROM approval
+UPDATE bike SET bike_state='AVAILABLE', version_no=7
+[steps]
+A> BEGIN;
+A> SELECT bike_id FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE' ORDER BY bike_id FOR UPDATE;
+B> BEGIN;
+B> SELECT bike_id FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE' ORDER BY bike_id FOR UPDATE;
+A> UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17';
+A> COMMIT;
+B> ROLLBACK;
+A> SELECT COUNT(*) FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE';
+[cleanup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7

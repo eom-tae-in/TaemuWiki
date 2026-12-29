@@ -1,0 +1,13 @@
+MySQL 8.4.13
+격리 수준          더티 리드    반복 불가능 읽기   팬텀                갱신 유실           쓰기 편향
+READ UNCOMMITTED   나타남       나타남             나타남              나타남              나타남
+READ COMMITTED     막힘         나타남             나타남              나타남              나타남
+REPEATABLE READ    막힘         막힘               막힘                나타남              나타남
+SERIALIZABLE       막힘         막힘(상대가 대기)  막힘(상대가 대기)   막힘(교착 오류)     막힘(교착 오류)
+
+PostgreSQL 17.12
+격리 수준          더티 리드    반복 불가능 읽기   팬텀                갱신 유실           쓰기 편향
+READ UNCOMMITTED   막힘         나타남             나타남              나타남              나타남
+READ COMMITTED     막힘         나타남             나타남              나타남              나타남
+REPEATABLE READ    막힘         막힘               막힘                막힘(40001 오류)    나타남
+SERIALIZABLE       막힘         막힘               막힘                막힘(40001 오류)    막힘(40001 오류)

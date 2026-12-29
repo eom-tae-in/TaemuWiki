@@ -1,0 +1,1088 @@
+{
+ "sig": "7b78f369d97705e9",
+ "version": "17.12",
+ "results": {
+  "W3-25": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "started_utc"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R03",
+      "2026-05-18 00:00:00"
+     ],
+     [
+      "R02",
+      "2026-05-17 15:00:00"
+     ],
+     [
+      "R01",
+      "2026-05-17 14:59:59"
+     ]
+    ],
+    "tag": "SELECT 3",
+    "sql": "SELECT rental_id, started_utc FROM rental WHERE tenant_id = 'A' AND (started_utc, rental_id) < ('2026-05-18 00:00:00', 'R04') ORDER BY started_utc DESC, rental_id DESC LIMIT 4"
+   }
+  ],
+  "W3-25~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "started_utc"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R03",
+      "2026-05-18 00:00:00"
+     ],
+     [
+      "R02",
+      "2026-05-17 15:00:00"
+     ],
+     [
+      "R01",
+      "2026-05-17 14:59:59"
+     ],
+     [
+      "R12",
+      "2026-05-16 20:00:00"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT rental_id, started_utc FROM rental WHERE tenant_id = 'A' AND (started_utc, rental_id) < ('2026-05-18 00:00:00', 'R04') ORDER BY started_utc DESC, rental_id DESC LIMIT 4"
+   }
+  ],
+  "W3-25x": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "started_utc"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R02",
+      "2026-05-17 15:00:00"
+     ],
+     [
+      "R01",
+      "2026-05-17 14:59:59"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT rental_id, started_utc FROM rental WHERE tenant_id = 'A' AND started_utc < '2026-05-18 00:00:00' ORDER BY started_utc DESC, rental_id DESC LIMIT 4"
+   }
+  ],
+  "W3-25x~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "started_utc"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R02",
+      "2026-05-17 15:00:00"
+     ],
+     [
+      "R01",
+      "2026-05-17 14:59:59"
+     ],
+     [
+      "R12",
+      "2026-05-16 20:00:00"
+     ]
+    ],
+    "tag": "SELECT 3",
+    "sql": "SELECT rental_id, started_utc FROM rental WHERE tenant_id = 'A' AND started_utc < '2026-05-18 00:00:00' ORDER BY started_utc DESC, rental_id DESC LIMIT 4"
+   }
+  ],
+  "W3-26": [
+   {
+    "kind": "rows",
+    "cols": [
+     "kst_date",
+     "charged",
+     "tried",
+     "paid_some",
+     "paid_all"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "2026-05-17",
+      "1",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "2026-05-18",
+      "3",
+      "3",
+      "3",
+      "2"
+     ],
+     [
+      "2026-05-19",
+      "1",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 3",
+    "sql": "WITH per_ride AS ( SELECT CAST(r.started_utc + INTERVAL '9' HOUR AS DATE) AS kst_date, r.rental_id, r.fee_krw, COUNT(p.attempt_id) AS tries, COALESCE(SUM(CASE WHEN p.pay_state = 'CAPTURED' THEN p.amou"
+   }
+  ],
+  "W3-26~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "kst_date",
+     "charged",
+     "tried",
+     "paid_some",
+     "paid_all"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "2026-05-17",
+      "2",
+      "2",
+      "2",
+      "2"
+     ],
+     [
+      "2026-05-18",
+      "4",
+      "4",
+      "3",
+      "3"
+     ],
+     [
+      "2026-05-19",
+      "2",
+      "2",
+      "2",
+      "1"
+     ],
+     [
+      "2026-05-21",
+      "1",
+      "1",
+      "1",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "WITH per_ride AS ( SELECT CAST(r.started_utc + INTERVAL '9' HOUR AS DATE) AS kst_date, r.rental_id, r.fee_krw, COUNT(p.attempt_id) AS tries, COALESCE(SUM(CASE WHEN p.pay_state = 'CAPTURED' THEN p.amou"
+   }
+  ],
+  "W3-26x": [
+   {
+    "kind": "rows",
+    "cols": [
+     "kst_date",
+     "charged",
+     "tried",
+     "paid_some"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "2026-05-17",
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "2026-05-18",
+      "5",
+      "5",
+      "4"
+     ],
+     [
+      "2026-05-19",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 3",
+    "sql": "SELECT CAST(r.started_utc + INTERVAL '9' HOUR AS DATE) AS kst_date, COUNT(*) AS charged, COUNT(p.attempt_id) AS tried, COUNT(CASE WHEN p.pay_state = 'CAPTURED' THEN 1 END) AS paid_some FROM rental r L"
+   }
+  ],
+  "W3-26x~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "kst_date",
+     "charged",
+     "tried",
+     "paid_some"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "2026-05-17",
+      "2",
+      "2",
+      "2"
+     ],
+     [
+      "2026-05-18",
+      "7",
+      "7",
+      "5"
+     ],
+     [
+      "2026-05-19",
+      "3",
+      "3",
+      "2"
+     ],
+     [
+      "2026-05-21",
+      "1",
+      "1",
+      "1"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT CAST(r.started_utc + INTERVAL '9' HOUR AS DATE) AS kst_date, COUNT(*) AS charged, COUNT(p.attempt_id) AS tried, COUNT(CASE WHEN p.pay_state = 'CAPTURED' THEN 1 END) AS paid_some FROM rental r L"
+   }
+  ],
+  "W3-27": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "kst_date",
+     "saved_count",
+     "real_count",
+     "saved_krw",
+     "real_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "2026-05-18",
+      "3",
+      "2",
+      "3000",
+      "2000"
+     ],
+     [
+      "S1",
+      "2026-05-19",
+      "0",
+      "1",
+      "0",
+      "700"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT station_id, kst_date, SUM(saved_n) AS saved_count, SUM(real_n) AS real_count, SUM(saved_won) AS saved_krw, SUM(real_won) AS real_krw FROM ( SELECT station_id, kst_date, ride_count AS saved_n, 0"
+   }
+  ],
+  "W3-27~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "kst_date",
+     "saved_count",
+     "real_count",
+     "saved_krw",
+     "real_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S3",
+      "2026-05-17",
+      "0",
+      "1",
+      "0",
+      "700"
+     ],
+     [
+      "S2",
+      "2026-05-18",
+      "1",
+      "2",
+      "1500",
+      "1500"
+     ],
+     [
+      "S4",
+      "2026-05-18",
+      "1",
+      "0",
+      "500",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 3",
+    "sql": "SELECT station_id, kst_date, SUM(saved_n) AS saved_count, SUM(real_n) AS real_count, SUM(saved_won) AS saved_krw, SUM(real_won) AS real_krw FROM ( SELECT station_id, kst_date, ride_count AS saved_n, 0"
+   }
+  ],
+  "W3-27x": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "kst_date",
+     "saved_krw",
+     "real_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "2026-05-18",
+      "3000",
+      "2000"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT d.station_id, d.kst_date, d.billed_krw AS saved_krw, SUM(r.fee_krw) AS real_krw FROM daily_station_total d JOIN rental r ON r.tenant_id = d.tenant_id AND r.station_id = d.station_id AND r.ride_"
+   }
+  ],
+  "W3-27x~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "kst_date",
+     "saved_krw",
+     "real_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "rows": [],
+    "tag": "SELECT 0",
+    "sql": "SELECT d.station_id, d.kst_date, d.billed_krw AS saved_krw, SUM(r.fee_krw) AS real_krw FROM daily_station_total d JOIN rental r ON r.tenant_id = d.tenant_id AND r.station_id = d.station_id AND r.ride_"
+   }
+  ],
+  "W3-28": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "rental_id",
+     "started_utc"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "S1",
+      "R07",
+      "2026-05-18 15:00:00"
+     ],
+     [
+      "S1",
+      "R03",
+      "2026-05-18 00:00:00"
+     ],
+     [
+      "S2",
+      "R05",
+      "2026-05-18 14:59:59"
+     ],
+     [
+      "S2",
+      "R04",
+      "2026-05-18 00:00:00"
+     ],
+     [
+      "S3",
+      "R06",
+      "2026-05-18 06:00:00"
+     ]
+    ],
+    "tag": "SELECT 5",
+    "sql": "SELECT s.station_id, t.rental_id, t.started_utc FROM station s JOIN LATERAL ( SELECT r.rental_id, r.started_utc FROM rental r WHERE r.tenant_id = s.tenant_id AND r.station_id = s.station_id ORDER BY r"
+   }
+  ],
+  "W3-28~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "rental_id",
+     "started_utc"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "S1",
+      "R09",
+      "2026-05-18 15:30:00"
+     ],
+     [
+      "S1",
+      "R08",
+      "2026-05-18 15:00:00"
+     ],
+     [
+      "S2",
+      "R11",
+      "2026-05-21 01:00:00"
+     ],
+     [
+      "S2",
+      "R05",
+      "2026-05-18 00:00:00"
+     ],
+     [
+      "S3",
+      "R07",
+      "2026-05-18 14:59:59"
+     ],
+     [
+      "S3",
+      "R06",
+      "2026-05-18 06:00:00"
+     ],
+     [
+      "S5",
+      "R10",
+      "2026-05-20 15:00:00"
+     ]
+    ],
+    "tag": "SELECT 7",
+    "sql": "SELECT s.station_id, t.rental_id, t.started_utc FROM station s JOIN LATERAL ( SELECT r.rental_id, r.started_utc FROM rental r WHERE r.tenant_id = s.tenant_id AND r.station_id = s.station_id ORDER BY r"
+   }
+  ],
+  "W3-28b": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "rental_id",
+     "started_utc"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "S1",
+      "R07",
+      "2026-05-18 15:00:00"
+     ],
+     [
+      "S1",
+      "R03",
+      "2026-05-18 00:00:00"
+     ],
+     [
+      "S2",
+      "R05",
+      "2026-05-18 14:59:59"
+     ],
+     [
+      "S2",
+      "R04",
+      "2026-05-18 00:00:00"
+     ],
+     [
+      "S3",
+      "R06",
+      "2026-05-18 06:00:00"
+     ]
+    ],
+    "tag": "SELECT 5",
+    "sql": "SELECT station_id, rental_id, started_utc FROM ( SELECT station_id, rental_id, started_utc, ROW_NUMBER() OVER ( PARTITION BY station_id ORDER BY started_utc DESC, rental_id DESC) AS rn FROM rental WHE"
+   }
+  ],
+  "W3-28b~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "rental_id",
+     "started_utc"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "S1",
+      "R09",
+      "2026-05-18 15:30:00"
+     ],
+     [
+      "S1",
+      "R08",
+      "2026-05-18 15:00:00"
+     ],
+     [
+      "S2",
+      "R11",
+      "2026-05-21 01:00:00"
+     ],
+     [
+      "S2",
+      "R05",
+      "2026-05-18 00:00:00"
+     ],
+     [
+      "S3",
+      "R07",
+      "2026-05-18 14:59:59"
+     ],
+     [
+      "S3",
+      "R06",
+      "2026-05-18 06:00:00"
+     ],
+     [
+      "S5",
+      "R10",
+      "2026-05-20 15:00:00"
+     ]
+    ],
+    "tag": "SELECT 7",
+    "sql": "SELECT station_id, rental_id, started_utc FROM ( SELECT station_id, rental_id, started_utc, ROW_NUMBER() OVER ( PARTITION BY station_id ORDER BY started_utc DESC, rental_id DESC) AS rn FROM rental WHE"
+   }
+  ],
+  "W3-29a": [
+   {
+    "kind": "rows",
+    "cols": [
+     "ride_count",
+     "billed_krw"
+    ],
+    "num": [
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "12096",
+      "12096000"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT COUNT(*) AS ride_count, SUM(fee_krw) AS billed_krw FROM rental WHERE tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-01-31 15:00:00' AND started_utc < '"
+   }
+  ],
+  "W3-29d": [
+   {
+    "kind": "ok",
+    "text": "CREATE INDEX",
+    "n": -1,
+    "sql": "CREATE INDEX idx_month ON rental (tenant_id, station_id, ride_state, started_utc, fee_krw)"
+   },
+   {
+    "kind": "ok",
+    "text": "VACUUM",
+    "n": -1,
+    "sql": "VACUUM ANALYZE rental"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Aggregate (actual rows=1 loops=1)"
+     ],
+     [
+      "  ->  Index Only Scan using idx_month on rental (actual rows=12096 loops=1)"
+     ],
+     [
+      "        Index Cond: ((tenant_id = 'A'::text) AND (station_id = 'S1'::text) AND (ride_state = 'CLOSED'::text) AND (started_utc >= '2026-01-31 15:00:00'::timestamp without time zone) AND (started_utc < '2026-02-28 15:00:00'::timestamp without time zone))"
+     ],
+     [
+      "        Heap Fetches: 0"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT COUNT(*), SUM(fee_krw) FROM rental WHERE tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-01-31 15:"
+   }
+  ],
+  "W3-30": [
+   {
+    "kind": "ok",
+    "text": "UPDATE 1",
+    "n": 1,
+    "sql": "UPDATE wallet SET balance_krw = balance_krw - 700 WHERE tenant_id = 'A' AND rider_id = 'U1' AND balance_krw >= 700"
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 0",
+    "n": 0,
+    "sql": "UPDATE wallet SET balance_krw = balance_krw - 700 WHERE tenant_id = 'A' AND rider_id = 'U1' AND balance_krw >= 700"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "rider_id",
+     "balance_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "U1",
+      "300"
+     ],
+     [
+      "B",
+      "U1",
+      "1000"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT tenant_id, rider_id, balance_krw FROM wallet WHERE rider_id = 'U1' ORDER BY tenant_id"
+   }
+  ],
+  "W3-30~v": [
+   {
+    "kind": "ok",
+    "text": "UPDATE 0",
+    "n": 0,
+    "sql": "UPDATE wallet SET balance_krw = balance_krw - 700 WHERE tenant_id = 'A' AND rider_id = 'U1' AND balance_krw >= 700"
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 0",
+    "n": 0,
+    "sql": "UPDATE wallet SET balance_krw = balance_krw - 700 WHERE tenant_id = 'A' AND rider_id = 'U1' AND balance_krw >= 700"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "rider_id",
+     "balance_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "U1",
+      "500"
+     ],
+     [
+      "B",
+      "U1",
+      "5000"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT tenant_id, rider_id, balance_krw FROM wallet WHERE rider_id = 'U1' ORDER BY tenant_id"
+   }
+  ],
+  "W3-31b": [
+   {
+    "kind": "ok",
+    "text": "UPDATE 1",
+    "n": 1,
+    "sql": "WITH ins AS ( INSERT INTO wallet_event (event_id, tenant_id, rider_id, amount_krw) VALUES ('E07', 'A', 'U2', 300) ON CONFLICT (event_id) DO NOTHING RETURNING tenant_id, rider_id, amount_krw ) UPDATE w"
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 0",
+    "n": 0,
+    "sql": "WITH ins AS ( INSERT INTO wallet_event (event_id, tenant_id, rider_id, amount_krw) VALUES ('E07', 'A', 'U2', 300) ON CONFLICT (event_id) DO NOTHING RETURNING tenant_id, rider_id, amount_krw ) UPDATE w"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rider_id",
+     "balance_krw"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "U1",
+      "1000"
+     ],
+     [
+      "U2",
+      "600"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT rider_id, balance_krw FROM wallet WHERE tenant_id = 'A' ORDER BY rider_id"
+   }
+  ],
+  "W3-31b~v": [
+   {
+    "kind": "ok",
+    "text": "UPDATE 1",
+    "n": 1,
+    "sql": "WITH ins AS ( INSERT INTO wallet_event (event_id, tenant_id, rider_id, amount_krw) VALUES ('E07', 'A', 'U2', 300) ON CONFLICT (event_id) DO NOTHING RETURNING tenant_id, rider_id, amount_krw ) UPDATE w"
+   },
+   {
+    "kind": "ok",
+    "text": "UPDATE 0",
+    "n": 0,
+    "sql": "WITH ins AS ( INSERT INTO wallet_event (event_id, tenant_id, rider_id, amount_krw) VALUES ('E07', 'A', 'U2', 300) ON CONFLICT (event_id) DO NOTHING RETURNING tenant_id, rider_id, amount_krw ) UPDATE w"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rider_id",
+     "balance_krw"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "U1",
+      "500"
+     ],
+     [
+      "U2",
+      "1200"
+     ],
+     [
+      "U3",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 3",
+    "sql": "SELECT rider_id, balance_krw FROM wallet WHERE tenant_id = 'A' ORDER BY rider_id"
+   }
+  ],
+  "W3-33b": [
+   {
+    "kind": "ok",
+    "text": "CREATE INDEX",
+    "n": -1,
+    "sql": "CREATE INDEX idx_old ON rental (tenant_id, started_utc, rental_id)"
+   },
+   {
+    "kind": "ok",
+    "text": "ANALYZE",
+    "n": -1,
+    "sql": "ANALYZE rental"
+   },
+   {
+    "kind": "ok",
+    "text": "DELETE 1000",
+    "n": 1000,
+    "sql": "DELETE FROM rental WHERE ctid = ANY (ARRAY( SELECT ctid FROM rental WHERE tenant_id = 'A' AND started_utc < '2026-01-03 15:00:00' ORDER BY started_utc, rental_id LIMIT 1000))"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Delete on rental"
+     ],
+     [
+      "  InitPlan 1"
+     ],
+     [
+      "    ->  Limit"
+     ],
+     [
+      "          ->  Sort"
+     ],
+     [
+      "                Sort Key: rental_1.started_utc, rental_1.rental_id"
+     ],
+     [
+      "                ->  Bitmap Heap Scan on rental rental_1"
+     ],
+     [
+      "                      Recheck Cond: (((tenant_id)::text = 'A'::text) AND (started_utc < '2026-01-03 15:00:00'::timestamp without time zone))"
+     ],
+     [
+      "                      ->  Bitmap Index Scan on idx_old"
+     ],
+     [
+      "                            Index Cond: (((tenant_id)::text = 'A'::text) AND (started_utc < '2026-01-03 15:00:00'::timestamp without time zone))"
+     ],
+     [
+      "  ->  Tid Scan on rental"
+     ],
+     [
+      "        TID Cond: (ctid = ANY ((InitPlan 1).col1))"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (COSTS OFF) DELETE FROM rental WHERE ctid = ANY (ARRAY( SELECT ctid FROM rental WHERE tenant_id = 'A' AND started_utc < '2026-01-03 15:00:00' ORDER BY started_utc, rental_id LIMIT 1000))"
+   }
+  ],
+  "W3-34x": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "ride_count",
+     "rider_count",
+     "billed_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "2",
+      "2",
+      "1700"
+     ],
+     [
+      "S2",
+      "2",
+      "2",
+      "500"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT s.station_id, COUNT(*) AS ride_count, COUNT(DISTINCT r.rider_id) AS rider_count, SUM(r.fee_krw) AS billed_krw FROM station s LEFT JOIN rental r ON r.station_id = s.station_id LEFT JOIN payment_"
+   }
+  ],
+  "W3-34x~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "ride_count",
+     "rider_count",
+     "billed_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "4",
+      "3",
+      "3700"
+     ],
+     [
+      "S2",
+      "2",
+      "2",
+      "1500"
+     ],
+     [
+      "S3",
+      "1",
+      "1",
+      "500"
+     ]
+    ],
+    "tag": "SELECT 3",
+    "sql": "SELECT s.station_id, COUNT(*) AS ride_count, COUNT(DISTINCT r.rider_id) AS rider_count, SUM(r.fee_krw) AS billed_krw FROM station s LEFT JOIN rental r ON r.station_id = s.station_id LEFT JOIN payment_"
+   }
+  ],
+  "W3-34": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "ride_count",
+     "rider_count",
+     "billed_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "2",
+      "2",
+      "2000"
+     ],
+     [
+      "S2",
+      "2",
+      "2",
+      "500"
+     ],
+     [
+      "S3",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "S4",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT s.station_id, COUNT(r.rental_id) AS ride_count, COUNT(DISTINCT r.rider_id) AS rider_count, COALESCE(SUM(r.fee_krw), 0) AS billed_krw FROM station s LEFT JOIN rental r ON r.tenant_id = s.tenant_"
+   }
+  ],
+  "W3-34~v": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "ride_count",
+     "rider_count",
+     "billed_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "2",
+      "2",
+      "3000"
+     ],
+     [
+      "S2",
+      "2",
+      "2",
+      "1500"
+     ],
+     [
+      "S3",
+      "1",
+      "1",
+      "500"
+     ],
+     [
+      "S4",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "S5",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 5",
+    "sql": "SELECT s.station_id, COUNT(r.rental_id) AS ride_count, COUNT(DISTINCT r.rider_id) AS rider_count, COALESCE(SUM(r.fee_krw), 0) AS billed_krw FROM station s LEFT JOIN rental r ON r.tenant_id = s.tenant_"
+   }
+  ]
+ }
+}

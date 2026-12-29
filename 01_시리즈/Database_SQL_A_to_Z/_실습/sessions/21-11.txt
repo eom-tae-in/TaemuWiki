@@ -1,0 +1,18 @@
+# 같은 대본을 SERIALIZABLE로
+[db] dbbike
+[isolation] SERIALIZABLE
+[setup]
+DELETE FROM approval
+UPDATE bike SET bike_state='AVAILABLE', version_no=7
+[steps]
+A> BEGIN;
+A> SELECT COUNT(*) FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE';
+B> BEGIN;
+B> SELECT COUNT(*) FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE';
+A> UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17';
+B> UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B18';
+A> COMMIT;
+B> COMMIT;
+A> SELECT COUNT(*) FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE';
+[cleanup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7

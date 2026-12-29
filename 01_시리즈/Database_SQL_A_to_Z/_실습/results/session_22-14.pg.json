@@ -1,0 +1,57 @@
+{
+ "id": "22-14",
+ "title": "'없으면 넣기'를 잠금 조회로 하면",
+ "engine": "PostgreSQL 17.12",
+ "isolation": "READ COMMITTED (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT approval_id FROM approval WHERE tenant_id='A' AND approval_id='AP001' FOR UPDATE",
+   "result": "0행"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT approval_id FROM approval WHERE tenant_id='A' AND approval_id='AP001' FOR UPDATE",
+   "result": "0행"
+  },
+  {
+   "s": "A",
+   "sql": "INSERT INTO approval VALUES ('A','AP001','U1','APPROVE','k1','B17',8)",
+   "result": "INSERT 0 1"
+  },
+  {
+   "s": "B",
+   "sql": "INSERT INTO approval VALUES ('A','AP001','U2','APPROVE','k2','B17',8)",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: **오류**: ERROR:  duplicate key value violates unique constraint \"approval_pkey\" (SQLSTATE 23505)"
+  },
+  {
+   "s": "B",
+   "sql": "ROLLBACK",
+   "result": "ROLLBACK"
+  }
+ ]
+}

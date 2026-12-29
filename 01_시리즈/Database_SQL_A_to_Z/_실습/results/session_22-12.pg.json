@@ -1,0 +1,57 @@
+{
+ "id": "22-12",
+ "title": "자식 줄을 넣고 부모 줄을 고치면",
+ "engine": "PostgreSQL 17.12",
+ "isolation": "READ COMMITTED (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "A",
+   "sql": "INSERT INTO payment_attempt VALUES ('A','P91','R91','FAILED',1000)",
+   "result": "INSERT 0 1"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "B",
+   "sql": "INSERT INTO payment_attempt VALUES ('A','P92','R91','FAILED',1000)",
+   "result": "INSERT 0 1"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE rental SET fee_krw = 900 WHERE tenant_id='A' AND rental_id='R91'",
+   "result": "UPDATE 1"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE rental SET fee_krw = 800 WHERE tenant_id='A' AND rental_id='R91'",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: UPDATE 1"
+  },
+  {
+   "s": "B",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  }
+ ]
+}

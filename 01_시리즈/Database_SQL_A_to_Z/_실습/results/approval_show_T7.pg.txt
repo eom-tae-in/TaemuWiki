@@ -1,0 +1,24 @@
+PostgreSQL 17.12
+
+T7. 한 사람의 같은 요청 두 건이 겹침
+  시각(ms)  세션 A                                        세션 B
+  44        자전거 조회 → AVAILABLE·7
+  44                                                      자전거 조회 → AVAILABLE·7
+  45        키 조회 → 없음
+  46                                                      키 조회 → 없음
+  46                                                      확보 UPDATE 보냄
+  46        확보 UPDATE 보냄
+  53                                                      확보 UPDATE → 1행
+  74                                                      (상대가 잠금을 기다리는 것을 확인)
+  74                                                      승인 INSERT 보냄
+  75                                                      승인 INSERT → 1행
+  78                                                      COMMIT
+  78        확보 UPDATE → 0행 (31 ms 만에)
+  79                                                      응답 201 HELD AP-AF115C5F B17·8
+  110       자전거 조회 → HELD·8
+  111       키 조회 → AP-AF115C5F
+  112       응답 201 HELD AP-AF115C5F B17·8 (다시 돌려줌)
+  사후 확인: A/B17=HELD·8 A/B18=AVAILABLE·7 B/B17=AVAILABLE·7, A 지역 승인 1건
+  통과  둘 다 201
+  통과  같은 승인 ID
+  통과  승인 1건·상태 전이 1회

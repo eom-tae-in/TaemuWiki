@@ -1,0 +1,2 @@
+■ 1. 전체 백업을 떠요 (mysqldump)
+-- CHANGE REPLICATION SOURCE TO SOURCE_LOG_FILE='binlog.000002', SOURCE_LOG_POS=3329;

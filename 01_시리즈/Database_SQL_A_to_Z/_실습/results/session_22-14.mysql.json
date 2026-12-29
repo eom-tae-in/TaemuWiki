@@ -1,0 +1,57 @@
+{
+ "id": "22-14",
+ "title": "'없으면 넣기'를 잠금 조회로 하면",
+ "engine": "MySQL 8.4.13",
+ "isolation": "REPEATABLE READ (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT approval_id FROM approval WHERE tenant_id='A' AND approval_id='AP001' FOR UPDATE",
+   "result": "0행"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT approval_id FROM approval WHERE tenant_id='A' AND approval_id='AP001' FOR UPDATE",
+   "result": "0행"
+  },
+  {
+   "s": "A",
+   "sql": "INSERT INTO approval VALUES ('A','AP001','U1','APPROVE','k1','B17',8)",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "",
+   "result": "대기 끝: 1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "INSERT INTO approval VALUES ('A','AP001','U2','APPROVE','k2','B17',8)",
+   "result": "**오류**: ERROR 1213 (40001): Deadlock found when trying to get lock; try restarting transaction"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "ROLLBACK",
+   "result": "성공"
+  }
+ ]
+}

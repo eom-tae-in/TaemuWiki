@@ -1,0 +1,72 @@
+{
+ "id": "23-03",
+ "title": "한 사람의 중복 요청: 0행 다음에 어디서 다시 읽을까요?",
+ "engine": "MySQL 8.4.13",
+ "isolation": "REPEATABLE READ (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT approval_id, bike_id, held_version FROM approval WHERE tenant_id='A' AND rider_id='U1' AND operation_name='APPROVE' AND idem_key='k1'",
+   "result": "0행"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT approval_id, bike_id, held_version FROM approval WHERE tenant_id='A' AND rider_id='U1' AND operation_name='APPROVE' AND idem_key='k1'",
+   "result": "0행"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE bike SET bike_state='HELD', version_no = version_no + 1 WHERE tenant_id='A' AND bike_id='B17' AND bike_state='AVAILABLE' AND version_no=7",
+   "result": "1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE bike SET bike_state='HELD', version_no = version_no + 1 WHERE tenant_id='A' AND bike_id='B17' AND bike_state='AVAILABLE' AND version_no=7",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "INSERT INTO approval VALUES ('A','AP001','U1','APPROVE','k1','B17',8)",
+   "result": "1 row affected"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: 0 rows affected"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT approval_id, bike_id, held_version FROM approval WHERE tenant_id='A' AND rider_id='U1' AND operation_name='APPROVE' AND idem_key='k1'",
+   "result": "0행"
+  },
+  {
+   "s": "B",
+   "sql": "ROLLBACK",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT approval_id, bike_id, held_version FROM approval WHERE tenant_id='A' AND rider_id='U1' AND operation_name='APPROVE' AND idem_key='k1'",
+   "result": "(approval_id, bike_id, held_version)<br>AP001, B17, 8"
+  }
+ ]
+}

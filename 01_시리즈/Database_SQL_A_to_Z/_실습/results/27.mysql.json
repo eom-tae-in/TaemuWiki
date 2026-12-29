@@ -1,0 +1,588 @@
+{
+ "sig": "a87c2de4c8e649d7",
+ "version": "8.4.13",
+ "results": {
+  "27-01": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "rental_id",
+     "rider_id",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "R02",
+      "U1",
+      "1000"
+     ],
+     [
+      "B",
+      "R02",
+      "U1",
+      "8000"
+     ]
+    ],
+    "sql": "SELECT tenant_id, rental_id, rider_id, fee_krw FROM rental WHERE rental_id = 'R02' ORDER BY tenant_id"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "rental_id",
+     "rider_id",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "R02",
+      "U1",
+      "1000"
+     ]
+    ],
+    "sql": "SELECT tenant_id, rental_id, rider_id, fee_krw FROM rental WHERE tenant_id = 'A' AND rental_id = 'R02'"
+   }
+  ],
+  "27-02": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "paid_krw"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R02",
+      "9000"
+     ],
+     [
+      "R03",
+      "1000"
+     ],
+     [
+      "R04",
+      "200"
+     ]
+    ],
+    "sql": "SELECT r.rental_id, SUM(p.amount_krw) AS paid_krw FROM rental r JOIN payment_attempt p ON p.rental_id = r.rental_id WHERE r.tenant_id = 'A' AND p.pay_state = 'CAPTURED' GROUP BY r.rental_id ORDER BY r"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "paid_krw"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R02",
+      "1000"
+     ],
+     [
+      "R03",
+      "1000"
+     ],
+     [
+      "R04",
+      "200"
+     ]
+    ],
+    "sql": "SELECT r.rental_id, SUM(p.amount_krw) AS paid_krw FROM rental r JOIN payment_attempt p ON p.tenant_id = r.tenant_id AND p.rental_id = r.rental_id WHERE r.tenant_id = 'A' AND p.pay_state = 'CAPTURED' G"
+   }
+  ],
+  "27-03": [
+   {
+    "kind": "error",
+    "text": "ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`dblab`.`rental`, CONSTRAINT `rental_ibfk_1` FOREIGN KEY (`tenant_id`, `station_id`) REFERENCES `station` (`tenant_id`, `station_id`))",
+    "sql": "INSERT INTO rental (tenant_id, rental_id, station_id, rider_id, started_utc, ride_state, fee_krw) VALUES ('B', 'R90', 'S3', 'U1', '2026-05-18 01:00:00', 'OPEN', NULL)"
+   }
+  ],
+  "27-04": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE station_g ( station_no INTEGER PRIMARY KEY, tenant_id VARCHAR(8) NOT NULL )"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE ride_g ( ride_no INTEGER PRIMARY KEY, tenant_id VARCHAR(8) NOT NULL, station_no INTEGER NOT NULL, FOREIGN KEY (station_no) REFERENCES station_g (station_no) )"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 2 rows affected (Records: 2  Duplicates: 0  Warnings: 0)",
+    "n": 2,
+    "sql": "INSERT INTO station_g VALUES (1, 'A'), (5, 'B')"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "INSERT INTO ride_g VALUES (101, 'B', 1)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "ride_no",
+     "ride_tenant",
+     "station_tenant"
+    ],
+    "num": [
+     true,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "101",
+      "B",
+      "A"
+     ]
+    ],
+    "sql": "SELECT r.ride_no, r.tenant_id AS ride_tenant, s.tenant_id AS station_tenant FROM ride_g r JOIN station_g s ON s.station_no = r.station_no"
+   }
+  ],
+  "27-05": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "ALTER TABLE station_g ADD UNIQUE (tenant_id, station_no)"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`dblab`.`#sql-1_e7a`, CONSTRAINT `ride_g_ibfk_2` FOREIGN KEY (`tenant_id`, `station_no`) REFERENCES `station_g` (`tenant_id`, `station_no`))",
+    "sql": "ALTER TABLE ride_g ADD FOREIGN KEY (tenant_id, station_no) REFERENCES station_g (tenant_id, station_no)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "DELETE FROM ride_g WHERE ride_no = 101"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "ALTER TABLE ride_g ADD FOREIGN KEY (tenant_id, station_no) REFERENCES station_g (tenant_id, station_no)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "DROP TABLE ride_g"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "DROP TABLE station_g"
+   }
+  ],
+  "27-06": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE USER bike_app IDENTIFIED BY 'lab'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE USER bike_migrator IDENTIFIED BY 'lab'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "GRANT SELECT ON dblab.station TO bike_app"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "GRANT SELECT, INSERT, UPDATE ON dblab.rental TO bike_app"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "GRANT SELECT, INSERT ON dblab.payment_attempt TO bike_app"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, DROP, INDEX, REFERENCES ON dblab.* TO bike_migrator"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "Grants for bike_app@%"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "GRANT USAGE ON *.* TO `bike_app`@`%`"
+     ],
+     [
+      "GRANT SELECT, INSERT ON `dblab`.`payment_attempt` TO `bike_app`@`%`"
+     ],
+     [
+      "GRANT SELECT, INSERT, UPDATE ON `dblab`.`rental` TO `bike_app`@`%`"
+     ],
+     [
+      "GRANT SELECT ON `dblab`.`station` TO `bike_app`@`%`"
+     ]
+    ],
+    "sql": "SHOW GRANTS FOR bike_app"
+   }
+  ],
+  "27-08": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rentals"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "8"
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS rentals FROM rental"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 1142 (42000): DELETE command denied to user 'bike_app'@'172.18.0.1' for table 'rental'",
+    "sql": "DELETE FROM rental WHERE tenant_id = 'B'"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 1142 (42000): DROP command denied to user 'bike_app'@'172.18.0.1' for table 'payment_attempt'",
+    "sql": "DROP TABLE payment_attempt"
+   }
+  ],
+  "27-16": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE tenant_account ( account VARCHAR(32) PRIMARY KEY, tenant_id VARCHAR(8) NOT NULL )"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 2 rows affected (Records: 2  Duplicates: 0  Warnings: 0)",
+    "n": 2,
+    "sql": "INSERT INTO tenant_account VALUES ('office_a', 'A'), ('office_b', 'B')"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE VIEW my_rental AS SELECT * FROM rental WHERE tenant_id = (SELECT tenant_id FROM tenant_account WHERE account = SUBSTRING_INDEX(USER(), '@', 1)) WITH CHECK OPTION"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE USER office_a IDENTIFIED BY 'lab'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "GRANT SELECT, INSERT, UPDATE ON dblab.my_rental TO office_a"
+   }
+  ],
+  "27-17": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "rides"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "7"
+     ]
+    ],
+    "sql": "SELECT tenant_id, COUNT(*) AS rides FROM my_rental GROUP BY tenant_id"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 1142 (42000): SELECT command denied to user 'office_a'@'172.18.0.1' for table 'rental'",
+    "sql": "SELECT COUNT(*) FROM rental"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 1369 (HY000): CHECK OPTION failed 'dblab.my_rental'",
+    "sql": "UPDATE my_rental SET tenant_id = 'B' WHERE rental_id = 'R06'"
+   }
+  ],
+  "27-18": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE rider ( tenant_id VARCHAR(8) NOT NULL, rider_id VARCHAR(24) NOT NULL, phone VARCHAR(20), PRIMARY KEY (tenant_id, rider_id) )"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 3 rows affected (Records: 3  Duplicates: 0  Warnings: 0)",
+    "n": 3,
+    "sql": "INSERT INTO rider VALUES ('A', 'U1', '010-0000-0001'), ('A', 'U2', '010-0000-0002'), ('B', 'U1', '010-0000-9001')"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE VIEW rider_masked AS SELECT tenant_id, rider_id, CONCAT('010-****-', RIGHT(phone, 4)) AS phone_masked FROM rider"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE access_log ( tenant_id VARCHAR(8) NOT NULL, request_id VARCHAR(40) NOT NULL, login_id VARCHAR(40) NOT NULL, action VARCHAR(20) NOT NULL, target_id VARCHAR(40) NOT NULL, at_utc TIMESTAMP(0"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "GRANT INSERT, SELECT ON access_log TO bike_app"
+   }
+  ],
+  "27-19": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE USER bike_stats IDENTIFIED BY 'lab'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "GRANT SELECT (tenant_id, station_id, started_utc, ride_state, fee_krw) ON rental TO bike_stats"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "GRANT SELECT ON rider_masked TO bike_stats"
+   }
+  ],
+  "27-21": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "rides"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "7"
+     ],
+     [
+      "B",
+      "1"
+     ]
+    ],
+    "sql": "SELECT tenant_id, COUNT(*) AS rides FROM rental GROUP BY tenant_id ORDER BY tenant_id"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 1143 (42000): SELECT command denied to user 'bike_stats'@'172.18.0.1' for column 'rider_id' in table 'rental'",
+    "sql": "SELECT rider_id FROM rental WHERE rental_id = 'R02'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "rider_id",
+     "phone_masked"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "A",
+      "U1",
+      "010-****-0001"
+     ],
+     [
+      "A",
+      "U2",
+      "010-****-0002"
+     ],
+     [
+      "B",
+      "U1",
+      "010-****-9001"
+     ]
+    ],
+    "sql": "SELECT * FROM rider_masked ORDER BY tenant_id, rider_id"
+   }
+  ],
+  "27-22": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "START TRANSACTION"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected (Rows matched: 1  Changed: 1  Warnings: 0)",
+    "n": 1,
+    "sql": "UPDATE rental SET ride_state = 'CLOSED', fee_krw = 1500 WHERE tenant_id = 'A' AND rental_id = 'R06' AND ride_state = 'OPEN'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "INSERT INTO access_log VALUES ('A', 'req-7001', 'kim@a', 'CLOSE_RENTAL', 'R06', '2026-05-18 07:10:00')"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "COMMIT"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "login_id",
+     "action",
+     "target_id",
+     "at_utc"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "kim@a",
+      "CLOSE_RENTAL",
+      "R06",
+      "2026-05-18 07:10:00"
+     ]
+    ],
+    "sql": "SELECT login_id, action, target_id, at_utc FROM access_log"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 1142 (42000): DELETE command denied to user 'bike_app'@'172.18.0.1' for table 'access_log'",
+    "sql": "DELETE FROM access_log WHERE request_id = 'req-7001'"
+   }
+  ],
+  "27-23": [
+   {
+    "kind": "error",
+    "text": "ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`dblab`.`payment_attempt`, CONSTRAINT `payment_attempt_ibfk_1` FOREIGN KEY (`tenant_id`, `rental_id`) REFERENCES `rental` (`tenant_id`, `rental_id`))",
+    "sql": "DELETE FROM rental WHERE tenant_id = 'B'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "START TRANSACTION"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "DELETE FROM payment_attempt WHERE tenant_id = 'B'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "DELETE FROM rental WHERE tenant_id = 'B'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "DELETE FROM station WHERE tenant_id = 'B'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "COMMIT"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "rows_left"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "16"
+     ]
+    ],
+    "sql": "SELECT tenant_id, COUNT(*) AS rows_left FROM ( SELECT tenant_id FROM station UNION ALL SELECT tenant_id FROM rental UNION ALL SELECT tenant_id FROM payment_attempt ) AS t GROUP BY tenant_id ORDER BY t"
+   }
+  ],
+  "27-24": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "DROP USER bike_app, bike_migrator, bike_stats, office_a"
+   }
+  ]
+ }
+}

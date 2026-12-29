@@ -1,0 +1,14 @@
+# 반복 불가능 읽기: 같은 줄을 두 번 읽으면? (READ COMMITTED)
+[db] dbbike
+[isolation] READ COMMITTED
+[setup]
+DELETE FROM approval
+UPDATE bike SET bike_state='AVAILABLE', version_no=7
+[steps]
+B> BEGIN;
+B> SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17';
+A> UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17';
+B> SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17';
+B> COMMIT;
+[cleanup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7

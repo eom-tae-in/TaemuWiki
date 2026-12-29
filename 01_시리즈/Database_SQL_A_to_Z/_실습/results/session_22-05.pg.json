@@ -1,0 +1,32 @@
+{
+ "id": "22-05",
+ "title": "한 줄도 안 바꾼 UPDATE가 모두를 막아요?",
+ "engine": "PostgreSQL 17.12",
+ "isolation": "READ COMMITTED (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE bike SET version_no = version_no + 1 WHERE bike_state = 'HELD'",
+   "result": "UPDATE 0"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE bike SET bike_state='HELD' WHERE tenant_id='B' AND bike_id='B17'",
+   "result": "UPDATE 1"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  }
+ ]
+}

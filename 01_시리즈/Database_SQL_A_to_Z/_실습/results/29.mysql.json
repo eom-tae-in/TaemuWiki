@@ -1,0 +1,280 @@
+{
+ "sig": "7be06626f5bae545",
+ "version": "8.4.13",
+ "results": {
+  "29-01": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "started_utc",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R037759",
+      "2026-02-07 12:38:00",
+      "1000"
+     ],
+     [
+      "R037758",
+      "2026-02-07 12:38:00",
+      "1000"
+     ],
+     [
+      "R037757",
+      "2026-02-07 12:36:00",
+      "1000"
+     ],
+     [
+      "R037756",
+      "2026-02-07 12:36:00",
+      "1000"
+     ],
+     [
+      "R037755",
+      "2026-02-07 12:34:00",
+      "1000"
+     ],
+     [
+      "R037754",
+      "2026-02-07 12:34:00",
+      "1000"
+     ],
+     [
+      "R037753",
+      "2026-02-07 12:32:00",
+      "1000"
+     ],
+     [
+      "R037752",
+      "2026-02-07 12:32:00",
+      "1000"
+     ],
+     [
+      "R037751",
+      "2026-02-07 12:30:00",
+      "1000"
+     ],
+     [
+      "R037749",
+      "2026-02-07 12:28:00",
+      "1000"
+     ],
+     [
+      "R037748",
+      "2026-02-07 12:28:00",
+      "1000"
+     ],
+     [
+      "R037747",
+      "2026-02-07 12:26:00",
+      "1000"
+     ],
+     [
+      "R037746",
+      "2026-02-07 12:26:00",
+      "1000"
+     ],
+     [
+      "R037745",
+      "2026-02-07 12:24:00",
+      "1000"
+     ],
+     [
+      "R037744",
+      "2026-02-07 12:24:00",
+      "1000"
+     ],
+     [
+      "R037743",
+      "2026-02-07 12:22:00",
+      "1000"
+     ],
+     [
+      "R037742",
+      "2026-02-07 12:22:00",
+      "1000"
+     ],
+     [
+      "R037741",
+      "2026-02-07 12:20:00",
+      "1000"
+     ],
+     [
+      "R037739",
+      "2026-02-07 12:18:00",
+      "1000"
+     ],
+     [
+      "R037738",
+      "2026-02-07 12:18:00",
+      "1000"
+     ]
+    ],
+    "sql": "SELECT rental_id, started_utc, fee_krw FROM rental WHERE tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-02-01 00:00:00' AND started_utc < '2026-02-08 00:00:00"
+   }
+  ],
+  "29-02": [
+   {
+    "kind": "rows",
+    "cols": [
+     "INDEX_NAME",
+     "cols"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "PRIMARY",
+      "tenant_id,rental_id"
+     ],
+     [
+      "tenant_id",
+      "tenant_id,station_id"
+     ]
+    ],
+    "sql": "SELECT index_name, GROUP_CONCAT(column_name ORDER BY seq_in_index) AS cols FROM information_schema.statistics WHERE table_schema = DATABASE() AND table_name = 'rental' GROUP BY index_name"
+   }
+  ],
+  "29-04": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "CREATE INDEX idx_a ON rental (tenant_id, station_id, ride_state, started_utc, rental_id)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "INDEX_NAME",
+     "cols"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "idx_a",
+      "tenant_id,station_id,ride_state,started_utc,rental_id"
+     ],
+     [
+      "PRIMARY",
+      "tenant_id,rental_id"
+     ]
+    ],
+    "sql": "SELECT index_name, GROUP_CONCAT(column_name ORDER BY seq_in_index) AS cols FROM information_schema.statistics WHERE table_schema = DATABASE() AND table_name = 'rental' GROUP BY index_name"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 1553 (HY000): Cannot drop index 'idx_a': needed in a foreign key constraint",
+    "sql": "DROP INDEX idx_a ON rental"
+   }
+  ],
+  "29-05": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "ALTER TABLE rental ALTER INDEX idx_a INVISIBLE"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "id",
+     "select_type",
+     "table",
+     "partitions",
+     "type",
+     "possible_keys",
+     "key",
+     "key_len",
+     "ref",
+     "rows",
+     "filtered",
+     "Extra"
+    ],
+    "num": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "1",
+      "SIMPLE",
+      "rental",
+      null,
+      "ref",
+      "PRIMARY",
+      "PRIMARY",
+      "34",
+      "const",
+      "50026",
+      "0.11",
+      "Using where; Using filesort"
+     ]
+    ],
+    "sql": "EXPLAIN SELECT rental_id, started_utc, fee_krw FROM rental WHERE tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-02-01' AND started_utc < '2026-02-08' ORDER BY"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`dbperf`.`rental`, CONSTRAINT `rental_ibfk_1` FOREIGN KEY (`tenant_id`, `station_id`) REFERENCES `station` (`tenant_id`, `station_id`))",
+    "sql": "DELETE FROM station WHERE tenant_id = 'A' AND station_id = 'S1'"
+   }
+  ],
+  "29-06": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "CREATE INDEX fk_station ON rental (tenant_id, station_id)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "DROP INDEX idx_a ON rental"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "INDEX_NAME",
+     "cols"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "fk_station",
+      "tenant_id,station_id"
+     ],
+     [
+      "PRIMARY",
+      "tenant_id,rental_id"
+     ]
+    ],
+    "sql": "SELECT index_name, GROUP_CONCAT(column_name ORDER BY seq_in_index) AS cols FROM information_schema.statistics WHERE table_schema = DATABASE() AND table_name = 'rental' GROUP BY index_name"
+   }
+  ]
+ }
+}

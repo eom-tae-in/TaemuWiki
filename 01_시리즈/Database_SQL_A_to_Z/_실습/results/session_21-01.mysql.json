@@ -1,0 +1,37 @@
+{
+ "id": "21-01",
+ "title": "더티 리드: 커밋하지 않은 값이 보일까요?",
+ "engine": "MySQL 8.4.13",
+ "isolation": "READ UNCOMMITTED",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "(bike_state, version_no)<br>HELD, 8"
+  },
+  {
+   "s": "A",
+   "sql": "ROLLBACK",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "(bike_state, version_no)<br>AVAILABLE, 7"
+  }
+ ]
+}

@@ -1,0 +1,272 @@
+{
+ "sig": "0cd3371b74ce1b17",
+ "version": "8.4.13",
+ "results": {
+  "07-01": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE VIEW may18_a AS SELECT tenant_id, rental_id, station_id, rider_id, started_utc, fee_krw FROM rental WHERE tenant_id = 'A' AND ride_state = 'CLOSED' AND started_utc >= '2026-05-17 15:00:00' AND "
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "ride_count",
+     "rider_count",
+     "billed_krw",
+     "min_fee",
+     "max_fee"
+    ],
+    "num": [
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "4",
+      "3",
+      "2500",
+      "0",
+      "1000"
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS ride_count, COUNT(DISTINCT rider_id) AS rider_count, SUM(fee_krw) AS billed_krw, MIN(fee_krw) AS min_fee, MAX(fee_krw) AS max_fee FROM may18_a"
+   }
+  ],
+  "07-02": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "ride_count",
+     "rider_count",
+     "billed_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "2",
+      "2",
+      "2000"
+     ],
+     [
+      "S2",
+      "2",
+      "2",
+      "500"
+     ]
+    ],
+    "sql": "SELECT station_id, COUNT(*) AS ride_count, COUNT(DISTINCT rider_id) AS rider_count, SUM(fee_krw) AS billed_krw FROM may18_a GROUP BY station_id ORDER BY station_id"
+   }
+  ],
+  "07-03": [
+   {
+    "kind": "error",
+    "text": "ERROR 1055 (42000): Expression #2 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'dblab.may18_a.rider_id' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by",
+    "sql": "SELECT station_id, rider_id, COUNT(*) AS ride_count FROM may18_a GROUP BY station_id"
+   }
+  ],
+  "07-04": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "paid_ride_count",
+     "billed_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "2",
+      "2000"
+     ]
+    ],
+    "sql": "SELECT station_id, COUNT(*) AS paid_ride_count, SUM(fee_krw) AS billed_krw FROM may18_a WHERE fee_krw > 0 GROUP BY station_id HAVING SUM(fee_krw) >= 1000 ORDER BY station_id"
+   }
+  ],
+  "07-05": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "ride_count",
+     "paid_count",
+     "free_count",
+     "paid_fee"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "2",
+      "2",
+      "0",
+      "2000"
+     ],
+     [
+      "S2",
+      "2",
+      "1",
+      "1",
+      "500"
+     ]
+    ],
+    "sql": "SELECT station_id, COUNT(*) AS ride_count, COUNT(CASE WHEN fee_krw > 0 THEN 1 END) AS paid_count, COUNT(CASE WHEN fee_krw = 0 THEN 1 END) AS free_count, SUM(CASE WHEN fee_krw > 0 THEN fee_krw ELSE 0 E"
+   }
+  ],
+  "07-06": [
+   {
+    "kind": "rows",
+    "cols": [
+     "paid_ride_pct",
+     "paid_rider_pct"
+    ],
+    "num": [
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "75.0",
+      "66.7"
+     ]
+    ],
+    "sql": "SELECT ROUND(100.0 * COUNT(CASE WHEN fee_krw > 0 THEN 1 END) / NULLIF(COUNT(*), 0), 1) AS paid_ride_pct, ROUND(100.0 * COUNT(DISTINCT CASE WHEN fee_krw > 0 THEN rider_id END) / NULLIF(COUNT(DISTINCT r"
+   }
+  ],
+  "07-07": [
+   {
+    "kind": "rows",
+    "cols": [
+     "scope",
+     "ride_count",
+     "rider_count",
+     "billed_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "2",
+      "2",
+      "2000"
+     ],
+     [
+      "S2",
+      "2",
+      "2",
+      "500"
+     ],
+     [
+      "지역 전체",
+      "4",
+      "3",
+      "2500"
+     ]
+    ],
+    "sql": "SELECT CASE WHEN GROUPING(station_id) = 1 THEN '지역 전체' ELSE station_id END AS scope, COUNT(*) AS ride_count, COUNT(DISTINCT rider_id) AS rider_count, SUM(fee_krw) AS billed_krw FROM may18_a GROUP BY R"
+   }
+  ],
+  "07-08": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "line_count",
+     "ride_count",
+     "wrong_billed"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "3",
+      "2",
+      "3000"
+     ],
+     [
+      "S2",
+      "2",
+      "2",
+      "500"
+     ]
+    ],
+    "sql": "SELECT m.station_id, COUNT(*) AS line_count, COUNT(DISTINCT m.rental_id) AS ride_count, SUM(m.fee_krw) AS wrong_billed FROM may18_a AS m LEFT JOIN payment_attempt AS p ON p.tenant_id = m.tenant_id AND"
+   }
+  ],
+  "07-09": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rider_id",
+     "ride_count",
+     "billed_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "U1",
+      "4",
+      "3100"
+     ]
+    ],
+    "sql": "SELECT rider_id, COUNT(*) AS ride_count, SUM(fee_krw) AS billed_krw FROM rental WHERE tenant_id = 'A' GROUP BY rider_id HAVING COUNT(*) >= 2 ORDER BY rider_id"
+   }
+  ],
+  "07-10": [
+   {
+    "kind": "rows",
+    "cols": [
+     "attempt_pct",
+     "rental_pct"
+    ],
+    "num": [
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "80.0",
+      "100.0"
+     ]
+    ],
+    "sql": "SELECT ROUND(100.0 * COUNT(CASE WHEN pay_state = 'CAPTURED' THEN 1 END) / NULLIF(COUNT(*), 0), 1) AS attempt_pct, ROUND(100.0 * COUNT(DISTINCT CASE WHEN pay_state = 'CAPTURED' THEN rental_id END) / NU"
+   }
+  ]
+ }
+}

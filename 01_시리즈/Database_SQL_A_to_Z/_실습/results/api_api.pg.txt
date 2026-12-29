@@ -1,0 +1,5 @@
+PostgreSQL 17.12 · PostgreSQL JDBC Driver 42.7.15
+GET /rides (대여 100건 + 이용자별 총 대여 수), DB까지 왕복 약 1 ms 더함. 30번의 중앙값(DB 안에서만 평균)
+  방법      쿼리    풀 대기   SQL 왕복 (DB 안에서)    줄 읽기       JSON      그 밖   응답 전체
+  하나씩     101    0.03 ms   227.2 ms   (7.54 ms)    0.40 ms    0.08 ms    48.2 ms    275.9 ms
+  모아서       2    0.03 ms    6.67 ms   (1.71 ms)    0.04 ms    0.04 ms    45.3 ms     52.0 ms

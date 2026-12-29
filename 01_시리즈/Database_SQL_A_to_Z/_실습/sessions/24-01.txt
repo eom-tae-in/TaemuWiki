@@ -1,0 +1,12 @@
+# 조회 하나가 ALTER를 막고, ALTER가 모두를 막아요
+[db] dbbike
+[setup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7
+[steps]
+A> BEGIN;
+A> SELECT COUNT(*) FROM bike;
+B> ALTER TABLE bike ADD COLUMN memo VARCHAR(20);
+C> SELECT COUNT(*) FROM bike;
+A> COMMIT;
+[cleanup]
+ALTER TABLE bike DROP COLUMN memo

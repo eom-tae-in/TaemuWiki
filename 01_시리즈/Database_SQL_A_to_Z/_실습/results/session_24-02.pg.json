@@ -1,0 +1,58 @@
+{
+ "id": "24-02",
+ "title": "ALTER에 기다리는 한도를 두면 (1초)",
+ "engine": "PostgreSQL 17.12",
+ "isolation": "READ COMMITTED (기본값)",
+ "sessions": [
+  "A",
+  "B",
+  "C"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT COUNT(*) FROM bike",
+   "result": "**3**"
+  },
+  {
+   "s": "B",
+   "sql": "SET lock_timeout = '1s'",
+   "result": "SET"
+  },
+  {
+   "s": "B",
+   "sql": "ALTER TABLE bike ADD COLUMN memo VARCHAR(20)",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "C",
+   "sql": "SELECT COUNT(*) FROM bike",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: **오류**: ERROR:  canceling statement due to lock timeout (SQLSTATE 55P03)"
+  },
+  {
+   "s": "C",
+   "sql": "",
+   "result": "대기 끝: **3**"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  },
+  {
+   "s": "B",
+   "sql": "ALTER TABLE bike ADD COLUMN memo VARCHAR(20)",
+   "result": "ALTER TABLE"
+  }
+ ]
+}

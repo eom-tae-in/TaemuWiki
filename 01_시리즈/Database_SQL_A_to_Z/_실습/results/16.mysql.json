@@ -1,0 +1,393 @@
+{
+ "sig": "f26fa2ca91bc09a7",
+ "version": "8.4.13",
+ "results": {
+  "16-02": [
+   {
+    "kind": "rows",
+    "cols": [
+     "id",
+     "select_type",
+     "table",
+     "partitions",
+     "type",
+     "possible_keys",
+     "key",
+     "key_len",
+     "ref",
+     "rows",
+     "filtered",
+     "Extra"
+    ],
+    "num": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "1",
+      "SIMPLE",
+      "rental",
+      null,
+      "ref",
+      "PRIMARY,tenant_id",
+      "PRIMARY",
+      "34",
+      "const",
+      "48808",
+      "0.11",
+      "Using where; Using filesort"
+     ]
+    ],
+    "sql": "EXPLAIN SELECT rental_id, started_utc, fee_krw FROM rental WHERE tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-02-01 00:00:00' AND started_utc < '2026-02-08 "
+   }
+  ],
+  "16-03": [
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Limit: 20 row(s)  (cost=20.2 rows=20) (actual time=30.5..30.5 rows=20 loops=1)\n    -> Sort: rental.started_utc DESC, rental.rental_id DESC, limit input to 20 row(s) per chunk  (cost=20.2 rows=48808) (actual time=30.5..30.5 rows=20 loops=1)\n        -> Filter: ((rental.ride_state = 'CLOSED') and (rental.station_id = 'S1') and (rental.started_utc >= TIMESTAMP'2026-02-01 00:00:00') and (rental.started_utc < TIMESTAMP'2026-02-08 00:00:00'))  (cost=20.2 rows=48808) (actual time=9.51..29.7 rows=3024 loops=1)\n            -> Index lookup on rental using PRIMARY (tenant_id='A')  (cost=20.2 rows=48808) (actual time=0.164..18.1 rows=80000 loops=1)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT rental_id, started_utc, fee_krw FROM rental WHERE tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-02-01 00:00:00' AND started_utc < '202"
+   }
+  ],
+  "16-04": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "FLUSH STATUS"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "started_utc",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R037759",
+      "2026-02-07 12:38:00",
+      "1000"
+     ],
+     [
+      "R037758",
+      "2026-02-07 12:38:00",
+      "1000"
+     ],
+     [
+      "R037757",
+      "2026-02-07 12:36:00",
+      "1000"
+     ],
+     [
+      "R037756",
+      "2026-02-07 12:36:00",
+      "1000"
+     ],
+     [
+      "R037755",
+      "2026-02-07 12:34:00",
+      "1000"
+     ],
+     [
+      "R037754",
+      "2026-02-07 12:34:00",
+      "1000"
+     ],
+     [
+      "R037753",
+      "2026-02-07 12:32:00",
+      "1000"
+     ],
+     [
+      "R037752",
+      "2026-02-07 12:32:00",
+      "1000"
+     ],
+     [
+      "R037751",
+      "2026-02-07 12:30:00",
+      "1000"
+     ],
+     [
+      "R037749",
+      "2026-02-07 12:28:00",
+      "1000"
+     ],
+     [
+      "R037748",
+      "2026-02-07 12:28:00",
+      "1000"
+     ],
+     [
+      "R037747",
+      "2026-02-07 12:26:00",
+      "1000"
+     ],
+     [
+      "R037746",
+      "2026-02-07 12:26:00",
+      "1000"
+     ],
+     [
+      "R037745",
+      "2026-02-07 12:24:00",
+      "1000"
+     ],
+     [
+      "R037744",
+      "2026-02-07 12:24:00",
+      "1000"
+     ],
+     [
+      "R037743",
+      "2026-02-07 12:22:00",
+      "1000"
+     ],
+     [
+      "R037742",
+      "2026-02-07 12:22:00",
+      "1000"
+     ],
+     [
+      "R037741",
+      "2026-02-07 12:20:00",
+      "1000"
+     ],
+     [
+      "R037739",
+      "2026-02-07 12:18:00",
+      "1000"
+     ],
+     [
+      "R037738",
+      "2026-02-07 12:18:00",
+      "1000"
+     ]
+    ],
+    "sql": "SELECT rental_id, started_utc, fee_krw FROM rental WHERE tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-02-01 00:00:00' AND started_utc < '2026-02-08 00:00:00"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "Variable_name",
+     "Value"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "Handler_read_key",
+      "1"
+     ],
+     [
+      "Handler_read_next",
+      "80000"
+     ],
+     [
+      "Sort_merge_passes",
+      "0"
+     ],
+     [
+      "Sort_rows",
+      "20"
+     ]
+    ],
+    "sql": "SHOW SESSION STATUS WHERE Variable_name IN ('Handler_read_key', 'Handler_read_next', 'Sort_rows', 'Sort_merge_passes')"
+   }
+  ],
+  "16-05": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "CREATE INDEX rental_started ON rental (started_utc)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Limit: 20 row(s)  (cost=3150 rows=20) (actual time=1.72..1.74 rows=20 loops=1)\n    -> Filter: ((rental.ride_state = 'CLOSED') and (rental.station_id = 'S1'))  (cost=3150 rows=35) (actual time=1.72..1.73 rows=20 loops=1)\n        -> Index range scan on rental using rental_started over ('2026-02-01 00:00:00' <= started_utc <= '2026-02-08 00:00:00' AND 'A' <= tenant_id) (reverse), with index condition: ((rental.tenant_id = 'A') and (rental.started_utc >= TIMESTAMP'2026-02-01 00:00:00') and (rental.started_utc < TIMESTAMP'2026-02-08 00:00:00'))  (cost=3150 rows=7000) (actual time=1.7..1.72 rows=62 loops=1)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT rental_id, started_utc, fee_krw FROM rental WHERE tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-02-01 00:00:00' AND started_utc < '202"
+   }
+  ],
+  "16-06": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "CREATE INDEX rental_rider ON rental (rider_id)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Index range scan on r using rental_started over ('2026-04-10 00:00:00' <= started_utc), with index condition: (r.started_utc >= TIMESTAMP'2026-04-10 00:00:00')  (cost=450 rows=1000) (actual time=0.232..2.97 rows=1000 loops=1)\n-> Select #2 (subquery in projection; dependent)\n    -> Aggregate: count(0)  (cost=31.9 rows=1) (actual time=0.24..0.24 rows=1 loops=1000)\n        -> Filter: (p.started_utc < r.started_utc)  (cost=28.5 rows=33.5) (actual time=0.0409..0.234 rows=99.3 loops=1000)\n            -> Index lookup on p using rental_rider (rider_id=r.rider_id)  (cost=28.5 rows=101) (actual time=0.0406..0.221 rows=100 loops=1000)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT r.rental_id, (SELECT COUNT(*) FROM rental AS p WHERE p.rider_id = r.rider_id AND p.started_utc < r.started_utc) AS earlier_count FROM rental AS r WHERE r.started_utc >= '2026-04"
+   }
+  ],
+  "16-11": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 1000 rows affected (Records: 1000  Duplicates: 0  Warnings: 0)",
+    "n": 1000,
+    "sql": "CREATE TABLE scratch AS SELECT * FROM rental ORDER BY rental_id LIMIT 1000"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> <not executable by iterator executor>\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE DELETE FROM scratch WHERE tenant_id = 'A'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Delete from s (buffered)  (cost=192 rows=10) (actual time=2.03..2.03 rows=0 loops=1)\n    -> Nested loop inner join  (cost=191 rows=10) (actual time=0.0306..1.99 rows=600 loops=1)\n        -> Filter: (t.station_id = 'S1')  (cost=0.65 rows=1) (actual time=0.0148..0.0205 rows=2 loops=1)\n            -> Covering index scan on t using PRIMARY  (cost=0.65 rows=4) (actual time=0.012..0.0161 rows=4 loops=1)\n        -> Filter: ((s.tenant_id = t.tenant_id) and (s.station_id = 'S1'))  (cost=91.3 rows=10) (actual time=0.353..0.954 rows=300 loops=2)\n            -> Table scan on s  (cost=91.3 rows=1000) (actual time=0.00695..0.787 rows=1000 loops=2)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE DELETE s FROM scratch AS s JOIN station AS t ON t.tenant_id = s.tenant_id AND t.station_id = s.station_id WHERE t.station_id = 'S1'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "after_count"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "1000"
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS after_count FROM scratch"
+   }
+  ],
+  "16-12": [
+   {
+    "kind": "rows",
+    "cols": [
+     "EXPLAIN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "-> Rows fetched before execution  (cost=0..0 rows=1) (actual time=178e-6..260e-6 rows=1 loops=1)\n"
+     ]
+    ],
+    "sql": "EXPLAIN ANALYZE SELECT started_utc, fee_krw FROM rental WHERE tenant_id = 'A' AND rental_id = 'R037759'"
+   }
+  ],
+  "16-13": [
+   {
+    "kind": "rows",
+    "cols": [
+     "id",
+     "select_type",
+     "table",
+     "partitions",
+     "type",
+     "possible_keys",
+     "key",
+     "key_len",
+     "ref",
+     "rows",
+     "filtered",
+     "Extra"
+    ],
+    "num": [
+     true,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "1",
+      "SIMPLE",
+      "rental",
+      null,
+      "const",
+      "PRIMARY,tenant_id",
+      "PRIMARY",
+      "132",
+      "const,const",
+      "1",
+      "100.00",
+      null
+     ]
+    ],
+    "sql": "EXPLAIN SELECT started_utc, fee_krw FROM rental WHERE tenant_id = 'A' AND rental_id = 'R037759'"
+   }
+  ]
+ }
+}

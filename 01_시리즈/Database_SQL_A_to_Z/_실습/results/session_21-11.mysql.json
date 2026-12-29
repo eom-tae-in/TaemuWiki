@@ -1,0 +1,62 @@
+{
+ "id": "21-11",
+ "title": "같은 대본을 SERIALIZABLE로",
+ "engine": "MySQL 8.4.13",
+ "isolation": "SERIALIZABLE",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT COUNT(*) FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE'",
+   "result": "**2**"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT COUNT(*) FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE'",
+   "result": "**2**"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "",
+   "result": "대기 끝: 1 row affected"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE bike SET bike_state='HELD', version_no=8 WHERE tenant_id='A' AND bike_id='B18'",
+   "result": "**오류**: ERROR 1213 (40001): Deadlock found when trying to get lock; try restarting transaction"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "COMMIT",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT COUNT(*) FROM bike WHERE tenant_id='A' AND bike_state='AVAILABLE'",
+   "result": "**1**"
+  }
+ ]
+}

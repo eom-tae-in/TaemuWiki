@@ -1,0 +1,136 @@
+{
+ "sig": "ccd4f2ecbca8a149",
+ "version": "8.4.13",
+ "results": {
+  "25-02": [
+   {
+    "kind": "rows",
+    "cols": [
+     "log_now",
+     "last_checkpoint",
+     "bytes_to_redo"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "2241108213",
+      "2240945494",
+      "162719"
+     ]
+    ],
+    "sql": "SELECT storage_engines->>'$.InnoDB.LSN' AS log_now, storage_engines->>'$.InnoDB.LSN_checkpoint' AS last_checkpoint, storage_engines->>'$.InnoDB.LSN' - storage_engines->>'$.InnoDB.LSN_checkpoint' AS by"
+   }
+  ],
+  "25-05": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE ride_copy LIKE rental"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 100000 rows affected (Records: 100000  Duplicates: 0  Warnings: 0)",
+    "n": 100000,
+    "sql": "INSERT INTO ride_copy SELECT * FROM rental"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "before_delete"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "16777216"
+     ]
+    ],
+    "sql": "SELECT file_size AS before_delete FROM information_schema.innodb_tablespaces WHERE name = 'dbperf/ride_copy'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 72000 rows affected",
+    "n": 72000,
+    "sql": "DELETE FROM ride_copy WHERE tenant_id = 'A' AND ride_state = 'CLOSED'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "DO SLEEP(2)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "after_delete"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "16777216"
+     ]
+    ],
+    "sql": "SELECT file_size AS after_delete FROM information_schema.innodb_tablespaces WHERE name = 'dbperf/ride_copy'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "Table",
+     "Op",
+     "Msg_type",
+     "Msg_text"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "dbperf.ride_copy",
+      "optimize",
+      "note",
+      "Table does not support optimize, doing recreate + analyze instead"
+     ],
+     [
+      "dbperf.ride_copy",
+      "optimize",
+      "status",
+      "OK"
+     ]
+    ],
+    "sql": "OPTIMIZE TABLE ride_copy"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "after_optimize"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "9437184"
+     ]
+    ],
+    "sql": "SELECT file_size AS after_optimize FROM information_schema.innodb_tablespaces WHERE name = 'dbperf/ride_copy'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "DROP TABLE ride_copy"
+   }
+  ]
+ }
+}

@@ -1,0 +1,465 @@
+{
+ "sig": "9d924df87b791c02",
+ "version": "17.12",
+ "results": {
+  "11-01": [
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE ride_log ( ride_id INTEGER NOT NULL PRIMARY KEY, rider_id VARCHAR(8) NOT NULL, started_utc TIMESTAMP(0) NOT NULL )"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 11",
+    "n": 11,
+    "sql": "INSERT INTO ride_log (ride_id, rider_id, started_utc) VALUES ( 1, 'U1', '2026-05-17 14:59:59'), ( 2, 'U1', '2026-05-17 15:00:00'), ( 3, 'U2', '2026-05-18 03:00:00'), ( 4, 'U3', '2026-05-18 14:59:59'),"
+   }
+  ],
+  "11-03": [
+   {
+    "kind": "rows",
+    "cols": [
+     "kst_date",
+     "ride_count"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "2026-05-17",
+      "1"
+     ],
+     [
+      "2026-05-18",
+      "3"
+     ],
+     [
+      "2026-05-19",
+      "2"
+     ],
+     [
+      "2026-05-21",
+      "2"
+     ],
+     [
+      "2026-05-22",
+      "2"
+     ],
+     [
+      "2026-05-23",
+      "1"
+     ]
+    ],
+    "tag": "SELECT 6",
+    "sql": "SELECT CAST(started_utc AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Seoul' AS DATE) AS kst_date, COUNT(*) AS ride_count FROM ride_log GROUP BY 1 ORDER BY 1"
+   }
+  ],
+  "11-05": [
+   {
+    "kind": "ok",
+    "text": "SELECT 7",
+    "n": 7,
+    "sql": "CREATE TABLE calendar_day AS SELECT CAST(g AS DATE) AS kst_date, CAST(g AS TIMESTAMP) AT TIME ZONE 'Asia/Seoul' AT TIME ZONE 'UTC' AS start_utc, (CAST(g AS TIMESTAMP) + INTERVAL '1 day') AT TIME ZONE "
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "kst_date",
+     "start_utc",
+     "end_utc"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "2026-05-17",
+      "2026-05-16 15:00:00",
+      "2026-05-17 15:00:00"
+     ],
+     [
+      "2026-05-18",
+      "2026-05-17 15:00:00",
+      "2026-05-18 15:00:00"
+     ],
+     [
+      "2026-05-19",
+      "2026-05-18 15:00:00",
+      "2026-05-19 15:00:00"
+     ]
+    ],
+    "tag": "SELECT 3",
+    "sql": "SELECT kst_date, start_utc, end_utc FROM calendar_day ORDER BY kst_date LIMIT 3"
+   }
+  ],
+  "11-06": [
+   {
+    "kind": "rows",
+    "cols": [
+     "kst_date",
+     "ride_count",
+     "rider_count"
+    ],
+    "num": [
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "2026-05-17",
+      "1",
+      "1"
+     ],
+     [
+      "2026-05-18",
+      "3",
+      "3"
+     ],
+     [
+      "2026-05-19",
+      "2",
+      "2"
+     ],
+     [
+      "2026-05-20",
+      "0",
+      "0"
+     ],
+     [
+      "2026-05-21",
+      "2",
+      "2"
+     ],
+     [
+      "2026-05-22",
+      "2",
+      "2"
+     ],
+     [
+      "2026-05-23",
+      "1",
+      "1"
+     ]
+    ],
+    "tag": "SELECT 7",
+    "sql": "SELECT c.kst_date, COUNT(l.ride_id) AS ride_count, COUNT(DISTINCT l.rider_id) AS rider_count FROM calendar_day AS c LEFT JOIN ride_log AS l ON l.started_utc >= c.start_utc AND l.started_utc < c.end_ut"
+   }
+  ],
+  "11-07": [
+   {
+    "kind": "rows",
+    "cols": [
+     "kst_date",
+     "ride_count",
+     "prev_count",
+     "diff",
+     "change_pct"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "2026-05-17",
+      "1",
+      null,
+      null,
+      null
+     ],
+     [
+      "2026-05-18",
+      "3",
+      "1",
+      "2",
+      "200.0"
+     ],
+     [
+      "2026-05-19",
+      "2",
+      "3",
+      "-1",
+      "-33.3"
+     ],
+     [
+      "2026-05-20",
+      "0",
+      "2",
+      "-2",
+      "-100.0"
+     ],
+     [
+      "2026-05-21",
+      "2",
+      "0",
+      "2",
+      null
+     ],
+     [
+      "2026-05-22",
+      "2",
+      "2",
+      "0",
+      "0.0"
+     ],
+     [
+      "2026-05-23",
+      "1",
+      "2",
+      "-1",
+      "-50.0"
+     ]
+    ],
+    "tag": "SELECT 7",
+    "sql": "WITH daily AS ( SELECT c.kst_date, COUNT(l.ride_id) AS ride_count FROM calendar_day AS c LEFT JOIN ride_log AS l ON l.started_utc >= c.start_utc AND l.started_utc < c.end_utc GROUP BY c.kst_date ) SEL"
+   }
+  ],
+  "11-08": [
+   {
+    "kind": "rows",
+    "cols": [
+     "kst_date",
+     "ride_count",
+     "avg3",
+     "days_in_window",
+     "wrong_avg3"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "2026-05-17",
+      "1",
+      "1.00",
+      "1",
+      "1.00"
+     ],
+     [
+      "2026-05-18",
+      "3",
+      "2.00",
+      "2",
+      "2.00"
+     ],
+     [
+      "2026-05-19",
+      "2",
+      "2.00",
+      "3",
+      "2.00"
+     ],
+     [
+      "2026-05-20",
+      "0",
+      "1.67",
+      "3",
+      null
+     ],
+     [
+      "2026-05-21",
+      "2",
+      "1.33",
+      "3",
+      "2.33"
+     ],
+     [
+      "2026-05-22",
+      "2",
+      "1.33",
+      "3",
+      "2.00"
+     ],
+     [
+      "2026-05-23",
+      "1",
+      "1.67",
+      "3",
+      "1.67"
+     ]
+    ],
+    "tag": "SELECT 7",
+    "sql": "WITH daily AS ( SELECT c.kst_date, COUNT(l.ride_id) AS ride_count FROM calendar_day AS c LEFT JOIN ride_log AS l ON l.started_utc >= c.start_utc AND l.started_utc < c.end_utc GROUP BY c.kst_date ), on"
+   }
+  ],
+  "11-09": [
+   {
+    "kind": "rows",
+    "cols": [
+     "jan31_plus_1m",
+     "leap_jan31_plus_1m",
+     "leap_day_plus_1y",
+     "plus_1m_twice",
+     "plus_2m"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "2026-02-28",
+      "2028-02-29",
+      "2029-02-28",
+      "2026-03-28",
+      "2026-03-31"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT CAST(CAST('2026-01-31' AS DATE) + INTERVAL '1' MONTH AS DATE) AS jan31_plus_1m, CAST(CAST('2028-01-31' AS DATE) + INTERVAL '1' MONTH AS DATE) AS leap_jan31_plus_1m, CAST(CAST('2028-02-29' AS DA"
+   }
+  ],
+  "11-10": [
+   {
+    "kind": "rows",
+    "cols": [
+     "kst_date",
+     "riders",
+     "came_next_day",
+     "next_day_pct"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "2026-05-17",
+      "1",
+      "1",
+      "100.0"
+     ],
+     [
+      "2026-05-18",
+      "3",
+      "2",
+      "66.7"
+     ],
+     [
+      "2026-05-19",
+      "2",
+      "0",
+      "0.0"
+     ],
+     [
+      "2026-05-21",
+      "2",
+      "1",
+      "50.0"
+     ],
+     [
+      "2026-05-22",
+      "2",
+      "0",
+      "0.0"
+     ],
+     [
+      "2026-05-23",
+      "1",
+      "0",
+      "0.0"
+     ]
+    ],
+    "tag": "SELECT 6",
+    "sql": "WITH visit AS ( SELECT DISTINCT c.kst_date, l.rider_id FROM calendar_day AS c JOIN ride_log AS l ON l.started_utc >= c.start_utc AND l.started_utc < c.end_utc ) SELECT v.kst_date, COUNT(*) AS riders, "
+   }
+  ],
+  "11-12": [
+   {
+    "kind": "rows",
+    "cols": [
+     "cohort_date",
+     "cohort_size",
+     "day1",
+     "within_4_days"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "2026-05-17",
+      "1",
+      "1",
+      "1"
+     ],
+     [
+      "2026-05-18",
+      "2",
+      "1",
+      "2"
+     ],
+     [
+      "2026-05-21",
+      "1",
+      "1",
+      "1"
+     ],
+     [
+      "2026-05-23",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "WITH visit AS ( SELECT DISTINCT c.kst_date, l.rider_id FROM calendar_day AS c JOIN ride_log AS l ON l.started_utc >= c.start_utc AND l.started_utc < c.end_utc ), first_visit AS ( SELECT rider_id, MIN("
+   }
+  ],
+  "11-13": [
+   {
+    "kind": "rows",
+    "cols": [
+     "kst_date",
+     "started_count",
+     "billed_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "2026-05-17",
+      "1",
+      "900"
+     ],
+     [
+      "2026-05-18",
+      "5",
+      "2500"
+     ],
+     [
+      "2026-05-19",
+      "1",
+      "700"
+     ]
+    ],
+    "tag": "SELECT 3",
+    "sql": "SELECT c.kst_date, COUNT(r.rental_id) AS started_count, COALESCE(SUM(r.fee_krw), 0) AS billed_krw FROM calendar_day AS c LEFT JOIN rental AS r ON r.tenant_id = 'A' AND r.started_utc >= c.start_utc AND"
+   }
+  ]
+ }
+}

@@ -1,0 +1,416 @@
+{
+ "sig": "815ca88f7f5a881b",
+ "version": "8.4.13",
+ "results": {
+  "24-04": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "warnings": [
+     "Note 1051: Unknown table 'dbperf.rental_mig'"
+    ],
+    "sql": "DROP TABLE IF EXISTS rental_mig"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE rental_mig LIKE rental"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 100000 rows affected (Records: 100000  Duplicates: 0  Warnings: 0)",
+    "n": 100000,
+    "sql": "INSERT INTO rental_mig SELECT * FROM rental"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "file_id",
+     "total_row_versions"
+    ],
+    "num": [
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "1675",
+      "0"
+     ]
+    ],
+    "sql": "SELECT space AS file_id, total_row_versions FROM information_schema.innodb_tables WHERE name = 'dbperf/rental_mig'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected (Records: 0  Duplicates: 0  Warnings: 0)",
+    "n": 0,
+    "sql": "ALTER TABLE rental_mig ADD COLUMN fee_amount BIGINT, ADD COLUMN currency_code CHAR(3), ALGORITHM = INSTANT"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "file_id",
+     "total_row_versions"
+    ],
+    "num": [
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "1675",
+      "1"
+     ]
+    ],
+    "sql": "SELECT space AS file_id, total_row_versions FROM information_schema.innodb_tables WHERE name = 'dbperf/rental_mig'"
+   }
+  ],
+  "24-06": [
+   {
+    "kind": "error",
+    "text": "ERROR 1845 (0A000): ALGORITHM=INSTANT is not supported for this operation. Try ALGORITHM=COPY.",
+    "sql": "ALTER TABLE rental_mig MODIFY COLUMN fee_krw BIGINT, ALGORITHM = INSTANT"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 1845 (0A000): ALGORITHM=INPLACE is not supported for this operation. Try ALGORITHM=COPY.",
+    "sql": "ALTER TABLE rental_mig MODIFY COLUMN fee_krw BIGINT, ALGORITHM = INPLACE"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 100000 rows affected (Records: 100000  Duplicates: 0  Warnings: 0)",
+    "n": 100000,
+    "sql": "ALTER TABLE rental_mig MODIFY COLUMN fee_krw BIGINT"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "file_id",
+     "total_row_versions"
+    ],
+    "num": [
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "1676",
+      "0"
+     ]
+    ],
+    "sql": "SELECT space AS file_id, total_row_versions FROM information_schema.innodb_tables WHERE name = 'dbperf/rental_mig'"
+   }
+  ],
+  "24-09": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "INSERT INTO rental_mig (tenant_id, rental_id, station_id, rider_id, started_utc, ride_state, fee_krw) VALUES ('A', 'R900001', 'S1', 'U1', '2026-05-01 00:00:00', 'CLOSED', 1000)"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 1136 (21S01): Column count doesn't match value count at row 1",
+    "sql": "INSERT INTO rental_mig VALUES ('A', 'R900002', 'S1', 'U1', '2026-05-01 00:10:00', 'CLOSED', 1000)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "fee_krw",
+     "fee_amount",
+     "currency_code"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "R900001",
+      "1000",
+      null,
+      null
+     ]
+    ],
+    "sql": "SELECT rental_id, fee_krw, fee_amount, currency_code FROM rental_mig WHERE rental_id >= 'R900000' ORDER BY rental_id"
+   }
+  ],
+  "24-10": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TRIGGER rental_mig_ins BEFORE INSERT ON rental_mig FOR EACH ROW SET NEW.fee_amount = COALESCE(NEW.fee_amount, NEW.fee_krw), NEW.currency_code = COALESCE(NEW.currency_code, IF(NEW.fee_krw IS NUL"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TRIGGER rental_mig_upd BEFORE UPDATE ON rental_mig FOR EACH ROW SET NEW.fee_amount = IF(NEW.fee_krw <=> OLD.fee_krw, NEW.fee_amount, NEW.fee_krw), NEW.currency_code = IF(NEW.fee_krw <=> OLD.fee"
+   }
+  ],
+  "24-13": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "INSERT INTO rental_mig (tenant_id, rental_id, station_id, rider_id, started_utc, ride_state, fee_krw) VALUES ('A', 'R900003', 'S1', 'U1', '2026-05-01 00:20:00', 'OPEN', NULL)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "ride_state",
+     "fee_krw",
+     "fee_amount",
+     "currency_code"
+    ],
+    "num": [
+     false,
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "R900003",
+      "OPEN",
+      null,
+      null,
+      null
+     ]
+    ],
+    "sql": "SELECT rental_id, ride_state, fee_krw, fee_amount, currency_code FROM rental_mig WHERE rental_id = 'R900003'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected (Rows matched: 1  Changed: 1  Warnings: 0)",
+    "n": 1,
+    "sql": "UPDATE rental_mig SET ride_state = 'CLOSED', fee_krw = 1500 WHERE tenant_id = 'A' AND rental_id = 'R900003'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "ride_state",
+     "fee_krw",
+     "fee_amount",
+     "currency_code"
+    ],
+    "num": [
+     false,
+     false,
+     true,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "R900003",
+      "CLOSED",
+      "1500",
+      "1500",
+      "KRW"
+     ]
+    ],
+    "sql": "SELECT rental_id, ride_state, fee_krw, fee_amount, currency_code FROM rental_mig WHERE rental_id = 'R900003'"
+   }
+  ],
+  "24-14": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 90001 rows affected (Rows matched: 90001  Changed: 90001  Warnings: 0)",
+    "n": 90001,
+    "sql": "UPDATE rental_mig SET fee_amount = fee_krw, currency_code = 'KRW' WHERE fee_krw IS NOT NULL AND fee_amount IS NULL"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "all_rows",
+     "both_empty",
+     "both_same"
+    ],
+    "num": [
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "100002",
+      "10000",
+      "90002"
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS all_rows, SUM(CASE WHEN fee_krw IS NULL AND fee_amount IS NULL AND currency_code IS NULL THEN 1 ELSE 0 END) AS both_empty, SUM(CASE WHEN fee_krw = fee_amount AND currency_code = 'KR"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "mismatches"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "0"
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS mismatches FROM rental_mig WHERE NOT (fee_krw IS NULL AND fee_amount IS NULL AND currency_code IS NULL) AND NOT (fee_krw IS NOT NULL AND fee_amount IS NOT NULL AND fee_krw = fee_amo"
+   }
+  ],
+  "24-16": [
+   {
+    "kind": "error",
+    "text": "ERROR 1845 (0A000): ALGORITHM=INPLACE is not supported for this operation. Try ALGORITHM=COPY.",
+    "sql": "ALTER TABLE rental_mig ADD CONSTRAINT rental_mig_fee_ck CHECK ((ride_state = 'OPEN' AND fee_amount IS NULL AND currency_code IS NULL) OR (ride_state = 'CLOSED' AND fee_amount >= 0 AND fee_amount IS NO"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 100002 rows affected (Records: 100002  Duplicates: 0  Warnings: 0)",
+    "n": 100002,
+    "sql": "ALTER TABLE rental_mig ADD CONSTRAINT rental_mig_fee_ck CHECK ((ride_state = 'OPEN' AND fee_amount IS NULL AND currency_code IS NULL) OR (ride_state = 'CLOSED' AND fee_amount >= 0 AND fee_amount IS NO"
+   }
+  ],
+  "24-17": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "DROP TRIGGER rental_mig_ins"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "DROP TRIGGER rental_mig_upd"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 3959 (HY000): Check constraint 'rental_mig_chk_1' uses column 'fee_krw', hence column cannot be dropped or renamed.",
+    "sql": "ALTER TABLE rental_mig DROP COLUMN fee_krw"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "CONSTRAINT_NAME"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "rental_mig_chk_1"
+     ],
+     [
+      "rental_mig_fee_ck"
+     ]
+    ],
+    "sql": "SELECT constraint_name FROM information_schema.table_constraints WHERE table_schema = 'dbperf' AND table_name = 'rental_mig' AND constraint_type = 'CHECK' ORDER BY constraint_name"
+   }
+  ],
+  "24-19": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "DROP TABLE rental_mig"
+   }
+  ],
+  "24-20": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE daily_count ( tenant_id VARCHAR(8), business_date DATE, rentals INTEGER NOT NULL, PRIMARY KEY (tenant_id, business_date))"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "INSERT INTO daily_count VALUES ('A', '2026-05-18', 5) AS new ON DUPLICATE KEY UPDATE rentals = new.rentals"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 2 rows affected",
+    "n": 2,
+    "sql": "INSERT INTO daily_count VALUES ('A', '2026-05-18', 6) AS new ON DUPLICATE KEY UPDATE rentals = new.rentals"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "INSERT INTO daily_count VALUES ('A', '2026-05-18', 6) AS new ON DUPLICATE KEY UPDATE rentals = new.rentals"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "business_date",
+     "rentals"
+    ],
+    "num": [
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "2026-05-18",
+      "6"
+     ]
+    ],
+    "sql": "SELECT * FROM daily_count"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "DROP TABLE daily_count"
+   }
+  ],
+  "24-22": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "warnings": [
+     "Warning 1452: Cannot add or update a child row: a foreign key constraint fails (`dblab`.`payment_attempt`, CONSTRAINT `payment_attempt_ibfk_1` FOREIGN KEY (`tenant_id`, `rental_id`) REFERENCES `rental` (`tenant_id`, `rental_id`))"
+    ],
+    "sql": "INSERT IGNORE INTO payment_attempt VALUES ('A', 'P98', 'R99', 'CAPTURED', 1000)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "warnings": [
+     "Warning 3819: Check constraint 'payment_attempt_chk_1' is violated."
+    ],
+    "sql": "INSERT IGNORE INTO payment_attempt VALUES ('A', 'P99', 'R02', 'DONE', 1000)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "saved"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "0"
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS saved FROM payment_attempt WHERE attempt_id IN ('P98', 'P99')"
+   }
+  ]
+ }
+}

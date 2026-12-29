@@ -1,0 +1,61 @@
+{
+ "sig": "a90e4c5077f8f4f0",
+ "version": "8.4.13",
+ "results": {
+  "21-16": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "SET TRANSACTION ISOLATION LEVEL SERIALIZABLE"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "BEGIN"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "bikes"
+    ],
+    "num": [
+     true
+    ],
+    "rows": [
+     [
+      "3"
+     ]
+    ],
+    "sql": "SELECT COUNT(*) AS bikes FROM bike"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "trx_isolation_level"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "SERIALIZABLE"
+     ]
+    ],
+    "sql": "SELECT trx_isolation_level FROM information_schema.innodb_trx WHERE trx_mysql_thread_id = CONNECTION_ID()"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 1568 (25001): Transaction characteristics can't be changed while a transaction is in progress",
+    "sql": "SET TRANSACTION ISOLATION LEVEL READ COMMITTED"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "COMMIT"
+   }
+  ]
+ }
+}

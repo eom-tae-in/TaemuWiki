@@ -1,0 +1,52 @@
+{
+ "id": "W3-32a",
+ "title": "두 기사가 일감을 하나씩 (SKIP LOCKED 없이)",
+ "engine": "MySQL 8.4.13",
+ "isolation": "REPEATABLE READ (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT job_id FROM repair_job WHERE job_state = 'READY' ORDER BY job_id LIMIT 1 FOR UPDATE",
+   "result": "**2**"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT job_id FROM repair_job WHERE job_state = 'READY' ORDER BY job_id LIMIT 1 FOR UPDATE",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE repair_job SET job_state = 'WORKING' WHERE job_id = 2",
+   "result": "1 row affected"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "성공"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: **3**"
+  },
+  {
+   "s": "B",
+   "sql": "COMMIT",
+   "result": "성공"
+  }
+ ]
+}

@@ -1,0 +1,474 @@
+{
+ "sig": "a3a3c35f57e3b5f8",
+ "version": "8.4.13",
+ "results": {
+  "02-01": [
+   {
+    "kind": "rows",
+    "cols": [
+     "as_number",
+     "as_text"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "9가 작다",
+      "10이 작다"
+     ]
+    ],
+    "sql": "SELECT CASE WHEN 9 < 10 THEN '9가 작다' ELSE '10이 작다' END AS as_number, CASE WHEN '9' < '10' THEN '9가 작다' ELSE '10이 작다' END AS as_text"
+   }
+  ],
+  "02-02": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE fee_int (fee_krw INTEGER)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "INSERT INTO fee_int (fee_krw) VALUES (2147483647)"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 1264 (22003): Out of range value for column 'fee_krw' at row 1",
+    "sql": "INSERT INTO fee_int (fee_krw) VALUES (2147483648)"
+   }
+  ],
+  "02-03": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE money_test (exact_v DECIMAL(10,2), approx_v DOUBLE PRECISION)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 2 rows affected (Records: 2  Duplicates: 0  Warnings: 0)",
+    "n": 2,
+    "sql": "INSERT INTO money_test (exact_v, approx_v) VALUES (0.10, 0.10), (0.20, 0.20)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "exact_sum",
+     "approx_sum",
+     "exact_is_030",
+     "approx_is_030"
+    ],
+    "num": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "0.30",
+      "0.30000000000000004",
+      "같다",
+      "다르다"
+     ]
+    ],
+    "sql": "SELECT SUM(exact_v) AS exact_sum, SUM(approx_v) AS approx_sum, CASE WHEN SUM(exact_v) = 0.30 THEN '같다' ELSE '다르다' END AS exact_is_030, CASE WHEN SUM(approx_v) = 0.30 THEN '같다' ELSE '다르다' END AS approx"
+   }
+  ],
+  "02-04": [
+   {
+    "kind": "rows",
+    "cols": [
+     "seven_over_two",
+     "with_decimal"
+    ],
+    "num": [
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "3.5000",
+      "3.5000"
+     ]
+    ],
+    "sql": "SELECT 7 / 2 AS seven_over_two, 7 / 2.0 AS with_decimal"
+   }
+  ],
+  "02-05": [
+   {
+    "kind": "rows",
+    "cols": [
+     "chars_ko",
+     "bytes_ko",
+     "chars_emoji",
+     "bytes_emoji"
+    ],
+    "num": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "3",
+      "9",
+      "1",
+      "4"
+     ]
+    ],
+    "sql": "SELECT CHAR_LENGTH('자전거') AS chars_ko, OCTET_LENGTH('자전거') AS bytes_ko, CHAR_LENGTH('🚲') AS chars_emoji, OCTET_LENGTH('🚲') AS bytes_emoji"
+   }
+  ],
+  "02-06": [
+   {
+    "kind": "rows",
+    "cols": [
+     "upper_lower",
+     "accent",
+     "trailing_space"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "같다",
+      "같다",
+      "다르다"
+     ]
+    ],
+    "sql": "SELECT CASE WHEN 'Bike' = 'bike' THEN '같다' ELSE '다르다' END AS upper_lower, CASE WHEN 'café' = 'cafe' THEN '같다' ELSE '다르다' END AS accent, CASE WHEN 'bike' = 'bike ' THEN '같다' ELSE '다르다' END AS trailing_"
+   }
+  ],
+  "02-07": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE coupon (coupon_code VARCHAR(20) NOT NULL UNIQUE)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "INSERT INTO coupon (coupon_code) VALUES ('SPRING')"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 1062 (23000): Duplicate entry 'spring' for key 'coupon.coupon_code'",
+    "sql": "INSERT INTO coupon (coupon_code) VALUES ('spring')"
+   }
+  ],
+  "02-08": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "ride_state",
+     "fee_krw",
+     "meaning"
+    ],
+    "num": [
+     false,
+     false,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "R04",
+      "CLOSED",
+      "500",
+      "유료로 확정"
+     ],
+     [
+      "R05",
+      "CLOSED",
+      "0",
+      "공짜로 확정"
+     ],
+     [
+      "R06",
+      "OPEN",
+      null,
+      "아직 모름"
+     ]
+    ],
+    "sql": "SELECT rental_id, ride_state, fee_krw, CASE WHEN fee_krw IS NULL THEN '아직 모름' WHEN fee_krw = 0 THEN '공짜로 확정' ELSE '유료로 확정' END AS meaning FROM rental WHERE tenant_id = 'A' AND rental_id IN ('R04', 'R0"
+   }
+  ],
+  "02-09": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE ride_memo ( memo_id INTEGER NOT NULL PRIMARY KEY, rider_id VARCHAR(24) NOT NULL, priority INTEGER NOT NULL DEFAULT 0, note VARCHAR(100) )"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "INSERT INTO ride_memo (memo_id, rider_id) VALUES (1, 'U1')"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 1048 (23000): Column 'priority' cannot be null",
+    "sql": "INSERT INTO ride_memo (memo_id, rider_id, priority) VALUES (2, 'U1', NULL)"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 1364 (HY000): Field 'rider_id' doesn't have a default value",
+    "sql": "INSERT INTO ride_memo (memo_id) VALUES (3)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "memo_id",
+     "rider_id",
+     "priority",
+     "note"
+    ],
+    "num": [
+     true,
+     false,
+     true,
+     false
+    ],
+    "rows": [
+     [
+      "1",
+      "U1",
+      "0",
+      null
+     ]
+    ],
+    "sql": "SELECT memo_id, rider_id, priority, note FROM ride_memo ORDER BY memo_id"
+   }
+  ],
+  "02-10": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE round_test ( label VARCHAR(10), at_utc TIMESTAMP(0), at_utc_ms TIMESTAMP(3) )"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 2 rows affected (Records: 2  Duplicates: 0  Warnings: 0)",
+    "n": 2,
+    "sql": "INSERT INTO round_test (label, at_utc, at_utc_ms) VALUES ('59.4초', '2026-05-18 14:59:59.4', '2026-05-18 14:59:59.4'), ('59.6초', '2026-05-18 14:59:59.6', '2026-05-18 14:59:59.6')"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "label",
+     "at_utc",
+     "at_utc_ms"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "59.4초",
+      "2026-05-18 14:59:59",
+      "2026-05-18 14:59:59.400"
+     ],
+     [
+      "59.6초",
+      "2026-05-18 15:00:00",
+      "2026-05-18 14:59:59.600"
+     ]
+    ],
+    "sql": "SELECT label, at_utc, at_utc_ms FROM round_test ORDER BY label"
+   }
+  ],
+  "02-11": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE clock_test (wall_v DATETIME(0), instant_v TIMESTAMP(0))"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "SET time_zone = '+00:00'"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "INSERT INTO clock_test VALUES ('2026-05-18 00:00:00', '2026-05-18 00:00:00')"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "reader",
+     "wall_v",
+     "instant_v"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "UTC 세션",
+      "2026-05-18 00:00:00",
+      "2026-05-18 00:00:00"
+     ]
+    ],
+    "sql": "SELECT 'UTC 세션' AS reader, wall_v, instant_v FROM clock_test"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "SET time_zone = '+09:00'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "reader",
+     "wall_v",
+     "instant_v"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "서울 세션",
+      "2026-05-18 00:00:00",
+      "2026-05-18 09:00:00"
+     ]
+    ],
+    "sql": "SELECT '서울 세션' AS reader, wall_v, instant_v FROM clock_test"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "SET time_zone = '+00:00'"
+   }
+  ],
+  "02-13": [
+   {
+    "kind": "rows",
+    "cols": [
+     "saved"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "{\"bell\": false, \"gear\": 3}"
+     ]
+    ],
+    "sql": "SELECT CAST('{\"bell\": true, \"gear\": 3, \"bell\": false}' AS JSON) AS saved"
+   }
+  ],
+  "02-15": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE locker (locker_no VARCHAR(10) NOT NULL PRIMARY KEY)"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 3 rows affected (Records: 3  Duplicates: 0  Warnings: 0)",
+    "n": 3,
+    "sql": "INSERT INTO locker (locker_no) VALUES ('7'), ('07'), ('7번')"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "locker_no"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "07"
+     ],
+     [
+      "7"
+     ],
+     [
+      "7번"
+     ]
+    ],
+    "warnings": [
+     "Warning 1292: Truncated incorrect DOUBLE value: '7번'"
+    ],
+    "sql": "SELECT locker_no FROM locker WHERE locker_no = 7 ORDER BY locker_no"
+   }
+  ],
+  "02-16": [
+   {
+    "kind": "ok",
+    "text": "Query OK, 0 rows affected",
+    "n": 0,
+    "sql": "CREATE TABLE bike_signal ( tenant_id VARCHAR(8) NOT NULL, bike_id VARCHAR(24) NOT NULL, measured_utc TIMESTAMP(3) NOT NULL, battery_pct DECIMAL(4,1) NOT NULL CHECK (battery_pct BETWEEN 0 AND 100), lat"
+   },
+   {
+    "kind": "ok",
+    "text": "Query OK, 1 row affected",
+    "n": 1,
+    "sql": "INSERT INTO bike_signal VALUES ('A', 'B17', '2026-12-31 14:59:59.9996', 100.0, 37.566535, 126.977969, 1200, '{\"fw\": \"1.2\"}')"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 3819 (HY000): Check constraint 'bike_signal_chk_1' is violated.",
+    "sql": "INSERT INTO bike_signal VALUES ('A', 'B18', '2026-12-31 14:00:00.000', 100.1, 37.566535, 126.977969, 1200, NULL)"
+   },
+   {
+    "kind": "error",
+    "text": "ERROR 3819 (HY000): Check constraint 'bike_signal_chk_2' is violated.",
+    "sql": "INSERT INTO bike_signal VALUES ('A', 'B19', '2026-12-31 14:00:00.000', 50.0, 91.000000, 126.977969, 1200, NULL)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "bike_id",
+     "measured_utc",
+     "battery_pct",
+     "lat"
+    ],
+    "num": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "B17",
+      "2026-12-31 15:00:00.000",
+      "100.0",
+      "37.566535"
+     ]
+    ],
+    "sql": "SELECT bike_id, measured_utc, battery_pct, lat FROM bike_signal"
+   }
+  ]
+ }
+}

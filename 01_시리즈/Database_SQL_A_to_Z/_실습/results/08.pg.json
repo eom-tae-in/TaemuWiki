@@ -1,0 +1,648 @@
+{
+ "sig": "ed4f5e7f6988842f",
+ "version": "17.12",
+ "results": {
+  "08-02": [
+   {
+    "kind": "ok",
+    "text": "CREATE VIEW",
+    "n": -1,
+    "sql": "CREATE VIEW may18_a AS SELECT tenant_id, rental_id, station_id, rider_id, started_utc, fee_krw FROM rental WHERE tenant_id = 'A' AND ride_state = 'CLOSED' AND started_utc >= '2026-05-17 15:00:00' AND "
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "name_ko",
+     "rental_id",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "가람역",
+      "R02",
+      "1000"
+     ],
+     [
+      "S1",
+      "가람역",
+      "R03",
+      "1000"
+     ],
+     [
+      "S2",
+      "도서관",
+      "R04",
+      "500"
+     ],
+     [
+      "S2",
+      "도서관",
+      "R05",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT s.station_id, s.name_ko, m.rental_id, m.fee_krw FROM station AS s JOIN may18_a AS m ON m.tenant_id = s.tenant_id AND m.station_id = s.station_id ORDER BY s.station_id, m.rental_id"
+   }
+  ],
+  "08-01": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "pay_state"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "S1",
+      "CAPTURED"
+     ],
+     [
+      "S1",
+      "FAILED"
+     ],
+     [
+      "S2",
+      "CAPTURED"
+     ],
+     [
+      "S2",
+      "FAILED"
+     ],
+     [
+      "S3",
+      "CAPTURED"
+     ],
+     [
+      "S3",
+      "FAILED"
+     ],
+     [
+      "S4",
+      "CAPTURED"
+     ],
+     [
+      "S4",
+      "FAILED"
+     ]
+    ],
+    "tag": "SELECT 8",
+    "sql": "SELECT s.station_id, st.pay_state FROM station AS s CROSS JOIN (SELECT 'CAPTURED' AS pay_state UNION ALL SELECT 'FAILED') AS st WHERE s.tenant_id = 'A' ORDER BY s.station_id, st.pay_state"
+   }
+  ],
+  "08-03": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "name_ko",
+     "rental_id",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "가람역",
+      "R02",
+      "1000"
+     ],
+     [
+      "S1",
+      "가람역",
+      "R03",
+      "1000"
+     ],
+     [
+      "S2",
+      "도서관",
+      "R04",
+      "500"
+     ],
+     [
+      "S2",
+      "도서관",
+      "R05",
+      "0"
+     ],
+     [
+      "S3",
+      "시청",
+      null,
+      null
+     ],
+     [
+      "S4",
+      "공원",
+      null,
+      null
+     ]
+    ],
+    "tag": "SELECT 6",
+    "sql": "SELECT s.station_id, s.name_ko, m.rental_id, m.fee_krw FROM station AS s LEFT JOIN may18_a AS m ON m.tenant_id = s.tenant_id AND m.station_id = s.station_id WHERE s.tenant_id = 'A' ORDER BY s.station_"
+   }
+  ],
+  "08-04": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "count_star",
+     "count_rental",
+     "sum_raw",
+     "billed_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "2",
+      "2",
+      "2000",
+      "2000"
+     ],
+     [
+      "S2",
+      "2",
+      "2",
+      "500",
+      "500"
+     ],
+     [
+      "S3",
+      "1",
+      "0",
+      null,
+      "0"
+     ],
+     [
+      "S4",
+      "1",
+      "0",
+      null,
+      "0"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT s.station_id, COUNT(*) AS count_star, COUNT(m.rental_id) AS count_rental, SUM(m.fee_krw) AS sum_raw, COALESCE(SUM(m.fee_krw), 0) AS billed_krw FROM station AS s LEFT JOIN may18_a AS m ON m.tena"
+   }
+  ],
+  "08-05": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "rental_id",
+     "ride_state"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "S2",
+      "R04",
+      "CLOSED"
+     ],
+     [
+      "S2",
+      "R05",
+      "CLOSED"
+     ],
+     [
+      "S3",
+      null,
+      null
+     ],
+     [
+      "S4",
+      null,
+      null
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT s.station_id, r.rental_id, r.ride_state FROM station AS s LEFT JOIN rental AS r ON r.tenant_id = s.tenant_id AND r.station_id = s.station_id AND r.ride_state = 'CLOSED' WHERE s.tenant_id = 'A' "
+   }
+  ],
+  "08-06": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "rental_id",
+     "ride_state"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "S2",
+      "R04",
+      "CLOSED"
+     ],
+     [
+      "S2",
+      "R05",
+      "CLOSED"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT s.station_id, r.rental_id, r.ride_state FROM station AS s LEFT JOIN rental AS r ON r.tenant_id = s.tenant_id AND r.station_id = s.station_id WHERE s.tenant_id = 'A' AND s.station_id IN ('S2', '"
+   }
+  ],
+  "08-07": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_tenant",
+     "station_id",
+     "rental_tenant",
+     "rental_id",
+     "fee_krw"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "S1",
+      "A",
+      "R01",
+      "900"
+     ],
+     [
+      "A",
+      "S1",
+      "A",
+      "R02",
+      "1000"
+     ],
+     [
+      "A",
+      "S1",
+      "A",
+      "R03",
+      "1000"
+     ],
+     [
+      "A",
+      "S1",
+      "A",
+      "R07",
+      "700"
+     ],
+     [
+      "A",
+      "S1",
+      "B",
+      "R02",
+      "8000"
+     ]
+    ],
+    "tag": "SELECT 5",
+    "sql": "SELECT s.tenant_id AS station_tenant, s.station_id, r.tenant_id AS rental_tenant, r.rental_id, r.fee_krw FROM station AS s JOIN rental AS r ON r.station_id = s.station_id WHERE s.tenant_id = 'A' AND s"
+   }
+  ],
+  "08-08": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_id",
+     "rental_id",
+     "captured_count",
+     "paid_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "A",
+      "R02",
+      "2",
+      "1000"
+     ],
+     [
+      "A",
+      "R03",
+      "1",
+      "1000"
+     ],
+     [
+      "A",
+      "R04",
+      "1",
+      "200"
+     ]
+    ],
+    "tag": "SELECT 3",
+    "sql": "SELECT p.tenant_id, p.rental_id, COUNT(*) AS captured_count, SUM(p.amount_krw) AS paid_krw FROM payment_attempt AS p JOIN may18_a AS m ON m.tenant_id = p.tenant_id AND m.rental_id = p.rental_id WHERE "
+   }
+  ],
+  "08-09": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "fee_krw",
+     "paid_krw",
+     "due_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "R02",
+      "1000",
+      "1000",
+      "0"
+     ],
+     [
+      "R03",
+      "1000",
+      "1000",
+      "0"
+     ],
+     [
+      "R04",
+      "500",
+      "200",
+      "300"
+     ],
+     [
+      "R05",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT m.rental_id, m.fee_krw, COALESCE(paid.paid_krw, 0) AS paid_krw, m.fee_krw - COALESCE(paid.paid_krw, 0) AS due_krw FROM may18_a AS m LEFT JOIN ( SELECT tenant_id, rental_id, SUM(amount_krw) AS p"
+   }
+  ],
+  "08-10": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "name_ko",
+     "ride_count",
+     "rider_count",
+     "billed_krw",
+     "paid_krw",
+     "due_krw"
+    ],
+    "num": [
+     false,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "가람역",
+      "2",
+      "2",
+      "2000",
+      "2000",
+      "0"
+     ],
+     [
+      "S2",
+      "도서관",
+      "2",
+      "2",
+      "500",
+      "200",
+      "300"
+     ],
+     [
+      "S3",
+      "시청",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "S4",
+      "공원",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT s.station_id, s.name_ko, COUNT(m.rental_id) AS ride_count, COUNT(DISTINCT m.rider_id) AS rider_count, COALESCE(SUM(m.fee_krw), 0) AS billed_krw, COALESCE(SUM(paid.paid_krw), 0) AS paid_krw, COA"
+   }
+  ],
+  "08-11": [
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE ride_note ( tenant_id VARCHAR(8) NOT NULL, note_id VARCHAR(8) NOT NULL, rental_id VARCHAR(24) NOT NULL, PRIMARY KEY (tenant_id, note_id) )"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 3",
+    "n": 3,
+    "sql": "INSERT INTO ride_note (tenant_id, note_id, rental_id) VALUES ('A', 'N1', 'R02'), ('A', 'N2', 'R02'), ('A', 'N3', 'R02')"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "line_count",
+     "wrong_paid",
+     "wrong_notes"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "R02",
+      "6",
+      "3000",
+      "6"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT m.rental_id, COUNT(*) AS line_count, SUM(p.amount_krw) AS wrong_paid, COUNT(n.note_id) AS wrong_notes FROM may18_a AS m LEFT JOIN payment_attempt AS p ON p.tenant_id = m.tenant_id AND p.rental_"
+   }
+  ],
+  "08-12": [
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE pg_statement ( attempt_id VARCHAR(24) NOT NULL PRIMARY KEY, amount_krw INTEGER NOT NULL )"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 3",
+    "n": 3,
+    "sql": "INSERT INTO pg_statement (attempt_id, amount_krw) VALUES ('P02', 600), ('P03', 450), ('P77', 900)"
+   }
+  ],
+  "08-13": [
+   {
+    "kind": "rows",
+    "cols": [
+     "attempt_id",
+     "ours",
+     "theirs"
+    ],
+    "num": [
+     false,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "P03",
+      "400",
+      "450"
+     ],
+     [
+      "P04",
+      "1000",
+      null
+     ],
+     [
+      "P05",
+      "200",
+      null
+     ],
+     [
+      "P77",
+      null,
+      "900"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT COALESCE(o.attempt_id, x.attempt_id) AS attempt_id, o.amount_krw AS ours, x.amount_krw AS theirs FROM (SELECT attempt_id, amount_krw FROM payment_attempt WHERE tenant_id = 'A' AND pay_state = '"
+   }
+  ],
+  "08-15": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rider_id",
+     "first_rental",
+     "second_rental"
+    ],
+    "num": [
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "U1",
+      "R02",
+      "R04"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT a.rider_id, a.rental_id AS first_rental, b.rental_id AS second_rental FROM may18_a AS a JOIN may18_a AS b ON b.tenant_id = a.tenant_id AND b.rider_id = a.rider_id AND b.rental_id > a.rental_id "
+   }
+  ],
+  "08-16": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rider_id",
+     "ride_count",
+     "billed_krw",
+     "paid_krw"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "U1",
+      "4",
+      "3100",
+      "1200"
+     ],
+     [
+      "U2",
+      "1",
+      "1000",
+      "1000"
+     ],
+     [
+      "U3",
+      "1",
+      "0",
+      "0"
+     ],
+     [
+      "U4",
+      "1",
+      "0",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT r.rider_id, COUNT(*) AS ride_count, COALESCE(SUM(r.fee_krw), 0) AS billed_krw, COALESCE(SUM(paid.paid_krw), 0) AS paid_krw FROM rental AS r LEFT JOIN ( SELECT tenant_id, rental_id, SUM(amount_k"
+   }
+  ]
+ }
+}

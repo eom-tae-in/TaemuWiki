@@ -1,0 +1,470 @@
+{
+ "숫자": [
+  [
+   "ROUND(1234.56, 1)",
+   "ROUND(1234.56, 1)",
+   "1234.6",
+   "1234.6"
+  ],
+  [
+   "ROUND(1250, -2)",
+   "ROUND(1250, -2)",
+   "1300",
+   "1300"
+  ],
+  [
+   "CEILING(1.2)",
+   "CEILING(1.2)",
+   "2",
+   "2"
+  ],
+  [
+   "FLOOR(1.8)",
+   "FLOOR(1.8)",
+   "1",
+   "1"
+  ],
+  [
+   "7 / 2",
+   "7 / 2",
+   "3.5",
+   "3"
+  ],
+  [
+   "MOD(7, 3)",
+   "MOD(7, 3)",
+   "1",
+   "1"
+  ],
+  [
+   "100 / NULLIF(0, 0)",
+   "100 / NULLIF(0, 0)",
+   "NULL",
+   "NULL"
+  ],
+  [
+   "GREATEST(3, 7)",
+   "GREATEST(3, 7)",
+   "7",
+   "7"
+  ],
+  [
+   "GREATEST(3, NULL)",
+   "GREATEST(3, NULL)",
+   "NULL",
+   "3"
+  ]
+ ],
+ "문자": [
+  [
+   "CONCAT('R', '02')",
+   "CONCAT('R', '02')",
+   "R02",
+   "R02"
+  ],
+  [
+   "CONCAT('R', NULL)",
+   "CONCAT('R', NULL)",
+   "NULL",
+   "R"
+  ],
+  [
+   "CHAR_LENGTH('대여소')",
+   "CHAR_LENGTH('대여소')",
+   "3",
+   "3"
+  ],
+  [
+   "OCTET_LENGTH('대여소')",
+   "OCTET_LENGTH('대여소')",
+   "9",
+   "9"
+  ],
+  [
+   "SUBSTRING('R00021', 2, 5)",
+   "SUBSTRING('R00021', 2, 5)",
+   "00021",
+   "00021"
+  ],
+  [
+   "LPAD('7', 3, '0')",
+   "LPAD('7', 3, '0')",
+   "007",
+   "007"
+  ],
+  [
+   "REPLACE('A-17', '-', '')",
+   "REPLACE('A-17', '-', '')",
+   "A17",
+   "A17"
+  ],
+  [
+   "SUBSTRING_INDEX('A-17', '-', 1)",
+   "SPLIT_PART('A-17', '-', 1)",
+   "A",
+   "A"
+  ],
+  [
+   "'u1' = 'U1'",
+   "'u1' = 'U1'",
+   "참",
+   "거짓"
+  ],
+  [
+   "'A_1' LIKE 'A!_%' ESCAPE '!'",
+   "'A_1' LIKE 'A!_%' ESCAPE '!'",
+   "참",
+   "참"
+  ]
+ ],
+ "날짜": [
+  [
+   "CONVERT_TZ(TIMESTAMP '2026-05-17 15:00:00', '+00:00', '+09:00')",
+   "TIMESTAMP '2026-05-17 15:00:00' AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Seoul'",
+   "2026-05-18 00:00:00",
+   "2026-05-18 00:00:00"
+  ],
+  [
+   "CAST(TIMESTAMP '2026-05-17 15:00:00' AS DATE)",
+   "CAST(TIMESTAMP '2026-05-17 15:00:00' AS DATE)",
+   "2026-05-17",
+   "2026-05-17"
+  ],
+  [
+   "EXTRACT(HOUR FROM TIMESTAMP '2026-05-17 15:00:00')",
+   "EXTRACT(HOUR FROM TIMESTAMP '2026-05-17 15:00:00')",
+   "15",
+   "15"
+  ],
+  [
+   "DATE_FORMAT(TIMESTAMP '2026-05-17 15:00:00', '%Y-%m-01')",
+   "CAST(DATE_TRUNC('month', TIMESTAMP '2026-05-17 15:00:00') AS DATE)",
+   "2026-05-01",
+   "2026-05-01"
+  ],
+  [
+   "TIMESTAMP '2026-05-17 15:00:00' + INTERVAL 1 DAY",
+   "TIMESTAMP '2026-05-17 15:00:00' + INTERVAL '1 day'",
+   "2026-05-18 15:00:00",
+   "2026-05-18 15:00:00"
+  ],
+  [
+   "DATE '2026-01-31' + INTERVAL 1 MONTH",
+   "CAST(DATE '2026-01-31' + INTERVAL '1 month' AS DATE)",
+   "2026-02-28",
+   "2026-02-28"
+  ],
+  [
+   "TIMESTAMPDIFF(SECOND, TIMESTAMP '2026-05-17 15:00:00', TIMESTAMP '2026-05-17 15:20:30')",
+   "EXTRACT(EPOCH FROM TIMESTAMP '2026-05-17 15:20:30' - TIMESTAMP '2026-05-17 15:00:00')",
+   "1230",
+   "1230"
+  ],
+  [
+   "DATEDIFF('2026-06-01', '2026-05-18')",
+   "DATE '2026-06-01' - DATE '2026-05-18'",
+   "14",
+   "14"
+  ],
+  [
+   "WEEKDAY('2026-05-18') + 1",
+   "EXTRACT(ISODOW FROM DATE '2026-05-18')",
+   "1",
+   "1"
+  ],
+  [
+   "DATE_FORMAT(TIMESTAMP '2026-05-17 15:00:00', '%m/%d %H:%i')",
+   "TO_CHAR(TIMESTAMP '2026-05-17 15:00:00', 'MM/DD HH24:MI')",
+   "05/17 15:00",
+   "05/17 15:00"
+  ]
+ ],
+ "NULL": [
+  [
+   "NULL = NULL",
+   "NULL = NULL",
+   "NULL",
+   "NULL"
+  ],
+  [
+   "NULL IS NULL",
+   "NULL IS NULL",
+   "참",
+   "참"
+  ],
+  [
+   "NULL + 1",
+   "NULL + 1",
+   "NULL",
+   "NULL"
+  ],
+  [
+   "(1 = 0) AND (NULL = 1)",
+   "(1 = 0) AND (NULL = 1)",
+   "거짓",
+   "거짓"
+  ],
+  [
+   "(1 = 1) OR (NULL = 1)",
+   "(1 = 1) OR (NULL = 1)",
+   "참",
+   "참"
+  ],
+  [
+   "1 IN (2, NULL)",
+   "1 IN (2, NULL)",
+   "NULL",
+   "NULL"
+  ],
+  [
+   "1 NOT IN (2, NULL)",
+   "1 NOT IN (2, NULL)",
+   "NULL",
+   "NULL"
+  ],
+  [
+   "COALESCE(NULL, 0)",
+   "COALESCE(NULL, 0)",
+   "0",
+   "0"
+  ],
+  [
+   "NULLIF(0, 0)",
+   "NULLIF(0, 0)",
+   "NULL",
+   "NULL"
+  ],
+  [
+   "NULL <=> NULL",
+   "NULL IS NOT DISTINCT FROM NULL",
+   "참",
+   "참"
+  ]
+ ],
+ "집계": [
+  [
+   "COUNT(*)",
+   "COUNT(*)",
+   "7",
+   "7"
+  ],
+  [
+   "COUNT(fee_krw)",
+   "COUNT(fee_krw)",
+   "6",
+   "6"
+  ],
+  [
+   "COUNT(DISTINCT rider_id)",
+   "COUNT(DISTINCT rider_id)",
+   "4",
+   "4"
+  ],
+  [
+   "SUM(fee_krw)",
+   "SUM(fee_krw)",
+   "4100",
+   "4100"
+  ],
+  [
+   "ROUND(AVG(fee_krw), 1)",
+   "ROUND(AVG(fee_krw), 1)",
+   "683.3",
+   "683.3"
+  ],
+  [
+   "SUM(CASE WHEN fee_krw >= 1000 THEN 1 ELSE 0 END)",
+   "COUNT(*) FILTER (WHERE fee_krw >= 1000)",
+   "2",
+   "2"
+  ],
+  [
+   "GROUP_CONCAT(DISTINCT rider_id ORDER BY rider_id)",
+   "STRING_AGG(DISTINCT rider_id, ',' ORDER BY rider_id)",
+   "U1,U2,U3,U4",
+   "U1,U2,U3,U4"
+  ]
+ ],
+ "조인": [
+  [
+   "INNER JOIN",
+   7
+  ],
+  [
+   "LEFT JOIN",
+   8
+  ],
+  [
+   "CROSS JOIN",
+   28
+  ],
+  [
+   "EXISTS",
+   3
+  ],
+  [
+   "NOT EXISTS",
+   1
+  ]
+ ],
+ "단계": [
+  [
+   "FROM",
+   8
+  ],
+  [
+   "WHERE",
+   7
+  ],
+  [
+   "GROUP BY",
+   3
+  ],
+  [
+   "HAVING",
+   2
+  ],
+  [
+   "LIMIT",
+   1
+  ]
+ ],
+ "대여소": 4,
+ "문법": [
+  [
+   "줄 넣기",
+   "INSERT INTO station (tenant_id, station_id, name_ko) VALUES ('A', 'S9', '강변')",
+   1
+  ],
+  [
+   "줄 넣기",
+   "INSERT INTO station (tenant_id, station_id, name_ko) VALUES ('A', 'S9', '강변')",
+   1
+  ],
+  [
+   "있으면 고치고 없으면 넣기",
+   "INSERT INTO station VALUES ('A', 'S1', '새 이름') AS n ON DUPLICATE KEY UPDATE name_ko = n.name_ko",
+   2
+  ],
+  [
+   "있으면 고치고 없으면 넣기",
+   "INSERT INTO station VALUES ('A', 'S1', '새 이름') ON CONFLICT (tenant_id, station_id) DO UPDATE SET name_ko = EXCLUDED.name_ko",
+   1
+  ],
+  [
+   "조건을 확인하며 고치기",
+   "UPDATE rental SET ride_state = 'CLOSED', fee_krw = 800 WHERE tenant_id = 'A' AND rental_id = 'R06' AND ride_state = 'OPEN'",
+   1
+  ],
+  [
+   "조건을 확인하며 고치기",
+   "UPDATE rental SET ride_state = 'CLOSED', fee_krw = 800 WHERE tenant_id = 'A' AND rental_id = 'R06' AND ride_state = 'OPEN'",
+   1
+  ],
+  [
+   "다른 표를 보고 고치기",
+   "UPDATE rental r JOIN station s ON s.tenant_id = r.tenant_id AND s.station_id = r.station_id SET r.fee_krw = 0 WHERE s.name_ko = '도서관'",
+   1
+  ],
+  [
+   "다른 표를 보고 고치기",
+   "UPDATE rental r SET fee_krw = 0 FROM station s WHERE s.tenant_id = r.tenant_id AND s.station_id = r.station_id AND s.name_ko = '도서관'",
+   2
+  ],
+  [
+   "고친 줄 바로 돌려받기",
+   "UPDATE rental SET fee_krw = 0 WHERE tenant_id = 'A' AND rental_id = 'R02' RETURNING rental_id, fee_krw",
+   1
+  ],
+  [
+   "이름 붙인 중간 결과",
+   "WITH q AS (SELECT station_id, COUNT(*) AS n FROM rental GROUP BY station_id) SELECT * FROM q WHERE n >= 2",
+   2
+  ],
+  [
+   "이름 붙인 중간 결과",
+   "WITH q AS (SELECT station_id, COUNT(*) AS n FROM rental GROUP BY station_id) SELECT * FROM q WHERE n >= 2",
+   2
+  ],
+  [
+   "묶음마다 번호",
+   "SELECT rental_id, ROW_NUMBER() OVER (PARTITION BY station_id ORDER BY started_utc DESC, rental_id) AS rn FROM rental",
+   8
+  ],
+  [
+   "묶음마다 번호",
+   "SELECT rental_id, ROW_NUMBER() OVER (PARTITION BY station_id ORDER BY started_utc DESC, rental_id) AS rn FROM rental",
+   8
+  ],
+  [
+   "누적합",
+   "SELECT rental_id, SUM(fee_krw) OVER (ORDER BY started_utc, rental_id ROWS UNBOUNDED PRECEDING) AS total FROM rental",
+   8
+  ],
+  [
+   "누적합",
+   "SELECT rental_id, SUM(fee_krw) OVER (ORDER BY started_utc, rental_id ROWS UNBOUNDED PRECEDING) AS total FROM rental",
+   8
+  ],
+  [
+   "다음 쪽",
+   "SELECT rental_id FROM rental WHERE (started_utc, rental_id) < ('2026-05-18 00:00:00', 'R03') ORDER BY started_utc DESC, rental_id DESC LIMIT 2",
+   2
+  ],
+  [
+   "다음 쪽",
+   "SELECT rental_id FROM rental WHERE (started_utc, rental_id) < ('2026-05-18 00:00:00', 'R03') ORDER BY started_utc DESC, rental_id DESC LIMIT 2",
+   2
+  ],
+  [
+   "잠그고 읽기",
+   "SELECT fee_krw FROM rental WHERE tenant_id = 'A' AND rental_id = 'R02' FOR UPDATE",
+   1
+  ],
+  [
+   "잠그고 읽기",
+   "SELECT fee_krw FROM rental WHERE tenant_id = 'A' AND rental_id = 'R02' FOR UPDATE",
+   1
+  ],
+  [
+   "잠긴 줄은 건너뛰기",
+   "SELECT rental_id FROM rental WHERE tenant_id = 'A' ORDER BY rental_id LIMIT 1 FOR UPDATE SKIP LOCKED",
+   1
+  ],
+  [
+   "잠긴 줄은 건너뛰기",
+   "SELECT rental_id FROM rental WHERE tenant_id = 'A' ORDER BY rental_id LIMIT 1 FOR UPDATE SKIP LOCKED",
+   1
+  ],
+  [
+   "추정 계획 보기",
+   "EXPLAIN SELECT * FROM rental WHERE tenant_id = 'A'",
+   1
+  ],
+  [
+   "추정 계획 보기",
+   "EXPLAIN SELECT * FROM rental WHERE tenant_id = 'A'",
+   2
+  ],
+  [
+   "실행하고 재기",
+   "EXPLAIN ANALYZE SELECT * FROM rental WHERE tenant_id = 'A'",
+   1
+  ],
+  [
+   "실행하고 재기",
+   "EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM rental WHERE tenant_id = 'A'",
+   5
+  ],
+  [
+   "통계 새로 만들기",
+   "ANALYZE TABLE rental",
+   1
+  ],
+  [
+   "통계 새로 만들기",
+   "ANALYZE rental",
+   -1
+  ]
+ ]
+}

@@ -1,0 +1,11 @@
+# 낙관적 방법: 바뀌지 않았을 때만 쓰기
+[db] dbbike
+[setup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7
+[steps]
+A> SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17';
+B> SELECT bike_state, version_no FROM bike WHERE tenant_id='A' AND bike_id='B17';
+A> UPDATE bike SET bike_state='HELD', version_no = version_no + 1 WHERE tenant_id='A' AND bike_id='B17' AND version_no=7;
+B> UPDATE bike SET bike_state='HELD', version_no = version_no + 1 WHERE tenant_id='A' AND bike_id='B17' AND version_no=7;
+[cleanup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7

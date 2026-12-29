@@ -1,0 +1,11 @@
+■ 4. 쓰던 WAL 파일을 보관소로 넘기고, 사고가 어디 적혔는지 찾아요
+   Heap tx: 747, lsn: 0/030009D0, desc: DELETE xmax: 747, off: 2, infobits: [KEYS_UPDATED], flags: 0x00, blkref #0: rel 1663/16384/16401 blk 0
+   Heap tx: 747, lsn: 0/03000A08, desc: DELETE xmax: 747, off: 3, infobits: [KEYS_UPDATED], flags: 0x00, blkref #0: rel 1663/16384/16401 blk 0
+   Heap tx: 747, lsn: 0/03000A40, desc: DELETE xmax: 747, off: 4, infobits: [KEYS_UPDATED], flags: 0x00, blkref #0: rel 1663/16384/16401 blk 0
+   Heap tx: 747, lsn: 0/03000A78, desc: DELETE xmax: 747, off: 5, infobits: [KEYS_UPDATED], flags: 0x00, blkref #0: rel 1663/16384/16401 blk 0
+   Heap tx: 747, lsn: 0/03000AB0, desc: DELETE xmax: 747, off: 6, infobits: [KEYS_UPDATED], flags: 0x00, blkref #0: rel 1663/16384/16401 blk 0
+   Heap tx: 747, lsn: 0/03000AE8, desc: DELETE xmax: 747, off: 7, infobits: [KEYS_UPDATED], flags: 0x00, blkref #0: rel 1663/16384/16401 blk 0
+   Heap tx: 747, lsn: 0/03000B20, desc: DELETE xmax: 747, off: 8, infobits: [KEYS_UPDATED], flags: 0x00, blkref #0: rel 1663/16384/16401 blk 0
+   Transaction tx: 747, lsn: 0/03000B58, desc: COMMIT 2026-12-23 13:39:04.943719 UTC
+   Transaction tx: 748, lsn: 0/03000D20, desc: COMMIT 2026-12-23 13:39:05.181232 UTC
+   사고 트랜잭션 번호: 747

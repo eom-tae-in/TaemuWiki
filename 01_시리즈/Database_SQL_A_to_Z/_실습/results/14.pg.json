@@ -1,0 +1,722 @@
+{
+ "sig": "083c9c063432d3b3",
+ "version": "17.12",
+ "results": {
+  "14-01": [
+   {
+    "kind": "ok",
+    "text": "CREATE EXTENSION",
+    "n": -1,
+    "sql": "CREATE EXTENSION IF NOT EXISTS pgstattuple"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "tree_level",
+     "internal_pages",
+     "leaf_pages",
+     "avg_leaf_density"
+    ],
+    "num": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "2",
+      "3",
+      "384",
+      "89.84"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT tree_level, internal_pages, leaf_pages, avg_leaf_density FROM pgstatindex('rental_pkey')"
+   }
+  ],
+  "14-02": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "ride_state",
+     "started_utc",
+     "rental_id",
+     "wanted"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "S1",
+      "CLOSED",
+      "2026-05-17 14:59:59",
+      "R01",
+      ""
+     ],
+     [
+      "S1",
+      "CLOSED",
+      "2026-05-17 15:00:00",
+      "R02",
+      "hit"
+     ],
+     [
+      "S1",
+      "CLOSED",
+      "2026-05-18 00:00:00",
+      "R03",
+      "hit"
+     ],
+     [
+      "S1",
+      "CLOSED",
+      "2026-05-18 15:00:00",
+      "R07",
+      ""
+     ],
+     [
+      "S2",
+      "CLOSED",
+      "2026-05-18 00:00:00",
+      "R04",
+      ""
+     ],
+     [
+      "S2",
+      "CLOSED",
+      "2026-05-18 14:59:59",
+      "R05",
+      ""
+     ],
+     [
+      "S3",
+      "OPEN",
+      "2026-05-18 06:00:00",
+      "R06",
+      ""
+     ]
+    ],
+    "tag": "SELECT 7",
+    "sql": "SELECT station_id, ride_state, started_utc, rental_id, CASE WHEN station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-05-17 15:00:00' AND started_utc < '2026-05-18 15:00:00' THEN 'hit'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "started_utc",
+     "station_id",
+     "ride_state",
+     "rental_id",
+     "wanted"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "2026-05-17 14:59:59",
+      "S1",
+      "CLOSED",
+      "R01",
+      ""
+     ],
+     [
+      "2026-05-17 15:00:00",
+      "S1",
+      "CLOSED",
+      "R02",
+      "hit"
+     ],
+     [
+      "2026-05-18 00:00:00",
+      "S1",
+      "CLOSED",
+      "R03",
+      "hit"
+     ],
+     [
+      "2026-05-18 00:00:00",
+      "S2",
+      "CLOSED",
+      "R04",
+      ""
+     ],
+     [
+      "2026-05-18 06:00:00",
+      "S3",
+      "OPEN",
+      "R06",
+      ""
+     ],
+     [
+      "2026-05-18 14:59:59",
+      "S2",
+      "CLOSED",
+      "R05",
+      ""
+     ],
+     [
+      "2026-05-18 15:00:00",
+      "S1",
+      "CLOSED",
+      "R07",
+      ""
+     ]
+    ],
+    "tag": "SELECT 7",
+    "sql": "SELECT started_utc, station_id, ride_state, rental_id, CASE WHEN station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-05-17 15:00:00' AND started_utc < '2026-05-18 15:00:00' THEN 'hit'"
+   }
+  ],
+  "14-04": [
+   {
+    "kind": "ok",
+    "text": "CREATE INDEX",
+    "n": -1,
+    "sql": "CREATE INDEX idx_a ON rental (tenant_id, station_id, ride_state, started_utc, rental_id)"
+   },
+   {
+    "kind": "ok",
+    "text": "VACUUM",
+    "n": -1,
+    "sql": "VACUUM (ANALYZE) rental"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Index Only Scan using idx_a on rental (actual rows=3024 loops=1)"
+     ],
+     [
+      "  Index Cond: ((tenant_id = 'A'::text) AND (station_id = 'S1'::text) AND (ride_state = 'CLOSED'::text) AND (started_utc >= '2026-02-01 00:00:00'::timestamp without time zone) AND (started_utc < '2026-02-08 00:00:00'::timestamp without time zone))"
+     ],
+     [
+      "  Heap Fetches: 0"
+     ],
+     [
+      "  Buffers: shared hit=1 read=21"
+     ],
+     [
+      "Planning:"
+     ],
+     [
+      "  Buffers: shared hit=24"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT rental_id FROM rental WHERE tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-02-01' AND st"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Index Only Scan using idx_a on rental (actual rows=3360 loops=1)"
+     ],
+     [
+      "  Index Cond: ((tenant_id = 'A'::text) AND (station_id = 'S1'::text) AND (started_utc >= '2026-02-01 00:00:00'::timestamp without time zone) AND (started_utc < '2026-02-08 00:00:00'::timestamp without time zone))"
+     ],
+     [
+      "  Heap Fetches: 0"
+     ],
+     [
+      "  Buffers: shared hit=22 read=271"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT rental_id FROM rental WHERE tenant_id = 'A' AND station_id = 'S1' AND started_utc >= '2026-02-01' AND started_utc < '2026-02-08'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Seq Scan on rental (actual rows=3780 loops=1)"
+     ],
+     [
+      "  Filter: ((started_utc >= '2026-02-01 00:00:00'::timestamp without time zone) AND (started_utc < '2026-02-08 00:00:00'::timestamp without time zone) AND ((station_id)::text = 'S1'::text) AND ((ride_state)::text = 'CLOSED'::text))"
+     ],
+     [
+      "  Rows Removed by Filter: 96220"
+     ],
+     [
+      "  Buffers: shared hit=925"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT rental_id FROM rental WHERE station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-02-01' AND started_utc < '2026-02"
+   }
+  ],
+  "14-05": [
+   {
+    "kind": "rows",
+    "cols": [
+     "tenant_a",
+     "station_s1",
+     "state_closed",
+     "state_open",
+     "rider_u258",
+     "riders"
+    ],
+    "num": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "0.8000",
+      "0.6000",
+      "0.9000",
+      "0.1000",
+      "0.0010",
+      "997"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT ROUND(AVG(CASE WHEN tenant_id = 'A' THEN 1.0 ELSE 0 END), 4) AS tenant_a, ROUND(AVG(CASE WHEN station_id = 'S1' THEN 1.0 ELSE 0 END), 4) AS station_s1, ROUND(AVG(CASE WHEN ride_state = 'CLOSED'"
+   }
+  ],
+  "14-07": [
+   {
+    "kind": "ok",
+    "text": "CREATE INDEX",
+    "n": -1,
+    "sql": "CREATE INDEX idx_a_fee ON rental (tenant_id, station_id, ride_state, started_utc, rental_id) INCLUDE (fee_krw)"
+   },
+   {
+    "kind": "ok",
+    "text": "VACUUM",
+    "n": -1,
+    "sql": "VACUUM (ANALYZE) rental"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Aggregate (actual rows=1 loops=1)"
+     ],
+     [
+      "  Buffers: shared hit=1 read=25"
+     ],
+     [
+      "  ->  Index Only Scan using idx_a_fee on rental (actual rows=3024 loops=1)"
+     ],
+     [
+      "        Index Cond: ((tenant_id = 'A'::text) AND (station_id = 'S1'::text) AND (ride_state = 'CLOSED'::text) AND (started_utc >= '2026-02-01 00:00:00'::timestamp without time zone) AND (started_utc < '2026-02-08 00:00:00'::timestamp without time zone))"
+     ],
+     [
+      "        Heap Fetches: 0"
+     ],
+     [
+      "        Buffers: shared hit=1 read=25"
+     ],
+     [
+      "Planning:"
+     ],
+     [
+      "  Buffers: shared hit=21"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT SUM(fee_krw) FROM rental WHERE tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc >= '2026-02-01' AND"
+   },
+   {
+    "kind": "ok",
+    "text": "DROP INDEX",
+    "n": -1,
+    "sql": "DROP INDEX idx_a_fee"
+   }
+  ],
+  "14-08": [
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE ride_0 (LIKE rental)"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE ride_5 (LIKE rental)"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE INDEX",
+    "n": -1,
+    "sql": "CREATE INDEX ON ride_5 (tenant_id, rental_id)"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE INDEX",
+    "n": -1,
+    "sql": "CREATE INDEX ON ride_5 (rider_id)"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE INDEX",
+    "n": -1,
+    "sql": "CREATE INDEX ON ride_5 (station_id, started_utc)"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE INDEX",
+    "n": -1,
+    "sql": "CREATE INDEX ON ride_5 (started_utc)"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE INDEX",
+    "n": -1,
+    "sql": "CREATE INDEX ON ride_5 (tenant_id, station_id, ride_state, started_utc, rental_id)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Insert on ride_0 (actual rows=0 loops=1)"
+     ],
+     [
+      "  WAL: records=100000 bytes=9821920"
+     ],
+     [
+      "  ->  Seq Scan on rental (actual rows=100000 loops=1)"
+     ],
+     [
+      "Planning Time: 0.119 ms"
+     ],
+     [
+      "Execution Time: 88.124 ms"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (ANALYZE, WAL, COSTS OFF, TIMING OFF) INSERT INTO ride_0 SELECT * FROM rental"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Insert on ride_5 (actual rows=0 loops=1)"
+     ],
+     [
+      "  WAL: records=606678 bytes=52957290"
+     ],
+     [
+      "  ->  Seq Scan on rental (actual rows=100000 loops=1)"
+     ],
+     [
+      "Planning Time: 0.071 ms"
+     ],
+     [
+      "Execution Time: 1831.278 ms"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (ANALYZE, WAL, COSTS OFF, TIMING OFF) INSERT INTO ride_5 SELECT * FROM rental"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "table_size",
+     "index_size"
+    ],
+    "num": [
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "7424 kB",
+      "18 MB"
+     ]
+    ],
+    "tag": "SELECT 1",
+    "sql": "SELECT pg_size_pretty(pg_table_size('ride_5')) AS table_size, pg_size_pretty(pg_indexes_size('ride_5')) AS index_size"
+   }
+  ],
+  "14-10": [
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE key_seq (id CHAR(32) PRIMARY KEY, pad VARCHAR(20) NOT NULL)"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE key_rnd (id CHAR(32) PRIMARY KEY, pad VARCHAR(20) NOT NULL)"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 100000",
+    "n": 100000,
+    "sql": "INSERT INTO key_seq SELECT LPAD(i::text, 32, '0'), REPEAT('a', 20) FROM generate_series(1, 100000) AS g(i)"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 100000",
+    "n": 100000,
+    "sql": "INSERT INTO key_rnd SELECT MD5(i::text), REPEAT('a', 20) FROM generate_series(1, 100000) AS g(i)"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "table_name",
+     "table_pages",
+     "leaf_pages",
+     "avg_leaf_density"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "key_seq",
+      "1031",
+      "715",
+      "89.9"
+     ],
+     [
+      "key_rnd",
+      "1031",
+      "943",
+      "68.33"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT 'key_seq' AS table_name, pg_relation_size('key_seq') / 8192 AS table_pages, leaf_pages, avg_leaf_density FROM pgstatindex('key_seq_pkey') UNION ALL SELECT 'key_rnd', pg_relation_size('key_rnd')"
+   }
+  ],
+  "14-13": [
+   {
+    "kind": "ok",
+    "text": "CREATE INDEX",
+    "n": -1,
+    "sql": "CREATE INDEX rental_all_time ON rental (tenant_id, started_utc)"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE INDEX",
+    "n": -1,
+    "sql": "CREATE INDEX rental_open_time ON rental (tenant_id, started_utc) WHERE ride_state = 'OPEN'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "index_name",
+     "pages"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "rental_all_time",
+      "306"
+     ],
+     [
+      "rental_open_time",
+      "41"
+     ]
+    ],
+    "tag": "SELECT 2",
+    "sql": "SELECT indexrelid::regclass AS index_name, pg_relation_size(indexrelid) / 8192 AS pages FROM pg_index WHERE indexrelid IN ('rental_all_time'::regclass, 'rental_open_time'::regclass) ORDER BY 1"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Index Scan using rental_open_time on rental"
+     ],
+     [
+      "  Index Cond: (((tenant_id)::text = 'A'::text) AND (started_utc < '2026-01-02 00:00:00'::timestamp without time zone))"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (COSTS OFF) SELECT rental_id FROM rental WHERE tenant_id = 'A' AND ride_state = 'OPEN' AND started_utc < '2026-01-02'"
+   }
+  ],
+  "14-14": [
+   {
+    "kind": "ok",
+    "text": "CREATE EXTENSION",
+    "n": -1,
+    "sql": "CREATE EXTENSION IF NOT EXISTS pg_trgm"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE TABLE",
+    "n": -1,
+    "sql": "CREATE TABLE place (id INTEGER PRIMARY KEY, name_ko VARCHAR(40) NOT NULL)"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 20000",
+    "n": 20000,
+    "sql": "INSERT INTO place SELECT i, '대여소 ' || i || '번' FROM generate_series(1, 20000) AS g(i)"
+   },
+   {
+    "kind": "ok",
+    "text": "INSERT 0 2",
+    "n": 2,
+    "sql": "INSERT INTO place VALUES (100001, '가람역 1번 출구'), (100002, '중앙도서관 정문')"
+   },
+   {
+    "kind": "ok",
+    "text": "CREATE INDEX",
+    "n": -1,
+    "sql": "CREATE INDEX place_trgm ON place USING gin (name_ko gin_trgm_ops)"
+   },
+   {
+    "kind": "ok",
+    "text": "ANALYZE",
+    "n": -1,
+    "sql": "ANALYZE place"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Bitmap Heap Scan on place"
+     ],
+     [
+      "  Recheck Cond: ((name_ko)::text ~~ '%도서관%'::text)"
+     ],
+     [
+      "  ->  Bitmap Index Scan on place_trgm"
+     ],
+     [
+      "        Index Cond: ((name_ko)::text ~~ '%도서관%'::text)"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (COSTS OFF) SELECT * FROM place WHERE name_ko LIKE '%도서관%'"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Seq Scan on place"
+     ],
+     [
+      "  Filter: ((name_ko)::text ~~ '%서관%'::text)"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (COSTS OFF) SELECT * FROM place WHERE name_ko LIKE '%서관%'"
+   }
+  ],
+  "14-18": [
+   {
+    "kind": "ok",
+    "text": "DROP INDEX",
+    "n": -1,
+    "sql": "DROP INDEX rental_all_time"
+   },
+   {
+    "kind": "ok",
+    "text": "DROP INDEX",
+    "n": -1,
+    "sql": "DROP INDEX rental_open_time"
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "QUERY PLAN"
+    ],
+    "num": [
+     false
+    ],
+    "rows": [
+     [
+      "Limit"
+     ],
+     [
+      "  ->  Sort"
+     ],
+     [
+      "        Sort Key: started_utc DESC"
+     ],
+     [
+      "        ->  Index Only Scan using idx_a on rental"
+     ],
+     [
+      "              Index Cond: ((tenant_id = 'A'::text) AND (station_id = 'S1'::text))"
+     ]
+    ],
+    "tag": "EXPLAIN",
+    "sql": "EXPLAIN (COSTS OFF) SELECT rental_id FROM rental WHERE tenant_id = 'A' AND station_id = 'S1' ORDER BY started_utc DESC LIMIT 20"
+   }
+  ]
+ }
+}

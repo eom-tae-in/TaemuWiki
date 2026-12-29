@@ -1,0 +1,23 @@
+# 오래 열린 스냅숏이 purge를 막는 모습
+[db] dblab
+[engine] mysql
+[setup]
+mysql: SET GLOBAL innodb_purge_rseg_truncate_frequency = 1
+mysql: UPDATE rental SET fee_krw = 499 WHERE tenant_id = 'A' AND rental_id = 'R04'
+mysql: UPDATE rental SET fee_krw = 500 WHERE tenant_id = 'A' AND rental_id = 'R04'
+mysql: DO SLEEP(3)
+[steps]
+B> SELECT count AS history_len FROM information_schema.innodb_metrics WHERE name = 'trx_rseg_history_len'
+A> START TRANSACTION WITH CONSISTENT SNAPSHOT
+A> SELECT fee_krw FROM rental WHERE tenant_id = 'A' AND rental_id = 'R04'
+B> UPDATE rental SET fee_krw = fee_krw + 100 WHERE tenant_id = 'A' AND rental_id = 'R04'
+B> UPDATE rental SET fee_krw = fee_krw + 100 WHERE tenant_id = 'A' AND rental_id = 'R04'
+B> DO SLEEP(2)
+B> SELECT count AS history_len FROM information_schema.innodb_metrics WHERE name = 'trx_rseg_history_len'
+A> SELECT fee_krw FROM rental WHERE tenant_id = 'A' AND rental_id = 'R04'
+A> COMMIT
+B> DO SLEEP(2)
+B> SELECT count AS history_len FROM information_schema.innodb_metrics WHERE name = 'trx_rseg_history_len'
+[cleanup]
+mysql: SET GLOBAL innodb_purge_rseg_truncate_frequency = 128
+mysql: UPDATE rental SET fee_krw = 500 WHERE tenant_id = 'A' AND rental_id = 'R04'

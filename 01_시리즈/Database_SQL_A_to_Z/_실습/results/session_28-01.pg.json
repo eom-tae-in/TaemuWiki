@@ -1,0 +1,42 @@
+{
+ "id": "28-01",
+ "title": "집계한 뒤 검산하기 전에 결제가 들어오면 (READ COMMITTED)",
+ "engine": "PostgreSQL 17.12",
+ "isolation": "READ COMMITTED",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "A",
+   "sql": "INSERT INTO stat_paid SELECT tenant_id, SUM(amount_krw) FROM payment_attempt WHERE tenant_id = 'A' AND pay_state = 'CAPTURED' GROUP BY tenant_id",
+   "result": "INSERT 0 1"
+  },
+  {
+   "s": "B",
+   "sql": "INSERT INTO payment_attempt VALUES ('A', 'P06', 'R04', 'CAPTURED', 300)",
+   "result": "INSERT 0 1"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT paid_krw AS stat FROM stat_paid",
+   "result": "**2200**"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT SUM(amount_krw) AS source FROM payment_attempt WHERE tenant_id = 'A' AND pay_state = 'CAPTURED'",
+   "result": "**2500**"
+  },
+  {
+   "s": "A",
+   "sql": "ROLLBACK",
+   "result": "ROLLBACK"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+# 계산을 UPDATE 안에서 하면
+[db] dbbike
+[setup]
+DROP TABLE IF EXISTS coupon
+CREATE TABLE coupon (coupon_code VARCHAR(10) PRIMARY KEY, remaining INTEGER NOT NULL)
+INSERT INTO coupon VALUES ('SPRING', 10)
+[steps]
+A> BEGIN;
+A> UPDATE coupon SET remaining = remaining - 1 WHERE coupon_code='SPRING' AND remaining >= 1;
+B> BEGIN;
+B> UPDATE coupon SET remaining = remaining - 3 WHERE coupon_code='SPRING' AND remaining >= 3;
+A> COMMIT;
+B> COMMIT;
+A> SELECT remaining FROM coupon WHERE coupon_code='SPRING';
+[cleanup]
+DROP TABLE coupon

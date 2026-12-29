@@ -1,0 +1,490 @@
+{
+ "sig": "2d83ac9758fcf0b3",
+ "version": "17.12",
+ "results": {
+  "10-01": [
+   {
+    "kind": "ok",
+    "text": "CREATE VIEW",
+    "n": -1,
+    "sql": "CREATE VIEW may18_a AS SELECT tenant_id, rental_id, station_id, rider_id, started_utc, fee_krw FROM rental WHERE tenant_id = 'A' AND ride_state = 'CLOSED' AND started_utc >= '2026-05-17 15:00:00' AND "
+   },
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "station_id",
+     "fee_krw",
+     "station_fee",
+     "all_fee",
+     "pct_in_station"
+    ],
+    "num": [
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "R02",
+      "S1",
+      "1000",
+      "2000",
+      "2500",
+      "50.0"
+     ],
+     [
+      "R03",
+      "S1",
+      "1000",
+      "2000",
+      "2500",
+      "50.0"
+     ],
+     [
+      "R04",
+      "S2",
+      "500",
+      "500",
+      "2500",
+      "100.0"
+     ],
+     [
+      "R05",
+      "S2",
+      "0",
+      "500",
+      "2500",
+      "0.0"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT rental_id, station_id, fee_krw, SUM(fee_krw) OVER (PARTITION BY station_id) AS station_fee, SUM(fee_krw) OVER () AS all_fee, ROUND(100.0 * fee_krw / NULLIF( SUM(fee_krw) OVER (PARTITION BY stat"
+   }
+  ],
+  "10-02": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "fee_krw",
+     "row_no",
+     "rank_no",
+     "dense_no"
+    ],
+    "num": [
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "R02",
+      "1000",
+      "1",
+      "1",
+      "1"
+     ],
+     [
+      "R03",
+      "1000",
+      "2",
+      "1",
+      "1"
+     ],
+     [
+      "R04",
+      "500",
+      "3",
+      "3",
+      "2"
+     ],
+     [
+      "R05",
+      "0",
+      "4",
+      "4",
+      "3"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT rental_id, fee_krw, ROW_NUMBER() OVER (ORDER BY fee_krw DESC, rental_id) AS row_no, RANK() OVER (ORDER BY fee_krw DESC) AS rank_no, DENSE_RANK() OVER (ORDER BY fee_krw DESC) AS dense_no FROM ma"
+   }
+  ],
+  "10-03": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "rental_id",
+     "rider_id",
+     "started_utc",
+     "ride_state"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "S1",
+      "R07",
+      "U1",
+      "2026-05-18 15:00:00",
+      "CLOSED"
+     ],
+     [
+      "S2",
+      "R05",
+      "U3",
+      "2026-05-18 14:59:59",
+      "CLOSED"
+     ],
+     [
+      "S3",
+      "R06",
+      "U4",
+      "2026-05-18 06:00:00",
+      "OPEN"
+     ]
+    ],
+    "tag": "SELECT 3",
+    "sql": "WITH ranked AS ( SELECT station_id, rental_id, rider_id, started_utc, ride_state, ROW_NUMBER() OVER ( PARTITION BY station_id ORDER BY started_utc DESC, rental_id DESC) AS row_no FROM rental WHERE ten"
+   }
+  ],
+  "10-04": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "started_utc",
+     "fee_krw",
+     "running_default",
+     "running_rows"
+    ],
+    "num": [
+     false,
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "R02",
+      "2026-05-17 15:00:00",
+      "1000",
+      "1000",
+      "1000"
+     ],
+     [
+      "R03",
+      "2026-05-18 00:00:00",
+      "1000",
+      "2500",
+      "2000"
+     ],
+     [
+      "R04",
+      "2026-05-18 00:00:00",
+      "500",
+      "2500",
+      "2500"
+     ],
+     [
+      "R05",
+      "2026-05-18 14:59:59",
+      "0",
+      "2500",
+      "2500"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT rental_id, started_utc, fee_krw, SUM(fee_krw) OVER (ORDER BY started_utc) AS running_default, SUM(fee_krw) OVER ( ORDER BY started_utc, rental_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT RO"
+   }
+  ],
+  "10-05": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rider_id",
+     "rental_id",
+     "started_utc",
+     "prev_rental",
+     "prev_started"
+    ],
+    "num": [
+     false,
+     false,
+     false,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "U1",
+      "R01",
+      "2026-05-17 14:59:59",
+      null,
+      null
+     ],
+     [
+      "U1",
+      "R02",
+      "2026-05-17 15:00:00",
+      "R01",
+      "2026-05-17 14:59:59"
+     ],
+     [
+      "U1",
+      "R04",
+      "2026-05-18 00:00:00",
+      "R02",
+      "2026-05-17 15:00:00"
+     ],
+     [
+      "U1",
+      "R07",
+      "2026-05-18 15:00:00",
+      "R04",
+      "2026-05-18 00:00:00"
+     ],
+     [
+      "U2",
+      "R03",
+      "2026-05-18 00:00:00",
+      null,
+      null
+     ]
+    ],
+    "tag": "SELECT 5",
+    "sql": "SELECT rider_id, rental_id, started_utc, LAG(rental_id) OVER w AS prev_rental, LAG(started_utc) OVER w AS prev_started FROM rental WHERE tenant_id = 'A' AND rider_id IN ('U1', 'U2') WINDOW w AS (PARTI"
+   }
+  ],
+  "10-07": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "gap_minutes"
+    ],
+    "num": [
+     false,
+     true
+    ],
+    "rows": [
+     [
+      "R01",
+      null
+     ],
+     [
+      "R02",
+      "0"
+     ],
+     [
+      "R04",
+      "540"
+     ],
+     [
+      "R07",
+      "900"
+     ]
+    ],
+    "tag": "SELECT 4",
+    "sql": "SELECT rental_id, FLOOR(EXTRACT(EPOCH FROM started_utc - LAG(started_utc) OVER w) / 60) AS gap_minutes FROM rental WHERE tenant_id = 'A' AND rider_id = 'U1' WINDOW w AS (PARTITION BY rider_id ORDER BY"
+   }
+  ],
+  "10-08": [
+   {
+    "kind": "rows",
+    "cols": [
+     "station_id",
+     "rental_id",
+     "fee_krw",
+     "highest",
+     "lowest_wrong",
+     "lowest_right"
+    ],
+    "num": [
+     false,
+     false,
+     true,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "S1",
+      "R02",
+      "1000",
+      "1000",
+      "1000",
+      "700"
+     ],
+     [
+      "S1",
+      "R03",
+      "1000",
+      "1000",
+      "1000",
+      "700"
+     ],
+     [
+      "S1",
+      "R01",
+      "900",
+      "1000",
+      "900",
+      "700"
+     ],
+     [
+      "S1",
+      "R07",
+      "700",
+      "1000",
+      "700",
+      "700"
+     ],
+     [
+      "S2",
+      "R04",
+      "500",
+      "500",
+      "500",
+      "0"
+     ],
+     [
+      "S2",
+      "R05",
+      "0",
+      "500",
+      "0",
+      "0"
+     ]
+    ],
+    "tag": "SELECT 6",
+    "sql": "SELECT station_id, rental_id, fee_krw, FIRST_VALUE(fee_krw) OVER w AS highest, LAST_VALUE(fee_krw) OVER w AS lowest_wrong, LAST_VALUE(fee_krw) OVER ( PARTITION BY station_id ORDER BY fee_krw DESC, ren"
+   }
+  ],
+  "10-09": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rider_id",
+     "rental_id",
+     "fee_krw",
+     "nth",
+     "running_fee"
+    ],
+    "num": [
+     false,
+     false,
+     true,
+     true,
+     true
+    ],
+    "rows": [
+     [
+      "U1",
+      "R01",
+      "900",
+      "1",
+      "900"
+     ],
+     [
+      "U1",
+      "R02",
+      "1000",
+      "2",
+      "1900"
+     ],
+     [
+      "U1",
+      "R04",
+      "500",
+      "3",
+      "2400"
+     ],
+     [
+      "U1",
+      "R07",
+      "700",
+      "4",
+      "3100"
+     ],
+     [
+      "U2",
+      "R03",
+      "1000",
+      "1",
+      "1000"
+     ],
+     [
+      "U3",
+      "R05",
+      "0",
+      "1",
+      "0"
+     ],
+     [
+      "U4",
+      "R06",
+      null,
+      "1",
+      null
+     ]
+    ],
+    "tag": "SELECT 7",
+    "sql": "SELECT rider_id, rental_id, fee_krw, ROW_NUMBER() OVER w AS nth, SUM(fee_krw) OVER ( PARTITION BY rider_id ORDER BY started_utc, rental_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_"
+   }
+  ],
+  "10-10": [
+   {
+    "kind": "rows",
+    "cols": [
+     "rental_id",
+     "fee_krw",
+     "top2_rows",
+     "top2_fees"
+    ],
+    "num": [
+     false,
+     true,
+     false,
+     false
+    ],
+    "rows": [
+     [
+      "R02",
+      "1000",
+      "O",
+      "O"
+     ],
+     [
+      "R03",
+      "1000",
+      "O",
+      "O"
+     ],
+     [
+      "R01",
+      "900",
+      "-",
+      "O"
+     ]
+    ],
+    "tag": "SELECT 3",
+    "sql": "WITH ranked AS ( SELECT rental_id, fee_krw, ROW_NUMBER() OVER (ORDER BY fee_krw DESC, rental_id) AS row_no, DENSE_RANK() OVER (ORDER BY fee_krw DESC) AS dense_no FROM rental WHERE tenant_id = 'A' AND "
+   }
+  ]
+ }
+}

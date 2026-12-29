@@ -1,0 +1,52 @@
+{
+ "id": "22-02",
+ "title": "공유 잠금끼리는 함께, 배타 잠금은 혼자",
+ "engine": "PostgreSQL 17.12",
+ "isolation": "READ COMMITTED (기본값)",
+ "sessions": [
+  "A",
+  "B"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "A",
+   "sql": "SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR SHARE",
+   "result": "**7**"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT version_no FROM bike WHERE tenant_id='A' AND bike_id='B17' FOR SHARE",
+   "result": "**7**"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE bike SET bike_state='HELD' WHERE tenant_id='A' AND bike_id='B17'",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: UPDATE 1"
+  },
+  {
+   "s": "B",
+   "sql": "ROLLBACK",
+   "result": "ROLLBACK"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+PostgreSQL 17.12
+설정 | 연결 1개 (커밋/초) | 연결 16개 (커밋/초)
+synchronous_commit=on (기본값) | 2,088 | 4,357
+synchronous_commit=off | 6,150 | 4,965

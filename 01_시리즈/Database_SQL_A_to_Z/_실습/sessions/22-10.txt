@@ -1,0 +1,19 @@
+# 대여 줄을 먼저 잠그고 결제 합계를 확인하기
+[db] dblab
+[setup]
+DELETE FROM payment_attempt WHERE tenant_id='A' AND rental_id='R91'
+DELETE FROM rental WHERE tenant_id='A' AND rental_id='R91'
+INSERT INTO rental VALUES ('A','R91','S1','U5','2026-05-19 01:00:00','CLOSED',1000)
+[steps]
+A> BEGIN;
+A> SELECT fee_krw FROM rental WHERE tenant_id='A' AND rental_id='R91' FOR UPDATE;
+A> SELECT COALESCE(SUM(amount_krw), 0) FROM payment_attempt WHERE tenant_id='A' AND rental_id='R91' AND pay_state='CAPTURED';
+B> BEGIN;
+B> SELECT fee_krw FROM rental WHERE tenant_id='A' AND rental_id='R91' FOR UPDATE;
+A> INSERT INTO payment_attempt VALUES ('A','P91','R91','CAPTURED',1000);
+A> COMMIT;
+B> SELECT COALESCE(SUM(amount_krw), 0) FROM payment_attempt WHERE tenant_id='A' AND rental_id='R91' AND pay_state='CAPTURED';
+B> ROLLBACK;
+[cleanup]
+DELETE FROM payment_attempt WHERE tenant_id='A' AND rental_id='R91'
+DELETE FROM rental WHERE tenant_id='A' AND rental_id='R91'

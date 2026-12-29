@@ -1,0 +1,73 @@
+{
+ "id": "23-04",
+ "title": "같은 키로 다른 자전거: 유니크 제약에서 만나요",
+ "engine": "PostgreSQL 17.12",
+ "isolation": "READ COMMITTED (기본값)",
+ "sessions": [
+  "A",
+  "B",
+  "C"
+ ],
+ "steps": [
+  {
+   "s": "A",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "A",
+   "sql": "UPDATE bike SET bike_state='HELD', version_no = version_no + 1 WHERE tenant_id='A' AND bike_id='B17' AND bike_state='AVAILABLE' AND version_no=7",
+   "result": "UPDATE 1"
+  },
+  {
+   "s": "B",
+   "sql": "BEGIN",
+   "result": "BEGIN"
+  },
+  {
+   "s": "B",
+   "sql": "UPDATE bike SET bike_state='HELD', version_no = version_no + 1 WHERE tenant_id='A' AND bike_id='B18' AND bike_state='AVAILABLE' AND version_no=7",
+   "result": "UPDATE 1"
+  },
+  {
+   "s": "A",
+   "sql": "INSERT INTO approval VALUES ('A','AP001','U1','APPROVE','k1','B17',8)",
+   "result": "INSERT 0 1"
+  },
+  {
+   "s": "B",
+   "sql": "INSERT INTO approval VALUES ('A','AP002','U1','APPROVE','k1','B18',8)",
+   "result": "⏳ 잠금 대기 시작"
+  },
+  {
+   "s": "A",
+   "sql": "COMMIT",
+   "result": "COMMIT"
+  },
+  {
+   "s": "B",
+   "sql": "",
+   "result": "대기 끝: **오류**: ERROR:  duplicate key value violates unique constraint \"approval_tenant_id_rider_id_operation_name_idem_key_key\" (SQLSTATE 23505)"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT approval_id, bike_id, held_version FROM approval WHERE tenant_id='A' AND rider_id='U1' AND operation_name='APPROVE' AND idem_key='k1'",
+   "result": "**오류**: ERROR:  current transaction is aborted, commands ignored until end of transaction block (SQLSTATE 25P02)"
+  },
+  {
+   "s": "B",
+   "sql": "ROLLBACK",
+   "result": "ROLLBACK"
+  },
+  {
+   "s": "B",
+   "sql": "SELECT approval_id, bike_id, held_version FROM approval WHERE tenant_id='A' AND rider_id='U1' AND operation_name='APPROVE' AND idem_key='k1'",
+   "result": "(approval_id, bike_id, held_version)<br>AP001, B17, 8"
+  },
+  {
+   "s": "C",
+   "sql": "SELECT bike_id, bike_state, version_no FROM bike WHERE tenant_id='A' ORDER BY bike_id",
+   "result": "(bike_id, bike_state, version_no)<br>B17, HELD, 8<br>B18, AVAILABLE, 7"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+MySQL 8.4.13 · MySQL Connector/J mysql-connector-j-26.10.0
+1,000줄 넣기, 왕복 지연 약 1 ms 더함. 3번의 중앙값
+      3028 ms  한 줄씩, 줄마다 커밋
+      1999 ms  한 줄씩, 마지막에 한 번 커밋
+      2012 ms  addBatch, 드라이버 기본값
+        22 ms  addBatch + rewriteBatchedStatements=true

@@ -1,0 +1,13 @@
+# 보통의 CREATE INDEX는 쓰기를 막아요 (PostgreSQL)
+[db] dbbike
+[engine] pg
+[setup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7
+[steps]
+A> BEGIN;
+A> CREATE INDEX bike_state_idx ON bike (bike_state);
+B> SELECT COUNT(*) FROM bike WHERE bike_state = 'AVAILABLE';
+B> UPDATE bike SET version_no = version_no WHERE tenant_id='A' AND bike_id='B17';
+A> ROLLBACK;
+[cleanup]
+UPDATE bike SET bike_state='AVAILABLE', version_no=7

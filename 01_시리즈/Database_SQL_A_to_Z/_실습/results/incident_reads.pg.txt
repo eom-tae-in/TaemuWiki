@@ -1,0 +1,26 @@
+PostgreSQL 17.12
+
+화면 조회의 판       만진 페이지           고른 인덱스       첫 줄        끝줄            답
+배포 전                        4                 idx_a     R037759     R037738          같음
+배포한 것                    824                 idx_a     R037759     R037738          같음
+고친 것                        4                 idx_a     R037759     R037738          같음
+
+■ 배포한 것
+  Limit  (cost=0.42..509.05 rows=20 width=20) (actual time=4.394..4.399 rows=20 loops=1)
+    Buffers: shared hit=824
+    ->  Index Scan Backward using idx_a on rental  (cost=0.42..5519.05 rows=217 width=20) (actual time=4.393..4.397 rows=20 loops=1)
+          Index Cond: (((tenant_id)::text = 'A'::text) AND ((station_id)::text = 'S1'::text) AND ((ride_state)::text = 'CLOSED'::text))
+          Filter: ((((started_utc + '09:00:00'::interval))::date >= '2026-02-01'::date) AND (((started_utc + '09:00:00'::interval))::date <= '2026-02-07'::date))
+          Rows Removed by Filter: 26784
+          Buffers: shared hit=824
+  Planning Time: 0.051 ms
+  Execution Time: 4.410 ms
+
+■ 고친 것
+  Limit  (cost=0.42..19.77 rows=20 width=20) (actual time=0.061..0.068 rows=20 loops=1)
+    Buffers: shared hit=4
+    ->  Index Scan Backward using idx_a on rental  (cost=0.42..2894.16 rows=2990 width=20) (actual time=0.060..0.065 rows=20 loops=1)
+          Index Cond: (((tenant_id)::text = 'A'::text) AND ((station_id)::text = 'S1'::text) AND ((ride_state)::text = 'CLOSED'::text) AND (started_utc >= '2026-01-31 15:00:00'::timestamp without time zone) AND (started_utc < '2026-02-07 15:00:00'::timestamp without time zone))
+          Buffers: shared hit=4
+  Planning Time: 0.072 ms
+  Execution Time: 0.079 ms

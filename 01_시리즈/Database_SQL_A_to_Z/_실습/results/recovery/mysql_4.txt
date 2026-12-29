@@ -1,0 +1,9 @@
+■ 4. 바이너리 로그를 안전한 곳에 복사하고, 사고가 어디 적혔는지 찾아요
+      1 ### INSERT INTO `dblab`.`rental`
+      1 ### INSERT INTO `dblab`.`payment_attempt`
+      1 ### INSERT INTO `dblab`.`rental`
+      1 ### INSERT INTO `dblab`.`payment_attempt`
+      7 ### DELETE FROM `dblab`.`payment_attempt`
+      1 ### INSERT INTO `dblab`.`rental`
+      1 ### INSERT INTO `dblab`.`payment_attempt`
+   백업 위치 binlog.000002 3329, 사고 트랜잭션 4724 부터 5113 앞까지
