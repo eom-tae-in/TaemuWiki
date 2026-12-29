@@ -1,0 +1,12 @@
+x86-64 (인텔·AMD), clang 18 -O1
+increase:
+        incl    count(%rip)
+        retq
+
+arm64 (Apple Silicon 등), clang 18 -O1
+increase:
+        adrp    x8, count
+        ldr     w9, [x8, :lo12:count]
+        add     w9, w9, #1
+        str     w9, [x8, :lo12:count]
+        ret
