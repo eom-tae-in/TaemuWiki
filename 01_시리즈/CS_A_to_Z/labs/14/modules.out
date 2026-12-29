@@ -1,0 +1,7 @@
+[공개된 문으로] A 지역 대여 중: 1
+[속을 직접 만지면]
+  stats_bad/stats/Report.java:4: error: package rental.internal is not visible
+      public static void main(String[] args) { System.out.println("A 지역 대여 중: " + new rental.internal.Table().rows.size()); }
+                                                                                            ^
+    (package rental.internal is declared in module rental, which does not export it)
+  1 error
