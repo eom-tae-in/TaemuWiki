@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# 버려도 되는 DB, Redis, Kafka를 Docker로 켜고 꺼요. 내 컴퓨터(127.0.0.1)의 빈 포트만 써요.
+#   ./box up pg redis      켜고 주소를 .runtime/box.env에 적어요
+#   ./box env              지금 켜진 것의 주소를 보여줘요
+#   ./box psql [파일]       켜진 PostgreSQL에 SQL을 쳐요
+#   ./box down             모두 끄고 데이터까지 지워요
+set -euo pipefail
+cd "$(dirname "$0")"; mkdir -p .runtime; STATE=.runtime/${BOX:-box}.env; touch "$STATE"; . "$STATE"
+port() { docker port "$1" "$2/tcp" | head -1 | sed 's/.*://'; }
+keep() { sed -i.bak "/^$1=/d" "$STATE"; rm -f "$STATE.bak"; echo "$1=$2" >> "$STATE"; printf -v "$1" %s "$2"; }
+ready() { for _ in $(seq 100); do "$@" > /dev/null 2>&1 && return 0; sleep 0.2; done; echo "준비되지 않았어요: $*"; exit 1; }
+up_pg() {      # 두 번째 값은 이미지. 비밀번호 없이 쓰는 대신 127.0.0.1에만 열어요
+  local c; c=$(docker run -d --rm --label sd-lab="${BOX:-box}" -e POSTGRES_HOST_AUTH_METHOD=trust -p 127.0.0.1::5432 --shm-size=256m "${1:-postgres:17.12}" postgres ${PG_OPTS:-})
+  ready docker exec "$c" psql -h 127.0.0.1 -U postgres -c 'select 1'
+  keep PG_BOX "$c"; keep PG_URL "jdbc:postgresql://127.0.0.1:$(port "$c" 5432)/postgres?user=postgres"
+}
+up_redis() { local c; c=$(docker run -d --rm --label sd-lab="${BOX:-box}" -p 127.0.0.1::6379 redis:8.2.13 redis-server --save "" --appendonly no ${REDIS_OPTS:-})
+  ready docker exec "$c" redis-cli ping; keep REDIS_BOX "$c"; keep REDIS_PORT "$(port "$c" 6379)"; }
+up_kafka() {
+  local c p; p=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')
+  c=$(docker run -d --rm --label sd-lab="${BOX:-box}" -p "127.0.0.1:$p:$p" -e KAFKA_NODE_ID=1 -e KAFKA_PROCESS_ROLES=broker,controller \
+    -e KAFKA_LISTENERS="OUT://:$p,CTRL://:9093" -e KAFKA_ADVERTISED_LISTENERS="OUT://127.0.0.1:$p" -e KAFKA_CONTROLLER_LISTENER_NAMES=CTRL \
+    -e KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=CTRL:PLAINTEXT,OUT:PLAINTEXT -e KAFKA_INTER_BROKER_LISTENER_NAME=OUT -e KAFKA_CONTROLLER_QUORUM_VOTERS=1@localhost:9093 \
+    -e KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1 -e KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR=1 -e KAFKA_TRANSACTION_STATE_LOG_MIN_ISR=1 \
+    -e KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS=0 -e KAFKA_AUTO_CREATE_TOPICS_ENABLE=false apache/kafka:4.2.2)
+  ready docker exec "$c" /opt/kafka/bin/kafka-topics.sh --bootstrap-server "127.0.0.1:$p" --list; keep KAFKA_BOX "$c"; keep KAFKA "127.0.0.1:$p"; }
+up_s3() {      # S3와 같은 약속을 지키는 작은 서버. 파일은 컨테이너 안에 두고 함께 지워요
+  local c; c=$(docker run -d --rm --label sd-lab="${BOX:-box}" -p 127.0.0.1::7070 --entrypoint sh versity/versitygw:v1.12.0 -c 'mkdir -p /data && exec versitygw --access lab --secret labsecret --port :7070 posix /data')
+  ready curl -s "http://127.0.0.1:$(port "$c" 7070)/"; keep S3_BOX "$c"; keep S3_URL "http://127.0.0.1:$(port "$c" 7070)"; }
+up_bouncer() { # PostgreSQL 앞에 서는 중간 풀. 손님 연결은 많이 받고 DB에는 BOUNCER_POOL개만 이어요
+  local c host; host=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$PG_BOX")
+  cat > .runtime/pgbouncer.ini <<I
+[databases]
+* = host=$host port=5432
+[pgbouncer]
+listen_addr = *
+listen_port = 6432
+auth_type = trust
+auth_file = /lab/users.txt
+pool_mode = transaction
+default_pool_size = ${BOUNCER_POOL:-16}
+max_client_conn = 1000
+ignore_startup_parameters = extra_float_digits
+I
+  echo '"postgres" ""' > .runtime/bouncer-users.txt; chmod a+r .runtime/pgbouncer.ini .runtime/bouncer-users.txt
+  c=$(docker run -d --rm --label sd-lab="${BOX:-box}" -p 127.0.0.1::6432 -v "$PWD/.runtime/pgbouncer.ini:/lab/pgbouncer.ini:ro" -v "$PWD/.runtime/bouncer-users.txt:/lab/users.txt:ro" --entrypoint /usr/bin/pgbouncer edoburu/pgbouncer:v1.25.1-p0 /lab/pgbouncer.ini)
+  keep BOUNCER_BOX "$c"; keep BOUNCER_URL "jdbc:postgresql://127.0.0.1:$(port "$c" 6432)/postgres?user=postgres"; ready docker exec "$PG_BOX" psql -h "$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$c")" -p 6432 -U postgres -c 'select 1'; }
+case "${1:-env}" in
+  up) shift; for k in "$@"; do case $k in pg) up_pg;; postgis) up_pg postgis/postgis:17-3.5;; redis) up_redis;; kafka) up_kafka;; s3) up_s3;; bouncer) up_bouncer;; *) echo "모르는 이름: $k"; exit 2;; esac; done; grep -v _BOX "$STATE";;
+  psql) shift; if [ $# = 0 ]; then docker exec -it "$PG_BOX" psql -U postgres; else docker exec -i -e PGOPTIONS="-c client_min_messages=warning" "$PG_BOX" psql -X -q -U postgres -v ON_ERROR_STOP=1 < "$1"; fi;;
+  down) ids=$(docker ps -q --filter label=sd-lab="${BOX:-box}"); [ -z "$ids" ] || docker rm -f $ids > /dev/null; : > "$STATE"; echo "껐어요";;
+  *) cat "$STATE";;
+esac

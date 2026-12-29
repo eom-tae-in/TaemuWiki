@@ -1,0 +1,38 @@
+# 경보 규칙의 시험이에요. 진짜 사흘을 기다리지 않고 만들어 낸 숫자로 확인해요. 돌리기: ./run 44-burn
+rule_files: [rules.yml]
+evaluation_interval: 1m
+tests:
+- name: "2%가 나쁨. 43분쯤 깨워요"
+  interval: 1m
+  input_series:                    # 사흘 동안 분당 1,000건이 모두 좋다가, 그 뒤로 분당 20건이 5xx예요
+  - {series: 'http_server_requests_seconds_count{uri="/v1/ride-intents",status="202"}', values: '0+1000x4320 4320980+980x60'}
+  - {series: 'http_server_requests_seconds_bucket{uri="/v1/ride-intents",status="202",le="0.3"}', values: '0+1000x4320 4320980+980x60'}
+  - {series: 'http_server_requests_seconds_count{uri="/v1/ride-intents",status="503"}', values: '0x4320 20+20x60'}
+  alert_rule_test:
+  - {eval_time: 4360m, alertname: BudgetFast, exp_alerts: []}   # 시작하고 40분: 조용해요
+  - {eval_time: 4366m, alertname: BudgetFast, exp_alerts: [{}]}   # 시작하고 46분: 울려요
+- name: "1%가 나쁨. 216분쯤 깨워요"
+  interval: 1m
+  input_series:                    # 사흘 동안 분당 1,000건이 모두 좋다가, 그 뒤로 분당 10건이 5xx예요
+  - {series: 'http_server_requests_seconds_count{uri="/v1/ride-intents",status="202"}', values: '0+1000x4320 4320990+990x240'}
+  - {series: 'http_server_requests_seconds_bucket{uri="/v1/ride-intents",status="202",le="0.3"}', values: '0+1000x4320 4320990+990x240'}
+  - {series: 'http_server_requests_seconds_count{uri="/v1/ride-intents",status="503"}', values: '0x4320 10+10x240'}
+  alert_rule_test:
+  - {eval_time: 4531m, alertname: BudgetFast, exp_alerts: []}   # 시작하고 211분: 조용해요
+  - {eval_time: 4541m, alertname: BudgetFast, exp_alerts: [{}]}   # 시작하고 221분: 울려요
+- name: "0.5%가 나쁨. 깨우지 않고 864분쯤 아침 목록에"
+  interval: 1m
+  input_series:                    # 사흘 동안 분당 1,000건이 모두 좋다가, 그 뒤로 분당 5건이 5xx예요
+  - {series: 'http_server_requests_seconds_count{uri="/v1/ride-intents",status="202"}', values: '0+1000x4320 4320995+995x920'}
+  - {series: 'http_server_requests_seconds_bucket{uri="/v1/ride-intents",status="202",le="0.3"}', values: '0+1000x4320 4320995+995x920'}
+  - {series: 'http_server_requests_seconds_count{uri="/v1/ride-intents",status="503"}', values: '0x4320 5+5x920'}
+  alert_rule_test:
+  - {eval_time: 5220m, alertname: BudgetFast, exp_alerts: []}   # 시작하고 900분: 조용해요
+  - {eval_time: 5170m, alertname: BudgetSlow, exp_alerts: []}   # 시작하고 850분: 조용해요
+  - {eval_time: 5200m, alertname: BudgetSlow, exp_alerts: [{}]}   # 시작하고 880분: 울려요
+- name: "켜진 뒤로 모두 5xx. 좋은 답의 시계열이 아예 없어도 깨워요"
+  interval: 1m
+  input_series:
+  - {series: 'http_server_requests_seconds_count{uri="/v1/ride-intents",status="503"}', values: '0+1000x10'}
+  alert_rule_test:
+  - {eval_time: 5m, alertname: BudgetFast, exp_alerts: [{}]}

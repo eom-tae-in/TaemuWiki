@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# 실습 48개 가운데 하나를 고르면 필요한 것을 켜고, 돌리고, 지워요.
+#   ./lab            목록
+#   ./lab B03        하나 돌리기. 결과를 검증 기록의 카드 B03과 견줘 보세요
+#   KEEP=1 ./lab B03 끝나도 DB를 남겨요. 다 보면 BOX=lab ./box down
+cd "$(dirname "$0")" || exit 2
+# 번호  켤 것(- 는 없음)  돌릴 것
+LABS="A01 - models/04_burst
+A02 - standalone/estimates
+A03 pg java/PoolSize
+A04 pg java/RealBytes
+A05 - models/07_slo
+A06 pg scripts/46-steps
+B01 pg java/TwoCuts
+B02 pg scripts/08-api
+B03 pg scripts/17-b03
+B04 pg scripts/09-spring
+B05 local standalone/pg_lab
+B06 pg scripts/09-spring
+C01 pg scripts/32-device
+C02 pg scripts/32-device
+C03 - standalone/lock_model
+C04 pg scripts/32-device
+C05 - java/Lease
+C06 pg java/SendOrCancel
+D01 - standalone/nearby
+D02 postgis java/Nearby
+D03 redis-server standalone/cache_lab
+D04 pg,redis java/LateWrite
+D05 - java/MapScreenKt
+D06 pg,redis scripts/27-map
+E01 pg,kafka scripts/29-relay
+E02 pg,kafka scripts/29-relay
+E03 pg,kafka scripts/29-relay
+E04 pg,kafka scripts/30-grant
+E05 pg,kafka scripts/30-grant
+E06 pg,kafka scripts/31-rebuild
+F01 - standalone/pressure
+F02 - standalone/pressure
+F03 - java/Queue
+F04 - java/Layers
+F05 - java/Breaker
+F06 pg scripts/49-pods
+G01 local standalone/pg_lab
+G02 local standalone/pg_lab
+G03 pg scripts/47-reopen
+G04 pg,redis scripts/45-border
+G05 pg scripts/44-silent
+G06 docker scripts/47-region
+H01 pg java/Codes
+H02 pg,redis java/Seats
+H03 pg java/Rooms
+H04 pg java/FeedFanout
+H05 pg,s3 java/Photos
+H06 pg java/Places"
+[ -n "${1:-}" ] || { echo "번호  켤 것          돌릴 것"; echo "$LABS" | awk '{printf "%s   %-15s %s\n", $1, $2, $3}'; exit 0; }
+read -r id need what <<< "$(echo "$LABS" | grep "^${1^^} ")"
+[ -n "$id" ] || { echo "그런 실습이 없어요: $1 (A01부터 H06까지)"; exit 2; }
+export BOX=lab
+case $need in
+  -|docker) ;;
+  local) [ -n "${PG_BIN:-}" ] && [ -n "${PG_JAR:-}" ] || { echo "PG_BIN(PostgreSQL 17의 실행 파일 폴더)과 PG_JAR(postgresql-42.7.14.jar)를 먼저 알려 주세요"; exit 2; };;
+  redis-server) command -v redis-server > /dev/null || { echo "이 컴퓨터에 redis-server가 있어야 해요"; exit 2; };;
+  *) ./box up ${need//,/ } > /dev/null || exit 1; [ -n "${KEEP:-}" ] || trap './box down > /dev/null' EXIT;;
+esac
+echo "$id: ./run $what"; ./run "$what"

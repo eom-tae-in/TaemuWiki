@@ -1,0 +1,28 @@
+# 대여의 경보예요. 숫자는 이 교재의 목표(30일에 99.9%, 300ms)로 정했어요. 바꾸면 burn_test.yml도 함께 고쳐요
+groups:
+- name: budget                    # 이용자가 받은 답이 나빴던 비율. 나쁨은 5xx이거나 300ms를 넘긴 것
+  # 좋은 답이 하나도 없으면 그 시계열도 없어요. or vector(0)이 없으면 모두 실패할 때 식이 비어서 조용해요
+  rules:
+  - {record: "bad:5m",  expr: '1 - (sum(rate(http_server_requests_seconds_bucket{uri="/v1/ride-intents",status!~"5..",le="0.3"}[5m])) or vector(0)) / sum(rate(http_server_requests_seconds_count{uri="/v1/ride-intents"}[5m]))'}
+  - {record: "bad:30m", expr: '1 - (sum(rate(http_server_requests_seconds_bucket{uri="/v1/ride-intents",status!~"5..",le="0.3"}[30m])) or vector(0)) / sum(rate(http_server_requests_seconds_count{uri="/v1/ride-intents"}[30m]))'}
+  - {record: "bad:1h",  expr: '1 - (sum(rate(http_server_requests_seconds_bucket{uri="/v1/ride-intents",status!~"5..",le="0.3"}[1h])) or vector(0)) / sum(rate(http_server_requests_seconds_count{uri="/v1/ride-intents"}[1h]))'}
+  - {record: "bad:6h",  expr: '1 - (sum(rate(http_server_requests_seconds_bucket{uri="/v1/ride-intents",status!~"5..",le="0.3"}[6h])) or vector(0)) / sum(rate(http_server_requests_seconds_count{uri="/v1/ride-intents"}[6h]))'}
+  - {record: "bad:3d",  expr: '1 - (sum(rate(http_server_requests_seconds_bucket{uri="/v1/ride-intents",status!~"5..",le="0.3"}[3d])) or vector(0)) / sum(rate(http_server_requests_seconds_count{uri="/v1/ride-intents"}[3d]))'}
+  # #region burn
+  - alert: BudgetFast             # 지금 깨워요
+    expr: >
+      ({"bad:1h"} > 14.4 * 0.001 and {"bad:5m"}  > 14.4 * 0.001) or
+      ({"bad:6h"} >  6   * 0.001 and {"bad:30m"} >  6   * 0.001)
+  - alert: BudgetSlow             # 아침에 봐요
+    expr: '{"bad:3d"} > 1 * 0.001 and {"bad:6h"} > 1 * 0.001'
+  # #endregion
+- name: rides                     # HTTP가 모르는 것. 업무의 표에서 세요
+  rules:
+  # #region rides
+  - alert: ConfirmStuck           # 빌렸는데 자물쇠의 확인을 못 받은 사람이 있어요
+    expr: max by (tenant) (ride_waiting_oldest_seconds) > 10
+    for: 5s
+  - alert: WatchLost              # 지표가 멈췄거나 아예 안 와요. 0과는 달라요
+    expr: absent(ride_watch_age_seconds) or max(ride_watch_age_seconds) > 15
+    for: 5s
+  # #endregion

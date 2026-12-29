@@ -1,0 +1,92 @@
+openapi: 3.1.0
+info:
+  title: 돌멩이 서비스 대여 API (교육용 가상 서비스)
+  version: 1.0.0
+  description: 08장에서 만든 약속이에요. 상태 코드와 키 보관 기간은 이 서비스가 정한 것이고, HTTP 표준이 정해 준 것이 아니에요.
+servers: [{ url: http://127.0.0.1:8080 }]
+security: [{ bearer: [] }]
+paths:
+  /v1/ride-intents:
+    post:
+      operationId: askRide
+      summary: 자전거를 확보하고, 잠금 해제를 맡겨요
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: 대여하려는 마음 하나에 번호 하나. 다시 보낼 때 바꾸지 않아요. 지역, 사용자, 작업이 같을 때만 같은 키로 봐요.
+          schema: { type: string, minLength: 1, maxLength: 64 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [bike_id], properties: { bike_id: { type: string, examples: [B17] } } }
+      responses:
+        '202':
+          description: 확보했어요. 잠금이 풀렸다는 뜻은 아니에요. 같은 키로 다시 보내도 같은 답이에요.
+          headers: { Location: { schema: { type: string }, description: 진행 상황을 물을 주소 } }
+          content: { application/json: { schema: { $ref: '#/components/schemas/Accepted' } } }
+        '400': { $ref: '#/components/responses/Problem' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /v1/ride-intents/{ride_id}:
+    get:
+      operationId: getRide
+      summary: 지금 어디까지 왔는지 물어요
+      parameters: [{ $ref: '#/components/parameters/RideId' }]
+      responses:
+        '200':
+          description: 지금 상태예요. 기다리는 중이면 Retry-After가 있어요.
+          headers:
+            Retry-After: { schema: { type: integer }, description: 이만큼(초) 뒤에 다시 물어봐 주세요 }
+            Cache-Control: { schema: { type: string, const: no-store } }
+          content: { application/json: { schema: { $ref: '#/components/schemas/RideStatus' } } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+  /v1/rides/{ride_id}/return:
+    post:
+      operationId: askReturn
+      summary: 반납을 맡겨요. 두 번 눌러도 결과가 같아서 요청 키가 없어요
+      parameters: [{ $ref: '#/components/parameters/RideId' }]
+      responses:
+        '202': { description: 반납 확인을 기다려요, headers: { Location: { schema: { type: string } } } }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+components:
+  securitySchemes: { bearer: { type: http, scheme: bearer } }
+  parameters:
+    RideId: { name: ride_id, in: path, required: true, schema: { type: string, pattern: '^R\d{1,18}$' } }
+  responses:
+    Problem:
+      description: 못 한 까닭. type은 프로그램이, title은 사람이 읽어요.
+      content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
+  schemas:
+    Accepted:
+      type: object
+      required: [ride_id, bike_id, decision, status_url]
+      properties:
+        ride_id: { type: string }
+        bike_id: { type: string }
+        decision: { type: string, const: HELD, description: 처음 내린 결정. 지금 상태가 아니에요 }
+        status_url: { type: string }
+    RideStatus:
+      type: object
+      required: [ride_id, bike_id, state, state_since, checked_at, next_actions]
+      properties:
+        ride_id: { type: string }
+        bike_id: { type: string }
+        state: { type: string, enum: [HELD, UNKNOWN, REVIEW, ACTIVE, RETURN_PENDING, RETURNED, CANCELLED] }
+        state_since: { type: string, format: date-time }
+        checked_at: { type: string, format: date-time }
+        next_actions: { type: array, items: { type: string } }
+    Problem:
+      type: object
+      required: [title, status]
+      properties:
+        type: { type: string, format: uri }
+        title: { type: string }
+        status: { type: integer }
+        next_action: { type: string, description: 앱이 할 일. 우리가 더한 칸이라 모르는 앱은 무시해요 }
