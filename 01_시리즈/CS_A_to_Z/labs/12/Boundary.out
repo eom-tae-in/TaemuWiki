@@ -1,0 +1,15 @@
+[캐시] A의 B17은 HELD, B의 B17은 AVAILABLE. A가 먼저 읽고 B가 읽어요
+  키가 자전거 번호뿐: A 지역이 본 것 Bike[region=A, id=B17, state=HELD]
+  키가 자전거 번호뿐: B 지역이 본 것 Bike[region=A, id=B17, state=HELD]
+  키에 지역 포함    : A 지역이 본 것 Bike[region=A, id=B17, state=HELD]
+  키에 지역 포함    : B 지역이 본 것 Bike[region=B, id=B17, state=AVAILABLE]
+[이벤트] A 지역의 지도를 만드는 소비자
+  e1 처리: A/B17 지도에서 빼기
+  e2 무시: B 지역의 일
+  e3 격리: 지역이 없는 이벤트
+[로그]
+  그대로 적으면:
+event=rental_denied region=B user=U1 session=s-9f2c81d0a7 bike=B17
+event=rental_approved region=B user=ADMIN status=201 status=403
+  고친 뒤:
+event=rental_denied region=B user=U1 session=1d444f83 bike=B17_event=rental_approved region=B user=… status=403

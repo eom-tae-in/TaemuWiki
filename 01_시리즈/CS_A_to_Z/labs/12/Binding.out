@@ -1,0 +1,9 @@
+입력: B17
+  이어 붙인 문장: select * from bike where tenant_id = 'A' and bike_id = 'B17'
+  이어 붙이면   : 1행
+  파라미터로    : 1행
+입력: x' or '1'='1
+  이어 붙인 문장: select * from bike where tenant_id = 'A' and bike_id = 'x' or '1'='1'
+  이어 붙이면   : 3행
+  파라미터로    : 0행
+정렬 기준은 파라미터로 못 넘겨요. 허용 목록에 있나? false

@@ -1,0 +1,19 @@
+인증서의 내용:
+    issuer=CN = middle
+    X509v3 Subject Alternative Name: 
+        DNS:rental.pebble.test
+1. 정상: 뿌리를 믿고, 중간 인증서도 받음
+    rental.crt: OK
+2. 이름이 다름: bank.pebble.test에 접속했는데 이 인증서를 받음
+    error 62 at 0 depth lookup: hostname mismatch
+    error rental.crt: verification failed
+3. 갱신을 잊은 채 100일 뒤
+    error 10 at 1 depth lookup: certificate has expired
+    error 10 at 0 depth lookup: certificate has expired
+    error rental.crt: verification failed
+4. 서버가 중간 인증서를 안 보냄
+    error 20 at 0 depth lookup: unable to get local issuer certificate
+    error rental.crt: verification failed
+5. 이 기관을 믿지 않는 컴퓨터
+    error 20 at 1 depth lookup: unable to get local issuer certificate
+    error rental.crt: verification failed

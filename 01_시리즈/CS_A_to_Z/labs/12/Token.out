@@ -1,0 +1,24 @@
+머리말: {"kid":"2026-12","typ":"at+jwt","alg":"ES256"}
+내용  : {"iss":"https://login.pebble.test","aud":"rental-api","sub":"U1","region":"A","exp":…,"iat":…}
+열쇠가 없어도 내용은 읽혀요. 서명 64바이트가 막는 것은 고치기예요
+
+1. 정상
+    → 통과. sub=U1, region=A
+2. region을 B로 고침
+    → 거절. Signed JWT rejected: Invalid signature
+3. 서명을 없애고 alg를 none으로
+    → 거절. Unsecured (plain) JWTs are rejected, extend class to handle
+4. 모르는 사람이 같은 kid로 서명
+    → 거절. Signed JWT rejected: Invalid signature
+5. 만료됨 (10분 전)
+    → 거절. Expired JWT
+6. 다른 API에 쓰라고 준 것
+    → 거절. JWT aud claim rejected
+7. 다른 발급자
+    → 거절. JWT iss claim value rejected
+8. 로그인 확인용(ID 토큰)을 API에 보냄
+    → 거절. JOSE header typ (type) JWT not allowed
+9. 옛 열쇠로 서명, 교체 중
+    → 통과. sub=U1, region=A
+10. 옛 열쇠로 서명, 옛 열쇠를 뺀 뒤
+    → 거절. Signed JWT rejected: Another algorithm expected, or no matching key(s) found

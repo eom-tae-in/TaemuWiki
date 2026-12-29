@@ -1,0 +1,11 @@
+[XSS] 회원 메모를 보여 주는 화면의 제목
+  그대로 넣으면       : 스크립트가 실행됨
+  HTML 인코딩하면     : 메모
+  그대로 + CSP만 켜면 : 메모
+[CSRF] 로그인한 뒤, 서버가 받은 요청
+  http://localhost:8081/mypage 를 열면
+    POST /return  쿠키: strict=1; lax=1; none=1  Sec-Fetch-Site: same-origin  Origin: http://localhost:8081  → 처리
+  http://127.0.0.1:8082/post 를 열면
+    POST /return  쿠키: none=1  Sec-Fetch-Site: cross-site  Origin: http://127.0.0.1:8082  → 403 거절
+  http://127.0.0.1:8082/link 를 열면
+    GET /return  쿠키: lax=1; none=1  Sec-Fetch-Site: cross-site  Origin: 없음  → 403 거절
