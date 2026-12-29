@@ -1,0 +1,40 @@
+[1] 이름을 주소로 (DNS)
+api.lab.		600	IN	A	172.28.106.10
+
+[2] 어디로 보낼까 (라우팅)와 옆 컴퓨터의 하드웨어 주소 (ARP)
+default via 172.28.106.1 dev eth0 
+172.28.106.0/24 dev eth0 proto kernel scope link src 172.28.106.20 
+172.28.106.10 dev eth0 lladdr 8a:78:bd:08:0a:48 REACHABLE 
+
+[3] HTTPS 요청의 단계별 시간. 같은 연결로 두 번
+  이름찾기 0.000728  연결 0.000930  TLS 0.013625  첫 바이트 0.058797  끝 0.058889  새 연결 1개
+  이름찾기 0.000000  연결 0.000000  TLS 0.000000  첫 바이트 0.001917  끝 0.001971  새 연결 0개
+  합의한 것: Protocol version: TLSv1.3, Ciphersuite: TLS_AES_256_GCM_SHA384, Verification: OK
+  인증서를 믿지 않으면: curl: (60) SSL certificate OpenSSL verify result: self-signed certificate (18)
+
+[4] 패킷으로 보기. HTTP 요청 한 건 (S 연결, P 데이터, F 종료, . 수신 확인)
+  client → api  [S ]  seq 0             데이터 0바이트
+  api → client  [S.]  seq 0    ack 1    데이터 0바이트
+  client → api  [. ]           ack 1    데이터 0바이트
+  client → api  [P.]  seq 1    ack 1    데이터 213바이트
+  api → client  [. ]           ack 214  데이터 0바이트
+  api → client  [P.]  seq 1    ack 214  데이터 164바이트
+  client → api  [. ]           ack 165  데이터 0바이트
+  client → api  [F.]  seq 214  ack 165  데이터 0바이트
+  api → client  [F.]  seq 165  ack 215  데이터 0바이트
+  client → api  [. ]           ack 166  데이터 0바이트
+
+[5] T2. 커밋 뒤에 응답이 사라짐
+  1번째: curl: (52) Empty reply from server 상태코드 000
+  2번째: {"approval_id":"R2","bike_id":"B17","state":"HELD"} 상태코드 201
+  [server] 커밋됨 B17 key=k1 → R2 (새 승인), 승인 2건, 본문 17글자
+  [server] 응답을 보내지 않고 연결을 닫음
+  [server] 커밋됨 B17 key=k1 → R2 (이미 있던 결과), 승인 2건, 본문 17글자
+
+[6] 바뀌지 않았으면 본문을 안 보냄 (조건부 요청)
+  처음        상태 200, 본문 27바이트
+  버전표 제시 상태 304, 본문 0바이트
+
+[7] 연결을 닫은 뒤 남는 상태
+      4   TIME-WAIT  172.28.106.20:<임시 포트> → 172.28.106.10:8080
+     32   TIME-WAIT  172.28.106.20:<임시 포트> → 172.28.106.10:8443
