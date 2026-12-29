@@ -1,0 +1,18 @@
+
+# 두 사람 경쟁(T3), 조건부 갱신. 두 사람이 A/B17을 동시에 원해요
+  A> begin;
+  B> begin;
+  A> update bike set status='HELD', version=version+1 where tenant_id='A' and bike_id='B17' and status='AVAILABLE';
+      바뀐 행 1개
+  B> update bike set status='HELD', version=version+1 where tenant_id='A' and bike_id='B17' and status='AVAILABLE';
+      … 잠금을 기다리는 중
+  A> insert into rental_approval (tenant_id, bike_id, user_id) values ('A','B17','U1');
+      바뀐 행 1개
+  A> commit;
+  B  (기다리던 문장의 결과)
+      바뀐 행 0개
+  B> rollback;
+  A> select bike_id, status, version, (select count(*) from rental_approval) as approvals from bike where (tenant_id,bike_id)=('A','B17');
+       bike_id | status | version | approvals 
+      ---------+--------+---------+-----------
+       B17     | HELD   |       8 |         1

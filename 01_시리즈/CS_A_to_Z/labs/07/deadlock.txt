@@ -1,0 +1,9 @@
+# 교착. 두 트랜잭션이 서로 다른 순서로 두 자전거를 잠가요
+A> begin;
+B> begin;
+A> update bike set version=version+1 where (tenant_id,bike_id)=('A','B17');
+B> update bike set version=version+1 where (tenant_id,bike_id)=('A','B18');
+A> update bike set version=version+1 where (tenant_id,bike_id)=('A','B18');
+B> update bike set version=version+1 where (tenant_id,bike_id)=('A','B17');
+A> commit;
+B> rollback;

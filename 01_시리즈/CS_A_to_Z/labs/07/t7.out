@@ -1,0 +1,26 @@
+
+# 같은 요청 겹침(T7). U1의 같은 k1 요청 두 건이 겹쳐요. 둘 다 멱등 기록부터 넣어요
+  A> begin;
+  B> begin;
+  A> insert into idempotency_record values ('A','U1','APPROVE','k1','{"bike_id":"B17"}') on conflict do nothing;
+      바뀐 행 1개
+  B> insert into idempotency_record values ('A','U1','APPROVE','k1','{"bike_id":"B17"}') on conflict do nothing;
+      … 잠금을 기다리는 중
+  A> update bike set status='HELD', version=version+1 where (tenant_id,bike_id)=('A','B17') and status='AVAILABLE';
+      바뀐 행 1개
+  A> insert into rental_approval (tenant_id, bike_id, user_id) values ('A','B17','U1');
+      바뀐 행 1개
+  A> update idempotency_record set approval_id=1 where (tenant_id,user_id,operation,idem_key)=('A','U1','APPROVE','k1');
+      바뀐 행 1개
+  A> commit;
+  B  (기다리던 문장의 결과)
+      바뀐 행 0개
+  B> select request, approval_id from idempotency_record where (tenant_id,user_id,operation,idem_key)=('A','U1','APPROVE','k1');
+            request       | approval_id 
+      --------------------+-------------
+       {"bike_id": "B17"} |           1
+  B> commit;
+  A> select version, (select count(*) from rental_approval) as approvals from bike where (tenant_id,bike_id)=('A','B17');
+       version | approvals 
+      ---------+-----------
+             8 |         1

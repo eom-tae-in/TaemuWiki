@@ -1,0 +1,22 @@
+
+# MVCC. 쓰는 사람이 있어도 읽는 사람은 기다리지 않고, 저마다 다른 버전을 봐요
+  A> select status, version, xmin, ctid from bike where (tenant_id,bike_id)=('A','B17');
+        status   | version | xmin | ctid  
+      -----------+---------+------+-------
+       AVAILABLE |       7 |  908 | (0,1)
+  A> begin;
+  A> update bike set status='HELD', version=8 where (tenant_id,bike_id)=('A','B17');
+      바뀐 행 1개
+  A> select status, version, xmin, xmax, ctid from bike where (tenant_id,bike_id)=('A','B17');
+       status | version | xmin | xmax | ctid  
+      --------+---------+------+------+-------
+       HELD   |       8 |  909 |    0 | (0,4)
+  B> select status, version, xmin, xmax, ctid from bike where (tenant_id,bike_id)=('A','B17');
+        status   | version | xmin | xmax | ctid  
+      -----------+---------+------+------+-------
+       AVAILABLE |       7 |  908 |  909 | (0,1)
+  A> commit;
+  B> select status, version, xmin, xmax, ctid from bike where (tenant_id,bike_id)=('A','B17');
+       status | version | xmin | xmax | ctid  
+      --------+---------+------+------+-------
+       HELD   |       8 |  909 |    0 | (0,4)

@@ -1,0 +1,18 @@
+
+# 교착. 두 트랜잭션이 서로 다른 순서로 두 자전거를 잠가요
+  A> begin;
+  B> begin;
+  A> update bike set version=version+1 where (tenant_id,bike_id)=('A','B17');
+      바뀐 행 1개
+  B> update bike set version=version+1 where (tenant_id,bike_id)=('A','B18');
+      바뀐 행 1개
+  A> update bike set version=version+1 where (tenant_id,bike_id)=('A','B18');
+      … 잠금을 기다리는 중
+  B> update bike set version=version+1 where (tenant_id,bike_id)=('A','B17');
+      … 잠금을 기다리는 중
+  A  (기다리던 문장의 결과)
+      바뀐 행 1개
+  A> commit;
+  B  (기다리던 문장의 결과)
+      ERROR:  deadlock detected
+  B> rollback;

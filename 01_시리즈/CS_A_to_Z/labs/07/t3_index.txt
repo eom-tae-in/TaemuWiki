@@ -1,0 +1,10 @@
+# 두 사람 경쟁(T3), 틀린 코드라도 유일 인덱스가 있으면
+A> begin;
+B> begin;
+A> update bike set status='HELD', version=8 where (tenant_id,bike_id)=('A','B17');
+A> insert into rental_approval (tenant_id, bike_id, user_id) values ('A','B17','U1');
+A> commit;
+B> update bike set status='HELD', version=8 where (tenant_id,bike_id)=('A','B17');
+B> insert into rental_approval (tenant_id, bike_id, user_id) values ('A','B17','U2');
+B> rollback;
+A> select count(*) as approvals from rental_approval;

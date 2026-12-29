@@ -1,0 +1,10 @@
+[1] R1을 커밋함
+[2] R2는 넣었지만 커밋 안 함. 실행 중인 트랜잭션: 1개
+[3] 표 파일에 아직 안 내려간 쪽(dirty) 수: 1
+[4] 강제 종료(SIGKILL)
+[5] 다시 켤 때의 로그
+    database system was not properly shut down; automatic recovery in progress
+    redo starts at 0/17AA2D0
+    redo done at 0/17FC5B0 
+    database system is ready to accept connections
+[6] 남아 있는 승인: R1

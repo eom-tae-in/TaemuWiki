@@ -1,0 +1,32 @@
+
+# 읽기, READ COMMITTED에서는 같은 트랜잭션에서 두 번 읽은 값이 달라질 수 있어요
+  A> begin isolation level read committed;
+  A> select version from bike where (tenant_id,bike_id)=('A','B18');
+       version 
+      ---------
+             7
+  B> update bike set version=version+1 where (tenant_id,bike_id)=('A','B18');
+      바뀐 행 1개
+  A> select version from bike where (tenant_id,bike_id)=('A','B18');
+       version 
+      ---------
+             8
+  A> commit;
+
+# 읽기, REPEATABLE READ에서는 처음 본 장면이 유지돼요
+  A> begin isolation level repeatable read;
+  A> select version from bike where (tenant_id,bike_id)=('A','B18');
+       version 
+      ---------
+             8
+  B> update bike set version=version+1 where (tenant_id,bike_id)=('A','B18');
+      바뀐 행 1개
+  A> select version from bike where (tenant_id,bike_id)=('A','B18');
+       version 
+      ---------
+             8
+
+# 쓰기. 그 장면을 믿고 고치려고 하면 PostgreSQL은 오류로 알려 줘요
+  A> update bike set version=version+1 where (tenant_id,bike_id)=('A','B18');
+      ERROR:  could not serialize access due to concurrent update
+  A> rollback;

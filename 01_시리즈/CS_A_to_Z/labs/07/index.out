@@ -1,0 +1,94 @@
+[1] 인덱스 없이 한 사람의 최근 이력 5건
+                                 QUERY PLAN                                  
+-----------------------------------------------------------------------------
+ Limit (actual rows=5.00 loops=1)
+   Buffers: shared hit=2304 read=1408
+   ->  Sort (actual rows=5.00 loops=1)
+         Sort Key: started_at DESC
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=2304 read=1408
+         ->  Seq Scan on rental (actual rows=27.00 loops=1)
+               Filter: ((tenant_id = 'A'::text) AND (user_id = 'U77'::text))
+               Rows Removed by Filter: 499973
+               Buffers: shared hit=2304 read=1408
+ Planning:
+   Buffers: shared hit=38 read=1
+
+[2] 복합 인덱스 (tenant_id, user_id, started_at desc)
+                                 QUERY PLAN                                 
+----------------------------------------------------------------------------
+ Limit (actual rows=5.00 loops=1)
+   Buffers: shared hit=5 read=3
+   ->  Index Scan using rental_history on rental (actual rows=5.00 loops=1)
+         Index Cond: ((tenant_id = 'A'::text) AND (user_id = 'U77'::text))
+         Index Searches: 1
+         Buffers: shared hit=5 read=3
+ Planning:
+   Buffers: shared hit=23 read=1
+
+[3] 앞 열이 빠진 조건. tenant_id 없이 user_id만
+                                    QUERY PLAN                                    
+----------------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   Buffers: shared hit=39 read=7
+   ->  Index Only Scan using rental_history on rental (actual rows=29.00 loops=1)
+         Index Cond: (user_id = 'U77'::text)
+         Heap Fetches: 29
+         Index Searches: 5
+         Buffers: shared hit=39 read=7
+ Planning:
+   Buffers: shared hit=3
+
+[4] 가운데 열이 빠진 조건. started_at은 인덱스에 있지만 범위를 좁히지 못해요
+                                                      QUERY PLAN                                                      
+----------------------------------------------------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   Buffers: shared hit=1122 read=108
+   ->  Index Only Scan using rental_history on rental (actual rows=1117.00 loops=1)
+         Index Cond: ((tenant_id = 'B'::text) AND (started_at >= '2026-12-01 00:00:00'::timestamp without time zone))
+         Heap Fetches: 1117
+         Index Searches: 1
+         Buffers: shared hit=1122 read=108
+ Planning:
+   Buffers: shared hit=3
+
+[5] 선택도. 전체의 95%를 가져오는 조건
+                        QUERY PLAN                        
+----------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   Buffers: shared hit=3712
+   ->  Seq Scan on rental (actual rows=474895.00 loops=1)
+         Filter: (tenant_id = 'A'::text)
+         Rows Removed by Filter: 25105
+         Buffers: shared hit=3712
+ Planning:
+   Buffers: shared hit=19 read=1
+
+[6] 선택도. 전체의 5%를 가져오는 조건
+                                  QUERY PLAN                                   
+-------------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   Buffers: shared hit=3676 read=24
+   ->  Index Scan using rental_tenant on rental (actual rows=25105.00 loops=1)
+         Index Cond: (tenant_id = 'B'::text)
+         Index Searches: 1
+         Buffers: shared hit=3676 read=24
+
+[7] 열에 함수를 씌우면
+                                  QUERY PLAN                                  
+------------------------------------------------------------------------------
+ Aggregate (actual rows=1.00 loops=1)
+   Buffers: shared hit=3712
+   ->  Seq Scan on rental (actual rows=27.00 loops=1)
+         Filter: ((tenant_id = 'A'::text) AND (lower(user_id) = 'u77'::text))
+         Rows Removed by Filter: 499973
+         Buffers: shared hit=3712
+
+[8] 크기와 쓰기 비용
+ table_size | history_index 
+------------+---------------
+ 29 MB      | 17 MB
+
+Time: 170.294 ms
+   위는 인덱스 0개, 아래는 인덱스 4개일 때 20만 건 넣기
+Time: 2542.743 ms (00:02.543)

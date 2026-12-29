@@ -1,0 +1,22 @@
+# 쓰기 왜곡. 규칙: 지역마다 AVAILABLE 자전거를 한 대는 남겨 둔다. A에 B17, B18 두 대가 있어요
+A> begin isolation level repeatable read;
+B> begin isolation level repeatable read;
+A> select count(*) as available from bike where tenant_id='A' and status='AVAILABLE';
+B> select count(*) as available from bike where tenant_id='A' and status='AVAILABLE';
+A> update bike set status='HELD' where (tenant_id,bike_id)=('A','B17');
+B> update bike set status='HELD' where (tenant_id,bike_id)=('A','B18');
+A> commit;
+B> commit;
+A> select count(*) as available from bike where tenant_id='A' and status='AVAILABLE';
+# 같은 일을 SERIALIZABLE로
+A> update bike set status='AVAILABLE' where tenant_id='A';
+A> begin isolation level serializable;
+B> begin isolation level serializable;
+A> select count(*) as available from bike where tenant_id='A' and status='AVAILABLE';
+B> select count(*) as available from bike where tenant_id='A' and status='AVAILABLE';
+A> update bike set status='HELD' where (tenant_id,bike_id)=('A','B17');
+B> update bike set status='HELD' where (tenant_id,bike_id)=('A','B18');
+A> commit;
+B> commit;
+B> rollback;
+A> select count(*) as available from bike where tenant_id='A' and status='AVAILABLE';

@@ -1,0 +1,13 @@
+# 두 사람 경쟁(T3), 틀린 방법. 먼저 읽고, 애플리케이션이 판단하고, 조건 없이 바꿔요 (보호용 유일 인덱스도 잠시 뺐어요)
+A> drop index one_active_approval;
+A> begin;
+B> begin;
+A> select status, version from bike where (tenant_id,bike_id)=('A','B17');
+B> select status, version from bike where (tenant_id,bike_id)=('A','B17');
+A> update bike set status='HELD', version=8 where (tenant_id,bike_id)=('A','B17');
+A> insert into rental_approval (tenant_id, bike_id, user_id) values ('A','B17','U1');
+A> commit;
+B> update bike set status='HELD', version=8 where (tenant_id,bike_id)=('A','B17');
+B> insert into rental_approval (tenant_id, bike_id, user_id) values ('A','B17','U2');
+B> commit;
+A> select b.status, b.version, count(*) as approvals, string_agg(user_id, ',' order by user_id) as users from bike b join rental_approval a using (tenant_id,bike_id) where (tenant_id,bike_id)=('A','B17') group by 1,2;

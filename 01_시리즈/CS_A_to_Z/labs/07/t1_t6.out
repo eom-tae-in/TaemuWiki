@@ -1,0 +1,48 @@
+== 정상 승인(T1)  U1이 A/B17을 k1로 요청
+  201 R1 A/B17 HELD
+   bike  |  status   | version | active_approvals 
+  -------+-----------+---------+------------------
+   A/B17 | HELD      |       8 |                1
+   A/B18 | AVAILABLE |       7 |                0
+   B/B17 | AVAILABLE |       7 |                0
+   problem | tenant_id | bike_id 
+  ---------+-----------+---------
+
+== 응답 유실(T2)  응답이 사라졌다고 치고 같은 요청을 다시 보냄
+  201 R1 A/B17 HELD (저장된 결과)
+   bike  |  status   | version | active_approvals 
+  -------+-----------+---------+------------------
+   A/B17 | HELD      |       8 |                1
+   A/B18 | AVAILABLE |       7 |                0
+   B/B17 | AVAILABLE |       7 |                0
+   problem | tenant_id | bike_id 
+  ---------+-----------+---------
+
+== 다른 요청에 같은 키(T4)  같은 k1로 B18을 요청
+  409 KEY_REUSED
+   bike  |  status   | version | active_approvals 
+  -------+-----------+---------+------------------
+   A/B17 | HELD      |       8 |                1
+   A/B18 | AVAILABLE |       7 |                0
+   B/B17 | AVAILABLE |       7 |                0
+   problem | tenant_id | bike_id 
+  ---------+-----------+---------
+
+== 저장 중 고장(T6)  자전거를 바꾼 직후 예외
+  예외 발생! 자전거는 바꿨지만 승인 기록은 아직 없어요. 롤백해요
+   bike  |  status   | version | active_approvals 
+  -------+-----------+---------+------------------
+   A/B17 | AVAILABLE |       7 |                0
+   A/B18 | AVAILABLE |       7 |                0
+   B/B17 | AVAILABLE |       7 |                0
+   problem | tenant_id | bike_id 
+  ---------+-----------+---------
+  같은 요청을 다시 처리
+  201 R1 A/B17 HELD
+   bike  |  status   | version | active_approvals 
+  -------+-----------+---------+------------------
+   A/B17 | HELD      |       8 |                1
+   A/B18 | AVAILABLE |       7 |                0
+   B/B17 | AVAILABLE |       7 |                0
+   problem | tenant_id | bike_id 
+  ---------+-----------+---------
