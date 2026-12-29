@@ -1,0 +1,12 @@
+[복제 지연] 비동기 복제. 복제본이 따라오기를 잠시 멈추고, 주 서버에 승인
+  주 서버: HELD   복제본: AVAILABLE
+  따라온 뒤 복제본: HELD
+[비동기로 끊김] 복제본과의 연결을 끊고 승인. 기다리지 않는 설정
+  커밋됨: AVAILABLE
+[동기로 끊김] 연결을 끊고 승인. 복제본의 확인을 기다리는 설정
+  3초 뒤 승인하는 쪽의 상태: IPC/SyncRep
+  그동안 다른 사람이 본 값: AVAILABLE
+  기다리다 취소하면:
+    WARNING:  canceling wait for synchronous replication due to user request
+    DETAIL:  The transaction has already committed locally, but might not have been replicated to the standby.
+  취소한 뒤의 값: HELD
