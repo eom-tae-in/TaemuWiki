@@ -1,0 +1,32 @@
+  static void change(Passing$Bike);
+    Code:
+         0: aload_0
+         1: ldc           #7                  // String HELD
+         3: putfield      #9                  // Field Passing$Bike.status:Ljava/lang/String;
+         6: aload_0
+         7: aload_0
+         8: getfield      #15                 // Field Passing$Bike.version:I
+        11: iconst_1
+        12: iadd
+        13: putfield      #15                 // Field Passing$Bike.version:I
+        16: return
+
+  static void reassign(Passing$Bike);
+    Code:
+         0: new           #10                 // class Passing$Bike
+         3: dup
+         4: invokespecial #19                 // Method Passing$Bike."<init>":()V
+         7: astore_0
+         8: aload_0
+         9: ldc           #7                  // String HELD
+        11: putfield      #9                  // Field Passing$Bike.status:Ljava/lang/String;
+        14: return
+
+  static void number(int);
+    Code:
+         0: iload_0
+         1: iconst_1
+         2: iadd
+         3: istore_0
+         4: return
+

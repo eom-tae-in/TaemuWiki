@@ -1,0 +1,6 @@
+JDK 25  --cpus=1 --memory=1g  →  UseSerialGC 최대 힙 256 MB
+JDK 25  --cpus=2 --memory=1g  →  UseSerialGC 최대 힙 256 MB
+JDK 25  --cpus=2 --memory=2g  →  UseG1GC     최대 힙 512 MB
+JDK 27  --cpus=1 --memory=1g  →  UseG1GC     최대 힙 256 MB
+JDK 27  --cpus=2 --memory=1g  →  UseG1GC     최대 힙 256 MB
+JDK 27  --cpus=2 --memory=2g  →  UseG1GC     최대 힙 512 MB

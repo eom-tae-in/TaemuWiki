@@ -1,0 +1,16 @@
+[기본]
+     1번째 묶음  한 번에   53.1 ns
+    10번째 묶음  한 번에   16.0 ns
+   100번째 묶음  한 번에    3.0 ns
+   300번째 묶음  한 번에    2.9 ns
+  1000번째 묶음  한 번에    1.2 ns
+[-Xint: 해석만]
+     1번째 묶음  한 번에   18.5 ns
+    10번째 묶음  한 번에   24.1 ns
+   100번째 묶음  한 번에   21.6 ns
+   300번째 묶음  한 번에   24.2 ns
+  1000번째 묶음  한 번에   28.7 ns
+[-XX:+PrintCompilation에서 check가 나온 줄]
+28    8       3       Jit::check (21 bytes)
+55   92       4       Jit::check (21 bytes)
+    1056    8       3       Jit::check (21 bytes)   made not entrant: not used

@@ -1,0 +1,9 @@
+  "B17"  true
+  "B"    false
+  "17B"  false
+  "B17x" false
+  ""     false
+  a를 n개 쓰고 끝에 !를 붙여 일부러 실패시켜요
+  n=20   a+    0.8 ms   (a+)+    0.2 ms   (.*a){12}   53.3 ms
+  n=24   a+    0.1 ms   (a+)+    1.0 ms   (.*a){12}  201.4 ms
+  n=26   a+    0.1 ms   (a+)+    4.5 ms   (.*a){12}  705.6 ms

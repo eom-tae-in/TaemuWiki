@@ -1,0 +1,7 @@
+==12==ERROR: AddressSanitizer: heap-use-after-free on address 0x502000000010 at pc 0x000000401240 bp 0x7ffda704f050 sp 0x7ffda704f048
+READ of size 4 at 0x502000000010 thread T0
+    #0 0x40123f in main /w/uaf.c:8
+freed by thread T0 here:
+    #1 0x401208 in main /w/uaf.c:7
+    #1 0x4011b7 in main /w/uaf.c:5
+SUMMARY: AddressSanitizer: heap-use-after-free /w/uaf.c:8 in main

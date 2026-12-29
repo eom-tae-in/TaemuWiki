@@ -1,0 +1,13 @@
+[1] 상수 MAX 읽기
+    20
+[2] 배열만 만들기
+    길이 3
+[3] 상수가 아닌 WAIT 읽기
+    Limits 초기화
+    2
+[4] 자식 만들기
+    Parent 초기화
+    Child 초기화
+[5] 초기화에 실패하는 클래스를 두 번 쓰기
+    ExceptionInInitializerError
+    NoClassDefFoundError
