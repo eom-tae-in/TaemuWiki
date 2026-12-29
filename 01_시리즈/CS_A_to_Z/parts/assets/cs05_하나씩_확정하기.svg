@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-labelledby="t d" font-family="Pretendard,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif">
+<style id="pretendard">@font-face{font-family:Pretendard;font-weight:400;src:url(data:font/woff2;base64,d09GMk9UVE8AAAMgAAwAAAAABVAAAALVAAFPGgAAAAAAAAAAAAAAAAAAAAAAAAAADYUjGhYbaBwqBmAAPAE2AiQDDAQGBQYHIBt4BACOkyXiZs++12krS7I9iUIsQ5jgfAQVMFRAUAFwd1zB0+UHQN1MugqePoeIA+fkrXW2AU5soDPselKDDd9FfqCf3tR60FPzbVvGre/AHWYmEmwPCbaUQ1WQ4+zKpnRvlGL7lK7g84v4oQdKU9wUeYWkV3ScolcpBl5xFtg7iSeDJJAwUidr+mTNkKh3DdsjGeSEEsmDXlvRB8lbuSh50RcbqDlObXnk2u23RXBylVPN6v6tg1/qfxT2DxnzZk839QYP9JuMAfUa/5dRSABf21BvPijxHISosTrf2G7qUjSbl5kydcJUiHuhmYkQYK/xSP/aCKR01GibpepOQMS9iKcAAJ7jyqqfDvtTkKw+5yCrH1OB/D9MLf97LCjAolla3ZkrR1g79kyWT0l2NyMbZUwWrziw26tYAzOx/a7sCA2wBtpKIeT8jKRP+j1q9mcZ82JtbK4bi/H/QY6DBpajZnOOUx4Lo/Vu9JV66IyyWTnEDlAAW73KwCIEqiI9C2MJLIX58cVlrIK5kgflGShnGT/NjyrcLCHHuShGyUefN3/lmhUr+q2SZqPy0lZWf7cfHnfYaAee43yzKlxpBiujLLZdrmlgaWzjKj2lqCmGVE1Lw0/Y+jM/cw8zkTbSzldkSzFGM+Ya78/SWIF+ZP7ITtHScTiNokZztqjpM303hwASAABwEIEoBDDDRQRUWTlFVbAcap9mgiUKgNdayWD3FBO0QEOiCMeB7R+IqDOMUGE8889aCcRyLfaDH+ZcI3YL6l3cWohAjBAeAtjBaap7WJGVLhYAiIJarMysqq7EDUQgXrNrzBZgce63HSWkiAd8I7IAqHg/vj2i5jkh4APqtIgXPioRhfFH43f8yDk4stT1Rrk+utUq6a+W1wIAXyaYPuHg5DpMGkvS9GmGAGiQmb5md1SuFhY4Jol3reB9bdvaU1jcr5gElAH8Zan5XBgbwwoEAAA=)}@font-face{font-family:Pretendard;font-weight:700;src:url(data:font/woff2;base64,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)}</style>
+<title id="t">가장 싼 점부터 하나씩 확정해요</title>
+<desc id="d">다익스트라가 S 0, A 2, B 4, T 6을 차례로 확정하며 T의 값이 9에서 6으로 줄어드는 네 장면</desc>
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FFF5F5"/><path d="M0 0V7" stroke="#E03131" stroke-width="1.6" opacity=".45"/></pattern></defs>
+<rect x="1" y="1" width="718" height="328" rx="16" fill="#FBFAF7" stroke="#E7E3DA" stroke-width="1.5"/>
+<path d="M64 110L306 110" stroke="#868E96" stroke-width="2" fill="none"/>
+<path d="M64 110L134 156" stroke="#868E96" stroke-width="2" fill="none"/>
+<path d="M134 156L234 156" stroke="#868E96" stroke-width="2" fill="none"/>
+<path d="M234 156L306 110" stroke="#868E96" stroke-width="2" fill="none"/>
+<rect x="37" y="95" width="54" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="107" y="141" width="54" height="30" rx="8" fill="#FFF0E6" stroke="#E8590C" stroke-width="1.5"/>
+<rect x="207" y="141" width="54" height="30" rx="8" fill="#F1F3F5" stroke="#868E96" stroke-width="1.5"/>
+<rect x="279" y="95" width="54" height="30" rx="8" fill="#FFF0E6" stroke="#E8590C" stroke-width="1.5"/>
+<path d="M414 110L656 110" stroke="#868E96" stroke-width="2" fill="none"/>
+<path d="M414 110L484 156" stroke="#868E96" stroke-width="2" fill="none"/>
+<path d="M484 156L584 156" stroke="#868E96" stroke-width="2" fill="none"/>
+<path d="M584 156L656 110" stroke="#868E96" stroke-width="2" fill="none"/>
+<rect x="387" y="95" width="54" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="457" y="141" width="54" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="557" y="141" width="54" height="30" rx="8" fill="#FFF0E6" stroke="#E8590C" stroke-width="1.5"/>
+<rect x="629" y="95" width="54" height="30" rx="8" fill="#FFF0E6" stroke="#E8590C" stroke-width="1.5"/>
+<path d="M64 240L306 240" stroke="#868E96" stroke-width="2" fill="none"/>
+<path d="M64 240L134 286" stroke="#868E96" stroke-width="2" fill="none"/>
+<path d="M134 286L234 286" stroke="#868E96" stroke-width="2" fill="none"/>
+<path d="M234 286L306 240" stroke="#868E96" stroke-width="2" fill="none"/>
+<rect x="37" y="225" width="54" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="107" y="271" width="54" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="207" y="271" width="54" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="279" y="225" width="54" height="30" rx="8" fill="#FFF0E6" stroke="#E8590C" stroke-width="1.5"/>
+<path d="M414 240L656 240" stroke="#868E96" stroke-width="2" fill="none"/>
+<path d="M414 240L484 286" stroke="#868E96" stroke-width="2" fill="none"/>
+<path d="M484 286L584 286" stroke="#868E96" stroke-width="2" fill="none"/>
+<path d="M584 286L656 240" stroke="#868E96" stroke-width="2" fill="none"/>
+<rect x="387" y="225" width="54" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="457" y="271" width="54" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="557" y="271" width="54" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="629" y="225" width="54" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<text x="24" y="40" font-size="19" fill="#1F2328" text-anchor="start" font-weight="700">가장 싼 점부터 하나씩 확정해요</text>
+<text x="24" y="74" font-size="15" fill="#23713A" text-anchor="start" font-weight="700">S 확정</text>
+<text x="185" y="104" font-size="13" fill="#4B5563" text-anchor="middle">9</text>
+<text x="85" y="145" font-size="13" fill="#4B5563" text-anchor="middle">2</text>
+<text x="184" y="151" font-size="13" fill="#4B5563" text-anchor="middle">2</text>
+<text x="284" y="145" font-size="13" fill="#4B5563" text-anchor="middle">2</text>
+<text x="64" y="115.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">S 0</text>
+<text x="134" y="161.175" font-size="15" fill="#B8440A" text-anchor="middle" font-weight="700">A 2</text>
+<text x="234" y="161.175" font-size="15" fill="#4B5563" text-anchor="middle" font-weight="700">B</text>
+<text x="306" y="115.175" font-size="15" fill="#B8440A" text-anchor="middle" font-weight="700">T 9</text>
+<text x="374" y="74" font-size="15" fill="#23713A" text-anchor="start" font-weight="700">A 확정</text>
+<text x="535" y="104" font-size="13" fill="#4B5563" text-anchor="middle">9</text>
+<text x="435" y="145" font-size="13" fill="#4B5563" text-anchor="middle">2</text>
+<text x="534" y="151" font-size="13" fill="#4B5563" text-anchor="middle">2</text>
+<text x="634" y="145" font-size="13" fill="#4B5563" text-anchor="middle">2</text>
+<text x="414" y="115.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">S 0</text>
+<text x="484" y="161.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">A 2</text>
+<text x="584" y="161.175" font-size="15" fill="#B8440A" text-anchor="middle" font-weight="700">B 4</text>
+<text x="656" y="115.175" font-size="15" fill="#B8440A" text-anchor="middle" font-weight="700">T 9</text>
+<text x="24" y="204" font-size="15" fill="#23713A" text-anchor="start" font-weight="700">B 확정</text>
+<text x="185" y="234" font-size="13" fill="#4B5563" text-anchor="middle">9</text>
+<text x="85" y="275" font-size="13" fill="#4B5563" text-anchor="middle">2</text>
+<text x="184" y="281" font-size="13" fill="#4B5563" text-anchor="middle">2</text>
+<text x="284" y="275" font-size="13" fill="#4B5563" text-anchor="middle">2</text>
+<text x="64" y="245.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">S 0</text>
+<text x="134" y="291.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">A 2</text>
+<text x="234" y="291.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">B 4</text>
+<text x="306" y="245.175" font-size="15" fill="#B8440A" text-anchor="middle" font-weight="700">T 6</text>
+<text x="374" y="204" font-size="15" fill="#23713A" text-anchor="start" font-weight="700">T 확정</text>
+<text x="535" y="234" font-size="13" fill="#4B5563" text-anchor="middle">9</text>
+<text x="435" y="275" font-size="13" fill="#4B5563" text-anchor="middle">2</text>
+<text x="534" y="281" font-size="13" fill="#4B5563" text-anchor="middle">2</text>
+<text x="634" y="275" font-size="13" fill="#4B5563" text-anchor="middle">2</text>
+<text x="414" y="245.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">S 0</text>
+<text x="484" y="291.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">A 2</text>
+<text x="584" y="291.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">B 4</text>
+<text x="656" y="245.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">T 6</text>
+</svg>

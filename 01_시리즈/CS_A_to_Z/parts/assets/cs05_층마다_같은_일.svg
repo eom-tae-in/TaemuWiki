@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 272" role="img" aria-labelledby="t d" font-family="Pretendard,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif">
+<style id="pretendard">@font-face{font-family:Pretendard;font-weight:400;src:url(data:font/woff2;base64,d09GMk9UVE8AAAJ8AAsAAAAABHAAAAIyAAFPGgAAAAAAAAAAAAAAAAAAAAAAAAAADYQAG2AcKgZgADQBNgIkAwgEBgUGByAbqwMABiLSpbMn9FsmVv4vyB0xmaAKILVYuwwwtNgluvDQuXRROpw3D2SgA55YlB7QAnTYX81vHk0ZoA/29ObtX1eSvpKtdCZ6HzPeXoKtEJGsUeXzK+cXz5tdPq9t/CJd9UW9TJEJtwRx00BMXJmEZfLt368DK0oEdpT3Z1LoLQq9ZU68sMOJIBF2GRE0il6kRa+DpqZL0CR6l4Er4qaePXfjlROc7eVUOB1cOvWl/sfQxcv0oLqq4oVtlywu1oRa9f8yGgbQfRvKyzt1jYMQ1+MH69nF8wTV9vnlFcsrYN6FaksMgq06pH+RgWWOgrSaqT4AnacDKJFRE3+1jNqEbn1O6D6IhoQ/O7jhjwe2ABk2Gm0vyq097NTtnWp6RwdXNIohIgVGB83ig1Zv3bFly/S8wNtrJmaG7qfsX/9z9mbhiDhJ6U3b5DaOJee065rEzFEdS3149erjh6Ov9u8/cnT/bYm+m66PfliU3FD/aDICxGhCJ1S/AcPGkbpsdmUxqdgAr0Ni6fzyYnyQMNgoT7BakQ5ALoUICqmsAsQ6Q92MFmR+oa+33WOyEwecTvY94Mhcom6zRW0NcSzKGHslmNt33PixXNDNdDPv2L9M6JR8uxoBsHs4JwFNACjAArKxkEzbaNiGBOhmnHTI3r9GAHaVkYVm5rb6mWndvvuWD8DH5cXvsbVsEmv+dfMWecsAD7UTeMfZ/MKHtazxFiEMk5UPB9181sIoELlYJK1//9gCAAAA)}@font-face{font-family:Pretendard;font-weight:700;src:url(data:font/woff2;base64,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)}</style>
+<title id="t">층마다 합치는 일은 똑같이 n이에요</title>
+<desc id="d">크기 n을 절반씩 나눈 층마다 합이 n이고 층이 log n개라 모두 n log n인 그림</desc>
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FFF5F5"/><path d="M0 0V7" stroke="#E03131" stroke-width="1.6" opacity=".45"/></pattern></defs>
+<rect x="1" y="1" width="718" height="270" rx="16" fill="#FBFAF7" stroke="#E7E3DA" stroke-width="1.5"/>
+<rect x="24" y="62" width="436" height="38" rx="8" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.5"/>
+<rect x="24" y="108" width="216" height="38" rx="8" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.5"/>
+<rect x="244" y="108" width="216" height="38" rx="8" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.5"/>
+<rect x="24" y="154" width="106" height="38" rx="8" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.5"/>
+<rect x="134" y="154" width="106" height="38" rx="8" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.5"/>
+<rect x="244" y="154" width="106" height="38" rx="8" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.5"/>
+<rect x="354" y="154" width="106" height="38" rx="8" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.5"/>
+<rect x="24" y="226" width="16" height="24" rx="3" fill="#BBD2FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="44" y="226" width="16" height="24" rx="3" fill="#BBD2FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="64" y="226" width="16" height="24" rx="3" fill="#BBD2FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="84" y="226" width="16" height="24" rx="3" fill="#BBD2FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="104" y="226" width="16" height="24" rx="3" fill="#BBD2FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="124" y="226" width="16" height="24" rx="3" fill="#BBD2FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="144" y="226" width="16" height="24" rx="3" fill="#BBD2FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="164" y="226" width="16" height="24" rx="3" fill="#BBD2FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="184" y="226" width="16" height="24" rx="3" fill="#BBD2FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="204" y="226" width="16" height="24" rx="3" fill="#BBD2FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="224" y="226" width="16" height="24" rx="3" fill="#BBD2FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="244" y="226" width="16" height="24" rx="3" fill="#BBD2FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="264" y="226" width="16" height="24" rx="3" fill="#BBD2FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="284" y="226" width="16" height="24" rx="3" fill="#BBD2FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="304" y="226" width="16" height="24" rx="3" fill="#BBD2FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="324" y="226" width="16" height="24" rx="3" fill="#BBD2FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="344" y="226" width="16" height="24" rx="3" fill="#BBD2FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="364" y="226" width="16" height="24" rx="3" fill="#BBD2FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="384" y="226" width="16" height="24" rx="3" fill="#BBD2FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="404" y="226" width="16" height="24" rx="3" fill="#BBD2FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="424" y="226" width="16" height="24" rx="3" fill="#BBD2FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="444" y="226" width="16" height="24" rx="3" fill="#BBD2FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<path d="M560 62L560 250" stroke="#E8590C" stroke-width="2" fill="none"/>
+<text x="24" y="40" font-size="19" fill="#1F2328" text-anchor="start" font-weight="700">층마다 합치는 일은 똑같이 n이에요</text>
+<text x="242" y="86.175" font-size="15" fill="#1D4FB8" text-anchor="middle" font-weight="700">n</text>
+<text x="484" y="87" font-size="15" fill="#23713A" text-anchor="start" font-weight="700">합 n</text>
+<text x="132" y="132.175" font-size="15" fill="#1D4FB8" text-anchor="middle" font-weight="700">n/2</text>
+<text x="352" y="132.175" font-size="15" fill="#1D4FB8" text-anchor="middle" font-weight="700">n/2</text>
+<text x="484" y="133" font-size="15" fill="#23713A" text-anchor="start" font-weight="700">합 n</text>
+<text x="77" y="178.175" font-size="15" fill="#1D4FB8" text-anchor="middle" font-weight="700">n/4</text>
+<text x="187" y="178.175" font-size="15" fill="#1D4FB8" text-anchor="middle" font-weight="700">n/4</text>
+<text x="297" y="178.175" font-size="15" fill="#1D4FB8" text-anchor="middle" font-weight="700">n/4</text>
+<text x="407" y="178.175" font-size="15" fill="#1D4FB8" text-anchor="middle" font-weight="700">n/4</text>
+<text x="484" y="179" font-size="15" fill="#23713A" text-anchor="start" font-weight="700">합 n</text>
+<text x="244" y="216" font-size="18" fill="#4B5563" text-anchor="middle">…</text>
+<text x="484" y="244" font-size="15" fill="#23713A" text-anchor="start" font-weight="700">합 n</text>
+<text x="572" y="162" font-size="15" fill="#B8440A" text-anchor="start" font-weight="700">log₂ n층</text>
+</svg>
