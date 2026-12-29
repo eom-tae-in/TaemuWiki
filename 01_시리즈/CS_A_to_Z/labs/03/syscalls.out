@@ -1,0 +1,7 @@
+openat(AT_FDCWD, "/tmp/hello.txt", O_RDONLY) = 3
+read(3, "hello\n", 131072)              = 6
+write(1, "hello\n", 6)                  = 6
+read(3, "", 131072)                     = 0
+close(3)                                = 0
+close(1)                                = 0
+close(2)                                = 0
