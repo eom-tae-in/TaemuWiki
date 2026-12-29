@@ -1,0 +1,5 @@
+그냥 ++          결과  5,627,559     39 ms
+volatile ++    결과  3,117,261    281 ms
+synchronized   결과  8,000,000   2635 ms
+AtomicInteger  결과  8,000,000    283 ms
+LongAdder      결과  8,000,000     31 ms
