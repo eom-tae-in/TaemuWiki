@@ -1,0 +1,59 @@
+spring:
+  main.banner-mode: "off"
+  application.name: modutta
+  datasource:
+    url: ${PG_URL}
+    hikari: { maximum-pool-size: 12, connection-timeout: 1000 }
+  jackson.property-naming-strategy: SNAKE_CASE
+  lifecycle.timeout-per-shutdown-phase: 10s
+  task.scheduling.pool.size: 5  # 장치가 느려도 지켜보는 일은 멈추지 않게
+  data.redis: { host: 127.0.0.1, port: "${REDIS_PORT:6379}", timeout: 200ms, connect-timeout: 200ms }
+  data.redis.repositories.enabled: false
+  kafka:                        # V3
+    bootstrap-servers: ${KAFKA:127.0.0.1:1}
+    producer: { acks: all, properties: { delivery.timeout.ms: 5000, request.timeout.ms: 2000, max.block.ms: 3000 } }
+    consumer: { auto-offset-reset: earliest, enable-auto-commit: false }
+    listener.ack-mode: record   # 한 건을 끝낼 때마다 오프셋을 저장해요
+server:
+  address: 127.0.0.1
+  port: ${PORT:0}
+  shutdown: graceful
+modutta:
+  events: ${EVENTS:table}       # table이면 V1처럼 표를 직접 읽고, kafka면 V3예요
+  roles: ${ROLES:relay,reward,stats,notice}     # 이 서버가 맡을 일
+  stats.version: ${STATS_VERSION:v1}
+  tokens:                       # 실습용 신분증이에요. 진짜 서비스는 인증 서버가 준 토큰을 확인해요
+    lab-a-u1: A:U1:RIDER
+    lab-a-u2: A:U2:RIDER
+    lab-b-u1: B:U1:RIDER
+    lab-a-op: A:OP1:OPERATOR
+    lab-b-op: B:OP1:OPERATOR
+    lab-warm: A:WARM:RIDER      # 켜질 때 스스로 몸을 푸는 데만 써요
+    lab-hq: HQ:SP1:OPERATOR     # 본사. 자기 지역이 없어서 위임을 받아야 볼 수 있어요
+  device:
+    url: ${DEVICE_URL:http://127.0.0.1:1}
+    secret: lab-device-secret   # 장치와 나눠 가진 비밀. 운영에서는 비밀 저장소에서 받아요
+    send-every: 200ms
+    per-region: ${LANES:true}   # 지역마다 줄을 나눠 보내요. false면 모든 지역이 한 줄이에요
+    confirm-within: 3s          # 이 안에 확인이 안 오면 UNKNOWN
+    review-after: 10s           # 이 안에도 안 오면 REVIEW
+  map:                          # V2. 켜려면 MAP=true와 Redis가 필요해요
+    enabled: ${MAP:false}
+    cached: ${MAP_CACHE:true}   # false면 V1처럼 늘 원본에 물어요. Redis가 필요 없어요
+    db-url: ${MAP_PG_URL:jdbc:postgresql://127.0.0.1:1/none}
+    fresh-for: 30s              # 이보다 새것이면 원본에 묻지 않아요
+    keep-for: 10m               # 원본이 안 될 때 보여 줄 옛것을 이만큼 남겨요
+  warm-up: { rounds: "${WARM:0}", token: lab-warm }     # 손님을 받기 전에 스스로 보내 볼 요청 수
+  gate:                         # 0이면 꺼져요
+    per-region: ${GATE_REGION:0}        # 한 지역이 함께 쓸 수 있는 자리
+    per-user-burst: ${GATE_USER:0}      # 한 사람이 한꺼번에 누를 수 있는 횟수
+    per-user-per-second: 1              # 그 뒤로는 초당 이만큼
+management:
+  health.redis.enabled: false   # Redis가 없어도 대여는 되니, 앱이 아프다고 말하지 않아요
+  endpoints.web.exposure.include: health,prometheus,metrics
+  endpoint.health.probes.enabled: true
+  metrics.distribution.slo:     # 이 칸 이하로 끝난 요청을 세요. 목표(300ms)가 꼭 들어 있어야 해요
+    http.server.requests: 10ms,25ms,50ms,100ms,300ms,500ms,1s,2s
+logging.level:
+  root: WARN
+  access: INFO                  # 요청마다 한 줄
