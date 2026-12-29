@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 316" role="img" aria-labelledby="t d" font-family="Pretendard,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif">
+<style id="pretendard">@font-face{font-family:Pretendard;font-weight:400;src:url(data:font/woff2;base64,d09GMk9UVE8AAAR8AAwAAAAAB0wAAAQwAAFPGgAAAAAAAAAAAAAAAAAAAAAAAAAADYd+Gh4bgWYcKgZgAEQBNgIkAxwEBgUGByAbcQYAHoPjbqF9sv7o55ZYfFhCPPy39nrf7CwECDVqQBs+ntB5rtLVrVFVNS5/UE7TenZmKZNxiSf0grglg3fTf5TwCFJzClVb+3UV8U0nMx990tFkMtEDLmHgnLz8NRLwYgc98IWqQiST8KA/vSnLokUK1O53w1e3DyPO63PrlZBJrGnISUQo2X3igweK3z8+SHr/Ik7W63T2uXzuNbbr8yg+b4rPp/rsMZ7YKvjs2LeEm6OPm9QnlW5R6wHbc9r1oi7HQTqu7Cp/0q7EU6YghiLTjp259ngNnGCRU0zlmguHJ+pvdA+Pgl3SklCo9IRwBPnkwt9l5Lafs7QhvnghzW0QQnCgORxrxEtIZueanBCdILyhkKwI9wNd7I7+sQz4vRGTmqynjiH8h2Htj6qKgFodSp8Lj/ScnjOhOKQceTrXkTdh4QRy0vm/GUsArWpRfTBWllCbF0oDodQE2K3yYzEr4Ha0Q7m0kPzhUo0WOl4wX9vikBkWMu02uGtMcAT0M1gwAwQj5K/yykyTy6VvQwBlMFOcBtEfdWaYzHiZhFGuBpdtuTt0Pzso1vYl62WaiFAKfWhXu13y125Ysyb8a1vf6q9nOfJzTvif25gt6JMIU/JVa9VlxaqnKFFalJ4xNCbF/Fil7Agtak0W7oELVbBajFs4wAq51aZXb1rrYEUyOGl3OL5Nh9SpL6BdBbU4gtZRC2YcKGYzwyjD9EUeDCQEtkDgFWSKofZPnEKUIG0djTxSUgGUEslgJJ4KlCCsoAP1yPsKvIs8K3zssRkrzdBBt+gGSDJSu1I1mE2mVYRk2sGI7VrsYdWgcZ0LHQkVYJ1YDz8TYx3FLPSz/h3lTlgtpoZGdD4AI1SqTHK21VGPFm4iP9GppYWbuTCSiF1CH6hxpJgjRFRhaYXpwWS4jMnOXEUveXyJB1CZw0sraWE2N3DgLPQwCx8o0Mei0AmN2IPUuQipIvCC8QecYADWNgrsca3IqNEMjWgWOeiWzhAKUYqFzKcIpBDiWpxHPBGeJRQPhPlnaQ1So985B37DIisv1INS0mSHxCWeLRHopMThcZWQ5puD1qHdIiXY/UMrJ9D9cpmIQLcMM4c2z7fxCDRICISr3Jkb4a3JhsWPNpkpVND6SpFbr5hDcVqzKmZPIohLL055QIFr00ANjkbTS1nHSdhzLq4dG0HBU8rUUh5nO4VjXiaGGY2R3rnap2wUBMq12HUBfGK69FdUpLVRZSHwBMT6lnvnzo7gN3nO9b6IUQBkUL6Xo+VN7ZB9FjUvznukg9w4GIe3Im3aGWKDo3B5yVZjdf63W2Ot0Rq5btg4Gi8eitRG03X4R1bjAv69ogs8MM4NXP1o6ePqSaglS039i52r4Upr6nEhXh20boS3/FQElIdEb7FYROTjojj/BIU5AkEcU4NKQbH6iUQFAAA=)}@font-face{font-family:Pretendard;font-weight:700;src:url(data:font/woff2;base64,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)}</style>
+<title id="t">나가는 줄 전체가 같아야 하나로 줄어요</title>
+<desc id="d">대여 일곱 줄에서 이용자만 고르면 네 줄, 이용자와 대여소를 함께 고르면 다섯 줄이 남는 비교</desc>
+<defs><marker id="tip-rest" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#868E96"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FFF5F5"/><path d="M0 0V7" stroke="#E03131" stroke-width="1.6" opacity=".45"/></pattern></defs>
+<rect x="1" y="1" width="718" height="314" rx="16" fill="#FBFAF7" stroke="#E7E3DA" stroke-width="1.5"/>
+<rect x="24" y="90" width="120" height="26" rx="5" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="24" y="120" width="120" height="26" rx="5" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="24" y="150" width="120" height="26" rx="5" fill="#FFFFFF" stroke="#D6D2C8" stroke-width="1.3"/>
+<rect x="24" y="180" width="120" height="26" rx="5" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="24" y="210" width="120" height="26" rx="5" fill="#FFFFFF" stroke="#D6D2C8" stroke-width="1.3"/>
+<rect x="24" y="240" width="120" height="26" rx="5" fill="#FFFFFF" stroke="#D6D2C8" stroke-width="1.3"/>
+<rect x="24" y="270" width="120" height="26" rx="5" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<path d="M150 150L230 150" stroke="#868E96" stroke-width="2" fill="none" marker-end="url(#tip-rest)"/>
+<rect x="250" y="90" width="120" height="26" rx="5" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="250" y="120" width="120" height="26" rx="5" fill="#FFFFFF" stroke="#D6D2C8" stroke-width="1.3"/>
+<rect x="250" y="150" width="120" height="26" rx="5" fill="#FFFFFF" stroke="#D6D2C8" stroke-width="1.3"/>
+<rect x="250" y="180" width="120" height="26" rx="5" fill="#FFFFFF" stroke="#D6D2C8" stroke-width="1.3"/>
+<rect x="474" y="90" width="120" height="26" rx="5" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="474" y="120" width="120" height="26" rx="5" fill="#E7F0FF" stroke="#2F6FEB" stroke-width="1.3"/>
+<rect x="474" y="150" width="120" height="26" rx="5" fill="#FFFFFF" stroke="#D6D2C8" stroke-width="1.3"/>
+<rect x="474" y="180" width="120" height="26" rx="5" fill="#FFFFFF" stroke="#D6D2C8" stroke-width="1.3"/>
+<rect x="474" y="210" width="120" height="26" rx="5" fill="#FFFFFF" stroke="#D6D2C8" stroke-width="1.3"/>
+<text x="24" y="40" font-size="19" fill="#1F2328" text-anchor="start" font-weight="700">나가는 줄 전체가 같아야 하나로 줄어요</text>
+<text x="24" y="80" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">대여 7줄</text>
+<text x="33" y="108.04" font-size="14" fill="#1D4FB8" text-anchor="start">U1</text>
+<text x="93" y="108.04" font-size="14" fill="#1D4FB8" text-anchor="start">S1</text>
+<text x="33" y="138.04" font-size="14" fill="#1D4FB8" text-anchor="start">U1</text>
+<text x="93" y="138.04" font-size="14" fill="#1D4FB8" text-anchor="start">S1</text>
+<text x="33" y="168.04" font-size="14" fill="#1F2328" text-anchor="start">U2</text>
+<text x="93" y="168.04" font-size="14" fill="#1F2328" text-anchor="start">S1</text>
+<text x="33" y="198.04" font-size="14" fill="#1D4FB8" text-anchor="start">U1</text>
+<text x="93" y="198.04" font-size="14" fill="#1D4FB8" text-anchor="start">S2</text>
+<text x="33" y="228.04" font-size="14" fill="#1F2328" text-anchor="start">U3</text>
+<text x="93" y="228.04" font-size="14" fill="#1F2328" text-anchor="start">S2</text>
+<text x="33" y="258.04" font-size="14" fill="#1F2328" text-anchor="start">U4</text>
+<text x="93" y="258.04" font-size="14" fill="#1F2328" text-anchor="start">S3</text>
+<text x="33" y="288.04" font-size="14" fill="#1D4FB8" text-anchor="start">U1</text>
+<text x="93" y="288.04" font-size="14" fill="#1D4FB8" text-anchor="start">S1</text>
+<text x="250" y="80" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">DISTINCT 이용자</text>
+<text x="259" y="108.04" font-size="14" fill="#1D4FB8" text-anchor="start">U1</text>
+<text x="259" y="138.04" font-size="14" fill="#1F2328" text-anchor="start">U2</text>
+<text x="259" y="168.04" font-size="14" fill="#1F2328" text-anchor="start">U3</text>
+<text x="259" y="198.04" font-size="14" fill="#1F2328" text-anchor="start">U4</text>
+<text x="388" y="156" font-size="20" fill="#1D4FB8" text-anchor="start" font-weight="700">4줄</text>
+<text x="474" y="80" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">DISTINCT 이용자, 대여소</text>
+<text x="483" y="108.04" font-size="14" fill="#1D4FB8" text-anchor="start">U1</text>
+<text x="543" y="108.04" font-size="14" fill="#1D4FB8" text-anchor="start">S1</text>
+<text x="483" y="138.04" font-size="14" fill="#1D4FB8" text-anchor="start">U1</text>
+<text x="543" y="138.04" font-size="14" fill="#1D4FB8" text-anchor="start">S2</text>
+<text x="483" y="168.04" font-size="14" fill="#1F2328" text-anchor="start">U2</text>
+<text x="543" y="168.04" font-size="14" fill="#1F2328" text-anchor="start">S1</text>
+<text x="483" y="198.04" font-size="14" fill="#1F2328" text-anchor="start">U3</text>
+<text x="543" y="198.04" font-size="14" fill="#1F2328" text-anchor="start">S2</text>
+<text x="483" y="228.04" font-size="14" fill="#1F2328" text-anchor="start">U4</text>
+<text x="543" y="228.04" font-size="14" fill="#1F2328" text-anchor="start">S3</text>
+<text x="612" y="170" font-size="20" fill="#1D4FB8" text-anchor="start" font-weight="700">5줄</text>
+</svg>
