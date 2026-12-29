@@ -1,0 +1,22 @@
+[1] 커밋은 스냅숏(tree)과 부모를 가리켜요
+tree 92db086
+parent 0c44e62
+
+B17을 확보
+[2] 두 커밋의 스냅숏. README는 같은 내용이라 같은 번호예요
+    처음
+      100644 blob d574e51	README
+      100644 blob 3a23d19	bike.txt
+    지금
+      100644 blob d574e51	README
+      100644 blob e4be6cd	bike.txt
+[3] 내용이 같으면 번호도 같아요
+      echo 대여 서버 | git hash-object: d574e51
+[4] 브랜치는 커밋 번호가 적힌 이름표예요
+      .git/refs/heads/main = c2e9b32
+[5] 커밋 글을 고치면 새 커밋이 생겨요
+      전 c2e9b32, 후 8a9f7fc, 옛 커밋이 아직 있나? commit
+[6] 지운 줄 알았던 커밋 찾기
+      0c44e62 reset: moving to HEAD~1
+      8a9f7fc commit (amend): B17을 U1에게 확보
+      c2e9b32 commit: B17을 확보

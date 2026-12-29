@@ -1,0 +1,29 @@
+[한 번에 바꾸기] 열 이름을 바로 바꾸면
+  옛 코드가 넣기:
+ERROR:  column "station" of relation "rental" does not exist at character 32
+[나눠서 바꾸기] 넓히고, 옮기고, 좁히기
+  1 넓히기: 새 열을 비어 있어도 되게 더하고, 양쪽을 맞추는 트리거를 둬요
+    옛 코드가 넣은 R2, 새 코드가 넣은 R3
+ rental_id | station | station_id 
+-----------+---------+------------
+ R1        | S7      | 
+ R2        | S7      | S7
+ R3        | S9      | S9
+(3 rows)
+
+  2 옮기기: 옛 줄을 채워요
+    비어 있는 줄 수
+ count 
+-------
+     0
+(1 row)
+
+  3 좁히기: 옛 코드가 모두 내려간 뒤에만
+ rental_id | station_id 
+-----------+------------
+ R1        | S7
+ R2        | S7
+ R3        | S9
+ R4        | S9
+(4 rows)
+

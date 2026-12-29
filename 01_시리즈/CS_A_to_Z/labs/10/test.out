@@ -1,0 +1,28 @@
+╷
+├─ JUnit Platform Suite ✔
+├─ JUnit Jupiter ✔
+│  ├─ SoldOutTest ✔
+│  │  ├─ 이미 확보된 자전거를 다른 사람이 요청하면 BIKE_UNAVAILABLE이고 승인은 그대로 1건 ✔
+│  │  └─ 두 사람이 우연히 같은 키를 써도 서로 다른 요청이다 ✔
+│  └─ RentalTest ✔
+│     ├─ T1 가능한 자전거를 승인하면 201이고 그 자전거만 HELD가 된다 ✔
+│     ├─ T2 응답을 잃고 같은 요청을 다시 보내면 같은 승인 번호를 받는다 ✔
+│     ├─ T4 같은 키로 다른 자전거를 요청하면 KEY_REUSED ✔
+│     ├─ T5 다른 지역의 자전거는 403이고 아무것도 안 바뀐다 ✔
+│     └─ T6 자전거를 바꾼 뒤 고장 나면 되돌아가고, 다시 하면 승인은 1건 ✔
+└─ JUnit Vintage ✔
+
+Test run finished after 140 ms
+[         5 containers found      ]
+[         0 containers skipped    ]
+[         5 containers started    ]
+[         0 containers aborted    ]
+[         5 containers successful ]
+[         0 containers failed     ]
+[         7 tests found           ]
+[         0 tests skipped         ]
+[         7 tests started         ]
+[         0 tests aborted         ]
+[         7 tests successful      ]
+[         0 tests failed          ]
+
