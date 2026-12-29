@@ -1,0 +1,4 @@
+{"model":"Qwen/Qwen3-1.7B","temperature":0,"max_tokens":400,"chat_template_kwargs":{"enable_thinking":false},
+"messages":[{"role":"system","content":"너는 공공자전거 안내 도우미다. 재고와 요금은 반드시 도구로 확인한다."},{"role":"user","content":"가람역 2번 출구에서 걸어서 500m 안에 지금 자전거 두 대를 빌릴 수 있는 가장 가까운 대여소가 어디야? 각자 60분권으로 75분씩 타면 한 사람당 초과요금은 얼마야?"}],
+"tools":[{"type":"function","function":{"name":"find_station","description":"출발점에서 도보 거리 안에 있고 필요한 대수를 지금 빌릴 수 있는 가장 가까운 대여소를 찾는다.","parameters":{"type":"object","properties":{"origin":{"type":"string","enum":["GARAM_EXIT_2"]},"max_walk_m":{"type":"integer"},"min_bikes":{"type":"integer"}},"required":["origin","max_walk_m","min_bikes"],"additionalProperties":false}}},
+{"type":"function","function":{"name":"get_overage_fee","description":"60분권으로 탄 총 이용 시간(분)에 대한 한 사람의 초과요금을 계산한다.","parameters":{"type":"object","properties":{"ride_minutes":{"type":"integer"}},"required":["ride_minutes"],"additionalProperties":false}}}],"tool_choice":"auto"}

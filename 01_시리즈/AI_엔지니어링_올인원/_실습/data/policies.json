@@ -1,0 +1,8 @@
+{
+  "note": "교육용 합성 요금표예요. valid_from은 포함, valid_to는 포함하지 않아요. null은 제한 없음이에요.",
+  "policies": [
+    {"id": "A-v1", "region": "CITY_A", "valid_from": null, "valid_to": "2026-05-01T00:00:00+09:00", "pass_minutes": 60, "unit_minutes": 10, "unit_fee_krw": 100},
+    {"id": "A-v2", "region": "CITY_A", "valid_from": "2026-05-01T00:00:00+09:00", "valid_to": null, "pass_minutes": 60, "unit_minutes": 10, "unit_fee_krw": 200},
+    {"id": "B-v1", "region": "CITY_B", "valid_from": null, "valid_to": null, "pass_minutes": 60, "unit_minutes": 10, "unit_fee_krw": 500}
+  ]
+}

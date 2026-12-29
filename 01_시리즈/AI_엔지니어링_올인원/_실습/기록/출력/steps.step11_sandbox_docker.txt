@@ -1,0 +1,7 @@
+정해진 함수: {'mean_minutes': {'08': 25.0, '09': 35.0, '18': 60.0}, 'skipped_rows': 1}
+정상 분석: ok {'mean_minutes': {'08': 25.0, '09': 35.0, '18': 60.0}, 'skipped_rows': 1}
+끝나지 않는 반복: timeout 
+메모리 과다 사용: failed 
+호스트 서비스 접속: failed ConnectionRefusedError
+호스트 파일 읽기: failed FileNotFoundError
+너무 큰 결과: result_too_large 

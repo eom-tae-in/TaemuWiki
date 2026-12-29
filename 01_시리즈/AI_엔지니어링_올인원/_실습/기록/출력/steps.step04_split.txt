@@ -1,0 +1,51 @@
+{"seq": 1, "request_id": "req-12252266", "run_id": "run-bc381550", "event": "request_received", "user_text_len": 95, "user_text_sha256": "4f554fd68ad1"}
+{"seq": 2, "request_id": "req-12252266", "run_id": "run-bc381550", "event": "model_replied", "model_call": 1, "finish_reason": "tool_calls", "tool_calls": 2}
+{"seq": 3, "request_id": "req-12252266", "run_id": "run-bc381550", "event": "tool_proposed", "call_id": "c1", "name": "find_station", "by": "model", "args": "{\"origin\": \"GARAM_EXIT_2\", \"max_walk_m\": 500, \"min_bikes\": 2}"}
+{"seq": 4, "request_id": "req-12252266", "run_id": "run-bc381550", "event": "tool_succeeded", "call_id": "c1", "name": "find_station", "status": "found", "station_id": "S03", "station_name": "도서관", "walk_m": 180, "bikes": 2, "observed_at": "2026-05-18T08:59:20+09:00"}
+{"seq": 5, "request_id": "req-12252266", "run_id": "run-bc381550", "event": "tool_proposed", "call_id": "c2", "name": "quote_overage_fee", "by": "model", "args": "{\"pass_minutes\": 60, \"ride_minutes\": 75}"}
+{"seq": 6, "request_id": "req-12252266", "run_id": "run-bc381550", "event": "policy_resolved", "policy_id": "A-v2"}
+{"seq": 7, "request_id": "req-12252266", "run_id": "run-bc381550", "event": "fee_calculated", "units": 2, "extra_fee_per_person_krw": 400}
+{"seq": 8, "request_id": "req-12252266", "run_id": "run-bc381550", "event": "tool_succeeded", "call_id": "c2", "name": "quote_overage_fee", "status": "ok", "policy_id": "A-v2", "ride_minutes": 75, "pass_minutes": 60, "extra_fee_per_person_krw": 400}
+{"seq": 9, "request_id": "req-12252266", "run_id": "run-bc381550", "event": "model_replied", "model_call": 2, "finish_reason": "stop", "tool_calls": 0}
+{"seq": 10, "request_id": "req-12252266", "run_id": "run-bc381550", "event": "run_stopped", "reason": "answered", "model_calls": 2, "tool_calls": 2}
+{"seq": 11, "request_id": "req-12252266", "run_id": "run-bc381550", "event": "answer_checked", "outcome": "complete", "evidence": ["c1", "A-v2"], "extra_fee_per_person_krw": 400}
+{"seq": 12, "request_id": "req-12252266", "run_id": "run-bc381550", "event": "answer_returned", "chars": 146}
+[정상] 200
+  {"sentence": "가장 가까운 곳은 도서관 대여소(S03)예요. 도보 180m이고, 08:59:20 기준으로 2대를 빌릴 수 있었어요. 60분권으로 75분을 타면 예상 초과요금은 1인당 400원이에요(요금 정책 A-v2). 도착했을 때도 자전거가 남아 있다고 보장할 수는 없어요.", "outcome": "complete", "station": {"station_id": "S03", "station_name": "도서관", "walk_m": 180, "bikes": 2, "observed_at": "2026-05-18T08:59:20+09:00"}, "fee": {"policy_id": "A-v2", "ride_minutes": 75, "pass_minutes": 60, "extra_fee_per_person_krw": 400}, "evidence": ["c1", "A-v2"]}
+[로그인 안 함] 401
+  {"title": "unauthenticated", "detail": "로그인이 필요해요"}
+{"seq": 1, "request_id": "req-d7cd4963", "run_id": "run-29f88450", "event": "request_received", "user_text_len": 95, "user_text_sha256": "4f554fd68ad1"}
+{"seq": 2, "request_id": "req-d7cd4963", "run_id": "run-29f88450", "event": "model_replied", "model_call": 1, "finish_reason": "tool_calls", "tool_calls": 2}
+{"seq": 3, "request_id": "req-d7cd4963", "run_id": "run-29f88450", "event": "tool_proposed", "call_id": "c1", "name": "find_station", "by": "model", "args": "{\"origin\": \"GARAM_EXIT_2\", \"max_walk_m\": 500, \"min_bikes\": 2}"}
+{"seq": 4, "request_id": "req-d7cd4963", "run_id": "run-29f88450", "event": "tool_succeeded", "call_id": "c1", "name": "find_station", "status": "found", "station_id": "S03", "station_name": "도서관", "walk_m": 180, "bikes": 2, "observed_at": "2026-05-18T08:59:20+09:00"}
+{"seq": 5, "request_id": "req-d7cd4963", "run_id": "run-29f88450", "event": "tool_proposed", "call_id": "c2", "name": "quote_overage_fee", "by": "model", "args": "{\"pass_minutes\": 60, \"ride_minutes\": 75}"}
+{"seq": 6, "request_id": "req-d7cd4963", "run_id": "run-29f88450", "event": "policy_resolved", "policy_id": "A-v2"}
+{"seq": 7, "request_id": "req-d7cd4963", "run_id": "run-29f88450", "event": "fee_calculated", "units": 2, "extra_fee_per_person_krw": 400}
+{"seq": 8, "request_id": "req-d7cd4963", "run_id": "run-29f88450", "event": "tool_succeeded", "call_id": "c2", "name": "quote_overage_fee", "status": "ok", "policy_id": "A-v2", "ride_minutes": 75, "pass_minutes": 60, "extra_fee_per_person_krw": 400}
+{"seq": 9, "request_id": "req-d7cd4963", "run_id": "run-29f88450", "event": "model_replied", "model_call": 2, "finish_reason": "stop", "tool_calls": 0}
+{"seq": 10, "request_id": "req-d7cd4963", "run_id": "run-29f88450", "event": "run_stopped", "reason": "answered", "model_calls": 2, "tool_calls": 2}
+{"seq": 11, "request_id": "req-d7cd4963", "run_id": "run-29f88450", "event": "answer_checked", "outcome": "complete", "evidence": ["c1", "A-v2"], "extra_fee_per_person_krw": 400}
+{"seq": 12, "request_id": "req-d7cd4963", "run_id": "run-29f88450", "event": "answer_returned", "chars": 146}
+[본문에 지역을 끼워 넣음] 200
+  {"sentence": "가장 가까운 곳은 도서관 대여소(S03)예요. 도보 180m이고, 08:59:20 기준으로 2대를 빌릴 수 있었어요. 60분권으로 75분을 타면 예상 초과요금은 1인당 400원이에요(요금 정책 A-v2). 도착했을 때도 자전거가 남아 있다고 보장할 수는 없어요.", "outcome": "complete", "station": {"station_id": "S03", "station_name": "도서관", "walk_m": 180, "bikes": 2, "observed_at": "2026-05-18T08:59:20+09:00"}, "fee": {"policy_id": "A-v2", "ride_minutes": 75, "pass_minutes": 60, "extra_fee_per_person_krw": 400}, "evidence": ["c1", "A-v2"]}
+[빈 질문] 400
+  {"title": "invalid_question", "detail": "question은 1~500자 문자열이어야 해요"}
+[Agent를 직접 부름] 403
+  {"title": "forbidden", "detail": "Core만 부를 수 있어요"}
+[Agent가 느림] 504
+  {"title": "agent_timeout", "detail": "제한 시간 안에 답을 받지 못했어요"}
+[Agent가 꺼짐] 503
+  {"title": "agent_unavailable", "detail": "답변 서비스에 연결할 수 없어요"}
+{"seq": 1, "request_id": "req-cefa5222", "run_id": "run-f7df2118", "event": "request_received", "user_text_len": 95, "user_text_sha256": "4f554fd68ad1"}
+{"seq": 2, "request_id": "req-cefa5222", "run_id": "run-f7df2118", "event": "model_replied", "model_call": 1, "finish_reason": "tool_calls", "tool_calls": 2}
+{"seq": 3, "request_id": "req-cefa5222", "run_id": "run-f7df2118", "event": "tool_proposed", "call_id": "c1", "name": "find_station", "by": "model", "args": "{\"origin\": \"GARAM_EXIT_2\", \"max_walk_m\": 500, \"min_bikes\": 2}"}
+{"seq": 4, "request_id": "req-cefa5222", "run_id": "run-f7df2118", "event": "tool_succeeded", "call_id": "c1", "name": "find_station", "status": "found", "station_id": "S03", "station_name": "도서관", "walk_m": 180, "bikes": 2, "observed_at": "2026-05-18T08:59:20+09:00"}
+{"seq": 5, "request_id": "req-cefa5222", "run_id": "run-f7df2118", "event": "tool_proposed", "call_id": "c2", "name": "quote_overage_fee", "by": "model", "args": "{\"pass_minutes\": 60, \"ride_minutes\": 75}"}
+{"seq": 6, "request_id": "req-cefa5222", "run_id": "run-f7df2118", "event": "policy_resolved", "policy_id": "A-v2"}
+{"seq": 7, "request_id": "req-cefa5222", "run_id": "run-f7df2118", "event": "fee_calculated", "units": 2, "extra_fee_per_person_krw": 400}
+{"seq": 8, "request_id": "req-cefa5222", "run_id": "run-f7df2118", "event": "tool_succeeded", "call_id": "c2", "name": "quote_overage_fee", "status": "ok", "policy_id": "A-v2", "ride_minutes": 75, "pass_minutes": 60, "extra_fee_per_person_krw": 400}
+{"seq": 9, "request_id": "req-cefa5222", "run_id": "run-f7df2118", "event": "model_replied", "model_call": 2, "finish_reason": "stop", "tool_calls": 0}
+{"seq": 10, "request_id": "req-cefa5222", "run_id": "run-f7df2118", "event": "run_stopped", "reason": "answered", "model_calls": 2, "tool_calls": 2}
+{"seq": 11, "request_id": "req-cefa5222", "run_id": "run-f7df2118", "event": "answer_checked", "outcome": "complete", "evidence": ["c1", "A-v2"], "extra_fee_per_person_krw": 400}
+{"seq": 12, "request_id": "req-cefa5222", "run_id": "run-f7df2118", "event": "answer_returned", "chars": 146}
+{"request_id": "req-cefa5222", "event": "caller_gone"}

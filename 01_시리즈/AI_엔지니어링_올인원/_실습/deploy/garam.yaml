@@ -1,0 +1,135 @@
+# 19장: GPU 없이 확인하는 배치예요. Core 2개, Agent 1개, 모의 모델 서버 1개를 띄워요.
+# 적용: kubectl apply -f deploy/garam.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: garam
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: Secret
+metadata: {name: garam-internal, namespace: garam}
+stringData:
+  # 바꿔야 할 값이에요. 실제 값은 저장소에 넣지 말고 비밀 관리 도구에서 가져오세요.
+  token: change-me-local-only
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: core, namespace: garam}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: core}}
+  template:
+    metadata: {labels: {app: core}}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 40   # 요청 제한 시간(25초)보다 길어야 해요
+      securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: core
+          image: garam-lab:1
+          args: ["python3", "-m", "garam.http_api", "core", "--host", "0.0.0.0", "--port", "8080",
+                 "--agent-url", "http://agent:8081", "--drain-seconds", "5"]
+          ports: [{containerPort: 8080}]
+          env:
+            - name: GARAM_INTERNAL_TOKEN
+              valueFrom: {secretKeyRef: {name: garam-internal, key: token}}
+          resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {memory: 256Mi}}
+          readinessProbe: {httpGet: {path: /ready, port: 8080}, periodSeconds: 2}
+          livenessProbe: {httpGet: {path: /health, port: 8080}, periodSeconds: 10}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: core, namespace: garam}
+spec:
+  selector: {app: core}
+  ports: [{port: 8080}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: agent, namespace: garam}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: agent}}
+  template:
+    metadata: {labels: {app: agent}}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 40
+      securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: agent
+          image: garam-lab:1
+          args: ["python3", "-m", "garam.http_api", "agent", "--host", "0.0.0.0", "--port", "8081",
+                 "--model-url", "http://model:8000/v1", "--model", "mock", "--drain-seconds", "5"]
+          ports: [{containerPort: 8081}]
+          env:
+            - name: GARAM_INTERNAL_TOKEN
+              valueFrom: {secretKeyRef: {name: garam-internal, key: token}}
+          resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {memory: 256Mi}}
+          readinessProbe: {httpGet: {path: /ready, port: 8081}, periodSeconds: 2}
+          livenessProbe: {httpGet: {path: /health, port: 8081}, periodSeconds: 10}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: agent, namespace: garam}
+spec:
+  selector: {app: agent}
+  ports: [{port: 8081}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: model, namespace: garam}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: model}}
+  template:
+    metadata: {labels: {app: model}}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 40
+      securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: mock-model
+          image: garam-lab:1
+          # --load-seconds는 모델을 올리는 시간을 흉내 내요.
+          args: ["python3", "-m", "steps.mock_openai_server", "--host", "0.0.0.0", "--port", "8000",
+                 "--slots", "2", "--load-seconds", "15", "--drain-seconds", "5"]
+          ports: [{containerPort: 8000}]
+          resources: {requests: {cpu: 50m, memory: 64Mi}, limits: {memory: 256Mi}}
+          # 적재가 끝날 때까지 다른 프로브를 멈춰요: 최대 2초 x 60번 = 120초
+          startupProbe: {httpGet: {path: /ready, port: 8000}, periodSeconds: 2, failureThreshold: 60}
+          readinessProbe: {httpGet: {path: /ready, port: 8000}, periodSeconds: 2}
+          livenessProbe: {httpGet: {path: /health, port: 8000}, periodSeconds: 10}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: model, namespace: garam}
+spec:
+  selector: {app: model}
+  ports: [{port: 8000}]
+---
+# 모델 서버는 Agent만, Agent는 Core만 부를 수 있어요. 네트워크 플러그인이 지원해야 적용돼요.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: model-from-agent, namespace: garam}
+spec:
+  podSelector: {matchLabels: {app: model}}
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{podSelector: {matchLabels: {app: agent}}}]
+      ports: [{port: 8000}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: agent-from-core, namespace: garam}
+spec:
+  podSelector: {matchLabels: {app: agent}}
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{podSelector: {matchLabels: {app: core}}}]
+      ports: [{port: 8081}]

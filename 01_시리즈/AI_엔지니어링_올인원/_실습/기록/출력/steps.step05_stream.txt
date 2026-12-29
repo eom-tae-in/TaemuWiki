@@ -1,0 +1,14 @@
+[1] 스트리밍 응답의 원문
+200 text/event-stream
+data: {"id": "mock-1", "created": 0, "model": "mock", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"role": "assistant", "content": ""}, "finish_reason": null}]}
+data: {"id": "mock-1", "created": 0, "model": "mock", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": "모의"}, "finish_reason": null}]}
+data: {"id": "mock-1", "created": 0, "model": "mock", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": " 답"}, "finish_reason": null}]}
+data: {"id": "mock-1", "created": 0, "model": "mock", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {"content": "변이"}, "finish_reason": null}]}
+data: {"id": "mock-1", "created": 0, "model": "mock", "object": "chat.completion.chunk", "choices": [{"index": 0, "delta": {}, "finish_reason": "length"}]}
+data: [DONE]
+
+[2] 세 조각만 읽고 연결을 끊기
+읽은 조각: 3 | 서버에서 실행 중인 요청: 0
+
+[3] 형식이 틀린 요청
+400 {"error": {"message": "messages가 필요해요"}}

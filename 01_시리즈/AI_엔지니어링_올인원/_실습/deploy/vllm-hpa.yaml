@@ -1,0 +1,17 @@
+# 19장: 대기 요청 수로 vLLM을 늘리는 예예요. [미실행: 형식만 kubectl apply --dry-run=server로 확인했어요]
+# Prometheus의 값을 Kubernetes에 전해 주는 어댑터가 따로 있어야 해요.
+# 늘어난 Pod가 들어갈 GPU 노드가 없으면 Pending으로 남아요. 노드 자동 증설도 함께 정하세요.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: {name: vllm, namespace: garam}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: vllm}
+  minReplicas: 1        # 0으로 하면 첫 사용자가 적재 시간을 모두 기다려요
+  maxReplicas: 3        # <가진 GPU 수나 예산을 넘지 않게>
+  metrics:
+    - type: Pods
+      pods:
+        metric: {name: vllm_num_requests_waiting}   # <어댑터가 붙인 이름>
+        target: {type: AverageValue, averageValue: "4"}
+  behavior:
+    scaleDown: {stabilizationWindowSeconds: 900}    # 적재가 느리니 천천히 줄여요

@@ -1,0 +1,8 @@
+$ python3 -m evals.ci; echo "종료 코드 $?"
+사례 20건: 통과
+종료 코드 0
+
+$ python3 -m evals.ci; echo "종료 코드 $?"   # garam/domain.py의 120을 121로 바꾼 뒤
+사례 20건: 막음
+  새로 깨진 사례 E03
+종료 코드 1

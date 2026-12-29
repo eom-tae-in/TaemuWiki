@@ -1,0 +1,11 @@
+{
+  "note": "교육용 합성 데이터예요. 실제 지자체의 요금, 위치, 자전거 수와 관계없어요.",
+  "origin": "GARAM_EXIT_2",
+  "stations": [
+    {"region": "CITY_A", "id": "S01", "name": "역앞", "walk_m": 80, "bikes": 4, "observed_at": "2026-05-18T08:56:30+09:00"},
+    {"region": "CITY_A", "id": "S02", "name": "북문", "walk_m": 120, "bikes": 1, "observed_at": "2026-05-18T08:59:50+09:00"},
+    {"region": "CITY_A", "id": "S03", "name": "도서관", "walk_m": 180, "bikes": 2, "observed_at": "2026-05-18T08:59:20+09:00"},
+    {"region": "CITY_A", "id": "S04", "name": "중앙공원", "walk_m": 240, "bikes": 5, "observed_at": "2026-05-18T08:59:55+09:00"},
+    {"region": "CITY_B", "id": "B01", "name": "강변", "walk_m": 50, "bikes": 8, "observed_at": "2026-05-18T08:59:59+09:00"}
+  ]
+}

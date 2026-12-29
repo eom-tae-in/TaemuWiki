@@ -1,0 +1,56 @@
+# 19장: 자체 모델을 GPU 한 장에 올리는 예예요. [미실행: GPU가 있는 클러스터가 필요해요]
+# 형식은 kubectl apply --dry-run=server로 확인했어요. 바꿔야 할 값은 <...>로 적었어요.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: model-files, namespace: garam}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 20Gi}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: vllm, namespace: garam}
+spec:
+  replicas: 1
+  # GPU가 남아 있지 않으면 새 Pod를 먼저 띄우는 방식은 영원히 기다려요.
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: vllm}}
+  template:
+    metadata: {labels: {app: vllm}}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 120   # --shutdown-timeout(60초)보다 길어야 해요
+      securityContext: {runAsNonRoot: true, runAsUser: 2000, runAsGroup: 0, fsGroup: 0, seccompProfile: {type: RuntimeDefault}}
+      nodeSelector: {accelerator: gpu-a}            # <노드에 붙인 GPU 종류 라벨>
+      tolerations: [{key: nvidia.com/gpu, operator: Exists, effect: NoSchedule}]
+      volumes:
+        - {name: models, persistentVolumeClaim: {claimName: model-files}}
+        - {name: shm, emptyDir: {medium: Memory, sizeLimit: 2Gi}}
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:v0.35.0
+          args: ["/models/Qwen3-1.7B", "--served-model-name", "Qwen/Qwen3-1.7B",
+                 "--max-model-len", "8192", "--enable-auto-tool-choice",
+                 "--tool-call-parser", "hermes", "--reasoning-parser", "qwen3",
+                 # 기본값 0은 종료 신호에 처리 중인 요청을 바로 끊어요
+                 "--shutdown-timeout", "60"]
+          ports: [{containerPort: 8000}]
+          resources:
+            requests: {cpu: "4", memory: 16Gi}
+            limits: {memory: 24Gi, nvidia.com/gpu: "1"}   # GPU는 limits에 정수로 적어요
+          volumeMounts:
+            - {name: models, mountPath: /models, readOnly: true}
+            - {name: shm, mountPath: /dev/shm}
+          # 모델 적재를 기다려요: 최대 10초 x 60번 = 10분
+          startupProbe: {httpGet: {path: /health, port: 8000}, periodSeconds: 10, failureThreshold: 60}
+          # /health_generate는 모델이 실제로 계산할 수 있는지까지 봐요(기본 20초 기다림)
+          readinessProbe: {httpGet: {path: /health_generate, port: 8000}, periodSeconds: 10, timeoutSeconds: 25}
+          livenessProbe: {httpGet: {path: /health, port: 8000}, periodSeconds: 20, timeoutSeconds: 5, failureThreshold: 6}
+          securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: vllm, namespace: garam}
+spec:
+  selector: {app: vllm}
+  ports: [{port: 8000}]

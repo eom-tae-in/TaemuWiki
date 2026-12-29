@@ -1,0 +1,26 @@
+CREATE EXTENSION
+DROP TABLE
+CREATE TABLE
+[1] 거르지 않은 상위 3개
+     chunk_id     | cosine 
+------------------+--------
+ A-v1#초과요금    |  0.806
+ B-v1#초과요금    |  0.773
+ A-v2#추가 이용료 |  0.682
+(3 rows)
+
+[2] 지역과 유효기간을 먼저 거른 상위 3개
+     chunk_id     | cosine 
+------------------+--------
+ A-v2#추가 이용료 |  0.682
+ A-v2#이용권      |  0.551
+ A-v2#반납        |  0.474
+(3 rows)
+
+[3] HNSW 색인 만들기
+CREATE INDEX
+ extversion 
+------------
+ 1.0.0
+(1 row)
+

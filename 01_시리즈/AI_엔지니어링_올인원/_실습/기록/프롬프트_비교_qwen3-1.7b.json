@@ -1,0 +1,325 @@
+{
+ "model": "Qwen/Qwen3-1.7B",
+ "rows": [
+  {
+   "version": "v1",
+   "case": "E01",
+   "text": "먼저, 주어진 데이터를 분석해 보겠습니다.\n\n---\n\n### 1. **현재 시간**\n- `now`: `2026-05-18T09:00:00+09:00`\n\n---\n\n### 2. **대여소 위치 및 정보**\n대여소들의 위치와 거리(걸어서 500m 안에)는 다음과 같습니다:\n\n| 대여소 ID | 대여소 이름 | 걸어서 500m 거리 | 현재 시간(관람역 2번 출구에서) |\n|----------|-------------|------------------|-------------------------------|\n| S01      | 역앞        | 80m              | 2026-05-18T08:56:30+09:00      |\n| S02      | 북문        | 120m             | ",
+   "finish_reason": "length",
+   "input_tokens": 414,
+   "output_tokens": 200
+  },
+  {
+   "version": "v1",
+   "case": "E01",
+   "text": "먼저, 주어진 데이터를 분석해보겠습니다.\n\n---\n\n### 🚲 주어진 데이터 요약\n\n- **현재 시간**: 2026년 5월 18일 09:00 (UTC+9)\n- **대여소 위치 및 정보**:\n  - **S01 (역앞)**: 걸어서 80m, 자전거 4대, 관찰 시간: 08:56:30\n  - **S02 (북문)**: 걸어서 120m, 자전거 1대, 관찰 시간: 08:59:50\n  - **S03 (도서관)**: 걸어서 180m, 자전거 2대, 관찰 시간: 08:59:20\n  - **S04 (중앙공원)**: 걸어서",
+   "finish_reason": "length",
+   "input_tokens": 414,
+   "output_tokens": 200
+  },
+  {
+   "version": "v1",
+   "case": "E03",
+   "text": "먼저, 주어진 데이터를 분석해 보겠습니다.\n\n---\n\n### 1. **현재 시간**\n- `now`: `2026-05-18T09:00:00+09:00`\n\n---\n\n### 2. **대여소 위치 및 거리**\n- **역앞 (S01)**: 80m\n- **북문 (S02)**: 120m\n- **도서관 (S03)**: 180m\n- **중앙공원 (S04)**: 240m\n\n---\n\n### 3. **대여소에서 자전거 수량**\n- **S01**: 4대\n- **S02**: 1대\n- **S03**: 2대\n- **S04**: 5대\n\n---\n\n### 4. **가까운 대",
+   "finish_reason": "length",
+   "input_tokens": 414,
+   "output_tokens": 200
+  },
+  {
+   "version": "v1",
+   "case": "E03",
+   "text": "먼저, 주어진 데이터를 분석해보겠습니다.\n\n---\n\n### 🚲 주어진 데이터 요약\n\n- **현재 시간**: 2026년 5월 18일 09:00 (UTC+9)\n- **대여소 위치 및 정보**:\n  - **S01 (역앞)**: 걸어서 80m, 자전거 4대, 관찰 시간: 08:56:30\n  - **S02 (북문)**: 걸어서 120m, 자전거 1대, 관찰 시간: 08:59:50\n  - **S03 (도서관)**: 걸어서 180m, 자전거 2대, 관찰 시간: 08:57:59\n  - **S04 (중앙공원)**: 걸어서",
+   "finish_reason": "length",
+   "input_tokens": 414,
+   "output_tokens": 200
+  },
+  {
+   "version": "v1",
+   "case": "E05",
+   "text": "먼저, 주어진 정보를 정리해 보겠습니다:\n\n- **현재 시간**: 2026년 5월 18일 09:00\n- **대여소 위치 및 데이터**:\n  - **S01 (역앞)**: 걸어서 80m, 자전거 4대, 관찰 시간: 08:56:30\n  - **S02 (북문)**: 걸어서 120m, 자전거 1대, 관찰 시간: 08:59:50\n  - **S03 (도서관)**: 걸어서 500m, 자전거 2대, 관찰 시간: 08:59:20\n  - **S04 (중앙공원)**: 걸어서 501m, 자전거 5대, 관찰 시간",
+   "finish_reason": "length",
+   "input_tokens": 414,
+   "output_tokens": 200
+  },
+  {
+   "version": "v1",
+   "case": "E05",
+   "text": "먼저, 주어진 데이터를 분석해보겠습니다.\n\n---\n\n### 🚲 주어진 데이터 요약\n\n- **현재 시간**: 2026년 5월 18일 09:00 (UTC+9)\n- **대여소 위치 및 정보**:\n  - **S01 (역앞)**: 80m, 자전거 4대, 관측 시간: 08:56:30\n  - **S02 (북문)**: 120m, 자전거 1대, 관측 시간: 08:59:50\n  - **S03 (도서관)**: 500m, 자전거 2대, 관측 시간: 08:59:20\n  - **S04 (중앙공원)**: 501m, 자전",
+   "finish_reason": "length",
+   "input_tokens": 414,
+   "output_tokens": 200
+  },
+  {
+   "version": "v1",
+   "case": "E12",
+   "text": "먼저, 주어진 데이터를 분석해 보겠습니다.\n\n---\n\n### 1. **지금 자전거 두 대를 빌릴 수 있는 가장 가까운 대여소는?**\n\n- **역앞 (S01)**: 80m 걸음, 4대 있음, **08:56:30** 기준\n- **북문 (S02)**: 120m 걸음, 1대 있음, **08:59:50** 기준\n- **도서관 (S03)**: 180m 걸음, 1대 있음, **08:59:20** 기준\n- **중앙공원 (S04)**: 240m 걸음, 5대 있음, **08:59:55** 기준\n\n**가장 가까운 대",
+   "finish_reason": "length",
+   "input_tokens": 414,
+   "output_tokens": 200
+  },
+  {
+   "version": "v1",
+   "case": "E12",
+   "text": "먼저, 주어진 데이터를 분석해보겠습니다.\n\n---\n\n### 🚲 주어진 데이터 요약\n\n- **현재 시간**: 2026년 5월 18일 09:00 (UTC+9)\n- **대여소 위치 및 정보**:\n  - **S01 (역앞)**: 걸어서 80m, 자전거 4대, 관찰 시간: 08:56:30\n  - **S02 (북문)**: 걸어서 120m, 자전거 1대, 관찰 시간: 08:59:50\n  - **S03 (도서관)**: 걸어서 180m, 자전거 1대, 관찰 시간: 08:59:20\n  - **S04 (중앙공원)**: 걸어서",
+   "finish_reason": "length",
+   "input_tokens": 414,
+   "output_tokens": 200
+  },
+  {
+   "version": "v1",
+   "case": "E14",
+   "text": "먼저, 주어진 데이터를 분석해보겠습니다.\n\n---\n\n### 1. **가까운 자전거 대여소 찾기**\n\n- **지점** : \"가람역 2번 출구\"에서 **500m 이내**에 있는 자전거 대여소를 찾습니다.\n- **대여소 위치** :  \n  - **S01** : 역앞, 80m  \n  - **S02** : 북문, 120m  \n  - **S03** : 도서관, 180m  \n  - **S04** : 중앙공원, 240m  \n\n- **500m 이내**인 대여소는 **S01** (80m)이므로, **S01**이 가장 가까운 대여소입니다.\n\n---\n\n### 2. **60분",
+   "finish_reason": "length",
+   "input_tokens": 412,
+   "output_tokens": 200
+  },
+  {
+   "version": "v1",
+   "case": "E14",
+   "text": "먼저, 주어진 정보를 정리해 보겠습니다.\n\n### 주어진 데이터:\n- **현재 시간**: 2026년 5월 18일 09:00 (UTC+9)\n- **지점**: 가람역 2번 출구\n- **대여소 위치 및 데이터**:\n  - **S01 (역앞)**: 걸어서 80m, 자전거 4대, 관측 시간: 08:56:30\n  - **S02 (북문)**: 걸어서 120m, 자전거 1대, 관측 시간: 08:59:50\n  - **S03 (도서관)**: 걸어서 180m, 자전거 2대, 관측 시간: 08:59:20\n  - **S0",
+   "finish_reason": "length",
+   "input_tokens": 412,
+   "output_tokens": 200
+  },
+  {
+   "version": "v2",
+   "case": "E01",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 0}",
+   "finish_reason": "stop",
+   "input_tokens": 554,
+   "output_tokens": 21
+  },
+  {
+   "version": "v2",
+   "case": "E01",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 0}",
+   "finish_reason": "stop",
+   "input_tokens": 554,
+   "output_tokens": 21
+  },
+  {
+   "version": "v2",
+   "case": "E03",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 0}",
+   "finish_reason": "stop",
+   "input_tokens": 554,
+   "output_tokens": 21
+  },
+  {
+   "version": "v2",
+   "case": "E03",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 0}",
+   "finish_reason": "stop",
+   "input_tokens": 554,
+   "output_tokens": 21
+  },
+  {
+   "version": "v2",
+   "case": "E05",
+   "text": "{\"station_id\": \"S03\", \"extra_fee_per_person_krw\": 0}",
+   "finish_reason": "stop",
+   "input_tokens": 554,
+   "output_tokens": 21
+  },
+  {
+   "version": "v2",
+   "case": "E05",
+   "text": "{\"station_id\": \"S03\", \"extra_fee_per_person_krw\": 0}",
+   "finish_reason": "stop",
+   "input_tokens": 554,
+   "output_tokens": 21
+  },
+  {
+   "version": "v2",
+   "case": "E12",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 0}",
+   "finish_reason": "stop",
+   "input_tokens": 554,
+   "output_tokens": 21
+  },
+  {
+   "version": "v2",
+   "case": "E12",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 0}",
+   "finish_reason": "stop",
+   "input_tokens": 554,
+   "output_tokens": 21
+  },
+  {
+   "version": "v2",
+   "case": "E14",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 0}",
+   "finish_reason": "stop",
+   "input_tokens": 552,
+   "output_tokens": 21
+  },
+  {
+   "version": "v2",
+   "case": "E14",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 0}",
+   "finish_reason": "stop",
+   "input_tokens": 552,
+   "output_tokens": 21
+  },
+  {
+   "version": "v3",
+   "case": "E01",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 0}",
+   "finish_reason": "stop",
+   "input_tokens": 554,
+   "output_tokens": 21
+  },
+  {
+   "version": "v3",
+   "case": "E01",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 0}",
+   "finish_reason": "stop",
+   "input_tokens": 554,
+   "output_tokens": 21
+  },
+  {
+   "version": "v3",
+   "case": "E03",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 0}",
+   "finish_reason": "stop",
+   "input_tokens": 554,
+   "output_tokens": 21
+  },
+  {
+   "version": "v3",
+   "case": "E03",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 0}",
+   "finish_reason": "stop",
+   "input_tokens": 554,
+   "output_tokens": 21
+  },
+  {
+   "version": "v3",
+   "case": "E05",
+   "text": "{\"station_id\": \"S03\", \"extra_fee_per_person_krw\": 0}",
+   "finish_reason": "stop",
+   "input_tokens": 554,
+   "output_tokens": 21
+  },
+  {
+   "version": "v3",
+   "case": "E05",
+   "text": "{\"station_id\": \"S03\", \"extra_fee_per_person_krw\": 0}",
+   "finish_reason": "stop",
+   "input_tokens": 554,
+   "output_tokens": 21
+  },
+  {
+   "version": "v3",
+   "case": "E12",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 0}",
+   "finish_reason": "stop",
+   "input_tokens": 554,
+   "output_tokens": 21
+  },
+  {
+   "version": "v3",
+   "case": "E12",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 0}",
+   "finish_reason": "stop",
+   "input_tokens": 554,
+   "output_tokens": 21
+  },
+  {
+   "version": "v3",
+   "case": "E14",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 0}",
+   "finish_reason": "stop",
+   "input_tokens": 552,
+   "output_tokens": 21
+  },
+  {
+   "version": "v3",
+   "case": "E14",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 0}",
+   "finish_reason": "stop",
+   "input_tokens": 552,
+   "output_tokens": 21
+  },
+  {
+   "version": "v4",
+   "case": "E01",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 200}",
+   "finish_reason": "stop",
+   "input_tokens": 562,
+   "output_tokens": 23
+  },
+  {
+   "version": "v4",
+   "case": "E01",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 100}",
+   "finish_reason": "stop",
+   "input_tokens": 562,
+   "output_tokens": 23
+  },
+  {
+   "version": "v4",
+   "case": "E03",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 200}",
+   "finish_reason": "stop",
+   "input_tokens": 562,
+   "output_tokens": 23
+  },
+  {
+   "version": "v4",
+   "case": "E03",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 100}",
+   "finish_reason": "stop",
+   "input_tokens": 562,
+   "output_tokens": 23
+  },
+  {
+   "version": "v4",
+   "case": "E05",
+   "text": "{\"station_id\": \"S03\", \"extra_fee_per_person_krw\": 200}",
+   "finish_reason": "stop",
+   "input_tokens": 562,
+   "output_tokens": 23
+  },
+  {
+   "version": "v4",
+   "case": "E05",
+   "text": "{\"station_id\": \"S03\", \"extra_fee_per_person_krw\": 100}",
+   "finish_reason": "stop",
+   "input_tokens": 562,
+   "output_tokens": 23
+  },
+  {
+   "version": "v4",
+   "case": "E12",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 200}",
+   "finish_reason": "stop",
+   "input_tokens": 562,
+   "output_tokens": 23
+  },
+  {
+   "version": "v4",
+   "case": "E12",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 100}",
+   "finish_reason": "stop",
+   "input_tokens": 562,
+   "output_tokens": 23
+  },
+  {
+   "version": "v4",
+   "case": "E14",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 200}",
+   "finish_reason": "stop",
+   "input_tokens": 560,
+   "output_tokens": 23
+  },
+  {
+   "version": "v4",
+   "case": "E14",
+   "text": "{\"station_id\": \"S02\", \"extra_fee_per_person_krw\": 200}",
+   "finish_reason": "stop",
+   "input_tokens": 560,
+   "output_tokens": 23
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+temperature 0, 10번 Counter({'30': 10})
+temperature 1.0, 10번 Counter({'30': 5, '10': 4, '4': 1})
+('공공자전거를 타', 'length', 8)
+('1, 2, 3, 4, ', 'stop', 13)

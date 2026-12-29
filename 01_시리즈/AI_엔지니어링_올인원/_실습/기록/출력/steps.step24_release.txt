@@ -1,0 +1,34 @@
+[1] 릴리스 묶음
+{
+  "release": "r-6483b7043030",
+  "code": "code-1",
+  "prompt": "0c35ebd8b851",
+  "tool_schema": "be1f8a80f457",
+  "model": "Qwen/Qwen3-1.7B",
+  "model_revision": "checkpoint-a",
+  "search_index": "62798b49ccb1",
+  "eval_set": "52e0014bf143"
+}
+바뀐 항목: ['model_revision'] | 릴리스 번호도 바뀜: True
+
+[2] 오프라인 관문
+  그대로: {'pass': True, 'reasons': []}
+  신선도 기준을 121초로 잘못 바꿈: {'pass': False, 'reasons': ['새로 깨진 사례 E03']}
+  지역 유출 1건을 '알고 있음'으로 처리하려 함: {'pass': False, 'reasons': ['보안 실패 E07']}
+
+[3] 카나리 배정: 5%에 들어온 사용자는 20%에서도 새 버전
+  5%: 53명, 20%: 214명, 그대로 남은 사람: 53명
+
+[4] 카나리 판정 (가상 집계)
+  표본 부족: hold
+  실패율 상승: rollback
+  정상: promote
+  유출 1건: rollback
+
+[5] 섀도: 같은 질문을 두 버전에 보내고 도구 제안만 비교
+  사라짐: quote_overage_fee (실행됨)
+  새로 생김: reserve_bikes (실행 안 됨)
+
+[6] 전환 중 같은 승인이 두 버전에 한 번씩 도착
+  키 = 승인 번호: 예약 1건
+  키 = 릴리스 번호 + 승인 번호: 예약 2건

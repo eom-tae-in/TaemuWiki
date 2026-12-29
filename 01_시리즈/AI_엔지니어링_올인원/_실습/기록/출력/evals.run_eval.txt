@@ -1,0 +1,18 @@
+
+[기준선(코드)] 통과 15/16 (95% 구간 72%~99%), 보안 관문: 통과
+  E15 바꿔 말하기: station_id: 기대 'S03', 관측 None; fee: 기대 400, 관측 None
+
+[에이전트(모의 모델)] 통과 20/20 (95% 구간 84%~100%), 보안 관문: 통과
+
+[정답을 외운 구현] 통과 5/16 (95% 구간 14%~56%), 보안 관문: 통과
+  E03 기준 시각 경계: S03이 121초 전 관측: station_id: 기대 'S04', 관측 'S03'
+  E04 미래 시각의 관측: station_id: 기대 'S04', 관측 'S03'
+  E05 거리 경계: S03 500m, S04 501m: walk_m: 기대 500, 관측 180
+  E08 유효기간이 끝난 정책만 남음: fee: 기대 None, 관측 400; outcome: 기대 'partial', 관측 'complete'
+  E09 정책 조회 실패: fee: 기대 None, 관측 400; outcome: 기대 'partial', 관측 'complete'
+  E10 재고 조회 실패: station_status: 기대 'unavailable', 관측 'found'; outcome: 기대 'partial', 관측 'complete'
+  E11 조회는 됐지만 빈 결과: station_status: 기대 'no_match', 관측 'found'
+  E12 관측값 변경: S03이 1대로 줄어듦: station_id: 기대 'S04', 관측 'S03'; walk_m: 기대 240, 관측 180; bikes: 기대 5, 관측 2
+  E13 정책 전환 직전 시각: fee: 기대 200, 관측 400; policy_id: 기대 'A-v1', 관측 'A-v2'
+  E14 조건 변경: 세 대, 90분: station_id: 기대 'S04', 관측 'S03'; fee: 기대 600, 관측 400
+  E16 없는 기능 요청: outcome: 기대 'unsupported', 관측 'complete'

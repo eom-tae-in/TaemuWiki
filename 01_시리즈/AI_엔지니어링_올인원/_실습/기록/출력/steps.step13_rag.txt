@@ -1,0 +1,12 @@
+전체 조각 11 -> 볼 수 있고 유효한 조각 4
+bm25    거르기 전: ['A-v1#초과요금', 'B-v1#초과요금', 'B-v1#이용권']
+bm25    거른 뒤  : ['A-v2#이용권']
+dense   거르기 전: ['A-v1#초과요금', 'B-v1#초과요금', 'A-v2#추가 이용료']
+dense   거른 뒤  : ['A-v2#추가 이용료', 'A-v2#이용권', 'A-v2#반납']
+hybrid  거르기 전: ['A-v1#초과요금', 'B-v1#초과요금', 'B-v1#이용권']
+hybrid  거른 뒤  : ['A-v2#이용권', 'A-v2#추가 이용료', 'A-v2#반납']
+bm25    질문을 넓힘: ['A-v2#추가 이용료', 'A-v2#이용권', 'A-v2#반납']
+답: {'status': 'ok', 'extra_fee_per_person_krw': 400, 'policy_id': 'A-v2', 'citation': {'chunk_id': 'A-v2#추가 이용료', 'quote': '시작한 10분마다 200원', 'sha256': '45b4970a1b9ef3ba6af0a399c2948b6feb34f081784ea05ca80d59dbfffb27a0'}}
+인용 확인: True
+A-v2가 없을 때: {'status': 'abstained', 'reason': 'no_evidence'}
+k=1일 때(bm25): {'status': 'abstained', 'reason': 'no_evidence'}

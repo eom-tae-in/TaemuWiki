@@ -1,0 +1,21 @@
+환경: Kubernetes v1.38.0의 etcd, kube-apiserver, kube-scheduler, kube-controller-manager만 실행 (2026-12-23)
+노드 2개는 API로 등록한 흉내예요. kubelet이 없어서 컨테이너는 실행되지 않고 Pod는 Pending으로 남아요.
+  cpu-1: cpu 8, memory 64Gi, nvidia.com/gpu 0
+  gpu-1: cpu 8, memory 64Gi, nvidia.com/gpu 1, 라벨 accelerator=gpu-a, taint nvidia.com/gpu:NoSchedule
+
+[1] kubectl apply --dry-run=server -f deploy/garam.yaml, deploy/vllm-gpu.yaml
+    모든 객체가 받아들여짐. pod-security.kubernetes.io/enforce=restricted 네임스페이스에서 Pod도 생성됨.
+    같은 날 다시 확인: vllm-gpu.yaml에 --shutdown-timeout과 /health_generate를 넣고 vllm-hpa.yaml을 더한 뒤에도 모두 받아들여짐.
+
+[2] 적용 뒤 배정된 노드
+    core x2, agent, model -> cpu-1
+    vllm                  -> gpu-1
+
+[3] vllm을 2개로 늘림
+    첫 번째: gpu-1에 배정됨
+    두 번째: 노드 없음(Pending)
+    0/2 nodes are available: 1 Insufficient nvidia.com/gpu, 1 node(s) didn't match Pod's node affinity/selector.
+
+[4] replicas 1, RollingUpdate(maxSurge 1, maxUnavailable 0)로 바꾸고 Pod 템플릿 수정
+    이전 Pod: gpu-1에 그대로 남음
+    새 Pod  : 노드 없음(Pending) -> 배포가 진행되지 않음

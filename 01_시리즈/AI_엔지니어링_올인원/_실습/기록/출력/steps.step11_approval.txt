@@ -1,0 +1,10 @@
+forbidden         | 변경 0건 | 권한 없는 사용자
+unknown_tool      | 변경 0건 | 없는 도구
+invalid_arguments | 변경 0건 | 99대 요청
+approval_required | 변경 0건 | 승인 전
+approval_denied   | 변경 0건 | 사용자가 거절
+approval_required | 변경 0건 | 승인한 것과 다른 인자
+invalid_arguments | 변경 0건 | 승인 뒤 재고가 바뀜
+approval_required | 변경 0건 | 승인이 만료됨
+confirmed         | 변경 1건 | 승인됨
+confirmed         | 변경 1건 | 같은 호출을 다시

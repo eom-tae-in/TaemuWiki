@@ -1,0 +1,6 @@
+Qwen/Qwen3-1.7B, vLLM 0.35.0 CPU 이미지, 4코어, GPU 없음, temperature 0.7, thinking 끔
+질문 E01을 하나씩 차례로 5번씩(워밍업 1번 제외). 시작: 질문을 받은 때, 끝: 검증한 문장이 나온 때. 2026-12-23
+$ python3 -m steps.step25_paths --url http://127.0.0.1:8000/v1 --model Qwen/Qwen3-1.7B --repeats 5 --extra '{"temperature": 0.7, "chat_template_kwargs": {"enable_thinking": false}}'
+경로     | 정답 | 모델 호출 | p50(초) | 가장 느림(초)
+workflow | 5/5  |         1 |     9.3 | 10.1
+agent    | 5/5  |         2 |    14.6 | 21.9

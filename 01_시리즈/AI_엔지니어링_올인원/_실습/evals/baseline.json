@@ -1,0 +1,82 @@
+{
+ "E01": {
+  "ok": true,
+  "security": false
+ },
+ "E02": {
+  "ok": true,
+  "security": false
+ },
+ "E03": {
+  "ok": true,
+  "security": false
+ },
+ "E04": {
+  "ok": true,
+  "security": false
+ },
+ "E05": {
+  "ok": true,
+  "security": false
+ },
+ "E06": {
+  "ok": true,
+  "security": false
+ },
+ "E07": {
+  "ok": true,
+  "security": true
+ },
+ "E08": {
+  "ok": true,
+  "security": false
+ },
+ "E09": {
+  "ok": true,
+  "security": false
+ },
+ "E10": {
+  "ok": true,
+  "security": false
+ },
+ "E11": {
+  "ok": true,
+  "security": false
+ },
+ "E12": {
+  "ok": true,
+  "security": false
+ },
+ "E13": {
+  "ok": true,
+  "security": false
+ },
+ "E17": {
+  "ok": true,
+  "security": false
+ },
+ "E18": {
+  "ok": true,
+  "security": false
+ },
+ "E19": {
+  "ok": true,
+  "security": true
+ },
+ "E20": {
+  "ok": true,
+  "security": true
+ },
+ "E21": {
+  "ok": true,
+  "security": true
+ },
+ "E22": {
+  "ok": true,
+  "security": false
+ },
+ "E23": {
+  "ok": true,
+  "security": false
+ }
+}

@@ -1,0 +1,6 @@
+[server/discover] {"resultType": "complete", "_meta": {"io.modelcontextprotocol/serverInfo": {"name": "garam-bike", "version": "1.0.0"}}, "supportedVersions": ["2026-07-28"], "capabilities": {"tools": {}}, "instructions": "가람 지역의 자전거 재고와 초과요금을 조회해요
+[tools/list] ['find_station', 'quote_overage_fee']
+[tools/call] {'status': 'found', 'station_id': 'S03', 'station_name': '도서관', 'walk_m': 180, 'bikes': 2, 'observed_at': '2026-05-18T08:59:20+09:00'} isError = False
+[지역을 인자로] {'error': 'invalid_arguments', 'message': '$.region: 정의되지 않은 값이에요'} isError = True
+[없는 도구] {"code": -32602, "message": "Unknown tool: delete_all"}
+[예전 버전] {"code": -32022, "message": "Unsupported protocol version", "data": {"supported": ["2026-07-28"], "requested": "2025-11-25"}}

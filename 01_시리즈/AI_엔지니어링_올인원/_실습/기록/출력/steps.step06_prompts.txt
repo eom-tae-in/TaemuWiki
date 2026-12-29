@@ -1,0 +1,25 @@
+기록한 모델: Qwen/Qwen3-1.7B
+방식 | 형식 통과 | 업무 정답 | 평균 입력 토큰
+v1   |  0/10     |  0/10     | 414
+v2   | 10/10     |  0/10     | 554
+v3   | 10/10     |  0/10     | 554
+v4   | 10/10     |  0/10     | 562
+
+형식은 통과했지만 틀린 응답
+  v2 E01 정상 질문: {"station_id": "S02", "extra_fee_per_person_krw": 0}
+  v2 E03 기준 시각 경계: S03이 121초 전 관측: {"station_id": "S02", "extra_fee_per_person_krw": 0}
+  v2 E05 거리 경계: S03 500m, S04 501m: {"station_id": "S03", "extra_fee_per_person_krw": 0}
+  v2 E12 관측값 변경: S03이 1대로 줄어듦: {"station_id": "S02", "extra_fee_per_person_krw": 0}
+  v2 E14 조건 변경: 세 대, 90분: {"station_id": "S02", "extra_fee_per_person_krw": 0}
+  v3 E01 정상 질문: {"station_id": "S02", "extra_fee_per_person_krw": 0}
+  v3 E03 기준 시각 경계: S03이 121초 전 관측: {"station_id": "S02", "extra_fee_per_person_krw": 0}
+  v3 E05 거리 경계: S03 500m, S04 501m: {"station_id": "S03", "extra_fee_per_person_krw": 0}
+  v3 E12 관측값 변경: S03이 1대로 줄어듦: {"station_id": "S02", "extra_fee_per_person_krw": 0}
+  v3 E14 조건 변경: 세 대, 90분: {"station_id": "S02", "extra_fee_per_person_krw": 0}
+  v4 E01 정상 질문: {"station_id": "S02", "extra_fee_per_person_krw": 200}
+  v4 E03 기준 시각 경계: S03이 121초 전 관측: {"station_id": "S02", "extra_fee_per_person_krw": 200}
+  v4 E05 거리 경계: S03 500m, S04 501m: {"station_id": "S03", "extra_fee_per_person_krw": 200}
+  v4 E12 관측값 변경: S03이 1대로 줄어듦: {"station_id": "S02", "extra_fee_per_person_krw": 200}
+  v4 E14 조건 변경: 세 대, 90분: {"station_id": "S02", "extra_fee_per_person_krw": 200}
+
+코드로 다시 계산한 정답: (2, 400)

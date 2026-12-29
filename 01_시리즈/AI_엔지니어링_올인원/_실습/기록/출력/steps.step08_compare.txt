@@ -1,0 +1,7 @@
+모델 호출 | 도구 호출 | 가정 시간(ms) | 결과     | 멈춘 이유   | 방식
+        0 |         2 |           160 | complete | -           | 기준선(코드만)
+        1 |         0 |           900 | failed   | answered    | 모델 한 번, 도구 없음
+        1 |         2 |          1000 | complete | answered    | 고정 워크플로
+        2 |         2 |          1960 | complete | answered    | 에이전트(한 번에 제안)
+        3 |         2 |          2860 | complete | answered    | 에이전트(하나씩 제안)
+        1 |         2 |          1000 | complete | answered    | 계획 후 실행
