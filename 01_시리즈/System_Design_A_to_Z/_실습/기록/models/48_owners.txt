@@ -1,0 +1,22 @@
+표             rental  device  events  reward  stats   notice  map     ops     쓰는 모듈
+bikes          씀      .       .       .       .       .       읽음    씀      2
+rides          씀      읽음    .       .       .       .       .       읽음    1
+ride_intents   씀      .       .       .       .       .       .       .       1
+lock_commands  씀      씀      .       .       .       .       .       .       2
+outbox         씀      .       씀      씀      .       읽음    .       .       3
+received_events.       .       .       씀      .       .       .       .       1
+grants         .       .       .       씀      .       .       .       .       1
+balances       .       .       .       씀      .       .       .       .       1
+conflicts      .       .       .       씀      .       .       .       .       1
+stations       .       읽음    .       .       .       .       읽음    읽음    0
+daily_returns  .       .       .       .       씀      .       .       .       1
+notices        .       .       .       .       .       씀      .       .       1
+delegations    .       .       .       .       .       .       .       읽음    0
+access_log     .       .       .       .       .       .       .       씀      1
+counted_returns.       .       .       .       씀      .       .       .       1
+
+코드로 부르는 모듈 (shared는 뺌)
+  device -> rental
+  reward -> events
+  stats -> events
+  notice -> events

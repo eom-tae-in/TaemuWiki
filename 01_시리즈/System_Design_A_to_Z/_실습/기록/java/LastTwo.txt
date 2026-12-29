@@ -1,0 +1,3 @@
+READ COMMITTED   B21 수리로 보냄, B22 수리로 보냄 → 남은 자전거 0대
+REPEATABLE READ  B21 수리로 보냄, B22 수리로 보냄 → 남은 자전거 0대
+SERIALIZABLE     B21 수리로 보냄, B22 거절(40001) → 남은 자전거 1대

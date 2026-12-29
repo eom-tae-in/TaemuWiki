@@ -1,0 +1,11 @@
+[추적 a로 찾은 기록]
+  trace=a0000000 region=A POST /v1/ride-intents status=202 ms=235 ride=R1
+[대여 R1로 찾은 기록]
+  trace=a0000000 region=A POST /v1/ride-intents status=202 ms=235 ride=R1
+  trace=b0000000 region=A POST /v1/ride-intents status=202 ms=12 ride=R1
+  trace=c0000000 region=A GET /v1/ride-intents/{id} status=200 ms=57 ride=R1
+  trace=d0000000 region=A POST /v1/rides/{id}/return status=202 ms=12 ride=R1
+  대여 요청  키 K1 -> R1 (한 줄)
+  장치 명령  C1, 세대 8, CONFIRMED
+  반납 사건  ride.returned 040a8a01 전달함
+  보상 원장  U1에게 200점

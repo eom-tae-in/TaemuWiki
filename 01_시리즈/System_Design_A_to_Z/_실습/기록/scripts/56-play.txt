@@ -1,0 +1,24 @@
+켜졌어요: V3
+[지도 보기]
+{"items":[{"station_id":"S1","name":"시청 앞","distance_m":265,"bikes":3,"obs
+
+[빌리기]
+HTTP/1.1 202 
+Location: /v1/ride-intents/R1
+{"ride_id":"R1","bike_id":"B17","decision":"HELD","status_url":"/v1/ride-intents
+
+[어떻게 됐나]
+{"ride_id":"R1","bike_id":"B17","state":"ACTIVE","state_since":"2026-12-24T19:38
+
+[반납하기]
+HTTP/1.1 202 
+Location: /v1/ride-intents/R1
+
+[자물쇠 잠그기]
+200 APPLIED
+
+[어떻게 됐나]
+{"ride_id":"R1","bike_id":"B17","state":"RETURNED","state_since":"2026-12-24T19:
+
+껐어요
+남은 컨테이너 0개

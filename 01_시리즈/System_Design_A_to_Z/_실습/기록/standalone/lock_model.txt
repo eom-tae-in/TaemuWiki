@@ -1,0 +1,3 @@
+after_timeout=UNKNOWN resend=REPLAY actions=1 state=ACTIVE
+late_confirmation=ignored stale_command=STALE total_actions=2
+lost_device_state=old_command_accepted

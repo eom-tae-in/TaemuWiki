@@ -1,0 +1,2 @@
+records=4 calls=5 results=[2, 1, 1] balance=1200
+PAID REPLAY REPLAY SAME_GRANT CONFLICT

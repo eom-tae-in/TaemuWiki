@@ -1,0 +1,6 @@
+[지금의 규칙. 시험 네 가지]
+  SUCCESS
+['or vector(0)'을 뺀 규칙. 켜진 뒤로 모두 5xx일 때]
+  FAILED:
+    alertname: BudgetFast, time: 5m, 
+        got:[]

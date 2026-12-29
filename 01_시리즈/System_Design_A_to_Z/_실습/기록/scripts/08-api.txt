@@ -1,0 +1,39 @@
+[처음 누름]
+lab-a-u1, 키 K1, B17  → 202    Location: /v1/ride-intents/R1
+     {"ride_id": "R1", "bike_id": "B17", "decision": "HELD", "status_url":
+      "/v1/ride-intents/R1"}
+[아직 확인 전]
+lab-a-u1, R1 조회  → 200    Cache-Control: no-store   Retry-After: 2
+     {"ride_id": "R1", "bike_id": "B17", "state": "HELD", "next_actions":
+      ["WAIT"]}
+[같은 키로 다시]
+lab-a-u1, 키 K1, B17  → 202    Location: /v1/ride-intents/R1
+     {"ride_id": "R1", "bike_id": "B17", "decision": "HELD", "status_url":
+      "/v1/ride-intents/R1"}
+[같은 키, 다른 자전거]
+lab-a-u1, 키 K1, B18  → 422 
+     {"status": 422, "title": "이 요청 키는 다른 자전거에 썼어요", "type":
+      "…/key-reused", "next_action": "USE_NEW_KEY"}
+[남이 확보한 자전거]
+lab-a-u2, 키 K2, B17  → 409 
+     {"status": 409, "title": "방금 다른 분이 확보했어요", "type":
+      "…/bike-already-held", "next_action": "FIND_ANOTHER_BIKE"}
+[없는 자전거]
+lab-a-u1, 키 K3, B99  → 404 
+     {"status": 404, "title": "이 지역에 없는 자전거예요", "type":
+      "…/bike-not-found", "next_action": "CHECK_BIKE_NUMBER"}
+[키 없음]
+lab-a-u1, 키 없음, B18  → 400 
+     {"status": 400, "title": "Idempotency-Key 헤더가 필요해요", "type":
+      "…/missing-header", "next_action": "FIX_REQUEST"}
+[남의 대여를 조회]
+lab-a-u2, R1 조회  → 404 
+     {"status": 404, "title": "그런 대여가 없어요", "type": "…/ride-not-found",
+      "next_action": "CHECK_MY_RIDES"}
+[신분증 없음]
+nobody, R1 조회  → 401    WWW-Authenticate: Bearer
+     {"title": "로그인이 필요해요", "status": 401}
+[장치가 확인한 뒤]
+lab-a-u1, R1 조회  → 200    Cache-Control: no-store
+     {"ride_id": "R1", "bike_id": "B17", "state": "ACTIVE",
+      "next_actions": ["RETURN_BIKE"]}

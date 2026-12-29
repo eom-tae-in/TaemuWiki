@@ -1,0 +1,5 @@
+lost -> HELD R1, mismatch=422, other=409, B=202
+different=[202, 409], same=one ID, rollback=503
+initial held=4 outbox=4 B20=0
+later held=5 outbox=5 B20=1
+restored held=4 outbox=4 B20=0

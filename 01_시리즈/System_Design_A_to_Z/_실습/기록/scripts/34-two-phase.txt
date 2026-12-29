@@ -1,0 +1,13 @@
+[1단계: 두 DB에 '커밋할 수 있나요?']
+  rental | R1-대여 | 준비됨
+  pay | R1-요금 | 준비됨
+[여기서 조정하던 프로그램이 꺼짐. 다른 요청이 B17을 고치려 함]
+  ERROR:  canceling statement due to lock timeout
+  2.1초 기다렸어요
+[DB 프로세스 하나를 강제로 죽여 DB가 스스로 복구하게 함]
+  복구 뒤에도 준비된 채: 2건
+  ERROR:  canceling statement due to lock timeout
+[2단계: 사람이 대여 DB부터 커밋]
+  대여 DB: B17의 주인 R1,  요금 DB: 승인 0건
+[요금 DB도 커밋]
+  요금 DB: 승인 1건

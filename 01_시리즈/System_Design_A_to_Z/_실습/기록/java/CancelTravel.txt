@@ -1,0 +1,4 @@
+[HTTP]  앱: 200ms 만에 포기
+        서버: 10/10까지 일함
+[gRPC]  앱: DEADLINE_EXCEEDED
+        서버: 2/10까지 일함

@@ -1,0 +1,5 @@
+map daily=1800000 avg=20.83/s peak=3000/s
+payload=36 MB/s db=[150, 600, 3000]/s
+mean_busy=4.5 total_pods=12 steady_pods=10
+events=2160000000 bytes replicated=6480000000 bytes
+good=99.895% bad=105 budget=100 excess=5

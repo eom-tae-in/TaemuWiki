@@ -1,0 +1,5 @@
+  table public.letters: INSERT: seq[bigint]:2 ride[text]:'R2'
+  table public.letters: INSERT: seq[bigint]:1 ride[text]:'R1'
+읽지 않은 채 쌓인 변경 기록 888 bytes
+20만 줄을 더 저장한 뒤      65 MB
+끝까지 읽은 뒤             9096 bytes

@@ -1,0 +1,6 @@
+지우기만 하면                    원본 8 HELD   캐시 7 FREE
+지운다는 소식이 사라지면              원본 8 HELD   캐시 7 FREE
+만료 시간(1초)이 지나면             원본 8 HELD   캐시 8 HELD
+더 새것만 받으면                  원본 8 HELD   캐시 8 HELD
+그런데 열쇠가 사라지면               원본 8 HELD   캐시 7 FREE
+원본을 다시 읽으면                 원본 8 HELD   캐시 8 HELD

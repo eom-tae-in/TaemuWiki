@@ -1,0 +1,8 @@
+Limit (actual time=0.028..0.033 rows=20 loops=1)
+  Buffers: shared hit=4
+  ->  Index Only Scan using mine on big_rides (actual time=0.027..0.030 rows=20 loops=1)
+        Index Cond: ((tenant_id = 'A'::text) AND (user_id = 77))
+        Heap Fetches: 0
+        Buffers: shared hit=4
+Planning Time: 0.078 ms
+Execution Time: 0.044 ms

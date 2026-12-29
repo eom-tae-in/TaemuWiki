@@ -1,0 +1,3 @@
+처음       302  보관소 MISS  Cache-Control: max-age=10  Age: []
+8초 뒤     302  보관소 HIT  Cache-Control: max-age=10  Age: []
+11초 뒤    302  보관소 EXPIRED  Cache-Control: max-age=10  Age: []

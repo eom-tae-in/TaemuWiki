@@ -1,0 +1,8 @@
+[통계가 대여의 표를 직접 읽음]
+  오늘의 통계                        A 180, B 90
+  대여가 자기 칸 이름을 바꾼 뒤      실패: column "state" does not exist
+[표마다 주인을 두고 창으로만 읽음]
+  통계가 표를 직접 읽으려 하면       실패: permission denied for table rides
+  창으로 읽으면                      A 180, B 90
+  대여가 자기 칸 이름을 바꾼 뒤      A 180, B 90
+  통계가 대여를 고치려 하면          실패: permission denied for table rides

@@ -1,0 +1,13 @@
+시험의 종료 코드 0
+[통합 프로젝트]
+  통과   경계를_지켜요
+  통과   누가_누구를_부르나
+    notice -> events
+    reward -> events
+    stats -> events
+    device -> rental
+[일부러 어긴 앱]
+  통과   어기면_잡아요
+    - Cycle detected: Slice rental -> Slice reward -> Slice rental
+    - Module 'reward'
+      depends on non-exposed type sample.rental.internal.FareTable within module 'rental'!
