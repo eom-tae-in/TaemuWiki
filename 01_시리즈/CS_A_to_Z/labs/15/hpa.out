@@ -1,0 +1,13 @@
+[CPU 사용률 목표 50%, Pod 1~6개]
+  5초: cpu: <unknown>/50%  Pod 1개
+  10초: cpu: <unknown>/50%  Pod 1개
+  16초: cpu: <unknown>/50%  Pod 1개
+  21초: cpu: <unknown>/50%  Pod 1개
+  26초: cpu: <unknown>/50%  Pod 1개
+  31초: cpu: 614%/50%  Pod 1개
+  36초: cpu: 614%/50%  Pod 1개
+  42초: cpu: 614%/50%  Pod 1개
+  47초: cpu: 223%/50%  Pod 4개
+  52초: cpu: 223%/50%  Pod 4개
+  58초: cpu: 223%/50%  Pod 4개
+  63초: cpu: 147%/50%  Pod 6개

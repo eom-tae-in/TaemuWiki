@@ -1,0 +1,10 @@
+[Service 주소와 그 뒤의 Pod 주소]
+  Service: 10.43.33.109:80
+  준비된 Pod: 10.42.0.71 10.42.0.72 10.42.0.77 
+[노드의 네트워크 규칙]  Service 주소로 가는 연결을 Pod 하나로 바꿔 보내요
+  --probability 0.33333333349 → Pod
+  --probability 0.50000000000 → Pod
+  → Pod
+[클러스터 안의 이름 풀이]
+  Name:	rental.default.svc.cluster.local
+  Address: 10.43.33.109

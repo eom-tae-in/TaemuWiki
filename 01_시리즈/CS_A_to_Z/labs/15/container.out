@@ -1,0 +1,26 @@
+[안에서 본 프로세스] 자기가 1번
+      PID USER     COMMAND
+        1 10001    sleep
+        7 10001    ps
+[밖(호스트)에서 본 같은 프로세스]
+    PID   UID COMMAND
+   6502 10001 sleep
+[커널은 하나] 안 6.18.44-fc-v5705 / 밖 6.18.44-fc-v5705
+[따로 가진 이름 공간] 번호가 다르면 다른 세상
+  pid: 안 pid:[4026532412]  밖 pid:[4026531836]
+  net: 안 net:[4026532413]  밖 net:[4026531833]
+  mnt: 안 mnt:[4026532409]  밖 mnt:[4026531832]
+  uts: 안 uts:[4026532410]  밖 uts:[4026531838]
+[JVM이 본 자원] 제한: 메모리 256MB, CPU 1.5개
+      Effective CPU Count: 2
+      CPU Quota: 150000us
+      Memory Limit: 256.00M
+[메모리 제한을 넘기면]
+  종료 코드 137, OOMKilled=true
+[이미지의 층]
+  12.3kB  COPY --chmod=755 entrypoint.sh /__cacert_ent…
+  4.1kB  RUN /bin/sh -c set -eux;     echo "Verifying…
+  265MB  RUN /bin/sh -c set -eux;     ARCH="$(dpkg --…
+  54.5MB  RUN /bin/sh -c set -eux;     apt-get update;…
+  12.3kB  umoci raw add-layer --image /home/buildd/roc…
+  117MB  umoci raw add-layer --image /home/buildd/roc…

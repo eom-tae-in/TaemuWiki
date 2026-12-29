@@ -1,0 +1,5 @@
+[Pod 3개, 풀 상한 20]  설정상 최대 60.  실제 열린 연결 60개, 그중 일하는 연결 0개
+[Pod 8개, 풀 상한 20]  설정상 최대 160. 실제 열린 연결 97개, 그중 일하는 연결 0개
+  DB의 한도 100개, 그중 관리자용 3개
+  DB가 거절한 기록 53번: FATAL:  remaining connection slots are reserved for roles with the SUPERUSER attribute
+  준비된 Pod는 8개. 앱의 준비 확인이 DB를 보지 않아서 모두 준비됨으로 보여요

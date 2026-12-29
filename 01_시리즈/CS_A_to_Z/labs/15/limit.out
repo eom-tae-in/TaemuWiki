@@ -1,0 +1,5 @@
+[CPU 100개를 요청]
+  상태: Pending
+  이유: 0/1 nodes are available: 1 Insufficient cpu.
+[메모리 한도 40Mi로 JVM 켜기]
+  OOMKilled, 종료 코드 137

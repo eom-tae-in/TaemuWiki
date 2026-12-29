@@ -1,0 +1,4 @@
+apiVersion: kubelet.config.k8s.io/v1beta1
+kind: KubeletConfiguration
+# 옛 방식(cgroup v1)만 있는 컴퓨터에서도 켜지게 해요. Docker Desktop처럼 v2라면 없어도 돼요
+failCgroupV1: false

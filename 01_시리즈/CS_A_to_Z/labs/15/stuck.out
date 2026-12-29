@@ -1,0 +1,14 @@
+[켜지지 않는 버전을 배포: 준비 확인이 있을 때]
+  error: timed out waiting for the condition
+  rental-6c6c595cfc-2knlg  준비 0/1  Running
+  rental-747dd69896-8754n  준비 1/1  Running
+  rental-747dd69896-94dsz  준비 1/1  Running
+  rental-747dd69896-fnncr  준비 1/1  Running
+  손님의 결과: 초당 1,256건, 중앙값 3ms, p99 13ms, 결과 {200=2512}
+  deployment.apps/rental rolled back
+[켜지지 않는 버전을 배포: 준비 확인이 없을 때]
+  deployment "rental" successfully rolled out
+  rental-b559797cd-bv6v2  준비 1/1  Running
+  rental-b559797cd-lbvgm  준비 1/1  Running
+  rental-b559797cd-z8j4k  준비 1/1  Running
+  손님의 결과: 초당 0건, 중앙값 0ms, p99 0ms, 결과 {SocketException=430}
