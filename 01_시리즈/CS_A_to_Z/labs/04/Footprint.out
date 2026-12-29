@@ -1,0 +1,6 @@
+int[]                      원소 하나에   4.2바이트
+ArrayList<Integer>         원소 하나에  20.7바이트
+ArrayDeque<Integer>        원소 하나에  20.9바이트
+LinkedList<Integer>        원소 하나에  40.1바이트
+HashMap<Integer,Integer>   원소 하나에  57.7바이트
+TreeMap<Integer,Integer>   원소 하나에  56.6바이트
