@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="t d" font-family="Pretendard,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif">
+<style id="pretendard">@font-face{font-family:Pretendard;font-weight:400;src:url(data:font/woff2;base64,d09GMk9UVE8AAAPcAAsAAAAABcAAAAOSAAFPGgAAAAAAAAAAAAAAAAAAAAAAAAAADYZuGyAcKgZgAEwBNgIkAw4EBgUGByAb9wQAjsK22fOxIkmGJJAkcbgJnu/3a+d+R/1j1hjSJkySd4ZmlojQtOOR6Sp1h66NyHR4+3m7f/3HNitUQoXWYSyzIuo3czuZ+ukHHszO/zX1vwOK1ii/52d+ILdo6gRryySenY7WlHoD3EQGLtNNRZFfrI2rkx47RNhOwTKYiJIYXul7Uao9R/UpOr/IvvU91WMZUszVssUyFZnNJbO7ZaoHLzSTsmuee/EOQh3gq0PsbKUlNmrZ/UrN0nOpJxH1VqsPhmt51OcYjig8vO/p6lcPnLvJqePw0PndH+o/NJ4ekqPB2thh/YsOmh6WI5/JHL/L6Hh/e2tDN3xW5TEItTnaDuboudDH0S+uMGp16Gh2XoV+EEeCkzkm+ndm4KpGh7dfpQylLojnZrUvJSLsHbbBhGHWOSMpk/8LUhHBTxT4/K5qJMwSXPzd9TigJpu0QLTzFli0Z3nYmiK8xwoSj52bOVLNRrrcYt/Mk2p+1XUJAZcqwS/oq3q4T9ZBCfuysI4FgSGvjSpYKK9SUlh3kZQXZ7oYljdAw3xmN6dRvgDWIPlNqelS9iLw+H8xO1jndTVFViEjaxoMWQFT1Nn6KkbhI5Yg/KOjqdT9H/XT+De0+pWeQw3Qk/oU+UDRVKwhrkfQZTqfHtyXJ3KmhoXTwPc2KHCy0TQUwzQnBwzhPeR8CffoiUm0gNPtdaodRVSXdBqAcRSFtZlNZ+1iDKLzMWC27kJtEFF3J3lY4IyAIXgX17lsldNpDZWrilQIlKuONbOz6w3zUe7JfCV8lDqbyj2jDRmZTERJi+XQ8lU02NhZOHeu+dmauiyYF/f59/z///qyBJ4oajBZlqv5eC/zMU9UCeZK5UFdlxJmWJUK6r65DUbQ3sKFdTFNn0E93O5ecQlROn6MNlKeH9Q37Sf60ibkoaO9ooWw/PZJfZbqzU/Ln4pGwdyp5gybqRbJgikeZAKk4lOB9PQ1acM8LBSeTOLEcA00YWyXOTc5ZhgrRtr5vOWsl0XYYLdat4FDW2G8sm3MK2GbTBzRkyJ7u8fbtmYv9/HHFdz1YZxhxeQ3jLHa7F3pKtLjYTCD5HNA7LRFJEfYw2i7j19j0Ze3SGYTrE17vOWNct3NN4+1060yVLr5c+/VRFaVX5/pYwDf8wtv7KvLHVhfWEUd4A4BXIzIkHuSpakHffS5A57rh4DXvud855Q+BrSSYbCBdTBBRxiyDQAAAA==)}@font-face{font-family:Pretendard;font-weight:700;src:url(data:font/woff2;base64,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)}</style>
+<title id="t">OR을 나누면 몇 번씩 나올까</title>
+<desc id="d">빨강 민지 두 줄, 빨강 준호, 파랑 민지, NULL 민지가 방법마다 몇 번 나오는지. UNION ALL은 겹친 줄이 두 번, UNION은 같은 줄이 합쳐지고, 단순히 제외하면 NULL 줄이 빠져요</desc>
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FFF5F5"/><path d="M0 0V7" stroke="#E03131" stroke-width="1.6" opacity=".45"/></pattern></defs>
+<rect x="1" y="1" width="718" height="318" rx="16" fill="#FBFAF7" stroke="#E7E3DA" stroke-width="1.5"/>
+<rect x="194" y="106" width="72" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="278" y="106" width="72" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="362" y="106" width="72" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="446" y="106" width="72" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="530" y="106" width="72" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="194" y="144" width="72" height="30" rx="8" fill="#FFF5F5" stroke="#E03131" stroke-width="1.5"/>
+<rect x="278" y="144" width="72" height="30" rx="8" fill="#FFF5F5" stroke="#E03131" stroke-width="1.5"/>
+<rect x="362" y="144" width="72" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="446" y="144" width="72" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="530" y="144" width="72" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="194" y="182" width="72" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="278" y="182" width="72" height="30" rx="8" fill="#FFF5F5" stroke="#E03131" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="362" y="182" width="72" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="446" y="182" width="72" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="530" y="182" width="72" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="194" y="220" width="72" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="278" y="220" width="72" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="362" y="220" width="72" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="446" y="220" width="72" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="530" y="220" width="72" height="30" rx="8" fill="#FFF5F5" stroke="#E03131" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="194" y="258" width="72" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="278" y="258" width="72" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="362" y="258" width="72" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="446" y="258" width="72" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="530" y="258" width="72" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<text x="24" y="40" font-size="19" fill="#1F2328" text-anchor="start" font-weight="700">OR을 나누면 몇 번씩 나올까</text>
+<text x="230" y="78" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">빨강</text>
+<text x="230" y="96" font-size="14" fill="#4B5563" text-anchor="middle">민지</text>
+<text x="314" y="78" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">빨강</text>
+<text x="314" y="96" font-size="14" fill="#4B5563" text-anchor="middle">민지</text>
+<text x="398" y="78" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">빨강</text>
+<text x="398" y="96" font-size="14" fill="#4B5563" text-anchor="middle">준호</text>
+<text x="482" y="78" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">파랑</text>
+<text x="482" y="96" font-size="14" fill="#4B5563" text-anchor="middle">민지</text>
+<text x="566" y="78" font-size="14" fill="#1F2328" text-anchor="middle" font-weight="700">NULL</text>
+<text x="566" y="96" font-size="14" fill="#4B5563" text-anchor="middle">민지</text>
+<text x="24" y="127" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">OR</text>
+<text x="230" y="126.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="314" y="126.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="398" y="126.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="482" y="126.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="566" y="126.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="696" y="127" font-size="16" fill="#23713A" text-anchor="end" font-weight="700">5줄</text>
+<text x="24" y="165" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">UNION ALL</text>
+<text x="230" y="164.175" font-size="15" fill="#C92A2A" text-anchor="middle" font-weight="700">2</text>
+<text x="314" y="164.175" font-size="15" fill="#C92A2A" text-anchor="middle" font-weight="700">2</text>
+<text x="398" y="164.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="482" y="164.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="566" y="164.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="696" y="165" font-size="16" fill="#C92A2A" text-anchor="end" font-weight="700">7줄</text>
+<text x="24" y="203" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">UNION</text>
+<text x="230" y="202.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="314" y="202.175" font-size="15" fill="#C92A2A" text-anchor="middle" font-weight="700">0</text>
+<text x="398" y="202.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="482" y="202.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="566" y="202.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="696" y="203" font-size="16" fill="#C92A2A" text-anchor="end" font-weight="700">4줄</text>
+<text x="24" y="241" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">NOT으로 제외</text>
+<text x="230" y="240.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="314" y="240.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="398" y="240.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="482" y="240.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="566" y="240.175" font-size="15" fill="#C92A2A" text-anchor="middle" font-weight="700">0</text>
+<text x="696" y="241" font-size="16" fill="#C92A2A" text-anchor="end" font-weight="700">4줄</text>
+<text x="24" y="279" font-size="15" fill="#1F2328" text-anchor="start" font-weight="700">NULL까지 처리</text>
+<text x="230" y="278.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="314" y="278.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="398" y="278.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="482" y="278.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="566" y="278.175" font-size="15" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="696" y="279" font-size="16" fill="#23713A" text-anchor="end" font-weight="700">5줄</text>
+</svg>
