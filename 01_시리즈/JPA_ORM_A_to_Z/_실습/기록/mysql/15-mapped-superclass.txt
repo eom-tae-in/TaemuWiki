@@ -1,0 +1,2 @@
+create table Notice (createdAt datetime(6), id bigint not null, primary key (id)) engine=InnoDB
+부모 이름으로 조회: UnknownEntityException: Could not resolve root entity 'Audited'

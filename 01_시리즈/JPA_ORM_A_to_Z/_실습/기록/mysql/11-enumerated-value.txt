@@ -1,0 +1,2 @@
+만들어진 표: create table Sale (channel varchar(1) check ((channel in ('A','K'))), id bigint not null, primary key (id)) engine=InnoDB
+DB에 저장된 값: K, 다시 읽은 값: KIOSK

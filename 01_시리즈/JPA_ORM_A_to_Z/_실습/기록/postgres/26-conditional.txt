@@ -1,0 +1,11 @@
+첫 번째 1행, 두 번째 0행, DB HELD·8
+ 1  update bike b1_0
+      set bike_state='HELD',version_no=(b1_0.version_no+1)
+      where (b1_0.bike_id,b1_0.tenant_id)=(?,?) and b1_0.bike_state='AVAILABLE' and b1_0.version_no=?
+      바인딩 B17 | A | 7  → 바뀐 행 1
+ 2  [commit]
+ 3  update bike b1_0
+      set bike_state='HELD',version_no=(b1_0.version_no+1)
+      where (b1_0.bike_id,b1_0.tenant_id)=(?,?) and b1_0.bike_state='AVAILABLE' and b1_0.version_no=?
+      바인딩 B17 | A | 7  → 바뀐 행 0
+ 4  [commit]

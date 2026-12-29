@@ -1,0 +1,8 @@
+StationRepository 빈의 클래스     jdk.proxyN.$ProxyN
+  JDK 프록시인가                  true
+  프록시 뒤의 구현                org.springframework.data.jpa.repository.support.SimpleJpaRepository
+트랜잭션 관리자                   org.springframework.orm.jpa.JpaTransactionManager
+EntityManagerFactory 뒤의 구현    org.hibernate.internal.SessionFactoryImpl
+주입받은 em의 클래스              jdk.proxyN.$ProxyN
+트랜잭션 안에서 em 뒤의 구현      org.hibernate.internal.SessionImpl
+DataSource 뒤의 구현              com.zaxxer.hikari.HikariDataSource

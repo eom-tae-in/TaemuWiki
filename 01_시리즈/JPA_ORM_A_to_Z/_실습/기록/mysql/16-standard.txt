@@ -1,0 +1,5 @@
+limit: 기본 모드 통과, 엄격 모드 거절(StrictJpaComplianceViolation: Strict JPA query language compliance was violated: use of LIMIT/OFFSET clause)
+filter: 기본 모드 통과, 엄격 모드 통과
+엔티티끼리 on 조인: 기본 모드 통과, 엄격 모드 통과
+union: 기본 모드 통과, 엄격 모드 통과
+id(c): 기본 모드 통과, 엄격 모드 통과

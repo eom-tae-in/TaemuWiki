@@ -1,0 +1,43 @@
+plugins {
+    id 'org.hibernate.orm' version "${hibernateVersion}" apply false
+    id 'org.springframework.boot' version "${springBootVersion}" apply false
+    id 'org.jetbrains.kotlin.jvm' version "${kotlinVersion}" apply false
+    id 'org.jetbrains.kotlin.plugin.jpa' version "${kotlinVersion}" apply false
+    id 'org.jetbrains.kotlin.plugin.allopen' version "${kotlinVersion}" apply false
+}
+
+subprojects {
+    apply plugin: 'java'
+    group = 'pebble'
+    version = '1.0'
+
+    java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+
+    repositories { mavenCentral() }
+
+    dependencies {
+        implementation platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion}")
+        testImplementation platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion}")
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.compilerArgs << '-parameters'
+    }
+
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+        // 어느 DB로 실행할지: ./gradlew test -Pdb=postgres (기본은 mysql)
+        systemProperty 'pebble.db', project.findProperty('db') ?: 'mysql'
+        // 이미 띄워 둔 DB를 쓸 때만: -PdbHost=localhost (compose.yaml의 포트를 사용해요)
+        if (project.hasProperty('dbHost')) systemProperty 'pebble.db.host', project.property('dbHost')
+        systemProperty 'pebble.records', rootProject.file('기록').absolutePath
+        systemProperty 'file.encoding', 'UTF-8'
+        // 시간대 실수를 드러내려고 JVM 시간대를 일부러 서울로 둬요. DB와 세션은 UTC예요.
+        systemProperty 'user.timezone', 'Asia/Seoul'
+        maxHeapSize = '1g'
+        testLogging { events 'failed'; exceptionFormat 'full' }
+        outputs.upToDateWhen { false }
+    }
+}

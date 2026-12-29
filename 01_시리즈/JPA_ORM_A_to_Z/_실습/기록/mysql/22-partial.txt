@@ -1,0 +1,9 @@
+결제 시도 2건 (DB에는 3건)
+다른 코드가 본 결제 시도 2건, 실패한 시도 0건
+ 1  select r1_0.rental_id,r1_0.tenant_id,a1_0.rental_id,a1_0.tenant_id,a1_0.attempt_id,a1_0.amount_krw,a1_0.pay_state,r1_0.fee_krw,r1_0.ride_state,r1_0.rider_id,r1_0.started_utc,r1_0.station_id
+      from rental r1_0
+      left join payment_attempt a1_0 on r1_0.rental_id=a1_0.rental_id and r1_0.tenant_id=a1_0.tenant_id
+      where (r1_0.rental_id,r1_0.tenant_id)=(?,?) and a1_0.pay_state='CAPTURED'
+      order by a1_0.attempt_id
+      바인딩 R02 | A  → 읽은 행 2
+ 2  [commit]

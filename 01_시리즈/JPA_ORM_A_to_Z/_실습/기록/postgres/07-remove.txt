@@ -1,0 +1,4 @@
+remove 직후: contains=false, DELETE 0번
+다시 persist: contains=true
+커밋 뒤 DELETE 0번, 이름 = 공원
+remove 후 커밋: DELETE 1번

@@ -1,0 +1,1 @@
+== false, 키가 같은가 true, SELECT 2번

@@ -1,0 +1,4 @@
+처음:              stationId=S3, station=시청
+필드만 바꾸고 flush: stationId=S4, station=시청
+새로 읽으면:       stationId=S4, station=공원
+departFrom:        stationId=S2, station=도서관

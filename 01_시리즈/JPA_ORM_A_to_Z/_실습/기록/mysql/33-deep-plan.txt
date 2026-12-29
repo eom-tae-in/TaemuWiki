@@ -1,0 +1,6 @@
+[3,000건 건너뛰기: offset]
+-> Limit/Offset: 20/3000 row(s) (rows=20 loops=1)
+-> Index range scan on r1_0 using ix_rental_list over (tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND '2026-02-01 00:00:00' <= started_utc < '2026-02-08 00:00:00') (reverse), with index condition: ((ride_state = 'CLOSED') and (station_id = 'S1') and (tenant_id = 'A') and (started_utc >= TIMESTAMP'2026-02-01 00:00:00') and (started_utc < TIMESTAMP'2026-02-08 00:00:00')) (rows=3020 loops=1)
+[3,000건 뒤부터: 마지막 줄의 시각과 번호로 이어 읽기]
+-> Limit: 20 row(s) (rows=20 loops=1)
+-> Index range scan on r1_0 using ix_rental_list over (tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND '2026-02-01 00:00:00' <= started_utc < '2026-02-01 00:26:00') OR (tenant_id = 'A' AND station_id = 'S1' AND ride_state = 'CLOSED' AND started_utc = '2026-02-01 00:26:00' AND rental_id < 'R031027') (reverse), with index condition: ((ride_state = 'CLOSED') and (station_id = 'S1') and (tenant_id = 'A') and (started_utc >= TIMESTAMP'2026-02-01 00:00:00') and (started_utc < TIMESTAMP'2026-02-08 00:00:00') and ((started_utc < TIMESTAMP'2026-02-01 00:26:00') or ((started_utc = TIMESTAMP'2026-02-01 00:26:00') and (rental_id < 'R031027')))) (rows=20 loops=1)

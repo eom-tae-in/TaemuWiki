@@ -1,0 +1,4 @@
+이관 실패: FlywayMigrateException
+notice의 열: id, title, memo
+이력: [V1 성공=1, V2 성공=0]
+다시 실행: FlywayValidateException: Validate failed: Migrations have failed validation / Detected failed migration to version 2 (memo and color). / Please remove any half-completed …

@@ -1,0 +1,3 @@
+주입받은 서비스의 클래스 Ch24RollbackTest$StationService$$SpringCGLIB$$…, 프록시인가 true
+밖에서 rename           트랜잭션 true, DB의 이름 중앙역
+안에서 rename           트랜잭션 false, DB의 이름 도서관

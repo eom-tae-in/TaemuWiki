@@ -1,0 +1,4 @@
+만들어진 표: create table pass (byOrder tinyint check ((byOrder between 0 and 1)), id bigint not null, byName enum ('MONTHLY','SINGLE'), primary key (id)) engine=InnoDB
+저장한 값: 순서 열 1, 이름 열 MONTHLY
+상수를 끼운 뒤 다시 읽으면: 순서로 저장한 값 WEEKLY, 이름으로 저장한 값 MONTHLY
+새 상수 WEEKLY를 이름으로 저장하면: SQLException: Data truncated for column 'byName' at row 1

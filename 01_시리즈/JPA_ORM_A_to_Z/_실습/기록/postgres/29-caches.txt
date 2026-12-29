@@ -1,0 +1,8 @@
+같은 트랜잭션에서 find 두 번: SELECT 1번
+새 트랜잭션에서 find: SELECT 0번
+조건 조회 (쿼리 캐시를 켬): SELECT 1번
+새 트랜잭션에서 같은 조건 조회: SELECT 0번
+강변의 이름을 엔티티로 바꿈: SELECT 1번
+다시 같은 조건 조회: SELECT 1번
+JDBC로 바꾼 뒤 같은 조건 조회: SELECT 0번
+  DB에는 도심이 2곳, 받은 결과는 1곳

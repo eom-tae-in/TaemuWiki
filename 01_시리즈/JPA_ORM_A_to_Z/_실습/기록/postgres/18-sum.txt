@@ -1,0 +1,6 @@
+S1: 청구액 2000, coalesce 2000
+S2: 청구액 500, coalesce 500
+S3: 청구액 null, coalesce 0
+S4: 청구액 null, coalesce 0
+JPQL sum의 타입:    Long
+네이티브 sum의 타입: Long

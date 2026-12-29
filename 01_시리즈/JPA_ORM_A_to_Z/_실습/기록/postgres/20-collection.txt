@@ -1,0 +1,14 @@
+꺼내기만        SELECT 1번
+size() = 3      SELECT 2번
+끝까지 순회 2000원 SELECT 2번
+
+ 1  select r1_0.rental_id,r1_0.tenant_id,r1_0.fee_krw,r1_0.ride_state,r1_0.rider_id,r1_0.started_utc,r1_0.station_id
+      from rental r1_0
+      where (r1_0.rental_id,r1_0.tenant_id) in ((?,?))
+      바인딩 R02 | A  → 읽은 행 1
+ 2  select a1_0.rental_id,a1_0.tenant_id,a1_0.attempt_id,a1_0.amount_krw,a1_0.pay_state
+      from payment_attempt a1_0
+      where (a1_0.rental_id,a1_0.tenant_id) in ((?,?))
+      order by a1_0.attempt_id
+      바인딩 R02 | A  → 읽은 행 3
+ 3  [commit]

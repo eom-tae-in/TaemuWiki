@@ -1,0 +1,11 @@
+200 [{"rentalId":"R07","stationName":"가람역","startedUtc":"2026-05-18T15:00:00Z","feeKrw":700,"paidKrw":0},{"rentalId":"R05","stationName":"도서관","startedUtc":"2026-05-18T14:59:59Z","feeKrw":0,"paidKrw":0}]
+
+[connection 획득]
+select … from rental → 2행
+select … from payment_attempt → 0행
+select … from station → 1행
+select … from payment_attempt → 0행
+select … from station → 1행
+[commit]
+[connection 반납]
+---- 서비스 끝 ----

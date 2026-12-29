@@ -1,0 +1,39 @@
+R05 도서관 시도 0건 성공 0원
+R04 도서관 시도 1건 성공 200원
+R03 가람역 시도 1건 성공 1,000원
+R02 가람역 시도 3건 성공 1,000원
+
+ 1  select r1_0.rental_id,r1_0.tenant_id,r1_0.fee_krw,r1_0.ride_state,r1_0.rider_id,r1_0.started_utc,r1_0.station_id
+      from rental r1_0
+      where r1_0.tenant_id=? and r1_0.ride_state=? and r1_0.started_utc>=? and r1_0.started_utc<?
+      order by r1_0.started_utc desc,r1_0.rental_id desc
+      바인딩 A | CLOSED | 2026-05-17T15:00:00Z | 2026-05-18T15:00:00Z  → 읽은 행 4
+ 2  select a1_0.rental_id,a1_0.tenant_id,a1_0.attempt_id,a1_0.amount_krw,a1_0.pay_state
+      from payment_attempt a1_0
+      where (a1_0.rental_id,a1_0.tenant_id) in ((?,?))
+      order by a1_0.attempt_id
+      바인딩 R05 | A  → 읽은 행 0
+ 3  select s1_0.station_id,s1_0.tenant_id,s1_0.name_ko
+      from station s1_0
+      where (s1_0.station_id,s1_0.tenant_id) in ((?,?))
+      바인딩 S2 | A  → 읽은 행 1
+ 4  select a1_0.rental_id,a1_0.tenant_id,a1_0.attempt_id,a1_0.amount_krw,a1_0.pay_state
+      from payment_attempt a1_0
+      where (a1_0.rental_id,a1_0.tenant_id) in ((?,?))
+      order by a1_0.attempt_id
+      바인딩 R04 | A  → 읽은 행 1
+ 5  select a1_0.rental_id,a1_0.tenant_id,a1_0.attempt_id,a1_0.amount_krw,a1_0.pay_state
+      from payment_attempt a1_0
+      where (a1_0.rental_id,a1_0.tenant_id) in ((?,?))
+      order by a1_0.attempt_id
+      바인딩 R03 | A  → 읽은 행 1
+ 6  select s1_0.station_id,s1_0.tenant_id,s1_0.name_ko
+      from station s1_0
+      where (s1_0.station_id,s1_0.tenant_id) in ((?,?))
+      바인딩 S1 | A  → 읽은 행 1
+ 7  select a1_0.rental_id,a1_0.tenant_id,a1_0.attempt_id,a1_0.amount_krw,a1_0.pay_state
+      from payment_attempt a1_0
+      where (a1_0.rental_id,a1_0.tenant_id) in ((?,?))
+      order by a1_0.attempt_id
+      바인딩 R02 | A  → 읽은 행 3
+ 8  [commit]

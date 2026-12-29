@@ -1,0 +1,9 @@
+결과: [U1, U2]
+ 1  select r1_0.rider_id
+      from rental r1_0
+      where r1_0.tenant_id=? and r1_0.fee_krw>=?
+      order by r1_0.rental_id
+      바인딩 A | 1000  → 읽은 행 2
+
+표 이름으로 쓰면: UnknownEntityException: Could not resolve root entity 'rental'
+열 이름으로 쓰면: PathElementException: Could not resolve attribute 'rider_id' of 'pebble.rental.Rental'

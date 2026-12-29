@@ -1,0 +1,6 @@
+[-2 (잠긴 행 건너뛰기)] 약 0초: 결과 0건
+    select … from bike b1_0 where (b1_0.bike_id,b1_0.tenant_id)=(?,?) for update of b1_0 skip locked
+[0 (기다리지 않음)] 약 0초: LockTimeoutException / SQLException: Statement aborted because lock(s) could not be acquired immediately and NOWAIT is set.
+    select … from bike b1_0 where (b1_0.bike_id,b1_0.tenant_id)=(?,?) for update of b1_0 nowait
+[1000 (1초)] 약 10초: LockTimeoutException / MySQLTransactionRollbackException: Lock wait timeout exceeded; try restarting transaction
+    select … from bike b1_0 where (b1_0.bike_id,b1_0.tenant_id)=(?,?) for update of b1_0

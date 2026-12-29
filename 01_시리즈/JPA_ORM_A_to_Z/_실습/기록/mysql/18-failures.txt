@@ -1,0 +1,2 @@
+인자 순서가 다른 생성자: 쿼리를 만들 때 실패 (SemanticException: Missing constructor for type 'FeeRow' [select new FeeRow(r.feeKrw, r.id.rentalId, s.nameKo))
+NULL 요금을 int로      : 실행하다 실패 (NullPointerException: Cannot invoke "java.lang.Number.intValue()" because the return value of "sun.invoke.util.ValueConversions.primitiveConversion(sun.invoke.util.Wrapper, Object, boolean)" is null)

@@ -1,0 +1,2 @@
+allocationSize = 1, 다섯 건: nextval 5번, INSERT 5번
+1씩 증가하는 시퀀스 + allocationSize = 50: MappingException: The increment size of the [one_by_one_db] sequence is set to [50] in the entity mapping but the mapped database sequence increment size is [1]

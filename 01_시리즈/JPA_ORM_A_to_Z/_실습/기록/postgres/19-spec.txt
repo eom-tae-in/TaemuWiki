@@ -1,0 +1,4 @@
+지역을 빠뜨리면: [A/R01, A/R02, A/R04, A/R07, B/R02]
+지역을 붙이면:   [A/R01, A/R02, A/R04, A/R07]
+일부 필드만:     [U1=900, U1=1000]
+findOne에 4건:   IncorrectResultSizeDataAccessException

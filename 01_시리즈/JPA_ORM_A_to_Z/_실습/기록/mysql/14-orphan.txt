@@ -1,0 +1,9 @@
+orphanRemoval이 있는 목록에서 빼면
+ 1  delete from Photo where id=?
+      바인딩 11  → 바뀐 행 1
+ 2  [commit]
+
+orphanRemoval이 없는 목록을 비우면
+ 1  [commit]
+
+목록을 새 ArrayList로 바꾸면: HibernateException: A collection with orphan deletion was no longer referenced by the owning entity instance: Draft.photos

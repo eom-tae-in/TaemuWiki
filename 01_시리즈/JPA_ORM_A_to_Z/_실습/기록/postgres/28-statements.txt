@@ -1,0 +1,6 @@
+300건 저장                              SELECT   INSERT 한 번에 보낸 행
+persist, 배치 없음                            0      300 [1건]
+persist, 배치 100                           0        3 [100건]
+persist IDENTITY, 배치 100                  0      300 [1건]
+persist SEQUENCE, 배치 100                  7        3 [100건]
+saveAll (번호를 직접 정함), 배치 100             300        3 [100건]

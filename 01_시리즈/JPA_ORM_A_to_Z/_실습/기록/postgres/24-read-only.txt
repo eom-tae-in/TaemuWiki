@@ -1,0 +1,12 @@
+메서드가 본 이름 중앙역, DB의 이름 가람역
+ 1  select s1_0.station_id,s1_0.tenant_id,s1_0.name_ko
+      from station s1_0
+      where (s1_0.station_id,s1_0.tenant_id) in ((?,?))
+      바인딩 S1 | A  → 읽은 행 1
+ 2  [commit]
+
+이름을 바꾸고 flush    쓰기 SQL 0개, 예외 없음
+새 대여소를 save        쓰기 SQL 0개, 예외 없음
+새 대여소를 saveAndFlush 쓰기 SQL 1개, JpaSystemException
+      PSQLException: ERROR: cannot execute INSERT in a read-only transaction
+DB의 이름 가람역, 대여소 수 5

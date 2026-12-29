@@ -1,0 +1,6 @@
+요청1     201 R1 버전 8
+  트랜잭션 1: 키 조회 0행, select current_setting('lock_timeout', true), set local lock_timeout = 3000, 자전거 잠금 조회 1행, set local lock_timeout = 10000, rollback
+  트랜잭션 2: 키 조회 1행, commit
+요청2     201 R1 버전 8
+  트랜잭션 1: 키 조회 0행, select current_setting('lock_timeout', true), set local lock_timeout = 3000, 자전거 잠금 조회 1행, set local lock_timeout = 10000, 자전거 UPDATE 1행, 승인 INSERT 1행, commit
+커밋된 상태 A/B17=HELD·8 A/B18=AVAILABLE·7 B/B17=AVAILABLE·7, 승인 [R1 U1 k1 B17 v8]

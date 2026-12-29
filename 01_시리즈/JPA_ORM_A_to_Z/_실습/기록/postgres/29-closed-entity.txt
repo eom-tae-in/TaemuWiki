@@ -1,0 +1,6 @@
+대여 두 건을 그대로
+500 LazyInitializationException: Cannot lazily initialize collection of role 'pebble.rental.Rental.attempts' with key 'A/R07' (no session)
+SELECT 1번
+
+결제가 있는 대여를 그대로
+500 LazyInitializationException: Cannot lazily initialize collection of role 'pebble.rental.Rental.attempts' with key 'A/R03' (no session)

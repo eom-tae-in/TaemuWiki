@@ -1,0 +1,14 @@
+version=null인 채 save: RollbackException
+ 1  insert into VersionedMemo (text,version,id) values (?,?,?)
+      바인딩 수정 | 0 | m1
+      실패: PSQLException: ERROR: duplicate key value violates unique constraint "versionedmemo_pkey"
+ 2  [rollback]
+
+DB의 내용 = 처음
+
+이미 지워진 행을 version=0으로 save: OptimisticLockException
+ 1  select vm1_0.id,vm1_0.text,vm1_0.version from VersionedMemo vm1_0 where vm1_0.id=?
+      바인딩 m1  → 읽은 행 0
+ 2  select vm1_0.id,vm1_0.text,vm1_0.version from VersionedMemo vm1_0 where vm1_0.id=?
+      바인딩 m1  → 읽은 행 0
+ 3  [rollback]

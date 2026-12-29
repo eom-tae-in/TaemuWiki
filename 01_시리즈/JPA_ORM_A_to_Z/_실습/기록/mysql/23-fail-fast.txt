@@ -1,0 +1,13 @@
+order by r.id desc: [3번(결제 2건), 2번(결제 2건)]
+select sr1_0.id,c1_0.ride_id,c1_0.id
+      from (select sr1_0.id
+      from SetRide sr1_0
+      where exists(select 1
+      from SetCharge c1_0
+      where sr1_0.id=c1_0.ride_id)
+      order by sr1_0.id desc
+      limit ?,?) sr1_0(id)
+      join SetCharge c1_0 on sr1_0.id=c1_0.ride_id
+      order by sr1_0.id desc
+      바인딩 0 | 2  → 읽은 행 4
+order by c.id desc: 실패 HibernateException: setFirstResult() or setMaxResults() specified with collection fetch join (in-memory pagination was about to be applied, but 'hibernate.query.fail_on_pagination_over_collection_fetch' is enabled)

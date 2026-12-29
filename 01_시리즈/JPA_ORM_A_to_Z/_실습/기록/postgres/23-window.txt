@@ -1,0 +1,12 @@
+[R05, R04] 다음 있음 true
+[R03, R02] 다음 있음 false
+커서에 든 값 KeysetScrollPosition [FORWARD, {id=A/R04, startedUtc=2026-05-18T00:00:00Z, id.rentalId=R04}]
+
+2쪽을 읽은 SQL
+select r1_0.rental_id,r1_0.tenant_id,r1_0.fee_krw,r1_0.ride_state,r1_0.rider_id,r1_0.started_utc,r1_0.station_id
+      from rental r1_0
+      where (r1_0.tenant_id=? and r1_0.ride_state=? and r1_0.started_utc>=? and r1_0.started_utc<?) and (r1_0.started_utc<? or r1_0.started_utc=? and r1_0.rental_id<? or r1_0.started_utc=? and r1_0.rental_id=? and (r1_0.rental_id,r1_0.tenant_id)>(?,?))
+      order by r1_0.started_utc desc,r1_0.rental_id desc,r1_0.rental_id,r1_0.tenant_id fetch first ? rows only
+      바인딩 A | CLOSED | 2026-05-17T15:00:00Z | 2026-05-18T15:00:00Z | 2026-05-18T00:00:00Z | 2026-05-18T00:00:00Z | R04 | 2026-05-18T00:00:00Z | R04 | R04 | A | 3  → 읽은 행 2
+
+같은 일을 Specification으로 하면: ClassCastException: class pebble.rental.RentalId cannot be cast to class java.lang.Comparable

@@ -1,0 +1,10 @@
+괄호 없음 [A/R03, B/R01, A/R02, A/R01]
+괄호 있음 [A/R03, A/R02, A/R01]
+튜플 비교 [A/R03, A/R02, A/R01]
+
+튜플 비교의 SQL
+select r1_0.rental_id,r1_0.tenant_id,r1_0.fee_krw,r1_0.ride_state,r1_0.rider_id,r1_0.started_utc,r1_0.station_id
+      from rental r1_0
+      where r1_0.tenant_id='A' and (r1_0.started_utc,r1_0.rental_id)<(?,?)
+      order by r1_0.started_utc desc,r1_0.rental_id desc
+      바인딩 2026-05-18T00:00:00Z | R04  → 읽은 행 3

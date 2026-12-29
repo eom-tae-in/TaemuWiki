@@ -1,0 +1,6 @@
+(tenant_id, station_id, ride_state, started_utc, rental_id)
+  S1: Limit rows=20 / Index Only Scan rows=20
+  S9: Limit rows=0 / Index Only Scan rows=0
+(tenant_id, started_utc, rental_id)
+  S1: Limit rows=20 / Index Scan rows=20 / Rows Removed Filter: 42
+  S9: Limit rows=0 / ->  Sort (rows=0 loops=1) / Bitmap Heap Scan rows=0 / Rows Removed Filter: 5600 / Bitmap Index Scan rows=5600

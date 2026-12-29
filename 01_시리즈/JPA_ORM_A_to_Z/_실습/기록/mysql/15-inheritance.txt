@@ -1,0 +1,37 @@
+■ SINGLE_TABLE
+  create table Pass (days integer, minutes integer, price integer not null, id bigint not null, kind varchar(10) not null check ((kind in ('SinglePass','MonthPass'))), primary key (id)) engine=InnoDB
+  저장: INSERT 1번
+  부모 타입으로 조회:
+ 1  select p1_0.id,p1_0.kind,p1_0.price,p1_0.days,p1_0.minutes
+      from Pass p1_0
+      where p1_0.price>=0
+      → 읽은 행 1
+ 2  [commit]
+
+■ JOINED
+  create table JMonth (days integer, id bigint not null, primary key (id)) engine=InnoDB
+  create table JPass (price integer not null, id bigint not null, primary key (id)) engine=InnoDB
+  create table JSingle (minutes integer, id bigint not null, primary key (id)) engine=InnoDB
+  저장: INSERT 2번
+  부모 타입으로 조회:
+ 1  select j1_0.id,case when j1_2.id is not null then 1 when j1_1.id is not null then 2 end,j1_0.price,j1_1.days,j1_2.minutes
+      from JPass j1_0
+      left join JMonth j1_1 on j1_0.id=j1_1.id
+      left join JSingle j1_2 on j1_0.id=j1_2.id
+      where j1_0.price>=0
+      → 읽은 행 1
+ 2  [commit]
+
+■ TABLE_PER_CLASS
+  create table TMonth (days integer, price integer not null, id bigint not null, primary key (id)) engine=InnoDB
+  create table TSingle (minutes integer, price integer not null, id bigint not null, primary key (id)) engine=InnoDB
+  저장: INSERT 1번
+  부모 타입으로 조회:
+ 1  select t1_0.id,t1_0.clazz_,t1_0.price,t1_0.days,t1_0.minutes
+      from (select minutes, price, id, null as days, 1 as clazz_
+      from TSingle
+      union all select null as minutes, price, id, days, 2 as clazz_
+      from TMonth) t1_0
+      where t1_0.price>=0
+      → 읽은 행 1
+ 2  [commit]

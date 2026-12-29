@@ -1,0 +1,3 @@
+한쪽은 성공
+한쪽은 CannotAcquireLockException
+  PSQLException: ERROR: deadlock detected

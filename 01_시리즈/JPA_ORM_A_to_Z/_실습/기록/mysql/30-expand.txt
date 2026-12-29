@@ -1,0 +1,6 @@
+[한 번에] 비어 있으면 안 되는 열을 추가
+  옛 앱: 저장 실패 - SQLException: Field 'category' doesn't have a default value
+[나눠서] 비어 있어도 되는 열을 추가하고 있던 행을 채움
+  옛 앱: 저장 성공
+  새 앱: 저장 성공
+  표의 내용 [1 일반, 2 (빈 칸), 3 행사]

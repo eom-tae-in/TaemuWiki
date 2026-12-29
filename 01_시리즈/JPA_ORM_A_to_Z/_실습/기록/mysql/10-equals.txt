@@ -1,0 +1,3 @@
+저장한 뒤 Set에 들어 있나: 잘못된 equals false, 고친 equals true
+프록시와 비교하면: 잘못된 equals false, 고친 equals true
+프록시의 클래스가 BadTag인가: false

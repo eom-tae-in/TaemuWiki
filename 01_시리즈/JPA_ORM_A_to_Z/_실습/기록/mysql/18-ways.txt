@@ -1,0 +1,6 @@
+엔티티: 행 7, 열 10, 관리되는 엔티티 10, 첫 행 Rental(A/R01)
+Object[]: 행 7, 열 3, 관리되는 엔티티 0, 첫 행 [R01, 가람역, 900]
+Tuple: 행 7, 열 3, 관리되는 엔티티 0, 첫 행 Tuple[R01, 가람역, 900]
+생성자 표현식: 행 7, 열 3, 관리되는 엔티티 0, 첫 행 FeeRow[rentalId=R01, stationName=가람역, feeKrw=900]
+record로 받기(Spring Data): 행 7, 열 3, 관리되는 엔티티 0, 첫 행 FeeRow[rentalId=R01, stationName=가람역, feeKrw=900]
+네이티브 SQL: 행 7, 열 3, 관리되는 엔티티 0, 첫 행 [R01, 가람역, 900]

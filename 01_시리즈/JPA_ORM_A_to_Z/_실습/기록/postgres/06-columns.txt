@@ -1,0 +1,4 @@
+update Notice set body=?,title=? where id=?
+      바인딩 새벽 2시 | 점검 안내 | 1  → 바뀐 행 1
+update DynamicNotice set title=? where id=?
+      바인딩 점검 안내 | 1  → 바뀐 행 1

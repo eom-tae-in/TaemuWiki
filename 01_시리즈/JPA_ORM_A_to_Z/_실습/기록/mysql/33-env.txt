@@ -1,0 +1,4 @@
+컴퓨터: CPU 4개, JVM 힙 최대 1,024MB, Java 21.0.13.1
+DB: MySQL 8.4.13, 같은 컴퓨터의 컨테이너
+DB의 데이터 캐시: 128MB (innodb_buffer_pool_size)
+커넥션 풀 4개, 동시에 부르는 요청 1개

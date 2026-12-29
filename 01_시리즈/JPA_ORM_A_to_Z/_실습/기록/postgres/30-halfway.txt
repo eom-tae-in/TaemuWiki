@@ -1,0 +1,4 @@
+이관 실패: FlywayMigrateException
+notice의 열: id, title
+이력: [V1 성공=t]
+다시 실행: FlywayMigrateException: Failed to execute script V2__memo_and_color.sql / ----------------------------------------------- / SQL State  : 42701

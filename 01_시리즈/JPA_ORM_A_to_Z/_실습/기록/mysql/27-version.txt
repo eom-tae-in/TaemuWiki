@@ -1,0 +1,6 @@
+update Bike b set b.bikeState = AVAILABLE where b.id.tenantId = 'A'
+  SQL  update bike b1_0 set bike_state='AVAILABLE' where b1_0.tenant_id='A'
+  결과 통과(중간의 벌크 변경을 눈치채지 못함)
+update versioned Bike b set b.bikeState = AVAILABLE where b.id.tenantId = 'A'
+  SQL  update bike b1_0 set bike_state='AVAILABLE',version_no=(b1_0.version_no+1) where b1_0.tenant_id='A'
+  결과 ObjectOptimisticLockingFailureException

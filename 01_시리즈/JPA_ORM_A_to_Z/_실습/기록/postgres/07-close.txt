@@ -1,0 +1,2 @@
+닫은 뒤에도 읽어 둔 이름은 보여요: 가람역
+닫은 뒤 find: IllegalStateException

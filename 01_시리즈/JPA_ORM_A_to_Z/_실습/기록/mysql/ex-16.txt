@@ -1,0 +1,14 @@
+select c.id from Cycle c order by c.rack.name
+  → 1행
+ 1  select c1_0.id from Cycle c1_0 join Rack r1_0 on r1_0.id=c1_0.rack_id order by r1_0.name
+      → 읽은 행 1
+ 2  [commit]
+
+select c.id from Cycle c left join c.rack k order by k.name
+  → 2행
+ 1  select c1_0.id
+      from Cycle c1_0
+      left join Rack r1_0 on r1_0.id=c1_0.rack_id
+      order by r1_0.name
+      → 읽은 행 2
+ 2  [commit]

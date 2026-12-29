@@ -1,0 +1,2 @@
+메모가 하나뿐인 대여: 메모를 지운 뒤 대여 1건 (2건이어야 해요)
+메모가 둘인 대여: 하나를 지우면 SQLIntegrityConstraintViolationException

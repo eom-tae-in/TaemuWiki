@@ -1,0 +1,9 @@
+U9의 대여 0건
+  getSingleResult      : NoResultException: No result found for query [select r from Rental r where r.id.tenantId = 'A' and r.riderId = :rider]
+  getSingleResultOrNull: null
+U2의 대여 1건
+  getSingleResult      : A/R03
+  getSingleResultOrNull: A/R03
+U1의 대여 4건
+  getSingleResult      : NonUniqueResultException: Query did not return a unique result: 4 results were returned
+  getSingleResultOrNull: NonUniqueResultException: Query did not return a unique result: 4 results were returned

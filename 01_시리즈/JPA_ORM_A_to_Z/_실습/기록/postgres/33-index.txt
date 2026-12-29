@@ -1,0 +1,11 @@
+[처음] 표를 만들 때 생긴 인덱스
+  rental: rental_pkey (tenant_id, rental_id)
+  payment_attempt: payment_attempt_pkey (tenant_id, attempt_id)
+[처음] 첫 20건: 중앙값 141.0ms, p95 225.2ms
+[결제 인덱스를 더함] 첫 20건: 중앙값 11.1ms, p95 15.7ms
+[목록 인덱스를 더함] 첫 20건: 중앙값 1.7ms, p95 2.3ms
+[끝] 남은 인덱스
+  rental: ix_rental_list (tenant_id, station_id, ride_state, started_utc, rental_id)
+  rental: rental_pkey (tenant_id, rental_id)
+  payment_attempt: ix_attempt_rental (tenant_id, rental_id)
+  payment_attempt: payment_attempt_pkey (tenant_id, attempt_id)

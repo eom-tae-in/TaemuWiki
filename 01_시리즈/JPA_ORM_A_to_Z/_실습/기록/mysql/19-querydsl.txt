@@ -1,0 +1,12 @@
+조건 조합 288가지에서 Criteria와 Querydsl의 결과가 같아요
+다섯 조건을 모두 넣은 SQL
+ 1  select r1_0.rental_id,s1_0.name_ko,r1_0.rider_id,r1_0.started_utc,r1_0.ride_state,r1_0.fee_krw
+      from rental r1_0
+      join station s1_0 on s1_0.station_id=r1_0.station_id and s1_0.tenant_id=r1_0.tenant_id
+      where r1_0.tenant_id=? and r1_0.station_id=? and r1_0.rider_id=? and r1_0.ride_state=? and (r1_0.started_utc>=? and r1_0.started_utc<?) and cast(r1_0.fee_krw as signed)>(select coalesce(sum(pa1_0.amount_krw),?)
+      from payment_attempt pa1_0
+      where (pa1_0.rental_id,pa1_0.tenant_id)=(r1_0.rental_id,r1_0.tenant_id) and pa1_0.pay_state=?)
+      order by r1_0.fee_krw desc,r1_0.rental_id desc
+      limit ?
+      바인딩 A | S2 | U1 | CLOSED | 2026-05-17T15:00:00Z | 2026-05-18T15:00:00Z | 0 | CAPTURED | 20  → 읽은 행 1
+ 2  [commit]

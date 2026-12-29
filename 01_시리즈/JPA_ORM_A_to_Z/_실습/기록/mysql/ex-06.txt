@@ -1,0 +1,4 @@
+select count(r) from Rental r
+  조회 전에 UPDATE 0번, 결과 8건
+select count(r) from Rental r where r.station.nameKo = '가람역'
+  조회 전에 UPDATE 1번, 결과 0건

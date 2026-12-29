@@ -1,0 +1,3 @@
+없음         구역(EAGER) 읽음 true, 브랜드(LAZY) 읽음 false, SELECT 2번
+fetchgraph 구역(EAGER) 읽음 false, 브랜드(LAZY) 읽음 true, SELECT 1번
+loadgraph  구역(EAGER) 읽음 true, 브랜드(LAZY) 읽음 true, SELECT 2번

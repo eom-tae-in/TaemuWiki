@@ -1,0 +1,13 @@
+닫힌 프로젝션: U1 / 500
+ 1  select r1_0.rider_id,r1_0.fee_krw
+      from rental r1_0
+      where r1_0.tenant_id=? and r1_0.station_id=?
+      바인딩 A | S2  → 읽은 행 2
+
+중첩 프로젝션: 가람역 / 1000
+ 1  select r1_0.fee_krw,s1_0.station_id,s1_0.tenant_id,s1_0.name_ko
+      from rental r1_0
+      join station s1_0 on s1_0.station_id=r1_0.station_id and s1_0.tenant_id=r1_0.tenant_id
+      where r1_0.tenant_id=? and r1_0.rider_id=?
+      바인딩 A | U2  → 읽은 행 1
+관리되는 엔티티 1개

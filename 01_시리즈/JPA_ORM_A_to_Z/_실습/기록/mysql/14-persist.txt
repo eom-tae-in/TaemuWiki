@@ -1,0 +1,3 @@
+cascade 있음: 사진 2장 저장됨
+cascade 없음: 결제 0건 저장됨 (예외도 없어요)
+저장 안 한 부모를 가리키면: TransientPropertyValueException: Persistent instance of 'Pay' references an unsaved transient instance of 'Ride' (persist the transient instance before flushing) [Pay.ride -> Ride]

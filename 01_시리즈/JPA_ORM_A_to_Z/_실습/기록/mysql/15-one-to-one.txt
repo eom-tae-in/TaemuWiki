@@ -1,0 +1,16 @@
+create table License (rider_id bigint not null, number varchar(255), primary key (rider_id)) engine=InnoDB
+create table Rider (id bigint not null, primary key (id)) engine=InnoDB
+alter table License add constraint FK8ruch1xkbdgu7vjwqfxufyq3j foreign key (rider_id) references Rider (id)
+
+이용자 3명만 읽었는데 SELECT 4번
+ 1  select r1_0.id from Rider r1_0
+      → 읽은 행 3
+ 2  select l1_0.rider_id,l1_0.number from License l1_0 where l1_0.rider_id=?
+      바인딩 1  → 읽은 행 1
+ 3  select l1_0.rider_id,l1_0.number from License l1_0 where l1_0.rider_id=?
+      바인딩 2  → 읽은 행 1
+ 4  select l1_0.rider_id,l1_0.number from License l1_0 where l1_0.rider_id=?
+      바인딩 3  → 읽은 행 0
+ 5  [commit]
+
+반대로 면허 2건을 읽으면 SELECT 1번

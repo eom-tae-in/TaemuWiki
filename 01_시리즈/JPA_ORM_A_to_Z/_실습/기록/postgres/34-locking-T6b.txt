@@ -1,0 +1,6 @@
+요청1     처리하지 못한 예외(서버라면 500)
+  트랜잭션 1: 키 조회 0행, select current_setting('lock_timeout', true), set local lock_timeout = 3000, 자전거 잠금 조회 1행, set local lock_timeout = 10000, 자전거 UPDATE 1행, 승인 INSERT 1행, rollback
+실패 직후   A/B17=AVAILABLE·7 A/B18=AVAILABLE·7 B/B17=AVAILABLE·7, 승인 []
+재시도     201 R2 버전 8
+  트랜잭션 1: 키 조회 0행, select current_setting('lock_timeout', true), set local lock_timeout = 3000, 자전거 잠금 조회 1행, set local lock_timeout = 10000, 자전거 UPDATE 1행, 승인 INSERT 1행, commit
+커밋된 상태 A/B17=HELD·8 A/B18=AVAILABLE·7 B/B17=AVAILABLE·7, 승인 [R2 U1 k1 B17 v8]

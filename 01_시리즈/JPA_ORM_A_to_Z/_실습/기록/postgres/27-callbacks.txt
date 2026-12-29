@@ -1,0 +1,4 @@
+update Notice set callbacks=?,text=?,updatedAt=? where id=?
+update Notice n1_0 set text='벌크로 바꿈' where n1_0.id=2
+1번 엔티티로 바꿈  수정 시각 방금으로 바뀜, 콜백 1번
+2번 벌크로 바꿈   수정 시각 2020년 그대로, 콜백 0번

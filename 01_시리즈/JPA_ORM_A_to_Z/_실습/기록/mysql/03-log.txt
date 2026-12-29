@@ -1,0 +1,17 @@
+--- 커밋한 실행 ---
+DEBUG org.hibernate.SQL            select s1_0.station_id,s1_0.tenant_id,s1_0.name_ko from station s1_0 where (s1_0.station_id,s1_0.tenant_id) in ((?,?))
+TRACE org.hibernate.orm.jdbc.bind  binding parameter (1:VARCHAR) <- [S1]
+TRACE org.hibernate.orm.jdbc.bind  binding parameter (2:VARCHAR) <- [A]
+DEBUG org.hibernate.SQL            update station set name_ko=? where station_id=? and tenant_id=?
+TRACE org.hibernate.orm.jdbc.bind  binding parameter (1:VARCHAR) <- [저장될 이름]
+TRACE org.hibernate.orm.jdbc.bind  binding parameter (2:VARCHAR) <- [S1]
+TRACE org.hibernate.orm.jdbc.bind  binding parameter (3:VARCHAR) <- [A]
+
+--- 롤백한 실행 ---
+DEBUG org.hibernate.SQL            select s1_0.station_id,s1_0.tenant_id,s1_0.name_ko from station s1_0 where (s1_0.station_id,s1_0.tenant_id) in ((?,?))
+TRACE org.hibernate.orm.jdbc.bind  binding parameter (1:VARCHAR) <- [S1]
+TRACE org.hibernate.orm.jdbc.bind  binding parameter (2:VARCHAR) <- [A]
+DEBUG org.hibernate.SQL            update station set name_ko=? where station_id=? and tenant_id=?
+TRACE org.hibernate.orm.jdbc.bind  binding parameter (1:VARCHAR) <- [취소될 이름]
+TRACE org.hibernate.orm.jdbc.bind  binding parameter (2:VARCHAR) <- [S1]
+TRACE org.hibernate.orm.jdbc.bind  binding parameter (3:VARCHAR) <- [A]

@@ -1,0 +1,16 @@
+// 실험마다 자기 엔티티만 등록하는 모듈이에요. 엔티티는 테스트 클래스 안에 들어 있어요.
+dependencies {
+    testImplementation testFixtures(project(':core'))
+    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-validation'   // 8장: Bean Validation 비교
+    testImplementation 'tools.jackson.core:jackson-databind'                         // 11장: JSON 열
+    testImplementation 'org.hibernate.orm:hibernate-jcache'                          // 21장: 2차 캐시 비교
+    testRuntimeOnly 'com.github.ben-manes.caffeine:jcache'
+    testImplementation 'org.flywaydb:flyway-core'                                    // 30장: 스키마 이관
+    testRuntimeOnly 'org.flywaydb:flyway-mysql'
+    testRuntimeOnly 'org.flywaydb:flyway-database-postgresql'
+    testRuntimeOnly 'com.mysql:mysql-connector-j'
+    testRuntimeOnly 'org.postgresql:postgresql'
+    testRuntimeOnly 'com.h2database:h2'                                              // 31장: 메모리 DB와 실제 DB의 차이
+}

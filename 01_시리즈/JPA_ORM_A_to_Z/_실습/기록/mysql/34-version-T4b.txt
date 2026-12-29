@@ -1,0 +1,6 @@
+요청1     409 KEY_REUSED
+  트랜잭션 1: 키 조회 0행, 자전거 조회 1행, 자전거 UPDATE 1행, 승인 INSERT 실패(SQLIntegrityConstraintViolationException), rollback
+  트랜잭션 2: 키 조회 1행, rollback
+요청2     201 R1 버전 8
+  트랜잭션 1: 키 조회 0행, 자전거 조회 1행, 자전거 UPDATE 1행, 승인 INSERT 1행, commit
+커밋된 상태 A/B17=AVAILABLE·7 A/B18=HELD·8 B/B17=AVAILABLE·7, 승인 [R1 U1 k1 B18 v8]

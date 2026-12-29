@@ -1,0 +1,13 @@
+JpaTransactionManager: NestedTransactionNotSupportedException
+  Transaction manager does not allow nested transactions by default - specify 'nestedTransactionAllowed' property with value 'true'
+
+JdbcTransactionManager의 NESTED
+ 1  update station set name_ko = '바깥' where tenant_id = 'A' and station_id = 'S1'
+      → 바뀐 행 1
+ 2  [savepoint]
+ 3  update station set name_ko = '안쪽' where tenant_id = 'A' and station_id = 'S2'
+      → 바뀐 행 1
+ 4  [rollback to savepoint]
+ 5  [release savepoint]
+ 6  [commit]
+S1 바깥 / S2 도서관

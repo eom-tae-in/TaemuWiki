@@ -1,0 +1,8 @@
+[-2 (잠긴 행 건너뛰기)] 약 0초: 결과 0건
+    select … from bike b1_0 where (b1_0.bike_id,b1_0.tenant_id)=(?,?) for no key update of b1_0 skip locked
+[0 (기다리지 않음)] 약 0초: PessimisticLockException / PSQLException: ERROR: could not obtain lock on row in relation "bike"
+    select … from bike b1_0 where (b1_0.bike_id,b1_0.tenant_id)=(?,?) for no key update of b1_0 nowait
+[1000 (1초)] 약 1초: PessimisticLockException / PSQLException: ERROR: canceling statement due to lock timeout
+    select current_setting('lock_timeout', true)
+    set local lock_timeout = 1000
+    select … from bike b1_0 where (b1_0.bike_id,b1_0.tenant_id)=(?,?) for no key update of b1_0

@@ -1,0 +1,1 @@
+UnsupportedMappingException: To-one attribute (Usage.coupon) cannot be mapped as LAZY as its associated entity is defined with @SoftDelete

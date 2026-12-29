@@ -1,0 +1,5 @@
+메서드 안:        SQL 0번, IllegalArgumentException
+Bean Validation:  persist는 통과했어요 (아직 검사 전)
+                    flush에서 INSERT 0번, ConstraintViolationException: Validation failed for classes [pebble.variants.Ch08EntityTest$Cafe] during persist time for groups [jakarta.validation.groups.Default, ]
+매핑 nullable:    INSERT 0번, PropertyValueException: not-null property references a null or transient value for entity pebble.variants.Ch08EntityTest$Cafe.name
+DB 제약:          INSERT 1번, SQLIntegrityConstraintViolationException: Column 'name' cannot be null

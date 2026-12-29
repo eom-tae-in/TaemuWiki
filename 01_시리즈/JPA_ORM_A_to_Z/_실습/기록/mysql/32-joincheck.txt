@@ -1,0 +1,4 @@
+DB의 다섯 행: [5, 4, 3, 2500, 2200, 300]
+같은 결제가 두 번: 거절 - duplicate payment
+같은 대여에 다른 요금: 거절 - conflicting bill
+다른 지역의 행: 거절 - unexpected tenant

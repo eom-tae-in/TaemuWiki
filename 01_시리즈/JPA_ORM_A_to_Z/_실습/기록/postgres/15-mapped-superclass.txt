@@ -1,0 +1,2 @@
+create table Notice (createdAt timestamp(6) with time zone, id bigint not null, primary key (id))
+부모 이름으로 조회: UnknownEntityException: Could not resolve root entity 'Audited'

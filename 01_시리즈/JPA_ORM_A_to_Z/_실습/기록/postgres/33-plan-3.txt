@@ -1,0 +1,14 @@
+Limit (rows=20 loops=1)
+  ->  Nested Loop (rows=20 loops=1)
+        ->  Index Scan Backward using ix_rental_list on rental r1_0 (rows=20 loops=1)
+              Index Cond: (((tenant_id)::text = 'A'::text) AND ((station_id)::text = 'S1'::text) AND ((ride_state)::text = 'CLOSED'::text) AND (started_utc >= '2026-02-01 00:00:00'::timestamp without time zone) AND (started_utc < '2026-02-08 00:00:00'::timestamp without time zone))
+        ->  Materialize (rows=1 loops=20)
+              ->  Seq Scan on station s1_0 (rows=1 loops=1)
+                    Filter: (((station_id)::text = 'S1'::text) AND ((tenant_id)::text = 'A'::text))
+                    Rows Removed by Filter: 3
+        SubPlan 1
+          ->  Aggregate (rows=1 loops=20)
+                ->  Index Scan using ix_attempt_rental on payment_attempt pa1_0 (rows=1 loops=20)
+                      Index Cond: (((tenant_id)::text = (tenant_id)::text) AND ((rental_id)::text = (rental_id)::text))
+                      Filter: ((pay_state)::text = 'CAPTURED'::text)
+                      Rows Removed by Filter: 0

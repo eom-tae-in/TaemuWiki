@@ -1,0 +1,3 @@
+Java에서 같은가: false
+DB에서 'a/s1'로 찾은 행: 0개
+find(a/s1)의 결과: null

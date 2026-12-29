@@ -1,0 +1,2 @@
+detach:  UPDATE 1번, S1 가람역, S2 둘
+refresh: UPDATE 1번, S1 가람역, S2 넷

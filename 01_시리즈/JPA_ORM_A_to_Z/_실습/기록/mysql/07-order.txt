@@ -1,0 +1,2 @@
+clear → flush: UPDATE 0번, 저장된 이름 = 가람역
+flush → clear: UPDATE 1번, 저장된 이름 = 먼저 flush

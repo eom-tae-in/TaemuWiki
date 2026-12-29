@@ -1,0 +1,5 @@
+getResultList            다 받았을 때 약 61MB, 관리 중 100,000개
+getResultStream             첫 행을 받았을 때 약 40MB
+getResultStream + fetchSize 첫 행을 받았을 때 약 0MB
+끝까지 읽기 100,000건, 합계 49,950,000, 마지막에 관리 중 0개
+키셋으로 읽기 100,000건, 쿼리 101번

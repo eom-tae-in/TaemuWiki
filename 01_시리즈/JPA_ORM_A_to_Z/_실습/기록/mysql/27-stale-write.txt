@@ -1,0 +1,18 @@
+커밋된 값 U2 S4 1000
+ 1  select r1_0.rental_id,r1_0.tenant_id,r1_0.fee_krw,r1_0.ride_state,r1_0.rider_id,r1_0.started_utc,r1_0.station_id
+      from rental r1_0
+      where (r1_0.rental_id,r1_0.tenant_id) in ((?,?))
+      바인딩 R03 | A  → 읽은 행 1
+ 2  select s1_0.station_id,s1_0.tenant_id,s1_0.name_ko
+      from station s1_0
+      where (s1_0.station_id,s1_0.tenant_id) in ((?,?))
+      바인딩 S4 | A  → 읽은 행 1
+ 3  update rental r1_0
+      set fee_krw=(r1_0.fee_krw-100)
+      where r1_0.tenant_id='A' and r1_0.ride_state='CLOSED' and r1_0.fee_krw>=100
+      → 바뀐 행 5
+ 4  update rental
+      set fee_krw=?,ride_state=?,rider_id=?,started_utc=?,station_id=?
+      where rental_id=? and tenant_id=?
+      바인딩 1000 | CLOSED | U2 | 2026-05-18T00:00:00Z | S4 | R03 | A  → 바뀐 행 1
+ 5  [commit]

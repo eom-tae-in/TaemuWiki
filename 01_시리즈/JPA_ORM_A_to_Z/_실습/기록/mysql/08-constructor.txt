@@ -1,0 +1,2 @@
+저장: 성공
+조회: InstantiationException: No default constructor for entity 'pebble.variants.Ch08EntityTest$NoDefault'

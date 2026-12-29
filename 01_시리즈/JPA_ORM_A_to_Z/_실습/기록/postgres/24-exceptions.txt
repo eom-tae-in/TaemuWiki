@@ -1,0 +1,5 @@
+런타임 예외         받은 예외 IllegalStateException            끝 rollback DB의 이름 가람역
+검사 예외           받은 예외 IOException                      끝 commit   DB의 이름 중앙역
+검사 예외 + 규칙    받은 예외 IOException                      끝 rollback DB의 이름 가람역
+안에서 잡음         받은 예외 예외 없음                            끝 commit   DB의 이름 중앙역
+바깥에서 잡음       받은 예외 UnexpectedRollbackException      끝 rollback DB의 이름 가람역

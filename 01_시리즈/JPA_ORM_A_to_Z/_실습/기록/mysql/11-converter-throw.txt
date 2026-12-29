@@ -1,0 +1,1 @@
+저장한 적도 없는데 시작할 때: Error attempting to apply AttributeConverter: NONE은 저장하지 않아요

@@ -1,0 +1,3 @@
+한쪽은 성공
+한쪽은 CannotAcquireLockException
+  MySQLTransactionRollbackException: Deadlock found when trying to get lock; try restarting transaction

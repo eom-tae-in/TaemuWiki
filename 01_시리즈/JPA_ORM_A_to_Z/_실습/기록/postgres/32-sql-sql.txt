@@ -1,0 +1,18 @@
+ 1  with target as ( -- 한 줄 = 반납한 대여 select rental_id, station_id, rider_id, fee_krw
+      from rental
+      where tenant_id = ? and ride_state = 'CLOSED' and started_utc >= ? and started_utc < ? ), paid as ( -- 한 줄 = 결제가 성공한 대여 select p.rental_id, sum(p.amount_krw) as amount
+      from payment_attempt p
+      join target t on t.rental_id = p.rental_id
+      where p.tenant_id = ? and p.pay_state = 'CAPTURED'
+      group by p.rental_id ) select 0 as is_total, s.station_id, s.name_ko as name, count(t.rental_id) as rentals, count(distinct t.rider_id) as riders, coalesce(sum(t.fee_krw), 0) as billed_krw, coalesce(sum(p.amount), 0) as paid_krw
+      from station s
+      left join target t on t.station_id = s.station_id
+      left join paid p on p.rental_id = t.rental_id
+      where s.tenant_id = ?
+      group by s.station_id, s.name_ko
+      union all select 1, null, '합계', count(*), count(distinct t.rider_id), coalesce(sum(t.fee_krw), 0), coalesce(sum(p.amount), 0)
+      from target t
+      left join paid p on p.rental_id = t.rental_id
+      order by is_total, station_id
+      바인딩 A | 2026-05-17T15:00 | 2026-05-18T15:00 | A | A  → 읽은 행 5
+ 2  [commit]

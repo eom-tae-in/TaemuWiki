@@ -1,0 +1,6 @@
+getReference 직후   SELECT 0번, 진짜 Station 클래스인가 false, 초기화됐나 false
+getId() 뒤          SELECT 0번
+getNameKo() 뒤      SELECT 1번, 초기화됐나 true
+이어서 find         같은 객체인가 true
+없는 키도 참조는 만들어진다: A/없음
+값을 읽는 순간 EntityNotFoundException

@@ -1,0 +1,4 @@
+PhysicalNamingStrategyStandardImpl
+  create table StationLog (feeKRW integer, id bigint not null, stationName varchar(255), primary key (id))
+PhysicalNamingStrategySnakeCaseImpl
+  create table station_log (feekrw integer, id bigint not null, station_name varchar(255), primary key (id))

@@ -1,0 +1,15 @@
+최종 이름 가람역(공사 중)
+ 1  select s1_0.station_id,s1_0.tenant_id,s1_0.name_ko
+      from station s1_0
+      where (s1_0.station_id,s1_0.tenant_id) in ((?,?))
+      바인딩 S1 | A  → 읽은 행 1
+ 2  select s1_0.station_id,s1_0.tenant_id,s1_0.name_ko
+      from station s1_0
+      where (s1_0.station_id,s1_0.tenant_id) in ((?,?))
+      바인딩 S1 | A  → 읽은 행 1
+ 3  update station set name_ko=? where station_id=? and tenant_id=?
+      바인딩 가람역 3번 출구 | S1 | A  → 바뀐 행 1
+ 4  [commit]
+ 5  update station set name_ko=? where station_id=? and tenant_id=?
+      바인딩 가람역(공사 중) | S1 | A  → 바뀐 행 1
+ 6  [commit]

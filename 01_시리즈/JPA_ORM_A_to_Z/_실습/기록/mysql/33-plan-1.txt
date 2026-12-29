@@ -1,0 +1,8 @@
+-> Limit: 20 row(s) (rows=20 loops=1)
+    -> Sort: started_utc DESC, rental_id DESC, limit input to 20 row(s) per chunk (rows=20 loops=1)
+        -> Filter: ((ride_state = 'CLOSED') and (station_id = 'S1') and (started_utc >= TIMESTAMP'2026-02-01 00:00:00') and (started_utc < TIMESTAMP'2026-02-08 00:00:00')) (rows=3024 loops=1)
+            -> Index lookup on r1_0 using PRIMARY (tenant_id='A') (rows=80000 loops=1)
+-> Select #2 (subquery in projection; dependent)
+    -> Aggregate: sum(amount_krw) (rows=1 loops=20)
+        -> Filter: (pay_state = 'CAPTURED') (rows=1 loops=20)
+            -> Index lookup on pa1_0 using tenant_id (tenant_id=tenant_id, rental_id=rental_id) (rows=1.1 loops=20)

@@ -1,0 +1,4 @@
+toString: SELECT 1번에서 2번으로
+저장한 뒤 집합에 있나: data class false
+                      일반 클래스 true
+copy로 바꾼 뒤 DB의 메모: 출근

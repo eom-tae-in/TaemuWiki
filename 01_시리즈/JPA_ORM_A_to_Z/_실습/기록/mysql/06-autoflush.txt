@@ -1,0 +1,6 @@
+같은 표를 읽는 JPQL: 조회 전에 UPDATE가 나갔나 예, 조회 결과 = 새 이름
+다른 표만 읽는 JPQL: 조회 전에 UPDATE가 나갔나 아니요, 조회 결과 = 3
+find로 다른 대여소 읽기: 조회 전에 UPDATE가 나갔나 아니요, 조회 결과 = 도서관
+네이티브 SQL (다른 표): 조회 전에 UPDATE가 나갔나 예, 조회 결과 = 3
+JdbcTemplate (같은 표): 조회 전에 UPDATE가 나갔나 아니요, 조회 결과 = 가람역
+FlushMode COMMIT + 같은 표 JPQL: 조회 전에 UPDATE가 나갔나 아니요, 조회 결과 = 가람역

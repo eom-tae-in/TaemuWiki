@@ -1,0 +1,8 @@
+# 빌드 결과와 도구의 임시 파일. 기록/은 교재가 읽으니 남겨요
+build/
+.gradle/
+.kotlin/
+bin/
+out/
+.idea/
+*.iml

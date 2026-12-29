@@ -1,0 +1,10 @@
+GET /tenants/A/rentals?rider=U1&state=CLOSED
+  200 [R07, R04, R02, R01]
+GET /tenants/B/rentals?rider=U1
+  200 [R02]
+GET /tenants/A/rentals?day=2026-05-18&unpaid=true&sort=HIGHEST_FEE
+  200 [R04]
+GET /tenants/A/rentals?sort=feeKrw;drop table rental
+  400 []
+GET /tenants/A/rentals?rider=' or '1'='1
+  200 []

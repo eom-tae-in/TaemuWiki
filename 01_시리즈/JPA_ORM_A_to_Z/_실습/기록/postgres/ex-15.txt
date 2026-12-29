@@ -1,0 +1,14 @@
+select p from JSingle p: 조인 1번
+ 1  select j1_0.id,j1_1.price,j1_0.minutes
+      from JSingle j1_0
+      join JPass j1_1 on j1_0.id=j1_1.id
+      → 읽은 행 1
+ 2  [commit]
+
+select p from JPass p: 조인 2번
+ 1  select j1_0.id,case when j1_2.id is not null then 1 when j1_1.id is not null then 2 end,j1_0.price,j1_1.days,j1_2.minutes
+      from JPass j1_0
+      left join JMonth j1_1 on j1_0.id=j1_1.id
+      left join JSingle j1_2 on j1_0.id=j1_2.id
+      → 읽은 행 1
+ 2  [commit]

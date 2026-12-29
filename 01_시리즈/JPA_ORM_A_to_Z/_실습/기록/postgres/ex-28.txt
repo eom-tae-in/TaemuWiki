@@ -1,0 +1,2 @@
+꺼진 뒤: 새 표 100건, 진행 위치 0
+다시 시작: PSQLException: ERROR: duplicate key value violates unique constraint "newreading_pkey"

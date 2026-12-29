@@ -1,0 +1,6 @@
+기다린 뒤 읽은 값 HELD·8, 기다렸나 true
+
+select current_setting('lock_timeout', true)
+set local lock_timeout = 3000
+select b1_0.bike_id,b1_0.tenant_id,b1_0.bike_state,b1_0.version_no from bike b1_0 where (b1_0.bike_id,b1_0.tenant_id)=(?,?) for no key update of b1_0
+set local lock_timeout = 10000

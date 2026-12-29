@@ -1,0 +1,1 @@
+NULL 요금을 int 필드로 읽으면: NullPointerException: Cannot invoke "java.lang.Integer.intValue()" because "<parameter2>[...]" is null

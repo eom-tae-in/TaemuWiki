@@ -1,0 +1,2 @@
+READ COMMITTED  첫 조회 가람역, 두 번째 조회 중앙역, find로 받은 객체 가람역
+REPEATABLE READ 첫 조회 가람역, 두 번째 조회 가람역, find로 받은 객체 가람역

@@ -1,0 +1,7 @@
+LazyInitializationException: Cannot lazily initialize collection of role 'pebble.rental.Rental.attempts' with key 'A/R07' (no session)
+
+[connection 획득]
+select … from rental → 2행
+[commit]
+[connection 반납]
+---- 서비스 끝 ----

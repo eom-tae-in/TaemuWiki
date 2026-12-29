@@ -1,0 +1,17 @@
+JDBC  first == second  false
+JDBC  second의 이름     가람역
+ 1  select tenant_id, station_id, name_ko
+      from station
+      where tenant_id = ? and station_id = ?
+      바인딩 A | S1  → 읽은 행 1
+ 2  select tenant_id, station_id, name_ko
+      from station
+      where tenant_id = ? and station_id = ?
+      바인딩 A | S1  → 읽은 행 1
+
+JPA   first == second  true
+ 1  select s1_0.station_id,s1_0.tenant_id,s1_0.name_ko
+      from station s1_0
+      where (s1_0.station_id,s1_0.tenant_id) in ((?,?))
+      바인딩 S1 | A  → 읽은 행 1
+ 2  [commit]

@@ -1,0 +1,4 @@
+detach(s1) 뒤   s1 관리 false, s2 관리 true
+clear() 뒤      s1 관리 false, s2 관리 false
+refresh(s3) 뒤  이름 = 시청, 관리 true
+UPDATE 0번

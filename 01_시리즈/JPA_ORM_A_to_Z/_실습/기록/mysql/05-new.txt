@@ -1,0 +1,13 @@
+save:    넘긴 객체와 돌려받은 객체가 같은가 false, 관리 중인 쪽은 돌려받은 객체
+ 1  select s1_0.station_id,s1_0.tenant_id,s1_0.name_ko
+      from station s1_0
+      where (s1_0.station_id,s1_0.tenant_id) in ((?,?))
+      바인딩 S8 | A  → 읽은 행 0
+ 2  insert into station (name_ko,station_id,tenant_id) values (?,?,?)
+      바인딩 시장 | S8 | A  → 바뀐 행 1
+ 3  [commit]
+
+persist: 관리 중인 쪽은 넘긴 객체
+ 1  insert into station (name_ko,station_id,tenant_id) values (?,?,?)
+      바인딩 운동장 | S9 | A  → 바뀐 행 1
+ 2  [commit]

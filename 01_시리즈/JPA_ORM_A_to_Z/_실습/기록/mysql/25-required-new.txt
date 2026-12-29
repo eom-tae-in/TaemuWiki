@@ -1,0 +1,36 @@
+REQUIRED
+S1 가람역 / S2 도서관
+ 1  [connection 획득]
+ 2  select s1_0.station_id,s1_0.tenant_id,s1_0.name_ko
+      from station s1_0
+      where (s1_0.station_id,s1_0.tenant_id) in ((?,?))
+      바인딩 S1 | A  → 읽은 행 1
+ 3  select s1_0.station_id,s1_0.tenant_id,s1_0.name_ko
+      from station s1_0
+      where (s1_0.station_id,s1_0.tenant_id) in ((?,?))
+      바인딩 S2 | A  → 읽은 행 1
+ 4  update station set name_ko=? where station_id=? and tenant_id=?
+      바인딩 바깥이 바꾼 이름 | S1 | A  → 바뀐 행 1
+ 5  update station set name_ko=? where station_id=? and tenant_id=?
+      바인딩 안쪽이 바꾼 이름 | S2 | A  → 바뀐 행 1
+ 6  [rollback]
+ 7  [connection 반납]
+
+REQUIRES_NEW
+S1 가람역 / S2 안쪽이 바꾼 이름
+ 1  [connection 획득]
+ 2  select s1_0.station_id,s1_0.tenant_id,s1_0.name_ko
+      from station s1_0
+      where (s1_0.station_id,s1_0.tenant_id) in ((?,?))
+      바인딩 S1 | A  → 읽은 행 1
+ 3  [connection 획득]
+ 4  select s1_0.station_id,s1_0.tenant_id,s1_0.name_ko
+      from station s1_0
+      where (s1_0.station_id,s1_0.tenant_id) in ((?,?))
+      바인딩 S2 | A  → 읽은 행 1
+ 5  update station set name_ko=? where station_id=? and tenant_id=?
+      바인딩 안쪽이 바꾼 이름 | S2 | A  → 바뀐 행 1
+ 6  [commit]
+ 7  [connection 반납]
+ 8  [rollback]
+ 9  [connection 반납]

@@ -1,0 +1,2 @@
+left join fetch r.attempts [R05, R04, R03, R02]
+join fetch r.attempts      [R04, R03, R02]

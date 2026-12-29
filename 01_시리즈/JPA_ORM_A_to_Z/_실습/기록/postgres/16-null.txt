@@ -1,0 +1,3 @@
+fee = null로 찾기: 0건, fee is null로 찾기: 1건
+요금이 전부 NULL인 S3: count(r)=1, count(fee)=0, sum=null, avg=null
+값의 타입: count=Long

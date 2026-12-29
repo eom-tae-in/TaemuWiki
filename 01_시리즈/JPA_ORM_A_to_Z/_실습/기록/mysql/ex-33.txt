@@ -1,0 +1,6 @@
+(tenant_id, station_id, ride_state, started_utc, rental_id)
+  S1: Limit rows=20 / Filter rows=20 / Covering index range scan rows=20
+  S9: Limit rows=0 / Filter rows=0 / Covering index range scan rows=0
+(tenant_id, started_utc, rental_id)
+  S1: Limit rows=20 / Filter rows=20 / Index range scan rows=62
+  S9: Limit rows=0 / Filter rows=0 / Index range scan rows=5600

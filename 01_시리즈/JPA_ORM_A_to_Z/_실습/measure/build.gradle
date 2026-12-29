@@ -1,0 +1,13 @@
+// 실습 E: 10만 건을 만들고, 조회와 저장의 방법을 재요 (33장)
+// 재는 테스트라 오래 걸려요. 이 모듈만 실행: ./gradlew :measure:test
+dependencies {
+    testImplementation project(':core')
+    testImplementation testFixtures(project(':core'))
+    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.flywaydb:flyway-core'
+    testRuntimeOnly 'org.flywaydb:flyway-mysql'
+    testRuntimeOnly 'org.flywaydb:flyway-database-postgresql'
+    testRuntimeOnly 'com.mysql:mysql-connector-j'
+    testRuntimeOnly 'org.postgresql:postgresql'
+}

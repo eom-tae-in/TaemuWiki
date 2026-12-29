@@ -1,0 +1,13 @@
+ 1  select r1_0.rental_id,r1_0.tenant_id
+      from rental r1_0
+      where r1_0.tenant_id='A' and r1_0.station_id='S1' and r1_0.ride_state='CLOSED' and r1_0.started_utc>=? and r1_0.started_utc<?
+      order by r1_0.started_utc desc,r1_0.rental_id desc fetch first ? rows only
+      바인딩 2026-02-01T00:00:00Z | 2026-02-08T00:00:00Z | 20  → 읽은 행 20
+ 2  select r1_0.rental_id,r1_0.tenant_id,a1_0.rental_id,a1_0.tenant_id,a1_0.attempt_id,a1_0.amount_krw,a1_0.pay_state,r1_0.fee_krw,r1_0.ride_state,r1_0.rider_id,r1_0.started_utc,r1_0.station_id,s1_0.station_id,s1_0.tenant_id,s1_0.name_ko
+      from rental r1_0
+      join station s1_0 on s1_0.station_id=r1_0.station_id and s1_0.tenant_id=r1_0.tenant_id
+      left join payment_attempt a1_0 on r1_0.rental_id=a1_0.rental_id and r1_0.tenant_id=a1_0.tenant_id
+      where (r1_0.rental_id,r1_0.tenant_id) in ((?,?),(?,?),(?,?),(?,?),(?,?),(?,?),(?,?),(?,?),(?,?),(?,?),(?,?),(?,?),(?,?),(?,?),(?,?),(?,?),(?,?),(?,?),(?,?),(?,?))
+      order by a1_0.attempt_id
+      바인딩 R037759 | A | R037758 | A | R037757 | A | R037756 | A | R037755 | A | R037754 | A | R037753 | A | R037752 | A | R037751 | A | R037749 | A | R037748 | A | R037747 | A | R037746 | A | R037745 | A | R037744 | A | R037743 | A | R037742 | A | R037741 | A | R037739 | A | R037738 | A  → 읽은 행 24
+ 3  [commit]

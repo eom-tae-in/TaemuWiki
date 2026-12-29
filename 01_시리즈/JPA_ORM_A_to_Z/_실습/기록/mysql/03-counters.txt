@@ -1,0 +1,9 @@
+persist 호출                         3번
+엔티티 INSERT 수 (Statistics)        3
+준비한 문장 수 (Statistics)          1
+JDBC 실행 횟수 (JdbcSpy)             1
+DB가 받은 INSERT 문 (general log)    3
+
+ 1  insert into station (name_ko,station_id,tenant_id) values (?,?,?)
+      바인딩 묶음 3건  → 바뀐 행 3
+ 2  [commit]

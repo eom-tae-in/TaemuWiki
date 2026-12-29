@@ -1,0 +1,10 @@
+A 지역 대여는 7건이에요
+station_id만으로 조인: 11행, 그중 강변으로 나온 것 4행
+두 열로 조인:          7행
+연관으로 조인한 JPQL:  7행
+ 1  select r1_0.rental_id,s1_0.name_ko
+      from rental r1_0
+      join station s1_0 on s1_0.station_id=r1_0.station_id and s1_0.tenant_id=r1_0.tenant_id
+      where r1_0.tenant_id='A'
+      → 읽은 행 7
+ 2  [commit]

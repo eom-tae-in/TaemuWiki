@@ -1,0 +1,9 @@
+rootProject.name = 'pebble-jpa-lab'
+
+include 'core'       // 기본 성공 경로: 돌멩이 서비스의 엔티티, 저장소, 서비스, API
+include 'variants'   // 대안 매핑과 실패 시연: 실험마다 자기 엔티티만 등록해요
+include 'enhanced'   // Hibernate 바이트코드 향상을 켠 예제
+include 'querydsl'   // Querydsl 예제: 없어도 나머지 모듈은 그대로 빌드돼요
+include 'kotlin'     // Kotlin으로 옮길 때의 비교 예제 (kotlin-jpa 플러그인을 켬)
+include 'kotlin-plain'   // 같은 엔티티를 플러그인 없이 컴파일하면?
+include 'measure'    // 실습 E: 10만 건 생성기와 측정

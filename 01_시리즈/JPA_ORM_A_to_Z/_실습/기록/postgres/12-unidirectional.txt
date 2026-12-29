@@ -1,0 +1,31 @@
+만들어진 표
+  create table PlainCycle (id bigint not null, rack_id bigint, primary key (id))
+  create table Rack2 (id bigint not null, primary key (id))
+  create table Rack3 (id bigint not null, primary key (id))
+  create table Rack3_PlainCycle (Rack3_id bigint not null, cycles_id bigint not null unique)
+
+@JoinColumn: 자전거 두 대를 꽂으며 저장
+ 1  insert into PlainCycle (id) values (?)
+      바인딩 1  → 바뀐 행 1
+ 2  insert into PlainCycle (id) values (?)
+      바인딩 2  → 바뀐 행 1
+ 3  insert into Rack2 (id) values (?)
+      바인딩 1  → 바뀐 행 1
+ 4  update PlainCycle set rack_id=? where id=?
+      바인딩 1 | 1  → 바뀐 행 1
+ 5  update PlainCycle set rack_id=? where id=?
+      바인딩 1 | 2  → 바뀐 행 1
+ 6  [commit]
+
+연결 표: 자전거 두 대를 꽂으며 저장
+ 1  insert into PlainCycle (id) values (?)
+      바인딩 3  → 바뀐 행 1
+ 2  insert into PlainCycle (id) values (?)
+      바인딩 4  → 바뀐 행 1
+ 3  insert into Rack3 (id) values (?)
+      바인딩 1  → 바뀐 행 1
+ 4  insert into Rack3_PlainCycle (Rack3_id,cycles_id) values (?,?)
+      바인딩 1 | 3  → 바뀐 행 1
+ 5  insert into Rack3_PlainCycle (Rack3_id,cycles_id) values (?,?)
+      바인딩 1 | 4  → 바뀐 행 1
+ 6  [commit]

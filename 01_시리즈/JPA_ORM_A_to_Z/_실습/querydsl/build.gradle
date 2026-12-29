@@ -1,0 +1,28 @@
+// Querydsl은 별도로 배포되는 라이브러리라 core와 떼어 놓았어요. 이 모듈이 실패해도 나머지는 그대로 빌드돼요.
+// 원래 프로젝트(com.querydsl)의 5.x를 이어받은 OpenFeign 배포판을 써요. Jakarta Persistence용이에요.
+configurations { queryTypes }
+
+dependencies {
+    implementation project(':core')
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation "io.github.openfeign.querydsl:querydsl-jpa:${querydslVersion}"
+    queryTypes "io.github.openfeign.querydsl:querydsl-apt:${querydslVersion}:jpa"
+    queryTypes platform("org.springframework.boot:spring-boot-dependencies:${springBootVersion}")
+    queryTypes 'jakarta.persistence:jakarta.persistence-api'
+
+    testImplementation testFixtures(project(':core'))
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'com.mysql:mysql-connector-j'
+    testRuntimeOnly 'org.postgresql:postgresql'
+}
+
+// core의 엔티티를 읽어서 QRental 같은 Q 타입 소스만 만들어요. 엔티티를 다시 컴파일하지는 않아요.
+def generateQ = tasks.register('generateQ', JavaCompile) {
+    source = fileTree(project(':core').file('src/main/java')) { include 'pebble/station/**', 'pebble/rental/*.java', 'pebble/payment/**' }
+    classpath = project(':core').sourceSets.main.compileClasspath + configurations.compileClasspath
+    options.annotationProcessorPath = configurations.queryTypes
+    options.compilerArgs << '-proc:only'
+    options.incremental = false          // 엔티티 하나만 고쳐도 Q 타입은 모두 다시 만들어요. 서로를 가리키기 때문이에요
+    destinationDirectory = layout.buildDirectory.dir('generated/q')
+}
+sourceSets.main.java.srcDir(generateQ.flatMap { it.destinationDirectory })

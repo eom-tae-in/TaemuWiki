@@ -1,0 +1,11 @@
+[정렬해서 1,000건씩 끊기]
+Limit (예상 줄 1000)
+  ->  Index Scan using rental_pkey on rental (예상 줄 36015)
+        Index Cond: (((tenant_id)::text = 'A'::text) AND ((rental_id)::text > 'R050000'::text))
+        Filter: ((ride_state)::text = 'CLOSED'::text)
+[번호의 구간으로 나누기]
+Bitmap Heap Scan on rental (예상 줄 720)
+  Recheck Cond: (((tenant_id)::text = 'A'::text) AND ((rental_id)::text > 'R050000'::text) AND ((rental_id)::text <= 'R051000'::text))
+  Filter: ((ride_state)::text = 'CLOSED'::text)
+  ->  Bitmap Index Scan on rental_pkey (예상 줄 799)
+        Index Cond: (((tenant_id)::text = 'A'::text) AND ((rental_id)::text > 'R050000'::text) AND ((rental_id)::text <= 'R051000'::text))

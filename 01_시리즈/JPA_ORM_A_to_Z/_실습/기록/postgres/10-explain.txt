@@ -1,0 +1,4 @@
+Bitmap Heap Scan on station s  (cost=4.14..8.38 rows=2 width=13)
+  Recheck Cond: (((tenant_id)::text = 'A'::text) AND ((station_id)::text = 'S1'::text))
+  ->  Bitmap Index Scan on station_pkey  (cost=0.00..4.14 rows=2 width=0)
+        Index Cond: (((tenant_id)::text = 'A'::text) AND ((station_id)::text = 'S1'::text))

@@ -1,0 +1,20 @@
+키까지만 결과 2행
+ 1  select c1_0.id,c1_0.rack_id from Cycle c1_0 order by c1_0.id
+      → 읽은 행 2
+ 2  [commit]
+
+이름까지 결과 1행
+ 1  select c1_0.id,r1_0.name
+      from Cycle c1_0
+      join Rack r1_0 on r1_0.id=c1_0.rack_id
+      order by c1_0.id
+      → 읽은 행 1
+ 2  [commit]
+
+조인을 직접 씀 결과 2행
+ 1  select c1_0.id,r1_0.name
+      from Cycle c1_0
+      left join Rack r1_0 on r1_0.id=c1_0.rack_id
+      order by c1_0.id
+      → 읽은 행 2
+ 2  [commit]

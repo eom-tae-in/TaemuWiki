@@ -1,0 +1,6 @@
+대여 두 건을 그대로
+200 [{"attempts":[],"feeKrw":700,"id":{"tenantId":"A","rentalId":"R07"},"rideState":"CLOSED","riderId":"U1","startedUtc":"2026-05-18T15:00:00Z","station":{"id":{"tenantId":"A","stationId":"S1"},"nameKo":"가람역","hibernateLazyInitializer":{}},"stationId":"S1"},{"attempts":[],"feeKrw":0,"id":{"tenantId":"A","rentalId":"R05"},"rideState":"CLOSED","riderId":"U3","startedUtc":"2026-05-18T14:59:59Z","station"… (505글자)
+SELECT 5번
+
+결제가 있는 대여를 그대로
+200 StreamConstraintsException: Document nesting depth (501) exceeds the maximum allowed (500, from `StreamWriteConstraints.getMaxNestingDepth()`) (through reference chain: pebble.rental.Rental["attempts"]->java.util.Collections$UnmodifiableList[0]->mo…

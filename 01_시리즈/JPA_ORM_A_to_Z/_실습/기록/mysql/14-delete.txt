@@ -1,0 +1,4 @@
+em.remove + cascade: SELECT 2번, DELETE 4번
+벌크 DELETE로 부모만: SQLIntegrityConstraintViolationException
+벌크 DELETE로 자식 먼저: SELECT 0번, DELETE 2번
+DB의 on delete cascade: SELECT 1번, DELETE 1번, 남은 자식 0개

@@ -1,0 +1,15 @@
+save 뒤 A/S1의 이름    = 실수로 만든 대여소
+ 1  select s1_0.station_id,s1_0.tenant_id,s1_0.name_ko
+      from station s1_0
+      where (s1_0.station_id,s1_0.tenant_id) in ((?,?))
+      바인딩 S1 | A  → 읽은 행 1
+ 2  update station set name_ko=? where station_id=? and tenant_id=?
+      바인딩 실수로 만든 대여소 | S1 | A  → 바뀐 행 1
+ 3  [commit]
+
+persist는 DataIntegrityViolationException
+persist 뒤 A/S2의 이름 = 도서관
+ 1  insert into station (name_ko,station_id,tenant_id) values (?,?,?)
+      바인딩 실수로 만든 대여소 | S2 | A
+      실패: PSQLException: ERROR: duplicate key value violates unique constraint "station_pkey"
+ 2  [rollback]

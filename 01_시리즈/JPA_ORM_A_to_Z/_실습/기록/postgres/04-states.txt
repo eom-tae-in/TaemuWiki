@@ -1,0 +1,7 @@
+new로 만든 직후 (비영속): contains=false, 그 사이 SQL: 없음
+persist 직후 (관리): contains=true, 그 사이 SQL: 없음
+flush 직후 (관리): contains=true, 그 사이 SQL: INSERT
+detach 직후 (준영속): contains=false, 그 사이 SQL: 없음
+merge가 돌려준 객체 (관리): contains=true, 그 사이 SQL: SELECT
+remove 직후 (삭제): contains=false, 그 사이 SQL: 없음
+커밋 뒤: contains=false, 그 사이 SQL: DELETE

@@ -1,0 +1,5 @@
+ 1  select sr1_0.id from SetRide sr1_0 order by sr1_0.id
+      → 읽은 행 3
+ 2  select c1_0.ride_id,c1_0.id from SetCharge c1_0 where c1_0.ride_id = any (?)
+      바인딩 {"1","2","3"}  → 읽은 행 3
+ 3  [commit]

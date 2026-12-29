@@ -1,0 +1,2 @@
+부른 스레드의 트랜잭션 true, 새 스레드의 트랜잭션 false
+새 스레드에서 persist  TransactionRequiredException: No EntityManager with actual transaction available for current thread - cannot reliably process 'persist' call

@@ -1,0 +1,1 @@
+@IdClass 강변, @EmbeddedId 강변, record 키로 find 강변

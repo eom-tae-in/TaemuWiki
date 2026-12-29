@@ -1,0 +1,7 @@
+ 1  select tenant_id, station_id, name_ko
+      from station
+      where tenant_id = ? and station_id = ?
+      바인딩 A | S1  → 읽은 행 1
+ 2  update station set name_ko = ? where tenant_id = ? and station_id = ?
+      바인딩 가람역 2번 출구 | A | S1  → 바뀐 행 1
+ 3  [commit]

@@ -1,0 +1,29 @@
+대여의 열로 정렬  대여 [R05, R04], 결제 시도 수 [0, 1]
+경고: 없음
+select r1_0.rental_id,r1_0.tenant_id,a1_0.rental_id,a1_0.tenant_id,a1_0.attempt_id,a1_0.amount_krw,a1_0.pay_state,r1_0.fee_krw,r1_0.ride_state,r1_0.rider_id,r1_0.started_utc,r1_0.station_id
+      from (select r1_0.rental_id,r1_0.tenant_id,r1_0.fee_krw,r1_0.ride_state,r1_0.rider_id,r1_0.started_utc,r1_0.station_id
+      from rental r1_0
+      where r1_0.tenant_id=? and r1_0.started_utc>=? and r1_0.started_utc<? and r1_0.ride_state='CLOSED'
+      order by r1_0.started_utc desc,r1_0.rental_id desc,r1_0.tenant_id desc
+      limit ?,?) r1_0(rental_id,tenant_id,fee_krw,ride_state,rider_id,started_utc,station_id)
+      left join payment_attempt a1_0 on r1_0.rental_id=a1_0.rental_id and r1_0.tenant_id=a1_0.tenant_id
+      order by r1_0.started_utc desc,r1_0.rental_id desc,r1_0.tenant_id desc,a1_0.attempt_id
+      바인딩 A | 2026-05-17T15:00:00Z | 2026-05-18T15:00:00Z | 0 | 2  → 읽은 행 2
+
+키의 일부로 정렬  대여 [R05, R04], 결제 시도 수 [0, 1]
+경고: WARN HHH90003004: firstResult/maxResults specified with collection fetch; applying in memory
+select r1_0.rental_id,r1_0.tenant_id,a1_0.rental_id,a1_0.tenant_id,a1_0.attempt_id,a1_0.amount_krw,a1_0.pay_state,r1_0.fee_krw,r1_0.ride_state,r1_0.rider_id,r1_0.started_utc,r1_0.station_id
+      from rental r1_0
+      left join payment_attempt a1_0 on r1_0.rental_id=a1_0.rental_id and r1_0.tenant_id=a1_0.tenant_id
+      where r1_0.tenant_id=? and r1_0.started_utc>=? and r1_0.started_utc<? and r1_0.ride_state='CLOSED'
+      order by r1_0.started_utc desc,r1_0.rental_id desc,a1_0.attempt_id
+      바인딩 A | 2026-05-17T15:00:00Z | 2026-05-18T15:00:00Z  → 읽은 행 6
+
+자식의 열로 정렬  대여 [R03, R02], 결제 시도 수 [1, 3]
+경고: WARN HHH90003004: firstResult/maxResults specified with collection fetch; applying in memory
+select r1_0.rental_id,r1_0.tenant_id,a1_0.rental_id,a1_0.tenant_id,a1_0.attempt_id,a1_0.amount_krw,a1_0.pay_state,r1_0.fee_krw,r1_0.ride_state,r1_0.rider_id,r1_0.started_utc,r1_0.station_id
+      from rental r1_0
+      left join payment_attempt a1_0 on r1_0.rental_id=a1_0.rental_id and r1_0.tenant_id=a1_0.tenant_id
+      where r1_0.tenant_id=? and r1_0.started_utc>=? and r1_0.started_utc<? and r1_0.ride_state='CLOSED'
+      order by a1_0.amount_krw desc,r1_0.rental_id desc,r1_0.tenant_id desc,a1_0.attempt_id
+      바인딩 A | 2026-05-17T15:00:00Z | 2026-05-18T15:00:00Z  → 읽은 행 6

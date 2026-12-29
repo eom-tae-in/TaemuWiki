@@ -1,0 +1,10 @@
+대여 번호  A/R02
+대여소 번호 A/S1
+대여소 이름 LazyInitializationException: Could not initialize proxy [pebble.station.Station#A/S1] - no session
+결제 건수   LazyInitializationException: Cannot lazily initialize collection of role 'pebble.rental.Rental.attempts' with key 'A/R02' (no session)
+
+ 1  select r1_0.rental_id,r1_0.tenant_id,r1_0.fee_krw,r1_0.ride_state,r1_0.rider_id,r1_0.started_utc,r1_0.station_id
+      from rental r1_0
+      where (r1_0.rental_id,r1_0.tenant_id) in ((?,?))
+      바인딩 R02 | A  → 읽은 행 1
+ 2  [commit]

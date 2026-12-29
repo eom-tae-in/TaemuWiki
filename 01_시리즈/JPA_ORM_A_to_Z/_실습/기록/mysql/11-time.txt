@@ -1,0 +1,5 @@
+서버(JVM)의 시간대: Asia/Seoul
+만들어진 표: create table Visit (at datetime(6), id bigint not null, rounded datetime(0), wall datetime(6), primary key (id)) engine=InnoDB
+넣은 값: at = 2026-06-30T14:59:59Z, wall = 2026-06-30T23:59:59
+DB에 남은 글자: at = 2026-06-30 14:59:59.000000, wall = 2026-06-30 14:59:59.000000
+다시 읽은 값: at = 2026-06-30T14:59:59Z, wall = 2026-06-30T23:59:59

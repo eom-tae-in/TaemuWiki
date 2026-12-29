@@ -1,0 +1,8 @@
+[정렬해서 1,000건씩 끊기]
+-> Limit: 1000 row(s) (예상 줄 1000)
+    -> Sort: rental.rental_id, limit input to 1000 row(s) per chunk (예상 줄 50060)
+        -> Filter: (rental.ride_state = 'CLOSED') (예상 줄 50060)
+            -> Index lookup on rental using tenant_id (tenant_id='A'), with index condition: (rental.rental_id > 'R050000') (예상 줄 50060)
+[번호의 구간으로 나누기]
+-> Filter: ((rental.ride_state = 'CLOSED') and (rental.tenant_id = 'A') and (rental.rental_id > 'R050000') and (rental.rental_id <= 'R051000')) (예상 줄 80)
+    -> Index range scan on rental using PRIMARY over (tenant_id = 'A' AND 'R050000' < rental_id <= 'R051000') (예상 줄 800)

@@ -1,0 +1,1 @@
+MultipleBagFetchException: cannot simultaneously fetch multiple bags: [Ride.charges, Ride.photos]

@@ -1,0 +1,4 @@
+안에서 다시: BikeUnavailableException
+  DB AVAILABLE·8, 시도 2번
+바깥에서 다시: 통과
+  DB HELD·10, 시도 2번

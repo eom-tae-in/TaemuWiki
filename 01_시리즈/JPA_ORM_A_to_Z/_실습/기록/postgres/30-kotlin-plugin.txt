@@ -1,0 +1,3 @@
+KtRider: 인자 없는 생성자 true, final false
+KtRide: 인자 없는 생성자 true, final false
+find 뒤 LAZY 연관을 읽었나 false, SELECT 1번

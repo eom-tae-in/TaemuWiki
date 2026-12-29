@@ -1,0 +1,2 @@
+H2 (MODE=MySQL)  두 건 모두 저장
+PostgreSQL 17    두 건 모두 저장

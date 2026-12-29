@@ -1,0 +1,11 @@
+반납 2건 이상: [S1, 4, 3600]
+반납 2건 이상: [S2, 2, 500]
+성공한 결제가 없는 반납: [R01, R05, R07]
+결제 시도 자체가 없는 대여(is empty): [R01, R05, R06, R07]
+ 1  select r1_0.rental_id
+      from rental r1_0
+      where r1_0.tenant_id='A' and not exists(select 1
+      from payment_attempt a1_0
+      where r1_0.rental_id=a1_0.rental_id and r1_0.tenant_id=a1_0.tenant_id)
+      order by r1_0.rental_id
+      → 읽은 행 4

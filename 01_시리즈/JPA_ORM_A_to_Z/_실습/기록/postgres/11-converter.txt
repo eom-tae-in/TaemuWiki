@@ -1,0 +1,5 @@
+Hibernate가 만든 표: create table Ticket (plan varchar(1) check ((plan in ('S','M','?'))), id bigint not null, raw varchar(10) check ((raw in ('SINGLE','MONTHLY'))), primary key (id))
+DB에 저장된 값: M
+JPQL 파라미터도 변환된다: MONTHLY 1건
+모르는 코드 W를 변환기로 읽으면: UNKNOWN
+모르는 이름 WEEKLY를 @Enumerated로 읽으면: IllegalArgumentException: No enum constant pebble.variants.Ch11ValueTest.PlanV1.WEEKLY

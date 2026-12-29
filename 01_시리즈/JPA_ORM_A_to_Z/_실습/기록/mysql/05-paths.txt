@@ -1,0 +1,5 @@
+생성 키, id=null: SELECT 0번, INSERT 1번, 넘긴 객체를 그대로 돌려줬나 true → persist
+직접 정한 키, 버전 없음: SELECT 1번, INSERT 1번, 넘긴 객체를 그대로 돌려줬나 false → merge
+직접 정한 키, version=null: SELECT 0번, INSERT 1번, 넘긴 객체를 그대로 돌려줬나 true → persist
+Persistable, isNew=true: SELECT 0번, INSERT 1번, 넘긴 객체를 그대로 돌려줬나 true → persist
+직접 정한 키, int 버전: SELECT 1번, INSERT 1번, 넘긴 객체를 그대로 돌려줬나 false → merge

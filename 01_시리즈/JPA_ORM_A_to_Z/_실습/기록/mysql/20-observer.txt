@@ -1,0 +1,3 @@
+클래스 이름만 찍기        추가 SELECT 0번
+컬렉션을 문자열에 붙이기  추가 SELECT 1번
+isLoaded로 확인하기       추가 SELECT 0번 (읽었나 false)

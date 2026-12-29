@@ -1,0 +1,5 @@
+Card[rentalId=R07, stationName=가람역, startedUtc=2026-05-18T15:00:00Z, feeKrw=700, paidKrw=0]
+Card[rentalId=R05, stationName=도서관, startedUtc=2026-05-18T14:59:59Z, feeKrw=0, paidKrw=0]
+Card[rentalId=R06, stationName=시청, startedUtc=2026-05-18T06:00:00Z, feeKrw=null, paidKrw=0]
+Card[rentalId=R04, stationName=도서관, startedUtc=2026-05-18T00:00:00Z, feeKrw=500, paidKrw=200]
+SELECT 1번

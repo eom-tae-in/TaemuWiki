@@ -1,0 +1,1 @@
+flush 전 7, flush 뒤 8

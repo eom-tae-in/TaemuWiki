@@ -1,0 +1,5 @@
+직접 정한 키: persist 5번 직후 INSERT 실행 0번, 커밋까지 INSERT 실행 1번, 번호를 얻는 SQL 0번
+IDENTITY: persist 5번 직후 INSERT 실행 5번, 커밋까지 INSERT 실행 5번, 번호를 얻는 SQL 0번
+SEQUENCE: persist 5번 직후 INSERT 실행 0번, 커밋까지 INSERT 실행 1번, 번호를 얻는 SQL 2번
+TABLE: persist 5번 직후 INSERT 실행 0번, 커밋까지 INSERT 실행 1번, 번호를 얻는 SQL 4번
+UUID: persist 5번 직후 INSERT 실행 0번, 커밋까지 INSERT 실행 1번, 번호를 얻는 SQL 0번
