@@ -1,0 +1,26 @@
+[조건문이 흩어진 버전]
+  1) 아무것도 안 고치고 C 지역을 열면
+    실패 C 요금 70분: 기대 [5000], 실제 [7000]
+    실패 C 안내: 기대 [1분에 100원이고 하루에 5,000원까지만 받아요.], 실제 [1분에 100원이에요.]
+    실패 2건
+  2) 요금만 고치고 안내문을 잊으면
+    실패 C 안내: 기대 [1분에 100원이고 하루에 5,000원까지만 받아요.], 실제 [1분에 100원이에요.]
+    실패 1건
+  3) 다 고치면
+    모두 통과
+    고친 파일 2개, 새 파일 0개
+[정책을 분리한 버전]
+  1) 아무것도 안 고치고 C 지역을 열면
+    Exception in thread "main" java.lang.IllegalArgumentException: 정책이 없는 지역: C
+  2) 안내문을 잊으면
+    컴파일 오류: RegionC is not abstract and does not override abstract method notice() in RentalPolicy
+  3) 다 쓰면
+    모두 통과
+    고친 파일 1개, 새 파일 1개
+[간접 호출] 요금 하나를 계산할 때 지나가는 메서드
+    [Rental.fee, Fee.of]
+    [Rental.fee, RegionB.fee]
+[거꾸로] 지역이 아니라 할 일(환불 계산)을 하나 더하면
+    분리한 버전: RegionA에 없는 메서드: refund
+    분리한 버전: RegionB에 없는 메서드: refund
+    흩어진 버전: 새 파일 Refund.java 하나로 끝나요. 기존 지역별 코드는 안 건드려요

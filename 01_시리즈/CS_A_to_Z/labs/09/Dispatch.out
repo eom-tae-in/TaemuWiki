@@ -1,0 +1,5 @@
+n.send("010")          문자(Object)
+s.send("010")          문자(String)
+s.send((Object)"010")  문자(Object)
+a.equals(b)            true
+List.of(a).contains(b) false

@@ -1,0 +1,3 @@
+그냥 record   [B17, B18]
+복사한 record [B17]  새로 만든 것 [B17, B19]
+꺼낸 목록을 고치려 하면 UnsupportedOperationException
