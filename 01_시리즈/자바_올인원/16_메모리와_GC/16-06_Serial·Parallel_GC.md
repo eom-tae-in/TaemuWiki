@@ -58,6 +58,16 @@ Serial GC는 16-03·16-04의 그림 그대로예요.
 | 젊은 GC | Eden + Survivor(from) → Survivor(to)/늙은 세대로 **복사**, 체니식 | `Copy` |
 | 전체 GC | 힙 전체 **마크-컴팩트** 4단계(16-03) | `MarkSweepCompact` |
 
+GC 로그에서는 이름이 또 달라요. 젊은 세대는 `DefNew`, 늙은 세대는 `Tenured`로 찍혀요.
+
+```text
+GC(0) Pause Young (Allocation Failure)
+GC(0) DefNew: 8704K(9792K)->1087K(9792K) Eden: 8704K(8704K)->0K(8704K) From: 0K(1088K)->1087K(1088K)
+GC(0) Tenured: 1156K(21888K)->2569K(21888K)
+```
+
+Eden이 8,704K에서 0으로 비고, 살아남은 것 중 1,087K는 Survivor로, 1,413K는 `Tenured`로 간 한 번의 젊은 GC예요(`-XX:+UseSerialGC -Xmx32m -Xlog:gc*`, 실측). 로그 읽는 법은 16-15에서 봐요.
+
 모든 일을 프로그램 스레드를 멈춘 채, **GC 스레드 하나**가 해요. 단순한 만큼 장점이 분명해요.
 
 - **가장 작은 부가 메모리**: 실습 ⑤에서 빈 프로그램이 GC 자료구조에 쓴 네이티브 메모리는 Serial **0.3 MiB**, Parallel 22.4 MiB, G1 38.3 MiB였어요(NMT `GC` 항목, `-Xmx1g`).

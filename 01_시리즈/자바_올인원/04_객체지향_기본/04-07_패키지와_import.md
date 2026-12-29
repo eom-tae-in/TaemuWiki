@@ -308,7 +308,7 @@ subpackage/com/example/shop/Use.java:3: error: secret is not public in Base; can
 
 #### `package-info.java`
 
-패키지 폴더에 `package-info.java`를 두면 **패키지 자체에** Javadoc과 어노테이션을 붙일 수 있어요. 예를 들어 "이 패키지의 모든 타입은 기본적으로 `null`이 아님"을 선언하는 JSpecify의 `@NullMarked`를 여기 붙여요([[03-19_주석과_Javadoc|03-19]]).
+패키지 폴더에 `package-info.java`를 두면 **패키지 자체에** Javadoc과 어노테이션을 붙일 수 있어요. 예를 들어 "이 패키지의 모든 타입은 기본적으로 `null`이 아님"을 선언하는 JSpecify의 `@NullMarked`를 여기 붙여요([[06-10_NullPointerException_정복|06-10]]).
 
 ```java
 /** 주문 도메인: 주문 생성, 취소, 합계 계산. */

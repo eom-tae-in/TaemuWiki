@@ -158,7 +158,7 @@ flowchart LR
 | 상황 | `ZonedDateTime.of` 기본 동작 | 바꾸는 방법 |
 |---|---|---|
 | **gap**(없는 시각) | 틈 길이만큼 **뒤로 밀어요**(02:30 → 03:30) | 오류로 받고 싶으면 `ofStrict` |
-| **overlap**(두 번 오는 시각) | **앞쪽 오프셋**(보통 서머타임 쪽)을 골라요 | `withLaterOffsetAtOverlap()`, 또는 `ofLocal(ldt, zone, 선호오프셋)` |
+| **overlap**(두 번 오는 시각) | **앞쪽 오프셋**(보통 서머타임 쪽)을 골라요 | 뒤쪽은 `withLaterOffsetAtOverlap()`(되돌리기는 `withEarlierOffsetAtOverlap()`), 또는 `ofLocal(ldt, zone, 선호오프셋)` |
 
 ⑤는 겹침 구간을 시간 단위로 지나가는 모습이에요. 00:30 → 01:30(−04:00) → **01:30(−05:00)** → 02:30. 벽시계는 01:30이 두 번 나오지만 타임라인은 1시간씩 정확히 흘러요. 시간 단위 계산이 "타임라인 위"라는 게 이런 뜻이에요.
 

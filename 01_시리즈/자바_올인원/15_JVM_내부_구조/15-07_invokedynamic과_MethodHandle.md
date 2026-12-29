@@ -114,6 +114,22 @@ public static CallSite bsm(MethodHandles.Lookup lookup, String name, MethodType 
 
 캡처하지 않는 람다는 부트스트랩이 **객체 하나를 미리 만들어** 상수 핸들로 돌려줘서, 몇 번을 평가해도 같은 객체예요. 캡처하는 람다는 캡처한 값을 필드(`arg$1`)에 담은 새 객체를 매번 만들어요. 클래스는 같아요. 어느 경우든 명세가 정체성(`==`)을 보장하지는 않으니, 람다의 `==`에 기대는 코드는 쓰지 마세요.
 
+#### 레코드의 정체
+
+`record Pt(int x, int y) {}`를 `javap`로 열어 보면 `toString()`의 몸체가 세 줄뿐이에요.
+
+```text
+public final java.lang.String toString();
+    0: aload_0
+    1: invokedynamic #16, 0    // InvokeDynamic #0:toString:(LPt;)Ljava/lang/String;
+    6: areturn
+BootstrapMethods:
+  0: REF_invokeStatic java/lang/runtime/ObjectMethods.bootstrap
+     Method arguments: Pt · "x;y" · REF_getField Pt.x:I · REF_getField Pt.y:I
+```
+
+컴파일러는 "이름은 `x;y`, 값은 이 두 필드에서 읽어라"라는 **재료만** 적어 두고, 이어 붙이고 비교하는 코드는 실행 중에 `ObjectMethods`가 핸들로 조립해요. `equals`와 `hashCode`도 같은 부트스트랩 `#0`을 나눠 써요. 그래서 JDK가 조립 방법을 더 빠르게 고치면, 옛 클래스 파일의 레코드도 **다시 컴파일하지 않고** 그 덕을 봐요. 레코드 자체는 05-03, `equals` 규칙은 04-17에 있어요.
+
 **핵심 정리** — 람다(`LambdaMetafactory`, 8) · 문자열 연결(`StringConcatFactory`, 9) · 레코드 메서드(`ObjectMethods`, 16) · 패턴 `switch`(`SwitchBootstraps`, 21). 람다 = 몸체는 숨은 `private` 메서드 + 실행 중에 만든 숨은 클래스(`$$Lambda/0x…`). 캡처 없으면 같은 객체, 캡처하면 매번 새 객체.
 
 ## 5. 비용 — 연결은 한 번, 호출은 거의 공짜
@@ -294,6 +310,7 @@ HotSpot에서 메서드 핸들은 **LambdaForm**이라는 작은 중간 표현�
 
 ### 🔗 근거
 
+- 실행 확인(2026-12-30, JDK 25.0.5.1): `record Pt(int x, int y) {}`의 `javap -v`(`ObjectMethods.bootstrap`의 인자; 상수 번호는 클래스마다 다름)
 - 실행 확인(JDK 25.0.4, 리눅스 6.18, 2코어): `IndyDemo.java`(① 메서드 핸들 조합기, ② ClassFile API로 만든 `invokedynamic` + `MutableCallSite`·부트스트랩 호출 횟수, ③ 람다 클래스의 이름·`isHidden`·정체성·필드, ④ 다섯 가지 호출 방법 2천만 번 5회 중 최소, ⑤ 새 JVM에서 첫 익명 클래스·람다·문자열 연결 3회의 가운데값), 퀴즈 2(`true false true 5 WMTE 7`, 세 번)
 - 📜 JVMS (Java SE 25) 4.4.10(`CONSTANT_Dynamic`·`CONSTANT_InvokeDynamic`), 4.7.23(`BootstrapMethods`), 5.4.3.6(동적으로 계산되는 상수와 호출 지점의 해석 — 명령마다 따로), 6.5 `invokedynamic`
 - `java.lang.invoke` API 문서(JDK 25): `MethodHandle`(시그니처 다형성, `invokeExact`·`invoke`), `MethodHandles`(조합기, `Lookup.defineHiddenClass`), `CallSite`·`ConstantCallSite`·`MutableCallSite`·`VolatileCallSite`, `LambdaMetafactory`, `StringConcatFactory`

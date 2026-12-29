@@ -128,6 +128,24 @@ record Range(int lo, int hi) {
 
 위임하지 않는 추가 생성자는 `constructor is not canonical, so it must invoke another constructor`로 막혀요. 모든 객체가 표준 생성자의 검증을 거치게 하려는 규칙이에요.
 
+### 값 하나만 바꾸고 싶을 때 — `withX` 메서드
+
+`record`엔 setter가 없으니, 수량만 1에서 3으로 바꾸려면 **나머지를 그대로 넘긴 새 객체**를 만들어요. 매번 생성자를 길게 부르는 대신 `withX`라는 메서드로 이름을 붙여 둬요(04-20의 wither).
+
+```java
+record Order(String id, int qty, String memo) {
+    Order { if (qty <= 0) throw new IllegalArgumentException("수량은 1 이상: " + qty); }
+    Order withQty(int newQty) { return new Order(id, newQty, memo); }     // 나머지는 그대로
+}
+```
+
+```text
+o.withQty(3) → Order[id=A-17, qty=3, memo=문 앞에]  원본 Order[id=A-17, qty=1, memo=문 앞에]
+o.withQty(0) → 수량은 1 이상: 0
+```
+
+원본은 그대로고, 새 객체도 간결 생성자의 검증을 거쳐요(실측). 컴포넌트마다 직접 써야 하는 게 단점이라, `order with { qty = 3; }` 문법이 JEP 468로 제안돼 있어요.
+
 ## 5. `record`가 할 수 없는 것, 그리고 함정
 
 | 제약 | 오류 메시지(JDK 25) | 이유 |
@@ -233,12 +251,13 @@ record Range(int lo, int hi) {
 
 ### 🛠️ 직접 해보기
 
-실습 파일: `_examples/05-03/` (`Records.java`, `RecordSerial.java`, `rules/`)
+실습 파일: `_examples/05-03/` (`Records.java`, `RecordSerial.java`, `Wither.java`, `rules/`)
 
 > [!todo] 🛠️ 실습 1 — 자동 생성, 간결 생성자, 배열 함정
 > ```bash
 > cd _examples/05-03
 > java Records.java
+> java Wither.java                 # withQty: 원본은 그대로, 검증은 다시
 > javac -d out Records.java && javap -p -cp out 'Records$Point'
 > javap -v -cp out 'Records$Point' | grep -A6 "^Record:"
 > ```
@@ -316,6 +335,7 @@ record Range(int lo, int hi) {
 
 ### 🔗 근거
 
+- 실행 확인(2026-12-30, JDK 25.0.5.1): `Wither.java`(`withQty`의 새 객체와 재검증)
 - 실행 확인(JDK 25.0.4): `Records.java` 출력(자동 생성 메서드, `Email` 정규화·검증, `Range` 위임, 배열 컴포넌트 `equals` → `false`·`[I@…`, `isRecord`·`getRecordComponents`), `javap -p` 구조와 `Record` 속성, `rules/R1~R6` 오류 메시지, `RecordSerial.java`(역직렬화 시 표준 생성자 실행 여부)
 - JLS 25 §8.10 (Record Classes), §8.10.3 (Record Members), §8.10.4 (Record Constructor Declarations: 간결 생성자, 위임 규칙)
 - `java.lang.Record`·`java.lang.runtime.ObjectMethods`·`java.lang.Class#isRecord` Javadoc(JDK 25), Java Object Serialization Specification §1.13 (Serialization of Records)

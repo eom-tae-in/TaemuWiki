@@ -4,12 +4,21 @@
   <artifactId>mockito-lab</artifactId>
   <version>1</version>
   <properties>
+    <lab.main>shop.MockitoLab</lab.main>  <!-- 애너테이션 실습은 -Dlab.main=shop.AnnotationLab -->
     <mockito.agent>-Dx=0</mockito.agent>  <!-- 에이전트로 붙이려면 -Dmockito.agent=-javaagent:<mockito-core jar 경로> -->
     <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
+  <dependencyManagement>
+    <dependencies>  <!-- mockito-junit-jupiter가 끌고 오는 옛 JUnit API(5.13.4)를 6.1.3으로 맞춘다 -->
+      <dependency><groupId>org.junit</groupId><artifactId>junit-bom</artifactId><version>6.1.3</version><type>pom</type><scope>import</scope></dependency>
+    </dependencies>
+  </dependencyManagement>
   <dependencies>
     <dependency><groupId>org.mockito</groupId><artifactId>mockito-core</artifactId><version>5.25.0</version><scope>test</scope></dependency>
+    <dependency><groupId>org.mockito</groupId><artifactId>mockito-junit-jupiter</artifactId><version>5.25.0</version><scope>test</scope></dependency>  <!-- @ExtendWith(MockitoExtension.class) -->
+    <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency>
+    <dependency><groupId>org.junit.platform</groupId><artifactId>junit-platform-launcher</artifactId><scope>test</scope></dependency>
   </dependencies>
   <build>
     <directory>build</directory>  <!-- target 대신 build: 저장소의 .gitignore에 맞춤 -->
@@ -27,7 +36,7 @@
             <argument>-Dstdout.encoding=UTF-8</argument>
             <argument>-Dstderr.encoding=UTF-8</argument>
             <argument>-classpath</argument><classpath/>
-            <argument>shop.MockitoLab</argument>
+            <argument>${lab.main}</argument>
           </arguments>
         </configuration>
       </plugin>

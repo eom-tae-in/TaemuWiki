@@ -211,7 +211,67 @@ V2  목·verify(알림 문구까지)           → AssertionError: 호출되지 
 > **흔한 오해**: "목으로 모든 경우를 다 재현했으니 안전하다" — 목은 **명세가 아니라 우리의 가정**을 재현해요. 가정이 틀리면 테스트는 틀린 채로 통과해요.
 > **더 생각해 보기**: 계약 테스트(Contract Test, 예: Pact)는 "소비자가 기대하는 응답"을 공급자 쪽 테스트에서 진짜로 확인해 이 간극을 줄여요.
 
-## 7. 📌 한 장 요약
+## 7. JUnit과 함께 쓰기 — `@Mock`·`@InjectMocks`
+
+목이 셋이면 `mock(…)`을 세 번 부르고 생성자에 직접 넣어야 해요. 실무 코드에서는 이 준비를 애너테이션에 맡기는 경우가 많아요. 진짜 JUnit 6.1.3으로 돌린 테스트예요.
+
+```java
+@ExtendWith(MockitoExtension.class)              // ① 이 확장이 아래 필드를 채워 줌 (21-04의 확장)
+class OrderServiceTest {
+    @Mock PaymentGateway pg;                     // ② = mock(PaymentGateway.class)
+    @Mock OrderRepository repo;
+    @Mock Notifier notifier;
+    @InjectMocks OrderService service;           // ③ = new OrderService(pg, repo, notifier)
+    @Captor ArgumentCaptor<String> text;         // ④ 넘어온 인자를 붙잡는 그릇
+
+    @Test void 결제하면_저장하고_알린다() {
+        when(repo.status("A-17")).thenReturn(Optional.empty());          // 준비: 스텁
+        when(pg.charge("A-17", 9_000)).thenReturn("TX-9");
+
+        assertEquals("TX-9", service.pay("kim", "A-17", 9_000));         // 실행 + 결과 확인
+
+        verify(repo).save("A-17", "PAID");                               // 호출 확인
+        verify(notifier).send(eq("kim"), text.capture());
+        assertTrue(text.getValue().contains("A-17"));                    // 붙잡은 인자를 단언으로
+    }
+
+    @Test void 결제가_실패하면_저장도_알림도_없다() {
+        when(repo.status("A-17")).thenReturn(Optional.empty());
+        when(pg.charge(anyString(), anyLong())).thenThrow(new IllegalStateException("한도 초과"));
+
+        assertThrows(IllegalStateException.class, () -> service.pay("kim", "A-17", 9_000));
+
+        verify(repo, never()).save(any(), any());
+        verifyNoInteractions(notifier);
+    }
+}
+```
+
+| 자주 쓰는 도구 | 하는 일 |
+|---|---|
+| `thenReturn(v)` · `thenThrow(e)` · `thenAnswer(호출 → 값)` | 정해진 값 · 예외 · 인자를 보고 계산한 값으로 답하기 |
+| `verify(m)` · `verify(m, times(2))` · `verify(m, never())` | 한 번 · 두 번 · 한 번도 안 불렸는지 확인 |
+| `verifyNoInteractions(m)` | 이 목은 아예 건드리지 않았는지 확인 |
+| `ArgumentCaptor` | 넘어온 인자를 꺼내 자세히 단언하기 |
+
+**편한 만큼 조용한 함정도 있어요.** 일부러 틀려 봤어요.
+
+```text
+⑫ @ExtendWith + @Mock + @InjectMocks                                                (실측)
+목은 테스트마다 새것 1/2, 2/2 → SUCCESSFUL          ← 앞 테스트의 스텁이 남지 않음
+안 쓰는 스텁을 남겨 둠      → UnnecessaryStubbingException
+⑬ @ExtendWith를 빼먹음     → NullPointerException: … because "this.pg" is null
+⑭ @Mock 하나를 빼먹음      → NullPointerException: … because "this.notifier" is null
+```
+
+- **⑬ 애너테이션은 표시일 뿐이에요.** `@Mock`을 읽어 목을 만드는 건 확장이라, 확장이 없으면 필드는 그냥 `null`이에요.
+- **⑭ `@InjectMocks`는 못 채운 자리를 알려 주지 않아요.** 서비스에 의존성 `Notifier`가 늘었는데 테스트에 `@Mock`을 안 더하자, 생성자의 그 자리에 `null`이 들어갔어요. 오류는 한참 뒤 `notifier.send(…)`에서 났어요.
+
+`@BeforeEach`에서 `service = new OrderService(pg, repo, notifier)`로 직접 만들면 ⑭는 **컴파일 오류**가 돼요. 그래서 `@Mock`은 쓰되 대상은 직접 `new` 하는 팀이 많아요.
+
+**핵심 정리** — `MockitoExtension`이 테스트마다 `@Mock` 필드에 새 목을 넣고 `@InjectMocks` 대상의 생성자에 채워 줘요(실측). 확장을 빼먹거나 `@Mock`을 하나 빠뜨리면 조용히 `null`이 되니(실측), 대상은 직접 `new` 하는 편이 안전해요.
+
+## 8. 📌 한 장 요약
 
 > [!success] 📌 한 장 요약 — 복습할 땐 이것만
 > 1. 더블 다섯: 더미(자리)·스텁(답)·스파이(기록)·목(호출 확인)·페이크(가벼운 진짜) · 의존성을 주입받아야 끼울 수 있음
@@ -221,13 +281,15 @@ V2  목·verify(알림 문구까지)           → AssertionError: 호출되지 
 > 5. 스파이에 `when(spy.m())`은 진짜를 부름(실측) → `doReturn().when(spy).m()`
 > 6. 클래스는 프록시 불가(실측) → 하위 클래스 생성 또는 인라인(Mockito 5 기본, 에이전트, JDK 21+ 경고 → `-javaagent`)
 > 7. `verify`로 구현 세부 확인 = 리팩터링에 깨짐(실측) · 목은 프로세스 밖 부작용에, 내부는 진짜, 남의 타입은 어댑터 뒤에
+> 8. JUnit: `@ExtendWith(MockitoExtension.class)` + `@Mock` + `@InjectMocks` · 확장이나 `@Mock`을 빠뜨리면 조용히 `null`(실측) → 대상은 직접 `new`가 안전
 
-## 8. ✅ 스스로 설명해 보기
+## 9. ✅ 스스로 설명해 보기
 
 - [ ] 테스트 더블 다섯 가지를 예로 구분할 수 있다
 - [ ] `when(mock.method(args)).thenReturn(v)`가 동작하는 원리를 설명할 수 있다
 - [ ] 인자 매처를 값과 섞어 쓰면 안 되는 이유를 말할 수 있다
 - [ ] 스파이에 `doReturn`을 써야 하는 이유와, Mockito가 `final` 클래스를 목으로 만드는 방법을 설명할 수 있다
+- [ ] `@Mock`·`@InjectMocks`가 하는 일을 직접 쓴 코드로 바꿔 말하고, `@Mock`을 하나 빠뜨리면 어떻게 되는지 설명할 수 있다
 - [ ] 목을 써야 할 곳과 쓰지 말아야 할 곳을 리팩터링 관점에서 말할 수 있다
 
 > [!example]- 🧩 퀴즈 1: 맞는 설명을 모두 고르세요 (클릭해서 정답 확인)
@@ -287,7 +349,7 @@ V2  목·verify(알림 문구까지)           → AssertionError: 호출되지 
 
 ### 🛠️ 직접 해보기
 
-실습 파일: `_examples/21-06/` (`MockLab.java` — ① 손으로 만든 더블, ② 미니 Mockito의 기본 응답·스텁·`verify`, ③ 인자 매처 스택, ④ 스파이 함정, ⑤ 클래스 프록시 불가, ⑥ 리팩터링 후 목 vs 페이크 / `mockito/` 진짜 Mockito 5.25.0 실습 ⑦~⑪ / 퀴즈 확인 `quiz/Quiz.java`)
+실습 파일: `_examples/21-06/` (`MockLab.java` — ① 손으로 만든 더블, ② 미니 Mockito의 기본 응답·스텁·`verify`, ③ 인자 매처 스택, ④ 스파이 함정, ⑤ 클래스 프록시 불가, ⑥ 리팩터링 후 목 vs 페이크 / `mockito/` 진짜 Mockito 5.25.0 실습 ⑦\~⑪과 `@Mock`·`@InjectMocks` 실습 ⑫\~⑭ / 퀴즈 확인 `quiz/Quiz.java`)
 
 > [!todo] 🛠️ 실습
 > ```bash
@@ -297,6 +359,7 @@ V2  목·verify(알림 문구까지)           → AssertionError: 호출되지 
 >
 > cd mockito                                          # 진짜 Mockito 5.25.0 (Maven, 인터넷 필요)
 > mvn -q test-compile exec:exec                       # ⑦ 기본 응답 ⑧ 매처 ⑨ 스파이 ⑩ 인라인 목 ⑪ verify
+> mvn -q test-compile exec:exec -Dlab.main=shop.AnnotationLab   # ⑫ @Mock·@InjectMocks ⑬ 확장 없음 ⑭ @Mock 누락
 > # 에이전트 경고 없애기: 아래처럼 mockito-core jar를 -javaagent로 붙여 다시 실행
 > mvn -q exec:exec -Dmockito.agent=-javaagent:$HOME/.m2/repository/org/mockito/mockito-core/5.25.0/mockito-core-5.25.0.jar
 > ```
@@ -352,7 +415,8 @@ Mockito는 스레드마다 `MockingProgress`를 둬요. 목이 호출을 받으�
 
 - **`verify`는 요구사항일 때만.** "결제 실패 시 알림을 보내지 않는다"는 요구사항이라 `verify(notifier, never())`가 맞아요. "저장소의 `save`를 정확히 한 번 부른다"는 대개 구현이에요.
 - **페이크 저장소를 하나 잘 만들어 두세요.** 메모리 기반 저장소 페이크(같은 인터페이스)는 서비스 테스트 수백 개를 목 없이 쓰게 해 줘요. 단, 페이크가 진짜와 같은 규칙(유일 제약, 정렬)을 따르는지 **같은 계약 테스트**를 페이크와 진짜(통합)에 함께 돌려 확인해요.
-- **`@InjectMocks`의 조용한 실패를 조심하세요.** 생성자·세터·필드 주입을 차례로 시도하다 안 되면 조용히 `null`을 남겨요. 생성자 주입으로 직접 `new`하는 편이 명시적이에요.
+- **`@InjectMocks`의 조용한 실패를 조심하세요.** 생성자·세터·필드 주입 가운데 하나를 골라 시도하고, 못 채운 자리는 조용히 `null`로 남겨요(7절 ⑭). 생성자 주입으로 직접 `new`하는 편이 명시적이에요.
+- **JUnit 버전을 BOM으로 맞추세요.** `mockito-junit-jupiter` 5.25.0은 JUnit API 5.13.4를 끌고 와요. JUnit 6.1.3 엔진과 함께 두자 API가 5.13.4로 골라져 `NoClassDefFoundError`가 났고, `junit-bom` 6.1.3을 `dependencyManagement`에 넣자 해결됐어요(실측, 20-06의 버전 고르기 규칙).
 - **목이 다섯 개 넘게 필요하면 설계를 의심하세요.** 테스트 하나에 목이 줄줄이 필요한 클래스는 하는 일이 너무 많은 클래스예요.
 
 > [!danger] 🔥 실무 사고 — 테스트는 초록, 운영에선 매일 밤 중복 정산
@@ -371,4 +435,5 @@ Mockito는 스레드마다 `MockingProgress`를 둬요. 목이 호출을 받으�
 
 - 실행 확인(JDK 25.0.4.1, 리눅스 6.18): `MockLab.java`(① 손으로 만든 스텁·페이크·스파이, ② 미니 Mockito — JDK 동적 프록시 + 스레드별 "마지막 호출"로 `when`·`verify`·기본 응답, ③ 매처 스택과 섞어 쓰기 오류, ④ 스파이 스텁 중 진짜 호출, ⑤ 클래스 프록시 `IllegalArgumentException`, ⑥ 리팩터링 전후 `verify` vs 페이크·상태), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint` 동일). 미니 Mockito는 Mockito의 공개 설계(진행 상태, 매처 저장소, 기본 응답)를 따라 직접 만든 것
 - 실행 확인(2026-12-23, JDK 25.0.5.1, Mockito 5.25.0·ByteBuddy 1.18.17, 두 번 실행해 출력 동일): `mockito/`의 `MockitoLab`(⑦ 기본 응답·`when("그냥 문자열")`, ⑧ 매처 섞기 오류·`any()`와 `any(String.class)`의 `null` 처리, ⑨ 스파이 `when` vs `doReturn`, ⑩ `final` 클래스·레코드·`mockStatic`, ⑪ `verify` 실패 메시지·`ArgumentCaptor`·엄격한 스텁), `-javaagent` 유무에 따른 경고 비교
+- 실행 확인(2026-12-30, JDK 25.0.5.1, Mockito 5.25.0·`mockito-junit-jupiter` 5.25.0·JUnit 6.1.3, 두 번 실행해 출력 동일): `mockito/`의 `AnnotationLab`·`AnnotationTests`(⑫ `@Mock`·`@InjectMocks`·`@Captor`와 엄격한 스텁, ⑬ 확장 누락, ⑭ `@Mock` 누락), `junit-bom` 유무에 따른 버전 충돌
 - Mockito 문서(`Mockito` 클래스 Javadoc의 인자 매처·스파이·`doReturn`·mock maker·`-javaagent` 안내, strict stubs), Gerard Meszaros 『xUnit Test Patterns』(테스트 더블), Martin Fowler "Mocks Aren't Stubs", Freeman·Pryce 『Growing Object-Oriented Software, Guided by Tests』("소유하지 않은 타입은 목으로 만들지 말 것"), JEP 451

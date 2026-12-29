@@ -93,9 +93,24 @@ $ rt-ko (+jdk.localedata --include-locales ko,en +jdk.charsets) = 56.8 MB
 - 없으면 **예외 없이 조용히** 기본값으로 돌아가요. 요일이 `Thu`, 오전이 `AM`이 됐어요. 문자 집합은 다행히 `UnsupportedCharsetException`으로 드러났지만, `Charset.isSupported`로 확인하고 다른 길로 가는 코드라면 조용히 깨진 글자가 나와요. EUC-KR은 `java.base`에 있었고 MS949는 없었다는 점도 실측으로만 알 수 있었어요.
 - `--include-locales ko,en`으로 필요한 로캘만 넣으면 `jdk.localedata` 전체(수십 MB)를 넣지 않아도 돼요. 이 런타임은 56.8 MB였어요. `jlink --suggest-providers 서비스`가 어느 모듈이 그 서비스를 제공하는지 알려 줘요.
 
+**"그럼 서비스 공급자를 전부 넣어 줘"도 있어요.** `--bind-services`예요. 고른 모듈이 쓰는(`uses`) 서비스의 공급자 모듈을 찾아 넣고, 그 모듈이 쓰는 서비스까지 따라가요. 빠뜨릴 걱정은 없지만 결과가 커요.
+
+```text
+jlink --add-modules java.base …                                  모듈  1개 ·  54.4 MB
+jlink --add-modules java.base,jdk.localedata,jdk.charsets …      모듈  3개 ·  56.9 MB   (--include-locales ko,en)
+jlink --add-modules java.base --bind-services …                  모듈 44개 · 155.7 MB   (모두 줄이기 옵션 포함)
+
+$ jlink --suggest-providers java.nio.charset.spi.CharsetProvider
+  jdk.charsets provides java.nio.charset.spi.CharsetProvider used by java.base
+```
+
+`java.base` 하나만 골랐는데 `javac`가 든 `jdk.compiler`, `jdk.jshell`, 화면용 `java.desktop`까지 44개가 딸려 왔어요. `java.base`가 도구를 찾는 서비스(`ToolProvider`)를 쓰고, 그 도구들이 또 다른 서비스를 쓰기 때문이에요.
+
+그래서 `--bind-services`는 최종 런타임보다 **진단에** 어울려요. 줄인 런타임에서만 기능이 안 되면 이걸로 한 번 만들어 보세요. 되면 "서비스 모듈이 빠졌다"는 뜻이니, `--suggest-providers`로 그 모듈만 찾아 넣으면 돼요.
+
 **자주 빠뜨리는 모듈**: `jdk.localedata`(영어 외 로캘), `jdk.charsets`(MS949 등), `jdk.crypto.cryptoki`(PKCS#11), `jdk.zipfs`(`jar:` 파일 시스템), `jdk.naming.dns`(JNDI DNS), `jdk.management.agent`(원격 JMX, 18-09), `jdk.jfr`(JFR, 18-05), `jdk.jcmd`·`jdk.jdwp.agent`(운영 진단·디버깅).
 
-**핵심 정리** — 클래스 경로 앱도 `jdeps --print-module-deps`로 런타임을 줄일 수 있어요(실측). 하지만 로캘·문자 집합처럼 **서비스로만 쓰이는 모듈**은 `jdeps`가 못 봐서, 빠지면 한국어 요일이 `Thu`가 되는 식으로 조용히 바뀌어요(실측). 테스트를 맞춤 런타임에서 돌려야 해요.
+**핵심 정리** — 클래스 경로 앱도 `jdeps --print-module-deps`로 런타임을 줄일 수 있어요(실측). 하지만 로캘·문자 집합처럼 **서비스로만 쓰이는 모듈**은 `jdeps`가 못 봐서, 빠지면 한국어 요일이 `Thu`가 되는 식으로 조용히 바뀌어요(실측). `--bind-services`는 전부 넣어 주지만 44개·156 MB라 진단용이에요(실측). 테스트를 맞춤 런타임에서 돌려야 해요.
 
 ## 4. 모듈 앱과 런처, 그리고 거부되는 것
 
@@ -253,6 +268,9 @@ $ pkg/report/bin/report
 > java -Dstdout.encoding=UTF-8 JlinkLab.java        # work/에 런타임 여러 개(약 700 MB)를 만들어요 — 끝나면 지우세요
 > cd work && rt-base/bin/java --list-modules && jimage list rt-base/lib/modules | head
 > jlink --list-plugins | grep -- "--"                # 쓸 수 있는 플러그인
+> jlink --add-modules java.base --bind-services --strip-debug --no-header-files --no-man-pages --output rt-bind
+> rt-bind/bin/java --list-modules | wc -l            # java.base 하나를 골랐는데 몇 개가 들어왔나
+> jlink --suggest-providers java.nio.charset.spi.CharsetProvider
 > ```
 > **변형 과제**
 > 1. `--exclude-resources`·`--include-locales ko`만으로 `rt-ko`를 더 줄여 보고, 요일·오전 표시가 그대로인지 확인해 보세요.
@@ -323,5 +341,6 @@ $ pkg/report/bin/report
 
 ### 🔗 근거
 
+- 실행 확인(2026-12-30, JDK 25.0.5.1): `--bind-services`(모듈 44개·155.7 MB)와 `--suggest-providers` 출력, 같은 옵션의 `java.base`만 54.4 MB·로캘과 문자 집합 추가 56.9 MB
 - 실행 확인(JDK 25.0.4.1, 리눅스 6.18 x86_64): `JlinkLab.java`(① JDK·`jmods`·런타임 다섯 가지의 크기·모듈 수·`jlink` 시간, 큰 파일 목록, 압축 유무 시작 시간, ② `NoClassDefFoundError`와 `jdeps` 결과·고친 런타임, ③ 세 런타임의 한국어 날짜·MS949·문자 집합 수·로캘 수·`--suggest-providers`, ④ 런처·`release`·자동 모듈 거부 문구, ⑤ 네 경우의 시작 시간 7번·`classes.jsa` 크기·CDS 경고 수, ⑥ `app-image` 구조·`.cfg`·실행·`deb` 실패 문구), 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint` 동일)
 - `jlink`·`jpackage`·`jdeps`·`jimage` 도구 문서(JDK 25), JEP 220·282·343·392·493

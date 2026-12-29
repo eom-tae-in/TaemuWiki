@@ -86,6 +86,26 @@ publicLookup() → [UNCONDITIONAL]
 - `privateLookupIn`으로 얻은 `Lookup`엔 `ORIGINAL`이 없어요(실측). 그 클래스가 직접 `lookup()`으로 만든 원본만 가진 표시라, 숨은 클래스의 클래스 데이터 꺼내기(`MethodHandles.classData`)와 호출자 민감 메서드의 핸들 만들기는 원본 `Lookup`을 요구해요(JDK 25 소스).
 - `dropLookupMode(PRIVATE)` 뒤에는 **자기 클래스의** `private` 메서드도 못 찾았어요. 프레임워크에 `Lookup`을 넘길 때 필요한 만큼만 남겨서 넘기는 용도예요.
 
+### 무엇을 찾을 때 무엇을 부르나
+
+`Lookup`에는 찾을 대상마다 메서드가 따로 있어요. `int count` 필드와 `int add(int)` 메서드가 있는 `Counter` 클래스로 하나씩 불러 봤어요(`FindTable.java`).
+
+| 찾는 것 | 메서드 | 나온 핸들의 타입 (실측) |
+|---|---|---|
+| 인스턴스 메서드 | `findVirtual(C, "add", (int)int)` | `(Counter,int)int` |
+| `static` 메서드 | `findStatic(C, "label", (int)String)` | `(int)String` |
+| 생성자 | `findConstructor(C, (int)void)` | `(int)Counter` |
+| 부모의 메서드(`super.m()`) | `findSpecial(부모, "toString", ()String, 나)` | `(Loud)String` |
+| 필드 읽기·쓰기 | `findGetter` · `findSetter` (`static`은 `findStaticGetter` · `findStaticSetter`) | `(Counter)int` · `(Counter,int)void` |
+| 필드의 `VarHandle` | `findVarHandle` (`static`은 `findStaticVarHandle`) | 좌표 `Counter`, 값 `int` |
+| 배열 칸의 `VarHandle` | `MethodHandles.arrayElementVarHandle(int[].class)` | 좌표 `int[]`, `int` · 값 `int` |
+| 이미 가진 `Method`·`Field` | `unreflect` · `unreflectGetter` · `unreflectVarHandle` … | 위와 같음 |
+
+- **받는 객체는 찾을 때는 안 적고, 부를 때는 첫 인자예요.** `findVirtual`에 `(int)int`를 줬는데 나온 핸들은 `(Counter,int)int`였어요.
+- **생성자의 반환 타입은 `void`로 적어요.** 바이트코드의 `<init>`이 `void`이기 때문이에요. `Counter`라고 적으면 `NoSuchMethodException`이에요.
+- **`findVirtual`은 실제 객체를 보고 골라요.** `Object.toString`으로 찾은 핸들에 `Loud` 객체를 주자 재정의된 `Counter(1)!!`이 나왔고, `findSpecial`로 찾은 핸들은 부모 것 `Counter(1)`이 나왔어요(04-10의 오버라이딩과 `super`).
+- **타입까지 정확해야 찾아요.** `int add(int)`를 `(int)long`으로 찾으면 `NoSuchMethodException`, `static` 메서드를 `findVirtual`로 찾으면 `IllegalAccessException`이에요. 이름만으로 찾는 리플렉션보다 까다롭지만, 틀리면 **만들 때** 바로 알려 줘요.
+
 **핵심 정리** — `Lookup`은 "누구의 권한인가 + 어디까지인가"를 담은 객체예요. `privateLookupIn`은 모듈이 열어 줘야 동작하고(실측 `java.base` 거부), `dropLookupMode`로 권한을 줄여서 넘길 수 있어요.
 
 ## 4. 예외와 타입 — 포장하지 않고, 정확해야 하고
@@ -302,12 +322,13 @@ isWrapperInstance(viaProxy) true · wrapperInstanceTarget == twice? true
 
 ### 🛠️ 직접 해보기
 
-실습 파일: `_examples/19-06/` (`HandleLab.java` — ① 권한, ② 예외와 타입, ③ `final` 필드, ④ `VarHandle`, ⑤ 핸들을 인터페이스로, ⑥ 비용 / 퀴즈 확인 `quiz/Quiz.java`)
+실습 파일: `_examples/19-06/` (`HandleLab.java` — ① 권한, ② 예외와 타입, ③ `final` 필드, ④ `VarHandle`, ⑤ 핸들을 인터페이스로, ⑥ 비용 / `FindTable.java` — 3절의 찾기 메서드 표 / 퀴즈 확인 `quiz/Quiz.java`)
 
 > [!todo] 🛠️ 실습
 > ```bash
 > cd _examples/19-06
 > javac -d out HandleLab.java && java -Dstdout.encoding=UTF-8 -cp out HandleLab
+> java -Dstdout.encoding=UTF-8 FindTable.java                    # 찾기 메서드마다 나온 핸들의 타입
 > javap -c -cp quiz/out Quiz | grep -n "invokeExact\|invoke:"     # 호출마다 다른 디스크립터 (I)I, (I)Ljava/lang/Object;
 > java -XX:+UnlockDiagnosticVMOptions -XX:+PrintInlining -cp out HandleLab 2>/dev/null | grep -m5 "LambdaForm"   # 핸들이 인라인된 흔적
 > ```
@@ -381,6 +402,7 @@ JDK 18(JEP 416)부터 `Field`의 읽기·쓰기 장치는 `MethodHandles`가 만
 
 ### 🔗 근거
 
+- 실행 확인(2026-12-30, JDK 25.0.5.1): `FindTable.java`(3절의 찾기 메서드별 핸들 타입과 잘못 찾았을 때의 예외, 기본 두 번 + `-Xint` 동일)
 - 실행 확인(JDK 25.0.4.1, 리눅스 6.18 x86_64): `HandleLab.java`(① 리플렉션·핸들의 `IllegalAccessException` 문구, 건네받은 핸들·`Lookup`, `lookupModes` 비트, `privateLookupIn`·`dropLookupMode`·`publicLookup`, ② 예외 전파와 WMTE 문구 5가지, ③ `final` 필드의 `Field`·`VarHandle`·`unreflectSetter`, ④ `VarHandle` 모드 타입·exact 동작·`byte[]` 보기와 범위·정렬·원자 모드 미지원, ⑤ `MethodHandleProxies`·`LambdaMetafactory` 클래스, ⑥ 비용 세 번 실행 범위), 다이렉트·힙 `ByteBuffer` 보기의 `getVolatile` 비교, 퀴즈 2(기본 세 번 + Serial·Parallel·ZGC·`-Xint` 동일)
 - `java.lang.invoke` API 문서(JDK 25: `MethodHandles.Lookup`의 모드 설명, `MethodHandle.asType`, `VarHandle` 접근 모드, `byteArrayViewVarHandle`), JEP 193·274·371·416·454
 - [JDK-8312331](https://bugs.openjdk.org/browse/JDK-8312331)(22 `MethodHandleProxies` 재구현 릴리스 노트), [JDK-8318966](https://bugs.openjdk.org/browse/JDK-8318966)(힙 메모리 정렬 보장 명세 수정)

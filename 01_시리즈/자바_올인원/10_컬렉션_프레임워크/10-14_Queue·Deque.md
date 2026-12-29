@@ -160,6 +160,8 @@ static final int inc(int i, int modulus) { if (++i >= modulus) i = 0; return i; 
 
 이 실험에서 `Stack`은 `ArrayDeque`보다 5배 느렸어요. `pop` 한 번이 `pop` → `peek` → `elementAt`, `removeElementAt`으로 `synchronized` 메서드를 여러 겹 거쳐요. JIT가 혼자만 쓰는 객체의 잠금을 지워 주기도 하지만(잠금 제거, 17장) 늘 그렇게 되는 건 아니에요. `LinkedList`는 `push`마다 노드 객체를 만들어서 느려요(10-06).
 
+`ArrayDeque`로 옮길 때 하나 더 챙기세요. **빈 스택에서 `pop()`할 때 나는 예외가 달라요.** `Stack`은 `EmptyStackException`, `ArrayDeque`는 `NoSuchElementException`이에요(실측 `EmptyPop.java`). 둘은 부모·자식 사이가 아니라서, `catch (EmptyStackException e)`를 그대로 두면 옮긴 뒤엔 못 잡아요. 예외 대신 `null`을 받고 싶으면 `poll()`을 써요.
+
 > [!example]- 🔮 예측해 보기: 스레드 여러 개가 함께 쓰는 스택이라면 `Stack`(동기화됨)이 정답일까? (클릭해서 정답 확인)
 > **정답**: 아니에요. 동기화가 "메서드 하나씩"이라 실전 코드에는 부족해요.
 > **해설**: `if (!stack.empty()) stack.pop();`처럼 두 메서드를 잇는 순간, 그 사이에 다른 스레드가 마지막 원소를 꺼내 갈 수 있어요(확인 후 행동 경쟁, 13장). 결국 바깥에서 따로 잠가야 하니 메서드마다 붙은 잠금은 비용만 남아요. 여러 스레드가 함께 쓰는 줄은 `ConcurrentLinkedDeque`(잠금 없음, 14-11)나 `LinkedBlockingDeque`(비면 기다림, 14-12)처럼 동시성용으로 설계된 것을 쓰세요.
@@ -240,7 +242,7 @@ static final int inc(int i, int modulus) { if (++i >= modulus) i = 0; return i; 
 
 ### 🛠️ 직접 해보기
 
-실습 파일: `_examples/10-14/` (`QueueDemo.java`, `Perf.java`)
+실습 파일: `_examples/10-14/` (`QueueDemo.java`, `Perf.java`, `EmptyPop.java`)
 
 > [!todo] 🛠️ 실습
 > ```bash
@@ -248,6 +250,7 @@ static final int inc(int i, int modulus) { if (++i >= modulus) i = 0; return i; 
 > javac -d out QueueDemo.java Perf.java
 > java --add-opens java.base/java.util=ALL-UNNAMED -cp out QueueDemo   # ①~⑧ (⑥·⑧은 리플렉션)
 > java -Xmx1g -cp out Perf                                              # ⑨ 실측
+> java EmptyPop.java                                                    # 빈 스택의 pop: Stack과 ArrayDeque의 예외
 > ```
 > **변형 과제**
 > 1. ⑥에서 `new ArrayDeque<>(7)` 대신 `new ArrayDeque<>(63)`으로 시작해 64개를 넣어 보세요. 늘어난 길이는 몇인가요? 64칸 이상에서의 규칙(1.5배)과 맞나요?
@@ -355,6 +358,7 @@ B 앞에는 A 하나, 뒤에는 넷이라 A를 오른쪽으로 한 칸 옮기고
 
 ### 🔗 근거
 
+- 실행 확인(2026-12-30, JDK 25.0.5.1): `EmptyPop.java`(빈 스택의 예외 두 가지)
 - 실행 확인(JDK 25): `QueueDemo.java`(①~⑧), `Perf.java`(⑨), 퀴즈 1(`[3, 1, 2] 3 1 [2]`), 퀴즈 2(`[3, 10, 5]`), 3절 함정 예(`[3, 1, 2]`)
 - JDK 25 소스: `java.util.ArrayDeque`(`elements`·`head`·`tail`, `16 + 1`, `inc`·`dec`·`sub`, `addFirst`·`addLast`·`pollFirst`, `grow`의 `jump`, `delete(i)`의 "least element motion", `DeqIterator`), `java.util.Stack`(`extends Vector`, `synchronized pop`·`peek`, "should be used in preference to this class"), `Vector`(`synchronized elementAt`·`removeElementAt`), `Queue` `@since 1.5`, `Deque` `@since 1.6`
 - [JDK-8206123 — ArrayDeque 기본 생성자 용량](https://bugs.openjdk.org/browse/JDK-8206123) · [JDK 9 GA의 ArrayDeque 소스](https://github.com/openjdk/jdk/blob/jdk-9%2B181/jdk/src/java.base/share/classes/java/util/ArrayDeque.java) · [JDK 12의 ArrayDeque 소스](https://github.com/openjdk/jdk/blob/jdk-12%2B33/src/java.base/share/classes/java/util/ArrayDeque.java)

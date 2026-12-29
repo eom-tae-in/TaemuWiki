@@ -110,6 +110,47 @@ switch (c) {
 
 **핵심 정리** — `assert`는 기본 **꺼짐**이라 조건식이 실행조차 안 돼요. 그래서 ① 부수 효과 금지 ② 공개 API 입력 검사에 쓰지 않기 ③ 내 코드의 불변식·사후 조건 검사에만. 도달 불가 자리는 `throw new AssertionError()`, 닫힌 타입은 `default` 없는 `switch`.
 
+### 이 기준의 이름 — 계약에 의한 설계
+
+"무엇을 누가 책임지는가"로 나누는 이 생각에는 이름이 있어요. **계약에 의한 설계**(design by contract)예요. 메서드를 부르는 쪽과 만드는 쪽이 계약을 맺는다고 봐요.
+
+| 계약 조항 | 뜻 | 지킬 사람 | 자바에서 |
+|---|---|---|---|
+| **사전 조건**(precondition) | 부르기 **전에** 참이어야 하는 것 | 호출자 | 공개 메서드는 `if`-`throw`, `private`은 `assert` |
+| **사후 조건**(postcondition) | 정상으로 끝난 **뒤에** 참이어야 하는 것 | 메서드 | `assert`, 테스트 |
+| **불변식**(invariant) | 메서드 앞뒤로 **늘** 참이어야 하는 것 | 클래스 | 생성자·변경 메서드 끝의 `assert` |
+
+계좌에서 돈을 꺼내는 메서드에 세 조항을 모두 적어 봤어요(`Contract.java`).
+
+```java
+long withdraw(long amount) {
+    if (amount <= 0) throw new IllegalArgumentException("출금액은 양수: " + amount);     // 사전 조건
+    if (amount > balance) throw new IllegalStateException("잔액 " + balance + " < 출금 " + amount);
+    long before = balance;
+
+    balance -= amount;
+    out += amount;
+
+    assert balance == before - amount : "사후 조건 깨짐";                                // 사후 조건
+    assert balance >= 0 && balance + out == in : "불변식 깨짐";                          // 불변식
+    return balance;
+}
+```
+
+그리고 출금할 때마다 10원을 더 빼는 버그를 일부러 넣어 봤어요.
+
+```text
+정상 계좌 withdraw(-5)   → 호출자 잘못: IllegalArgumentException: 출금액은 양수: -5        (켜든 끄든 같음)
+버그 계좌 withdraw(300)  → 내 코드 잘못: AssertionError: 사후 조건 깨짐: 1000 - 300 ≠ 690   (-ea)
+버그 계좌 withdraw(300)  → 잔액 690                                                       (꺼짐: 조용히 틀림)
+```
+
+어느 조항이 깨졌는지가 곧 **누구를 고쳐야 하는지**예요. 사전 조건이 깨지면 부른 쪽을, 사후 조건이나 불변식이 깨지면 이 클래스를 고쳐요.
+
+자바에는 계약을 적는 전용 문법이 없어요. 그래서 사전 조건은 Javadoc의 `@param`·`@throws`에, 사후 조건은 `@return`에 말로 적고, 코드로는 위처럼 나눠 검사해요. 하위 클래스가 계약을 바꿀 때의 규칙은 [[04-22_SOLID|04-22]]의 리스코프 치환 원칙에서 봤어요.
+
+**핵심 정리** — 사전 조건은 호출자 책임이라 늘 검사하고, 사후 조건·불변식은 내 책임이라 `assert`로 검사해요. 깨진 조항이 고칠 사람을 알려 줘요(실측).
+
 ## 5. 방어적 프로그래밍 — 어디까지 의심할까
 
 | 경계 | 무엇을 | 도구 |
@@ -130,7 +171,7 @@ switch (c) {
 > 1. `assert 조건 : 메시지;` — 거짓이면 `AssertionError`. **기본 꺼짐**, `-ea`로 켜야 검사(테스트 도구는 보통 켬)
 > 2. 꺼져 있으면 조건식이 **실행되지 않음** → 부수 효과 있는 `assert` 금지(켜고 끔에 따라 동작이 달라짐)
 > 3. `assert`: 내 코드의 불변식·사후 조건 / `if`-`throw`: 남이 준 입력. 공개 API 인자 검사에 `assert` ❌
-> 4. 지워도 정상 동작이 같아야 `assert`다
+> 4. 지워도 정상 동작이 같아야 `assert`다 · 계약에 의한 설계: 사전 조건(호출자 책임, `if`-`throw`) · 사후 조건·불변식(내 책임, `assert`)
 > 5. 도달 불가 자리: `throw new AssertionError(…)`(항상 동작), 닫힌 타입은 `default` 없는 `switch`
 > 6. 방어적 프로그래밍 = 신뢰 경계마다 한 번 확실하게(외부 입력·공개 API·내부 상태 노출). 보안 규칙은 절대 `assert`로
 
@@ -139,6 +180,7 @@ switch (c) {
 - [ ] `assert`가 꺼져 있을 때 조건식이 어떻게 되는지 말할 수 있다
 - [ ] 공개 메서드의 인자 검사에 `assert`를 쓰면 안 되는 이유를 말할 수 있다
 - [ ] 도달 불가 코드에 `assert false`보다 `throw new AssertionError()`가 나은 이유를 말할 수 있다
+- [ ] 사전 조건·사후 조건·불변식을 메서드 하나로 예를 들고, 각각 깨졌을 때 누가 고쳐야 하는지 말할 수 있다
 - [ ] "신뢰 경계"가 무엇인지 예를 들어 설명할 수 있다
 
 > [!example]- 🧩 퀴즈 1: 잘못 쓴 `assert`를 고르세요 (클릭해서 정답 확인)
@@ -173,7 +215,7 @@ switch (c) {
 
 ### 🛠️ 직접 해보기
 
-실습 파일: `_examples/06-13/` (`Asserts.java`)
+실습 파일: `_examples/06-13/` (`Asserts.java`, `Contract.java`)
 
 > [!todo] 🛠️ 실습 1 — 켜고 끄기
 > ```bash
@@ -188,6 +230,14 @@ switch (c) {
 > ```bash
 > javap -c -p -cp out Asserts | grep -E "assertionsDisabled|desiredAssertionStatus|AssertionError"
 > ```
+
+> [!todo] 🛠️ 실습 3 — 계약 세 조항
+> ```bash
+> javac -d out Contract.java
+> java -cp out Contract                     # 버그가 조용히 지나감
+> java -ea -cp out Contract                 # 사후 조건이 버그를 잡음
+> ```
+> `Account` 생성자의 `feeBug`를 0으로 두고 `out += amount;`를 지워 보세요. 이번엔 어느 조항이 잡나요?
 
 ### 🔬 내부 동작
 
@@ -253,5 +303,7 @@ if (!$assertionsDisabled && !isSorted(a)) throw new AssertionError("메시지");
 ### 🔗 근거
 
 - 실행 확인(JDK 25.0.4): `Asserts.java`(기본/`-ea` 비교: 조건식 미실행, 부수 효과 차이, `AssertionError` 메시지, `AssertionError`로 도달 불가 표시), `javap -c -p`(`$assertionsDisabled`, `desiredAssertionStatus`, `AssertionError.<init>(Object)`)
+- 실행 확인(2026-12-30, JDK 25.0.5.1): `Contract.java`(기본/`-ea` 비교: 사전 조건은 늘 동작, 사후 조건은 `-ea`에서만 버그를 잡음)
+- 버트런드 마이어 『Object-Oriented Software Construction』(계약에 의한 설계, 에펠 언어의 `require`·`ensure`·`invariant`)
 - JLS 25 §14.10 (The `assert` Statement: 비활성 시 평가하지 않음, 변환 규칙), §12.4.2 (클래스 초기화 시점의 활성 여부 결정)
 - `java.lang.Class#desiredAssertionStatus`, `java.lang.ClassLoader#setDefaultAssertionStatus` Javadoc · Oracle 문서 "Programming With Assertions" · JSR 41
