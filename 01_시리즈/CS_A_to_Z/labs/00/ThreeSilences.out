@@ -1,0 +1,18 @@
+[stop-before]
+  첫 요청에서 화면이 본 것   : 응답 없음 (request timed out)
+  바로 그때 서버 장부        : 자전거 AVAILABLE, 승인 0건
+  0.5초 뒤 서버 장부         : 자전거 AVAILABLE, 승인 0건
+  같은 k1로 다시 보낸 결과   : 201 {"approval_id":"R1","bike_id":"B17","state":"HELD"}
+  마지막 서버 장부           : 자전거 HELD, 승인 1건
+[stop-after]
+  첫 요청에서 화면이 본 것   : 응답 없음 (request timed out)
+  바로 그때 서버 장부        : 자전거 HELD, 승인 1건
+  0.5초 뒤 서버 장부         : 자전거 HELD, 승인 1건
+  같은 k1로 다시 보낸 결과   : 201 {"approval_id":"R1","bike_id":"B17","state":"HELD"}
+  마지막 서버 장부           : 자전거 HELD, 승인 1건
+[slow]
+  첫 요청에서 화면이 본 것   : 응답 없음 (request timed out)
+  바로 그때 서버 장부        : 자전거 AVAILABLE, 승인 0건
+  0.5초 뒤 서버 장부         : 자전거 HELD, 승인 1건
+  같은 k1로 다시 보낸 결과   : 201 {"approval_id":"R1","bike_id":"B17","state":"HELD"}
+  마지막 서버 장부           : 자전거 HELD, 승인 1건
