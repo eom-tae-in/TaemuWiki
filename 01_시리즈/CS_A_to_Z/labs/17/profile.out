@@ -1,0 +1,18 @@
+[slow]
+matches()  첫 호출 28.1ms, 예열 뒤 중앙값 0.84ms, 5초에 5,168번
+Method                                                                              Samples Percent
+----------------------------------------------------------------------------------- ------- -------
+java.util.regex.Pattern.expr(Pattern$Node)                                              113  26.22%
+java.util.regex.Pattern.compile()                                                        99  22.97%
+java.util.regex.Pattern$BmpCharPropertyGreedy.match(Matcher, int, CharSequence)          45  10.44%
+java.util.regex.Pattern$Node.study(Pattern$TreeInfo)                                     34   7.89%
+java.util.regex.Pattern.clazz(boolean)                                                   27   6.26%
+[fast]
+Pattern    첫 호출 7.8ms, 예열 뒤 중앙값 0.11ms, 5초에 35,350번
+Method                                                                              Samples Percent
+----------------------------------------------------------------------------------- ------- -------
+java.util.regex.Pattern$BmpCharPropertyGreedy.match(Matcher, int, CharSequence)         273  59.87%
+java.util.ArrayList$Itr.next()                                                           92  20.18%
+Nearest.nearest(List, double, double, boolean)                                           45   9.87%
+java.util.regex.Matcher.<init>(Pattern, CharSequence)                                    38   8.33%
+java.util.regex.Pattern.matcher(CharSequence)                                             4   0.88%
