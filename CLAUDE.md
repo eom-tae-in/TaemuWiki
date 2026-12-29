@@ -7,7 +7,7 @@
 ```text
 TaemuWiki/
 ├── 00_TaemuWiki_홈.md    대시보드 (시리즈 · 분야별 보기 · 경험 표)
-├── 01_시리즈/             처음부터 끝까지 쓴 책: 자바_올인원 · 스프링_올인원 · 프론트엔드_기초 · 코틀린_올인원 · Concurrency_Data_Consistency_A_to_Z · Testing_Engineering_A_to_Z · Redis_A_to_Z · Kafka_A_to_Z · Software_Architecture_A_to_Z · Auth_Security_A_to_Z · Infra_DevOps_A_to_Z · AI_엔지니어링_올인원 · CS_A_to_Z · JPA_ORM_A_to_Z
+├── 01_시리즈/             처음부터 끝까지 쓴 책: 자바_올인원 · 스프링_올인원 · 프론트엔드_기초 · 코틀린_올인원 · Concurrency_Data_Consistency_A_to_Z · Testing_Engineering_A_to_Z · Redis_A_to_Z · Kafka_A_to_Z · Software_Architecture_A_to_Z · Auth_Security_A_to_Z · Infra_DevOps_A_to_Z · AI_엔지니어링_올인원 · CS_A_to_Z · JPA_ORM_A_to_Z · Database_SQL_A_to_Z
 ├── 02_지식/               한 편짜리 개념·사용법, 분야 폴더별: 웹/ · 데이터베이스/ …
 ├── 03_경험/               직접 겪은 일: 프로젝트/ · 트러블슈팅/ · 면접/
 └── 99_가이드/             사용법 · 작성 규칙 · 템플릿 · 보기 설정
@@ -41,6 +41,7 @@ TaemuWiki/
    - AI 엔지니어링 올인원: `01_시리즈/AI_엔지니어링_올인원/_설계문서/AI_작성_규칙.md`, `AI_진행_기록.md`
    - CS A to Z: `01_시리즈/CS_A_to_Z/tools/CS_작성_규칙.md`
    - JPA & ORM A to Z: `01_시리즈/JPA_ORM_A_to_Z/_설계문서/JPA_작성_규칙.md`, `JPA_집필_인계.md`
+   - Database & SQL A to Z: `01_시리즈/Database_SQL_A_to_Z/_설계문서/DB_작성_규칙.md`, `DB_집필_인계.md`
 3. 새 노트는 `99_가이드/템플릿/`의 템플릿으로 시작해요
 
 ## 꼭 지킬 것
@@ -62,6 +63,7 @@ TaemuWiki/
 - AI 엔지니어링 올인원의 통합본은 `_설계문서/ai_tools.py`가 덮어써요. 노트를 고친 뒤 시리즈 폴더에서 `python3 _설계문서/ai_tools.py build`와 `python3 _설계문서/ai_tools.py check ../..`를 실행해요
 - CS A to Z의 목차, 본문 코드, 용어 사전, 통합본은 `tools/book.py`가 덮어써요. 노트를 고친 뒤 시리즈 폴더에서 `python3 tools/book.py all`을 실행해요
 - JPA & ORM A to Z의 본문 코드와 실행 결과, 통합본은 `_설계문서/jpa_book.py`가 덮어써요. 노트를 고친 뒤 시리즈 폴더에서 `python3 -I _설계문서/jpa_book.py all`을 실행해요
+- Database & SQL A to Z의 `[NN-MM]` 라벨이 붙은 SQL의 결과와 통합본은 `_설계문서/db_book.py`가 덮어써요. 노트를 고친 뒤 시리즈 폴더에서 `sync`, `check`, `build`를 차례로 실행해요
 - 폴더 이름을 바꾸면 `위키_작성_규칙.md` 6절의 목록도 같이 고쳐요
 - 문체는 한국어 해요체
 
