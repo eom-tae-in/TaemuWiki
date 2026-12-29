@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" role="img" aria-labelledby="t d" font-family="Pretendard,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif">
+<style id="pretendard">@font-face{font-family:Pretendard;font-weight:400;src:url(data:font/woff2;base64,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)}@font-face{font-family:Pretendard;font-weight:700;src:url(data:font/woff2;base64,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)}</style>
+<title id="t">붙이기 전에 줄이면 요금을 한 번만 더해요</title>
+<desc id="d">대여에 결제를 바로 붙이면 다섯 줄이 되어 청구가 3,500원, 결제를 대여마다 한 줄로 줄인 다음 붙이면 네 줄이고 청구가 2,500원인 그림</desc>
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FFF5F5"/><path d="M0 0V7" stroke="#E03131" stroke-width="1.6" opacity=".45"/></pattern></defs>
+<rect x="1" y="1" width="718" height="348" rx="16" fill="#FBFAF7" stroke="#E7E3DA" stroke-width="1.5"/>
+<rect x="24" y="58" width="324" height="272" rx="10" fill="#FFFFFF" stroke="#E03131" stroke-width="1.5"/>
+<rect x="372" y="58" width="324" height="272" rx="10" fill="#FFFFFF" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="40" y="98" width="60" height="26" fill="#F1F3F5" stroke="#CED4DA"/>
+<rect x="100" y="98" width="86" height="26" fill="#F1F3F5" stroke="#CED4DA"/>
+<rect x="186" y="98" width="146" height="26" fill="#F1F3F5" stroke="#CED4DA"/>
+<rect x="40" y="124" width="60" height="30" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="100" y="124" width="86" height="30" fill="#FFF5F5" stroke="#E03131"/>
+<rect x="186" y="124" width="146" height="30" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="40" y="154" width="60" height="30" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="100" y="154" width="86" height="30" fill="#FFF5F5" stroke="#E03131"/>
+<rect x="186" y="154" width="146" height="30" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="40" y="184" width="60" height="30" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="100" y="184" width="86" height="30" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="186" y="184" width="146" height="30" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="40" y="214" width="60" height="30" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="100" y="214" width="86" height="30" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="186" y="214" width="146" height="30" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="40" y="244" width="60" height="30" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="100" y="244" width="86" height="30" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="186" y="244" width="146" height="30" fill="url(#hatch)" stroke="#CED4DA"/>
+<rect x="388" y="98" width="60" height="26" fill="#F1F3F5" stroke="#CED4DA"/>
+<rect x="448" y="98" width="86" height="26" fill="#F1F3F5" stroke="#CED4DA"/>
+<rect x="534" y="98" width="146" height="26" fill="#F1F3F5" stroke="#CED4DA"/>
+<rect x="388" y="124" width="60" height="30" fill="#EBFBEE" stroke="#2B8A3E"/>
+<rect x="448" y="124" width="86" height="30" fill="#EBFBEE" stroke="#2B8A3E"/>
+<rect x="534" y="124" width="146" height="30" fill="#EBFBEE" stroke="#2B8A3E"/>
+<rect x="388" y="154" width="60" height="30" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="448" y="154" width="86" height="30" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="534" y="154" width="146" height="30" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="388" y="184" width="60" height="30" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="448" y="184" width="86" height="30" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="534" y="184" width="146" height="30" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="388" y="214" width="60" height="30" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="448" y="214" width="86" height="30" fill="#FFFFFF" stroke="#CED4DA"/>
+<rect x="534" y="214" width="146" height="30" fill="#FFFFFF" stroke="#CED4DA"/>
+<text x="24" y="40" font-size="19" fill="#1F2328" text-anchor="start" font-weight="700">붙이기 전에 줄이면 요금을 한 번만 더해요</text>
+<text x="38" y="83" font-size="15" fill="#C92A2A" text-anchor="start" font-weight="700">결제를 바로 붙임: 5줄</text>
+<text x="386" y="83" font-size="15" fill="#23713A" text-anchor="start" font-weight="700">결제를 먼저 더하고 붙임: 4줄</text>
+<text x="49" y="116" font-size="13" fill="#4B5563" text-anchor="start" font-weight="700">대여</text>
+<text x="109" y="116" font-size="13" fill="#4B5563" text-anchor="start" font-weight="700">요금</text>
+<text x="195" y="116" font-size="13" fill="#4B5563" text-anchor="start" font-weight="700">낸 돈</text>
+<text x="49" y="144" font-size="14" fill="#1F2328" text-anchor="start">R02</text>
+<text x="109" y="144" font-size="14" fill="#C92A2A" text-anchor="start" font-weight="700">1,000</text>
+<text x="195" y="144" font-size="14" fill="#1F2328" text-anchor="start">600</text>
+<text x="49" y="174" font-size="14" fill="#1F2328" text-anchor="start">R02</text>
+<text x="109" y="174" font-size="14" fill="#C92A2A" text-anchor="start" font-weight="700">1,000</text>
+<text x="195" y="174" font-size="14" fill="#1F2328" text-anchor="start">400</text>
+<text x="49" y="204" font-size="14" fill="#1F2328" text-anchor="start">R03</text>
+<text x="109" y="204" font-size="14" fill="#1F2328" text-anchor="start">1,000</text>
+<text x="195" y="204" font-size="14" fill="#1F2328" text-anchor="start">1,000</text>
+<text x="49" y="234" font-size="14" fill="#1F2328" text-anchor="start">R04</text>
+<text x="109" y="234" font-size="14" fill="#1F2328" text-anchor="start">500</text>
+<text x="195" y="234" font-size="14" fill="#1F2328" text-anchor="start">200</text>
+<text x="49" y="264" font-size="14" fill="#1F2328" text-anchor="start">R05</text>
+<text x="109" y="264" font-size="14" fill="#1F2328" text-anchor="start">0</text>
+<text x="195" y="264" font-size="13" fill="#C92A2A" text-anchor="start">빈 칸</text>
+<text x="40" y="312" font-size="16" fill="#C92A2A" text-anchor="start" font-weight="700">청구 3,500원</text>
+<text x="397" y="116" font-size="13" fill="#4B5563" text-anchor="start" font-weight="700">대여</text>
+<text x="457" y="116" font-size="13" fill="#4B5563" text-anchor="start" font-weight="700">요금</text>
+<text x="543" y="116" font-size="13" fill="#4B5563" text-anchor="start" font-weight="700">낸 돈</text>
+<text x="397" y="144" font-size="14" fill="#23713A" text-anchor="start" font-weight="700">R02</text>
+<text x="457" y="144" font-size="14" fill="#23713A" text-anchor="start" font-weight="700">1,000</text>
+<text x="543" y="144" font-size="14" fill="#23713A" text-anchor="start" font-weight="700">1,000</text>
+<text x="397" y="174" font-size="14" fill="#1F2328" text-anchor="start">R03</text>
+<text x="457" y="174" font-size="14" fill="#1F2328" text-anchor="start">1,000</text>
+<text x="543" y="174" font-size="14" fill="#1F2328" text-anchor="start">1,000</text>
+<text x="397" y="204" font-size="14" fill="#1F2328" text-anchor="start">R04</text>
+<text x="457" y="204" font-size="14" fill="#1F2328" text-anchor="start">500</text>
+<text x="543" y="204" font-size="14" fill="#1F2328" text-anchor="start">200</text>
+<text x="397" y="234" font-size="14" fill="#1F2328" text-anchor="start">R05</text>
+<text x="457" y="234" font-size="14" fill="#1F2328" text-anchor="start">0</text>
+<text x="543" y="234" font-size="14" fill="#1F2328" text-anchor="start">0</text>
+<text x="388" y="312" font-size="16" fill="#23713A" text-anchor="start" font-weight="700">청구 2,500원</text>
+</svg>
