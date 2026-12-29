@@ -1,0 +1,322 @@
+---
+tags: [infra, java, spring]
+---
+# 돌멩이 서비스 설계 문서 ^design-top
+
+[[SD_학습_로드맵|학습 로드맵]] · 짝이 되는 문서: [[SD_설계_결정문|설계 결정문]], [[SD_용량_계산표|용량 계산표]], [[SD_운영_안내서|운영 안내서]]
+
+> [!abstract] 60장의 결론만 모은 한 벌의 설계예요
+> 새 팀원이 첫날 읽는 문서라고 생각하고 썼어요. 무엇을 지키는지, 누구와 이야기하는지, 안을 어떻게 나눴는지, 무엇을 약속했는지 순서예요. **코드와 표는 모두 `_실습/capstone`에서 정말로 도는 것**이고, 배포 그림은 계획이에요. 돌멩이 서비스는 교육용 가상 서비스예요.
+
+## 무엇을 지키나요
+
+| 규칙 | 뜻 | 지키는 것 |
+|---|---|---|
+| **I1** | 자전거 한 대에 살아 있는 대여는 하나 | 조건부 변경, `one_live_ride` 유일 인덱스 |
+| **I2** | 같은 요청 키는 같은 결정 | `ride_intents`의 기본 키와 내용 견주기 |
+| **I3** | 답이 없다고 성공이나 실패로 정하지 않기 | `UNKNOWN`, `REVIEW` 상태 |
+| **I4** | 옛 지도를 보고 눌러도 원본이 승인 | `bikes`의 주인 조건 |
+| **I5** | 정상 반납 하나에 보상 한 번 | `grants`의 `(지역, 까닭, 대여)` |
+| **I6** | 지역이 섞이지 않기 | 모든 조회의 지역 조건, 토큰의 지역 |
+| **I7** | 꺼졌다 켜져도 하다 만 일을 다시 찾기 | `lock_commands`, `outbox`, 임대 기한 |
+
+목표는 모두 가정이에요. 대여 응답의 99%가 300ms 안, 자물쇠 확인의 99%가 3초 안, 잃어도 되는 자료 1분, 멈춰도 되는 시간 15분이에요.
+
+**만들지 않는 것**: 결제, 예약, 요금 할인, 도시를 넘는 반납이에요.
+
+## 누구와 이야기하나요
+
+![[sd-a1_맥락_그림.svg]]
+
+왼쪽은 우리에게 묻는 쪽이고, 오른쪽은 우리가 부탁하는 쪽이에요. **오른쪽의 답은 사라질 수 있어서** 따로 상태를 둬요([[SD-9부_장치와_여러_서비스가_참여하는_업무#^sd-32|32장]], [[SD-11부_기능별_설계가_달라지는_지점#^sd-41|41장]]).
+
+## 안을 어떻게 나눴나요
+
+![[sd-a2_논리_그림.svg]]
+
+배포는 하나이고 책임은 여섯이에요. 모듈끼리의 코드 호출은 `ModulesTest`가 검사해요([[SD-13부_배포와_시스템의_변화#^sd-48|48장]]).
+
+**알고 남긴 예외**가 셋이에요.
+
+- 운영 화면(`ops`)이 `bikes`를 직접 멈춰요. 대여 모듈의 기능으로 옮겨야 해요.
+- 대여가 `lock_commands`에 적고 장치가 상태를 바꿔요. 한 커밋에 담으려고 함께 써요.
+- 지도가 읽기 전용 계정으로 `bikes`를 읽어요. 부하가 커지면 사건으로 바꿔요.
+
+## 어디서 돌리나요
+
+![[sd-a3_배포_그림.svg]]
+
+| 부품 | 수 | 까닭 |
+|---|---|---|
+| 앱 서버 | 10대까지, 배포 중 12대 | DB 연결 144개 ÷ 12개씩 = 12대. 배포 여유 2대([[SD-2부_감으로_서버를_고르지_않는_법#^sd-06\|06장]], [[SD-13부_배포와_시스템의_변화#^sd-49\|49장]]) |
+| 원본 DB | 1대와 대기본 | 구역 하나가 꺼져도 이어지게([[SD-12부_운영에서_무엇으로_증명할까#^sd-47\|47장]]) |
+| Redis | 1대 | 잃어도 되는 사본. 꺼지면 느려질 뿐 틀리지 않아요([[SD-7부_오래된_조회와_지도_검색#^sd-25\|25장]]) |
+| Kafka | 3대(파티션 3, 복제본 3) | 받는 일이 여럿일 때부터 |
+| 백업 | 다른 계정 | 계정이 털려도 남게 |
+
+실습은 이 가운데 앱 하나, DB 하나, Redis 하나, Kafka 하나를 **컴퓨터 한 대**에 켰어요. 구역과 대기본의 효과를 여기서 증명한 것은 아니에요.
+
+## 대여 한 번은 이렇게 흘러가요
+
+![[sd-a4_대여의_순서.svg]]
+
+이용자는 **DB 커밋까지만** 기다려요. 자물쇠는 그 뒤에 따로 움직여요. 답이 사라지면 같은 키로 다시 물어요([[SD-3부_API와_업무_상태의_계약#^sd-09|09장]]).
+
+![[sd-a5_대여의_상태.svg]]
+
+```java src=RideState#states
+HELD("WAIT"), UNKNOWN("WAIT", "CALL_CENTER"), REVIEW("CALL_CENTER"),
+ACTIVE("RETURN_BIKE"), RETURN_PENDING("WAIT"), RETURNED(), CANCELLED();
+
+private static final Map<RideState, Set<RideState>> NEXT = Map.of(
+    HELD, Set.of(ACTIVE, UNKNOWN, CANCELLED),
+    UNKNOWN, Set.of(ACTIVE, REVIEW),
+    REVIEW, Set.of(ACTIVE, CANCELLED),
+    ACTIVE, Set.of(RETURN_PENDING),
+    RETURN_PENDING, Set.of(RETURNED),
+    RETURNED, Set.of(), CANCELLED, Set.of());
+public boolean canGo(RideState to) { return NEXT.get(this).contains(to); }
+```
+
+상태를 바꾸는 SQL은 하나뿐이고 "지금 상태에서 갈 수 있을 때만" 바꿔요([[SD-3부_API와_업무_상태의_계약#^sd-10|10장]]).
+
+반납은 반대쪽 끝이에요. 반납이 확정되는 커밋에 사건이 함께 적히고, 보상, 통계, 알림이 저마다 받아 가요([[SD-8부_원본_변경을_다른_시스템으로_전하기#^sd-29|29장]]). 하나를 끝까지 따라간 기록은 [[SD-15부_돌멩이_서비스_통합_프로젝트와_설계_리뷰#^sd-57|57장]]에 있어요.
+
+![[sd-57-1_대여_하나의_증거.svg]]
+
+## 밖에 한 약속: API
+
+전체 약속은 `_실습/openapi.yaml`에 있어요. 요청과 답의 모양은 이렇게 정했어요([[SD-3부_API와_업무_상태의_계약#^sd-08|08장]]).
+
+| 부르는 것 | 성공 | 실패와 앱이 할 일 |
+|---|---|---|
+| `POST /v1/ride-intents` + `Idempotency-Key` | 202, `R1`, 물어볼 주소 | 409 다른 자전거 고르기, 422 새 키로 다시, 503 같은 키로 잠시 뒤 |
+| `GET /v1/ride-intents/{id}` | 200, 상태와 확인한 시각 | 404 남의 대여도 같은 답 |
+| `POST /v1/rides/{id}/return` | 202 | 409 아직 이용 중이 아님 |
+| `GET /v1/stations/nearby` | 200, 대수와 **본 시각** | 503 대여는 그대로 됨 |
+| `POST /internal/device/reports` | 200 `APPLIED`, `NO_CHANGE`, `STALE` | 장치만 부르는 길. 서명이 틀리면 401 |
+| `GET /v1/ops/{region}/rides` | 200 | 403 운영자가 아님, 404 남의 지역. 거절도 기록 |
+
+바꿀 때의 규칙은 셋이에요. 칸을 더하는 것은 괜찮아요. 칸의 뜻을 바꾸거나 없애려면 새 버전을 함께 열어요. 옛 앱이 남아 있는 동안에는 옛 약속을 지켜요([[SD-13부_배포와_시스템의_변화#^sd-50|50장]]).
+
+## 안에서 한 약속: 사건
+
+반납 사건 하나예요. 토픽은 `ride-events`, 열쇠는 `지역:대여`라서 한 대여의 사건은 차례대로 와요.
+
+```json
+{ "event_id": "5d1d2d58-…", "type": "ride.returned", "tenant_id": "A",
+  "data": { "ride_id": "R1", "user_id": "U1",
+            "returned_at": "2026-12-24T12:00:04+09:00" } }
+```
+
+| 약속 | 내용 |
+|---|---|
+| 몇 번 오나 | 한 번 이상. 같은 사건이 또 올 수 있어요 |
+| 순서 | 한 대여 안에서만 지켜요 |
+| 받는 쪽이 할 일 | 보상은 `(지역, 까닭, 대여)`, 통계와 알림은 대여로 가려요 |
+| 모르는 종류 | 건너뛰어요 |
+| 아는 종류인데 못 읽음 | 두 번 더 해 보고 `ride-events-dlt`로 치워요([[SD-8부_원본_변경을_다른_시스템으로_전하기#^sd-30\|30장]]) |
+| 같은 번호인데 내용이 다름 | 처리하지 않고 `conflicts`에 적어 사람이 봐요 |
+| 보관 | 가장 오래된 백업보다 길게([[SD-15부_돌멩이_서비스_통합_프로젝트와_설계_리뷰#^sd-58\|58장]]) |
+
+## 표는 이렇게 생겼어요
+
+![[sd-56-4_V1의_표.svg]]
+
+핵심은 표마다 있는 **유일 조건**이에요. 코드가 틀려도 마지막에 막아 줘요.
+
+```sql src=V1__core.sql#bikes
+CREATE TABLE bikes (  -- 자전거를 누가 확보했나. 배정의 원본이에요
+  tenant_id text NOT NULL,
+  bike_id   text NOT NULL,
+  station_id text,
+  in_service boolean NOT NULL DEFAULT true,
+  version   bigint NOT NULL DEFAULT 7,           -- 배정이 바뀔 때만 1씩
+  held_by   bigint,  -- 지금 유효한 대여 하나. 없으면 비어 있음
+  PRIMARY KEY (tenant_id, bike_id)
+);
+```
+
+```sql src=V1__core.sql#rides
+CREATE TABLE rides (  -- 대여 하나의 진행. 끝나도 지우지 않아요
+  id         bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  tenant_id  text NOT NULL,
+  bike_id    text NOT NULL,
+  user_id    text NOT NULL,
+  state      text NOT NULL CHECK (state IN
+    ('HELD','UNKNOWN','REVIEW','ACTIVE','RETURN_PENDING','RETURNED','CANCELLED')),
+  -- 확보할 때 받은 배정 버전. 장치 명령의 세대로도 써요
+  held_version bigint NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  changed_at timestamptz NOT NULL DEFAULT now(),
+  returned_at timestamptz,
+  FOREIGN KEY (tenant_id, bike_id) REFERENCES bikes
+);
+CREATE UNIQUE INDEX one_live_ride ON rides (tenant_id, bike_id)
+  -- 끝나지 않은 대여는 자전거마다 하나
+  WHERE state NOT IN ('RETURNED', 'CANCELLED');
+```
+
+```sql src=V1__core.sql#intents
+CREATE TABLE ride_intents (                      -- 같은 요청을 알아보는 표
+  tenant_id text NOT NULL,
+  user_id   text NOT NULL,
+  operation text NOT NULL,  -- 다른 작업이 같은 키를 써도 섞이지 않게
+  idem_key  text NOT NULL,
+  fingerprint text NOT NULL,  -- 비교할 업무 내용. 여기서는 자전거 번호
+  outcome   text,                                -- HELD 또는 ALREADY_HELD
+  ride_id   bigint,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (tenant_id, user_id, operation, idem_key)
+);
+```
+
+> [!note]- 나머지 표의 SQL
+> ```sql src=V1__core.sql#commands
+> CREATE TABLE lock_commands (  -- 장치에 보낼 명령. 확보와 같은 트랜잭션에서 적어요
+>   id         bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+>   ride_id    bigint NOT NULL REFERENCES rides,
+>   kind       text NOT NULL,                      -- UNLOCK
+>   generation bigint NOT NULL,                    -- 장치가 옛 명령을 가려낼 번호
+>   status     text NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING','SENT','CONFIRMED')),
+>   attempts   int NOT NULL DEFAULT 0,
+>   lease_until timestamptz,                       -- 이때까지는 한 작업자가 맡아요
+>   created_at timestamptz NOT NULL DEFAULT now(),
+>   sent_at timestamptz, confirmed_at timestamptz,
+>   UNIQUE (ride_id, kind)
+> );
+> ```
+>
+> ```sql src=V1__core.sql#outbox
+> CREATE TABLE outbox (  -- 다른 일에 알릴 사건. 반납과 같은 트랜잭션에서 적어요
+>   seq        bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+>   event_id   uuid NOT NULL UNIQUE DEFAULT gen_random_uuid(),
+>   tenant_id  text NOT NULL,
+>   type       text NOT NULL,
+>   ride_id    bigint NOT NULL,
+>   payload    jsonb NOT NULL,
+>   created_at timestamptz NOT NULL DEFAULT now(),
+>   done_at    timestamptz
+> );
+> CREATE INDEX outbox_waiting ON outbox (seq) WHERE done_at IS NULL;
+> ```
+>
+> ```sql src=V1__core.sql#ledger
+> CREATE TABLE received_events (  -- 이미 처리한 사건. 받는 일마다 따로 적어요
+>   consumer text NOT NULL, tenant_id text NOT NULL, event_id uuid NOT NULL,
+>   body_hash text NOT NULL, received_at timestamptz NOT NULL DEFAULT now(),
+>   PRIMARY KEY (consumer, tenant_id, event_id)
+> );
+> CREATE TABLE grants (  -- 지급 원장. 고치지 않고 더하기만 해요
+>   tenant_id text NOT NULL, reason text NOT NULL, ride_id bigint NOT NULL,
+>   user_id text NOT NULL, points int NOT NULL, rule_version int NOT NULL,
+>   granted_at timestamptz NOT NULL DEFAULT now(),
+>   PRIMARY KEY (tenant_id, reason, ride_id)
+> );
+> CREATE TABLE balances (
+>   tenant_id text NOT NULL, user_id text NOT NULL, points int NOT NULL,
+>   PRIMARY KEY (tenant_id, user_id)
+> );
+> CREATE TABLE conflicts (  -- 같은 번호인데 내용이 다른 것. 사람이 봐요
+>   id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+>   tenant_id text NOT NULL, event_id uuid NOT NULL, detail text NOT NULL,
+>   found_at timestamptz NOT NULL DEFAULT now()
+> );
+> ```
+>
+> ```sql src=V3__stations.sql#stations
+> CREATE TABLE stations (
+>   tenant_id  text NOT NULL,
+>   station_id text NOT NULL,
+>   name       text NOT NULL,
+>   lon        double precision NOT NULL,          -- 경도(동서). 한국은 124~132
+>   lat        double precision NOT NULL,          -- 위도(남북). 한국은 33~39
+>   PRIMARY KEY (tenant_id, station_id)
+> );
+> CREATE INDEX stations_place ON stations (tenant_id, lon, lat);
+> CREATE INDEX bikes_station ON bikes (tenant_id, station_id);
+> ```
+>
+> ```sql src=V4__read_models.sql#stats
+> CREATE TABLE daily_returns (  -- 읽기만 하려고 만든 표. 지워도 사건에서 다시 만들어요
+>   version   text NOT NULL,  -- 만든 방법의 판. 새 방법은 새 판에 따로 쌓아요
+>   tenant_id text NOT NULL,
+>   day       date NOT NULL,                       -- 한국 날짜
+>   returns   int  NOT NULL,
+>   PRIMARY KEY (version, tenant_id, day)
+> );
+> -- 지금 화면이 보는 판
+> CREATE TABLE read_model (name text PRIMARY KEY, version text NOT NULL);
+> INSERT INTO read_model VALUES ('daily_returns', 'v1');
+> ```
+>
+> ```sql src=V4__read_models.sql#notices
+> CREATE TABLE notices (                           -- 반납 알림. 대여 하나에 한 통
+>   tenant_id text NOT NULL, ride_id bigint NOT NULL,
+>   -- 발송사가 받아 준 때. 이용자가 읽은 때가 아니에요
+>   accepted_at timestamptz NOT NULL DEFAULT now(),
+>   PRIMARY KEY (tenant_id, ride_id)
+> );
+> ```
+>
+> ```sql src=V5__ops.sql#delegations
+> CREATE TABLE delegations (  -- 다른 지역을 잠깐 볼 권한. 기한과 까닭 없이는 못 줘요
+>   id        bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+>   holder    text NOT NULL,                       -- 받은 사람. '소속:사용자'
+>   tenant_id text NOT NULL,                       -- 볼 수 있게 된 지역
+>   reason    text NOT NULL,
+>   granted_by text NOT NULL,
+>   until_at  timestamptz NOT NULL,
+>   revoked_at timestamptz,
+>   CHECK (granted_by <> holder)                   -- 자기가 자기에게 줄 수 없어요
+> );
+> ```
+>
+> ```sql src=V5__ops.sql#access
+> CREATE TABLE access_log (  -- 운영자가 무엇을 보고 바꿨나. 거절된 시도도 적어요
+>   id        bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+>   at        timestamptz NOT NULL DEFAULT now(),
+>   actor     text NOT NULL,
+>   tenant_id text NOT NULL,
+>   action    text NOT NULL,
+>   allowed   boolean NOT NULL,
+>   row_count int  NOT NULL DEFAULT 0,             -- 몇 줄을 가져갔나
+>   trace     text
+> );
+> CREATE INDEX access_actor ON access_log (actor, at);
+> ```
+>
+> ```sql src=V6__counted_returns.sql#counted
+> CREATE TABLE counted_returns (  -- 통계가 이미 센 대여. 판마다 따로
+>   version text NOT NULL, tenant_id text NOT NULL, ride_id bigint NOT NULL,
+>   PRIMARY KEY (version, tenant_id, ride_id)
+> );
+> ```
+
+## 누가 무엇을 볼 수 있나요
+
+| 사람 | 할 수 있는 일 | 막는 곳 |
+|---|---|---|
+| 이용자 | 자기 대여만 | 토큰의 지역과 사용자로 조회. 남의 것은 "없음" |
+| 지역 운영자 | 자기 지역의 대여 목록, 자전거 멈추기 | 주소의 지역이 토큰의 지역과 다르면 "없음" |
+| 본사 | 위임받은 지역을 기한까지 | `delegations`의 기한과 까닭 |
+| 장치 | 확인 보내기만 | 따로 둔 주소와 본문의 서명(HMAC) |
+
+운영자가 본 것과 거절당한 것은 `access_log`에 남아요. 로그에는 토큰과 좌표를 적지 않아요([[SD-12부_운영에서_무엇으로_증명할까#^sd-45|45장]]).
+
+## 세 판으로 자라요
+
+| 판 | 더한 것 | 넘어가는 신호 | 되돌리는 길 |
+|---|---|---|---|
+| **V1** | 앱과 DB | 첫날 | |
+| **V2** | 지도를 Redis에 | 지도 p95가 300ms를 넘거나 지도 풀의 대기가 이어짐 | 설정 하나(`MAP_CACHE=false`) |
+| **V3** | 반납 사건을 Kafka로 | 보상을 따로 멈추거나 받는 팀이 둘이 됨 | 소비자가 다 따라잡은 뒤에 표 방식으로 |
+
+판마다 같은 업무 규칙 시험을 통과해야 해요. 세 판을 같은 일로 견준 값은 [[SD-15부_돌멩이_서비스_통합_프로젝트와_설계_리뷰#^sd-57|57장]]에, 되돌릴 때 사라질 뻔한 보상은 [[SD-15부_돌멩이_서비스_통합_프로젝트와_설계_리뷰#^sd-56|56장]]에 있어요.
+
+## 이 설계가 약한 곳
+
+- **진짜 장치로 확인하지 않았어요.** 자물쇠가 세대를 견주고, 답에 명령 번호를 넣어 준다고 가정했어요.
+- DB 하나가 멈추면 대여가 멈춰요. 대기본으로 넘기는 시간만큼 새 대여를 못 받아요.
+- 대여와 보상이 한 DB라서 백업을 되돌리면 함께 과거로 가요. 밖의 기록이 꼭 필요해요.
+- 용량 숫자는 컴퓨터 한 대에서 잰 비율과 가정이에요. 진짜 서버에서 다시 재야 해요.
