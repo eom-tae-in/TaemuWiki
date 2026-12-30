@@ -1,0 +1,41 @@
+# 요청 하나의 여행 최종회: 노트북에서 공공자전거 플랫폼의 저장소까지예요. 주소는 00-03의 공통 예시와 32-02의 지도와 같아요.
+#   pc ─ (집) ─ home ─ (사업자) ─ isp ─┬─ (CDN의 도시) ─ dns, cdn
+#                                     └─ (우리 클라우드의 입구) ─ lb ─ (VPC) ─ gw, station, user, ai, redis, db
+name: trip5
+x-node: &node
+  image: netlab-nat:1
+  init: true
+  cap_add: [NET_ADMIN]
+  volumes: ["./:/w:ro"]
+x-app: &app
+  image: eclipse-temurin:25
+  command: java -Xmx200m -XX:+UseSerialGC -jar /app/app.jar --server.tomcat.accesslog.enabled=true --server.tomcat.accesslog.directory=/dev --server.tomcat.accesslog.prefix=stdout --server.tomcat.accesslog.suffix= --server.tomcat.accesslog.file-date-format= "--server.tomcat.accesslog.pattern=app %{X-Request-Id}i %a:%{remote}p %m %U %s %b바이트 %Dms"
+  volumes: ["../32-01/app/target:/app:ro", "../32-01/certs:/keys:ro"]
+services:
+  pc:   { <<: *node, command: sh /w/node.sh pc, volumes: ["./:/w:ro", "../20-12/resolv.conf:/etc/resolv.conf:ro", "../20-12/certs/api.crt:/c/api.crt:ro"], networks: { home: { interface_name: eth0, mac_address: "00:00:5E:00:53:10" } } }
+  home: { <<: *node, command: sh /w/node.sh home, volumes: ["./:/w:ro", "../20-12/home.nft:/home.nft:ro"], sysctls: { net.ipv4.ip_forward: 1 }, networks: { home: { interface_name: eth0, mac_address: "00:00:5E:00:53:01" }, wan: { interface_name: eth1, mac_address: "00:00:5E:00:53:02" } } }
+  isp:  { <<: *node, command: sh /w/node.sh isp, sysctls: { net.ipv4.ip_forward: 1 }, networks: { wan: { interface_name: eth0, mac_address: "00:00:5E:00:53:03" }, city: { interface_name: eth1 }, front: { interface_name: eth2 } } }
+  dns:  { <<: *node, command: sh /w/node.sh dns, networks: { city: { interface_name: eth0 } } }
+  named: { image: "internetsystemsconsortium/bind9:9.20", network_mode: "service:dns", volumes: ["../20-12/dns/named.conf:/etc/bind/named.conf:ro", "../20-12/dns/example.com:/etc/bind/example.com:ro"] }
+  cdn:  { <<: *node, command: sh /w/node.sh cdn, networks: { city: { interface_name: eth0 } } }
+  cdn-nginx: { image: "nginx:1.30", network_mode: "service:cdn", volumes: ["../20-12/cdn.conf:/etc/nginx/nginx.conf:ro", "../20-12/certs:/certs:ro"] }
+  lb:   { <<: *node, command: sh /w/node.sh lb, networks: { front: { interface_name: eth0 }, vpc: { interface_name: eth1 } } }
+  lb-nginx: { image: "nginx:1.30", network_mode: "service:lb", volumes: ["./lb.conf:/etc/nginx/nginx.conf:ro", "../20-12/certs:/certs:ro"] }
+  gw:      { <<: *node, command: sh /w/node.sh gw, networks: { vpc: { interface_name: eth0 } }, extra_hosts: ["station:172.20.15.8", "user:172.20.31.7"] }
+  station: { <<: *node, command: sh /w/node.sh station, networks: { vpc: { interface_name: eth0 } }, extra_hosts: ["ai:172.20.44.6", "redis:10.0.20.30", "db:10.0.20.40"] }
+  user:    { <<: *node, command: sh /w/node.sh user, networks: { vpc: { interface_name: eth0 } }, extra_hosts: ["db:10.0.20.40"] }
+  ai:      { <<: *node, command: sh /w/node.sh ai, networks: { vpc: { interface_name: eth0 } } }
+  redis:   { <<: *node, command: sh /w/node.sh redis, networks: { vpc: { interface_name: eth0 } } }
+  db:      { <<: *node, command: sh /w/node.sh db, networks: { vpc: { interface_name: eth0 } } }
+  gw-app: { <<: *app, network_mode: "service:gw", environment: { ROLE: gateway, STATION_AT: "http://station", USER_AT: "http://user", SPRING_AUTOCONFIGURE_EXCLUDE: "org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration,org.springframework.boot.data.redis.autoconfigure.DataRedisAutoConfiguration" } }
+  station-app: { <<: *app, network_mode: "service:station", environment: { ROLE: station, AI: ask, AI_AT: "http://ai" } }
+  user-app: { <<: *app, network_mode: "service:user", environment: { ROLE: user, SPRING_AUTOCONFIGURE_EXCLUDE: org.springframework.boot.data.redis.autoconfigure.DataRedisAutoConfiguration } }
+  ai-app: { image: "python:3.13-alpine", command: python3 /ex/outside.py 8000, init: true, network_mode: "service:ai", volumes: ["../32-01:/ex:ro", "./:/w:ro"] }
+  redis-app: { image: "redis:8.4", network_mode: "service:redis" }
+  db-app: { image: "mariadb:11.8", network_mode: "service:db", environment: { MARIADB_DATABASE: bike, MARIADB_USER: bike, MARIADB_PASSWORD: practice, MARIADB_RANDOM_ROOT_PASSWORD: "1" }, volumes: ["../32-01/db.sql:/docker-entrypoint-initdb.d/db.sql:ro"] }
+networks:
+  home:  { ipam: { config: [ { subnet: 172.28.80.0/24 } ] } }
+  wan:   { ipam: { config: [ { subnet: 172.28.81.0/24 } ] } }
+  city:  { ipam: { config: [ { subnet: 172.28.82.0/24 } ] } }
+  front: { ipam: { config: [ { subnet: 172.28.83.0/24 } ] } }
+  vpc:   { ipam: { config: [ { subnet: 172.28.84.0/24 } ] } }

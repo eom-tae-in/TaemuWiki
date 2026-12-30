@@ -1,0 +1,35 @@
+role: ${ROLE:gateway}
+spring:
+  main.banner-mode: "off"
+  application.name: ${role}
+  datasource:
+    url: jdbc:mariadb://db:3306/bike${DB_MORE:}
+    username: bike
+    password: practice
+    hikari: { maximum-pool-size: "${DB_POOL:10}", connection-timeout: 3000, initialization-fail-timeout: 60000 }
+  data.redis: { host: redis, timeout: "${REDIS_WAIT:300ms}", connect-timeout: "${REDIS_WAIT:300ms}" }
+  kafka:
+    bootstrap-servers: kafka:9092
+    listener.missing-topics-fatal: false
+    consumer: { auto-offset-reset: earliest }
+    producer.properties: { max.block.ms: 2000, delivery.timeout.ms: 3000, request.timeout.ms: 1500, linger.ms: 5 }
+    admin.properties: { default.api.timeout.ms: 3000, request.timeout.ms: 1500 }
+  http.clients: { connect-timeout: "${CONNECT:1s}", read-timeout: "${READ:5s}" }       # 게이트웨이가 안쪽을 부를 때
+  cloud.openfeign.client.config:
+    default: { connect-timeout: 1000, read-timeout: "${FEIGN_READ:3000}" }              # 지자체와 결제 회사를 부를 때
+server:
+  tomcat.threads.max: ${THREADS:50}
+  shutdown: ${SHUTDOWN:graceful}
+rental.careless: ${CARELESS:false}
+gateway: { pool: "${GATEWAY_POOL:200}", limit: "${LIMIT:0}", life: "${LIFE:0}", retry: "${RETRY:false}" }
+at: { user: "${USER_AT:http://user:8080}", station: "${STATION_AT:http://station:8080}", ai: "${AI_AT:http://outside:9000}" }      # 다른 서비스가 있는 곳
+events: ${EVENTS:outbox}
+dedup: ${DEDUP:true}
+area: ${AREA:false}
+relay: { isolation: "${RELAY:ISOLATION_READ_COMMITTED}", one-by-one: "${ONE_BY_ONE:false}" }        # 새 줄을 넣는 일을 막지 않게 해요
+station: { ttl: "${TTL:5}", one-reader: "${ONE_READER:false}", breaker: "${REDIS_BREAKER:false}" }
+city: { ask: "${CITY:true}", seats: "${CITY_SEATS:0}", breaker: "${CITY_BREAKER:false}", url: "http://outside:9000" }
+ai: { when: "${AI:off}", wait: "${AI_WAIT:3000}", breaker: "${AI_BREAKER:false}" }      # 30분 뒤 예상: 안 물음, 볼 때마다 물음(ask), 미리 물음(ahead)
+pay: { url: "${PAY_URL:http://outside:9000}", when: "${PAY_WHEN:outside}" }
+management.endpoints.web.exposure.include: health,metrics
+logging.level: { root: warn, ride: info, org.apache.kafka: error, org.springframework.kafka: error }

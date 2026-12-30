@@ -1,0 +1,16 @@
+# 32-01의 상자에 더하는 것: 두 번째 DB(다른 AZ의 대기 서버)와, 끊긴 앱을 빨리 포기하는 문
+x-wait: &wait { DB_MORE: "${DB_MORE:-}", JAVA_TOOL_OPTIONS: "${JAVA_MORE:-}" }
+services:
+  front:                                                # OUT은 답이 없던 게이트웨이를 빼 두는 시간이에요
+    volumes: ["../32-16/front.conf:/n.conf:ro"]
+    command: ["sh", "-c", "sed 's/fail_timeout=30s/fail_timeout=${OUT:-30s}/' /n.conf > /tmp/n.conf && exec nginx -c /tmp/n.conf -g 'daemon off;'"]
+  user: { environment: *wait }
+  station: { environment: *wait }
+  rental: { environment: *wait }
+  after: { environment: *wait }
+  db: { environment: { MARIADB_ROOT_PASSWORD: practice, MARIADB_RANDOM_ROOT_PASSWORD: "" }, command: --server-id=1 --log-bin }
+  db2:
+    image: mariadb:11.8
+    command: --server-id=2 --log-bin --read-only --rpl-semi-sync-slave-enabled=ON
+    environment: { MARIADB_DATABASE: bike, MARIADB_USER: bike, MARIADB_PASSWORD: practice, MARIADB_ROOT_PASSWORD: practice }
+    volumes: ["./db.sql:/docker-entrypoint-initdb.d/db.sql:ro"]

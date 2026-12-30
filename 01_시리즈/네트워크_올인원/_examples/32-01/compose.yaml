@@ -1,0 +1,39 @@
+# 공공자전거 플랫폼을 작게 줄인 상자. 앱은 하나로 만들고 ROLE로 할 일을 나눠요
+name: net32
+x-app: &app
+  image: eclipse-temurin:25
+  command: java -Xmx200m -XX:+UseSerialGC -jar /app/app.jar
+  volumes: ["./app/target:/app:ro", "./certs:/keys:ro"]
+  cap_add: [NET_ADMIN]
+x-no-db: &no_db org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration            # 안 쓰는 저장소에는 연결하지 않게 해요
+x-no-redis: &no_redis org.springframework.boot.data.redis.autoconfigure.DataRedisAutoConfiguration
+x-no-both: &no_both org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration,org.springframework.boot.data.redis.autoconfigure.DataRedisAutoConfiguration
+services:
+  front: { image: "nginx:1.30", volumes: ["./front.conf:/etc/nginx/nginx.conf:ro", "./certs:/c:ro"], networks: { default: { aliases: [api.bike.test] } } }
+  gateway: { <<: *app, environment: { ROLE: gateway, GATEWAY_POOL: "${GATEWAY_POOL:-200}", LIMIT: "${LIMIT:-0}", LIFE: "${LIFE:-0}", RETRY: "${RETRY:-false}", READ: "${READ:-5s}", CONNECT: "${CONNECT:-1s}", SPRING_AUTOCONFIGURE_EXCLUDE: *no_both } }
+  user: { <<: *app, environment: { ROLE: user, KID: "${KID:-2026-12}", OLD_KID: "${OLD_KID:-old}", BCRYPT: "${BCRYPT:-10}", SPRING_AUTOCONFIGURE_EXCLUDE: *no_redis } }
+  station: { <<: *app, environment: { ROLE: station, TTL: "${TTL:-5}", ONE_READER: "${ONE_READER:-false}", REDIS_BREAKER: "${REDIS_BREAKER:-false}", AI: "${AI:-off}", AI_WAIT: "${AI_WAIT:-3000}", AI_BREAKER: "${AI_BREAKER:-false}" } }
+  rental: { <<: *app, environment: { ROLE: rental, SPRING_AUTOCONFIGURE_EXCLUDE: *no_redis, CITY: "${CITY:-true}", CITY_SEATS: "${CITY_SEATS:-0}", CITY_BREAKER: "${CITY_BREAKER:-false}", FEIGN_READ: "${FEIGN_READ:-3000}", THREADS: "${THREADS:-50}", CARELESS: "${CARELESS:-false}", PAY_WHEN: "${PAY_WHEN:-outside}", EVENTS: "${EVENTS:-outbox}", ONE_BY_ONE: "${ONE_BY_ONE:-false}", RELAY: "${RELAY:-ISOLATION_READ_COMMITTED}", SHUTDOWN: "${SHUTDOWN:-graceful}" } }
+  after: { <<: *app, environment: { ROLE: after, DEDUP: "${DEDUP:-true}", AREA: "${AREA:-false}" } }
+  live: { <<: *app, environment: { ROLE: live, SPRING_AUTOCONFIGURE_EXCLUDE: *no_db, REDIS_WAIT: 3s }, depends_on: { redis: { condition: service_healthy } } }
+  outside: { image: "python:3.13-alpine", command: python3 /w/outside.py, init: true, volumes: [".:/w:ro"] }
+  redis: { image: "redis:8.4", healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 1s } }
+  db:
+    image: mariadb:11.8
+    environment: { MARIADB_DATABASE: bike, MARIADB_USER: bike, MARIADB_PASSWORD: practice, MARIADB_RANDOM_ROOT_PASSWORD: "1" }
+    volumes: ["./db.sql:/docker-entrypoint-initdb.d/db.sql:ro"]
+  kafka:
+    image: apache/kafka:4.4.0
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx256m
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 6
+  me: { image: "python:3.13-alpine", command: sleep infinity, init: true, volumes: ["..:/ex:ro", "./certs:/c:ro"] }
