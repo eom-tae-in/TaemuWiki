@@ -1,0 +1,9 @@
+[
+  {
+    "Name": "common",
+    "Priority": 2,
+    "Statement": {"ManagedRuleGroupStatement": {"VendorName": "AWS", "Name": "AWSManagedRulesCommonRuleSet"}},
+    "OverrideAction": {"None": {}},
+    "VisibilityConfig": {"SampledRequestsEnabled": true, "CloudWatchMetricsEnabled": true, "MetricName": "common"}
+  }
+]

@@ -1,0 +1,36 @@
+"""27-11 대상 그룹. 값은 _examples/27-11에서 2026-12-25에 본 것이에요(상태 확인 5초마다, 두 번 실패하면 명단에서 제외)."""
+from netfig import Net
+
+f = Net("27-11", "대표", "로드밸런서는 명단을 보고 보내요", 0, "대상 그룹에 주소 두 개가 적혀 있고, 건강한 쪽에만 요청이 가요")
+f.box(24, 122, 120, 64, "ALB", sub="10.0.0.5", tone="main")
+f.panel(214, 74, 260, 160, "대상 그룹 shop-tg", "plain")
+f.box(230, 112, 228, 46, "10.0.10.87:8080", sub="healthy", tone="good")
+f.box(230, 170, 228, 46, "10.0.11.87:8080", sub="unhealthy", tone="bad")
+f.box(566, 112, 130, 46, "app-a", tone="good")
+f.box(566, 170, 130, 46, "app-c", sub="꺼짐", tone="bad")
+f.arrow(144, 142, 230, 135, tone="good")
+f.arrow(458, 135, 566, 135, "요청", tone="good")
+f.done()
+
+f = Net("27-11", "두_방식", "명단에 노드를 적을 때와 Pod를 적을 때", 0, "노드를 적으면 노드가 한 번 더 넘기고 절반은 다른 AZ로 가요. Pod를 적으면 바로 가요")
+f.text(24, 84, "instance", 14, "shared", True)
+f.box(24, 100, 90, 52, "ALB", tone="main")
+f.box(218, 100, 170, 52, "node-a", sub="10.0.10.21:30080", tone="shared")
+f.box(516, 74, 180, 46, "app-a", sub="AZ a", tone="good")
+f.box(516, 134, 180, 46, "app-c", sub="AZ c", tone="plan")
+f.arrow(114, 126, 218, 126, tone="shared")
+f.arrow(388, 118, 516, 97, "10번", tone="shared")
+f.arrow(388, 134, 516, 157, "10번", tone="shared")
+f.line(24, 204, 696, 204, "rest", dashed=True)
+f.text(24, 232, "ip", 14, "main", True)
+f.box(24, 248, 90, 52, "ALB", tone="main")
+f.box(516, 222, 180, 46, "app-a", sub="10.0.10.87:8080", tone="good")
+f.box(516, 282, 180, 46, "app-c", sub="10.0.11.87:8080", tone="plan")
+f.arrow(114, 266, 516, 245, "10번", tone="main")
+f.arrow(114, 282, 516, 305, "10번", tone="main")
+f.done()
+
+f = Net("27-11", "빼기", "app-a를 끄는 15초 동안의 요청 150개", 0, "그냥 끄면 5.7초 동안 29개가 502, 명단에서 먼저 빼면 실패가 없어요")
+f.spans(74, [("그냥 끄기", [(0, 2, "둘 다", "good"), (2, 7.7, "502가 29개", "bad"), (7.7, 15, "app-c가 답함", "good")]),
+             ("먼저 빼기", [(0, 2, "둘 다", "good"), (2, 15, "app-c가 답함", "good")])], end=15, x=120, w=576, h=40, gap=14, ticks=[0, 2, 7.7, 15], unit="초", grid=True)
+f.done()

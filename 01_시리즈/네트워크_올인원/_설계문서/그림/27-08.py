@@ -1,0 +1,36 @@
+"""27-08 VPC Endpoint와 PrivateLink의 그림. 주소와 결과는 15절 실습의 값이에요."""
+from netfig import Net
+
+f = Net("27-08", "대표", "S3로 가는 두 길", 0, "앱이 NAT Gateway로 S3에 가면 GB마다 요금이 있고, 엔드포인트로 가면 없어요")
+f.panel(24, 62, 400, 200, "내 VPC", "rest")
+f.box(44, 138, 120, 52, "앱", sub="10.0.10.87", tone="main")
+f.box(264, 104, 140, 48, "NAT Gateway", tone="bad")
+f.box(264, 192, 140, 48, "엔드포인트", tone="good")
+f.box(566, 138, 130, 52, "S3", sub="VPC 밖", tone="shared")
+f.arrow(166, 156, 262, 130, "", tone="bad"); f.arrow(406, 130, 564, 156, "", tone="bad")
+f.arrow(166, 174, 262, 214, "", tone="good"); f.arrow(406, 214, 564, 174, "", tone="good")
+f.text(495, 122, "GB마다 0.045달러", 13, "bad", True, "middle")
+f.text(495, 222, "0달러", 13, "good", True, "middle")
+f.done()
+
+f = Net("27-08", "두_문", "문을 내는 두 방법", 0, "게이트웨이 엔드포인트는 라우팅 테이블의 한 줄이고, 인터페이스 엔드포인트는 서브넷 안의 카드예요")
+f.panel(24, 62, 326, 160, "게이트웨이: 테이블의 한 줄", "shared")
+for y, a, b, tone in ((106, "0.0.0.0/0", "nat-a", "plain"), (150, "S3의 주소들", "vpce-85cf…", "shared")):
+    f.box(40, y, 142, 36, a, tone=tone, size=14); f.box(192, y, 142, 36, b, tone=tone, size=14)
+f.panel(370, 62, 326, 160, "인터페이스: 서브넷의 카드", "plan")
+f.box(390, 122, 116, 56, "앱", sub="10.0.10.87", tone="main")
+f.arrow(508, 150, 560, 150, "", tone="plan")
+f.box(562, 122, 116, 56, "카드", sub="10.0.10.4", tone="plan")
+f.done()
+
+f = Net("27-08", "한_방향", "대역이 같아도 이어져요", 0, "상점 VPC의 카드로 들어간 요청이 은행 VPC의 NLB를 거쳐 서버에 닿아요. 거꾸로는 못 가요")
+f.panel(24, 62, 316, 150, "상점 10.0.0.0/16", "main")
+f.box(40, 114, 122, 56, "앱", sub="10.0.10.87", tone="main")
+f.box(206, 114, 122, 56, "엔드포인트", sub="10.0.10.4", tone="plan")
+f.panel(396, 62, 300, 150, "은행 10.0.0.0/16", "good")
+f.box(412, 114, 116, 56, "NLB", sub="10.0.0.5", tone="plan")
+f.box(566, 114, 116, 56, "은행 서버", sub="10.0.0.4", tone="good")
+f.arrow(164, 142, 204, 142, "", tone="main"); f.arrow(330, 142, 410, 142, "", tone="plan"); f.arrow(530, 142, 564, 142, "", tone="good")
+f.line(624, 172, 624, 236, "bad", dashed=True); f.line(624, 236, 101, 236, "bad", dashed=True); f.arrow(101, 236, 101, 174, "", tone="bad", dashed=True)
+f.text(362, 228, "거꾸로는 못 걸어요", 13, "bad", True, "middle")
+f.done()

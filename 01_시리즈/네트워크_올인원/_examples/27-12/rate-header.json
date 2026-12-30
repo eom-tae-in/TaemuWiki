@@ -1,0 +1,9 @@
+[
+  {
+    "Name": "too-many",
+    "Priority": 1,
+    "Statement": {"RateBasedStatement": {"Limit": 50, "EvaluationWindowSec": 60, "AggregateKeyType": "FORWARDED_IP", "ForwardedIPConfig": {"HeaderName": "X-Forwarded-For", "FallbackBehavior": "MATCH"}}},
+    "Action": {"Block": {}},
+    "VisibilityConfig": {"SampledRequestsEnabled": true, "CloudWatchMetricsEnabled": true, "MetricName": "too-many"}
+  }
+]
