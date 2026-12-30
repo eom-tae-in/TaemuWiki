@@ -1,0 +1,54 @@
+# PC와 서버 사이에 라우터가 두 대 있는 네트워크예요.
+#   pc(24.10) -- (24.2)r1(25.2) -- (25.3)r2(26.3) -- (26.20)server
+# 05-01, 05-07, 05-08, 05-09, 05-10에서 함께 써요.
+name: net0501
+
+x-node: &node
+  image: netlab:1
+  cap_add: [NET_ADMIN]        # 경로와 MTU를 바꿀 권한 (실습용)
+
+services:
+  pc:
+    <<: *node
+    hostname: pc
+    sysctls: { net.ipv4.tcp_mtu_probing: "${PROBING:-0}" }     # 05-09에서 1로 바꿔 봐요
+    command: ["sh", "-c", "ip route replace default via 172.28.24.2; exec sleep infinity"]
+    networks:
+      left: { ipv4_address: 172.28.24.10 }
+  r1:
+    <<: *node
+    hostname: r1
+    sysctls: { net.ipv4.ip_forward: "${FORWARD:-1}" }          # 05-10에서 0으로 바꿔 봐요
+    command: ["sh", "-c", "ip route replace default via 172.28.25.3; exec sleep infinity"]
+    networks:
+      left:   { ipv4_address: 172.28.24.2, interface_name: eth0 }
+      middle: { ipv4_address: 172.28.25.2, interface_name: eth1 }
+  r2:
+    <<: *node
+    hostname: r2
+    sysctls: { net.ipv4.ip_forward: 1 }
+    command: ["sh", "-c", "ip route replace default via 172.28.25.2; exec sleep infinity"]
+    networks:
+      middle: { ipv4_address: 172.28.25.3, interface_name: eth0 }
+      right:  { ipv4_address: 172.28.26.3, interface_name: eth1 }
+  server:
+    <<: *node
+    hostname: server
+    command: ["sh", "-c", "ip route replace default via 172.28.26.3; exec sleep infinity"]
+    networks:
+      right: { ipv4_address: 172.28.26.20 }
+
+x-net: &net
+  driver_opts:
+    com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected   # 실습 라우터를 거친 패킷을 Docker가 막지 않게 해요
+
+networks:
+  left:
+    <<: *net
+    ipam: { config: [{ subnet: 172.28.24.0/24 }] }
+  middle:
+    <<: *net
+    ipam: { config: [{ subnet: 172.28.25.0/24 }] }
+  right:
+    <<: *net
+    ipam: { config: [{ subnet: 172.28.26.0/24 }] }

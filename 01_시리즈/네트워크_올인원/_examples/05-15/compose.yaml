@@ -1,0 +1,16 @@
+# 같은 네트워크에 있는 컴퓨터 세 대예요. 05-15(멀티캐스트)와 05-16(QoS)에서 함께 써요.
+name: net0515
+
+x-node: &node
+  image: netlab:1
+  cap_add: [NET_ADMIN]        # 줄 세우는 방법(qdisc)을 바꿀 권한 (실습용)
+  volumes: ["../05-16:/lab:ro"]
+
+services:
+  a: { <<: *node, hostname: a, networks: { lan: { ipv4_address: 172.28.31.2 } } }
+  b: { <<: *node, hostname: b, networks: { lan: { ipv4_address: 172.28.31.3 } } }
+  c: { <<: *node, hostname: c, networks: { lan: { ipv4_address: 172.28.31.4 } } }
+
+networks:
+  lan:
+    ipam: { config: [{ subnet: 172.28.31.0/24 }] }
