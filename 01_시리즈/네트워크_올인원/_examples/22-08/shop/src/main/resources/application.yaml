@@ -1,0 +1,21 @@
+server:
+  port: 8080
+  tomcat.threads.max: 20                      # 결과를 빨리 보려고 줄였어요(기본 200)
+spring.http.clients:
+  connect-timeout: 1s
+  read-timeout: 2s                            # 적립를 길어도 2초만 기다려요
+resilience4j:
+  circuitbreaker.instances.point:
+    sliding-window-size: 20                   # 최근 20번을 보고
+    minimum-number-of-calls: 10               # 10번은 모여야 판단해요
+    failure-rate-threshold: 50                # 반이 실패하면 열어요
+    slow-call-duration-threshold: 500ms       # 500ms를 넘으면 느린 호출
+    slow-call-rate-threshold: 50
+    wait-duration-in-open-state: 5s           # 5초 뒤에
+    permitted-number-of-calls-in-half-open-state: 3   # 세 번만 보내 봐요
+  bulkhead.instances.point:
+    max-concurrent-calls: 5                   # 적립에는 스레드를 다섯까지만
+    max-wait-duration: 0                      # 자리가 없으면 바로 포기
+  retry.instances.point:
+    max-attempts: 3                           # 첫 번째까지 합쳐 세 번
+    wait-duration: 100ms

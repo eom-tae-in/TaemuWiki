@@ -1,0 +1,13 @@
+role: rental                       # rental, bike, pay, point 가운데 하나. 서비스마다 제 DB만 봐요
+relay: {send: true, die: false}    # die: 보낸 뒤 적기 전에 죽기
+dedupe: true                       # point: 같은 이벤트를 두 번 세지 않기
+spring:
+  datasource:
+    url: jdbc:mysql://mysql:3306/${role}
+    username: root
+    password: lab
+  kafka:
+    bootstrap-servers: kafka:9092
+    consumer: {group-id: point, auto-offset-reset: earliest}
+    producer.properties: {max.block.ms: 3000, delivery.timeout.ms: 3000, request.timeout.ms: 2000}
+logging.level: {root: warn, lab: info}

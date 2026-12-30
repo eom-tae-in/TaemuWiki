@@ -1,0 +1,39 @@
+# 불리는 쪽(point)의 사이드카
+admin: { address: { socket_address: { address: 127.0.0.1, port_value: 15000 } } }
+static_resources:
+  listeners:
+  - name: in                                               # nft가 8080으로 들어온 연결을 여기로 돌려요
+    address: { socket_address: { address: 0.0.0.0, port_value: 15006 } }
+    filter_chains:
+    - transport_socket:                                    # 신분증이 없으면 받지 않아요(mTLS)
+        name: envoy.transport_sockets.tls
+        typed_config:
+          "@type": type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.DownstreamTlsContext
+          require_client_certificate: true
+          common_tls_context:
+            tls_certificates: [ { certificate_chain: { filename: /certs/point.crt }, private_key: { filename: /certs/point.key } } ]
+            validation_context: { trusted_ca: { filename: /certs/ca.crt } }
+      filters:
+      - name: envoy.filters.network.http_connection_manager
+        typed_config:
+          "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+          stat_prefix: in
+          http_filters:
+          - name: envoy.filters.http.rbac                  # rental만 들어올 수 있어요
+            typed_config:
+              "@type": type.googleapis.com/envoy.extensions.filters.http.rbac.v3.RBAC
+              rules:
+                policies:
+                  rental-only:
+                    permissions: [ { any: true } ]
+                    principals: [ { authenticated: { principal_name: { exact: "spiffe://lab/rental" } } } ]
+          - name: envoy.filters.http.router
+            typed_config: { "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router }
+          route_config:
+            virtual_hosts: [ { name: app, domains: ["*"], routes: [ { match: { prefix: "/" }, route: { cluster: app } } ] } ]
+  clusters:
+  - name: app
+    type: STATIC
+    load_assignment:
+      cluster_name: app
+      endpoints: [ { lb_endpoints: [ { endpoint: { address: { socket_address: { address: 127.0.0.1, port_value: 8080 } } } } ] } ]

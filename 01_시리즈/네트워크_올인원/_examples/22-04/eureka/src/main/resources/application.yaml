@@ -1,0 +1,5 @@
+server.port: 8080
+spring.application.name: eureka
+eureka.client:                     # 혼자라서 자기를 등록하지도, 남의 목록을 받지도 않아요
+  register-with-eureka: false
+  fetch-registry: false

@@ -1,0 +1,6 @@
+# 대여 상자가 다른 서비스와 주고받은 바이트를 세요
+table ip count {
+  counter net { }
+  chain out { type filter hook output priority 0; ip daddr 172.28.86.30-172.28.86.50 counter name net; }
+  chain in  { type filter hook input  priority 0; ip saddr 172.28.86.30-172.28.86.50 counter name net; }
+}

@@ -1,0 +1,6 @@
+server.port: 8080
+spring.application.name: bike                  # 대여 서비스로 켤 때는 rental로 바꿔요
+eureka:
+  client.service-url.defaultZone: http://point:8080/eureka/
+  instance.prefer-ip-address: true             # 이름 대신 IP 주소로 등록해요
+spring.cloud.loadbalancer.retry.enabled: false # true면 실패했을 때 다른 서버로 한 번 더 가요

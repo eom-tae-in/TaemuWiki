@@ -1,0 +1,19 @@
+# PART 22의 실습망이에요. 컴퓨터(상자) 다섯 대가 한 네트워크에 있어요. 이름이 곧 주소예요.
+#   me(손님)   rental(대여)   bike(자전거)   pay(결제)   point(마일리지)
+name: net2201
+x-box: &box                                     # curl, nft, tcpdump, JDK 25가 든 상자. 예제 폴더는 /ex예요
+  image: netlab-m:1
+  init: true
+  cap_add: [NET_ADMIN]
+  working_dir: /tmp
+  command: sleep infinity
+  volumes: ["../:/ex:ro"]
+services:
+  me:     { <<: *box, networks: { lab: { ipv4_address: 172.28.86.10 } } }
+  rental: { <<: *box, networks: { lab: { ipv4_address: 172.28.86.20 } } }
+  bike:   { <<: *box, networks: { lab: { ipv4_address: 172.28.86.30 } } }
+  pay:    { <<: *box, networks: { lab: { ipv4_address: 172.28.86.40 } } }
+  point:  { <<: *box, networks: { lab: { ipv4_address: 172.28.86.50 } } }
+  web:    { <<: *box, profiles: [web], networks: { lab: { ipv4_address: 172.28.86.60 } } }   # 22-05부터 필요할 때만 켜요
+networks:
+  lab: { ipam: { config: [ { subnet: 172.28.86.0/24 } ] } }
