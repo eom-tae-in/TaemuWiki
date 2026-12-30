@@ -1,0 +1,29 @@
+# 브라우저와 서버를 먼 길(link)로 이어요. 지연을 만드는 프로그램은 09-01의 Link.java예요
+#   브라우저 10.99.0.10  ──  link  ──  서버 10.99.0.80 (웹 서버와 DNS)
+services:
+  browser:
+    devices: [/dev/net/tun]
+    dns: [10.99.0.80]
+    environment: { FAR: "1" }
+    depends_on: [link, tun]
+  link:
+    image: eclipse-temurin:25-jdk
+    init: true
+    command: java /w/Link.java 172.28.70.10 172.28.70.20
+    volumes: ["../09-01:/w:ro"]
+    networks: { web: { ipv4_address: 172.28.70.2 } }
+  web:
+    networks: !override { web: { ipv4_address: 172.28.70.20 } }       # 이름은 dns가 알려 줘요
+  tun:
+    image: netlab-browser:1
+    init: true
+    network_mode: service:web
+    cap_add: [NET_ADMIN]
+    devices: [/dev/net/tun]
+    volumes: ["./tun.sh:/tun.sh:ro"]
+    command: bash /tun.sh 10.99.0.80
+  dns:
+    image: coredns/coredns
+    command: -conf /dns/Corefile
+    network_mode: service:web
+    volumes: ["./dns:/dns:ro"]

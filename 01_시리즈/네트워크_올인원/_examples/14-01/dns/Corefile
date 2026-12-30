@@ -1,0 +1,4 @@
+. {
+  file /dns/zone example.com
+  file /dns/zone example.net
+}

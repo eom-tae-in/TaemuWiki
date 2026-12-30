@@ -1,0 +1,3 @@
+spring:
+  security:
+    user: { name: kim, password: practice }       # 실습용이에요

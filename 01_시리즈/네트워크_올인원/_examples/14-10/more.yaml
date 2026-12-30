@@ -1,0 +1,7 @@
+services:
+  app:                                      # 화면을 만들어 주는 서버와 API
+    image: eclipse-temurin:25-jdk
+    init: true
+    command: java /lab/Shop.java
+    volumes: ["../14-10:/lab:ro"]
+    networks: { web: { ipv4_address: 172.28.70.30 } }

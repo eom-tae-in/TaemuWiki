@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><link rel=icon href="data:,">
+<ul id=list></ul>
+<script nonce="{{rand}}">
+  // 저장된 댓글을 보여 줘요. ?way=html은 위험한 방법, text는 안전한 방법, clean은 브라우저가 걸러 주는 방법
+  const way = new URLSearchParams(location.search).get('way');
+  window.ready = fetch('/comments.json').then(r => r.json()).then(all => {
+    for (const comment of all) {
+      const li = document.createElement('li');
+      if (way === 'html') li.innerHTML = comment;
+      if (way === 'text') li.textContent = comment;
+      if (way === 'clean') li.setHTML(comment);
+      document.querySelector('#list').append(li);
+    }
+  });
+</script>

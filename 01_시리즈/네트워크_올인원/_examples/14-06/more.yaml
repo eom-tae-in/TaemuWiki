@@ -1,0 +1,8 @@
+services:
+  app:                                      # 스프링 부트로 만든 API. OPEN=off로 켜면 CORS 설정이 빠져요
+    image: eclipse-temurin:25-jre
+    init: true
+    command: java -jar /app.jar
+    environment: { OPEN: "${OPEN:-on}" }
+    volumes: ["../14-06/api/target/app.jar:/app.jar:ro"]
+    networks: { web: { ipv4_address: 172.28.70.30 } }

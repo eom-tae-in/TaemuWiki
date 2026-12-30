@@ -1,0 +1,22 @@
+# PART 14에서 함께 쓰는 실습망: 브라우저(browser), 웹 서버(web), 필요한 장만 켜는 앱(app)
+# 어느 장의 설정을 쓸지는 LAB으로 골라요. lib.sh의 lab이 대신 적어 줘요
+name: weblab
+services:
+  browser:
+    image: netlab-browser:1
+    init: true
+    shm_size: 1gb
+    cap_add: [NET_RAW, NET_ADMIN]
+    command: bash /ex/14-01/ready.sh
+    volumes: ["..:/ex:ro", "./certs:/certs:ro", "./see.mjs:/lab/see.mjs:ro"]
+    networks: { web: { ipv4_address: 172.28.70.10 } }
+  web:
+    image: nginx:1.29
+    volumes: ["../${LAB:-14-01}/nginx.conf:/etc/nginx/nginx.conf:ro", "../${LAB:-14-01}/pages:/pages:ro", "..:/ex:ro", "./certs:/certs:ro"]
+    networks:
+      web:
+        ipv4_address: 172.28.70.20
+        aliases: [example.com, www.example.com, api.example.com, img.example.com, example.net, www.example.net]
+networks:
+  web:
+    ipam: { config: [{ subnet: 172.28.70.0/24 }] }

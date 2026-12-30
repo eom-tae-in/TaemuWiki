@@ -1,0 +1,7 @@
+services:
+  app:                                      # 일부러 늦게 답하는 서버
+    image: eclipse-temurin:25-jdk
+    init: true
+    command: java /lab/Slow.java
+    volumes: ["../14-03:/lab:ro"]
+    networks: { web: { ipv4_address: 172.28.70.30 } }

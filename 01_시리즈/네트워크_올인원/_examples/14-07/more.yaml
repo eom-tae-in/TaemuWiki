@@ -1,0 +1,8 @@
+services:
+  app:                                      # 연습용 은행. GUARD와 SAMESITE로 방어를 바꿔요
+    image: eclipse-temurin:25-jre
+    init: true
+    command: java -jar /app.jar
+    environment: { GUARD: "${GUARD:-none}", SAMESITE: "${SAMESITE:-lax}" }
+    volumes: ["../14-07/bank/target/app.jar:/app.jar:ro"]
+    networks: { web: { ipv4_address: 172.28.70.30 } }

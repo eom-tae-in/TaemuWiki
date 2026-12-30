@@ -1,0 +1,5 @@
+$TTL 300
+@   IN SOA ns admin 1 3600 600 86400 60
+@   IN NS  ns
+@   IN A   10.99.0.80
+*   IN A   10.99.0.80

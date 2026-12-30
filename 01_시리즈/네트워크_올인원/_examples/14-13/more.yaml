@@ -1,0 +1,7 @@
+services:
+  app:                                      # 로그인과 장바구니 API
+    image: eclipse-temurin:25-jdk
+    init: true
+    command: java /lab/Api.java
+    volumes: ["../14-13:/lab:ro"]
+    networks: { web: { ipv4_address: 172.28.70.30 } }
