@@ -1,0 +1,8 @@
+# 앱이 하던 요청을 기다리는 시간도 50초로 늘려요
+spec:
+  template:
+    spec:
+      terminationGracePeriodSeconds: 60          # 5 + 50 + 여유 5
+      containers:
+        - name: app
+          env: [{ name: SPRING_LIFECYCLE_TIMEOUT_PER_SHUTDOWN_PHASE, value: 50s }]

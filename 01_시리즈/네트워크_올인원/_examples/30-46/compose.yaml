@@ -1,0 +1,12 @@
+# 추천 서버와 그것을 부르는 대여 서버
+name: net3046
+services:
+  reco:
+    image: eclipse-temurin:25
+    command: java /w/Reco.java
+    volumes: [".:/w:ro"]
+  shop:
+    image: eclipse-temurin:25
+    command: bash -c "until (exec 3<>/dev/tcp/reco/8080) 2> /dev/null; do sleep 0.2; done; exec java /w/Shop.java 2> /tmp/err"
+    volumes: [".:/w:ro"]
+    depends_on: [reco]

@@ -1,0 +1,8 @@
+# 실습용 설정. 진짜 서비스에서는 비밀 값을 여기에 적지 않아요
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:lab;MODE=MariaDB;DB_CLOSE_DELAY=-1}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  sql.init: { mode: always, continue-on-error: true }
+logging.pattern.console: "%d{HH:mm:ss} %-5level ${NAME:app} %logger{0}  %msg%n%ex{full}"

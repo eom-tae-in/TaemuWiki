@@ -1,0 +1,4 @@
+# 쿠버네티스가 기다려 주는 시간만 60초로 늘려요
+spec:
+  template:
+    spec: { terminationGracePeriodSeconds: 60 }

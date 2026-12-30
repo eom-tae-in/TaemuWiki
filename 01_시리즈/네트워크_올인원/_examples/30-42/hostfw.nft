@@ -1,0 +1,14 @@
+# 보안 팀이 서버마다 넣는 방화벽. "서버로 들어오는 것"만 생각하고, "지나가는 것"도 모두 막았어요
+table inet hostfw {
+  chain incoming {
+    type filter hook input priority filter; policy drop;
+    ct state established,related accept
+    iif lo accept
+    ip saddr { 172.28.89.0/24, 10.42.0.0/16 } accept        # 노드끼리, Pod에서 노드로
+  }
+  chain passing {
+    type filter hook forward priority filter; policy drop;
+    ct state established,related accept
+    counter comment "여기까지 오면 버려요"
+  }
+}

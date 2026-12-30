@@ -1,0 +1,31 @@
+# PART 30의 HTTP 상태 코드 장애에서 쓰는 실습망: 손님(me), 앞문(gate), 같은 앱 세 대(app1, app2, app3), DB(db)
+name: codelab
+x-app: &app
+  image: eclipse-temurin:25-jre
+  init: true
+  command: java -Xmx256m -jar /app.jar
+  volumes: ["./app/target/app.jar:/app.jar:ro"]
+  networks: [web]
+services:
+  me:
+    image: netlab-c:1
+    init: true
+    command: sleep infinity
+    volumes: ["..:/ex:ro"]
+    networks: [web]
+  gate:
+    image: nginx:1.30
+    volumes: ["../${LAB:-30-24}/nginx.conf:/etc/nginx/nginx.conf:ro", "..:/ex:ro"]
+    networks: { web: { aliases: [api.example.com] } }
+  app1: { <<: *app, environment: { NAME: app1, VERSION: "${V1:-1}", DB_URL: "${DB_URL:-jdbc:h2:mem:lab;MODE=MariaDB;DB_CLOSE_DELAY=-1}", DB_USER: "${DB_USER:-sa}", DB_PASSWORD: "${DB_PASSWORD:-}", SERVER_TOMCAT_THREADS_MAX: "${THREADS:-200}" } }
+  app2: { <<: *app, environment: { NAME: app2, VERSION: "${V2:-1}", DB_URL: "${DB_URL:-jdbc:h2:mem:lab;MODE=MariaDB;DB_CLOSE_DELAY=-1}", DB_USER: "${DB_USER:-sa}", DB_PASSWORD: "${DB_PASSWORD:-}", SERVER_TOMCAT_THREADS_MAX: "${THREADS:-200}" } }
+  app3: { <<: *app, environment: { NAME: app3, VERSION: "${V3:-1}", DB_URL: "${DB_URL:-jdbc:h2:mem:lab;MODE=MariaDB;DB_CLOSE_DELAY=-1}", DB_USER: "${DB_USER:-sa}", DB_PASSWORD: "${DB_PASSWORD:-}", SERVER_TOMCAT_THREADS_MAX: "${THREADS:-200}" } }
+  db:      # 여러 앱이 함께 쓰는 DB. 30-31에서만 켜요
+    image: mariadb:11.8
+    profiles: [db]
+    environment: { MARIADB_ROOT_PASSWORD: practice, MARIADB_DATABASE: lab }
+    healthcheck: { test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"], interval: 1s, retries: 60 }
+    networks: [web]
+networks:
+  web:
+    ipam: { config: [{ subnet: 172.28.90.0/24 }] }

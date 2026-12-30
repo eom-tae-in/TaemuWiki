@@ -1,0 +1,8 @@
+# 준비 확인과, 끄라는 신호를 5초 늦추기. 짧은 요청만 있는 앱이라면 이것으로 충분해요. 유예 시간은 안 적어서 기본값 30초예요
+spec:
+  template:
+    spec:
+      containers:
+        - name: app
+          readinessProbe: { httpGet: { path: /actuator/health/readiness, port: 8080 }, periodSeconds: 1 }
+          lifecycle: { preStop: { sleep: { seconds: 5 } } }

@@ -1,0 +1,12 @@
+# 바깥의 결제사를 흉내 내요. CoreDNS가 pay.example.com을 직접 답해요(k3s가 이 설정을 읽어 들여요)
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: coredns-custom, namespace: kube-system }
+data:
+  pay.server: |
+    example.com:53 {
+      prometheus :9153
+      hosts {
+        198.51.100.77 pay.example.com
+      }
+    }

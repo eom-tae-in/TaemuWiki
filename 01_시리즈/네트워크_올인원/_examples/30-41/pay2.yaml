@@ -1,0 +1,9 @@
+# pay와 같고, 점이 2개 이상인 이름은 적은 그대로 먼저 찾아요
+apiVersion: v1
+kind: Pod
+metadata: { name: pay2, labels: { app: pay2 } }
+spec:
+  terminationGracePeriodSeconds: 1
+  nodeName: node1
+  dnsConfig: { options: [{ name: ndots, value: "2" }] }
+  containers: [{ name: app, image: shop:1, imagePullPolicy: IfNotPresent }]

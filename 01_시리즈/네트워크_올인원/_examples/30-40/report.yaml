@@ -1,0 +1,12 @@
+# 밤마다 통계를 내는 배치. 웹 서버가 없는데, 대여 서비스와 같은 이름표(app: bikes)를 붙였어요
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: bikes-report }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: bikes, job: report } }
+  template:
+    metadata: { labels: { app: bikes, job: report } }
+    spec:
+      terminationGracePeriodSeconds: 1
+      containers: [{ name: report, image: shop:1, imagePullPolicy: IfNotPresent, command: [python3, -c, "import time; print('통계를 내요', flush=True); time.sleep(10**6)"] }]
