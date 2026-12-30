@@ -1,0 +1,8 @@
+# 15-04의 실습망에서 토큰 서버를 갱신 토큰이 있는 것으로 바꿔요. api2는 요청마다 토큰 서버에 물어요
+services:
+  issuer:
+    command: java Auth.java
+    environment: { GRACE: "${GRACE:-0}", ROTATE: "${ROTATE:-on}" }
+    volumes: ["../15-05/Auth.java:/w/Auth.java:ro"]
+  api2:
+    environment: { NAME: api2, SPRING_PROFILES_ACTIVE: ask }

@@ -1,0 +1,22 @@
+# PART 15의 자전거 가게. 브라우저가 필요 없는 실습에서 함께 써요
+name: authlab
+services:
+  shop:
+    image: eclipse-temurin:25-jre
+    init: true
+    command: java -jar /app.jar
+    environment: { FIXATION: "${FIXATION:-}", DEVICES: "${DEVICES:-}", SESSION: "${SESSION:-30m}" }   # 15-03에서 바꿔요
+    volumes: ["./shop/target/app.jar:/app.jar:ro"]
+    networks: { lab: { ipv4_address: 172.28.71.30 } }
+  me:                                                   # curl을 돌리는 자리
+    image: netlab:1
+    init: true
+    command: sleep infinity
+    volumes: ["./idle.sh:/idle.sh:ro", "./fix.sh:/fix.sh:ro"]
+    networks: { lab: { ipv4_address: 172.28.71.10 } }
+  proxy:                                                # 요청을 기록하고 넘겨요. 기록은 nginx의 기본 모양이에요
+    image: nginx:1.29
+    volumes: ["./proxy.conf:/etc/nginx/conf.d/default.conf:ro"]
+    networks: { lab: { ipv4_address: 172.28.71.20 } }
+networks:
+  lab: { ipam: { config: [{ subnet: 172.28.71.0/24 }] } }

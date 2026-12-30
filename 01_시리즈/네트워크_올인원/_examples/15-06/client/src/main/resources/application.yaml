@@ -1,0 +1,19 @@
+# 정비소 앱 https://www.example.net. mina의 비밀번호를 모르는 채로 자전거 목록을 읽어요
+server:
+  request.header.forwarded.strategy: framework
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          bikes:
+            provider: shop
+            client-id: fix
+            client-secret: fix-secret
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/authorized"
+            scope: bikes.read
+        provider:
+          shop:
+            authorization-uri: https://auth.example.com/oauth2/authorize
+            token-uri: https://auth.example.com/oauth2/token

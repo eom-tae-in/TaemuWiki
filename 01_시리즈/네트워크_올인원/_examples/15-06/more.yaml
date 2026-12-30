@@ -1,0 +1,24 @@
+# 토큰 서버, 자전거 API, 정비소 앱. 셋 다 앞의 nginx를 거쳐 https로 서로 불러요
+services:
+  web:
+    networks: { web: { aliases: [auth.example.com] } }
+  auth: &spring
+    image: eclipse-temurin:25-jre
+    init: true
+    command: java -jar /app.jar
+    environment: &ca { USE_SYSTEM_CA_CERTS: "1" }                   # 연습용 인증 기관을 믿어요
+    volumes: ["../15-06/auth/target/app.jar:/app.jar:ro", "./certs/root.crt:/certificates/root.crt:ro"]
+    networks: { web: { ipv4_address: 172.28.70.31 } }
+  api:
+    <<: *spring
+    environment:
+      <<: *ca
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWKSETURI: https://auth.example.com/oauth2/jwks
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_AUTHORITIESCLAIMNAME: scope
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_AUTHORITYPREFIX: SCOPE_
+    volumes: ["../15-04/api/target/app.jar:/app.jar:ro", "./certs/root.crt:/certificates/root.crt:ro"]
+    networks: { web: { ipv4_address: 172.28.70.32 } }
+  fix:
+    <<: *spring
+    volumes: ["../15-06/client/target/app.jar:/app.jar:ro", "./certs/root.crt:/certificates/root.crt:ro"]
+    networks: { web: { ipv4_address: 172.28.70.33 } }

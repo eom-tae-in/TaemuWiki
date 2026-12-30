@@ -1,0 +1,7 @@
+services:
+  bank:                                     # 비밀번호와 패스키를 받는 앱
+    image: eclipse-temurin:25-jre
+    init: true
+    command: java -jar /app.jar
+    volumes: ["../15-08/bank/target/app.jar:/app.jar:ro"]
+    networks: { web: { ipv4_address: 172.28.70.30 } }

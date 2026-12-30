@@ -1,0 +1,17 @@
+# 우리 회사의 화면. www.example.com(가게)과 help.example.com(고객센터)이 같은 앱을 이름만 바꿔 켜요
+server:
+  request.header.forwarded.strategy: framework
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          company:
+            client-id: ${SITE}
+            client-secret: ${SITE}-secret
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope: openid, profile               # openid가 있으면 ID 토큰도 받아요
+        provider:
+          company:
+            issuer-uri: https://auth.example.com   # 나머지 주소는 여기서 찾아요

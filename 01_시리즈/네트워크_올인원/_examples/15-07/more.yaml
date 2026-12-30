@@ -1,0 +1,28 @@
+# 토큰 서버 하나, 우리 화면 둘, API 하나
+services:
+  web:
+    networks: { web: { aliases: [auth.example.com, help.example.com] } }
+  auth: &spring
+    image: eclipse-temurin:25-jre
+    init: true
+    command: java -jar /app.jar
+    environment: { USE_SYSTEM_CA_CERTS: "1", SPRING_CONFIG_ADDITIONALLOCATION: "file:/clients.yaml" }
+    volumes: ["../15-06/auth/target/app.jar:/app.jar:ro", "../15-07/clients.yaml:/clients.yaml:ro", "./certs/root.crt:/certificates/root.crt:ro"]
+    networks: { web: { ipv4_address: 172.28.70.31 } }
+  api:
+    <<: *spring
+    environment: { USE_SYSTEM_CA_CERTS: "1", SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWKSETURI: "https://auth.example.com/oauth2/jwks" }
+    volumes: ["../15-04/api/target/app.jar:/app.jar:ro", "./certs/root.crt:/certificates/root.crt:ro"]
+    networks: { web: { ipv4_address: 172.28.70.32 } }
+  shop:
+    <<: *spring
+    environment: { USE_SYSTEM_CA_CERTS: "1", SITE: shop, LOGOUT: "${LOGOUT:-here}" }
+    restart: on-failure                     # 켜질 때 토큰 서버의 주소 목록을 읽어서, 먼저 켜지면 다시 켜요
+    volumes: ["../15-07/site/target/app.jar:/app.jar:ro", "./certs/root.crt:/certificates/root.crt:ro"]
+    networks: { web: { ipv4_address: 172.28.70.33 } }
+  help:
+    <<: *spring
+    environment: { USE_SYSTEM_CA_CERTS: "1", SITE: help, LOGOUT: "${LOGOUT:-here}" }
+    restart: on-failure
+    volumes: ["../15-07/site/target/app.jar:/app.jar:ro", "./certs/root.crt:/certificates/root.crt:ro"]
+    networks: { web: { ipv4_address: 172.28.70.34 } }

@@ -1,0 +1,30 @@
+# 토큰 서버 https://auth.example.com. 스프링 시큐리티의 인가 서버를 설정만으로 켜요
+server:
+  request.header.forwarded.strategy: framework      # 앞의 nginx가 적은 주소를 믿어요
+spring:
+  security:
+    user: { name: mina, password: mina-pw }
+    oauth2:
+      authorizationserver:
+        issuer: https://auth.example.com
+        client:
+          fix:                                      # 정비소 앱. 다른 회사의 서비스예요
+            require-authorization-consent: true     # mina에게 허락을 물어요
+            require-proof-key: true                 # PKCE가 없으면 거절해요
+            registration:
+              client-id: fix
+              client-secret: "{noop}fix-secret"
+              client-authentication-methods: [client_secret_basic]
+              authorization-grant-types: [authorization_code, refresh_token]
+              redirect-uris: ["https://www.example.net/login/oauth2/code/bikes", "https://www.example.net/authorized"]
+              scopes: [bikes.read, bikes.write]
+            token:
+              access-token-time-to-live: 5m
+              reuse-refresh-tokens: false           # 갱신할 때마다 새것으로 (15-05)
+          night:                                    # 밤마다 도는 정산 프로그램. 사람이 없어요
+            registration:
+              client-id: night
+              client-secret: "{noop}night-secret"
+              client-authentication-methods: [client_secret_basic]
+              authorization-grant-types: [client_credentials]
+              scopes: [sales.read]

@@ -1,0 +1,20 @@
+# 토큰 서버에 더 등록하는 두 화면. 우리 회사의 것이라 허락은 묻지 않아요
+spring.security.oauth2.authorizationserver.client:
+  shop:
+    registration:
+      client-id: shop
+      client-secret: "{noop}shop-secret"
+      client-authentication-methods: [client_secret_basic]
+      authorization-grant-types: [authorization_code]
+      redirect-uris: ["https://www.example.com/login/oauth2/code/company"]
+      post-logout-redirect-uris: ["https://www.example.com/up"]
+      scopes: [openid, profile]
+  help:
+    registration:
+      client-id: help
+      client-secret: "{noop}help-secret"
+      client-authentication-methods: [client_secret_basic]
+      authorization-grant-types: [authorization_code]
+      redirect-uris: ["https://help.example.com/login/oauth2/code/company"]
+      post-logout-redirect-uris: ["https://help.example.com/up"]
+      scopes: [openid, profile]

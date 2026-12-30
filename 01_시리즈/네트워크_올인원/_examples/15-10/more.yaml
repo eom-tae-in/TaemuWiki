@@ -1,0 +1,25 @@
+# 15-04의 실습망에 문(gate), 안쪽 토큰 서버(inner), 서비스 둘(bikes, stock)을 더해요
+services:
+  gate:
+    image: nginx:1.29
+    volumes: ["../15-10/gate.conf:/etc/nginx/conf.d/default.conf:ro"]
+    depends_on: [inner, bikes]
+    networks: { lab: { ipv4_address: 172.28.72.40 } }
+  inner:
+    image: eclipse-temurin:25-jdk
+    init: true
+    working_dir: /w
+    command: java Inner.java
+    volumes: ["./Jwt.java:/w/Jwt.java:ro", "../15-10/Inner.java:/w/Inner.java:ro"]
+    networks: { lab: { ipv4_address: 172.28.72.41 } }
+  bikes: &svc
+    image: eclipse-temurin:25-jre
+    init: true
+    command: java -jar /app.jar
+    environment: { NAME: bikes }
+    volumes: ["../15-10/svc/target/app.jar:/app.jar:ro"]
+    networks: { lab: { ipv4_address: 172.28.72.51 } }
+  stock:
+    <<: *svc
+    environment: { NAME: stock }
+    networks: { lab: { ipv4_address: 172.28.72.52 } }

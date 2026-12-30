@@ -1,0 +1,28 @@
+# 토큰을 주는 서버 하나와, 토큰만 보고 답하는 API 둘
+name: jwtlab
+services:
+  issuer:
+    image: eclipse-temurin:25-jdk
+    init: true
+    working_dir: /w
+    command: java Issuer.java
+    volumes: ["./Jwt.java:/w/Jwt.java:ro", "./Issuer.java:/w/Issuer.java:ro"]
+    networks: { lab: { ipv4_address: 172.28.72.20 } }
+  api1: &api
+    image: eclipse-temurin:25-jre
+    init: true
+    command: java -jar /app.jar
+    environment: { NAME: api1 }
+    volumes: ["./api/target/app.jar:/app.jar:ro"]
+    networks: { lab: { ipv4_address: 172.28.72.31 } }
+  api2:
+    <<: *api
+    environment: { NAME: api2 }
+    networks: { lab: { ipv4_address: 172.28.72.32 } }
+  me:                                                   # curl을 돌리는 자리
+    image: netlab:1
+    init: true
+    command: sleep infinity
+    networks: { lab: { ipv4_address: 172.28.72.10 } }
+networks:
+  lab: { ipam: { config: [{ subnet: 172.28.72.0/24 }] } }
