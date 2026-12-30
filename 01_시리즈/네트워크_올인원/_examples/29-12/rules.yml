@@ -1,0 +1,22 @@
+# 목표(SLO): 요청의 99.9%가 성공. 30일의 예산은 0.1%
+groups:
+  - name: slo
+    rules:
+      # 창마다 실패한 비율을 구해 둬요
+      - {record: "err:5m",  expr: "sum(rate(requests_total{code='500'}[5m]))  / sum(rate(requests_total[5m]))"}
+      - {record: "err:30m", expr: "sum(rate(requests_total{code='500'}[30m])) / sum(rate(requests_total[30m]))"}
+      - {record: "err:1h",  expr: "sum(rate(requests_total{code='500'}[1h]))  / sum(rate(requests_total[1h]))"}
+      - {record: "err:6h",  expr: "sum(rate(requests_total{code='500'}[6h]))  / sum(rate(requests_total[6h]))"}
+      - {record: "err:3d",  expr: "sum(rate(requests_total{code='500'}[3d]))  / sum(rate(requests_total[3d]))"}
+
+      # 견주려고 둔 옛 방식: 5분의 실패가 1%를 넘으면
+      - alert: 문턱_1퍼센트
+        expr: err:5m > 0.01
+
+      # 예산이 타는 빠르기로 알려요. 0.001이 예산(1 - 0.999)이에요
+      - alert: 지금_깨우기
+        expr: >
+          (err:1h > 14.4 * 0.001 and err:5m > 14.4 * 0.001)
+          or (err:6h > 6 * 0.001 and err:30m > 6 * 0.001)
+      - alert: 내일_보기
+        expr: err:3d > 1 * 0.001 and err:6h > 1 * 0.001

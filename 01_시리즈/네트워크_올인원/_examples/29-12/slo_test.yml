@@ -1,0 +1,15 @@
+# 60분째부터 20분 동안 모두 실패해요. 70분째에는 울려야 하고, 그 전에는 조용해야 해요
+rule_files: [rules.yml]
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: "requests_total{code='200'}"
+        values: "0+6000x60 360000+0x20"
+      - series: "requests_total{code='500'}"
+        values: "0+0x60 6000+6000x20"
+    alert_rule_test:
+      - {alertname: 지금_깨우기, eval_time: 50m, exp_alerts: []}
+      - alertname: 지금_깨우기
+        eval_time: 70m
+        exp_alerts: [{}]
