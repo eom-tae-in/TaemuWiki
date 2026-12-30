@@ -1,0 +1,42 @@
+# 손님과 CDN은 같은 도시(near), 원본은 먼 나라(far). 둘 사이만 왕복 200ms예요. 지연을 만드는 프로그램은 09-01의 Link.java예요
+name: cdnlab
+services:
+  near:                                                 # 손님(curl)과 CDN이 함께 쓰는 상자
+    image: netlab-browser:1
+    init: true
+    cap_add: [NET_ADMIN]
+    devices: [/dev/net/tun]
+    command: bash /tun.sh 10.99.0.10
+    volumes: ["./tun.sh:/tun.sh:ro", "../14-01/certs:/certs:ro"]
+    networks: { lab: { ipv4_address: 172.28.74.10 } }
+  edge:
+    image: nginx:1.29
+    network_mode: service:near
+    volumes: ["./edge.conf:/etc/nginx/nginx.conf:ro", "../14-01/certs:/certs:ro"]
+  link:
+    image: eclipse-temurin:25-jdk
+    init: true
+    command: java /w/Link.java 172.28.74.10 172.28.74.20
+    volumes: ["../09-01:/w:ro"]
+    networks: { lab: { ipv4_address: 172.28.74.2 } }
+  far:
+    image: netlab-browser:1
+    init: true
+    cap_add: [NET_ADMIN]
+    devices: [/dev/net/tun]
+    command: bash /tun.sh 10.99.0.80
+    volumes: ["./tun.sh:/tun.sh:ro"]
+    networks: { lab: { ipv4_address: 172.28.74.20 } }
+  gate:                                                 # 원본의 문. CDN이 보낸 요청인지 봐요
+    image: nginx:1.29
+    network_mode: service:far
+    volumes: ["./gate.conf:/etc/nginx/nginx.conf:ro", "../14-01/certs:/certs:ro"]
+  origin:
+    image: eclipse-temurin:25-jdk
+    init: true
+    network_mode: service:far
+    working_dir: /w
+    command: java Origin.java
+    volumes: ["../16-01/Origin.java:/w/Origin.java:ro"]
+networks:
+  lab: { ipam: { config: [{ subnet: 172.28.74.0/24 }] } }

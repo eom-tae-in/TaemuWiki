@@ -1,0 +1,8 @@
+# 16-01의 실습망에 스프링 앱(shop)을 더해요. 이름은 http://shop:8080이에요
+services:
+  shop:
+    image: eclipse-temurin:25-jre
+    init: true
+    command: java -jar /app.jar
+    volumes: ["../16-03/shop/target/app.jar:/app.jar:ro"]
+    networks: { web: { ipv4_address: 172.28.70.33 } }

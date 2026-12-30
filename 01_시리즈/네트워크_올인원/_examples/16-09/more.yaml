@@ -1,0 +1,11 @@
+# 16-01의 실습망에 앱 두 대와 Redis를 더해요
+services:
+  redis: { image: "redis:8.4", networks: { web: { ipv4_address: 172.28.70.40 } } }
+  shop1: &shop
+    image: eclipse-temurin:25-jre
+    init: true
+    command: java -jar /app.jar --spring.data.redis.host=172.28.70.40
+    environment: { NAME: shop1 }
+    volumes: ["../16-09/shop/target/app.jar:/app.jar:ro"]
+    networks: { web: { ipv4_address: 172.28.70.41 } }
+  shop2: { <<: *shop, environment: { NAME: shop2 }, networks: { web: { ipv4_address: 172.28.70.42 } } }

@@ -1,0 +1,8 @@
+# 16-01의 실습망에 메모리 캐시가 있는 스프링 앱을 더해요
+services:
+  shop:
+    image: eclipse-temurin:25-jre
+    init: true
+    command: java -jar /app.jar
+    volumes: ["../16-06/shop/target/app.jar:/app.jar:ro"]
+    networks: { web: { ipv4_address: 172.28.70.33 } }

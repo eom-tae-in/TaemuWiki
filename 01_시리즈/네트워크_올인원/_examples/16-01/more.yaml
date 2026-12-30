@@ -1,0 +1,9 @@
+# 14-01의 실습망(진짜 크롬)에 원본 서버(origin)를 더해요. web은 www에서는 캐시, api에서는 그냥 지나가는 문이에요
+services:
+  origin:
+    image: eclipse-temurin:25-jdk
+    init: true
+    working_dir: /w
+    command: java Origin.java
+    volumes: ["../16-01/Origin.java:/w/Origin.java:ro"]
+    networks: { web: { ipv4_address: 172.28.70.30 } }
