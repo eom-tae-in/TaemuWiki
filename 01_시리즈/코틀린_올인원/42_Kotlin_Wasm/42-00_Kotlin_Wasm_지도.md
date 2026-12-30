@@ -26,4 +26,4 @@ tags: [kotlin]
 
 ---
 
-⬅️ [[41-00_Kotlin_JS_지도|41. Kotlin JS]] · ➡️ [[44-00_멀티플랫폼_개념_지도|44. 멀티플랫폼 개념]]
+⬅️ [[41-00_Kotlin_JS_지도|41. Kotlin JS]] · ➡️ [[43-00_Kotlin_Native_지도|43. Kotlin Native]]

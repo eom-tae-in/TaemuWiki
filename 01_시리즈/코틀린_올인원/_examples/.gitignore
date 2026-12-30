@@ -1,3 +1,6 @@
 .gradle/
 .kotlin/
 build/
+.build/
+xcuserdata/
+Package.resolved

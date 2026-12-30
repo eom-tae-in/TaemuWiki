@@ -899,3 +899,21 @@ sources:
   nbconvert-docs:execute: { url: "https://nbconvert.readthedocs.io/en/latest/execute_api.html", kind: docs, checked: 2026-12-25, note: "처음부터 다시 돌리기" }
   kotlin-repo:main-kts: { url: "https://github.com/JetBrains/kotlin/blob/v2.5.0/libraries/tools/kotlin-main-kts/src/org/jetbrains/kotlin/mainKts/scriptDef.kt", kind: repo, checked: 2026-12-25, note: ".main.kts의 정의, 번역 결과를 저장하는 이름" }
   github-images:ubuntu-2404: { url: "https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md", kind: docs, checked: 2026-12-25, note: "Kotlin 2.4.21" }
+  kotlin-docs:native-c-interop: { url: "https://kotlinlang.org/docs/native-c-interop.html", kind: docs, checked: 2026-12-30 }
+  kotlin-docs:native-definition-file: { url: "https://kotlinlang.org/docs/native-definition-file.html", kind: docs, checked: 2026-12-30 }
+  kotlin-docs:native-lib-import-stability: { url: "https://kotlinlang.org/docs/native-lib-import-stability.html", kind: docs, checked: 2026-12-30, note: "C와 Objective-C 라이브러리 가져오기는 Beta" }
+  kotlin-docs:native-platform-libs: { url: "https://kotlinlang.org/docs/native-platform-libs.html", kind: docs, checked: 2026-12-30 }
+  kotlin-docs:native-debugging: { url: "https://kotlinlang.org/docs/native-debugging.html", kind: docs, checked: 2026-12-30 }
+  kotlin-docs:native-binary-options: { url: "https://kotlinlang.org/docs/native-binary-options.html", kind: docs, checked: 2026-12-30 }
+  kotlin-docs:native-arc-integration: { url: "https://kotlinlang.org/docs/native-arc-integration.html", kind: docs, checked: 2026-12-30 }
+  kotlin-docs:native-dynamic-libraries: { url: "https://kotlinlang.org/docs/native-dynamic-libraries.html", kind: docs, checked: 2026-12-30 }
+  kotlin-docs:native-improving-compilation-time: { url: "https://kotlinlang.org/docs/native-improving-compilation-time.html", kind: docs, checked: 2026-12-30 }
+  kotlin-docs:native-binary-licenses: { url: "https://kotlinlang.org/docs/native-binary-licenses.html", kind: docs, checked: 2026-12-30 }
+  kotlin-docs:native-swift-export-setup: { url: "https://kotlinlang.org/docs/native-swift-export-setup.html", kind: docs, checked: 2026-12-30 }
+  kotlin-docs:native-swift-export-mappings: { url: "https://kotlinlang.org/docs/native-swift-export-mappings.html", kind: docs, checked: 2026-12-30 }
+  kotlin-docs:apple-framework: { url: "https://kotlinlang.org/docs/apple-framework.html", kind: docs, checked: 2026-12-30 }
+  kmp-docs:multiplatform-build-native-binaries: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-build-native-binaries.html", kind: docs, checked: 2026-12-30 }
+  kmp-docs:multiplatform-ios-integration-overview: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-ios-integration-overview.html", kind: docs, checked: 2026-12-30 }
+  kmp-docs:multiplatform-direct-integration: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-direct-integration.html", kind: docs, checked: 2026-12-30 }
+  kmp-docs:multiplatform-spm-export: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-spm-export.html", kind: docs, checked: 2026-12-30 }
+  kmp-docs:multiplatform-spm-import: { url: "https://kotlinlang.org/docs/multiplatform/multiplatform-spm-import.html", kind: docs, checked: 2026-12-30 }
