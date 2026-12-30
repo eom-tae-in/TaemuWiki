@@ -1,0 +1,6 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: bikes-in }
+spec:
+  podSelector: { matchLabels: { app: bikes } }    # 누구를 지킬지
+  policyTypes: [Ingress]                          # 들어오는 것만. 적은 것이 없으니 모두 막혀요

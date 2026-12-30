@@ -1,0 +1,44 @@
+# 노드마다 하나씩 두는 DNS 저장소. 진짜 NodeLocal DNSCache의 구조를 CoreDNS로 흉내 냈어요
+apiVersion: v1
+kind: Service                      # 저장소가 CoreDNS에 물을 때 쓰는 다른 이름. 10.43.0.10은 저장소가 차지하니까요
+metadata: { name: dns-upstream, namespace: kube-system }
+spec:
+  clusterIP: 10.43.0.11
+  selector: { k8s-app: kube-dns }
+  ports: [{ name: dns-tcp, port: 53, targetPort: 53, protocol: TCP }]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: dns-cache, namespace: kube-system }
+data:
+  Corefile: |
+    .:53 {
+        errors
+        bind 169.254.20.10 10.43.0.10       # 이 노드 안에서만 쓰는 주소와, 앱이 이미 쓰던 주소
+        cache {
+            success 9984 30
+            denial 9984 5
+        }
+        forward . 10.43.0.11 {              # 모르는 것은 CoreDNS에게 TCP로 물어요
+            force_tcp
+        }
+    }
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata: { name: dns-cache, namespace: kube-system }
+spec:
+  selector: { matchLabels: { app: dns-cache } }
+  template:
+    metadata: { labels: { app: dns-cache } }
+    spec:
+      hostNetwork: true
+      dnsPolicy: Default
+      terminationGracePeriodSeconds: 1
+      tolerations: [{ operator: Exists }]
+      containers:
+        - name: cache
+          image: rancher/mirrored-coredns-coredns:1.15.0
+          args: ["-conf", "/etc/coredns/Corefile"]
+          volumeMounts: [{ name: conf, mountPath: /etc/coredns }]
+      volumes: [{ name: conf, configMap: { name: dns-cache } }]

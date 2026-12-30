@@ -1,0 +1,7 @@
+# 켜질 때는 60초까지 기다리고, 다 켜진 뒤에야 liveness를 시작해요
+spec:
+  template:
+    spec:
+      containers:
+        - name: app
+          startupProbe: { httpGet: { path: /actuator/health/liveness, port: 8080 }, periodSeconds: 1, failureThreshold: 60 }

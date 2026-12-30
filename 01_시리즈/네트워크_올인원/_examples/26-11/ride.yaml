@@ -1,0 +1,22 @@
+# 대여 앱(스프링 부트) 셋. 확인도 준비도 없는 처음 모습이에요. 나머지 파일은 여기에 더할 것만 적었어요
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: ride }
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: ride } }
+  template:
+    metadata: { labels: { app: ride } }
+    spec:
+      containers:
+        - name: app
+          image: ride:1
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 8080 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: ride }
+spec:
+  selector: { app: ride }
+  ports: [{ port: 80, targetPort: 8080 }]

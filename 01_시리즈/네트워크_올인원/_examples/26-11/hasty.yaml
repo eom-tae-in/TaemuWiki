@@ -1,0 +1,7 @@
+# 나쁜 예: 켜지는 중인데 "살아 있나요?"를 3초 만에 포기해요
+spec:
+  template:
+    spec:
+      containers:
+        - name: app
+          livenessProbe: { httpGet: { path: /actuator/health/liveness, port: 8080 }, periodSeconds: 1, failureThreshold: 3 }

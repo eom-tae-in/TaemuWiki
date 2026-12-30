@@ -1,0 +1,13 @@
+# 20-12의 노트북, 공유기, 인터넷, DNS, CDN, 로드밸런서를 그대로 쓰고, 게이트웨이와 앱만 클러스터(26-01)로 옮겨요
+name: trip4
+services:
+  lb:                                    # 로드밸런서의 안쪽 다리를 클러스터의 노드들이 있는 망에 꽂아요
+    command: sh -c 'ip address flush dev eth0; ip address add 198.51.100.150/25 dev eth0; ip route replace default via 198.51.100.129; exec sleep infinity'
+    networks: !override { front: { interface_name: eth0 }, cluster: { interface_name: eth1, ipv4_address: 172.28.89.50 } }
+  lb-nginx: { volumes: ["../26-15/lb.conf:/etc/nginx/nginx.conf:ro"] }
+  gw: { profiles: [old] }                # 여기부터는 클러스터 안에 있으니 안 켜요
+  gw-nginx: { profiles: [old] }
+  app: { profiles: [old] }
+  bikes: { profiles: [old] }
+networks:
+  cluster: { name: net26_lan, external: true }

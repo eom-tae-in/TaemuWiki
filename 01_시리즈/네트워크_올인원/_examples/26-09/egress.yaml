@@ -1,0 +1,9 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: pay-out }
+spec:
+  podSelector: { matchLabels: { app: pay } }
+  policyTypes: [Egress]
+  egress:
+    - to: [{ podSelector: { matchLabels: { app: bikes } } }]
+      ports: [{ protocol: TCP, port: 8080 }]

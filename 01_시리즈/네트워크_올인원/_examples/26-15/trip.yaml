@@ -1,0 +1,88 @@
+# 클러스터로 옮긴 게이트웨이와 앱. 게이트웨이는 노드 1에 하나, 앱은 노드 2에 둘이에요. 요청이 늘 노드 사이를 건너게 하려고요
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: trip }
+data:
+  nginx.conf: |
+    events {}
+    http {
+      log_format trip 'gw   $http_x_request_id  $remote_addr $status  사용자 $user  전체 $request_time 보낸 곳 $upstream_addr 연결 $upstream_connect_time';
+      access_log /dev/stdout trip;
+      map $upstream_header_time $mine { ~-$ gateway; }
+      map $http_authorization $user { "" guest; "Bearer mina-7f3a" mina; default bad; }      # 실습용 토큰이에요
+      limit_req_zone $user zone=who:1m rate=20r/s; limit_req_status 429;
+      upstream bikes { server bikes:80; keepalive 8; }                                       # 켜질 때 CoreDNS에 한 번 물어요
+      server {
+        listen 8081;
+        limit_req zone=who burst=20 nodelay;
+        if ($user = bad) { return 401; }
+        location = /ready { access_log off; return 200 "ok\n"; }
+        location /bikes/ {
+          proxy_pass http://bikes;
+          proxy_set_header Host            $host;
+          proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+          proxy_set_header Authorization   "";
+          proxy_set_header X-User          $user;
+          proxy_connect_timeout 3s; proxy_read_timeout 3s;
+          add_header X-Error-From $mine always;
+        }
+      }
+    }
+  app.yaml: |
+    server:
+      port: 8080
+      request.header.forwarded.strategy: web-server       # X-Forwarded-For를 읽어 손님의 주소를 정해요
+      tomcat:
+        remoteip.internal-proxies: 10.0.0.0/8,172.28.89.0/24,198.51.100.0/25      # 우리 문들: Pod과 노드, 로드밸런서, CDN
+        accesslog: { enabled: true, directory: /dev, prefix: stdout, suffix: "", file-date-format: "", buffered: false, request-attributes-enabled: true,
+                     condition-unless: probe,
+                     pattern: 'app  %{X-Request-Id}i  손님 %a  XFF [%{X-Forwarded-For}i]  %s  사용자 %{X-User}i  %Dµs  ${HOSTNAME}' }
+    spring.main.banner-mode: "off"
+    logging.level.root: warn
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: gw }
+spec:
+  selector: { matchLabels: { app: gw } }
+  template:
+    metadata: { labels: { app: gw } }
+    spec:
+      nodeSelector: { kubernetes.io/hostname: node1 }
+      terminationGracePeriodSeconds: 5
+      volumes: [{ name: trip, configMap: { name: trip } }]
+      containers:
+        - name: gw
+          image: nginx:1.29
+          imagePullPolicy: IfNotPresent
+          volumeMounts: [{ name: trip, mountPath: /etc/nginx/nginx.conf, subPath: nginx.conf }]
+          readinessProbe: { httpGet: { path: /ready, port: 8081 }, periodSeconds: 2 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: gw }
+spec: { type: NodePort, selector: { app: gw }, ports: [{ port: 80, targetPort: 8081, nodePort: 30081 }] }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: bikes }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: bikes } }
+  template:
+    metadata: { labels: { app: bikes } }
+    spec:
+      nodeSelector: { kubernetes.io/hostname: node2 }
+      volumes: [{ name: trip, configMap: { name: trip } }, { name: jar, hostPath: { path: /ex/12-03/bikes/target } }]
+      containers:
+        - name: app
+          image: eclipse-temurin:25-jdk
+          imagePullPolicy: IfNotPresent
+          command: [java, -jar, /b/bikes.jar, "--spring.config.location=file:/w/app.yaml"]
+          volumeMounts: [{ name: trip, mountPath: /w }, { name: jar, mountPath: /b }]
+          readinessProbe: { httpGet: { path: /bikes/123, port: 8080, httpHeaders: [{ name: X-Request-Id, value: probe }] }, periodSeconds: 2 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: bikes }
+spec: { selector: { app: bikes }, ports: [{ port: 80, targetPort: 8080 }] }

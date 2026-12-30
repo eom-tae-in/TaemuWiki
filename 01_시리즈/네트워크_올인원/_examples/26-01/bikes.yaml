@@ -1,0 +1,33 @@
+# 대여 서비스 Pod 세 개와 정산 서비스 Pod 하나. 노드 두 대에 나눠 놓아요
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: bikes }
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: bikes } }
+  template:
+    metadata: { labels: { app: bikes } }
+    spec:
+      terminationGracePeriodSeconds: 1
+      topologySpreadConstraints:                 # 노드마다 고르게
+        - { maxSkew: 1, topologyKey: kubernetes.io/hostname, whenUnsatisfiable: DoNotSchedule, labelSelector: { matchLabels: { app: bikes } } }
+      containers:
+        - name: app
+          image: shop:1
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 8080 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: bikes }
+spec:
+  selector: { app: bikes }
+  ports: [{ port: 80, targetPort: 8080 }]
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: pay, labels: { app: pay } }
+spec:
+  terminationGracePeriodSeconds: 1
+  nodeName: node1
+  containers: [{ name: app, image: shop:1, imagePullPolicy: IfNotPresent }]

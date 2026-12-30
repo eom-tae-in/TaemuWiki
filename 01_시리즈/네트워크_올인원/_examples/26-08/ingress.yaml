@@ -1,0 +1,11 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: { name: shop }
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: api.example.com
+      http:
+        paths:
+          - { path: /bikes, pathType: Prefix, backend: { service: { name: bikes, port: { number: 80 } } } }
+          - { path: /pay, pathType: Prefix, backend: { service: { name: pay, port: { number: 80 } } } }

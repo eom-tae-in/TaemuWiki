@@ -1,0 +1,45 @@
+# 같은 대여 Pod 셋을 여러 종류의 서비스로 내놓아요. ClusterIP인 bikes는 26-01/bikes.yaml에 있어요
+apiVersion: v1
+kind: Service
+metadata: { name: bikes-node }
+spec:
+  type: NodePort
+  selector: { app: bikes }
+  ports: [{ port: 80, targetPort: 8080, nodePort: 30080 }]         # 모든 노드의 30080
+---
+apiVersion: v1
+kind: Service
+metadata: { name: bikes-lb }
+spec:
+  type: LoadBalancer
+  selector: { app: bikes }
+  ports: [{ port: 80, targetPort: 8080 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: bikes-each }
+spec:
+  clusterIP: None                                                  # Headless: Pod의 주소를 그대로 알려 줘요
+  selector: { app: bikes }
+  ports: [{ port: 8080 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: partner }
+spec:
+  type: ExternalName
+  externalName: api.partner.example                                # DNS의 별명(CNAME)만 만들어요
+---
+# 이름표(selector)가 없는 서비스. 클러스터 밖의 서버를 손으로 적어요
+apiVersion: v1
+kind: Service
+metadata: { name: office }
+spec:
+  ports: [{ port: 80, targetPort: 8000 }]
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata: { name: office-1, labels: { kubernetes.io/service-name: office } }
+addressType: IPv4
+ports: [{ port: 8000 }]
+endpoints: [{ addresses: ["172.28.89.100"] }]                      # 클러스터 밖의 손님 컴퓨터

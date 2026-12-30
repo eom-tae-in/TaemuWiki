@@ -1,0 +1,9 @@
+# 한 Pod의 두 컨테이너가 같은 포트(8080)를 열려고 해요
+apiVersion: v1
+kind: Pod
+metadata: { name: clash }
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - { name: app, image: "shop:1", imagePullPolicy: IfNotPresent }
+    - { name: helper, image: "shop:1", imagePullPolicy: IfNotPresent }

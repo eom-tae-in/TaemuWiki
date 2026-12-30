@@ -1,0 +1,10 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: bikes-in }
+spec:
+  podSelector: { matchLabels: { app: bikes } }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: test } }   # test 이름 공간의 아무나
+        - podSelector: { matchLabels: { app: pay } }                                  # 또는 우리 이름 공간의 정산 (두 항목)

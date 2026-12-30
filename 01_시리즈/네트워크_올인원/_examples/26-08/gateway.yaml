@@ -1,0 +1,23 @@
+# 플랫폼 팀이 만들어요: 어떤 제품이 맡고, 어느 포트를 열고, 누가 붙을 수 있는지
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata: { name: traefik }
+spec: { controllerName: traefik.io/gateway-controller }
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata: { name: shop, namespace: front }
+spec:
+  gatewayClassName: traefik
+  listeners:
+    - name: web
+      protocol: HTTP
+      port: 80
+      hostname: "*.example.com"
+      allowedRoutes: { namespaces: { from: Selector, selector: { matchLabels: { shop: "yes" } } } }
+    - name: websecure
+      protocol: HTTPS
+      port: 443
+      hostname: "*.example.com"
+      tls: { certificateRefs: [{ name: example-com }] }         # 열쇠는 이 이름 공간에만 있어요
+      allowedRoutes: { namespaces: { from: Selector, selector: { matchLabels: { shop: "yes" } } } }

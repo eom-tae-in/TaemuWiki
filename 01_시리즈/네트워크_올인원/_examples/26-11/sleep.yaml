@@ -1,0 +1,7 @@
+# 끄라는 신호를 5초 늦춰요. 그동안 새 요청이 안 오게 돼요
+spec:
+  template:
+    spec:
+      containers:
+        - name: app
+          lifecycle: { preStop: { sleep: { seconds: 5 } } }

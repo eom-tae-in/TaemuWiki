@@ -1,0 +1,7 @@
+spring.datasource:
+  url: jdbc:mariadb://db/shop
+  username: shop
+  password: shop-local-only
+  hikari: { maximum-pool-size: "${POOL:10}", connection-timeout: 2000 }   # 2초 안에 연결을 못 얻으면 실패
+management.endpoint.health.probes.enabled: true
+server.tomcat.threads.max: 50

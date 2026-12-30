@@ -1,0 +1,5 @@
+management:
+  endpoint.health:
+    probes.enabled: true                  # /actuator/health/liveness 와 /actuator/health/readiness
+    group:
+      with-db.include: livenessState,db   # 일부러 만든 나쁜 예: DB까지 확인하는 liveness

@@ -1,0 +1,7 @@
+# 끄라는 신호 앞에 앱의 /drain을 불러요. 5초 뒤에 답하니 그만큼 늦춰지고, 쥐고 있던 연결도 놓게 해요
+spec:
+  template:
+    spec:
+      containers:
+        - name: app
+          lifecycle: { preStop: { sleep: null, httpGet: { path: /drain, port: 8080 } } }

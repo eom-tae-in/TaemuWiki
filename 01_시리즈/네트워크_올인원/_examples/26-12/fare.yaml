@@ -1,0 +1,23 @@
+# 요금 앱 둘. HPA가 CPU를 셀 수 있게 requests를 적었어요
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: fare }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: fare } }
+  template:
+    metadata: { labels: { app: fare } }
+    spec:
+      containers:
+        - name: app
+          image: fare:1
+          imagePullPolicy: IfNotPresent
+          env: [{ name: POOL, value: "10" }]
+          resources: { requests: { cpu: 250m, memory: 256Mi } }
+          readinessProbe: { httpGet: { path: /actuator/health/readiness, port: 8080 }, periodSeconds: 1 }
+          lifecycle: { preStop: { sleep: { seconds: 5 } } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: fare }
+spec: { selector: { app: fare }, ports: [{ port: 80, targetPort: 8080 }] }

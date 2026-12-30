@@ -1,0 +1,14 @@
+# 아무 관계 없는 Pod 하나와, 다른 이름 공간의 정산 하나
+apiVersion: v1
+kind: Pod
+metadata: { name: stranger, labels: { app: stranger } }
+spec: { terminationGracePeriodSeconds: 1, nodeName: node2, containers: [{ name: app, image: shop:1, imagePullPolicy: IfNotPresent }] }
+---
+apiVersion: v1
+kind: Namespace
+metadata: { name: test }
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: pay, namespace: test, labels: { app: pay } }
+spec: { terminationGracePeriodSeconds: 1, nodeName: node2, containers: [{ name: app, image: shop:1, imagePullPolicy: IfNotPresent }] }

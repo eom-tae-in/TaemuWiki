@@ -1,0 +1,7 @@
+# 나쁜 예: DB가 안 되면 앱을 다시 켜요
+spec:
+  template:
+    spec:
+      containers:
+        - name: app
+          livenessProbe: { httpGet: { path: /actuator/health/with-db, port: 8080 }, periodSeconds: 2, failureThreshold: 3 }

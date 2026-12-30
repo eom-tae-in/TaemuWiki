@@ -1,0 +1,14 @@
+# 일부러 틀린 서비스 둘
+apiVersion: v1
+kind: Service
+metadata: { name: typo }
+spec:
+  selector: { app: bike }                                          # 이름표가 틀렸어요 (bikes가 맞아요)
+  ports: [{ port: 80, targetPort: 8080 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: wrongport }
+spec:
+  selector: { app: bikes }
+  ports: [{ port: 80, targetPort: 8081 }]                          # 앱은 8080을 열었어요

@@ -1,0 +1,12 @@
+# 연결만 받아 주는 가짜 DB
+apiVersion: v1
+kind: Pod
+metadata: { name: db, labels: { app: db } }
+spec:
+  terminationGracePeriodSeconds: 1
+  containers: [{ name: db, image: shop:1, imagePullPolicy: IfNotPresent, command: [python3, -m, http.server, "80"] }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: db }
+spec: { selector: { app: db }, ports: [{ port: 80 }] }

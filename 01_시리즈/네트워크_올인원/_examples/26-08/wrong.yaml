@@ -1,0 +1,28 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata: { name: typo }
+spec:
+  parentRefs: [{ name: shop, namespace: front }]
+  hostnames: [typo.example.com]
+  rules: [{ backendRefs: [{ name: bikess, port: 80 }] }]         # 서비스 이름이 틀렸어요
+---
+apiVersion: v1
+kind: Service
+metadata: { name: empty }
+spec: { selector: { app: nobody }, ports: [{ port: 80, targetPort: 8080 }] }
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata: { name: empty }
+spec:
+  parentRefs: [{ name: shop, namespace: front }]
+  hostnames: [empty.example.com]
+  rules: [{ backendRefs: [{ name: empty, port: 80 }] }]          # 이름은 맞지만 뒤에 Pod이 없어요
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata: { name: other }
+spec:
+  parentRefs: [{ name: shop, namespace: front }]
+  hostnames: [shop.example.org]                                  # Gateway가 받는 이름이 아니에요
+  rules: [{ backendRefs: [{ name: bikes, port: 80 }] }]

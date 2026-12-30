@@ -1,0 +1,45 @@
+# 노드 2에 대여 앱 하나, 노드 1에 정산, 노드 2에 이웃. 밖에서는 프록시(26-08의 Traefik)를 거쳐요
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: bikes }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }              # 고장 난 것과 옛것이 섞이지 않게, 옛것을 끄고 새것을 켜요
+  selector: { matchLabels: { app: bikes } }
+  template:
+    metadata: { labels: { app: bikes } }
+    spec:
+      nodeSelector: { kubernetes.io/hostname: node2 }
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: app
+          image: shop:1
+          imagePullPolicy: IfNotPresent
+          env: [{ name: HOST, value: 0.0.0.0 }]
+          readinessProbe: { tcpSocket: { port: 8080 }, periodSeconds: 1 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: bikes }
+spec:
+  selector: { app: bikes }
+  ports: [{ port: 80, targetPort: 8080 }]
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: pay, labels: { app: pay } }
+spec: { terminationGracePeriodSeconds: 1, nodeName: node1, containers: [{ name: app, image: shop:1, imagePullPolicy: IfNotPresent }] }
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: near, labels: { app: near } }
+spec: { terminationGracePeriodSeconds: 1, nodeName: node2, containers: [{ name: app, image: shop:1, imagePullPolicy: IfNotPresent }] }
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: { name: bikes }
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: api.example.com
+      http: { paths: [{ path: /bikes, pathType: Prefix, backend: { service: { name: bikes, port: { number: 80 } } } }] }

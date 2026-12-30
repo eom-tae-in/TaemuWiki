@@ -1,0 +1,9 @@
+# 앱 앞에 프록시(26-08의 Traefik)를 둘 때의 규칙. 앱의 서비스는 밖에 열지 않아도 돼요
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: { name: echo }
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: api.example.com
+      http: { paths: [{ path: /, pathType: Prefix, backend: { service: { name: echo, port: { number: 80 } } } }] }

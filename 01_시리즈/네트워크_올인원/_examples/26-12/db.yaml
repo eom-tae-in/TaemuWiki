@@ -1,0 +1,23 @@
+# 한도가 40개인 DB. 비밀번호는 이 실습 상자에서만 써요
+apiVersion: v1
+kind: Pod
+metadata: { name: db, labels: { app: db } }
+spec:
+  nodeName: node2
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: db
+      image: mariadb:11.8
+      imagePullPolicy: IfNotPresent
+      args: [--max-connections=40]
+      env:
+        - { name: MARIADB_RANDOM_ROOT_PASSWORD, value: "1" }
+        - { name: MARIADB_DATABASE, value: shop }
+        - { name: MARIADB_USER, value: shop }
+        - { name: MARIADB_PASSWORD, value: shop-local-only }
+      readinessProbe: { exec: { command: [healthcheck.sh, --connect, --innodb_initialized] }, periodSeconds: 1 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: db }
+spec: { selector: { app: db }, ports: [{ port: 3306 }] }

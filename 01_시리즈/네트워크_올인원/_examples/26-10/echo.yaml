@@ -1,0 +1,52 @@
+# 앱이 본 상대의 주소와, 프록시가 적어 준 주소를 함께 알려 주는 앱. 노드 1에 하나, 노드 2에 둘이에요
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: echo }
+data:
+  app.py: |
+    import socket
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    class App(BaseHTTPRequestHandler):
+        def do_GET(self):
+            out = f"{socket.gethostname()} 상대={self.client_address[0]} X-Forwarded-For={self.headers.get('X-Forwarded-For', '-')}\n".encode()
+            self.send_response(200); self.send_header("Content-Length", str(len(out))); self.end_headers(); self.wfile.write(out)
+    ThreadingHTTPServer(("", 8080), App).serve_forever()
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: one, labels: { app: echo } }
+spec:
+  nodeName: node1
+  terminationGracePeriodSeconds: 1
+  volumes: [{ name: app, configMap: { name: echo } }]
+  containers:
+    - { name: app, image: shop:1, imagePullPolicy: IfNotPresent, command: [python3, -u, /app/app.py], volumeMounts: [{ name: app, mountPath: /app }] }
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: two-a, labels: { app: echo } }
+spec:
+  nodeName: node2
+  terminationGracePeriodSeconds: 1
+  volumes: [{ name: app, configMap: { name: echo } }]
+  containers:
+    - { name: app, image: shop:1, imagePullPolicy: IfNotPresent, command: [python3, -u, /app/app.py], volumeMounts: [{ name: app, mountPath: /app }] }
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: two-b, labels: { app: echo } }
+spec:
+  nodeName: node2
+  terminationGracePeriodSeconds: 1
+  volumes: [{ name: app, configMap: { name: echo } }]
+  containers:
+    - { name: app, image: shop:1, imagePullPolicy: IfNotPresent, command: [python3, -u, /app/app.py], volumeMounts: [{ name: app, mountPath: /app }] }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: echo }
+spec:
+  type: LoadBalancer        # 들어줄 클라우드가 없어서 주소는 안 생겨요. 노드의 문(30081)으로 불러요
+  externalTrafficPolicy: Cluster
+  selector: { app: echo }
+  ports: [{ port: 80, targetPort: 8080, nodePort: 30081 }]
