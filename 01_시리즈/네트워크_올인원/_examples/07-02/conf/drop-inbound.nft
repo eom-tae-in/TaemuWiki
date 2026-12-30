@@ -1,0 +1,11 @@
+# 07-06: 바깥에서 공유기 자신에게 온 패킷을 버려요. 대부분의 가정용 공유기가 이렇게 해요.
+# 버린 패킷은 연결 추적 표에 남지 않아서, 상대의 패킷이 먼저 와도 내 포트를 차지하지 않아요.
+# 끄는 법: nft delete table ip lab-drop
+table ip lab-drop
+delete table ip lab-drop
+table ip lab-drop {
+  chain input {
+    type filter hook input priority filter; policy accept;
+    iifname "eth1" ct state new counter drop
+  }
+}

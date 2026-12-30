@@ -1,0 +1,15 @@
+# 07-03: 8080 연결의 유휴 타임아웃을 5일에서 5초로 줄여요. 클라우드 NAT의 350초를 짧게 흉내 내는 거예요.
+# 끄는 법: nft delete table ip lab-timeout
+table ip lab-timeout
+delete table ip lab-timeout
+table ip lab-timeout {
+  ct timeout quick {
+    protocol tcp;
+    l3proto ip;
+    policy = { established : 5 };
+  }
+  chain prerouting {
+    type filter hook prerouting priority 0; policy accept;
+    tcp dport { 8080, 7000 } ct timeout set "quick"
+  }
+}

@@ -1,0 +1,10 @@
+# 07-06: 연결마다 바깥 포트를 새로 뽑아요. 상대가 다르면 포트도 달라지는 까다로운 NAT(대칭형)가 돼요.
+# 끄는 법: nft delete table ip lab-symmetric
+table ip lab-symmetric
+delete table ip lab-symmetric
+table ip lab-symmetric {
+  chain postrouting {
+    type nat hook postrouting priority srcnat - 1; policy accept;
+    oifname "eth1" counter masquerade random
+  }
+}

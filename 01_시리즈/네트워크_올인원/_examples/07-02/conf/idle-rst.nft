@@ -1,0 +1,10 @@
+# 07-03: 기록이 지워진 연결의 패킷이 오면 RST로 끊어요. 클라우드 NAT(예: AWS NAT Gateway)의 동작을 흉내 내요.
+# 끄는 법: nft delete table ip lab-rst
+table ip lab-rst
+delete table ip lab-rst
+table ip lab-rst {
+  chain forward {
+    type filter hook forward priority 0; policy accept;
+    tcp flags & (syn | rst) == 0 ct state new counter reject with tcp reset     # SYN 없이 시작하는 "새" 연결
+  }
+}

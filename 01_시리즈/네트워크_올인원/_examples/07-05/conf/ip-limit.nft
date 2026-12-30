@@ -1,0 +1,11 @@
+# 07-05: 서버가 "IP 하나에 1분에 연결 5개"로 제한해요. 주소를 나눠 쓰는 사람들이 어떻게 되는지 봐요.
+# 끄는 법: nft delete table ip lab-limit
+table ip lab-limit
+delete table ip lab-limit
+table ip lab-limit {
+  set clients { type ipv4_addr; flags dynamic, timeout; timeout 1m; }
+  chain input {
+    type filter hook input priority filter; policy accept;
+    tcp dport 8080 ct state new update @clients { ip saddr limit rate over 5/minute burst 5 packets } counter reject with tcp reset
+  }
+}

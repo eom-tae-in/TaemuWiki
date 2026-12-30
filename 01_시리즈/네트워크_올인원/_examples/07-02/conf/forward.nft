@@ -1,0 +1,10 @@
+# 07-04: 포트 포워딩이에요. 공유기의 8080으로 온 연결을 집 안의 nas로 보내요.
+# 끄는 법: nft delete table ip lab-forward
+table ip lab-forward
+delete table ip lab-forward
+table ip lab-forward {
+  chain prerouting {
+    type nat hook prerouting priority dstnat - 1; policy accept;
+    ip daddr 172.28.53.2 tcp dport 8080 counter dnat to 172.28.51.20:8080
+  }
+}

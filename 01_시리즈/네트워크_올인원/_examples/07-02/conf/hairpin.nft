@@ -1,0 +1,11 @@
+# 07-04: 집 안에서 공인 주소로 접속해도 되게 해요. forward.nft와 함께 써요.
+# 집에서 나와 집으로 들어가는 연결의 출발지를 공유기 주소로 바꿔서, 응답도 공유기를 지나게 해요.
+# 끄는 법: nft delete table ip lab-hairpin
+table ip lab-hairpin
+delete table ip lab-hairpin
+table ip lab-hairpin {
+  chain postrouting {
+    type nat hook postrouting priority srcnat - 1; policy accept;
+    iifname "eth0" oifname "eth0" ct status dnat counter masquerade
+  }
+}

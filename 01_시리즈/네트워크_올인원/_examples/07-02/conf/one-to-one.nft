@@ -1,0 +1,15 @@
+# 07-01: 1:1 변환(Static NAT)이에요. nas에게 전용 공인 주소 172.28.53.20을 줘요. 클라우드의 인터넷 게이트웨이가 하는 일과 같아요.
+# 먼저 공유기에 주소를 더해요: ip addr add 172.28.53.20/24 dev eth1
+# 끄는 법: nft delete table ip lab-static
+table ip lab-static
+delete table ip lab-static
+table ip lab-static {
+  chain prerouting {
+    type nat hook prerouting priority dstnat - 1; policy accept;
+    ip daddr 172.28.53.20 counter dnat to 172.28.51.20              # 들어올 때: 목적지를 바꿔요
+  }
+  chain postrouting {
+    type nat hook postrouting priority srcnat - 1; policy accept;
+    oifname "eth1" ip saddr 172.28.51.20 counter snat to 172.28.53.20   # 나갈 때: 출발지를 바꿔요
+  }
+}

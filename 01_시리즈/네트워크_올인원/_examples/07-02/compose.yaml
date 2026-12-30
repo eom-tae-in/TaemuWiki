@@ -1,0 +1,81 @@
+# 집 두 곳과 작은 "인터넷"이에요. 07-01부터 07-08까지 함께 써요.
+#
+#   pc    .10 --+
+#   phone .11 --+-- router ---- 인터넷 172.28.53.0/24 ---- router2 -- friend .10
+#   nas   .20 --+   (.2 | .2)      web .80, web2 .81       (.3 | .2)
+#      집 172.28.51.0/24                                친구 집 172.28.54.0/24
+#
+# 172.28.53.0/24를 공인 주소라고 생각해요. 인터넷 쪽 컴퓨터는 집 안의 주소로 가는 길을 몰라요.
+name: net0702
+
+x-node: &node
+  build: .
+  image: netlab-nat:1
+  cap_add: [NET_ADMIN]                  # 라우팅과 주소 변환을 바꿀 권한 (실습용)
+  volumes: ["./conf:/conf:ro"]
+  init: true
+
+services:
+  pc:
+    <<: *node
+    hostname: pc
+    command: ["sh", "-c", "ip route replace default via 172.28.51.2; exec sleep infinity"]
+    networks: { home: { ipv4_address: 172.28.51.10 } }
+  phone:
+    <<: *node
+    hostname: phone
+    command: ["sh", "-c", "ip route replace default via 172.28.51.2; exec sleep infinity"]
+    networks: { home: { ipv4_address: 172.28.51.11 } }
+  nas:
+    <<: *node
+    hostname: nas
+    command: ["sh", "-c", "ip route replace default via 172.28.51.2; exec sh /conf/whoami.sh"]
+    networks: { home: { ipv4_address: 172.28.51.20 } }
+  router:
+    <<: *node
+    hostname: router
+    sysctls: { net.ipv4.ip_forward: 1 }
+    command: ["sh", "-c", "ip route del default; nft -f /conf/napt.nft; exec sleep infinity"]
+    networks:
+      home:     { ipv4_address: 172.28.51.2, interface_name: eth0 }
+      internet: { ipv4_address: 172.28.53.2, interface_name: eth1 }
+  web:
+    <<: *node
+    hostname: web
+    command: ["sh", "-c", "ip route del default; exec sh /conf/whoami.sh"]
+    networks: { internet: { ipv4_address: 172.28.53.80 } }
+  web2:
+    <<: *node
+    hostname: web2
+    command: ["sh", "-c", "ip route del default; exec sh /conf/whoami.sh"]
+    networks: { internet: { ipv4_address: 172.28.53.81 } }
+  router2:
+    <<: *node
+    hostname: router2
+    sysctls: { net.ipv4.ip_forward: 1 }
+    command: ["sh", "-c", "ip route del default; nft -f /conf/napt.nft; exec sleep infinity"]
+    networks:
+      friend:   { ipv4_address: 172.28.54.2, interface_name: eth0 }
+      internet: { ipv4_address: 172.28.53.3, interface_name: eth1 }
+  friend:
+    <<: *node
+    hostname: friend
+    command: ["sh", "-c", "ip route replace default via 172.28.54.2; exec sleep infinity"]
+    networks: { friend: { ipv4_address: 172.28.54.10 } }
+
+  # 07-06에서만 켜요: docker compose --profile p2p up -d
+  meet:       { <<: &java { image: "eclipse-temurin:25-jdk", volumes: ["../07-06:/java:ro"], init: true, profiles: [p2p] },
+                network_mode: "service:web",    command: [java, /java/MeetServer.java] }
+  meet2:      { <<: *java, network_mode: "service:web2",   command: [java, /java/MeetServer.java] }
+  peer-pc:    { <<: *java, network_mode: "service:pc",     command: [sleep, infinity] }
+  peer-friend: { <<: *java, network_mode: "service:friend", command: [sleep, infinity] }
+
+x-lan: &lan
+  driver_opts:
+    com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected     # 라우터 컨테이너가 패킷을 옮길 수 있게
+    com.docker.network.bridge.enable_ip_masquerade: "false"          # Docker의 주소 변환은 꺼요. 변환은 우리 공유기만 해요
+
+networks:
+  home:     { <<: *lan, ipam: { config: [{ subnet: 172.28.51.0/24 }] } }
+  internet: { <<: *lan, ipam: { config: [{ subnet: 172.28.53.0/24 }] } }
+  friend:   { <<: *lan, ipam: { config: [{ subnet: 172.28.54.0/24 }] } }

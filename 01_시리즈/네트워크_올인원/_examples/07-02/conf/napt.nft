@@ -1,0 +1,9 @@
+# 집 공유기의 기본 동작이에요. 인터넷 쪽(eth1)으로 나가는 패킷의 출발지를 공유기의 주소로 바꿔요.
+table ip homenat
+delete table ip homenat
+table ip homenat {
+  chain postrouting {
+    type nat hook postrouting priority srcnat; policy accept;
+    oifname "eth1" counter masquerade
+  }
+}

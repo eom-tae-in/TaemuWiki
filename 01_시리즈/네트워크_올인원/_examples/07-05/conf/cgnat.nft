@@ -1,0 +1,12 @@
+# 통신사의 NAT예요. 가입자마다 바깥 포트의 구간을 정해 둬요. 구간만 알면 누구의 연결인지 알 수 있어 기록이 줄어요.
+table ip cgnat {
+  map blocks {
+    type ipv4_addr : interval ipv4_addr . inet_service; flags interval
+    elements = { 172.28.57.11 : 172.28.58.2 . 10000-10999, 172.28.57.12 : 172.28.58.2 . 11000-11999 }
+  }
+  chain postrouting {
+    type nat hook postrouting priority srcnat; policy accept;
+    oifname "eth1" ip protocol { tcp, udp } snat ip to ip saddr map @blocks
+    oifname "eth1" masquerade                      # ICMP처럼 포트가 없는 것
+  }
+}

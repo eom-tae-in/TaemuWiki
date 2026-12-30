@@ -1,0 +1,13 @@
+# 07-09: NAT 없이 IPv6를 지키는 방화벽이에요. 안에서 시작한 통신과 그 응답, 꼭 필요한 ICMPv6만 통과시켜요.
+# 끄는 법: nft delete table ip6 guard
+table ip6 guard
+delete table ip6 guard
+table ip6 guard {
+  chain forward {
+    type filter hook forward priority filter; policy drop;
+    ct state established,related counter accept
+    ct state invalid counter drop
+    iifname "lan" oifname "wan" counter accept
+    icmpv6 type { packet-too-big, time-exceeded, parameter-problem, destination-unreachable } counter accept
+  }
+}
