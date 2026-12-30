@@ -1,0 +1,10 @@
+$TTL 172800
+com.               IN SOA a.nic.com. admin.nic.com. 2026122401 1800 900 604800 900
+com.               IN NS  a.nic.com.
+a.nic.com.         IN A   172.28.62.20
+
+example.com.       IN NS  ns1.example.com.
+example.com.       IN NS  ns2.example.com.
+; 접착 레코드: 이름표가 example.com 안에 있어서 주소를 함께 알려 줘야 해요
+ns1.example.com.   IN A   172.28.62.31
+ns2.example.com.   IN A   172.28.62.32

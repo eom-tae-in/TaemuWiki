@@ -1,0 +1,6 @@
+$ORIGIN example.net.
+$TTL 60
+@     IN SOA   ns1 admin 2026122401 3600 900 604800 60
+@     IN NS    ns1
+ns1   IN A     172.28.62.40
+shop  IN A     203.0.113.80

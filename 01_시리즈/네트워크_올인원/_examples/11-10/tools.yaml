@@ -1,0 +1,14 @@
+# 견줄 Pod 둘: dig가 든 것과, C 라이브러리가 다른 Alpine(musl)
+apiVersion: v1
+kind: Pod
+metadata: { name: tool, namespace: shop }
+spec:
+  terminationGracePeriodSeconds: 0
+  containers: [{ name: tool, image: "internetsystemsconsortium/bind9:9.20", command: ["sleep", "infinity"] }]
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: alpine, namespace: shop }
+spec:
+  terminationGracePeriodSeconds: 0
+  containers: [{ name: alpine, image: "alpine:3.23", command: ["sleep", "infinity"] }]

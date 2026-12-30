@@ -1,0 +1,7 @@
+# CoreDNS가 받은 질문을 로그에 적게 해요 (k3s가 읽는 추가 설정)
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: coredns-custom, namespace: kube-system }
+data:
+  log.override: |
+    log

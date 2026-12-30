@@ -1,0 +1,41 @@
+# 이름 공간 shop: 물어볼 Pod 둘(glibc와 musl)과 서비스 둘
+apiVersion: v1
+kind: Namespace
+metadata: { name: shop }
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: app, namespace: shop }
+spec:
+  terminationGracePeriodSeconds: 0
+  containers: [{ name: app, image: "eclipse-temurin:25-jdk", command: ["sleep", "infinity"] }]
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: app2, namespace: shop }      # 바깥 이름은 바로 바깥에서 찾게 한 Pod
+spec:
+  terminationGracePeriodSeconds: 0
+  dnsConfig: { options: [{ name: ndots, value: "2" }] }
+  containers: [{ name: app, image: "eclipse-temurin:25-jdk", command: ["sleep", "infinity"] }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: web, namespace: shop }
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: web } }
+  template:
+    metadata: { labels: { app: web } }
+    spec:
+      terminationGracePeriodSeconds: 0
+      containers: [{ name: web, image: "nginx:1.29" }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: web, namespace: shop }       # 가상 주소 하나
+spec: { selector: { app: web }, ports: [{ name: http, port: 80 }] }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: web-each, namespace: shop }  # 가상 주소 없이 Pod의 주소를 모두
+spec: { clusterIP: None, selector: { app: web }, ports: [{ name: http, port: 80 }] }

@@ -1,0 +1,12 @@
+# 11-02의 실습망에 Kubernetes 노드 한 대를 더해요. 컨테이너 하나 안에 진짜 클러스터가 들어 있어요
+services:
+  node:
+    image: rancher/k3s:v1.37.4-k3s1
+    privileged: true                 # 컨테이너 안에서 컨테이너를 만들려면 필요해요
+    tmpfs: ["/run", "/var/run"]
+    command:
+      - server
+      - --disable=traefik,metrics-server,servicelb,local-storage   # 이 실습에 안 쓰는 것
+      - --resolv-conf=/lab/node-resolv.conf   # 클러스터 밖의 이름은 이 실습망의 리졸버에게
+    volumes: ["../11-10:/lab:ro"]
+    networks: { dns: { ipv4_address: 172.28.62.80 } }

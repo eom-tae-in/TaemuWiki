@@ -1,0 +1,6 @@
+$TTL 172800
+net.               IN SOA a.nic.com. admin.nic.com. 2026122401 1800 900 604800 900
+net.               IN NS  a.nic.com.
+
+example.net.       IN NS  ns1.example.net.
+ns1.example.net.   IN A   172.28.62.40

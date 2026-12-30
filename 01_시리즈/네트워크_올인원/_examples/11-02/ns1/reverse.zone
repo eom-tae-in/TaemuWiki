@@ -1,0 +1,7 @@
+$ORIGIN 100.51.198.in-addr.arpa.
+$TTL 300
+@    IN SOA  ns1.example.com. admin.example.com. 2026122401 3600 900 604800 60
+@    IN NS   ns1.example.com.
+@    IN NS   ns2.example.com.
+20   IN PTR  api.example.com.
+25   IN PTR  mail.example.com.

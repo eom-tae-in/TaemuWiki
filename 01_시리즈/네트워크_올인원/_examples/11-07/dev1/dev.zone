@@ -1,0 +1,8 @@
+$TTL 60
+@    IN SOA ns1 admin 1 3600 900 604800 60
+@    IN NS  ns1
+@    IN NS  ns2
+ns1  IN A   172.28.62.41
+ns2  IN A   172.28.62.42
+web  IN A   198.51.100.60
+api  IN A   198.51.100.62

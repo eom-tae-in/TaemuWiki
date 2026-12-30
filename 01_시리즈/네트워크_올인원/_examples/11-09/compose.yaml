@@ -1,0 +1,34 @@
+# DNSSEC 확인: 권한 서버 하나, 서명을 확인하는 리졸버와 확인하지 않는 리졸버
+name: dnssec
+x-named: &named
+  image: internetsystemsconsortium/bind9:9.20
+  tmpfs: ["/var/cache/bind", "/run/named"]
+services:
+  auth:
+    <<: *named
+    entrypoint: ["named", "-g", "-c", "/zones/named.conf"]
+    volumes: ["./auth:/zones:ro", "./made:/made:ro"]
+    networks: { dns: { ipv4_address: 172.28.63.10 } }
+  limited:
+    <<: *named
+    entrypoint: ["named", "-g", "-c", "/zones/named.conf"]
+    volumes: ["./limited:/zones:ro", "./made:/made:ro"]
+    networks: { dns: { ipv4_address: 172.28.63.11 } }
+  trusting:
+    <<: *named
+    entrypoint: ["named", "-g", "-c", "/zones/trusting.conf"]
+    volumes: ["./resolver:/zones:ro"]
+    networks: { dns: { ipv4_address: 172.28.63.53 } }
+  checking:
+    <<: *named
+    entrypoint: ["named", "-g", "-c", "/zones/checking.conf"]
+    volumes: ["./resolver:/zones:ro", "./made:/made:ro"]
+    networks: { dns: { ipv4_address: 172.28.63.54 } }
+  pc:
+    image: netlab:1
+    command: sleep infinity
+    networks: { dns: { ipv4_address: 172.28.63.100 } }
+networks:
+  dns:
+    ipam:
+      config: [{ subnet: 172.28.63.0/24 }]

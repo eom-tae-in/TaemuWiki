@@ -1,0 +1,12 @@
+$TTL 172800
+.          IN SOA a.root. admin.root. 2026122401 1800 900 604800 86400
+.          IN NS  a.root.
+a.root.  IN A   172.28.62.10
+
+com.       IN NS  a.nic.com.
+a.nic.com.   IN A   172.28.62.20
+net.       IN NS  a.nic.com.
+
+; 주소로 이름을 찾는 나무의 가지
+100.51.198.in-addr.arpa.  IN NS  ns1.example.com.
+100.51.198.in-addr.arpa.  IN NS  ns2.example.com.

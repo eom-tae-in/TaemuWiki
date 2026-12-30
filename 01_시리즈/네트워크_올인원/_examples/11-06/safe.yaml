@@ -1,0 +1,13 @@
+# 11-02의 실습망에 "암호화된 질문을 받는 리졸버" 하나를 더해요
+services:
+  safe:
+    image: internetsystemsconsortium/bind9:9.20
+    entrypoint: ["named", "-g", "-c", "/zones/named.conf"]
+    volumes: ["../11-06/safe:/zones:ro", "../11-06/certs:/certs:ro"]
+    tmpfs: ["/var/cache/bind", "/run/named"]
+    depends_on: [resolver]
+    networks: { dns: { ipv4_address: 172.28.62.54 } }
+  tap:                            # 암호화된 리졸버가 주고받는 패킷을 옆에서 봐요
+    image: netlab:1
+    network_mode: "service:safe"
+    command: sleep infinity

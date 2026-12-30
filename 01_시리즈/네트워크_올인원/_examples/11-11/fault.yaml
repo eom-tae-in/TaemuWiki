@@ -1,0 +1,15 @@
+# 11-02의 실습망에 고장 난 DNS 서버를 더해요
+services:
+  silent:                         # 질문을 받고도 아무 말이 없는 서버 (방화벽이 버리는 것과 같아요)
+    image: netlab:1
+    command: socat -u UDP-RECV:53 /dev/null
+    networks: { dns: { ipv4_address: 172.28.62.90 } }
+  lossy:                          # 20번에 한 번 질문을 잃어버리는 서버
+    image: eclipse-temurin:25-jdk
+    command: java /Lossy.java 20
+    volumes: ["../11-11/Lossy.java:/Lossy.java:ro"]
+    networks: { dns: { ipv4_address: 172.28.62.91 } }
+  closed:                         # 켜져 있지만 DNS 프로그램이 없는 서버
+    image: netlab:1
+    command: sleep infinity
+    networks: { dns: { ipv4_address: 172.28.62.92 } }

@@ -1,0 +1,16 @@
+# 11-02의 실습망에 dev.example.com을 맡을 권한 서버 두 대를 더해요
+x-named: &named
+  image: internetsystemsconsortium/bind9:9.20
+  tmpfs: ["/var/cache/bind:mode=1777"]
+services:
+  dev1:
+    <<: *named
+    entrypoint: ["sh", "-c", "cp /zones/dev.zone /var/cache/bind/ && rndc-confgen -a -q -u bind && exec named -g -u bind -c /zones/named.conf"]
+    volumes: ["../11-07/dev1:/zones:ro"]
+    networks: { dns: { ipv4_address: 172.28.62.41 } }
+  dev2:
+    <<: *named
+    entrypoint: ["sh", "-c", "sleep 2; rndc-confgen -a -q -u bind && exec named -g -u bind -c /zones/named.conf"]
+    volumes: ["../11-07/dev2:/zones:ro"]
+    depends_on: [dev1]
+    networks: { dns: { ipv4_address: 172.28.62.42 } }

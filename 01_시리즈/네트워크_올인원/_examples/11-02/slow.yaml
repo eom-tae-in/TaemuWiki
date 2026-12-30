@@ -1,0 +1,22 @@
+# 먼 서버 흉내: 루트 10ms, com 40ms, example.com 120ms, example.net 20ms
+# docker compose -f compose.yaml -f slow.yaml up -d
+x-slow: &slow
+  image: eclipse-temurin:25-jdk
+  volumes: ["./Slow.java:/Slow.java:ro"]
+
+services:
+  root:
+    environment: { MORE: "-p 5300" }
+  com:
+    environment: { MORE: "-p 5300" }
+  ns1:
+    environment: { MORE: "-p 5300" }
+  ns2:
+    environment: { MORE: "-p 5300", WAIT: "3" }      # ns1 앞의 프로그램이 뜬 뒤에 받아 와요
+  cdn:
+    environment: { MORE: "-p 5300" }
+  root-slow: { <<: *slow, network_mode: "service:root", command: ["java", "/Slow.java", "10"] }
+  com-slow: { <<: *slow, network_mode: "service:com", command: ["java", "/Slow.java", "40"] }
+  ns1-slow: { <<: *slow, network_mode: "service:ns1", command: ["java", "/Slow.java", "120"] }
+  ns2-slow: { <<: *slow, network_mode: "service:ns2", command: ["java", "/Slow.java", "120"] }
+  cdn-slow: { <<: *slow, network_mode: "service:cdn", command: ["java", "/Slow.java", "20"] }

@@ -1,0 +1,25 @@
+$ORIGIN example.com.
+$TTL 300
+@        IN SOA   ns1 admin 2026122401 3600 900 604800 60
+@        IN NS    ns1
+@        IN NS    ns2
+ns1      IN A     172.28.62.31
+ns2      IN A     172.28.62.32
+
+@        IN A     198.51.100.10
+www      IN CNAME @
+shop     IN CNAME shop.example.net.     ; 다른 회사의 CDN에 맡긴 이름
+api      IN A     198.51.100.20
+api      IN AAAA  2001:db8:100::20
+@        IN MX 10 mail
+@        IN MX 20 mail-backup
+mail     IN A     198.51.100.25
+mail-backup IN A  198.51.100.26
+@        IN TXT   "v=spf1 mx -all"
+@        IN CAA   0 issue "letsencrypt.org"
+_db._tcp IN SRV   10 60 5432 db1
+_db._tcp IN SRV   10 40 5432 db2
+db1      IN A     198.51.100.31
+db2      IN A     198.51.100.32
+www2     IN HTTPS 1 . alpn="h3,h2" ipv4hint=198.51.100.10
+www2     IN A     198.51.100.10
