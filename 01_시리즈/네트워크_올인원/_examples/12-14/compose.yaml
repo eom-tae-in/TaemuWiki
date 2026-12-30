@@ -1,0 +1,68 @@
+# 요청 하나의 여행 2회차: 노트북에서 스프링 앱까지의 길이에요. 주소는 00-03의 공통 예시와 같아요.
+#
+#   pc ─ (집) ─ home ─ (사업자) ─ isp ─┬─ (데이터 센터) ─ dns
+#  .0.10      공유기, NAT              └─ edge(nginx) ─ (VPC) ─ app(스프링 부트)
+#
+# Docker에는 172.28.65~68을 주고, 켜질 때 node.sh가 공통 예시의 주소로 바꿔 달아요.
+# 그래서 바깥의 진짜 인터넷 주소와 섞이지 않아요.
+name: trip
+
+x-node: &node
+  image: netlab-nat:1                          # 07-02에서 만든 이미지: netlab:1에 nftables와 conntrack을 더한 것
+  init: true
+  cap_add: [NET_ADMIN]                         # 주소와 길을 바꿀 권한 (실습용)
+  volumes: ["./:/w:ro"]
+
+services:
+  pc:
+    <<: *node
+    command: sh /w/node.sh pc
+    volumes: ["./:/w:ro", "./resolv.conf:/etc/resolv.conf:ro"]
+    networks: { home: { mac_address: "00:00:5e:00:53:10", interface_name: eth0 } }
+  home:                                        # 공유기
+    <<: *node
+    command: sh /w/node.sh home
+    sysctls: { net.ipv4.ip_forward: 1 }
+    networks:
+      home: { mac_address: "00:00:5e:00:53:01", interface_name: eth0 }
+      wan:  { mac_address: "00:00:5e:00:53:02", interface_name: eth1 }
+  isp:                                         # 인터넷 전체를 라우터 하나로 줄였어요
+    <<: *node
+    command: sh /w/node.sh isp
+    sysctls: { net.ipv4.ip_forward: 1 }
+    networks:
+      wan: { mac_address: "00:00:5e:00:53:03", interface_name: eth0 }
+      dc:  { mac_address: "00:00:5e:00:53:04", interface_name: eth1 }
+  dns:                                         # 답을 이미 알고 있는 리졸버
+    <<: *node
+    command: sh /w/node.sh dns
+    networks: { dc: { mac_address: "00:00:5e:00:53:53", interface_name: eth0 } }
+  named:
+    image: internetsystemsconsortium/bind9:9.20
+    network_mode: service:dns
+    volumes: ["./dns/named.conf:/etc/bind/named.conf:ro", "./dns/example.com:/etc/bind/example.com:ro"]
+  edge:                                        # 로드 밸런서 자리
+    <<: *node
+    command: sh /w/node.sh edge
+    networks:
+      dc:  { mac_address: "00:00:5e:00:53:20", interface_name: eth0 }
+      vpc: { mac_address: "00:00:5e:00:53:50", interface_name: eth1 }
+  nginx:
+    image: nginx:1.29
+    network_mode: service:edge
+    volumes: ["./nginx.conf:/etc/nginx/nginx.conf:ro", "./certs:/certs:ro"]
+  app:
+    <<: *node
+    command: sh /w/node.sh app
+    networks: { vpc: { mac_address: "00:00:5e:00:53:87", interface_name: eth0 } }
+  bikes:                                       # 12-03에서 만든 자전거 API
+    image: eclipse-temurin:25-jdk
+    network_mode: service:app
+    command: java -jar /w/bikes.jar
+    volumes: ["../12-03/bikes/target:/w:ro"]
+
+networks:
+  home: { ipam: { config: [ { subnet: 172.28.65.0/24 } ] } }
+  wan:  { ipam: { config: [ { subnet: 172.28.66.0/24 } ] } }
+  dc:   { ipam: { config: [ { subnet: 172.28.67.0/24 } ] } }
+  vpc:  { ipam: { config: [ { subnet: 172.28.68.0/24 } ] } }

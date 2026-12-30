@@ -1,0 +1,13 @@
+# 자전거 API(bikes)와, 요청을 받자마자 끊는 서버(drop)를 프록시 뒤에 둬요. 경로의 기준은 12-01 폴더예요
+services:
+  proxy:
+    volumes: !override ["../12-03/nginx.conf:/etc/nginx/nginx.conf:ro"]
+  bikes:
+    image: eclipse-temurin:25-jdk
+    command: java -jar /w/bikes.jar
+    volumes: ["../12-03/bikes/target:/w:ro"]
+    networks: { web: { ipv4_address: 172.28.64.14 } }
+  drop:
+    image: netlab:1
+    command: socat TCP-LISTEN:8080,fork,reuseaddr SYSTEM:"head -c 1 > /dev/null"
+    networks: { web: { ipv4_address: 172.28.64.15 } }

@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>장바구니</title>
+<h1>장바구니</h1>
+<p><a id="near" href="/seen">우리 가게로</a>
+<p><a id="far">다른 사이트로</a>
+<form method="post"><button id="send">다른 사이트에 POST</button></form>
+<script>
+  const other = '//' + location.host.replace('shop', 'api') + '/seen';   // shop 대신 api
+  document.querySelector('#far').href = other;
+  document.querySelector('form').action = other;
+</script>

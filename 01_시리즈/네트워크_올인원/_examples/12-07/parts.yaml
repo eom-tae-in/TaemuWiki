@@ -1,0 +1,5 @@
+services:
+  proxy:
+    volumes: !override
+      - ../12-07/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ../12-07/files:/srv/files

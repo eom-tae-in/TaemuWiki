@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>사진 여러 장</title>
+<link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+<p>1초씩 걸리는 사진이에요. 주소 끝에 ?n=200처럼 장수를 적어요.</p>
+<script>
+const n = new URLSearchParams(location.search).get('n') || 12;
+for (let i = 1; i <= n; i++) new Image().src = '/photo/' + i + '?ms=1000';
+</script>

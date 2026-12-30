@@ -1,0 +1,8 @@
+services:
+  proxy:
+    volumes: !override ["../12-10/nginx.conf:/etc/nginx/nginx.conf:ro"]
+  raw:                                   # 받은 글자를 그대로 되돌려 주는 앱
+    image: eclipse-temurin:25-jdk
+    command: java /src/Raw.java
+    volumes: ["../12-02/Raw.java:/src/Raw.java:ro"]
+    networks: { web: { ipv4_address: 172.28.64.13 } }

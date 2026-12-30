@@ -1,0 +1,11 @@
+services:
+  proxy:
+    ports: ["127.0.0.1:8064:80"]
+    volumes: !override
+      - ../12-09/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ../12-09/pages:/pages:ro
+  keep:
+    image: eclipse-temurin:25-jdk
+    command: java /src/Keep.java
+    volumes: ["../12-09/Keep.java:/src/Keep.java:ro"]
+    networks: { web: { ipv4_address: 172.28.64.17 } }

@@ -1,0 +1,6 @@
+services:
+  proxy:
+    ports: ["127.0.0.1:8064:80"]          # 내 브라우저로 열어 볼 때 써요
+    volumes: !override
+      - ../12-06/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ../12-06/pages:/pages:ro

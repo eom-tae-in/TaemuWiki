@@ -1,0 +1,16 @@
+# 전달받은 헤더를 읽는 앱(aware)을 하나 더 둬요. 경로의 기준은 12-01 폴더예요
+services:
+  pc:
+    extra_hosts: ["shop.example.com:172.28.64.20"]
+  proxy:
+    ports: ["127.0.0.1:8064:80"]          # 내 브라우저로 열어 볼 때 써요
+    volumes: !override
+      - ../12-05/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ../12-05/certs:/certs:ro
+      - ../12-05/pages:/pages:ro
+  aware:
+    image: eclipse-temurin:25-jdk
+    command: java -jar /w/bikes.jar
+    environment: { SERVER_REQUEST_HEADER_FORWARDED_STRATEGY: web-server }
+    volumes: ["../12-03/bikes/target:/w:ro"]
+    networks: { web: { ipv4_address: 172.28.64.16 } }
