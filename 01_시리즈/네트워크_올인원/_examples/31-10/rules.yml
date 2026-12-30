@@ -1,0 +1,23 @@
+groups:
+  - name: symptom                                # 손님이 겪는 것. 사람을 깨워요
+    rules:
+      - alert: 빌리기가_실패해요
+        expr: sum(rate(http_server_requests_seconds_count{application="rental",status=~"5.."}[20s])) / sum(rate(http_server_requests_seconds_count{application="rental"}[20s])) > 0.05
+        for: 10s
+        labels: { kind: symptom, service: rental }
+      - alert: 빌리기가_느려요
+        expr: histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{application="rental",uri="/rentals/{id}"}[20s]))) > 1
+        for: 10s
+        labels: { kind: symptom, service: rental }
+      - alert: 밖에서_안_열려요
+        expr: probe_success == 0
+        for: 10s
+        labels: { kind: symptom, service: rental }
+  - name: cause                                  # 까닭일 수 있는 것. 낮에 보거나, 깨어난 사람이 참고해요
+    rules:
+      - { alert: CPU가_높아요, expr: '1 - avg(rate(node_cpu_seconds_total{mode="idle"}[20s])) > 0.8', labels: { kind: cause, service: rental } }
+      - { alert: DB_연결을_기다려요, expr: "hikaricp_connections_pending > 0", labels: { kind: cause, service: rental } }
+      - { alert: DB_연결을_못_얻어요, expr: "increase(hikaricp_connections_timeout_total[20s]) > 0", labels: { kind: cause, service: rental } }
+      - { alert: 결제_연결을_기다려요, expr: "httpcomponents_httpclient_pool_total_pending > 0", labels: { kind: cause, service: rental } }
+      - { alert: 스레드가_많아요, expr: "tomcat_threads_busy_threads > 50", labels: { kind: cause, service: rental } }
+      - { alert: 앱을_못_읽어요, expr: "up == 0", labels: { kind: cause, service: rental } }

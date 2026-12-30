@@ -1,0 +1,15 @@
+spring.application.name: rental
+server.shutdown: immediate
+management:
+  endpoints.web.exposure.include: health,prometheus      # 이 둘만 열어요
+  server.port: 9001                                      # 손님의 문(8080)이 아니라 따로 둔 문에서만 답해요
+  endpoint.health.probes.add-additional-paths: true      # 살아 있는지 확인은 손님의 문에서도(/livez, /readyz)
+  metrics:
+    tags.application: ${spring.application.name}
+    distribution.percentiles-histogram.rental.take: true
+ride.tag: plan                                           # 빌린 시간에 붙일 이름표: plan(요금제), bike(자전거 번호), user(손님 번호)
+---
+spring.config.activate.on-profile: slo                   # 칸을 목표 시간 셋으로만 나누는 설정
+management.metrics.distribution:
+  percentiles-histogram.rental.take: false
+  slo.rental.take: 100ms, 500ms, 3s

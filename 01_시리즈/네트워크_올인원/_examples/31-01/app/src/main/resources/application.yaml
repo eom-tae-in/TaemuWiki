@@ -1,0 +1,19 @@
+spring:
+  application.name: ${ROLE:rental}
+  datasource:
+    url: jdbc:mariadb://db:3306/shop
+    username: shop
+    password: practice
+    hikari: { maximum-pool-size: 10, connection-timeout: 3000 }
+  threads.virtual.enabled: false
+server.tomcat.mbeanregistry.enabled: true          # 톰캣의 스레드와 연결 수를 지표로 내보내요
+management:
+  endpoints.web.exposure.include: health,prometheus,metrics
+  metrics:
+    tags.application: ${spring.application.name}   # 모든 지표에 서비스 이름을 붙여요
+    distribution.percentiles-histogram:            # 백분위수를 나중에 구할 수 있게 칸마다 세요
+      http.server.requests: true
+      http.client.requests: true
+  tracing.sampling.probability: 1.0
+  opentelemetry.tracing.export.otlp.endpoint: http://jaeger:4318/v1/traces
+  otlp.metrics.export.enabled: false

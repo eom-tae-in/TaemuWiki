@@ -1,0 +1,13 @@
+# 앱은 수집기 한 곳에만 보내요. 어디에 저장할지, 무엇을 남길지는 수집기가 정해요
+x-env: &env
+  MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT: http://collector:4318/v1/traces
+  MANAGEMENT_TRACING_SAMPLING_PROBABILITY: "${KEEP:-1.0}"
+services:
+  front: { volumes: ["../${FRONT:-31-01}/nginx.conf:/etc/nginx/nginx.conf:ro"] }     # FRONT=31-07이면 앞문이 10%만 고르는 설정
+  rental: { environment: { <<: *env, ROLE: rental } }
+  pay: { environment: { <<: *env, ROLE: pay } }
+  collector:
+    image: otel/opentelemetry-collector-contrib:0.167.0
+    command: "--config=/etc/otel/${RULE:-all}.yaml"
+    volumes: ["../31-07:/etc/otel:ro"]
+  zipkin: { image: "openzipkin/zipkin:3", ports: ["127.0.0.1:9411:9411"] }

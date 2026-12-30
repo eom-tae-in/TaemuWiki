@@ -1,0 +1,10 @@
+# 코드와 스프링의 추적은 끄고, 자바 에이전트를 붙여서 켜요
+x-agent: &agent
+  JAVA_TOOL_OPTIONS: -javaagent:/app/javaagent.jar
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://collector:4318
+  OTEL_METRICS_EXPORTER: none                    # 추적만 볼 거예요
+  OTEL_LOGS_EXPORTER: none
+  MANAGEMENT_TRACING_EXPORT_ENABLED: "false"
+services:
+  rental: { environment: { <<: *agent, OTEL_SERVICE_NAME: rental } }
+  pay: { environment: { <<: *agent, OTEL_SERVICE_NAME: pay } }

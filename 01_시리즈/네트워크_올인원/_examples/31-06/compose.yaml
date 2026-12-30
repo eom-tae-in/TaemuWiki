@@ -1,0 +1,10 @@
+# 같은 앱을 설정만 달리해서 둘 켜요. safe는 권하는 설정, open은 다 열어 둔 설정
+name: net3106
+x-app: &app
+  image: eclipse-temurin:25
+  command: java -Xmx256m -jar /app/app.jar
+  volumes: ["./app/target:/app:ro"]
+services:
+  safe: { <<: *app, environment: { PAY_KEY: "practice-key" } }
+  open: { <<: *app, environment: { PAY_KEY: "practice-key", MANAGEMENT_SERVER_PORT: "8080", MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: "*", RIDE_TAG: "${RIDE_TAG:-user}", RIDE_CAP: "${RIDE_CAP:-}", SPRING_PROFILES_ACTIVE: "${RIDE_PROFILE:-}" } }
+  me: { image: "python:3.13-alpine", command: sleep infinity, init: true, volumes: [".:/w:ro"] }

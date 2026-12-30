@@ -1,0 +1,23 @@
+# 감시하는 실습 상자. 대여와 결제 앱, DB, 앞문 하나를 프로메테우스와 Jaeger가 지켜봐요
+name: net31
+x-app: &app
+  image: eclipse-temurin:25
+  command: java -Xmx256m -jar /app/app.jar
+  volumes: ["./app/target:/app:ro"]
+  depends_on: [db]
+services:
+  front: { image: "nginx:1.30", volumes: ["./nginx.conf:/etc/nginx/nginx.conf:ro"], depends_on: [rental], ports: ["127.0.0.1:8031:80"] }
+  rental: { <<: *app, environment: { ROLE: rental }, cap_add: [NET_ADMIN] }
+  pay: { <<: *app, environment: { ROLE: pay }, cap_add: [NET_ADMIN] }
+  db:
+    image: mariadb:11.8
+    environment: { MARIADB_DATABASE: shop, MARIADB_USER: shop, MARIADB_PASSWORD: practice, MARIADB_RANDOM_ROOT_PASSWORD: "1" }
+    volumes: ["./db.sql:/docker-entrypoint-initdb.d/db.sql:ro"]
+  node:                                       # 대여 앱과 같은 네트워크에서, 그 리눅스의 네트워크 숫자를 내보내요
+    image: prom/node-exporter:v1.13.1
+    network_mode: service:rental
+    command: --collector.disable-defaults --collector.netdev --collector.netstat --collector.sockstat --collector.tcpstat --collector.softnet --collector.qdisc --collector.netstat.fields=.*
+  blackbox: { image: "prom/blackbox-exporter:v0.30.0" }
+  prom: { image: "prom/prometheus:v3.17.0", volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro"], ports: ["127.0.0.1:9090:9090"] }
+  jaeger: { image: "jaegertracing/jaeger:2.23.0", ports: ["127.0.0.1:16686:16686"] }
+  me: { image: "python:3.13-alpine", command: sleep infinity, init: true, volumes: [".:/w:ro"] }

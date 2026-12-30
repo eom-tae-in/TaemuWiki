@@ -1,0 +1,10 @@
+# 바깥에서 재 보기 위한 것들: 인증서가 있는 문, 일부러 느린 DNS, 그 DNS를 쓰는 탐침
+services:
+  tls:
+    image: nginx:1.30
+    volumes: ["../31-04/tls.conf:/etc/nginx/nginx.conf:ro"]
+    command: sh -c 'openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 30 -subj /CN=shop.example -keyout /tmp/k.pem -out /tmp/c.pem 2>/dev/null; exec nginx -g "daemon off;"'
+    depends_on: [front]
+  dns: { image: "python:3.13-alpine", command: python3 -u /x/dns.py, volumes: ["../31-04:/x:ro"], networks: { default: { ipv4_address: 172.28.91.53 } }, environment: { DELAY: "0.3" }, depends_on: [tls] }
+  probe: { image: "prom/blackbox-exporter:v0.30.0", dns: [172.28.91.53], command: --config.file=/x/probe.yml, volumes: ["../31-04:/x:ro"], depends_on: [dns] }
+networks: { default: { ipam: { config: [{ subnet: 172.28.91.0/24 }] } } }

@@ -1,0 +1,16 @@
+# 앱의 로그를 JSON으로 바꾸고, 톰캣이 요청마다 받은 때와 걸린 시간을 한 줄씩 적게 해요
+x-env: &env
+  LOGGING_STRUCTURED_FORMAT_CONSOLE: logstash
+  SERVER_TOMCAT_THREADS_MAX: "${THREADS:-200}"
+  SERVER_TOMCAT_ACCESSLOG_ENABLED: "true"
+  SERVER_TOMCAT_ACCESSLOG_DIRECTORY: /dev
+  SERVER_TOMCAT_ACCESSLOG_PREFIX: stdout
+  SERVER_TOMCAT_ACCESSLOG_SUFFIX: ""
+  SERVER_TOMCAT_ACCESSLOG_FILE_DATE_FORMAT: ""
+  SERVER_TOMCAT_ACCESSLOG_BUFFERED: "false"
+  SERVER_TOMCAT_ACCESSLOG_PATTERN: '{"access":"%{traceparent}i","path":"%U","status":%s,"begin":%{begin:msec}t,"took":%{ms}T}'
+services:
+  front: { volumes: ["../31-08/nginx.conf:/etc/nginx/nginx.conf:ro"] }
+  rental: { environment: { <<: *env, ROLE: rental } }
+  pay: { environment: { <<: *env, ROLE: pay } }
+  me: { volumes: ["../31-08:/x:ro"] }

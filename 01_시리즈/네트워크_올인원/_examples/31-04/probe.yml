@@ -1,0 +1,4 @@
+modules:
+  shop:
+    prober: http
+    http: { preferred_ip_protocol: ip4, tls_config: { insecure_skip_verify: true } }      # 실습의 인증서는 스스로 서명한 것이라 확인을 끔. 실제로는 쓰지 않아요

@@ -1,0 +1,5 @@
+services:
+  prom: { volumes: ["../31-10/prometheus.yml:/etc/prometheus/prometheus.yml:ro", "../31-10/rules.yml:/etc/prometheus/rules.yml:ro"] }
+  node: { command: "--collector.disable-defaults --collector.cpu" }                  # 서버 전체의 CPU를 내보내요
+  alert: { image: "prom/alertmanager:v0.35.1", command: "--config.file=/etc/am/${SEND:-plain}.yml", volumes: ["../31-10:/etc/am:ro"], ports: ["127.0.0.1:9093:9093"] }
+  page: { image: "python:3.13-alpine", command: python3 /w/page.py, init: true, volumes: ["../31-10:/w:ro"] }
