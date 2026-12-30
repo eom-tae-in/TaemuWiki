@@ -1,0 +1,21 @@
+# PART 08의 실습망이에요. 서버 하나에 클라이언트 둘이 접속해요. 00-04에서 만든 netlab:1 이미지를 써요.
+name: net0801
+services:
+  server:
+    image: netlab:1
+    command: sleep infinity
+    init: true
+    networks: { lab: { ipv4_address: 172.28.59.80 } }
+  client:
+    image: netlab:1
+    command: sleep infinity
+    init: true
+    networks: { lab: { ipv4_address: 172.28.59.10 } }
+  client2:
+    image: netlab:1
+    command: sleep infinity
+    init: true
+    networks: { lab: { ipv4_address: 172.28.59.11 } }
+networks:
+  lab:
+    ipam: { config: [ { subnet: 172.28.59.0/24 } ] }
