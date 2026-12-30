@@ -1,0 +1,53 @@
+# PART 09의 실습망이에요. a와 b 사이의 회선(link)이 지연, 유실, 속도 제한을 만들어요.
+#   a 10.99.0.10  ──  link  ──  b 10.99.0.80
+# 커널에 netem 기능이 없어도 되게, 패킷을 UDP에 담아 Link.java로 보내는 방식이에요. 실습 명령은 10.99.0.x 주소를 써요.
+name: net0901
+x-host: &host
+  image: netlab:1
+  init: true
+  cap_add: [NET_ADMIN]
+  devices: [/dev/net/tun]
+  sysctls: { net.ipv4.ip_forward: 0 }                # 없는 주소로 온 패킷을 되돌려 보내지 않게 해요
+  environment: { CC: "${CC:-cubic}" }                # 혼잡 제어는 컴퓨터마다 기본값이 달라서 정해 둬요. 바꾸려면 CC=bbr docker compose up -d
+  volumes: [./:/w:ro, ../:/ex:ro]
+services:
+  link:
+    image: eclipse-temurin:25-jdk
+    init: true
+    command: java /w/Link.java 172.28.60.10 172.28.60.80
+    volumes: [./:/w:ro, ../:/ex:ro]
+    networks: { lab: { ipv4_address: 172.28.60.2 } }
+  a:
+    <<: *host
+    command: sh /w/host.sh 10.99.0.10
+    networks: { lab: { ipv4_address: 172.28.60.10 } }
+  b:
+    <<: *host
+    command: sh /w/host.sh 10.99.0.80
+    sysctls:
+      net.ipv4.ip_forward: 0
+      net.ipv4.tcp_fastopen: 3                                         # 3 = 클라이언트와 서버 양쪽의 TFO를 켜요 (09-17)
+      net.ipv4.tcp_slow_start_after_idle: ${IDLE_RESET:-1}             # 기본값은 1이에요. 09-17에서 0과 비교해요
+    networks: { lab: { ipv4_address: 172.28.60.80 } }
+  java-a:                                          # a의 네트워크를 함께 쓰는 자바 실행 환경
+    image: eclipse-temurin:25-jdk
+    init: true
+    command: sleep infinity
+    network_mode: service:a
+    volumes: [../:/ex:ro]
+  java-b:
+    image: eclipse-temurin:25-jdk
+    init: true
+    command: sleep infinity
+    network_mode: service:b
+    volumes: [../:/ex:ro]
+  nginx:                                           # 09-17에서만 써요: docker compose --profile tfo up -d
+    image: nginx:1.29
+    profiles: [tfo]
+    network_mode: service:b
+    command: sh -c "head -c 300000 /dev/zero > /tmp/big && exec nginx -g 'daemon off;'"
+    volumes: [../09-17/nginx.conf:/etc/nginx/nginx.conf:ro]
+networks:
+  lab:
+    driver_opts: { com.docker.network.driver.mtu: 1600 }      # UDP에 담아도 1500바이트가 그대로 지나가게 해요
+    ipam: { config: [ { subnet: 172.28.60.0/24 } ] }
