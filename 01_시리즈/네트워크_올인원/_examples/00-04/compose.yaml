@@ -1,0 +1,25 @@
+# 두 컨테이너가 같은 네트워크(172.28.0.0/24)에 붙은 실습 환경
+# 172.28.0.0/24는 문서용으로 예약된 주소라 실제 서비스와 겹치지 않아요
+name: netlab
+
+services:
+  client:
+    build: .
+    image: netlab:1
+    hostname: client
+    cap_add: [NET_ADMIN]        # tc로 속도를 제한하는 실습에 필요해요
+    networks:
+      lab: { ipv4_address: 172.28.0.10 }
+  server:
+    image: netlab:1
+    depends_on: [client]
+    hostname: server
+    cap_add: [NET_ADMIN]
+    networks:
+      lab: { ipv4_address: 172.28.0.20 }
+
+networks:
+  lab:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
