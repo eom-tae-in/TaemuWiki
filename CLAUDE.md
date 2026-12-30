@@ -7,7 +7,7 @@
 ```text
 TaemuWiki/
 ├── 00_TaemuWiki_홈.md    대시보드 (시리즈 · 분야별 보기 · 경험 표)
-├── 01_시리즈/             처음부터 끝까지 쓴 책: 자바_올인원 · 스프링_올인원 · 프론트엔드_기초 · 코틀린_올인원 · Concurrency_Data_Consistency_A_to_Z · Testing_Engineering_A_to_Z · Redis_A_to_Z · Kafka_A_to_Z · Software_Architecture_A_to_Z · Auth_Security_A_to_Z · Infra_DevOps_A_to_Z · AI_엔지니어링_올인원 · CS_A_to_Z · JPA_ORM_A_to_Z · Database_SQL_A_to_Z · System_Design_A_to_Z
+├── 01_시리즈/             처음부터 끝까지 쓴 책: 자바_올인원 · 스프링_올인원 · 프론트엔드_기초 · 코틀린_올인원 · 네트워크_올인원 · Concurrency_Data_Consistency_A_to_Z · Testing_Engineering_A_to_Z · Redis_A_to_Z · Kafka_A_to_Z · Software_Architecture_A_to_Z · Auth_Security_A_to_Z · Infra_DevOps_A_to_Z · AI_엔지니어링_올인원 · CS_A_to_Z · JPA_ORM_A_to_Z · Database_SQL_A_to_Z · System_Design_A_to_Z
 ├── 02_지식/               한 편짜리 개념·사용법, 분야 폴더별: 웹/ · 데이터베이스/ …
 ├── 03_경험/               직접 겪은 일: 프로젝트/ · 트러블슈팅/ · 면접/
 └── 99_가이드/             사용법 · 작성 규칙 · 템플릿 · 보기 설정
@@ -31,6 +31,7 @@ TaemuWiki/
    - 스프링 올인원: `01_시리즈/스프링_올인원/_작성가이드.md`, `_templates/챕터_템플릿.md`
    - 프론트엔드 기초: 따로 없음, 기존 장의 형식을 따름
    - 코틀린 올인원: `01_시리즈/코틀린_올인원/_설계문서/코틀린_작성_규칙.md`, `코틀린_집필_절차.md`, `코틀린_도구_사용법.md`
+   - 네트워크 올인원: `01_시리즈/네트워크_올인원/_설계문서/네트워크_작성_규칙.md`, `네트워크_확정_목차.md`, `네트워크_진행_기록.md`
    - 동시성 & 데이터 정합성 A to Z: `01_시리즈/Concurrency_Data_Consistency_A_to_Z/_설계문서/CC_작성_규칙.md`, `CC_집필_인계.md`
    - 테스트 엔지니어링 A to Z: `01_시리즈/Testing_Engineering_A_to_Z/_설계문서/TE_작성_규칙.md`, `TE_집필_인계.md`
    - Redis A to Z: `01_시리즈/Redis_A_to_Z/_설계문서/RD_작성_규칙.md`, `RD_집필_인계.md`
@@ -54,6 +55,7 @@ TaemuWiki/
 - 자바 홈(`00-00_자바_올인원_홈.md`)과 파트 지도(`NN-00_..._지도.md`)는 `build_maps.py`가 덮어써요. 직접 고치지 말고 노트를 쓴 뒤 스크립트를 실행해요
 - 스프링 전체 지도의 완료 수, 파트 개요의 ✅, 부록 `99-01`~`99-03`은 `python3 .tools/sync.py`(시리즈의 `.tools/`)가 덮어써요. 장을 쓴 뒤 `check.py`와 `sync.py`를 실행해요
 - 코틀린 홈(`00-00_코틀린_올인원_홈.md`)과 파트 지도는 `npm run maps`(시리즈의 `.tools/`)가 덮어써요. 노트를 고친 뒤 `npm run sync && npm run check`를 실행해요. 도구와 `node_modules`는 숨김 폴더 `.tools/`에 있어요
+- 네트워크 올인원의 파트 지도, 홈의 파트 표, 참고 자료와 실습 목록, `통합본/`은 `network_tools.py`가 덮어써요. 노트를 고친 뒤 시리즈 폴더에서 `python3 _설계문서/도구/network_tools.py`에 `sync`, `book`, `check`를 차례로 붙여 실행해요
 - 동시성 & 데이터 정합성 A to Z의 본문 코드와 실행 결과, 올인원 합본은 `_설계문서/cc_book.py`가 덮어써요. 노트를 고친 뒤 시리즈 폴더에서 `python3 -I _설계문서/cc_book.py all`을 실행해요
 - 테스트 엔지니어링 A to Z의 본문 코드와 실행 결과, 올인원 합본은 `_설계문서/te_book.py`가 덮어써요. 노트를 고친 뒤 시리즈 폴더에서 `python3 -I _설계문서/te_book.py all`을 실행해요
 - Redis A to Z의 본문 코드와 실행 결과, 올인원 합본은 `_설계문서/rd_book.py`가 덮어써요. 노트를 고친 뒤 시리즈 폴더에서 `python3 -I _설계문서/rd_book.py all`을 실행해요
