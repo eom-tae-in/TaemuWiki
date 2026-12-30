@@ -1,0 +1,34 @@
+# 서로 직접 닿지 못하는 두 망. 가운데(mid)만 양쪽에 붙어 있어요
+name: rtc
+services:
+  mid:                                   # 시그널링: 19-03의 채팅 앱을 그대로 써요
+    image: netlab-c:1
+    container_name: mid
+    init: true
+    command: java -jar /ex/19-03/chat/target/app.jar --max=65536
+    volumes: ["..:/ex:ro"]
+    networks: { home: { ipv4_address: 172.28.76.5 }, office: { ipv4_address: 172.28.77.5 } }
+  turn:                                  # STUN과 TURN. 비밀번호는 연습용이에요
+    image: coturn/coturn:4.9
+    container_name: turn
+    network_mode: service:mid
+    command: -n --log-file=stdout --simple-log --lt-cred-mech --user=lab:only-for-lab --realm=lab
+  mina: &guest
+    image: netlab-browser:1
+    container_name: mina
+    init: true
+    shm_size: 1g
+    command: sleep infinity
+    volumes: ["..:/ex:ro", "../14-01/see.mjs:/lab/see.mjs:ro"]
+    networks: { home: { ipv4_address: 172.28.76.10 } }
+  jun:                                   # mina와 같은 망
+    <<: *guest
+    container_name: jun
+    networks: { home: { ipv4_address: 172.28.76.20 } }
+  boss:                                  # 다른 망
+    <<: *guest
+    container_name: boss
+    networks: { office: { ipv4_address: 172.28.77.20 } }
+networks:
+  home: { ipam: { config: [{ subnet: 172.28.76.0/24 }] } }
+  office: { ipam: { config: [{ subnet: 172.28.77.0/24 }] } }
