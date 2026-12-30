@@ -1,0 +1,35 @@
+# 01-09 실습: 집(노트북, 휴대전화), 공유기, 인터넷 쪽 서버예요. 공유기의 나가는 쪽을 느리게 만들어요.
+# 00-04에서 만든 netlab:1 이미지를 써요.
+name: net0109
+
+x-node: &node
+  image: netlab:1
+  cap_add: [NET_ADMIN]
+# Docker의 네트워크 사이 접근 보호를 이 실습에서만 꺼요. 이유는 01-01 실습에 있어요.
+x-net: &net
+  driver_opts:
+    com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected
+
+services:
+  pc:
+    <<: *node
+    command: ["sh", "-c", "ip route replace default via 172.28.9.2; exec sleep infinity"]
+    networks: { home: { ipv4_address: 172.28.9.10 } }
+  phone:
+    <<: *node
+    command: ["sh", "-c", "ip route replace default via 172.28.9.2; exec sleep infinity"]
+    networks: { home: { ipv4_address: 172.28.9.11 } }
+  router:
+    <<: *node
+    sysctls: { net.ipv4.ip_forward: 1 }
+    networks:
+      home: { ipv4_address: 172.28.9.2 }
+      internet: { ipv4_address: 172.28.10.2 }
+  server:
+    <<: *node
+    command: ["sh", "-c", "ip route replace default via 172.28.10.2; exec iperf3 -s"]
+    networks: { internet: { ipv4_address: 172.28.10.20 } }
+
+networks:
+  home: { <<: *net, ipam: { config: [{ subnet: 172.28.9.0/24 }] } }
+  internet: { <<: *net, ipam: { config: [{ subnet: 172.28.10.0/24 }] } }

@@ -1,0 +1,42 @@
+# 01-04 실습: 집, 통신사, 데이터센터를 라우터 두 대로 이은 작은 인터넷이에요.
+# 00-04에서 만든 netlab:1 이미지를 써요. PC와 서버 사이에 라우터가 두 대 있어요.
+name: net0104
+
+x-node: &node
+  image: netlab:1
+  cap_add: [NET_ADMIN]
+# Docker의 네트워크 사이 접근 보호를 이 실습에서만 꺼요. 이유는 01-01 실습에 있어요.
+x-net: &net
+  driver_opts:
+    com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected
+
+services:
+  pc:
+    <<: *node
+    command: ["sh", "-c", "ip route replace default via 172.28.4.2; exec sleep infinity"]
+    networks:
+      home: { ipv4_address: 172.28.4.10 }
+  home-router:
+    <<: *node
+    sysctls: { net.ipv4.ip_forward: 1 }
+    command: ["sh", "-c", "ip route replace default via 172.28.5.3; exec sleep infinity"]
+    networks:
+      home: { ipv4_address: 172.28.4.2 }
+      isp: { ipv4_address: 172.28.5.2 }
+  isp-router:
+    <<: *node
+    sysctls: { net.ipv4.ip_forward: 1 }
+    command: ["sh", "-c", "ip route replace default via 172.28.5.2; exec sleep infinity"]
+    networks:
+      isp: { ipv4_address: 172.28.5.3 }
+      datacenter: { ipv4_address: 172.28.6.3 }
+  server:
+    <<: *node
+    command: ["sh", "-c", "ip route replace default via 172.28.6.3; exec sleep infinity"]
+    networks:
+      datacenter: { ipv4_address: 172.28.6.20 }
+
+networks:
+  home: { <<: *net, ipam: { config: [{ subnet: 172.28.4.0/24 }] } }
+  isp: { <<: *net, ipam: { config: [{ subnet: 172.28.5.0/24 }] } }
+  datacenter: { <<: *net, ipam: { config: [{ subnet: 172.28.6.0/24 }] } }

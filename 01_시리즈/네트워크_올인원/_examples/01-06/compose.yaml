@@ -1,0 +1,25 @@
+# 01-06 실습: 한 네트워크에 보내는 컴퓨터 1대와 받는 컴퓨터 3대가 있어요.
+# 00-04에서 만든 netlab:1 이미지를 써요.
+name: net0106
+
+x-node: &node
+  image: netlab:1
+  cap_add: [NET_ADMIN]
+
+services:
+  sender:
+    <<: *node
+    networks: { lab: { ipv4_address: 172.28.7.10 } }
+  r1:
+    <<: *node
+    networks: { lab: { ipv4_address: 172.28.7.21 } }
+  r2:
+    <<: *node
+    networks: { lab: { ipv4_address: 172.28.7.22 } }
+  r3:
+    <<: *node
+    networks: { lab: { ipv4_address: 172.28.7.23 } }
+
+networks:
+  lab:
+    ipam: { config: [{ subnet: 172.28.7.0/24 }] }

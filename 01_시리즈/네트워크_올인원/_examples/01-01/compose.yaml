@@ -1,0 +1,43 @@
+# 01-01 실습: 서로 다른 두 네트워크를 라우터 한 대로 이어요.
+# 00-04에서 만든 netlab:1 이미지를 써요.
+name: net0101
+
+x-node: &node
+  image: netlab:1
+  cap_add: [NET_ADMIN]        # 경로를 바꿀 권한 (실습용)
+  # Docker가 넣어 준 기본 경로를 지워서 옆 네트워크로 가는 길이 없는 상태로 시작해요
+  command: ["sh", "-c", "ip route del default; exec sleep infinity"]
+
+services:
+  pc:
+    <<: *node
+    hostname: pc
+    networks:
+      home: { ipv4_address: 172.28.1.10 }
+  router:
+    <<: *node
+    hostname: router
+    sysctls:
+      net.ipv4.ip_forward: 1  # 자기 앞으로 오지 않은 패킷을 다른 쪽으로 넘겨요
+    networks:
+      home: { ipv4_address: 172.28.1.2 }
+      office: { ipv4_address: 172.28.2.2 }
+  server:
+    <<: *node
+    hostname: server
+    networks:
+      office: { ipv4_address: 172.28.2.20 }
+
+# Docker는 다른 네트워크에서 컨테이너 주소로 바로 오는 패킷을 막아요.
+# 실습 라우터를 거친 패킷도 막히므로 이 실습에서만 그 보호를 꺼요.
+x-net: &net
+  driver_opts:
+    com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected
+
+networks:
+  home:
+    <<: *net
+    ipam: { config: [{ subnet: 172.28.1.0/24 }] }
+  office:
+    <<: *net
+    ipam: { config: [{ subnet: 172.28.2.0/24 }] }
