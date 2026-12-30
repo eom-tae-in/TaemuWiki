@@ -1,0 +1,23 @@
+name: net0307
+
+# phone의 IP를 바꿔서 Wi-Fi에서 이동통신으로 옮겨 가는 순간을 흉내 내요.
+services:
+  phone:
+    image: netlab:1
+    hostname: phone
+    cap_add: [NET_ADMIN]
+    networks:
+      lab: { ipv4_address: 172.28.16.10 }
+  server:
+    image: netlab:1
+    hostname: server
+    cap_add: [NET_ADMIN]
+    command: ["socat", "-d", "TCP-LISTEN:9000,reuseaddr,fork", "EXEC:cat"]
+    networks:
+      lab: { ipv4_address: 172.28.16.20 }
+
+networks:
+  lab:
+    ipam:
+      config:
+        - subnet: 172.28.16.0/24
