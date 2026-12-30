@@ -1,0 +1,23 @@
+{
+  "name": "첫 설계",
+  "subnets": {
+    "public-a": {"kind": "public", "az": "a", "default": "igw"},
+    "public-c": {"kind": "public", "az": "c", "default": "igw"},
+    "app-a": {"kind": "app", "az": "a", "default": "nat-a"},
+    "app-c": {"kind": "app", "az": "c", "default": "nat-a"},
+    "data-a": {"kind": "data", "az": "a", "default": "nat-a"},
+    "data-c": {"kind": "data", "az": "c"}
+  },
+  "nats": {"nat-a": "public-a"},
+  "endpoints": [],
+  "s3_gb_per_day": 200,
+  "groups": {
+    "lb-sg": {"for": "lb", "in": {"443": "0.0.0.0/0"}},
+    "app-sg": {"for": "app", "in": {"8080": "lb-sg"}},
+    "data-sg": {"for": "db", "in": {"3306": "10.0.0.0/16"}}
+  },
+  "acls": {"data-acl": {"in": [[3306, 3306]], "out": [[32768, 61000]]}},
+  "lb": {"kind": "alb", "idle": 60},
+  "k8s": {"max_pods": 20, "pool": 10, "readiness": true, "pre_stop": 0, "app_idle": 60, "route_by_path": true},
+  "db": {"max_connections": 150, "reserved": 10}
+}

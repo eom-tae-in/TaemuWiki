@@ -1,0 +1,68 @@
+{
+  "name": "고친 설계",
+  "subnets": {
+    "public-a": {"kind": "public", "az": "a", "default": "igw"},
+    "public-c": {"kind": "public", "az": "c", "default": "igw"},
+    "app-a": {"kind": "app", "az": "a", "default": "nat-a"},
+    "app-c": {"kind": "app", "az": "c", "default": "nat-c"},
+    "data-a": {"kind": "data", "az": "a"},
+    "data-c": {"kind": "data", "az": "c"}
+  },
+  "nats": {
+    "nat-a": "public-a",
+    "nat-c": "public-c"
+  },
+  "endpoints": [
+    "s3"
+  ],
+  "s3_gb_per_day": 200,
+  "groups": {
+    "lb-sg": {
+      "for": "lb",
+      "in": {
+        "443": "0.0.0.0/0"
+      }
+    },
+    "app-sg": {
+      "for": "app",
+      "in": {
+        "8080": "lb-sg"
+      }
+    },
+    "data-sg": {
+      "for": "db",
+      "in": {
+        "3306": "app-sg"
+      }
+    }
+  },
+  "acls": {
+    "data-acl": {
+      "in": [
+        [
+          3306,
+          3306
+        ]
+      ],
+      "out": [
+        [
+          1024,
+          65535
+        ]
+      ]
+    }
+  },
+  "lb": {"kind": "alb", "idle": 60},
+  "k8s": {
+    "max_pods": 20,
+    "pool": 6,
+    "readiness": true,
+    "pre_stop": 10,
+    "app_idle": 75,
+    "route_by_path": true
+  },
+  "db": {
+    "max_connections": 150,
+    "reserved": 10
+  }
+}
