@@ -1,0 +1,16 @@
+# 주소는 모두 밖에서 받아요. 안 주면 내 컴퓨터(localhost)예요
+spring:
+  datasource:
+    url: jdbc:mariadb://${DB_HOST:localhost}:${DB_PORT:3306}/shop
+    username: shop
+    password: ${DB_PASSWORD:shop}
+  data:
+    redis: { host: "${REDIS_HOST:localhost}", port: "${REDIS_PORT:6379}" }
+  kafka:
+    bootstrap-servers: ${KAFKA_SERVERS:localhost:29092}
+    consumer: { auto-offset-reset: earliest }   # 처음 읽는 묶음이면 맨 앞부터
+  sql:
+    init: { mode: always }        # 켤 때 schema.sql을 돌려요. DB가 없으면 앱이 못 켜져요
+management:
+  endpoint:
+    health: { probes: { enabled: true }, show-details: always }

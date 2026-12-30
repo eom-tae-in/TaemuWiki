@@ -1,0 +1,6 @@
+# 준비를 안 기다리고 켜요. DB는 5초 늦게 켜지게 해서 느린 날을 흉내 내요.  docker compose -f compose.yaml -f nowait.yaml up -d
+services:
+  api:
+    depends_on: !override [db, redis, kafka]
+  db:
+    command: sh -c 'sleep 5; exec docker-entrypoint.sh mariadbd'
