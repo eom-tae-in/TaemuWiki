@@ -1,0 +1,45 @@
+# 같은 네트워크의 통신과 라우터를 거치는 통신에서 MAC 주소를 비교해요.
+name: net0412
+
+x-node: &node
+  image: netlab:1
+  cap_add: [NET_ADMIN]
+
+services:
+  pc:
+    <<: *node
+    hostname: pc
+    command: ["sh", "-c", "ip route replace default via 172.28.21.2; exec sleep infinity"]
+    networks:
+      home: { ipv4_address: 172.28.21.10, mac_address: "00:00:5e:00:53:10" }
+  phone:
+    <<: *node
+    hostname: phone
+    networks:
+      home: { ipv4_address: 172.28.21.11, mac_address: "00:00:5e:00:53:11" }
+  router:
+    <<: *node
+    hostname: router
+    sysctls:
+      net.ipv4.ip_forward: 1
+    networks:
+      home:   { ipv4_address: 172.28.21.2, mac_address: "00:00:5e:00:53:01", interface_name: eth0 }
+      server: { ipv4_address: 172.28.22.2, mac_address: "00:00:5e:00:53:02", interface_name: eth1 }
+  server:
+    <<: *node
+    hostname: server
+    command: ["sh", "-c", "ip route replace default via 172.28.22.2; exec sleep infinity"]
+    networks:
+      server: { ipv4_address: 172.28.22.20, mac_address: "00:00:5e:00:53:20" }
+
+x-net: &net
+  driver_opts:
+    com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected   # 실습 라우터를 거친 패킷을 Docker가 막지 않게 해요
+
+networks:
+  home:
+    <<: *net
+    ipam: { config: [{ subnet: 172.28.21.0/24 }] }
+  server:
+    <<: *net
+    ipam: { config: [{ subnet: 172.28.22.0/24 }] }
