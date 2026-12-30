@@ -1,0 +1,18 @@
+# 0-RTT로 온 주문을 425로 돌려보내는지 봐요. 먼저 target/app.jar를 만들어요
+services:
+  app:
+    image: eclipse-temurin:25-jdk
+    command: java -jar /w/target/app.jar
+    volumes: [".:/w:ro"]
+  web:
+    image: nginx:1.29
+    command: >
+      sh -c "openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 1
+      -subj /CN=lab -keyout /tmp/lab.key -out /tmp/lab.crt 2> /dev/null
+      && nginx -g 'daemon off;'"
+    volumes: ["./nginx.conf:/etc/nginx/conf.d/default.conf:ro"]
+    depends_on: [app]
+networks:
+  default:
+    ipam:
+      config: [{ subnet: 172.28.61.0/24 }]

@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><title>10-04 내 브라우저 안에서 통화하고 getStats로 재요</title>
+<button id="go">통화 시작</button><pre id="out"></pre>
+<script>
+async function quality(pc) {
+  for (const s of (await pc.getStats()).values()) {
+    if (s.type !== "inbound-rtp" || s.kind !== "audio") continue;
+    const bufferMs = s.jitterBufferDelay / s.jitterBufferEmittedCount * 1000;
+    const concealed = s.concealedSamples / s.totalSamplesReceived;  // 메운 비율
+    return { received: s.packetsReceived, lost: s.packetsLost,
+             jitterMs: s.jitter * 1000, bufferMs, concealed };
+  }
+}
+// 한 페이지 안에서 두 연결이 서로 통화해요. 마이크 대신 440Hz 소리를 만들어 보내요
+async function call(log) {
+  const audio = new AudioContext(), tone = audio.createOscillator(), to = audio.createMediaStreamDestination();
+  tone.connect(to); tone.start();
+  const a = new RTCPeerConnection(), b = new RTCPeerConnection();
+  a.onicecandidate = e => e.candidate && b.addIceCandidate(e.candidate);
+  b.onicecandidate = e => e.candidate && a.addIceCandidate(e.candidate);
+  b.ontrack = e => { const s = new Audio(); s.srcObject = e.streams[0]; s.muted = true; s.play(); };
+  a.addTrack(to.stream.getTracks()[0], to.stream);
+  await a.setLocalDescription(); await b.setRemoteDescription(a.localDescription);
+  await b.setLocalDescription(); await a.setRemoteDescription(b.localDescription);
+  await new Promise(r => setTimeout(r, 5000));
+  const { received, lost, jitterMs, bufferMs, concealed } = await quality(b);
+  log("받은 패킷 " + received + "개, 잃은 패킷 " + lost + "개");
+  log("흔들림 " + jitterMs.toFixed(1) + "ms");
+  log("버퍼에서 기다린 시간 평균 " + bufferMs.toFixed(1) + "ms");
+  log("메운 소리 " + (concealed * 100).toFixed(1) + "%");
+  a.close(); b.close();
+}
+document.querySelector("#go").onclick = () => call(t => document.querySelector("#out").textContent += t + "\n");
+</script>

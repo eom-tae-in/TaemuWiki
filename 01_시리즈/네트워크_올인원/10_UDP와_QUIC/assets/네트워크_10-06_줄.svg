@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 332.0" role="img" aria-labelledby="t d" font-family="Pretendard,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif">
+<style id="pretendard">@font-face{font-family:Pretendard;font-weight:400;src:url(data:font/woff2;base64,d09GMk9UVE8AAASoAAwAAAAAB1AAAARdAAFPGgAAAAAAAAAAAAAAAAAAAAAAAAAADYdqGhwbgXocKgZgAEwBNgIkAxwEBgUGByAbdwYArgu4w2JxbyE8KIhJFVEsD7/JsI5959jgqdelb8WRZXOAgWvs3IZ5egBaOT93BuVVw84EK/dCOFh8yi+9xEquFgFQlNEdO51+L/+nAVJDW79i2X2es/lOHg5wOLCBzvQ4/25b1/E8O46TepGmcS+MAsp6cR55INbzbFtCi/nZQy6z1OgRI4LOCo6FiGT3mjN+olRHzxlX/fwipep1WsYRplwSlYgj7WaUw4x2mqEuvo1sjTZcL/4PksrAYspQN6pIrZNRyWJNekRx+jJdP0bl46tROf2SiSfipZ29cKs9cMYmpz7j8e1TC/UPuk6eVqrh4vkzJlYfPHlGKX/mS12XUY1f2dowqL6s6TEIx6Xadb7igSYY1a4weu70uUmbCqNU1B90/Sf693ugj0afdNRIPQismdadOrfr3Klzv84DGwHw8UV69R8yf3/ujSsjQ3rn8xfzHmkXaeUI+feRIyC67WN5li5dY2VdvXf8vGzobZRS4K1fx38raexPb+1vahVC9IW3GVyqVQyj0zjNktI9mN80Fiw161zTWMEfXeFeU8wEorHw1uTv1cP/4zlalMWUz3S1/br8B/14ujXfPZ5Y7aW9jX8vDEoNUVC21yufOFou9EZECscxRlKJTmu27dy6lX5l5O+LX2cV8z7l/KvIL5s0CyGg4iBGsJcz5HKe12KLLy1lsEzNm2xdLB3qVUJ2PqBJtOmmorpXsxCFlshI/2QGXCpZPtSrhahpDVaw1kRBM+2ZQ9HWuPqWmOHBM7DqQ1MmwsTFdzSe4SWnaXVWFrpGBZcJdVdri1sfYu/NgbZfpHGMYstwNqakZ2QO/T9rgWklWFtw9DrtzCJsLprCojOuCTzU+/xT7z55EQQ+7Fl7T4kUU1NfDEZfvVQz3qY/++oT8uOZ9sDueLg5mC2x3zzhf1Av7v8/uHQ4mnK3viipBS5dz+pAdMdRPW56oicPlq88eXDXktO8W3Ezt+Wdkr9qqGtVgbrjTBwMMzaCc00Rw9mcCd/LauseJVHSz4XviMsDW4aXr9zVZFFWO/9nQhQbCl1rWpUF8iDUocHw/dDYeJdITEZtq72CqHc/tBq0H81YEJUYqONq/rzWvKo1cVW7I4/ddZsAEQBgYSFYCDYeDgKElKtntevQrR9p00bPm0EaDiwRWpCp4+fMIOiBROixCovADrC4Ew7Qh1Hw2x54zPALYDi2ErBxq+Dh4mHrZR3yWdc+xQuyWG2ZCoL3siDcs0pw+4FLWvTyCpXYQn3ssuMdl1244NZxHgBHscC6y1ZrWwnXJsOx1P/c1LZf/75cotZcf1vS34Z/XL7q8U4L92C2VDS2Sj/IiVnBnEMjhBG2WtSuP525nmVq1SuftNhp9x4BpGeR6hvP/ezhU/WPxw4AeDF9xjN8dfYgBiSrKgP9oYCP1TL2T3jZEsAABvgDaYB9KT+AQ95ZttixbYBzl0n2bKY45bZxzn22QC/wAfCwASCZZCsMAA==)}@font-face{font-family:Pretendard;font-weight:700;src:url(data:font/woff2;base64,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)}</style>
+<title id="t">사진 1의 첫 조각만 사라졌을 때</title>
+<desc id="d">TCP는 세 사진이 모두 97ms까지 멈추고, QUIC은 사진 1만 88ms까지 멈추고 나머지는 36ms와 46ms부터 제때 와요</desc>
+<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FFF5F5"/><path d="M0 0V7" stroke="#E03131" stroke-width="1.6" opacity=".45"/></pattern></defs>
+<rect x="1" y="1" width="718" height="330.0" rx="16" fill="#FBFAF7" stroke="#E7E3DA" stroke-width="1.5"/>
+<rect x="146" y="58" width="357.84" height="30" rx="4" fill="url(#hatch)" stroke="#E03131" stroke-dasharray="4 3"/>
+<rect x="506.84" y="58" width="58" height="30" rx="8" fill="#FFF0E6" stroke="#E8590C" stroke-width="1.5"/>
+<rect x="581.24" y="58" width="24" height="30" rx="8" fill="#FFF0E6" stroke="#E8590C" stroke-width="1.5"/>
+<rect x="146" y="94" width="357.84" height="30" rx="4" fill="url(#hatch)" stroke="#E03131" stroke-dasharray="4 3"/>
+<rect x="506.84" y="94" width="58" height="30" rx="8" fill="#FFF0E6" stroke="#E8590C" stroke-width="1.5"/>
+<rect x="618.44" y="94" width="24" height="30" rx="8" fill="#FFF0E6" stroke="#E8590C" stroke-width="1.5"/>
+<rect x="146" y="130" width="357.84" height="30" rx="4" fill="url(#hatch)" stroke="#E03131" stroke-dasharray="4 3"/>
+<rect x="506.84" y="130" width="35" height="30" rx="8" fill="#FFF0E6" stroke="#E8590C" stroke-width="1.5"/>
+<rect x="544.04" y="130" width="24" height="30" rx="8" fill="#FFF0E6" stroke="#E8590C" stroke-width="1.5"/>
+<rect x="659.36" y="130" width="24" height="30" rx="8" fill="#FFF0E6" stroke="#E8590C" stroke-width="1.5"/>
+<path d="M24 172L696 172" stroke="#868E96" stroke-width="2" fill="none"/>
+<rect x="146" y="184" width="324.36" height="30" rx="4" fill="url(#hatch)" stroke="#E03131" stroke-dasharray="4 3"/>
+<rect x="473.36" y="184" width="58" height="30" rx="8" fill="#FFF0E6" stroke="#E8590C" stroke-width="1.5"/>
+<rect x="581.24" y="184" width="24" height="30" rx="8" fill="#FFF0E6" stroke="#E8590C" stroke-width="1.5"/>
+<rect x="279.92" y="220" width="24" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="395.24" y="220" width="24" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="506.84" y="220" width="24" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="618.44" y="220" width="24" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="317.12" y="256" width="24" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="432.44" y="256" width="24" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="544.04" y="256" width="24" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<rect x="659.36" y="256" width="24" height="30" rx="8" fill="#EBFBEE" stroke="#2B8A3E" stroke-width="1.5"/>
+<text x="24" y="40" font-size="19" fill="#1F2328" text-anchor="start" font-weight="700">사진 1의 첫 조각만 사라졌을 때</text>
+<text x="24" y="78" font-size="16" fill="#1F2328" text-anchor="start" font-weight="700">TCP</text>
+<text x="84" y="78" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">사진 1</text>
+<text x="324.92" y="78" font-size="14" fill="#C92A2A" text-anchor="middle" font-weight="700">기다림</text>
+<text x="535.84" y="77.83" font-size="14" fill="#B8440A" text-anchor="middle" font-weight="700">1~3</text>
+<text x="593.24" y="77.83" font-size="14" fill="#B8440A" text-anchor="middle" font-weight="700">4</text>
+<text x="84" y="114" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">사진 2</text>
+<text x="324.92" y="114" font-size="14" fill="#C92A2A" text-anchor="middle" font-weight="700">기다림</text>
+<text x="535.84" y="113.83" font-size="14" fill="#B8440A" text-anchor="middle" font-weight="700">1~3</text>
+<text x="630.44" y="113.83" font-size="14" fill="#B8440A" text-anchor="middle" font-weight="700">4</text>
+<text x="84" y="150" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">사진 3</text>
+<text x="324.92" y="150" font-size="14" fill="#C92A2A" text-anchor="middle" font-weight="700">기다림</text>
+<text x="524.34" y="149.83" font-size="14" fill="#B8440A" text-anchor="middle" font-weight="700">1~2</text>
+<text x="556.04" y="149.83" font-size="14" fill="#B8440A" text-anchor="middle" font-weight="700">3</text>
+<text x="671.36" y="149.83" font-size="14" fill="#B8440A" text-anchor="middle" font-weight="700">4</text>
+<text x="24" y="204" font-size="16" fill="#1F2328" text-anchor="start" font-weight="700">QUIC</text>
+<text x="84" y="204" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">사진 1</text>
+<text x="308.18" y="204" font-size="14" fill="#C92A2A" text-anchor="middle" font-weight="700">기다림</text>
+<text x="502.36" y="203.83" font-size="14" fill="#B8440A" text-anchor="middle" font-weight="700">1~3</text>
+<text x="593.24" y="203.83" font-size="14" fill="#B8440A" text-anchor="middle" font-weight="700">4</text>
+<text x="84" y="240" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">사진 2</text>
+<text x="291.92" y="239.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="407.24" y="239.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">2</text>
+<text x="518.84" y="239.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">3</text>
+<text x="630.44" y="239.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">4</text>
+<text x="84" y="276" font-size="14" fill="#1F2328" text-anchor="start" font-weight="700">사진 3</text>
+<text x="329.12" y="275.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">1</text>
+<text x="444.44" y="275.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">2</text>
+<text x="556.04" y="275.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">3</text>
+<text x="671.36" y="275.83" font-size="14" fill="#23713A" text-anchor="middle" font-weight="700">4</text>
+<text x="146" y="306" font-size="13" fill="#4B5563" text-anchor="middle">0</text>
+<text x="332" y="306" font-size="13" fill="#4B5563" text-anchor="middle">50</text>
+<text x="518" y="306" font-size="13" fill="#4B5563" text-anchor="middle">100</text>
+<text x="690" y="306" font-size="13" fill="#4B5563" text-anchor="end">145ms</text>
+</svg>
