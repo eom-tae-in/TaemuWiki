@@ -1,0 +1,48 @@
+# 02-04, 02-05 실습: 노트북 - 라우터 - 서버. 라우터 양쪽에서 같은 요청을 들여다봐요.
+# 00-04에서 만든 netlab:1 이미지를 써요.
+name: net0204
+
+x-node: &node
+  image: netlab:1
+  cap_add: [NET_ADMIN]        # 경로를 바꿀 권한 (실습용)
+
+services:
+  pc:
+    <<: *node
+    hostname: pc
+    command: ["sh", "-c", "ip route replace default via 172.28.11.2; exec sleep infinity"]
+    networks:
+      home: { ipv4_address: 172.28.11.10, mac_address: "00:00:5e:00:53:10" }
+  router:
+    <<: *node
+    hostname: router
+    sysctls:
+      net.ipv4.ip_forward: 1
+    networks:
+      home:   { ipv4_address: 172.28.11.2, mac_address: "00:00:5e:00:53:01", interface_name: eth0 }
+      server: { ipv4_address: 172.28.12.2, mac_address: "00:00:5e:00:53:02", interface_name: eth1 }
+  server:
+    <<: *node
+    hostname: server
+    # 요청을 받으면 정해진 HTTP 응답을 돌려주는 가장 작은 서버예요
+    command:
+      - sh
+      - -c
+      - |
+        ip route replace default via 172.28.12.2
+        printf 'HTTP/1.1 200 OK\r\nContent-Length: 10\r\nConnection: close\r\n\r\n{"id":123}' > /tmp/response
+        exec socat TCP-LISTEN:8080,reuseaddr,fork SYSTEM:'read line; cat /tmp/response'
+    networks:
+      server: { ipv4_address: 172.28.12.20, mac_address: "00:00:5e:00:53:20" }
+
+x-net: &net
+  driver_opts:
+    com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected   # 실습 라우터를 거친 패킷을 Docker가 막지 않게 해요
+
+networks:
+  home:
+    <<: *net
+    ipam: { config: [{ subnet: 172.28.11.0/24 }] }
+  server:
+    <<: *net
+    ipam: { config: [{ subnet: 172.28.12.0/24 }] }

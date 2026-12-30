@@ -1,0 +1,61 @@
+# 02-07 실습: 계층마다 하나씩 고장 내고 증상을 비교해요. 00-04의 netlab:1과 nginx:1.29를 써요.
+name: net0207
+
+x-node: &node
+  image: netlab:1
+  cap_add: [NET_ADMIN]        # 경로와 인터페이스를 바꿀 권한 (실습용)
+
+services:
+  pc:
+    <<: *node
+    command: ["sh", "-c", "ip route replace default via 172.28.13.2; exec sleep infinity"]
+    volumes: [certs:/certs:ro]
+    networks:
+      home: { ipv4_address: 172.28.13.10 }
+  router:
+    <<: *node
+    command: ["sh", "-c", "ip route del default; exec sleep infinity"]   # 붙어 있는 두 네트워크만 알아요
+    sysctls:
+      net.ipv4.ip_forward: 1
+    networks:
+      home:   { ipv4_address: 172.28.13.2, interface_name: eth0 }
+      office: { ipv4_address: 172.28.14.2, interface_name: eth1 }
+  server:                     # 네트워크 설정만 맡아요
+    <<: *node
+    command:
+      - sh
+      - -c
+      - |
+        ip route replace default via 172.28.14.2
+        openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 7 \
+          -subj /CN=other.example.com -keyout /certs/server.key -out /certs/server.crt 2>/dev/null
+        exec sleep infinity
+    healthcheck:              # 인증서가 만들어진 뒤에 web을 켜요
+      test: ["CMD", "test", "-s", "/certs/server.crt"]
+      interval: 1s
+    volumes: [certs:/certs]
+    networks:
+      office: { ipv4_address: 172.28.14.20 }
+  web:                        # server와 같은 네트워크 공간을 쓰는 nginx. Kubernetes의 Pod와 같은 방식이에요
+    image: nginx:1.29
+    network_mode: "service:server"
+    depends_on:
+      server: { condition: service_healthy }
+    volumes:
+      - certs:/certs:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  certs:
+
+x-net: &net
+  driver_opts:
+    com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected   # 실습 라우터를 거친 패킷을 Docker가 막지 않게 해요
+
+networks:
+  home:
+    <<: *net
+    ipam: { config: [{ subnet: 172.28.13.0/24 }] }
+  office:
+    <<: *net
+    ipam: { config: [{ subnet: 172.28.14.0/24 }] }
