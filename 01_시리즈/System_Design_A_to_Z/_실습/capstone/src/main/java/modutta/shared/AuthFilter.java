@@ -3,17 +3,21 @@ package modutta.shared;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import java.io.IOException;
-import java.util.Map;
+import java.util.*;
+import java.util.stream.Stream;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.core.MethodParameter;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.bind.support.WebDataBinderFactory;
 import org.springframework.web.context.request.NativeWebRequest;
 import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.web.method.support.*;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import org.springframework.web.util.ServletRequestPathUtils;
+import org.springframework.web.util.pattern.*;
 
-/** /v1 아래의 모든 요청에서 신분증을 확인해요. 실습용이라 토큰 표를 설정에 두었어요. */
+/** 열어 둔 주소가 아니면 모든 요청에서 신분증을 확인해요. 실습용이라 토큰 표를 설정에 두었어요. */
 @Component
 public class AuthFilter extends OncePerRequestFilter implements WebMvcConfigurer, HandlerMethodArgumentResolver {
     @ConfigurationProperties("modutta") public record Tokens(Map<String, String> tokens) {}
@@ -35,12 +39,19 @@ public class AuthFilter extends OncePerRequestFilter implements WebMvcConfigurer
         next.doFilter(q, a);
     }
     // #endregion
-    @Override protected boolean shouldNotFilter(HttpServletRequest q) { return !q.getRequestURI().startsWith("/v1/"); }
+    // 신분증 없이 여는 주소만 적고, 나머지는 모두 확인해요. 장치 보고는 신분증 대신 서명을 봐요
+    private static final List<PathPattern> OPEN = Stream.of("/actuator/**", "/internal/device/reports").map(PathPatternParser.defaultInstance::parse).toList();
+    @Override protected boolean shouldNotFilter(HttpServletRequest q) {
+        var path = ServletRequestPathUtils.parse(q).pathWithinApplication();   // 컨트롤러를 찾을 때처럼 풀어요. /%761/도 /v1/이에요
+        return OPEN.stream().anyMatch(open -> open.matches(path));
+    }
 
     // 컨트롤러가 Caller를 매개변수로 받게 해요
-    @Override public void addArgumentResolvers(java.util.List<HandlerMethodArgumentResolver> all) { all.add(this); }
+    @Override public void addArgumentResolvers(List<HandlerMethodArgumentResolver> all) { all.add(this); }
     @Override public boolean supportsParameter(MethodParameter p) { return p.getParameterType() == Caller.class; }
     @Override public Object resolveArgument(MethodParameter p, ModelAndViewContainer m, NativeWebRequest r, WebDataBinderFactory f) {
-        return r.getAttribute("caller", 0);
+        Object who = r.getAttribute("caller", 0);
+        if (who == null) throw new Problem(HttpStatus.UNAUTHORIZED, "login-required", "로그인이 필요해요", "LOGIN");   // 필터를 빠져나와도 여기서 막아요
+        return who;
     }
 }
