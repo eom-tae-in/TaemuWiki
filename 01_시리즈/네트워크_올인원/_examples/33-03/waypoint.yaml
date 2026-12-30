@@ -1,0 +1,7 @@
+# ambi 방의 요청을 읽어 줄 프록시(웨이포인트) 하나. 이스티오가 이 글을 보고 Envoy를 켜요
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata: { name: waypoint, namespace: ambi, labels: { istio.io/waypoint-for: service } }
+spec:
+  gatewayClassName: istio-waypoint
+  listeners: [{ name: mesh, port: 15008, protocol: HBONE }]

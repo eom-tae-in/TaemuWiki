@@ -1,0 +1,10 @@
+# pay가 bikes를 읽는 것(GET)만 허락해요. 누가 이 규칙을 지킬지는 맨 아래의 TARGET이 정해요
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata: { name: get-only, namespace: ambi }
+spec:
+  action: ALLOW
+  rules:
+    - from: [{ source: { principals: ["cluster.local/ns/ambi/sa/pay"] } }]
+      to: [{ operation: { methods: ["GET"] } }]
+  TARGET

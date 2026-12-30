@@ -1,0 +1,12 @@
+# 방(네임스페이스) 셋. plain은 메시 없음, side는 Pod마다 프록시, ambi는 노드마다 프록시로 쓸 거예요
+apiVersion: v1
+kind: Namespace
+metadata: { name: plain }
+---
+apiVersion: v1
+kind: Namespace
+metadata: { name: side }
+---
+apiVersion: v1
+kind: Namespace
+metadata: { name: ambi }

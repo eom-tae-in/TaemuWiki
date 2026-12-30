@@ -1,0 +1,15 @@
+# 회사 방화벽: 안에서 건 것과 그 답만 지나가요. 바깥에서 먼저 거는 것은 모두 버려요
+table inet closed
+delete table inet closed
+table inet closed {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    iifname { "in", "lo" } accept
+    ct state established,related accept
+  }
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+    iifname "in" accept
+    ct state established,related accept
+  }
+}

@@ -1,0 +1,50 @@
+# ROOM은 lib.sh가 방 이름(plain, side, ambi)으로 바꿔요. 세 방의 앱은 똑같아요
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: pay, namespace: ROOM }
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: bikes, namespace: ROOM }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: bikes, namespace: ROOM }
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: bikes } }
+  template:
+    metadata: { labels: { app: bikes } }
+    spec:
+      serviceAccountName: bikes                  # 메시는 이 이름을 신분증으로 써요
+      terminationGracePeriodSeconds: 1
+      nodeName: node2                            # 부르는 쪽과 다른 노드에 둬서 늘 선을 건너게 해요
+      containers:
+        - { name: app, image: "nginx:1.30", ports: [{ containerPort: 8080 }], volumeMounts: [{ name: conf, mountPath: /etc/nginx/conf.d }] }
+      volumes: [{ name: conf, configMap: { name: bikes } }]
+---
+apiVersion: v1
+kind: ConfigMap                                  # 불리면 제 이름만 답해요. 프록시에 드는 시간만 보려고 아주 가볍게 했어요
+metadata: { name: bikes, namespace: ROOM }
+data: { default.conf: "server { listen 8080; access_log off; keepalive_requests 1000000; location / { return 200 $hostname; } }" }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: bikes, namespace: ROOM }
+spec:
+  selector: { app: bikes }
+  ports: [{ name: http, port: 80, targetPort: 8080 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: pay, namespace: ROOM }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: pay } }
+  template:
+    metadata: { labels: { app: pay } }
+    spec:
+      serviceAccountName: pay
+      terminationGracePeriodSeconds: 1
+      nodeName: node1
+      containers: [{ name: app, image: shop:1, imagePullPolicy: IfNotPresent }]

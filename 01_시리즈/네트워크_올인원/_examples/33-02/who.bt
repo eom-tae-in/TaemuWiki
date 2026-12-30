@@ -1,0 +1,8 @@
+// who.bt    앱을 고치지 않고 커널에서 봐요: 누가, 어디로, 연결을 맺는 데 몇 ms, 얼마나 썼는지
+tracepoint:sock:inet_sock_set_state /args.protocol == 6/ {
+  if (args.newstate == 2) { @who[args.skaddr] = comm; @t[args.skaddr] = nsecs; }            // SYN을 보냄
+  if (args.oldstate == 2 && @t[args.skaddr]) {
+    printf("%-8s %s:%d  %s  %d us\n", @who[args.skaddr], ntop(args.daddr), args.dport, args.newstate == 1 ? "이어짐" : "실패  ", (nsecs - @t[args.skaddr]) / 1000);
+    delete(@t[args.skaddr]); delete(@who[args.skaddr]); }
+}
+tracepoint:tcp:tcp_retransmit_skb { printf("다시 보냄 %s:%d\n", ntop(args.daddr), args.dport); }
