@@ -1,0 +1,35 @@
+{
+  "$schema": "https://www.krakend.io/schema/v3.0/krakend.json",
+  "version": 4,
+  "port": 80,
+  "endpoints": [
+    { "endpoint": "/orders/{id}",
+      "backend": [{ "host": ["http://172.28.79.11:7200"], "url_pattern": "/orders/{id}" }] },
+
+    { "endpoint": "/home/{id}/{user}",
+      "backend": [
+        { "host": ["http://172.28.79.11:7200"], "url_pattern": "/orders/{id}" },
+        { "host": ["http://172.28.79.12:7200"], "url_pattern": "/users/{user}" }
+      ] },
+
+    { "endpoint": "/slow/{id}",
+      "backend": [{ "host": ["http://172.28.79.11:7200"], "url_pattern": "/orders/{id}?ms=6000" }] },
+
+    { "endpoint": "/slow-home/{id}/{user}",
+      "backend": [
+        { "host": ["http://172.28.79.11:7200"], "url_pattern": "/orders/{id}" },
+        { "host": ["http://172.28.79.12:7200"], "url_pattern": "/users/{user}?ms=6000" }
+      ] },
+
+    { "endpoint": "/v2/orders/{id}",
+      "timeout": "5s",
+      "output_encoding": "no-op",
+      "input_headers": ["Authorization", "X-Request-Id"],
+      "input_query_strings": ["ms"],
+      "backend": [{ "host": ["http://172.28.79.11:7200"], "url_pattern": "/orders/{id}", "encoding": "no-op" }] },
+
+    { "endpoint": "/limited/orders/{id}",
+      "extra_config": { "qos/ratelimit/router": { "client_max_rate": 5, "client_capacity": 5, "strategy": "ip" } },
+      "backend": [{ "host": ["http://172.28.79.11:7200"], "url_pattern": "/orders/{id}" }] }
+  ]
+}

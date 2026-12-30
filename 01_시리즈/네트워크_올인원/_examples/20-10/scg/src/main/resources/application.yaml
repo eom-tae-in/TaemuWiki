@@ -1,0 +1,9 @@
+server.port: 80
+spring:
+  threads.virtual.enabled: true          # 답을 기다리는 동안 OS 스레드를 붙잡지 않아요
+  cloud.gateway.server.webmvc:
+    routes:
+      - id: orders
+        uri: http://172.28.79.11:7200
+        predicates:
+          - Path=/orders/**

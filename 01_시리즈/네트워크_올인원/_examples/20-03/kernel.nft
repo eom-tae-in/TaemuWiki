@@ -1,0 +1,8 @@
+# 82번: 커널이 패킷의 목적지만 바꾸는 L4. 새 연결마다 세 서버를 돌아가며 골라요
+table ip kernel20 {
+    chain pre {
+        type nat hook prerouting priority dstnat;
+        iifname "eth0" tcp dport 82 dnat to numgen inc mod 3 map {
+            0 : 172.28.79.11 . 8080, 1 : 172.28.79.12 . 8080, 2 : 172.28.79.13 . 8080 }
+    }
+}

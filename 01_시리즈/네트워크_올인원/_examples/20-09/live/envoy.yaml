@@ -1,0 +1,27 @@
+# 서버 목록만 다른 파일(/live/servers.yaml)에서 읽어요. 그 파일이 바뀌면 저절로 다시 읽어요
+node: { id: gate, cluster: lab }
+static_resources:
+  listeners:
+  - address: { socket_address: { address: 0.0.0.0, port_value: 80 } }
+    filter_chains:
+    - filters:
+      - name: envoy.filters.network.http_connection_manager
+        typed_config:
+          "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+          stat_prefix: door
+          route_config:
+            virtual_hosts:
+            - name: all
+              domains: ["*"]
+              routes: [{ match: { prefix: "/" }, route: { cluster: web } }]
+          http_filters:
+          - name: envoy.filters.http.router
+            typed_config: { "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router }
+  clusters:
+  - name: web
+    type: EDS
+    connect_timeout: 2s
+    eds_cluster_config:
+      eds_config:
+        resource_api_version: V3
+        path_config_source: { path: /live/servers.yaml }

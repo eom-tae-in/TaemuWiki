@@ -1,0 +1,7 @@
+# 손님 망에서 서버 망으로 곧장 넘어가는 것을 막아요. 문 안의 프록시만 나갈 수 있어요
+table ip only20 {
+    chain pass {
+        type filter hook forward priority filter; policy accept;
+        iifname "eth0" oifname "eth1" ct state new reject with icmp type admin-prohibited
+    }
+}

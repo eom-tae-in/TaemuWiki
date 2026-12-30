@@ -1,0 +1,6 @@
+resources:
+- "@type": type.googleapis.com/envoy.config.endpoint.v3.ClusterLoadAssignment
+  cluster_name: web
+  endpoints:
+  - lb_endpoints:
+    - endpoint: { address: { socket_address: { address: 172.28.79.11, port_value: 8090 } } }

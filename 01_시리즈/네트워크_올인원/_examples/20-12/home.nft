@@ -1,0 +1,8 @@
+# 공유기의 주소 변환이에요. 노트북의 53124번은 본문과 맞추려고 늘 40001번으로 바꿔요. 나머지는 알아서 골라요
+table ip homenat {
+  chain postrouting {
+    type nat hook postrouting priority srcnat; policy accept;
+    oifname "eth1" tcp sport 53124 snat to 203.0.113.10:40001
+    oifname "eth1" masquerade
+  }
+}

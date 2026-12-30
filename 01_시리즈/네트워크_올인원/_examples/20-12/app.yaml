@@ -1,0 +1,15 @@
+server:
+  port: 8080
+  request.header.forwarded.strategy: web-server       # X-Forwarded-For를 읽어 손님의 주소를 정해요
+  tomcat:
+    accesslog:
+      enabled: true
+      directory: /dev
+      prefix: stdout
+      suffix: ""
+      file-date-format: ""
+      buffered: false
+      request-attributes-enabled: true
+      pattern: 'app  %{X-Request-Id}i  손님 %a  XFF [%{X-Forwarded-For}i]  %H %s  사용자 %{X-User}i  %Dµs'
+spring.main.banner-mode: "off"
+logging.level.root: warn

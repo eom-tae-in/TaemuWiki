@@ -1,0 +1,7 @@
+# 손님 망에서 온 연결의 출발지를 문의 주소로 바꿔요
+table ip nat20 {
+    chain post {
+        type nat hook postrouting priority srcnat;
+        oifname "eth1" masquerade
+    }
+}

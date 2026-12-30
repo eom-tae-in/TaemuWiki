@@ -1,0 +1,7 @@
+# NLB를 흉내 낸 문(커널). 목적지 주소만 바꾸고 손님의 주소는 그대로 둬요. AWS의 NLB가 아니에요
+table ip nlb20 {
+    chain pre {
+        type nat hook prerouting priority dstnat;
+        tcp dport 81 dnat to 172.28.79.12:8090
+    }
+}
