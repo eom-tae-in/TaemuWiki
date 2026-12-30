@@ -1,0 +1,19 @@
+// Klib ABI Dump
+// Targets: [js, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.example.stamps:stamps>
+final class com.example.stamps/StampCard { // com.example.stamps/StampCard|null[0]
+    constructor <init>(kotlin/Int) // com.example.stamps/StampCard.<init>|<init>(kotlin.Int){}[0]
+
+    final val goal // com.example.stamps/StampCard.goal|{}goal[0]
+        final fun <get-goal>(): kotlin/Int // com.example.stamps/StampCard.goal.<get-goal>|<get-goal>(){}[0]
+
+    final var count // com.example.stamps/StampCard.count|{}count[0]
+        final fun <get-count>(): kotlin/Int // com.example.stamps/StampCard.count.<get-count>|<get-count>(){}[0]
+
+    final fun stamp(): kotlin/String // com.example.stamps/StampCard.stamp|stamp(){}[0]
+}

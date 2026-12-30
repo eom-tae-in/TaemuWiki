@@ -17,9 +17,12 @@ export interface Highlight {
   kind: HighlightKind;
 }
 
-/** 타입 지식 보기: "이 줄에서 컴파일러가 아는 타입" */
+/** 타입 지식 보기: "이 줄에서 컴파일러가 아는 타입". 다른 표로 쓸 때는 caption·columns·changedLabel로 글자를 바꾼다. */
 export interface TypesView {
   type: 'types';
+  caption?: string;
+  columns?: [string, string, string];
+  changedLabel?: string;   // 달라진 줄에 붙는 표시. 없으면 '좁혀짐'
   rows: { name: string; type: string; note?: string; changed?: boolean }[];
   diagnostic?: { name: string; message: string; compiler: string };
 }
@@ -34,12 +37,31 @@ export interface MemoryView {
 /** 실행 레인 보기: 누가 실행 중인가 + 출력 + (선택) continuation 객체 */
 export interface LanesView {
   type: 'lanes';
-  lanes: { id: string; label: string; state: 'running' | 'idle' | 'waiting' | 'suspended' | 'done'; note?: string }[];
-  log: { actor: string; text: string; fresh?: boolean }[];
+  lanes: { id: string; label: string; state: 'running' | 'idle' | 'waiting' | 'suspended' | 'done'; stateText?: string; note?: string }[];   // stateText: 상태 이름 대신 보일 글자
+  log?: { actor: string; text: string; fresh?: boolean }[];   // 없으면 기록 칸을 그리지 않는다
+  logTitle?: string;       // 기록 칸의 제목. 없으면 '출력'
   machine?: { title: string; fields: { name: string; value: string; changed?: boolean }[]; chain?: string[]; note?: string };
 }
 
-export type View = TypesView | MemoryView | LanesView;
+/** 관계 그래프 보기: 위아래로 놓인 상자와 "위로 갈 수 있는" 화살표. rows[0]이 맨 위다. */
+export interface GraphView {
+  type: 'graph';
+  title: string;
+  rows: { id: string; label: string; x?: number; state?: 'active' | 'path' | 'target' | 'blocked' }[][];   // x: 가로 위치(0~1). 없으면 고르게 나눈다
+  edges: { from: string; to: string; state?: 'path' }[];
+  note?: string;
+}
+
+/** 막대 보기: 같은 단위로 잰 값 비교. 막대는 0에서 시작하고, 값은 글자로도 함께 적는다. */
+export interface BarsView {
+  type: 'bars';
+  title: string;
+  unit: string;
+  bars: { label: string; value: number; dim?: boolean }[];   // dim: 이 단계에서 견주지 않는 막대
+  note?: string;
+}
+
+export type View = TypesView | MemoryView | LanesView | GraphView | BarsView;
 
 export interface Predict {
   question: string;

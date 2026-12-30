@@ -1,0 +1,150 @@
+# 바이트코드 스냅숏: atomic-shapes
+# Kotlin 2.5.0 · JDK 21 · javap -c -p · 클래스패스 집합: default
+# 생성: _examples/verifier (BytecodeSnapshots.kt). 손으로 고치지 마세요. 상수 풀 번호는 #_로 정규화했습니다.
+
+Compiled from "VisitorCounter.kt"
+// region VisitorCounter.header
+public final class libs.VisitorCounter {
+  private volatile int inside$volatile;
+
+  private static final java.util.concurrent.atomic.AtomicIntegerFieldUpdater inside$volatile$FU;
+
+// endregion
+// region VisitorCounter.<init>
+  public libs.VisitorCounter();
+    Code:
+       0: aload_0
+       1: invokespecial #_ // Method java/lang/Object."<init>":()V
+       4: return
+
+// endregion
+// region VisitorCounter.getInside$volatile
+  private final int getInside$volatile();
+    Code:
+       0: aload_0
+       1: getfield      #_ // Field inside$volatile:I
+       4: ireturn
+
+// endregion
+// region VisitorCounter.setInside$volatile
+  private final void setInside$volatile(int);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: putfield      #_ // Field inside$volatile:I
+       5: return
+
+// endregion
+// region VisitorCounter.enter
+  public final int enter();
+    Code:
+       0: invokestatic  #_ // Method getInside$volatile$FU:()Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;
+       3: aload_0
+       4: invokevirtual #_ // Method java/util/concurrent/atomic/AtomicIntegerFieldUpdater.incrementAndGet:(Ljava/lang/Object;)I
+       7: ireturn
+
+// endregion
+// region VisitorCounter.leave
+  public final void leave();
+    Code:
+       0: aload_0
+       1: astore_1
+       2: invokestatic  #_ // Method getInside$volatile$FU:()Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;
+       5: astore_2
+       6: aload_0
+       7: astore_3
+       8: aload_2
+       9: aload_3
+      10: invokevirtual #_ // Method java/util/concurrent/atomic/AtomicIntegerFieldUpdater.get:(Ljava/lang/Object;)I
+      13: istore        4
+      15: iload         4
+      17: istore        5
+      19: iconst_0
+      20: istore        6
+      22: iload         5
+      24: ifle          34
+      27: iload         5
+      29: iconst_1
+      30: isub
+      31: goto          35
+      34: iconst_0
+      35: istore        5
+      37: aload_2
+      38: aload_3
+      39: iload         4
+      41: iload         5
+      43: invokevirtual #_ // Method java/util/concurrent/atomic/AtomicIntegerFieldUpdater.compareAndSet:(Ljava/lang/Object;II)Z
+      46: ifeq          8
+      49: goto          52
+      52: return
+
+// endregion
+// region VisitorCounter.getInside$volatile$FU
+  private static final java.util.concurrent.atomic.AtomicIntegerFieldUpdater getInside$volatile$FU();
+    Code:
+       0: getstatic     #_ // Field inside$volatile$FU:Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;
+       3: areturn
+
+// endregion
+// region VisitorCounter.update$atomicfu$ATOMIC_FIELD_UPDATER$Int
+  private final void update$atomicfu$ATOMIC_FIELD_UPDATER$Int(java.util.concurrent.atomic.AtomicIntegerFieldUpdater, java.lang.Object, kotlin.jvm.functions.Function1<? super java.lang.Integer, java.lang.Integer>);
+    Code:
+       0: aload_1
+       1: aload_2
+       2: invokevirtual #_ // Method java/util/concurrent/atomic/AtomicIntegerFieldUpdater.get:(Ljava/lang/Object;)I
+       5: istore        4
+       7: aload_3
+       8: iload         4
+      10: invokestatic  #_ // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+      13: invokeinterface #_ // InterfaceMethod kotlin/jvm/functions/Function1.invoke:(Ljava/lang/Object;)Ljava/lang/Object;
+      18: checkcast     #_ // class java/lang/Number
+      21: invokevirtual #_ // Method java/lang/Number.intValue:()I
+      24: istore        5
+      26: aload_1
+      27: aload_2
+      28: iload         4
+      30: iload         5
+      32: invokevirtual #_ // Method java/util/concurrent/atomic/AtomicIntegerFieldUpdater.compareAndSet:(Ljava/lang/Object;II)Z
+      35: ifeq          0
+      38: return
+
+// endregion
+// region VisitorCounter.<clinit>
+  static {};
+    Code:
+       0: ldc           #_ // class libs/VisitorCounter
+       2: ldc           #_ // String inside$volatile
+       4: invokestatic  #_ // Method java/util/concurrent/atomic/AtomicIntegerFieldUpdater.newUpdater:(Ljava/lang/Class;Ljava/lang/String;)Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;
+       7: putstatic     #_ // Field inside$volatile$FU:Ljava/util/concurrent/atomic/AtomicIntegerFieldUpdater;
+      10: return
+// endregion
+}
+Compiled from "VisitorCounter.kt"
+// region StandardCounter.header
+public final class libs.StandardCounter {
+  private final java.util.concurrent.atomic.AtomicInteger inside;
+
+// endregion
+// region StandardCounter.<init>
+  public libs.StandardCounter();
+    Code:
+       0: aload_0
+       1: invokespecial #_ // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: new           #_ // class java/util/concurrent/atomic/AtomicInteger
+       8: dup
+       9: iconst_0
+      10: invokespecial #_ // Method java/util/concurrent/atomic/AtomicInteger."<init>":(I)V
+      13: putfield      #_ // Field inside:Ljava/util/concurrent/atomic/AtomicInteger;
+      16: return
+
+// endregion
+// region StandardCounter.enter
+  public final int enter();
+    Code:
+       0: aload_0
+       1: getfield      #_ // Field inside:Ljava/util/concurrent/atomic/AtomicInteger;
+       4: invokestatic  #_ // Method kotlin/concurrent/atomics/AtomicsKt.incrementAndFetch:(Ljava/util/concurrent/atomic/AtomicInteger;)I
+       7: ireturn
+// endregion
+}

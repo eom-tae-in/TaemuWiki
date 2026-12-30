@@ -1,0 +1,19 @@
+id: conc-context-composition
+code: V36
+title: 컨텍스트 합치기와 물려받기
+kind: M
+learning_goal: >
+  컨텍스트가 종류마다 한 칸씩 있는 표이고, 더하면 같은 칸만 바뀌며, launch가 부모의 표를 물려받되 Job 칸은 새로 채운다는 것을
+  예측할 수 있어요.
+misconceptions:
+  - "launch(CoroutineName(…))을 쓰면 디스패처 같은 나머지는 사라진다"
+  - "자식은 부모의 Job을 그대로 쓴다"
+docs: ["26-01"]
+data: hand
+model: concept
+model_note: >
+  컨텍스트를 종류별 칸으로 그린 그림이에요. 실제 저장 방식은 칸이 아니라 이어진 객체예요. 이름과 Job의 관계는 테스트로 확인했어요.
+layers: [language]
+sources: [kotlin-docs:coroutine-context-and-dispatchers, coroutines-api:newCoroutineContext, repo:test#ContextTest]
+verified_with: { kotlin: "2.5.0", jdk: "21" }
+priority: P2

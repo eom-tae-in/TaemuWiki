@@ -1,0 +1,325 @@
+{
+  "scene": "conc-channel",
+  "source": "_examples/concurrency/src/commonMain/kotlin/conc/channels/Bakery.kt",
+  "generator": "_examples/concurrency/src/jvmMain/kotlin/conc/trace/SceneTraces.kt",
+  "verified_with": {
+    "kotlin": "2.5.0",
+    "jvm": "21"
+  },
+  "runs": {
+    "rendezvous": [
+      {
+        "text": "구움 1",
+        "line": 16,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "올림 1",
+        "line": 18,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "포장 1",
+        "line": 23,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "구움 2",
+        "line": 16,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "포장 2",
+        "line": 23,
+        "thread": "main",
+        "time": 350
+      },
+      {
+        "text": "올림 2",
+        "line": 18,
+        "thread": "main",
+        "time": 350
+      },
+      {
+        "text": "구움 3",
+        "line": 16,
+        "thread": "main",
+        "time": 450
+      },
+      {
+        "text": "포장 3",
+        "line": 23,
+        "thread": "main",
+        "time": 600
+      },
+      {
+        "text": "올림 3",
+        "line": 18,
+        "thread": "main",
+        "time": 600
+      },
+      {
+        "text": "구움 4",
+        "line": 16,
+        "thread": "main",
+        "time": 700
+      },
+      {
+        "text": "포장 4",
+        "line": 23,
+        "thread": "main",
+        "time": 850
+      },
+      {
+        "text": "올림 4",
+        "line": 18,
+        "thread": "main",
+        "time": 850
+      },
+      {
+        "text": "마감",
+        "line": 26,
+        "thread": "main",
+        "time": 1100
+      }
+    ],
+    "one": [
+      {
+        "text": "구움 1",
+        "line": 16,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "올림 1",
+        "line": 18,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "포장 1",
+        "line": 23,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "구움 2",
+        "line": 16,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "올림 2",
+        "line": 18,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "구움 3",
+        "line": 16,
+        "thread": "main",
+        "time": 300
+      },
+      {
+        "text": "포장 2",
+        "line": 23,
+        "thread": "main",
+        "time": 350
+      },
+      {
+        "text": "올림 3",
+        "line": 18,
+        "thread": "main",
+        "time": 350
+      },
+      {
+        "text": "구움 4",
+        "line": 16,
+        "thread": "main",
+        "time": 450
+      },
+      {
+        "text": "포장 3",
+        "line": 23,
+        "thread": "main",
+        "time": 600
+      },
+      {
+        "text": "올림 4",
+        "line": 18,
+        "thread": "main",
+        "time": 600
+      },
+      {
+        "text": "포장 4",
+        "line": 23,
+        "thread": "main",
+        "time": 850
+      },
+      {
+        "text": "마감",
+        "line": 26,
+        "thread": "main",
+        "time": 1100
+      }
+    ],
+    "conflated": [
+      {
+        "text": "구움 1",
+        "line": 16,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "올림 1",
+        "line": 18,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "포장 1",
+        "line": 23,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "구움 2",
+        "line": 16,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "올림 2",
+        "line": 18,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "구움 3",
+        "line": 16,
+        "thread": "main",
+        "time": 300
+      },
+      {
+        "text": "올림 3",
+        "line": 18,
+        "thread": "main",
+        "time": 300
+      },
+      {
+        "text": "포장 3",
+        "line": 23,
+        "thread": "main",
+        "time": 350
+      },
+      {
+        "text": "구움 4",
+        "line": 16,
+        "thread": "main",
+        "time": 400
+      },
+      {
+        "text": "올림 4",
+        "line": 18,
+        "thread": "main",
+        "time": 400
+      },
+      {
+        "text": "포장 4",
+        "line": 23,
+        "thread": "main",
+        "time": 600
+      },
+      {
+        "text": "마감",
+        "line": 26,
+        "thread": "main",
+        "time": 850
+      }
+    ],
+    "unlimited": [
+      {
+        "text": "구움 1",
+        "line": 16,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "올림 1",
+        "line": 18,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "포장 1",
+        "line": 23,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "구움 2",
+        "line": 16,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "올림 2",
+        "line": 18,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "구움 3",
+        "line": 16,
+        "thread": "main",
+        "time": 300
+      },
+      {
+        "text": "올림 3",
+        "line": 18,
+        "thread": "main",
+        "time": 300
+      },
+      {
+        "text": "포장 2",
+        "line": 23,
+        "thread": "main",
+        "time": 350
+      },
+      {
+        "text": "구움 4",
+        "line": 16,
+        "thread": "main",
+        "time": 400
+      },
+      {
+        "text": "올림 4",
+        "line": 18,
+        "thread": "main",
+        "time": 400
+      },
+      {
+        "text": "포장 3",
+        "line": 23,
+        "thread": "main",
+        "time": 600
+      },
+      {
+        "text": "포장 4",
+        "line": 23,
+        "thread": "main",
+        "time": 850
+      },
+      {
+        "text": "마감",
+        "line": 26,
+        "thread": "main",
+        "time": 1100
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+id: conc-cooperative-cancellation
+code: V21
+title: 취소를 부탁받은 코루틴
+kind: M
+learning_goal: >
+  취소가 실행을 끊는 명령이 아니라 표시를 남기는 부탁이라는 것, 코루틴이 중단하거나 확인하는 곳에서야 멈춘다는 것을 같은 함수의 두
+  실행으로 비교할 수 있어요.
+misconceptions:
+  - "cancel()을 부르면 그 자리에서 멈춘다"
+  - "suspend 함수라면 저절로 취소된다"
+docs: ["27-01"]
+data: trace
+model: observed
+model_note: >
+  sortPhotos를 두 번 실제로 실행한 기록이에요. 취소하는 순간을 정확히 맞추려고 코루틴이 스스로를 취소하게 했어요. 다른 코루틴이
+  취소해도 멈추는 규칙은 같아요.
+layers: [language]
+sources: [kotlin-docs:coroutines-cancellation, coroutines-api:yield, repo:test#CancelTest]
+verified_with: { kotlin: "2.5.0", jdk: "21" }
+priority: P2

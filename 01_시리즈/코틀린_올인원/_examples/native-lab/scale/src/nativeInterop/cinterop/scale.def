@@ -1,0 +1,3 @@
+headers = scale.h
+headerFilter = scale.h
+package = scale

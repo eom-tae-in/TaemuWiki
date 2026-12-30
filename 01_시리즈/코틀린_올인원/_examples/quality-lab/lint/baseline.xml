@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>MagicNumber:Order.kt:4500</ID>
+    <ID>SwallowedException:Order.kt:error: Exception</ID>
+    <ID>TooGenericExceptionCaught:Order.kt:error: Exception</ID>
+  </CurrentIssues>
+</SmellBaseline>

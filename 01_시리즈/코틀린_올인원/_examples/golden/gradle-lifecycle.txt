@@ -1,0 +1,22 @@
+## first
+① 초기화: settings.gradle.kts
+② 구성: app
+② 구성: calendar
+② 구성: app의 compile을 준비
+② 구성: calendar의 compile을 준비
+③ 실행: 달력을 컴파일
+③ 실행: 앱을 컴파일
+③ 실행: 앱을 묶기
+## cache-stored
+① 초기화: settings.gradle.kts
+② 구성: app
+② 구성: calendar
+② 구성: app의 compile을 준비
+② 구성: calendar의 compile을 준비
+③ 실행: 달력을 컴파일
+③ 실행: 앱을 컴파일
+③ 실행: 앱을 묶기
+## cache-reused
+③ 실행: 달력을 컴파일
+③ 실행: 앱을 컴파일
+③ 실행: 앱을 묶기

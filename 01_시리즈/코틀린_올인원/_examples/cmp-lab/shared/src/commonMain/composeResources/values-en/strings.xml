@@ -1,0 +1,8 @@
+<resources>
+    <string name="order_title">Order</string>
+    <string name="greeting">Welcome, %1$s</string>
+    <plurals name="cups">
+        <item quantity="one">%1$d cup</item>
+        <item quantity="other">%1$d cups</item>
+    </plurals>
+</resources>

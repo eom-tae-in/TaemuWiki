@@ -18,6 +18,7 @@ plugins {
 dependencyResolutionManagement {
     repositories {
         mavenCentral()
+        google { content { includeGroupAndSubgroups("androidx") } } // 00-offline-todo의 Room과 Compose
     }
     versionCatalogs {
         create("libs") {

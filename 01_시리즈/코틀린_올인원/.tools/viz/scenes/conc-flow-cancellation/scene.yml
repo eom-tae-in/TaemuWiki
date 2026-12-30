@@ -1,0 +1,21 @@
+id: conc-flow-cancellation
+code: V24
+title: Flow 취소와 완료
+kind: T
+learning_goal: >
+  take(2)나 화면을 닫는 일이 끝없는 흐름을 어떻게 멈추는지, 위쪽의 finally와 onCompletion이 어떤 순서로, 어떤 까닭과 함께 불리는지
+  실행 기록으로 확인하고 예측할 수 있어요.
+misconceptions:
+  - "take(2)는 두 개만 보여 줄 뿐 위쪽은 계속 돈다"
+  - "onCompletion은 정상으로 끝났을 때만 불린다"
+  - "흐름을 멈추려면 Flow 객체를 닫아야 한다"
+docs: ["29-07", "29-06"]
+data: trace
+model: observed
+model_note: >
+  두 함수를 가상 시각 위에서 실제로 실행한 기록이에요. 로그의 순서와 줄 번호는 기록 그대로예요. 연산자마다 줄을 나눠 그렸지만
+  첫째 시나리오의 코루틴은 하나예요.
+layers: [language]
+sources: [kotlin-docs:flow, coroutines-api:onCompletion, coroutines-api:take, repo:test#FlowTest]
+verified_with: { kotlin: "2.5.0", jdk: "21" }
+priority: P2

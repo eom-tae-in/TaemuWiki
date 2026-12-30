@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 노트: 46-07. 코틀린과 자바를 섞은 가장 작은 Maven 프로젝트. 실행: mvn test -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>lab</groupId>
+    <artifactId>maven-lab</artifactId>
+    <version>1.0</version>
+
+    <!-- region properties -->
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <kotlin.version>2.5.0</kotlin.version>
+    </properties>
+    <!-- endregion -->
+
+    <!-- region dependencies -->
+    <dependencies>
+        <dependency>
+            <groupId>org.jetbrains.kotlin</groupId>
+            <artifactId>kotlin-test-junit5</artifactId>
+            <version>${kotlin.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    <!-- endregion -->
+
+    <!-- region build -->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.jetbrains.kotlin</groupId>
+                <artifactId>kotlin-maven-plugin</artifactId>
+                <version>${kotlin.version}</version>
+                <extensions>true</extensions>
+            </plugin>
+        </plugins>
+    </build>
+    <!-- endregion -->
+</project>

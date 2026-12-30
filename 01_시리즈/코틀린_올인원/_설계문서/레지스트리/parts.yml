@@ -22,7 +22,7 @@
 - {nn: "19", name: 예외와_오류_모델링, area: 언어_핵심, from: [30-core/11-errors-and-exceptions], desc: "예외 처리와 오류 모델링"}
 - {nn: "20", name: 객체지향과_함수형, area: 언어_핵심, from: [30-core/12-paradigms], desc: "객체지향과 함수형 프로그래밍"}
 - {nn: "21", name: DSL과_타입_안전_빌더, area: 언어_핵심, from: [30-core/13-dsl], desc: "DSL과 타입 안전한 빌더"}
-- {nn: "22", name: 애노테이션·리플렉션·메타프로그래밍, area: 언어_핵심, from: [30-core/14-annotations-reflection-metaprogramming]}
+- {nn: "22", name: 어노테이션·리플렉션·메타프로그래밍, area: 언어_핵심, from: [30-core/14-annotations-reflection-metaprogramming]}
 - {nn: "23", name: 실험적_언어_기능, area: 언어_핵심, from: [30-core/15-language-previews], desc: "실험적·예고 언어 기능 격리 구역"}
 - {nn: "24", name: 코루틴이_필요한_이유, area: 동시성과_코루틴, from: [40-concurrency/01-why-coroutines]}
 - {nn: "25", name: 코루틴_기초, area: 동시성과_코루틴, from: [40-concurrency/02-coroutine-basics]}

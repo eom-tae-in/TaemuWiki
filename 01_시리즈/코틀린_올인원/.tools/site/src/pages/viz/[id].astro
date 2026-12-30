@@ -16,9 +16,10 @@ export function getStaticPaths() {
 }
 const { scene, docs } = Astro.props;
 const { hrefByName } = notes();
+const goalParts = scene.goal.split('`');
 ---
-<StarlightPage frontmatter={{ title: `${scene.code} · ${scene.title}`, description: scene.goal }}>
-  <p>{scene.goal}</p>
+<StarlightPage frontmatter={{ title: `${scene.code} · ${scene.title}`, description: goalParts.join('') }}>
+  <p>{goalParts.map((part, i) => (i % 2 ? <code>{part}</code> : part))}</p>
   <figure class="kai-viz"><kt-viz scene={scene.id}></kt-viz></figure>
   <p>이 시각화가 들어 있는 노트:
     {docs.map((d, i) => (

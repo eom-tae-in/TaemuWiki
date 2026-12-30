@@ -1,0 +1,7 @@
+public final class com/example/stamps/StampCard {
+	public fun <init> (I)V
+	public final fun getCount ()I
+	public final fun getGoal ()I
+	public final fun stamp ()Ljava/lang/String;
+}
+

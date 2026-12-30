@@ -1,0 +1,99 @@
+{
+  "scene": "conc-flow-cancellation",
+  "source": "_examples/concurrency/src/commonMain/kotlin/conc/flow/FlowCancelling.kt",
+  "generator": "_examples/concurrency/src/jvmMain/kotlin/conc/trace/SceneTraces.kt",
+  "verified_with": {
+    "kotlin": "2.5.0",
+    "jvm": "21"
+  },
+  "runs": {
+    "take": [
+      {
+        "text": "시계: 켬",
+        "line": 21,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "화면: 1초",
+        "line": 52,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "화면: 2초",
+        "line": 52,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "시계: 끔",
+        "line": 29,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "완료 위: 중단됨",
+        "line": 49,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "완료 아래: 정상",
+        "line": 51,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "화면: 다음 줄",
+        "line": 53,
+        "thread": "main",
+        "time": 100
+      }
+    ],
+    "leave": [
+      {
+        "text": "시계: 켬",
+        "line": 21,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "화면: 1초",
+        "line": 36,
+        "thread": "main",
+        "time": 0
+      },
+      {
+        "text": "화면: 2초",
+        "line": 36,
+        "thread": "main",
+        "time": 100
+      },
+      {
+        "text": "화면: 3초",
+        "line": 36,
+        "thread": "main",
+        "time": 200
+      },
+      {
+        "text": "바깥: 화면을 닫음",
+        "line": 38,
+        "thread": "main",
+        "time": 250
+      },
+      {
+        "text": "시계: 끔",
+        "line": 29,
+        "thread": "main",
+        "time": 250
+      },
+      {
+        "text": "바깥: 다 정리됨",
+        "line": 40,
+        "thread": "main",
+        "time": 250
+      }
+    ]
+  }
+}

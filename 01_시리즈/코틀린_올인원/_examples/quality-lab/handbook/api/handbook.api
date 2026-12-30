@@ -1,0 +1,5 @@
+public final class handbook/DiscountKt {
+	public static final fun discount (II)I
+	public static final fun splitBill (II)I
+}
+

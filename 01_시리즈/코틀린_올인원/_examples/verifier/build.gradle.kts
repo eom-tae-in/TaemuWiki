@@ -8,7 +8,20 @@ plugins {
 dependencies {
     implementation(project(":core"))
     implementation(project(":concurrency"))
+    implementation(project(":java-interop"))
+    implementation(project(":serialization"))
+    implementation(project(":libraries"))
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.kotlinx.datetime)
+    implementation(libs.jspecify)
     implementation(libs.kotlin.compiler.embeddable)
+    implementation(libs.kotlin.serialization.compiler.plugin)
+    implementation(libs.kotlin.atomicfu.compiler.plugin)
+    implementation(libs.kotlin.dataframe.compiler.plugin)
+    implementation(libs.atomicfu)
+    implementation(libs.kotlinx.collections.immutable)
+    implementation(libs.kotlinx.html)
+    implementation(libs.kotlinx.dataframe.core)
 }
 
 val kotlinVersion = libs.versions.kotlin.get()
@@ -16,18 +29,36 @@ val examplesDir = rootDir
 val legacyClasses = project(":platform-jvm").extensions
     .getByType<SourceSetContainer>()["main"].output.classesDirs
 
+fun libraryJar(prefix: String): String =
+    sourceSets["main"].runtimeClasspath.files.first { it.name.startsWith(prefix) && it.name.endsWith(".jar") }.absolutePath
+
+val compileErrorModules = listOf("core", "concurrency", "java-interop", "previews", "serialization", "datetime", "libraries", "official-tour")
+
+fun compileErrorArguments(): List<String> =
+    compileErrorModules.flatMap { listOf("--dir", examplesDir.resolve("$it/src/compileErrors/kotlin").absolutePath) } + listOf(
+        "--stdlib", libraryJar("kotlin-stdlib-$kotlinVersion"),
+        "--library", libraryJar("kotlinx-coroutines-core-jvm-"),
+        "--library", libraryJar("core-jvm"),
+        "--library", libraryJar("java-interop"),
+        "--library", libraryJar("jspecify-"),
+        "--library", libraryJar("kotlinx-serialization-core-jvm-"),
+        "--library", libraryJar("kotlinx-serialization-json-jvm-"),
+        "--library", libraryJar("kotlinx-datetime-jvm-"),
+        "--library", libraryJar("atomicfu-jvm-"),
+        "--library", libraryJar("kotlinx-collections-immutable-jvm-"),
+        "--library", libraryJar("kotlinx-html-jvm-"),
+        "--library", libraryJar("dataframe-core-"),
+        "--plugin", libraryJar("kotlin-serialization-compiler-plugin-embeddable-"),
+        "--plugin", libraryJar("kotlin-atomicfu-compiler-plugin-embeddable-"),
+        "--plugin", libraryJar("kotlin-dataframe-compiler-plugin-embeddable-"),
+    )
+
 tasks.register<JavaExec>("verifyCompileErrors") {
     group = "verification"
     description = "src/compileErrors의 각 파일이 표시한 줄에서, 표시한 진단으로만 실패하는지 확인한다"
     classpath = sourceSets["main"].runtimeClasspath
     mainClass.set("kai.verifier.CompileErrorsKt")
-    argumentProviders.add(CommandLineArgumentProvider {
-        listOf(
-            "--dir", examplesDir.resolve("core/src/compileErrors/kotlin").absolutePath,
-            "--dir", examplesDir.resolve("concurrency/src/compileErrors/kotlin").absolutePath,
-            "--stdlib", sourceSets["main"].runtimeClasspath.files.first { it.name.startsWith("kotlin-stdlib-") && it.name.endsWith(".jar") }.absolutePath,
-        )
-    })
+    argumentProviders.add(CommandLineArgumentProvider { compileErrorArguments() })
 }
 
 tasks.register<JavaExec>("writeCompileErrorReport") {
@@ -36,10 +67,7 @@ tasks.register<JavaExec>("writeCompileErrorReport") {
     classpath = sourceSets["main"].runtimeClasspath
     mainClass.set("kai.verifier.CompileErrorsKt")
     argumentProviders.add(CommandLineArgumentProvider {
-        listOf(
-            "--dir", examplesDir.resolve("core/src/compileErrors/kotlin").absolutePath,
-            "--dir", examplesDir.resolve("concurrency/src/compileErrors/kotlin").absolutePath,
-            "--stdlib", sourceSets["main"].runtimeClasspath.files.first { it.name.startsWith("kotlin-stdlib-") && it.name.endsWith(".jar") }.absolutePath,
+        compileErrorArguments() + listOf(
             "--report", examplesDir.resolve("golden/compile-errors.json").absolutePath,
             "--root", examplesDir.parentFile.absolutePath,
         )

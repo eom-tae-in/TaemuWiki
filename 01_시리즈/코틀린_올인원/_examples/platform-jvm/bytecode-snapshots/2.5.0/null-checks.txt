@@ -1,0 +1,161 @@
+# 바이트코드 스냅숏: null-checks
+# Kotlin 2.5.0 · JDK 21 · javap -c -p · 클래스패스 집합: default
+# 생성: _examples/verifier (BytecodeSnapshots.kt). 손으로 고치지 마세요. 상수 풀 번호는 #_로 정규화했습니다.
+
+Compiled from "NullChecks.kt"
+// region NullChecksKt.header
+public final class interop.compiled.NullChecksKt {
+// endregion
+// region NullChecksKt.shout
+  public static final java.lang.String shout(java.lang.String);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String text
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: invokedynamic #_ // InvokeDynamic #_:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      12: areturn
+
+// endregion
+// region NullChecksKt.shoutMaybe
+  public static final java.lang.String shoutMaybe(java.lang.String);
+    Code:
+       0: aload_0
+       1: areturn
+
+// endregion
+// region NullChecksKt.whisper
+  private static final java.lang.String whisper(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokedynamic #_ // InvokeDynamic #_:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+       6: areturn
+
+// endregion
+// region NullChecksKt.hum
+  public static final java.lang.String hum(java.lang.String);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String text
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: invokedynamic #_ // InvokeDynamic #_:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      12: areturn
+
+// endregion
+// region NullChecksKt.twice
+  public static final int twice(int);
+    Code:
+       0: iload_0
+       1: iconst_2
+       2: imul
+       3: ireturn
+
+// endregion
+// region NullChecksKt.nameLength
+  public static final int nameLength(interop.compiled.LooseMember);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String member
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: invokevirtual #_ // Method interop/compiled/LooseMember.name:()Ljava/lang/String;
+      10: dup
+      11: ldc           #_ // String name(...)
+      13: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullExpressionValue:(Ljava/lang/Object;Ljava/lang/String;)V
+      16: astore_1
+      17: aload_1
+      18: invokevirtual #_ // Method java/lang/String.length:()I
+      21: ireturn
+
+// endregion
+// region NullChecksKt.force
+  public static final java.lang.String force(java.lang.String);
+    Code:
+       0: aload_0
+       1: dup
+       2: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNull:(Ljava/lang/Object;)V
+       5: areturn
+
+// endregion
+// region NullChecksKt.cast
+  public static final java.lang.String cast(java.lang.Object);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String null cannot be cast to non-null type kotlin.String
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNull:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: checkcast     #_ // class java/lang/String
+      10: areturn
+
+// endregion
+// region NullChecksKt.lengthOrZero
+  public static final int lengthOrZero(java.lang.String);
+    Code:
+       0: aload_0
+       1: dup
+       2: ifnull        11
+       5: invokevirtual #_ // Method java/lang/String.length:()I
+       8: goto          13
+      11: pop
+      12: iconst_0
+      13: ireturn
+
+// endregion
+// region NullChecksKt.useWhisper
+  public static final java.lang.String useWhisper();
+    Code:
+       0: ldc           #_ // String 쉿
+       2: invokestatic  #_ // Method whisper:(Ljava/lang/String;)Ljava/lang/String;
+       5: areturn
+// endregion
+}
+Compiled from "NullChecks.kt"
+// region Panel.header
+public final class interop.compiled.Panel {
+  public java.lang.String title;
+
+// endregion
+// region Panel.<init>
+  public interop.compiled.Panel();
+    Code:
+       0: aload_0
+       1: invokespecial #_ // Method java/lang/Object."<init>":()V
+       4: return
+
+// endregion
+// region Panel.getTitle
+  public final java.lang.String getTitle();
+    Code:
+       0: aload_0
+       1: getfield      #_ // Field title:Ljava/lang/String;
+       4: dup
+       5: ifnull        9
+       8: areturn
+       9: pop
+      10: ldc           #_ // String title
+      12: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.throwUninitializedPropertyAccessException:(Ljava/lang/String;)V
+      15: aconst_null
+      16: areturn
+
+// endregion
+// region Panel.setTitle
+  public final void setTitle(java.lang.String);
+    Code:
+       0: aload_1
+       1: ldc           #_ // String <set-?>
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: aload_1
+       8: putfield      #_ // Field title:Ljava/lang/String;
+      11: return
+
+// endregion
+// region Panel.show
+  public final java.lang.String show();
+    Code:
+       0: aload_0
+       1: invokevirtual #_ // Method getTitle:()Ljava/lang/String;
+       4: areturn
+// endregion
+}

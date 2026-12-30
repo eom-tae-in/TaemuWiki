@@ -1,0 +1,455 @@
+# 바이트코드 스냅숏: kotlin-shapes
+# Kotlin 2.5.0 · JDK 21 · javap -c -p · 클래스패스 집합: default
+# 생성: _examples/verifier (BytecodeSnapshots.kt). 손으로 고치지 마세요. 상수 풀 번호는 #_로 정규화했습니다.
+
+Compiled from "Shapes.kt"
+// region ShapesKt.header
+public final class interop.jvm.ShapesKt {
+  public static final int LIMIT;
+
+  private static int visits;
+
+// endregion
+// region ShapesKt.getVisits
+  public static final int getVisits();
+    Code:
+       0: getstatic     #_ // Field visits:I
+       3: ireturn
+
+// endregion
+// region ShapesKt.setVisits
+  public static final void setVisits(int);
+    Code:
+       0: iload_0
+       1: putstatic     #_ // Field visits:I
+       4: return
+
+// endregion
+// region ShapesKt.shout
+  public static final java.lang.String shout(java.lang.String);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String <this>
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: invokedynamic #_ // InvokeDynamic #_:makeConcatWithConstants:(Ljava/lang/String;)Ljava/lang/String;
+      12: areturn
+
+// endregion
+// region ShapesKt.countOr
+  public static final int countOr(java.lang.Integer, int);
+    Code:
+       0: aload_0
+       1: dup
+       2: ifnull        11
+       5: invokevirtual #_ // Method java/lang/Integer.intValue:()I
+       8: goto          13
+      11: pop
+      12: iload_1
+      13: ireturn
+
+// endregion
+// region ShapesKt.countOr$default
+  public static int countOr$default(java.lang.Integer, int, int, java.lang.Object);
+    Code:
+       0: iload_2
+       1: iconst_2
+       2: iand
+       3: ifeq          8
+       6: iconst_0
+       7: istore_1
+       8: aload_0
+       9: iload_1
+      10: invokestatic  #_ // Method countOr:(Ljava/lang/Integer;I)I
+      13: ireturn
+
+// endregion
+// region ShapesKt.join
+  public static final java.lang.String join(java.lang.String...);
+    Code:
+       0: aload_0
+       1: ldc           #_ // String parts
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: aconst_null
+       8: aconst_null
+       9: aconst_null
+      10: iconst_0
+      11: aconst_null
+      12: aconst_null
+      13: bipush        63
+      15: aconst_null
+      16: invokestatic  #_ // Method kotlin/collections/ArraysKt.joinToString$default:([Ljava/lang/Object;Ljava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;ILjava/lang/CharSequence;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/lang/String;
+      19: areturn
+
+// endregion
+// region ShapesKt.fail
+  public static final java.lang.Void fail();
+    Code:
+       0: new           #_ // class java/lang/IllegalStateException
+       3: dup
+       4: ldc           #_ // String 멈춤
+       6: invokevirtual #_ // Method java/lang/Object.toString:()Ljava/lang/String;
+       9: invokespecial #_ // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+      12: athrow
+
+// endregion
+// region ShapesKt.fetch
+  public static final java.lang.Object fetch(int, kotlin.coroutines.Continuation<? super java.lang.String>);
+    Code:
+       0: iload_0
+       1: invokedynamic #_ // InvokeDynamic #_:makeConcatWithConstants:(I)Ljava/lang/String;
+       6: areturn
+
+// endregion
+// region ShapesKt.<clinit>
+  static {};
+    Code:
+       0: return
+// endregion
+}
+Compiled from "Shapes.kt"
+// region Registry.header
+public final class interop.jvm.Registry {
+  public static final interop.jvm.Registry INSTANCE;
+
+// endregion
+// region Registry.<init>
+  private interop.jvm.Registry();
+    Code:
+       0: aload_0
+       1: invokespecial #_ // Method java/lang/Object."<init>":()V
+       4: return
+
+// endregion
+// region Registry.size
+  public final int size();
+    Code:
+       0: iconst_0
+       1: ireturn
+
+// endregion
+// region Registry.<clinit>
+  static {};
+    Code:
+       0: new           #_ // class interop/jvm/Registry
+       3: dup
+       4: invokespecial #_ // Method "<init>":()V
+       7: putstatic     #_ // Field INSTANCE:Linterop/jvm/Registry;
+      10: return
+// endregion
+}
+Compiled from "Shapes.kt"
+// region Point.header
+public final class interop.jvm.Point {
+  private final int x;
+
+  private final int y;
+
+// endregion
+// region Point.<init>
+  public interop.jvm.Point(int, int);
+    Code:
+       0: aload_0
+       1: invokespecial #_ // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iload_1
+       6: putfield      #_ // Field x:I
+       9: aload_0
+      10: iload_2
+      11: putfield      #_ // Field y:I
+      14: return
+
+// endregion
+// region Point.getX
+  public final int getX();
+    Code:
+       0: aload_0
+       1: getfield      #_ // Field x:I
+       4: ireturn
+
+// endregion
+// region Point.getY
+  public final int getY();
+    Code:
+       0: aload_0
+       1: getfield      #_ // Field y:I
+       4: ireturn
+
+// endregion
+// region Point.component1
+  public final int component1();
+    Code:
+       0: aload_0
+       1: getfield      #_ // Field x:I
+       4: ireturn
+
+// endregion
+// region Point.component2
+  public final int component2();
+    Code:
+       0: aload_0
+       1: getfield      #_ // Field y:I
+       4: ireturn
+
+// endregion
+// region Point.copy
+  public final interop.jvm.Point copy(int, int);
+    Code:
+       0: new           #_ // class interop/jvm/Point
+       3: dup
+       4: iload_1
+       5: iload_2
+       6: invokespecial #_ // Method "<init>":(II)V
+       9: areturn
+
+// endregion
+// region Point.copy$default
+  public static interop.jvm.Point copy$default(interop.jvm.Point, int, int, int, java.lang.Object);
+    Code:
+       0: iload_3
+       1: iconst_1
+       2: iand
+       3: ifeq          11
+       6: aload_0
+       7: getfield      #_ // Field x:I
+      10: istore_1
+      11: iload_3
+      12: iconst_2
+      13: iand
+      14: ifeq          22
+      17: aload_0
+      18: getfield      #_ // Field y:I
+      21: istore_2
+      22: aload_0
+      23: iload_1
+      24: iload_2
+      25: invokevirtual #_ // Method copy:(II)Linterop/jvm/Point;
+      28: areturn
+
+// endregion
+// region Point.toString
+  public java.lang.String toString();
+    Code:
+       0: aload_0
+       1: getfield      #_ // Field x:I
+       4: aload_0
+       5: getfield      #_ // Field y:I
+       8: invokedynamic #_ // InvokeDynamic #_:makeConcatWithConstants:(II)Ljava/lang/String;
+      13: areturn
+
+// endregion
+// region Point.hashCode
+  public int hashCode();
+    Code:
+       0: aload_0
+       1: getfield      #_ // Field x:I
+       4: invokestatic  #_ // Method java/lang/Integer.hashCode:(I)I
+       7: istore_1
+       8: iload_1
+       9: bipush        31
+      11: imul
+      12: aload_0
+      13: getfield      #_ // Field y:I
+      16: invokestatic  #_ // Method java/lang/Integer.hashCode:(I)I
+      19: iadd
+      20: istore_1
+      21: iload_1
+      22: ireturn
+
+// endregion
+// region Point.equals
+  public boolean equals(java.lang.Object);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: if_acmpne     7
+       5: iconst_1
+       6: ireturn
+       7: aload_1
+       8: instanceof    #_ // class interop/jvm/Point
+      11: ifne          16
+      14: iconst_0
+      15: ireturn
+      16: aload_1
+      17: checkcast     #_ // class interop/jvm/Point
+      20: astore_2
+      21: aload_0
+      22: getfield      #_ // Field x:I
+      25: aload_2
+      26: getfield      #_ // Field x:I
+      29: if_icmpeq     34
+      32: iconst_0
+      33: ireturn
+      34: aload_0
+      35: getfield      #_ // Field y:I
+      38: aload_2
+      39: getfield      #_ // Field y:I
+      42: if_icmpeq     47
+      45: iconst_0
+      46: ireturn
+      47: iconst_1
+      48: ireturn
+// endregion
+}
+Compiled from "Shapes.kt"
+// region State.header
+public interface interop.jvm.State {
+// endregion
+}
+Compiled from "Shapes.kt"
+// region Idle.header
+public final class interop.jvm.Idle implements interop.jvm.State {
+  public static final interop.jvm.Idle INSTANCE;
+
+// endregion
+// region Idle.<init>
+  private interop.jvm.Idle();
+    Code:
+       0: aload_0
+       1: invokespecial #_ // Method java/lang/Object."<init>":()V
+       4: return
+
+// endregion
+// region Idle.toString
+  public java.lang.String toString();
+    Code:
+       0: ldc           #_ // String Idle
+       2: areturn
+
+// endregion
+// region Idle.hashCode
+  public int hashCode();
+    Code:
+       0: ldc           #_ // int 906377266
+       2: ireturn
+
+// endregion
+// region Idle.equals
+  public boolean equals(java.lang.Object);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: if_acmpne     7
+       5: iconst_1
+       6: ireturn
+       7: aload_1
+       8: instanceof    #_ // class interop/jvm/Idle
+      11: ifne          16
+      14: iconst_0
+      15: ireturn
+      16: aload_1
+      17: checkcast     #_ // class interop/jvm/Idle
+      20: pop
+      21: iconst_1
+      22: ireturn
+
+// endregion
+// region Idle.<clinit>
+  static {};
+    Code:
+       0: new           #_ // class interop/jvm/Idle
+       3: dup
+       4: invokespecial #_ // Method "<init>":()V
+       7: putstatic     #_ // Field INSTANCE:Linterop/jvm/Idle;
+      10: return
+// endregion
+}
+Compiled from "Shapes.kt"
+// region Busy.header
+public final class interop.jvm.Busy implements interop.jvm.State {
+  private final int jobs;
+
+// endregion
+// region Busy.<init>
+  public interop.jvm.Busy(int);
+    Code:
+       0: aload_0
+       1: invokespecial #_ // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: iload_1
+       6: putfield      #_ // Field jobs:I
+       9: return
+
+// endregion
+// region Busy.getJobs
+  public final int getJobs();
+    Code:
+       0: aload_0
+       1: getfield      #_ // Field jobs:I
+       4: ireturn
+// endregion
+}
+Compiled from "Shapes.kt"
+// region Screen.header
+public final class interop.jvm.Screen {
+  public java.lang.String title;
+
+  private final kotlin.Lazy width$delegate;
+
+// endregion
+// region Screen.<init>
+  public interop.jvm.Screen();
+    Code:
+       0: aload_0
+       1: invokespecial #_ // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: invokedynamic #_ // InvokeDynamic #_:invoke:()Lkotlin/jvm/functions/Function0;
+      10: invokestatic  #_ // Method kotlin/LazyKt.lazy:(Lkotlin/jvm/functions/Function0;)Lkotlin/Lazy;
+      13: putfield      #_ // Field width$delegate:Lkotlin/Lazy;
+      16: return
+
+// endregion
+// region Screen.getTitle
+  public final java.lang.String getTitle();
+    Code:
+       0: aload_0
+       1: getfield      #_ // Field title:Ljava/lang/String;
+       4: dup
+       5: ifnull        9
+       8: areturn
+       9: pop
+      10: ldc           #_ // String title
+      12: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.throwUninitializedPropertyAccessException:(Ljava/lang/String;)V
+      15: aconst_null
+      16: areturn
+
+// endregion
+// region Screen.setTitle
+  public final void setTitle(java.lang.String);
+    Code:
+       0: aload_1
+       1: ldc           #_ // String <set-?>
+       3: invokestatic  #_ // Method kotlin/jvm/internal/Intrinsics.checkNotNullParameter:(Ljava/lang/Object;Ljava/lang/String;)V
+       6: aload_0
+       7: aload_1
+       8: putfield      #_ // Field title:Ljava/lang/String;
+      11: return
+
+// endregion
+// region Screen.getWidth
+  public final int getWidth();
+    Code:
+       0: aload_0
+       1: getfield      #_ // Field width$delegate:Lkotlin/Lazy;
+       4: astore_1
+       5: aload_1
+       6: invokeinterface #_ // InterfaceMethod kotlin/Lazy.getValue:()Ljava/lang/Object;
+      11: checkcast     #_ // class java/lang/Number
+      14: invokevirtual #_ // Method java/lang/Number.intValue:()I
+      17: ireturn
+
+// endregion
+// region Screen.refresh$kai_examples_java_interop
+  public final void refresh$kai_examples_java_interop();
+    Code:
+       0: return
+
+// endregion
+// region Screen.width_delegate$lambda$0
+  private static final int width_delegate$lambda$0();
+    Code:
+       0: bipush        80
+       2: ireturn
+// endregion
+}

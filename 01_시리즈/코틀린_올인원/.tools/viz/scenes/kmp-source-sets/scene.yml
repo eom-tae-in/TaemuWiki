@@ -1,0 +1,20 @@
+id: kmp-source-sets
+code: V29
+title: KMP 소스셋 계층
+kind: D
+learning_goal: >
+  타깃 하나를 컴파일할 때 어떤 소스셋이 함께 들어가는지 짚고, 여러 타깃이 나눠 쓸 코드를 어느 소스셋에 둘지 고를 수 있어요.
+misconceptions:
+  - "소스셋마다 따로 컴파일해서 나중에 합친다"
+  - "ios라는 타깃 하나가 있다"
+  - "공통 소스셋에서 플랫폼 소스셋의 코드를 부를 수 있다"
+docs: ["44-02"]
+data: hand
+model: observed
+model_note: >
+  소스셋의 이름과 이어진 모양은 타깃 일곱 개를 적은 빌드(kmp-lab/tree)에서 Kotlin Gradle 플러그인 2.5.0이 알려 준 그대로예요.
+  화살표는 "저쪽의 코드를 볼 수 있다"(dependsOn)는 뜻이에요. 테스트 소스셋은 같은 모양이라 뺐어요.
+layers: [platform]
+sources: [kmp-docs:multiplatform-hierarchy, kmp-docs:multiplatform-discover-project, repo:golden#kmp-source-sets.txt]
+verified_with: { kotlin: "2.5.0", jdk: "21" }
+priority: P1

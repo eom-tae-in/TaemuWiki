@@ -17,5 +17,5 @@ model_note: >
   _examples/core/src/compileErrors의 파일을 실제로 컴파일한 결과(_examples/golden/compile-errors.json)예요.
 layers: [language]
 sources: [kotlin-docs:typecasts#smart-casts, repo:compile-error]
-verified_with: { kotlin: "2.4.21" }
+verified_with: { kotlin: "2.5.0" }
 priority: P1

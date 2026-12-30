@@ -1,0 +1,68 @@
+public final class bangeum/AgoFormat {
+	public static final field Companion Lbangeum/AgoFormat$Companion;
+	public static final fun builder ()Lbangeum/AgoFormat$Builder;
+	public final fun format (Ljava/time/Duration;)Ljava/lang/String;
+	public final fun format-LRDsOJo (J)Ljava/lang/String;
+	public static final fun getDefault ()Lbangeum/AgoFormat;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class bangeum/AgoFormat$Builder {
+	public final fun build ()Lbangeum/AgoFormat;
+	public final fun getJustNow-UwyO8pc ()J
+	public final fun getStyle ()Lbangeum/AgoStyle;
+	public final fun justNow (Ljava/time/Duration;)Lbangeum/AgoFormat$Builder;
+	public final fun setJustNow-LRDsOJo (J)V
+	public final fun setStyle (Lbangeum/AgoStyle;)V
+	public final fun style (Lbangeum/AgoStyle;)Lbangeum/AgoFormat$Builder;
+}
+
+public final class bangeum/AgoFormat$Companion {
+	public final fun builder ()Lbangeum/AgoFormat$Builder;
+	public final fun getDefault ()Lbangeum/AgoFormat;
+}
+
+public final class bangeum/AgoFormatKt {
+	public static final synthetic fun AgoFormat (Lkotlin/jvm/functions/Function1;)Lbangeum/AgoFormat;
+}
+
+public final class bangeum/AgoStyle : java/lang/Enum {
+	public static final field FULL Lbangeum/AgoStyle;
+	public static final field SHORT Lbangeum/AgoStyle;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lbangeum/AgoStyle;
+	public static fun values ()[Lbangeum/AgoStyle;
+}
+
+public final class bangeum/AgoTextKt {
+	public static final fun toAgoText (Lkotlin/time/Instant;Lbangeum/AgoFormat;Lkotlin/time/Clock;)Ljava/lang/String;
+	public static synthetic fun toAgoText$default (Lkotlin/time/Instant;Lbangeum/AgoFormat;Lkotlin/time/Clock;ILjava/lang/Object;)Ljava/lang/String;
+	public static final fun toAgoText-VtjQ1oo (JLbangeum/AgoFormat;)Ljava/lang/String;
+	public static synthetic fun toAgoText-VtjQ1oo$default (JLbangeum/AgoFormat;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public abstract interface class bangeum/AgoWords {
+	public abstract fun justNow ()Ljava/lang/String;
+	public abstract fun minutesAgo (J)Ljava/lang/String;
+}
+
+public final class bangeum/AgoWordsKt {
+	public static final fun toAgoText-VtjQ1oo (JLbangeum/AgoWords;)Ljava/lang/String;
+}
+
+public final class bangeum/EnglishWords : bangeum/AgoWords {
+	public static final field INSTANCE Lbangeum/EnglishWords;
+	public fun justNow ()Ljava/lang/String;
+	public fun minutesAgo (J)Ljava/lang/String;
+}
+
+public abstract interface annotation class bangeum/ExperimentalAgoApi : java/lang/annotation/Annotation {
+}
+
+public abstract interface annotation class bangeum/ExperimentalForInheritanceAgoApi : java/lang/annotation/Annotation {
+}
+
+public final class bangeum/OldNamesKt {
+	public static final fun agoText (J)Ljava/lang/String;
+}
+

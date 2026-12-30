@@ -1,0 +1,14 @@
+// Klib ABI Dump
+// Targets: [js]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.example.masking:masking>
+open annotation class masking/Secret : kotlin/Annotation { // masking/Secret|null[0]
+    constructor <init>() // masking/Secret.<init>|<init>(){}[0]
+}
+
+final fun masking/mask(kotlin/String): kotlin/String // masking/mask|mask(kotlin.String){}[0]
+final fun masking/mask(kotlin/String, kotlin/Int): kotlin/String // masking/mask|mask(kotlin.String;kotlin.Int){}[0]

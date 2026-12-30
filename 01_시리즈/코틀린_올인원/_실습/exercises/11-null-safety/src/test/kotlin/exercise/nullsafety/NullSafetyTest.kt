@@ -40,4 +40,20 @@ class NullSafetyTest {
         assertNull(parsePort("0"))
         assertNull(parsePort("70000"))
     }
+
+    @Test
+    fun averageOfReadableScores() {
+        assertEquals(80.0, averageScore(listOf("70", null, " 90 ", "", "결석")))
+        assertEquals(0.0, averageScore(listOf("0", null)))
+        assertNull(averageScore(listOf(null, "결석")))
+        assertNull(averageScore(emptyList()))
+        assertNull(averageScore(null))
+    }
+
+    @Test
+    fun signUpTellsWhatIsMissing() {
+        assertEquals(SignUpResult.Ok("다온", "a@b"), signUp(SignUpForm(" 다온 ", "a@b ")))
+        assertEquals(SignUpResult.Missing(listOf("이름", "이메일")), signUp(SignUpForm(null, "  ")))
+        assertEquals(SignUpResult.Missing(listOf("이메일")), signUp(SignUpForm("다온", null)))
+    }
 }

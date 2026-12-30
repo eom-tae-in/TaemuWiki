@@ -17,5 +17,5 @@ model_note: >
   코루틴이 멈춰 있는 순간 continuation 객체를 리플렉션으로 읽은 값이며, Kotlin/JVM 컴파일러의 구현 세부예요.
 layers: [language, jvm]
 sources: [kotlin-spec:coroutines#coroutine-state-machine, repo:trace#conc-state-machine, repo:snapshot#state-machine.txt]
-verified_with: { kotlin: "2.4.21", jdk: "21" }
+verified_with: { kotlin: "2.5.0", jdk: "21" }
 priority: P1

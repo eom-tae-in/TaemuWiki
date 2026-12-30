@@ -1,0 +1,50 @@
+## dependsOn
+appleMain <- nativeMain
+appleTest <- nativeTest
+commonMain <-
+commonTest <-
+iosArm64Main <- iosMain
+iosArm64Test <- iosTest
+iosMain <- appleMain
+iosSimulatorArm64Main <- iosMain
+iosSimulatorArm64Test <- iosTest
+iosTest <- appleTest
+jsMain <- webMain
+jsTest <- webTest
+jvmMain <- commonMain
+jvmTest <- commonTest
+linuxMain <- nativeMain
+linuxTest <- nativeTest
+linuxX64Main <- linuxMain
+linuxX64Test <- linuxTest
+macosArm64Main <- macosMain
+macosArm64Test <- macosTest
+macosMain <- appleMain
+macosTest <- appleTest
+nativeMain <- commonMain
+nativeTest <- commonTest
+wasmJsMain <- webMain
+wasmJsTest <- webTest
+webMain <- commonMain
+webTest <- commonTest
+## compilations
+iosArm64/main: iosArm64Main, iosMain, appleMain, nativeMain, commonMain
+iosArm64/test: iosArm64Test, iosTest, appleTest, nativeTest, commonTest
+iosSimulatorArm64/main: iosSimulatorArm64Main, iosMain, appleMain, nativeMain, commonMain
+iosSimulatorArm64/test: iosSimulatorArm64Test, iosTest, appleTest, nativeTest, commonTest
+js/main: jsMain, webMain, commonMain
+js/test: jsTest, webTest, commonTest
+jvm/main: jvmMain, commonMain
+jvm/test: jvmTest, commonTest
+linuxX64/main: linuxX64Main, linuxMain, nativeMain, commonMain
+linuxX64/test: linuxX64Test, linuxTest, nativeTest, commonTest
+macosArm64/main: macosArm64Main, macosMain, appleMain, nativeMain, commonMain
+macosArm64/test: macosArm64Test, macosTest, appleTest, nativeTest, commonTest
+metadata/appleMain: appleMain, nativeMain, commonMain
+metadata/commonMain: commonMain
+metadata/iosMain: iosMain, appleMain, nativeMain, commonMain
+metadata/main: commonMain
+metadata/nativeMain: nativeMain, commonMain
+metadata/webMain: webMain, commonMain
+wasmJs/main: wasmJsMain, webMain, commonMain
+wasmJs/test: wasmJsTest, webTest, commonTest
