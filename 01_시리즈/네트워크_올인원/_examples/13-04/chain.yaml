@@ -1,0 +1,4 @@
+# 13-01의 서버 대신, 포트마다 다른 인증서를 내미는 서버를 켜요
+services:
+  web:
+    volumes: !override ["../13-04/nginx.conf:/etc/nginx/nginx.conf:ro", "./certs:/certs:ro"]

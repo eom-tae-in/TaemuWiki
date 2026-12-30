@@ -1,0 +1,16 @@
+server:
+  port: 8443
+  http2.enabled: true                  # 켜야 h2를 약속해요
+  ssl:
+    bundle: web                        # 아래의 web 묶음을 써요
+    client-auth: ${CLIENT_AUTH:none}   # none, want, need
+spring.ssl.bundle.pem:
+  web:                                                    # 내가 서버일 때
+    reload-on-update: true                                # 파일이 바뀌면 다시 읽어요
+    keystore.certificate: file:/certs/api.chain
+    keystore.private-key: file:/certs/api.key
+    truststore.certificate: file:/certs/peers.crt         # 손님으로 받아 줄 기관
+  call:                                                   # 내가 손님일 때
+    keystore.certificate: file:/certs/order.crt
+    keystore.private-key: file:/certs/order.key
+    truststore.certificate: file:/certs/root.crt          # 서버를 확인할 기관

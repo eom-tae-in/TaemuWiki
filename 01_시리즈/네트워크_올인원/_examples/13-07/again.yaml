@@ -1,0 +1,8 @@
+# 13-05의 먼 길에, 0-RTT를 켠 서버를 둬요
+services:
+  web:
+    volumes: !override ["../13-07/nginx.conf:/etc/nginx/nginx.conf:ro", "./certs:/certs:ro"]
+  pc:
+    volumes: ["../13-07:/w7:ro"]
+  mid:
+    volumes: ["../13-07/Twice.java:/src7/Twice.java:ro"]

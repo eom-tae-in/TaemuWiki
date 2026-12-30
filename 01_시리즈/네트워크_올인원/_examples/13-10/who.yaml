@@ -1,0 +1,8 @@
+# 13-01의 compose.yaml에 더해요: 손님의 인증서를 확인하는 서버
+services:
+  pc: { image: netlab-tls:1, cap_add: [NET_ADMIN, NET_RAW], volumes: ["../13-10:/w10:ro"] }
+  mid:
+    command: java /src/Need.java
+    volumes: ["../13-10/Need.java:/src/Need.java:ro", "../13-10/Call.java:/src/Call.java:ro"]
+  web:
+    volumes: !override ["../13-10/nginx.conf:/etc/nginx/nginx.conf:ro", "./certs:/certs:ro"]

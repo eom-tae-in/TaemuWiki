@@ -1,0 +1,11 @@
+# 13-01의 compose.yaml에 더해요: 앞(web)은 nginx, 뒤(app)는 Spring Boot
+services:
+  pc: { image: netlab-tls:1, volumes: ["../13-13:/w13:ro"] }
+  web:
+    volumes: !override ["../13-13/${CONF:-first}.conf:/etc/nginx/nginx.conf:ro", "./certs:/certs:ro"]
+  app:
+    image: eclipse-temurin:25-jre
+    command: java -jar /app.jar
+    environment: { CLIENT_AUTH: "${CLIENT_AUTH:-none}" }
+    volumes: ["../13-13/secure/target/app.jar:/app.jar:ro", "./certs:/certs:ro"]
+    networks: { tls: { ipv4_address: 172.28.69.50 } }

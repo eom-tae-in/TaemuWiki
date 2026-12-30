@@ -1,0 +1,20 @@
+# 13-01의 compose.yaml에 더해요: 인증 기관(ca)과 인증서를 받아 오는 프로그램(bot)
+services:
+  ca:
+    image: netlab-acme:1
+    environment: { PEBBLE_VA_NOSLEEP: "1" }                  # 확인하러 오기 전에 일부러 쉬지 않게 해요
+    volumes: ["../13-09/pebble:/conf:ro", "pebble:/test"]
+    networks: { tls: { ipv4_address: 172.28.69.40, aliases: [pebble] } }
+    extra_hosts: ["api.example.com:172.28.69.20", "shop.example.com:172.28.69.77"]
+  bot:
+    image: certbot/certbot:v5.12.1
+    entrypoint: sleep infinity
+    environment: { REQUESTS_CA_BUNDLE: /ca/certs/pebble.minica.pem }
+    volumes: ["le:/etc/letsencrypt", "proof:/proof", "pebble:/ca:ro", "../13-09/ari.py:/ari.py:ro"]
+    networks: { tls: { ipv4_address: 172.28.69.41 } }
+  mid:
+    volumes: ["../13-09/Revoked.java:/src/Revoked.java:ro"]
+  web:
+    volumes: ["../13-09/nginx.conf:/etc/nginx/nginx.conf:ro", "../13-09/https.conf:/https.conf:ro", "../13-09/revoked.conf:/revoked.conf:ro",
+              "le:/etc/letsencrypt:ro", "proof:/proof:ro", "on:/on"]
+volumes: { le: {}, proof: {}, on: {}, pebble: {} }

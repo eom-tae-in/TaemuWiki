@@ -1,0 +1,10 @@
+# 13-01의 실습망에서 mid를 "먼 길"로, pc를 새 OpenSSL과 tshark가 든 상자로 바꿔요
+services:
+  mid:
+    command: ["java", "/src5/Slow.java"]
+    volumes: ["../13-05:/src5:ro"]
+  pc:
+    image: netlab-tls:1
+    cap_add: [NET_RAW, NET_ADMIN]
+    volumes: ["../13-05:/w5:ro"]
+    environment: { SSL_CERT_FILE: /certs/root.crt }

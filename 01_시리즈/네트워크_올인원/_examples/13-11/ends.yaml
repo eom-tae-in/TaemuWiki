@@ -1,0 +1,14 @@
+# 13-01의 compose.yaml에 더해요: 앞(web)과 뒤(app)
+services:
+  pc: { image: netlab-tls:1, volumes: ["../13-11:/w11:ro"] }
+  web:
+    volumes: !override ["../13-11/web.conf:/etc/nginx/nginx.conf:ro", "./certs:/certs:ro"]
+  app:
+    image: nginx:1.29
+    volumes: ["../13-11/back.conf:/etc/nginx/nginx.conf:ro", "./certs:/certs:ro"]
+    networks: { tls: { ipv4_address: 172.28.69.50 } }
+  tap:                                                       # 앞과 뒤 사이의 길을 엿보는 곳
+    image: netlab-tls:1
+    network_mode: service:app
+    cap_add: [NET_ADMIN, NET_RAW]
+    command: sleep infinity
