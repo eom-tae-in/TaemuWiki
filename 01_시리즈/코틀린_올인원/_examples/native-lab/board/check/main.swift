@@ -12,4 +12,7 @@ try await Task.sleep(for: .milliseconds(100))
 board.add(name: "모카")
 try await Task.sleep(for: .milliseconds(100))
 screen.cancel()
+board.add(name: "케이크")
+try await Task.sleep(for: .milliseconds(100))
+print("주문판:", board.orders.value)
 // endregion
