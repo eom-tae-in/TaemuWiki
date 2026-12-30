@@ -1,0 +1,11 @@
+# db 컴퓨터 자신의 문: app에서 온 3306만 받아요. 방화벽(fw)과 따로 지켜요
+table inet self
+delete table inet self
+table inet self {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    iif "lo" accept
+    ct state established,related accept
+    ip saddr 10.0.10.87 tcp dport 3306 accept
+  }
+}

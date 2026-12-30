@@ -1,0 +1,7 @@
+# 카페의 공유기가 가게로 가는 연결을 자기의 8443으로 돌려요
+table ip cafe {
+  chain pre {
+    type nat hook prerouting priority -100;
+    iifname "people" ip daddr 198.51.100.20 tcp dport 443 redirect to :8443
+  }
+}

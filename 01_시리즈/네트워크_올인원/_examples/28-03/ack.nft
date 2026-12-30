@@ -1,0 +1,10 @@
+# 포트와 ACK 표시를 보는 ACL: 첫 인사(SYN)만은 걸러요
+table inet guard
+delete table inet guard
+table inet guard {
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+    iifname "wan" ip daddr 10.0.10.87 tcp sport 443 tcp dport 32768-60999 tcp flags & (ack | rst) != 0 accept
+    ip saddr 10.0.10.87 oifname "wan" tcp dport 443 accept
+  }
+}

@@ -1,0 +1,11 @@
+# 겉에만 문이 있는 설계: 바깥에서는 web의 443만. 안쪽끼리는 모두 지나가요
+table inet guard
+delete table inet guard
+table inet guard {
+  chain forward {
+    type filter hook forward priority 0; policy accept;
+    ct state established,related accept
+    iifname "wan" ip daddr 10.0.0.50 tcp dport 443 accept
+    iifname "wan" drop
+  }
+}

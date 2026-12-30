@@ -1,0 +1,5 @@
+# 우리 가게에 맞춘 규칙이에요. ACTION은 기록만 할 때 alert, 막을 때 drop으로 바꿔 끼워요(watch.sh)
+ACTION http any any -> 10.0.0.50 any (msg:"위쪽 폴더를 찾는 요청"; http.uri.raw; content:"../"; sid:1000001;)
+ACTION http 10.0.0.50 any -> any any (msg:"로그인 실패가 1분에 5번을 넘음"; http.stat_code; content:"401"; detection_filter:track by_dst, count 5, seconds 60; sid:1000002;)
+alert tcp 10.0.0.50 any -> 10.0.20.0/24 any (msg:"web이 데이터 층을 두드림"; flags:S; sid:1000003;)
+alert tcp 10.0.10.87 any -> [!10.0.0.0/16,!192.0.2.80] any (msg:"app이 정하지 않은 곳으로 나감"; flags:S; sid:1000004;)

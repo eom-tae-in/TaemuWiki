@@ -1,0 +1,9 @@
+# 카페나 사무실의 스위치 역할(inet의 다리 people). 게이트웨이의 주소를 말할 수 있는 것은 다리 자신뿐이에요
+table bridge arpguard
+delete table bridge arpguard
+table bridge arpguard {
+  chain pre {
+    type filter hook prerouting priority -300;
+    arp saddr ip 203.0.113.1 counter drop
+  }
+}

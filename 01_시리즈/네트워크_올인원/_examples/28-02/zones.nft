@@ -1,0 +1,18 @@
+# 28-01의 층마다의 문에 관리하는 길을 더해요: 사무실 → 배스천 → 안쪽의 22번
+table inet guard
+delete table inet guard
+table inet guard {
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+    ct state established,related accept
+    iifname "wan" ip daddr 10.0.0.50 tcp dport 443 accept
+    ip saddr 10.0.0.50 ip daddr 10.0.10.87 tcp dport 8080 accept
+    ip saddr 10.0.10.87 ip daddr 10.0.20.30 tcp dport 6379 accept
+    ip saddr 10.0.10.87 ip daddr 10.0.20.40 tcp dport 3306 accept
+    ip saddr 10.0.10.87 ip daddr 192.0.2.80 tcp dport 443 accept
+    ip saddr 203.0.113.200 ip daddr 10.0.0.60 tcp dport 22 accept
+    ip saddr 10.0.0.60 ip daddr { 10.0.10.87, 10.0.20.40 } tcp dport 22 accept
+    counter name dropped
+  }
+  counter dropped { }
+}

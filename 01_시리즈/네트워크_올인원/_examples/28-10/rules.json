@@ -1,0 +1,5 @@
+{
+  "people":  {"mina": ["staff"], "boss": ["staff", "admin"]},
+  "devices": {"laptop-mina": "ok", "laptop-boss": "ok"},
+  "paths":   {"/orders": {"role": "staff", "fresh": 28800}, "/refund": {"role": "admin", "fresh": 3}}
+}

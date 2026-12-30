@@ -1,0 +1,10 @@
+# 포트 번호만 보는 ACL: 답이 돌아올 문을 늘 열어 둬야 해요
+table inet guard
+delete table inet guard
+table inet guard {
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+    iifname "wan" ip daddr 10.0.10.87 tcp sport 443 tcp dport 32768-60999 accept
+    ip saddr 10.0.10.87 oifname "wan" tcp dport 443 accept
+  }
+}

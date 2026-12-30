@@ -1,0 +1,16 @@
+# 층마다 문이 있는 설계: 적은 것만 지나가고 나머지는 버려요
+table inet guard
+delete table inet guard
+table inet guard {
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+    ct state established,related accept
+    iifname "wan" ip daddr 10.0.0.50 tcp dport 443 accept
+    ip saddr 10.0.0.50 ip daddr 10.0.10.87 tcp dport 8080 accept
+    ip saddr 10.0.10.87 ip daddr 10.0.20.30 tcp dport 6379 accept
+    ip saddr 10.0.10.87 ip daddr 10.0.20.40 tcp dport 3306 accept
+    ip saddr 10.0.10.87 ip daddr 192.0.2.80 tcp dport 443 accept
+    counter name dropped
+  }
+  counter dropped { }
+}

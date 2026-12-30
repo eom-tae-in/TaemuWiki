@@ -1,0 +1,9 @@
+# 한 주소가 앞문에 동시에 열 수 있는 연결을 10개까지로 해요. nginx에 닿기 전에 방화벽이 거절해요
+table inet few
+delete table inet few
+table inet few {
+  chain forward {
+    type filter hook forward priority -1; policy accept;
+    ip daddr 10.0.0.50 tcp dport 443 ct state new meter people { ip saddr ct count over 10 } reject with tcp reset
+  }
+}
