@@ -1,0 +1,38 @@
+# PART 21의 실습망이에요. 손님(me)과 서버(srv) 사이의 왕복 시간을 link가 만들어요(09-01의 Link.java).
+#   me 10.99.0.10  ──  link  ──  srv 10.99.0.80 = api.example.com
+name: net2101
+x-line: &line
+  image: netlab:1
+  init: true
+  cap_add: [NET_ADMIN]
+  devices: [/dev/net/tun]
+  extra_hosts: ["api.example.com:10.99.0.80", "me.example.net:10.99.0.10", "pay.example.net:10.99.0.10", "mq.example.com:10.99.0.80", "storage.example.com:10.99.0.80"]
+  volumes: ["./tun.sh:/tun.sh:ro"]
+x-box: &box                                     # curl, python3, JDK 25가 든 상자. 예제 폴더는 /ex예요
+  image: netlab-c:1
+  init: true
+  working_dir: /tmp
+  command: sleep infinity
+  volumes: ["../:/ex:ro"]
+services:
+  link:
+    image: eclipse-temurin:25-jdk
+    init: true
+    command: java /w/Link.java 172.28.85.10 172.28.85.80
+    volumes: ["../09-01:/w:ro"]
+    networks: { lab: { ipv4_address: 172.28.85.2 } }
+  me-line:
+    <<: *line
+    command: sh /tun.sh 10.99.0.10
+    extra_hosts: ["api.example.com:10.99.0.80", "bikes.example.com:10.99.0.80", "bikes.example.com:10.99.0.81", "mq.example.com:10.99.0.80", "storage.example.com:10.99.0.80"]   # bikes는 서버 두 대(21-03)
+    networks: { lab: { ipv4_address: 172.28.85.10 } }
+  srv-line:
+    <<: *line
+    command: sh /tun.sh 10.99.0.80
+    networks: { lab: { ipv4_address: 172.28.85.80 } }
+  me:  { <<: *box, network_mode: "service:me-line" }
+  srv: { <<: *box, network_mode: "service:srv-line" }
+networks:
+  lab:
+    driver_opts: { com.docker.network.driver.mtu: 1600 }      # UDP에 담아도 1500바이트가 그대로 지나가게 해요
+    ipam: { config: [ { subnet: 172.28.85.0/24 } ] }

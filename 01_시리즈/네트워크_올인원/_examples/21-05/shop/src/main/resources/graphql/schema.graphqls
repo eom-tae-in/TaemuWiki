@@ -1,0 +1,4 @@
+type Query  { user(id: ID!): User   bike(id: ID!): Bike }
+type User   { id: ID!  name: String!  email: String!  rentals(last: Int = 5): [Rental!]! }
+type Rental { id: ID!  minutes: Int!  bike: Bike! }
+type Bike   { id: ID!  place: String!  battery: Int!  riders: [User!]! }

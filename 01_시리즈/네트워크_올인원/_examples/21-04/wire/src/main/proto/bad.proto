@@ -1,0 +1,7 @@
+// 잘못 고친 약속. battery가 쓰던 번호 3을 price에 다시 줬어요
+syntax = "proto3";
+package bad;
+option java_package = "lab.bad";
+option java_multiple_files = true;
+
+message Bike { int64 id = 1; string place = 2; int32 price = 3; }

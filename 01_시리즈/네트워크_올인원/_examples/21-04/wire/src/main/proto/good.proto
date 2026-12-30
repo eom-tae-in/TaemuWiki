@@ -1,0 +1,13 @@
+// 올바르게 고친 약속. battery를 지우고 번호 3은 다시 못 쓰게 막았어요. 새 필드는 새 번호예요
+syntax = "proto3";
+package good;
+option java_package = "lab.good";
+option java_multiple_files = true;
+
+message Bike {
+  reserved 3; reserved "battery";
+  int64 id = 1;
+  string place = 2;
+  int32 price = 4;
+  optional int32 discount = 5;          // 0과 "안 적음"을 구분해요
+}

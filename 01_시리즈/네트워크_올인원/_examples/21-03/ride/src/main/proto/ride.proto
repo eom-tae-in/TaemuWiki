@@ -1,0 +1,17 @@
+syntax = "proto3";
+package ride;
+option java_package = "lab.proto";
+option java_multiple_files = true;
+
+service Ride {
+  rpc GetBike (BikeId) returns (Bike);                  // 요청 하나에 답 하나
+  rpc Watch (BikeId) returns (stream Place);            // 요청 하나에 답이 줄줄이
+  rpc Record (stream Place) returns (Summary);          // 요청이 줄줄이, 답 하나
+  rpc Talk (stream Word) returns (stream Word);         // 양쪽이 아무 때나
+}
+
+message BikeId  { int64 id = 1; }
+message Bike    { int64 id = 1; string place = 2; int32 battery = 3; }
+message Place   { double lat = 1; double lon = 2; }
+message Summary { int32 points = 1; }
+message Word    { string text = 1; }

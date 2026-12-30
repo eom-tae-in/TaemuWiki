@@ -1,0 +1,11 @@
+// 옛 앱이 아는 약속
+syntax = "proto3";
+package old;
+option java_package = "lab.old";
+option java_multiple_files = true;
+
+message Bike  { int64 id = 1; string place = 2; int32 battery = 3; }
+message Place { double lat = 1; double lon = 2; int64 at = 3; }
+message Ride  { repeated Place places = 1; }
+// 같은 주행 기록을, 앞의 점에서 얼마나 움직였는지만 정수로 적어요 (1은 0.000001도)
+message Track { int64 start = 1; repeated sint32 lat = 2; repeated sint32 lon = 3; repeated sint32 sec = 4; }
