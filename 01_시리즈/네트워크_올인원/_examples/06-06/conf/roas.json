@@ -1,0 +1,7 @@
+{
+  "metadata": { "buildtime": "2026-12-23T00:00:00Z" },
+  "roas": [
+    { "prefix": "198.51.100.0/24", "maxLength": 24, "asn": "AS64499" },
+    { "prefix": "203.0.113.0/24",  "maxLength": 24, "asn": "AS64500" }
+  ]
+}

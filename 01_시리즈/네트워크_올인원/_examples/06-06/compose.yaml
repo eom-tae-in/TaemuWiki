@@ -1,0 +1,80 @@
+# 회사(AS) 다섯 곳이 BGP로 이어진 작은 인터넷이에요. 06-06, 06-07, 06-08, 06-11, 06-12에서 함께 써요.
+#
+#                 45.0  +--- A 64497 ---+ 47.0        (A의 망 192.0.2.0/24)
+#   pc -- ISP 64496 ----+      | 49.0   +---- 서비스 64499 (198.51.100.0/24)
+#      44.0       46.0  +--- B 64498 ---+ 48.0
+#                              | 50.0
+#                           다른 곳 64500 (203.0.113.0/24)
+#
+# AS 번호 64496~64511은 문서와 예시에 쓰라고 정해진 번호예요(RFC 5398).
+# 먼저 06-03에서 이미지를 만들어요: (cd ../06-03 && docker compose build)
+name: net0606
+
+x-router: &router
+  image: netlab-frr:1
+  cap_add: [NET_ADMIN, SYS_ADMIN]
+  sysctls: { net.ipv4.ip_forward: 1 }
+  environment: { ROV: "${ROV:-off}" }
+  volumes: ["./conf:/conf:ro"]
+  command: ["sh", "/conf/start.sh"]
+
+services:
+  pc:
+    image: netlab:1
+    hostname: pc
+    cap_add: [NET_ADMIN]
+    command: ["sh", "-c", "ip route replace default via 172.28.44.2; exec sleep infinity"]
+    networks: { home: { ipv4_address: 172.28.44.10 } }
+  isp:
+    <<: *router
+    hostname: isp
+    networks:
+      home:  { ipv4_address: 172.28.44.2, interface_name: eth0 }
+      isp-a: { ipv4_address: 172.28.45.2, interface_name: eth1 }
+      isp-b: { ipv4_address: 172.28.46.2, interface_name: eth2 }
+  a:
+    <<: *router
+    hostname: a
+    networks:
+      isp-a: { ipv4_address: 172.28.45.3, interface_name: eth0 }
+      a-svc: { ipv4_address: 172.28.47.3, interface_name: eth1 }
+      a-b:   { ipv4_address: 172.28.49.3, interface_name: eth2 }
+  b:
+    <<: *router
+    hostname: b
+    networks:
+      isp-b:   { ipv4_address: 172.28.46.4, interface_name: eth0 }
+      b-svc:   { ipv4_address: 172.28.48.4, interface_name: eth1 }
+      a-b:     { ipv4_address: 172.28.49.4, interface_name: eth2 }
+      b-other: { ipv4_address: 172.28.50.4, interface_name: eth3 }
+  svc:
+    <<: *router
+    hostname: svc
+    networks:
+      a-svc: { ipv4_address: 172.28.47.5, interface_name: eth0 }
+      b-svc: { ipv4_address: 172.28.48.5, interface_name: eth1 }
+  other:
+    <<: *router
+    hostname: other
+    networks:
+      b-other: { ipv4_address: 172.28.50.6, interface_name: eth0 }
+
+  rtr:                                      # RPKI 검증 결과를 라우터에 알려 주는 서버. ROV=on일 때 써요
+    image: rpki/stayrtr:latest
+    profiles: ["rov"]
+    command: ["-bind", ":8282", "-cache", "/roas.json", "-checktime=false", "-metrics.addr="]
+    volumes: ["./conf/roas.json:/roas.json:ro"]
+    networks: { a-b: { ipv4_address: 172.28.49.9 } }
+
+x-net: &net
+  driver_opts:
+    com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected
+
+networks:
+  home:    { <<: *net, ipam: { config: [{ subnet: 172.28.44.0/24 }] } }
+  isp-a:   { <<: *net, ipam: { config: [{ subnet: 172.28.45.0/24 }] } }
+  isp-b:   { <<: *net, ipam: { config: [{ subnet: 172.28.46.0/24 }] } }
+  a-svc:   { <<: *net, ipam: { config: [{ subnet: 172.28.47.0/24 }] } }
+  b-svc:   { <<: *net, ipam: { config: [{ subnet: 172.28.48.0/24 }] } }
+  a-b:     { <<: *net, ipam: { config: [{ subnet: 172.28.49.0/24 }] } }
+  b-other: { <<: *net, ipam: { config: [{ subnet: 172.28.50.0/24 }] } }

@@ -1,0 +1,72 @@
+# 길이 두 개인 다이아몬드 모양 네트워크예요. 06-03, 06-05, 06-09, 06-10에서 함께 써요.
+#                    33.0      35.0
+#              +---- r2 ----+
+#   pc -- r1 --+            +-- r4 -- server
+#      32.0    +---- r3 ----+    37.0
+#                    34.0      36.0
+# 실행: docker compose up -d --build            (정적 경로)
+#       MODE=ospf docker compose up -d          (OSPF. rip, ospf-bfd도 돼요)
+name: net0603
+
+x-router: &router
+  image: netlab-frr:1
+  cap_add: [NET_ADMIN, SYS_ADMIN]            # FRR이 경로를 바꾸고 네임스페이스를 다룰 권한 (실습용)
+  sysctls:
+    net.ipv4.ip_forward: 1
+    net.ipv4.fib_multipath_hash_policy: "${HASH:-0}"        # 06-09에서 1(포트까지)로 바꿔 봐요
+  environment: { MODE: "${MODE:-static}" }
+  volumes: ["./conf:/conf:ro"]
+  command: ["sh", "/conf/start.sh"]
+
+services:
+  pc:
+    image: netlab:1
+    hostname: pc
+    cap_add: [NET_ADMIN]
+    command: ["sh", "-c", "ip route replace default via 172.28.32.2; exec sleep infinity"]
+    networks: { pc-r1: { ipv4_address: 172.28.32.10 } }
+  r1:
+    <<: *router
+    hostname: r1
+    build: .
+    networks:
+      pc-r1: { ipv4_address: 172.28.32.2, interface_name: eth0 }
+      r1-r2: { ipv4_address: 172.28.33.2, interface_name: eth1 }
+      r1-r3: { ipv4_address: 172.28.34.2, interface_name: eth2 }
+  r2:
+    <<: *router
+    hostname: r2
+    networks:
+      r1-r2: { ipv4_address: 172.28.33.3, interface_name: eth0 }
+      r2-r4: { ipv4_address: 172.28.35.3, interface_name: eth1 }
+  r3:
+    <<: *router
+    hostname: r3
+    networks:
+      r1-r3: { ipv4_address: 172.28.34.4, interface_name: eth0 }
+      r3-r4: { ipv4_address: 172.28.36.4, interface_name: eth1 }
+  r4:
+    <<: *router
+    hostname: r4
+    networks:
+      server-r4: { ipv4_address: 172.28.37.5, interface_name: eth0 }
+      r2-r4: { ipv4_address: 172.28.35.5, interface_name: eth1 }
+      r3-r4: { ipv4_address: 172.28.36.5, interface_name: eth2 }
+  server:
+    image: netlab:1
+    hostname: server
+    cap_add: [NET_ADMIN]
+    command: ["sh", "-c", "ip route replace default via 172.28.37.5; exec sleep infinity"]
+    networks: { server-r4: { ipv4_address: 172.28.37.20 } }
+
+x-net: &net
+  driver_opts:
+    com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected   # 실습 라우터를 거친 패킷을 Docker가 막지 않게 해요
+
+networks:
+  pc-r1:     { <<: *net, ipam: { config: [{ subnet: 172.28.32.0/24 }] } }
+  r1-r2:     { <<: *net, ipam: { config: [{ subnet: 172.28.33.0/24 }] } }
+  r1-r3:     { <<: *net, ipam: { config: [{ subnet: 172.28.34.0/24 }] } }
+  r2-r4:     { <<: *net, ipam: { config: [{ subnet: 172.28.35.0/24 }] } }
+  r3-r4:     { <<: *net, ipam: { config: [{ subnet: 172.28.36.0/24 }] } }
+  server-r4: { <<: *net, ipam: { config: [{ subnet: 172.28.37.0/24 }] } }

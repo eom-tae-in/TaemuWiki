@@ -1,0 +1,10 @@
+# 06-09: 이 라우터를 "상태를 기억하는 방화벽"으로 만들어요. 새 연결은 443의 SYN만, 나머지는 이미 본 연결만 통과시켜요.
+# 쓰는 법: nft -f /conf/stateful.nft    끄는 법: nft delete table inet lab
+table inet lab {
+  chain forward {
+    type filter hook forward priority 0; policy accept;
+    ct state established,related counter accept        # 내가 시작을 본 연결의 나머지 패킷
+    tcp dport 443 tcp flags & (syn|ack) == syn ct state new counter accept      # 새 연결의 첫 패킷
+    meta l4proto tcp counter drop                       # 시작을 못 본 TCP는 버려요
+  }
+}
