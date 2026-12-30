@@ -1,0 +1,39 @@
+# PART 23의 실습망이에요. 앱과 데이터 서버 사이의 왕복 시간을 link가 만들어요(09-01의 Link.java).
+#   app 10.0.10.87  ──  link  ──  10.0.20.30 redis, 10.0.20.40 db, 41 replica, 42 proxy, 10.0.20.51~53 kafka1~3
+name: net2301
+x-hosts: &hosts ["app:10.0.10.87", "redis:10.0.20.30", "db:10.0.20.40", "replica:10.0.20.41", "proxy:10.0.20.42", "kafka1:10.0.20.51", "kafka2:10.0.20.52", "kafka3:10.0.20.53"]
+x-line: &line                                   # 가상 회선. 다른 상자가 이 상자의 네트워크를 빌려 써요
+  image: netlab:1
+  init: true
+  cap_add: [NET_ADMIN]
+  devices: [/dev/net/tun]
+  extra_hosts: *hosts
+  volumes: ["./tun.sh:/tun.sh:ro"]
+x-box: &box                                     # JDK 25, tcpdump, nft가 든 상자. 예제 폴더는 /ex예요
+  image: netlab-m:1
+  init: true
+  cap_add: [NET_ADMIN]
+  working_dir: /tmp
+  command: sleep infinity
+  volumes: ["../:/ex:ro"]
+services:
+  link:
+    image: eclipse-temurin:25-jdk
+    init: true
+    command: java /w/Link.java 172.28.87.10 172.28.87.80
+    volumes: ["../09-01:/w:ro"]
+    networks: { lab: { ipv4_address: 172.28.87.2 } }
+  app-line:
+    <<: *line
+    command: sh /tun.sh 10.0.10.87
+    networks: { lab: { ipv4_address: 172.28.87.10 } }
+  data-line:
+    <<: *line
+    command: sh /tun.sh 10.0.20.30 10.0.20.31 10.0.20.32 10.0.20.33 10.0.20.34 10.0.20.35 10.0.20.36 10.0.20.40 10.0.20.41 10.0.20.42 10.0.20.51 10.0.20.52 10.0.20.53   # 31부터 36은 23-03의 Redis 여섯 대, 41과 42는 23-10의 복제본과 프록시
+    networks: { lab: { ipv4_address: 172.28.87.80 } }
+  app:  { <<: *box, network_mode: "service:app-line" }
+  data: { <<: *box, network_mode: "service:data-line" }
+networks:
+  lab:
+    driver_opts: { com.docker.network.driver.mtu: 1600 }
+    ipam: { config: [ { subnet: 172.28.87.0/24 } ] }

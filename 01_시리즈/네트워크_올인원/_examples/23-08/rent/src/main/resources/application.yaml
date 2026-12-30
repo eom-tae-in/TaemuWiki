@@ -1,0 +1,12 @@
+spring:
+  main.banner-mode: "off"
+  kafka:
+    bootstrap-servers: kafka1:9092,kafka2:9092,kafka3:9092
+    producer.properties:
+      buffer.memory: 524288          # 빨리 차게 512KB로 줄였어요. 기본은 32MB
+    consumer.auto-offset-reset: earliest
+server.tomcat.threads.max: 20        # 빨리 차게 줄였어요. 기본은 200
+logging.level:
+  root: warn
+  org.apache: "off"                  # 같은 오류가 수백 줄 나와서 껐어요. 실제로는 켜 두세요
+  org.springframework.kafka: "off"

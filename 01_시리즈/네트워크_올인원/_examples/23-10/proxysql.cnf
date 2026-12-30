@@ -1,0 +1,13 @@
+# ProxySQL의 첫 설정. 묶음 1은 쓰기(주 서버), 묶음 2는 읽기(복제본)예요. 암호는 실습용이에요
+datadir="/var/lib/proxysql"
+admin_variables = { admin_credentials="admin:admin"; mysql_ifaces="127.0.0.1:6032" }
+mysql_variables = { interfaces="10.0.20.42:3306"; threads=2; max_connections=2048; server_version="11.8.0"
+  monitor_username="root"; monitor_password="pw"; default_schema="shop" }
+mysql_servers = ( { address="10.0.20.40"; port=3306; hostgroup=1; max_connections=300 },
+                  { address="10.0.20.41"; port=3306; hostgroup=2; max_connections=300 } )
+mysql_users = ( { username="app"; password="pw"; default_hostgroup=1; transaction_persistent=1 } )
+# 0번: MariaDB 드라이버가 연결마다 보내는 준비 명령을 ProxySQL 3.0이 못 알아들어 연결을 묶어 버려요.
+#      프록시가 "됐어요"라고 대신 답해요. DB의 기본 sql_mode에 STRICT_TRANS_TABLES가 이미 있어서 괜찮아요. active=0으로 바꾸면 묶이는 것을 볼 수 있어요
+mysql_query_rules = ( { rule_id=0; active=1; match_digest="^set sql_mode=CONCAT"; OK_msg="ok"; apply=1 },
+                      { rule_id=1; active=1; match_digest="^SELECT.*FOR UPDATE"; destination_hostgroup=1; apply=1 },
+                      { rule_id=2; active=1; match_digest="^SELECT"; destination_hostgroup=2; apply=1 } )
