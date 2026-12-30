@@ -1,24 +1,25 @@
-"""위키의 설명 그림(SVG)을 만드는 작은 도구예요. 파이썬 표준 라이브러리만 써요.
+"""위키의 설명 그림(SVG)을 만드는 작은 도구예요. 글씨는 Pretendard이고, 저장할 때 그림 안에 넣어요(svg_font.py).
+글꼴을 넣는 데만 fonttools와 brotli가 필요해요: pip install fonttools brotli
 
 색, 글자 크기, 카드 배경이 정해져 있어서 어느 시리즈에서 만들어도 같은 모양이 나와요.
 글자가 상자나 화면을 벗어나거나 서로 겹치면 저장하지 않고 오류를 내요.
 
     from wiki_figure import Figure
-    f = Figure("요청은 서버를 거쳐 데이터베이스에 닿아요", height=200, desc="앱, 서버, DB가 차례로 이어진 그림")
+    f = Figure("요청은 서버를 거쳐 데이터베이스에 닿아요", height=150, desc="앱, 서버, DB가 차례로 이어진 그림")
     f.box(24, 70, 150, 60, "앱", sub="버튼을 누름", tone="main")
     f.box(285, 70, 150, 60, "서버")
-    f.arrow(174, 100, 285, 100, "① 요청", tone="main")
-    f.note("화살표의 번호가 일어나는 순서예요.")
+    f.arrow(174, 100, 285, 100, "요청", tone="main")
     f.save("assets/예시.svg")
 """
+import re
 import unicodedata
 from html import escape
 from pathlib import Path
 
 WIDTH = 720          # Obsidian 기본 본문 너비(700px)와 거의 같아서 글자가 줄어들지 않아요
 MIN_SIZE = 13        # 이보다 작은 글자는 못 써요
-FONT = "'Pretendard','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif"
-CODE = "'SF Mono','JetBrains Mono',Menlo,Consolas,'Apple SD Gothic Neo',monospace"
+FONT = "Pretendard,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif"
+CODE = "'SF Mono',Menlo,'JetBrains Mono',Consolas,monospace,Pretendard"
 
 # 이름: (선, 채움, 글자). 색에는 늘 뜻이 있어요
 TONES = {
@@ -34,19 +35,19 @@ TONES = {
 
 
 def text_width(text, size, code=False):
-    """글꼴이 달라도 넘치지 않게 조금 넉넉히 잡은 글자 너비예요."""
+    """Pretendard의 글자 너비를 조금 넉넉히 잡은 값이에요."""
     total = 0.0
     for ch in text:
         if code:
             total += 1.0 if unicodedata.east_asian_width(ch) in "WF" else 0.61
         elif unicodedata.east_asian_width(ch) in "WFA":
-            total += 0.92
+            total += 0.88
         elif ch == " ":
             total += 0.27
-        elif ch.isupper() or ch in "MW@%":
-            total += 0.70
-        elif ch in "il.,:;'|!()[]":
-            total += 0.33
+        elif ch.isupper() or ch in "mMW@%":
+            total += 0.72
+        elif ch in "ijl.,:;'|!()[]·":
+            total += 0.34
         else:
             total += 0.59
     return total * size
@@ -56,11 +57,12 @@ class Figure:
     def __init__(self, title, height, desc, width=WIDTH):
         self.title, self.desc, self.w, self.h = title, desc, width, height
         self.shapes, self.labels, self.boxes = [], [], []
-        self.text(24, 38, title, size=18, bold=True)
+        self.text(24, 40, title, size=19, bold=True)
 
     # ---- 글자 ----
     def text(self, x, y, text, size=15, tone="plain", bold=False, anchor="start", code=False, room=None):
         """(x, y)는 글자의 밑줄 자리예요. room을 주면 그 너비 안에 들어가는지 확인해요."""
+        text = text.replace("✕", "×")      # Pretendard에 없는 글자예요
         if size < MIN_SIZE:
             raise ValueError(f"글자가 너무 작아요({size}): {text}")
         w = text_width(text, size, code)
@@ -71,7 +73,7 @@ class Figure:
             raise ValueError(f"글자가 그림 밖으로 나가요: {text}")
         self.boxes.append((left, y - size * 0.8, left + w, y + size * 0.15, text))
         weight = ' font-weight="700"' if bold else ""
-        family = f' font-family="{CODE}"' if code else ""
+        family = f' class="mono" font-family="{CODE}" style="font-variant-ligatures:none"' if code else ""
         self.labels.append(f'<text x="{x:g}" y="{y:g}" font-size="{size}" fill="{TONES[tone][2]}" '
                            f'text-anchor="{anchor}"{weight}{family}>{escape(text)}</text>')
 
@@ -83,7 +85,9 @@ class Figure:
         self.shapes.append(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" rx="8" fill="{fill}" '
                            f'stroke="{line}" stroke-width="1.5"{dash}/>')
         rows = [(t, size, bold, tone) for t in text.split("\n") if t]
-        rows += [(t, 13, False, "rest" if tone == "plain" else tone) for t in sub.split("\n") if t]
+        small = [t for t in sub.split("\n") if t]
+        fits = all(text_width(t, 14) <= w - 12 for t in small) and sum(s * 1.35 for _, s, _, _ in rows) + 18.9 * len(small) <= h - 4
+        rows += [(t, 14 if fits else 13, False, "rest") for t in small]      # 자리가 되면 14, 아니면 13
         tall = sum(s * 1.35 for _, s, _, _ in rows)
         if tall > h:
             raise ValueError(f"상자가 낮아요({tall:.0f} > {h}): {text}")
@@ -123,8 +127,40 @@ class Figure:
             else:
                 self.text((x1 + x2) / 2, min(y1, y2) + (-8 if above else 20), text, 14, tone, anchor="middle")
 
+    # ---- 코드와 결과를 짝짓기 ----
+    def code(self, x, y, text, tone="plain", size=13, room=None):
+        """고정폭 글 한 줄. [[이렇게]] 감싼 곳만 굵고 진하게 나와서 볼 곳이 보여요."""
+        parts = re.split(r"\[\[(.+?)\]\]", text)
+        self.text(x, y, "".join(parts), size, "plain", code=True, room=room)
+        spans = "".join(f'<tspan font-weight="700" fill="{TONES[tone][2]}" text-decoration="underline">{escape(p)}</tspan>'
+                        if i % 2 else f'<tspan fill="{TONES["rest"][2]}">{escape(p)}</tspan>'
+                        for i, p in enumerate(parts) if p)
+        head = self.labels[-1].split(">", 1)[0]
+        self.labels[-1] = f'{head.replace("mono", "code", 1)} xml:space="preserve">{spans}</text>'
+
+    def pair(self, y, n, action, code, result, tone="good", sub="", miss="", widths=(146, 336, 142)):
+        """한 줄에 '한 일 → 실제로 나간 코드나 SQL → 결과'를 놓아요. code와 result는 \\n으로 줄을 나눠요.
+        n은 차례를 나타내는 번호예요. 차례가 뜻이 없으면 ""로 비워요. miss에는 코드에 '없어서' 문제가 된 것을 적어요.
+        다음 줄의 y를 돌려줘요."""
+        lines, outs = code.split("\n"), result.split("\n")
+        h = max(54, 20 + 20 * (len(lines) + bool(miss)), 16 + 21 * len(outs))
+        a, c, r = widths
+        gap = (self.w - 48 - a - c - r) / 2
+        x1, x2, x3 = 24, 24 + a + gap, 24 + a + c + gap * 2
+        self.box(x1, y, a, h, f"{n} {action}".strip(), sub=sub)
+        self.box(x2, y, c, h, "")
+        top = y + (h - 20 * (len(lines) + bool(miss))) / 2
+        for i, line in enumerate(lines):
+            self.code(x2 + 12, top + 15 + 20 * i, line, tone, room=c - 20)
+        if miss:
+            self.text(x2 + 12, top + 15 + 20 * len(lines), miss, 13, "bad", bold=True, room=c - 20)
+        self.box(x3, y, r, h, outs[0], sub="\n".join(outs[1:]), tone=tone)
+        self.arrow(x1 + a, y + h / 2, x2, y + h / 2)
+        self.arrow(x2 + c, y + h / 2, x3, y + h / 2, tone=tone)
+        return y + h + 12
+
     def note(self, text, y=None):
-        """맨 아래의 한 줄 결론. 그림에서 하나만 가져간다면 이것이에요."""
+        """맨 아래의 한 줄. 그림만 보면 잘못 읽을 수 있을 때만 넣어요. 제목과 같은 말이면 넣지 않아요."""
         y = self.h - 60 if y is None else y
         line, fill, _ = TONES["now"]
         self.shapes.append(f'<rect x="24" y="{y:g}" width="{self.w - 48}" height="40" rx="8" fill="{fill}" stroke="{line}"/>')
@@ -150,5 +186,11 @@ class Figure:
                f'stroke="#E7E3DA" stroke-width="1.5"/>', *self.shapes, *self.labels, "</svg>"]
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("\n".join(out) + "\n", encoding="utf-8")
+        svg = "\n".join(out) + "\n"
+        try:
+            from svg_font import embed
+            svg = embed(svg)
+        except ImportError:
+            print("글꼴을 그림에 넣지 못했어요. pip install fonttools brotli 뒤에 svg_font.py를 돌려 주세요:", path)
+        path.write_text(svg, encoding="utf-8")
         return path
