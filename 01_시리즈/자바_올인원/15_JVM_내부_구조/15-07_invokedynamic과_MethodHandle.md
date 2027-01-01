@@ -5,7 +5,7 @@ part: "[[15-00_JVM_내부_구조_지도]]"
 level: 4
 since: "7"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[15-06_메서드_호출_명령어_5종]]", "[[11-06_람다의_내부_구현]]", "[[07-05_문자열_연결의_진화]]"]
 aliases: [invokedynamic, indy, MethodHandle, 메서드 핸들, MethodHandles.Lookup, MethodType, invokeExact, WrongMethodTypeException, 부트스트랩 메서드, bootstrap method, CallSite, ConstantCallSite, MutableCallSite, VolatileCallSite, LambdaMetafactory, StringConcatFactory, makeConcatWithConstants, ObjectMethods, SwitchBootstraps, 숨은 클래스, hidden class, LambdaForm, ConstantDynamic, condy, JSR 292]
 tags: [java/jvm, java/bytecode, level/4]

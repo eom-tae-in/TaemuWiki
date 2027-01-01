@@ -5,7 +5,7 @@ part: "[[13-00_동시성_기초_지도]]"
 level: 3
 since: "1.2"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[13-13_스레드_안전_설계_전략]]", "[[13-02_스레드_만들기]]"]
 aliases: [ThreadLocal, 스레드 로컬, ThreadLocalMap, InheritableThreadLocal, ScopedValue, 스코프 값, 범위 값, ThreadLocal 메모리 누수, ThreadLocal remove, "0x61c88647", 피보나치 해싱, 약한 참조 키, stale entry, 요청 문맥, MDC, SecurityContextHolder, 스레드 풀 정보 누수, 가상 스레드 ThreadLocal, JEP 506]
 tags: [java/concurrency, level/3, interview]

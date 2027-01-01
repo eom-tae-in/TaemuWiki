@@ -13,7 +13,7 @@ tags: [java/map, moc]
 > - 직렬화의 위험과 대안을 알아요
 > - NIO 버퍼·채널·셀렉터와 I/O 모델 네 가지를 설명할 수 있어요
 >
-> **난이도** Lv2~5 · **노트** 13개 · **진행** ▓▓▓▓▓▓▓▓▓▓ 13/13 (완료 0)
+> **난이도** Lv2~5 · **노트** 13개 · **진행** ▓▓▓▓▓▓▓▓▓▓ 13/13 (완료 13)
 
 ## 왜 이 파트가 필요할까
 
@@ -24,7 +24,7 @@ tags: [java/map, moc]
 ## 노트 순서
 
 > [!info] 표시 읽는 법
-> ⭐ 핵심 · 🎬 애니메이션 · 🔬 로우레벨 · 🧪 Preview 기능 — 그림에서 노란 칸은 ⭐ 핵심 노트, 초록 칸은 써진 노트예요. 아직 쓰지 않은 노트는 링크 없이 글자로만 보여요.
+> ⭐ 핵심 · 🎬 애니메이션 · 🔬 로우레벨 · 🧪 Preview 기능 — 그림에서 노란 칸은 ⭐ 핵심 노트, 나머지는 초록 칸이에요.
 
 ```mermaid
 flowchart TB
@@ -50,34 +50,34 @@ flowchart TB
     style R2 fill:none,stroke:none
     class N12_01 done
     class N12_02 done
-    class N12_03 done
+    class N12_03 star
     class N12_04 done
     class N12_05 done
     class N12_06 done
-    class N12_07 done
+    class N12_07 star
     class N12_08 done
     class N12_09 done
-    class N12_10 done
-    class N12_11 done
+    class N12_10 star
+    class N12_11 star
     class N12_12 done
     class N12_13 done
 ```
 
 | ID | 노트 | 무엇을 배우나 | 표시 | 상태 |
 |---|---|---|---|---|
-| `12-01` | [[12-01_IO의_기초\|I/O의 기초]] | 시스템 콜, 커널 버퍼, 블로킹 | 🎬 | 🔍 검토 중 |
-| `12-02` | [[12-02_바이트_스트림\|바이트 스트림]] | InputStream·OutputStream |  | 🔍 검토 중 |
-| `12-03` | [[12-03_문자_스트림과_인코딩\|문자 스트림과 인코딩]] | Reader·Writer, 기본 UTF-8(18) | ⭐ | 🔍 검토 중 |
-| `12-04` | [[12-04_데코레이터로_읽는_IO_클래스\|데코레이터로 읽는 I/O 클래스]] | Buffered·Data·Object 스트림 조합 | 🎬 | 🔍 검토 중 |
-| `12-05` | [[12-05_File에서_Path·Files로\|File에서 Path·Files로]] | NIO.2(7) |  | 🔍 검토 중 |
-| `12-06` | [[12-06_파일_다루기_실전\|파일 다루기 실전]] | 대용량 파일, 디렉터리 순회, 원자적 이동 |  | 🔍 검토 중 |
-| `12-07` | [[12-07_직렬화\|직렬화]] | Serializable, `serialVersionUID`, `transient`, 보안 위험과 대안 | ⭐ | 🔍 검토 중 |
-| `12-08` | [[12-08_NIO_핵심_Buffer와_Channel\|NIO 핵심: Buffer와 Channel]] | `flip`, 다이렉트 버퍼 | 🎬 | 🔍 검토 중 |
-| `12-09` | [[12-09_메모리_맵_파일과_제로_카피\|메모리 맵 파일과 제로 카피]] | mmap, `transferTo` | 🎬🔬 | 🔍 검토 중 |
-| `12-10` | [[12-10_논블로킹_IO와_Selector\|논블로킹 I/O와 Selector]] | epoll·kqueue, 리액터 패턴 | ⭐🎬 | 🔍 검토 중 |
-| `12-11` | [[12-11_IO_모델_총정리\|I/O 모델 총정리]] | 동기/비동기 × 블로킹/논블로킹, AIO | ⭐🎬 | 🔍 검토 중 |
-| `12-12` | [[12-12_WatchService·압축·Properties·리소스_로딩\|WatchService·압축·Properties·리소스 로딩]] | I/O 실전 도구 상자 |  | 🔍 검토 중 |
-| `12-13` | [[12-13_콘솔과_프로세스\|콘솔과 프로세스]] | 표준 스트림, `IO` 클래스(25), ProcessBuilder·ProcessHandle |  | 🔍 검토 중 |
+| `12-01` | [[12-01_IO의_기초\|I/O의 기초]] | 시스템 콜, 커널 버퍼, 블로킹 | 🎬 | ✅ 완료 |
+| `12-02` | [[12-02_바이트_스트림\|바이트 스트림]] | InputStream·OutputStream |  | ✅ 완료 |
+| `12-03` | [[12-03_문자_스트림과_인코딩\|문자 스트림과 인코딩]] | Reader·Writer, 기본 UTF-8(18) | ⭐ | ✅ 완료 |
+| `12-04` | [[12-04_데코레이터로_읽는_IO_클래스\|데코레이터로 읽는 I/O 클래스]] | Buffered·Data·Object 스트림 조합 | 🎬 | ✅ 완료 |
+| `12-05` | [[12-05_File에서_Path·Files로\|File에서 Path·Files로]] | NIO.2(7) |  | ✅ 완료 |
+| `12-06` | [[12-06_파일_다루기_실전\|파일 다루기 실전]] | 대용량 파일, 디렉터리 순회, 원자적 이동 |  | ✅ 완료 |
+| `12-07` | [[12-07_직렬화\|직렬화]] | Serializable, `serialVersionUID`, `transient`, 보안 위험과 대안 | ⭐ | ✅ 완료 |
+| `12-08` | [[12-08_NIO_핵심_Buffer와_Channel\|NIO 핵심: Buffer와 Channel]] | `flip`, 다이렉트 버퍼 | 🎬 | ✅ 완료 |
+| `12-09` | [[12-09_메모리_맵_파일과_제로_카피\|메모리 맵 파일과 제로 카피]] | mmap, `transferTo` | 🎬🔬 | ✅ 완료 |
+| `12-10` | [[12-10_논블로킹_IO와_Selector\|논블로킹 I/O와 Selector]] | epoll·kqueue, 리액터 패턴 | ⭐🎬 | ✅ 완료 |
+| `12-11` | [[12-11_IO_모델_총정리\|I/O 모델 총정리]] | 동기/비동기 × 블로킹/논블로킹, AIO | ⭐🎬 | ✅ 완료 |
+| `12-12` | [[12-12_WatchService·압축·Properties·리소스_로딩\|WatchService·압축·Properties·리소스 로딩]] | I/O 실전 도구 상자 |  | ✅ 완료 |
+| `12-13` | [[12-13_콘솔과_프로세스\|콘솔과 프로세스]] | 표준 스트림, `IO` 클래스(25), ProcessBuilder·ProcessHandle |  | ✅ 완료 |
 
 ## 🧩 파트 종합 문제
 

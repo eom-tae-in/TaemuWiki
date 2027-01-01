@@ -5,7 +5,7 @@ part: "[[13-00_동시성_기초_지도]]"
 level: 4
 since: "5"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[13-10_volatile_완전_정복]]", "[[13-09_자바_메모리_모델(JMM)]]", "[[04-06_객체_초기화_순서]]"]
 aliases: [final 필드, final field semantics, final 필드 의미, 안전한 공개, safe publication, 안전하지 않은 공개, unsafe publication, this 탈출, this escape, this-escape, 생성자 탈출, 불변 객체, immutable object, 사실상 불변, effectively immutable, 동결, freeze, 정적 팩터리, Xlint this-escape, JEP 513, Flexible Constructor Bodies, 유연한 생성자 본문, JEP 500, final 리플렉션]
 tags: [java/concurrency, level/4, deep]

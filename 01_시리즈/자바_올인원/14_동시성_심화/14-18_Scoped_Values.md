@@ -5,7 +5,7 @@ part: "[[14-00_동시성_심화_지도]]"
 level: 3
 since: "25"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[13-14_ThreadLocal]]", "[[14-17_구조적_동시성]]"]
 aliases: [ScopedValue, 스코프 값, 범위 값, Scoped Values, ScopedValue.where, Carrier, CallableOp, isBound, orElse, orElseThrow, 다시 묶기, rebinding, 요청 문맥, request context, ThreadLocal 대안, java.lang.ScopedValue.cacheSize, JEP 506, JEP 429, JEP 446]
 tags: [java/concurrency, java/modern, level/3, interview]

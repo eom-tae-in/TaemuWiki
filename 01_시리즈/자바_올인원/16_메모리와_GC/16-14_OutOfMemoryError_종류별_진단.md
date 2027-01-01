@@ -5,7 +5,7 @@ part: "[[16-00_메모리와_GC_지도]]"
 level: 3
 since: "1.0"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[06-14_Error_들여다보기]]", "[[16-13_자바_메모리_누수_패턴]]", "[[15-13_Metaspace와_PermGen의_역사]]"]
 aliases: [OutOfMemoryError 진단, OOM 진단, OOM 원인, Java heap space, GC overhead limit exceeded, Requested array size exceeds VM limit, Metaspace OOM, Compressed class space, direct buffer memory, Cannot reserve direct buffer memory, unable to create native thread, Unable to allocate, OOMKilled, exit 137, HeapDumpOnOutOfMemoryError, ExitOnOutOfMemoryError, OnOutOfMemoryError, UseGCOverheadLimit, DisableExplicitGC]
 tags: [java/gc, level/3, interview]

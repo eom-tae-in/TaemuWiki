@@ -5,7 +5,7 @@ part: "[[14-00_동시성_심화_지도]]"
 level: 3
 since: "5"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[14-02_Executor와_ExecutorService]]", "[[06-05_throw·throws와_예외_전파]]"]
 aliases: [Future, Callable, FutureTask, 비동기 결과, get, get timeout, cancel, mayInterruptIfRunning, CancellationException, ExecutionException, TimeoutException, Future.State, resultNow, exceptionNow, invokeAll, invokeAny, ExecutorCompletionService, CompletionService, 교환권]
 tags: [java/concurrency, level/3, interview]

@@ -5,7 +5,7 @@ part: "[[17-00_JIT과_성능_지도]]"
 level: 3
 since: "9"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[17-07_시작_시간_최적화]]", "[[17-03_JIT_최적화_기법]]"]
 aliases: [GraalVM, 그랄VM, Graal, Graal JIT, 네이티브 이미지, native image, native-image, Substrate VM, AOT 컴파일, ahead-of-time compilation, 닫힌 세계, closed-world assumption, 도달성 분석, reachability analysis, points-to analysis, reachability-metadata.json, reflect-config, native-image-agent, 빌드 시점 초기화, initialize-at-build-time, 이미지 힙, image heap, PGO, jlink, jaotc, JVMCI, Truffle, 부분 탈출 분석]
 tags: [java/jit, java/jvm, level/3]

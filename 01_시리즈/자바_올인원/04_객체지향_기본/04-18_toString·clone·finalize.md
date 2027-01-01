@@ -5,7 +5,7 @@ part: "[[04-00_객체지향_기본_지도]]"
 level: 2
 since: ""
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[04-16_Object_클래스]]", "[[04-17_equals와_hashCode]]"]
 aliases: [toString, clone, Cloneable, CloneNotSupportedException, 얕은 복사, 깊은 복사, shallow copy, deep copy, 복사 생성자, copy constructor, finalize, finalization, JEP 421, Cleaner, try-with-resources, AutoCloseable, 객체 부활, resurrection, --finalization=disabled]
 tags: [java/oop, java/lang, level/2]

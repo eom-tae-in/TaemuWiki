@@ -5,7 +5,7 @@ part: "[[12-00_입출력_IO와_NIO_지도]]"
 level: 3
 since: "1.4"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[12-01_IO의_기초]]", "[[12-02_바이트_스트림]]", "[[12-04_데코레이터로_읽는_IO_클래스]]"]
 aliases: [NIO, New I/O, ByteBuffer, Buffer, Channel, FileChannel, position, limit, capacity, flip, clear, compact, rewind, remaining, 다이렉트 버퍼, direct buffer, allocateDirect, 힙 버퍼, heap buffer, MaxDirectMemorySize, Cannot reserve direct buffer memory, jdk.nio.maxCachedBufferSize, 임시 다이렉트 버퍼, BufferPoolMXBean, 바이트 순서, ByteOrder, 빅 엔디언, 리틀 엔디언, pread, ClosedByInterruptException, 스캐터 개더, scatter gather]
 tags: [java/io, java/nio, level/3, interview]

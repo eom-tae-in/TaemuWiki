@@ -5,7 +5,7 @@ part: "[[22-00_네트워크_지도]]"
 level: 3
 since: "JDK 11 (java.net.http, JEP 321)"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[22-02_TCP_소켓_프로그래밍]]", "[[22-04_URL·URI·InetAddress]]", "[[14-06_CompletableFuture_완전_정복]]", "[[14-15_가상_스레드]]"]
 aliases: [HttpClient, java.net.http, HttpRequest, HttpResponse, BodyHandlers, BodyPublishers, sendAsync, HttpURLConnection, keep-alive, 연결 재사용, 커넥션 풀, HTTP/2, h2, h2c, ALPN, 멀티플렉싱, 스트림, 프레임, HPACK, SETTINGS, WINDOW_UPDATE, HTTP/3, QUIC, JEP 517, 리다이렉트, followRedirects, connectTimeout, HttpTimeoutException, HttpConnectTimeoutException, jdk.httpclient.keepalive.timeout, restricted header]
 tags: [java/network, level/3, interview]

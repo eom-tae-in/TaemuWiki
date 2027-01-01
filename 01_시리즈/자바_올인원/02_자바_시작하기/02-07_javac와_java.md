@@ -5,7 +5,7 @@ part: "[[02-00_자바_시작하기_지도]]"
 level: 1
 since: ""
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[02-06_Hello_World_해부]]"]
 aliases: [javac, java 명령, 컴파일, 클래스패스, classpath, -cp, -d, 패키지와 폴더, JAR, jar 명령, java -jar, 단일 파일 실행, source launcher, 다중 파일 실행, shebang, ClassNotFoundException, NoClassDefFoundError, Could not find or load main class]
 tags: [java/start, level/1]

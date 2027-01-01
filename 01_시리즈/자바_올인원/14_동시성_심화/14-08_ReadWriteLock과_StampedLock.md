@@ -5,7 +5,7 @@ part: "[[14-00_동시성_심화_지도]]"
 level: 3
 since: "5"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[14-07_Lock과_ReentrantLock]]", "[[13-10_volatile_완전_정복]]"]
 aliases: [ReadWriteLock, ReentrantReadWriteLock, 읽기 쓰기 락, 읽기 락, 쓰기 락, StampedLock, 스탬프 락, 낙관적 읽기, optimistic read, tryOptimisticRead, validate, 락 올리기, 락 내리기, lock upgrade, lock downgrade, tryConvertToWriteLock, 쓰기 기아, writer starvation, 읽기 위주 데이터]
 tags: [java/concurrency, level/3, interview]

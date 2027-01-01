@@ -5,7 +5,7 @@ part: "[[04-00_객체지향_기본_지도]]"
 level: 2
 since: ""
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[04-04_생성자와_this]]", "[[04-06_객체_초기화_순서]]", "[[04-08_접근_제어자와_캡슐화]]"]
 aliases: [상속, inheritance, extends, super, super(), 부모 클래스, 자식 클래스, 슈퍼클래스, 서브클래스, 상위 클래스, 하위 클래스, is-a, 단일 상속, 다중 상속, 다이아몬드 문제, diamond problem, Object 클래스, 생성자 연쇄]
 tags: [java/oop, level/2]

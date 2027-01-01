@@ -5,7 +5,7 @@ part: "[[07-00_핵심_클래스_지도]]"
 level: 2
 since: "1.0"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[06-10_NullPointerException_정복]]", "[[04-17_equals와_hashCode]]"]
 aliases: [Objects, System, Runtime, Objects.requireNonNull, requireNonNullElse, requireNonNullElseGet, Objects.equals, Objects.hash, Objects.toString, checkIndex, System.currentTimeMillis, System.nanoTime, 벽시계 vs 단조시계, monotonic clock, 경과 시간 측정, System.getProperty, System.getenv, 시스템 속성 vs 환경변수, System.arraycopy, identityHashCode, 셧다운 훅, shutdown hook, Runtime.exit, Runtime.halt, availableProcessors, maxMemory]
 tags: [java/core-classes, java/jvm, level/2]

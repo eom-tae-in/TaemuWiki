@@ -5,7 +5,7 @@ part: "[[12-00_입출력_IO와_NIO_지도]]"
 level: 2
 since: "7"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[12-02_바이트_스트림]]", "[[12-03_문자_스트림과_인코딩]]", "[[06-01_예외란]]"]
 aliases: [Path, Paths, Path.of, Files, java.io.File, NIO.2, JSR 203, resolve, relativize, normalize, toRealPath, 경로 정규화, 경로 탈출, path traversal, 디렉터리 탐색 공격, Zip Slip, NoSuchFileException, DirectoryNotEmptyException, FileAlreadyExistsException, createFile, 심볼릭 링크, symbolic link, NOFOLLOW_LINKS, PosixFilePermissions, BasicFileAttributes, FileSystem, zipfs, zip 파일 시스템, jrt 파일 시스템, File.delete false]
 tags: [java/io, java/nio, level/2, interview]

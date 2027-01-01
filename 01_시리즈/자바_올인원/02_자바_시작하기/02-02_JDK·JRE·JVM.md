@@ -5,7 +5,7 @@ part: "[[02-00_자바_시작하기_지도]]"
 level: 1
 since: ""
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[02-01_자바란_무엇인가]]"]
 aliases: [JDK, JRE, JVM, Java Development Kit, Java Runtime Environment, Java Virtual Machine, 자바 개발 도구, 자바 실행 환경, jlink, 맞춤 런타임, 런타임 이미지, java.base, jdeps, 모듈]
 tags: [java/start, level/1]

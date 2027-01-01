@@ -5,7 +5,7 @@ part: "[[06-00_예외_처리_지도]]"
 level: 2
 since: "1.0"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[03-16_재귀와_호출_스택]]", "[[06-03_try-catch-finally]]", "[[06-04_checked_vs_unchecked]]"]
 aliases: [throw, throws, 예외 전파, exception propagation, 스택 되감기, stack unwinding, 예외 다시 던지기, rethrow, 예외 감싸기, wrap, 예외 표, exception table, athrow, throw early catch late, 일찍 던지고 늦게 잡기]
 tags: [java/exception, level/2]

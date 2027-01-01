@@ -5,7 +5,7 @@ part: "[[14-00_동시성_심화_지도]]"
 level: 3
 since: "9"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[14-12_BlockingQueue와_생산자-소비자]]", "[[14-06_CompletableFuture_완전_정복]]"]
 aliases: [리액티브 스트림, Reactive Streams, Flow, java.util.concurrent.Flow, Publisher, Subscriber, Subscription, Processor, SubmissionPublisher, 백프레셔, 역압, backpressure, request(n), 요청 기반, demand, onNext, onComplete, onError, Reactor, RxJava, 리액티브 프로그래밍]
 tags: [java/concurrency, level/3, interview]

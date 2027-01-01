@@ -5,7 +5,7 @@ part: "[[26-00_자바_생태계_지도]]"
 level: 3
 since: ""
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[26-03_Spring은_자바의_어떤_기능으로_만들어졌나]]", "[[14-15_가상_스레드]]", "[[14-16_가상_스레드_심화]]", "[[17-07_시작_시간_최적화]]", "[[17-08_GraalVM과_네이티브_이미지]]"]
 aliases: [가상 스레드 스프링, spring.threads.virtual.enabled, spring.main.keep-alive, 가상 스레드 톰캣, 고정, pinning, JEP 491, synchronized 고정, 캐리어 스레드, AOT 캐시, AOTCacheOutput, Project Leyden, 레이든, Spring AOT, 네이티브 이미지, native image, GraalVM, CRaC, 체크포인트 복원, spring.context.checkpoint, spring.context.exit, 시작 시간, 콜드 스타트]
 tags: [java/ecosystem, java/performance, java/concurrency, level/3, interview]

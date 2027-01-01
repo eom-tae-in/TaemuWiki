@@ -5,7 +5,7 @@ part: "[[06-00_예외_처리_지도]]"
 level: 1
 since: "1.0"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[06-01_예외란]]", "[[04-09_상속과_super]]"]
 aliases: [Throwable, Error, Exception, RuntimeException, 예외 계층, exception hierarchy, checked exception, unchecked exception, VirtualMachineError, OutOfMemoryError, StackOverflowError, LinkageError, getMessage, getCause, getStackTrace, initCause, fillInStackTrace, 예외 원인, cause]
 tags: [java/exception, level/1]

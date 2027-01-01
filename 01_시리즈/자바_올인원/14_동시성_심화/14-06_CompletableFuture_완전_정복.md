@@ -5,7 +5,7 @@ part: "[[14-00_동시성_심화_지도]]"
 level: 3
 since: "8"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[14-05_Future와_Callable]]", "[[14-01_java.util.concurrent_지도]]", "[[11-02_람다_표현식]]"]
 aliases: [CompletableFuture, CompletionStage, 비동기 프로그래밍, 비동기 조합, supplyAsync, runAsync, thenApply, thenCompose, thenCombine, thenAccept, allOf, anyOf, exceptionally, handle, whenComplete, exceptionallyCompose, orTimeout, completeOnTimeout, CompletionException, thenApplyAsync, 콜백 실행 스레드, 공용 풀, commonPool, 콜백 API 감싸기]
 tags: [java/concurrency, level/3, interview]

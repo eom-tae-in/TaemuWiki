@@ -5,7 +5,7 @@ part: "[[13-00_동시성_기초_지도]]"
 level: 3
 since: "1.0"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[13-06_synchronized와_모니터]]", "[[13-03_스레드_생명주기와_6가지_상태]]", "[[13-04_스레드_제어]]"]
 aliases: [wait, notify, notifyAll, Object.wait, 조건 대기, guarded block, 가드 블록, 웨이트 셋, wait set, 가짜 깨움, spurious wakeup, IllegalMonitorStateException, 생산자-소비자, producer-consumer, bounded buffer, 유한 버퍼, notify vs notifyAll, 신호 놓침, missed signal, lost wakeup, Condition, await, signal, signalAll, wait 반복문]
 tags: [java/concurrency, level/3, interview]

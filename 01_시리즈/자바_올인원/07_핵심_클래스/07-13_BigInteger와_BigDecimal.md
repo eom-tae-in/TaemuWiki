@@ -5,7 +5,7 @@ part: "[[07-00_핵심_클래스_지도]]"
 level: 2
 since: "1.1"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[03-07_정수_오버플로와_실수_오차]]", "[[07-12_Math와_수치_유틸]]", "[[04-17_equals와_hashCode]]"]
 aliases: [BigDecimal, BigInteger, 돈 계산, 금액 계산, money, 정밀 계산, unscaledValue, scale, precision, RoundingMode, HALF_UP, HALF_EVEN, 은행가 반올림, setScale, MathContext, new BigDecimal(double), BigDecimal.valueOf, equals vs compareTo, stripTrailingZeros, toPlainString, Non-terminating decimal expansion, 1원 오차, modPow, isProbablePrime]
 tags: [java/core-classes, java/numbers, level/2]

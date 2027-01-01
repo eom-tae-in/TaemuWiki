@@ -5,7 +5,7 @@ part: "[[16-00_메모리와_GC_지도]]"
 level: 3
 since: "11"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[16-09_ZGC]]", "[[16-08_G1_GC]]", "[[16-06_Serial·Parallel_GC]]"]
 aliases: [Shenandoah, 셰넌도어, UseShenandoahGC, 읽기 참조 장벽, load reference barrier, LRB, Brooks pointer, 브룩스 포인터, 퇴화 GC, Degenerated GC, pacing, 할당 속도 조절, Generational Shenandoah, Epsilon, Epsilon GC, UseEpsilonGC, no-op GC, GC 선택, GC 고르기, 어떤 GC를 써야 하나]
 tags: [java/gc, level/3, interview]

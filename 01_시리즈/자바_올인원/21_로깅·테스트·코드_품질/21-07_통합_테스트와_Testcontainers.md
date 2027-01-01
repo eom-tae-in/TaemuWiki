@@ -5,7 +5,7 @@ part: "[[21-00_로깅·테스트·코드_품질_지도]]"
 level: 3
 since: "Testcontainers 1.0 (2016)"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[21-06_Mockito와_테스트_더블]]", "[[21-03_테스트의_기초]]"]
 aliases: [통합 테스트, integration test, Testcontainers, 테스트 컨테이너, 임베디드 DB, H2, 메모리 DB, DB_CLOSE_DELAY, 트랜잭션 롤백 테스트, SQL 방언, dialect, PostgreSQL, ON CONFLICT, JSONB, NULL 정렬, 콜레이션, collation, WireMock, HTTP 스텁 서버, 계약 테스트, Ryuk, 싱글턴 컨테이너, "@ServiceConnection", "@DynamicPropertySource", Flyway, 마이그레이션]
 tags: [java/testing, level/3, interview]

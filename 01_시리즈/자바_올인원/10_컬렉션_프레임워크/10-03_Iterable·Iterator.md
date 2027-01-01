@@ -5,7 +5,7 @@ part: "[[10-00_컬렉션_프레임워크_지도]]"
 level: 2
 since: "1.2"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[10-02_시간복잡도로_고르는_자료구조]]", "[[03-10_반복문]]"]
 aliases: [Iterable, Iterator, 반복자, 이터레이터, 향상된 for문, for-each, 향상된 for문의 정체, hasNext, next, Iterator.remove, ListIterator, forEachRemaining, Iterable.forEach, NoSuchElementException, "for-each not applicable to expression type", entrySet 반복, Enumeration asIterator, Spliterator]
 tags: [java/collections, level/2, interview]

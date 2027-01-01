@@ -5,7 +5,7 @@ part: "[[14-00_동시성_심화_지도]]"
 level: 3
 since: "5"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[14-03_ThreadPoolExecutor_해부]]", "[[14-02_Executor와_ExecutorService]]"]
 aliases: [ScheduledExecutorService, ScheduledThreadPoolExecutor, 예약 실행, 주기 실행, scheduleAtFixedRate, scheduleWithFixedDelay, fixedRate vs fixedDelay, 고정 주기, 고정 지연, 주기 작업 예외, java.util.Timer, TimerTask, setRemoveOnCancelPolicy, DelayedWorkQueue, 크론, cron, submitWithTimeout]
 tags: [java/concurrency, level/3, interview]

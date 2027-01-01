@@ -5,7 +5,7 @@ part: "[[19-00_리플렉션과_메타프로그래밍_지도]]"
 level: 3
 since: "6"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[04-13_인터페이스]]", "[[15-09_클래스_로더_계층과_부모_위임]]", "[[19-01_Class_객체와_런타임_타입_정보]]"]
 aliases: [ServiceLoader, SPI, Service Provider Interface, 서비스 제공자 인터페이스, 서비스 공급자, META-INF/services, 플러그인, plugin, provides, uses, provider(), ServiceLoader.Provider, ServiceConfigurationError, 서비스 바인딩, JDBC 드라이버 로딩, DriverManager, No suitable driver, Class.forName 드라이버, 스레드 컨텍스트 클래스 로더, TCCL, ToolProvider, AutoService, ServicesResourceTransformer, mergeServiceFiles]
 tags: [java/reflection, java/module, level/3, interview]

@@ -5,7 +5,7 @@ part: "[[07-00_핵심_클래스_지도]]"
 level: 2
 since: "1.1"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[07-09_문자열_포맷팅]]", "[[07-04_char와_유니코드]]"]
 aliases: [Locale, 국제화, i18n, internationalization, 지역화, l10n, ResourceBundle, 메시지 번들, properties, MessageFormat, NumberFormat, 통화 포맷, Collator, 한글 가나다순, 가나다 정렬, 다국어 정렬, BCP 47, forLanguageTag, Locale.of, Locale.ROOT, Locale.Category, 기본 로캘, DateTimeFormatter 로캘, 자연 정렬]
 tags: [java/core-classes, java/i18n, level/2]

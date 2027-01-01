@@ -5,7 +5,7 @@ part: "[[22-00_네트워크_지도]]"
 level: 4
 since: "JDK 1.4 (NIO Selector), Netty 3 (2008)·4 (2013)"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[12-10_논블로킹_IO와_Selector]]", "[[12-11_IO_모델_총정리]]", "[[14-16_가상_스레드_심화]]", "[[22-02_TCP_소켓_프로그래밍]]"]
 aliases: [논블로킹 서버, Netty, 네티, 이벤트 루프, EventLoop, EventLoopGroup, 보스 그룹, 워커 그룹, Channel, ChannelPipeline, ChannelHandler, ChannelHandlerContext, 인바운드, 아웃바운드, ByteBuf, 참조 카운트, 풀링, LengthFieldBasedFrameDecoder, ByteToMessageDecoder, WriteBufferWaterMark, 수위표, 역압, backpressure, isWritable, 리액터 패턴, Reactor, C10K, 연결마다 스레드, thread-per-connection, epoll, io_uring, Reactor Netty, WebFlux]
 tags: [java/network, level/4, interview]

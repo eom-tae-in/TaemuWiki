@@ -5,7 +5,7 @@ part: "[[12-00_입출력_IO와_NIO_지도]]"
 level: 2
 since: "1.0"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[12-05_File에서_Path·Files로]]", "[[12-03_문자_스트림과_인코딩]]", "[[12-04_데코레이터로_읽는_IO_클래스]]"]
 aliases: [WatchService, WatchKey, WatchEvent, ENTRY_CREATE, ENTRY_MODIFY, ENTRY_DELETE, OVERFLOW, inotify, 파일 감시, 폴더 감시, 압축, GZIP, GZIPOutputStream, GZIPInputStream, Deflater, 압축 레벨, ZIP, ZipFile, ZipInputStream, ZipOutputStream, Zip Slip, 압축 폭탄, zip bomb, Unexpected end of ZLIB input stream, Properties, .properties, Properties 한글 깨짐, load Reader, store, 리소스, getResource, getResourceAsStream, ClassLoader.getResource, 클래스패스 리소스, jar 안의 파일, FileSystemNotFoundException, does not reside in the file system]
 tags: [java/io, java/nio, level/2, interview]

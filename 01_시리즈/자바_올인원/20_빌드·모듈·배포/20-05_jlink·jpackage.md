@@ -5,7 +5,7 @@ part: "[[20-00_빌드·모듈·배포_지도]]"
 level: 3
 since: "9"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[20-03_모듈_시스템_JPMS]]", "[[20-04_모듈_마이그레이션]]", "[[17-07_시작_시간_최적화]]"]
 aliases: [jlink, jpackage, 맞춤 런타임, custom runtime image, 런타임 이미지, --add-modules, --strip-debug, --compress, --include-locales, --launcher, --add-options, --generate-cds-archive, --bind-services, --suggest-providers, jdk.localedata, jdk.charsets, MS949, CP949, 설치 파일, app-image, deb, rpm, msi, dmg, JRE 없는 배포, JEP 282, JEP 392, JEP 493]
 tags: [java/build, java/module, level/3]

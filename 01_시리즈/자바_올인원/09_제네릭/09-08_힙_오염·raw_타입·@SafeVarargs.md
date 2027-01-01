@@ -5,7 +5,7 @@ part: "[[09-00_제네릭_지도]]"
 level: 3
 since: "5"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[09-07_제네릭의_한계와_우회]]", "[[03-15_오버로딩과_가변인자]]", "[[05-10_어노테이션_기초]]"]
 aliases: [힙 오염, heap pollution, raw 타입, raw type, 로 타입, 원시 타입(제네릭), unchecked 경고, unchecked warning, unchecked conversion, unchecked cast, "Possible heap pollution from parameterized vararg type", "unchecked generic array creation for varargs parameter", 제네릭 가변인자, generic varargs, "@SafeVarargs", SafeVarargs, "@SuppressWarnings(\"unchecked\")", "-Xlint:unchecked", "-Xlint:rawtypes", "-Xlint:varargs", checkedList]
 tags: [java/generics, level/3, interview]

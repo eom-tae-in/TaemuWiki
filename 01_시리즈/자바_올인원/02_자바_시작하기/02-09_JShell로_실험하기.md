@@ -5,7 +5,7 @@ part: "[[02-00_자바_시작하기_지도]]"
 level: 1
 since: "9"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[02-08_자바_프로그램의_일생]]"]
 aliases: [JShell, jshell, REPL, 자바 REPL, 스니펫, snippet, /vars, /methods, /imports, /list, /save, /open, /reset, /reload, jsh 스크립트, JShell API, jdk.jshell, import module java.base]
 tags: [java/start, tool, level/1]

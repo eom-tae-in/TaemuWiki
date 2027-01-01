@@ -5,7 +5,7 @@ part: "[[04-00_객체지향_기본_지도]]"
 level: 2
 since: ""
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[03-01_변수와_상수]]", "[[04-10_메서드_오버라이딩]]", "[[04-05_static_완전_정복]]"]
 aliases: [final, final 클래스, final 메서드, final 필드, final 변수, final 매개변수, blank final, 빈 final, effectively final, 사실상 final, 상수 변수, final과 불변, final 리플렉션, JEP 500, Prepare to Make Final Mean Final, TrustFinalNonStaticFields]
 tags: [java/oop, java/keyword, level/2]

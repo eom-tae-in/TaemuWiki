@@ -5,7 +5,7 @@ part: "[[15-00_JVM_내부_구조_지도]]"
 level: 4
 since: "22"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[15-16_JNI와_네이티브_메서드]]", "[[15-07_invokedynamic과_MethodHandle]]", "[[15-14_객체의_메모리_레이아웃]]"]
 aliases: [FFM, FFM API, Foreign Function & Memory API, Panama, 프로젝트 파나마, java.lang.foreign, Arena, MemorySegment, ValueLayout, MemoryLayout, StructLayout, Linker, downcallHandle, upcallStub, FunctionDescriptor, SymbolLookup, Linker.Option.critical, jextract, 힙 밖 메모리, off-heap memory, JEP 454, WrongThreadException]
 tags: [java/jvm, level/4]

@@ -5,7 +5,7 @@ part: "[[10-00_컬렉션_프레임워크_지도]]"
 level: 2
 since: "1.5"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[10-05_ArrayList_내부_구조]]", "[[10-06_LinkedList와_ArrayList_vs_LinkedList의_진실]]", "[[10-02_시간복잡도로_고르는_자료구조]]"]
 aliases: [Queue, Deque, ArrayDeque, 큐, 덱, 스택, Stack, FIFO, LIFO, offer, poll, peek, push, pop, 원형 버퍼, circular buffer, ring buffer, head, tail, EmptyStackException, NoSuchElementException, 양방향 큐, descendingIterator]
 tags: [java/collections, level/2, interview]

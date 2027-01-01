@@ -5,7 +5,7 @@ part: "[[05-00_타입_설계_심화_지도]]"
 level: 3
 since: "21"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[03-09_switch_표현식과_화살표_문법]]", "[[05-04_sealed_클래스]]", "[[05-05_instanceof_패턴_매칭]]"]
 aliases: [switch 패턴 매칭, pattern matching for switch, case 패턴, when 가드, guard, case null, case null default, 완전성 검사, exhaustiveness, 지배, dominance, dominated by a preceding case label, MatchException, typeSwitch, SwitchBootstraps, 향상된 switch, enhanced switch, 방문자 패턴, visitor pattern, JEP 441]
 tags: [java/types, java/pattern, java/switch, java/21, level/3]

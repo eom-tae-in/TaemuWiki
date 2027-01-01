@@ -5,7 +5,7 @@ part: "[[15-00_JVM_내부_구조_지도]]"
 level: 4
 since: "1.4"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[15-17_Foreign_Function_&_Memory_API]]", "[[14-10_원자적_연산과_CAS]]", "[[15-14_객체의_메모리_레이아웃]]"]
 aliases: [Unsafe, sun.misc.Unsafe, jdk.internal.misc.Unsafe, theUnsafe, allocateInstance, objectFieldOffset, compareAndSwapInt, allocateMemory, freeMemory, VarHandle, jdk.unsupported, JEP 260, JEP 193, JEP 471, JEP 498, sun-misc-unsafe-memory-access, terminally deprecated, 무결성, integrity by default]
 tags: [java/jvm, level/4]

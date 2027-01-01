@@ -5,7 +5,7 @@ part: "[[16-00_메모리와_GC_지도]]"
 level: 3
 since: "1.0"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[04-18_toString·clone·finalize]]", "[[16-11_참조의_4가지_강도]]", "[[06-06_try-with-resources]]"]
 aliases: [finalize, finalizer, 파이널라이저, 종료자, Finalizer 스레드, FinalReference, Cleaner, java.lang.ref.Cleaner, Cleanable, PhantomCleanable, Common-Cleaner, reachabilityFence, Reference.reachabilityFence, 객체 부활, resurrection, JEP 421, --finalization=disabled, jdk.FinalizerStatistics, getObjectPendingFinalizationCount, 이른 정리, premature finalization]
 tags: [java/gc, level/3, interview]

@@ -5,7 +5,7 @@ part: "[[18-00_도구와_트러블슈팅_지도]]"
 level: 4
 since: "11"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[18-02_jcmd_하나로_끝내기]]", "[[18-04_스레드_덤프_읽는_법]]", "[[17-10_성능_측정_방법론]]"]
 aliases: [JFR, Java Flight Recorder, 플라이트 레코더, JMC, JDK Mission Control, StartFlightRecording, JFR.start, JFR.dump, JFR.view, jfr view, jfr summary, jfr print, jfr configure, default.jfc, profile.jfc, ExecutionSample, CPUTimeSample, CPU 시간 프로파일링, JEP 509, 메서드 시간 측정, MethodTiming, MethodTrace, JEP 520, 협력적 샘플링, JEP 518, 사용자 정의 이벤트, jdk.jfr.Event, RecordingStream, RecordingFile, 이벤트 스트리밍, JEP 349]
 tags: [java/tools, java/performance, level/4, interview]

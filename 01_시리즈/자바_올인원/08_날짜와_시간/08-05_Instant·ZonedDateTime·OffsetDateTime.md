@@ -5,7 +5,7 @@ part: "[[08-00_날짜와_시간_지도]]"
 level: 3
 since: "8"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[08-01_시간이란_무엇인가]]", "[[08-04_LocalDate·LocalTime·LocalDateTime]]"]
 aliases: [Instant, ZonedDateTime, OffsetDateTime, OffsetTime, ZoneId, ZoneOffset, ZoneRegion, 시간대 있는 날짜, 순간 저장, 날짜 저장 전략, 무엇으로 저장하나, atZone, atOffset, toInstant, withZoneSameInstant, withZoneSameLocal, isEqual, timeLineOrder, ofStrict, ofLocal, withEarlierOffsetAtOverlap, withLaterOffsetAtOverlap, 서머타임 계산, plusDays vs plusHours, 미래 일정 저장, ZoneId.of UTC, ZoneOffset.UTC, Instant.parse, RFC 9557]
 tags: [java/time, level/3, interview]

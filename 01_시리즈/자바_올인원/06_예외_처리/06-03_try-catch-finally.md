@@ -5,7 +5,7 @@ part: "[[06-00_예외_처리_지도]]"
 level: 1
 since: "1.0"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[06-02_Throwable_계층]]"]
 aliases: [try, catch, finally, try-catch, try-finally, 예외 잡기, finally return, finally 함정, 예외 삼키기, 예외 덮어쓰기, System.exit finally, 셧다운 훅, shutdown hook, 예외 표, exception table, jsr ret]
 tags: [java/exception, level/1]

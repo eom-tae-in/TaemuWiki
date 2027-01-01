@@ -5,7 +5,7 @@ part: "[[26-00_자바_생태계_지도]]"
 level: 4
 since: ""
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[26-02_서블릿과_Jakarta_EE]]", "[[19-02_리플렉션_API]]", "[[19-03_어노테이션_심화]]", "[[19-05_동적_프록시]]", "[[19-09_ServiceLoader와_SPI]]", "[[15-03_클래스_파일_구조]]"]
 aliases: [스프링 원리, Spring 내부 동작, IoC 컨테이너, DI 컨테이너, 의존성 주입, 생성자 주입, 컴포넌트 스캔, component scan, ASM, ClassFileMetadataReader, 빈, Bean, 싱글톤 빈, 프로토타입 빈, "@Primary", "@Value", AOP, 프록시, JDK 동적 프록시, CGLIB, "@Transactional", 자기 호출, self-invocation, 롤백 규칙, 자동 설정, auto-configuration, AutoConfiguration.imports, "@ConditionalOnClass", "@ConditionalOnMissingBean", "@ConditionalOnProperty", 순환 참조, circular reference, 스타터]
 tags: [java/ecosystem, java/reflection, level/4, interview]

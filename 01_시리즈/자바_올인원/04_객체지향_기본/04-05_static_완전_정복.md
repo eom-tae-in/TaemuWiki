@@ -5,7 +5,7 @@ part: "[[04-00_객체지향_기본_지도]]"
 level: 2
 since: ""
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[04-03_필드와_메서드]]", "[[04-04_생성자와_this]]", "[[02-08_자바_프로그램의_일생]]"]
 aliases: [static, 정적, static 필드, static 메서드, static 블록, 정적 초기화 블록, 클래스 변수, 클래스 메서드, 클래스 초기화, "<clinit>", ExceptionInInitializerError, "NoClassDefFoundError: Could not initialize class", 유틸리티 클래스, 지연 초기화, 홀더 관용구, StableValue, LazyConstant, 전역 상태]
 tags: [java/oop, java/jvm, level/2]

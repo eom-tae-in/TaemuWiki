@@ -5,7 +5,7 @@ part: "[[06-00_예외_처리_지도]]"
 level: 2
 since: "1.0"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[06-02_Throwable_계층]]", "[[06-03_try-catch-finally]]"]
 aliases: [checked exception, unchecked exception, 검사 예외, 비검사 예외, throws, catch or declare, unreported exception, must be caught or declared to be thrown, 예외 선언, 예외 변환, exception translation, UncheckedIOException, sneaky throw, 람다와 checked 예외, ThrowingFunction, checked 예외 논쟁]
 tags: [java/exception, java/design, level/2]

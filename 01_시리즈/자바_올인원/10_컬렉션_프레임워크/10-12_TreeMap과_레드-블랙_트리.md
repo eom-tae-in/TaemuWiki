@@ -5,7 +5,7 @@ part: "[[10-00_컬렉션_프레임워크_지도]]"
 level: 4
 since: "1.2"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[10-07_Comparable과_Comparator]]", "[[10-09_HashMap_동작_원리]]", "[[01-10_자료구조와_시간복잡도_첫걸음]]"]
 aliases: [TreeMap, 트리맵, 레드-블랙 트리, red-black tree, RB 트리, 균형 이진 탐색 트리, balanced BST, 회전, rotation, fixAfterInsertion, NavigableMap, SortedMap, floorKey, ceilingKey, lowerKey, higherKey, subMap, headMap, tailMap, descendingMap, pollFirstEntry, 범위 검색, buildFromSorted, ConcurrentSkipListMap]
 tags: [java/collections, level/4, interview, lowlevel]

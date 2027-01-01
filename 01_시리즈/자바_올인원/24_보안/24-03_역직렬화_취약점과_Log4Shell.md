@@ -5,7 +5,7 @@ part: "[[24-00_보안_지도]]"
 level: 4
 since: "JDK 1.1 (직렬화), JDK 9 (ObjectInputFilter)"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[24-02_시큐어_코딩_기본]]", "[[12-07_직렬화]]", "[[21-01_로깅의_역사와_구조]]"]
 aliases: [역직렬화 취약점, Insecure Deserialization, ObjectInputStream, readObject, 가젯 체인, Gadget Chain, ObjectInputFilter, JEP 290, JEP 415, jdk.serialFilter, serialFilterFactory, 직렬화 필터, 레코드 직렬화, Log4Shell, CVE-2021-44228, Log4j, JNDI, lookup, 메시지 치환, trustURLCodebase, trustSerialData, formatMsgNoLookups]
 tags: [java/security, level/4, interview]

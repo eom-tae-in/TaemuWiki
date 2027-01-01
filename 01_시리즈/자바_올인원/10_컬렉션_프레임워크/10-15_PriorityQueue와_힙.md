@@ -5,7 +5,7 @@ part: "[[10-00_컬렉션_프레임워크_지도]]"
 level: 3
 since: "1.5"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[10-14_Queue·Deque]]", "[[10-07_Comparable과_Comparator]]", "[[10-12_TreeMap과_레드-블랙_트리]]"]
 aliases: [PriorityQueue, 우선순위 큐, 힙, heap, 이진 힙, binary heap, 최소 힙, 최대 힙, min-heap, max-heap, siftUp, siftDown, heapify, 상위 k개, top-k, 힙 정렬, 다익스트라]
 tags: [java/collections, level/3, interview]

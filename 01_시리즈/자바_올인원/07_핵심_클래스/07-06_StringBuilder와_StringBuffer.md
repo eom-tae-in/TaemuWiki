@@ -5,7 +5,7 @@ part: "[[07-00_핵심_클래스_지도]]"
 level: 2
 since: "1.0"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[07-05_문자열_연결의_진화]]", "[[07-01_String_기초와_불변성]]"]
 aliases: [StringBuilder, StringBuffer, 가변 문자열, mutable string, capacity, 용량, ensureCapacity, setLength, trimToSize, insert, delete, reverse, repeat, contentEquals, compareTo, 메서드 체이닝, 스레드 안전 문자열, synchronized, 락 제거, lock elision, AbstractStringBuilder, inflate]
 tags: [java/core-classes, java/string, java/concurrency, level/2]

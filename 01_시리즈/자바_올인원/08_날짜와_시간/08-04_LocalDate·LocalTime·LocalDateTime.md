@@ -5,7 +5,7 @@ part: "[[08-00_날짜와_시간_지도]]"
 level: 2
 since: "8"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[08-03_java.time_설계_철학]]"]
 aliases: [LocalDate, LocalTime, LocalDateTime, YearMonth, MonthDay, Year, DayOfWeek, Month, 날짜 계산, plusMonths, 월말 보정, 말일 보정, 1월 31일 더하기 1개월, 결합법칙, TemporalAdjusters, lastDayOfMonth, firstDayOfMonth, lastInMonth, dayOfWeekInMonth, nextOrSame, 윤년, isLeapYear, datesUntil, 날짜 구간, 반열린 구간, half-open interval, 자정 넘는 시간 구간, atStartOfDay, epochDay, toEpochDay, ISO 주차, 분기]
 tags: [java/time, level/2]

@@ -5,7 +5,7 @@ part: "[[07-00_핵심_클래스_지도]]"
 level: 1
 since: "1.0"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[07-01_String_기초와_불변성]]", "[[07-04_char와_유니코드]]"]
 aliases: [String 메서드, String API, split, split 함정, replace vs replaceAll, replaceAll $, strip vs trim, isBlank, isEmpty, lines, repeat, indent, transform, formatted, stripIndent, translateEscapes, splitWithDelimiters, indexOf, contains, matches, compareTo, String.join, Pattern.quote, Matcher.quoteReplacement, StringUtils 대체]
 tags: [java/core-classes, java/string, level/1]

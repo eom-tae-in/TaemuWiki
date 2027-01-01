@@ -5,7 +5,7 @@ part: "[[05-00_타입_설계_심화_지도]]"
 level: 2
 since: "16"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[04-17_equals와_hashCode]]", "[[04-20_불변_객체]]", "[[04-04_생성자와_this]]"]
 aliases: [record, 레코드, record class, 레코드 클래스, 표준 생성자, canonical constructor, 간결 생성자, compact constructor, 레코드 컴포넌트, record component, 접근자, accessor, java.lang.Record, Lombok @Value, 데이터 클래스, DTO, 값 객체, withers, JEP 395, JEP 468]
 tags: [java/types, java/record, java/16, level/2]

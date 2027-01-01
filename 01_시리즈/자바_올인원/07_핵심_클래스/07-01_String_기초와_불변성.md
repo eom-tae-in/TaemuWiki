@@ -5,7 +5,7 @@ part: "[[07-00_핵심_클래스_지도]]"
 level: 1
 since: "1.0"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[04-20_불변_객체]]", "[[03-14_자바는_항상_값으로_전달한다]]"]
 aliases: [String, 문자열, 불변, immutable, 문자열 불변성, String immutability, 왜 String은 불변인가, TOCTOU, 문자열 키, 결과 무시, result ignored, final vs 불변, 비밀번호 char 배열, substring 메모리 누수, String.value, hashIsZero]
 tags: [java/core-classes, java/string, level/1]

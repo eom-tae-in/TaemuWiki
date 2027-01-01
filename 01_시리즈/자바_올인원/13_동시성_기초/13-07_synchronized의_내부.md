@@ -5,7 +5,7 @@ part: "[[13-00_동시성_기초_지도]]"
 level: 4
 since: "1.0"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[13-06_synchronized와_모니터]]", "[[04-02_클래스와_객체]]", "[[01-02_CPU·메모리·저장장치]]"]
 aliases: [객체 헤더, object header, 마크 워드, mark word, 클래스 포인터, klass pointer, 경량 잠금, lightweight locking, fast locking, 락 스택, lock stack, 스택 잠금, stack locking, 편향 락, biased locking, UseBiasedLocking, 모니터 부풀림, monitor inflation, ObjectMonitor, 모니터 회수, deflation, LockingMode, Compact Object Headers, UseCompactObjectHeaders, UseObjectMonitorTable, 락 제거, lock elision, EliminateLocks, 락 굵게 하기, lock coarsening, 적응형 스핀, synchronized 비용]
 tags: [java/concurrency, java/jvm, level/4, interview]

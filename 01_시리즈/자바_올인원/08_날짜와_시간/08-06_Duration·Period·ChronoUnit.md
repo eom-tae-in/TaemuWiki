@@ -5,7 +5,7 @@ part: "[[08-00_날짜와_시간_지도]]"
 level: 2
 since: "8"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[08-05_Instant·ZonedDateTime·OffsetDateTime]]", "[[08-04_LocalDate·LocalTime·LocalDateTime]]"]
 aliases: [Duration, Period, ChronoUnit, TemporalAmount, TemporalUnit, 시간 계산, 기간 계산, 두 날짜 사이, 날짜 차이, 며칠 차이, 경과 시간, Duration.between, Period.between, ChronoUnit.between, until, 만 나이 계산, 나이 계산, toHoursPart, toMinutesPart, normalized, truncatedTo, 하루 vs 24시간, PT2H30M, P1Y2M3D, ISO-8601 기간]
 tags: [java/time, level/2]

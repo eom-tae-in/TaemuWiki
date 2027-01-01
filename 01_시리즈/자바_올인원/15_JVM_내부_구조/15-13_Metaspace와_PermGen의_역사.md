@@ -5,7 +5,7 @@ part: "[[15-00_JVM_내부_구조_지도]]"
 level: 3
 since: "8"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[15-11_런타임_데이터_영역]]", "[[15-10_커스텀_클래스_로더와_클래스_언로딩]]", "[[07-02_String_Pool과_intern]]"]
 aliases: [Metaspace, 메타스페이스, PermGen, Permanent Generation, 퍼머넌트 영역, 영구 세대, "OutOfMemoryError: PermGen space", "OutOfMemoryError: Metaspace", "OutOfMemoryError: Compressed class space", MaxPermSize, MetaspaceSize, MaxMetaspaceSize, Compressed Class Space, CompressedClassSpaceSize, Metadata GC Threshold, 탄력적 Metaspace, Elastic Metaspace, JEP 122, JEP 387, VM.metaspace]
 tags: [java/jvm, level/3, interview]

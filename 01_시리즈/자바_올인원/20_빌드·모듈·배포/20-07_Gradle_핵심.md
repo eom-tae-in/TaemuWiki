@@ -5,7 +5,7 @@ part: "[[20-00_빌드·모듈·배포_지도]]"
 level: 3
 since: "Gradle 1.0 (2012)"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[20-06_Maven_핵심]]", "[[20-02_클래스패스와_의존성_지옥]]"]
 aliases: [Gradle, 그레이들, gradlew, Gradle Wrapper, build.gradle.kts, settings.gradle.kts, Kotlin DSL, 태스크 그래프, task graph, 초기화 단계, 구성 단계, 실행 단계, UP-TO-DATE, 증분 빌드, incremental build, 컴파일 회피, compile avoidance, ABI, java-library, implementation, api, compileOnly, runtimeOnly, compileClasspath, runtimeClasspath, 가장 높은 버전, optimistic upgrade, dependencyInsight, strictly, failOnVersionConflict, constraints, platform, 버전 카탈로그, libs.versions.toml, 빌드 캐시, build cache, FROM-CACHE, 구성 캐시, configuration cache, Gradle 데몬, Gradle Module Metadata]
 tags: [java/build, level/3, interview]

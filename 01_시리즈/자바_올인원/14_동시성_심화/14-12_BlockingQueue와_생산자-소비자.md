@@ -5,7 +5,7 @@ part: "[[14-00_동시성_심화_지도]]"
 level: 3
 since: "5"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[14-07_Lock과_ReentrantLock]]", "[[14-11_동시성_컬렉션]]", "[[10-14_Queue·Deque]]"]
 aliases: [BlockingQueue, 블로킹 큐, 생산자-소비자, producer-consumer, ArrayBlockingQueue, LinkedBlockingQueue, LinkedBlockingDeque, PriorityBlockingQueue, DelayQueue, SynchronousQueue, LinkedTransferQueue, TransferQueue, put, take, offer, poll, drainTo, 독약, poison pill, 역압, backpressure, 유한 큐]
 tags: [java/concurrency, level/3, interview]

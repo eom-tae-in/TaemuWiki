@@ -5,7 +5,7 @@ part: "[[12-00_입출력_IO와_NIO_지도]]"
 level: 3
 since: "1.4"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[12-08_NIO_핵심_Buffer와_Channel]]", "[[12-01_IO의_기초]]", "[[01-08_운영체제·프로세스·스레드]]"]
 aliases: [논블로킹 I/O, non-blocking I/O, Selector, 셀렉터, SelectionKey, selectedKeys, select, selectNow, wakeup, OP_ACCEPT, OP_CONNECT, OP_READ, OP_WRITE, interestOps, readyOps, attachment, configureBlocking, SelectableChannel, SocketChannel, ServerSocketChannel, 이벤트 루프, event loop, 리액터 패턴, reactor pattern, 멀티플렉싱, I/O multiplexing, epoll, kqueue, wepoll, 레벨 트리거, 엣지 트리거, C10K, Netty EventLoop, 이벤트 루프 블로킹]
 tags: [java/io, java/nio, java/network, java/concurrency, level/3, interview]

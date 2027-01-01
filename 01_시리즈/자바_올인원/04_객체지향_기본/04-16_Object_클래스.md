@@ -5,7 +5,7 @@ part: "[[04-00_객체지향_기본_지도]]"
 level: 1
 since: ""
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[04-09_상속과_super]]", "[[04-11_다형성]]"]
 aliases: [Object, java.lang.Object, 최상위 클래스, 모든 클래스의 조상, Object 메서드, getClass, hashCode, equals, toString, clone, finalize, wait, notify, notifyAll, java.util.Objects, Objects.equals, Objects.hash, requireNonNull]
 tags: [java/oop, java/lang, level/1]

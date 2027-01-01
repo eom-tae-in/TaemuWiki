@@ -5,7 +5,7 @@ part: "[[13-00_동시성_기초_지도]]"
 level: 3
 since: "1.0"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[13-09_자바_메모리_모델(JMM)]]", "[[13-05_경쟁_조건과_임계_영역]]"]
 aliases: [volatile, 볼러틸, 휘발성 변수, volatile 키워드, 가시성 보장, 해제 울타리, 획득 울타리, release, acquire, DCL, double-checked locking, 이중 검사 잠금, 더블 체크 락킹, 싱글톤, singleton, 지연 초기화, lazy initialization, 홀더 관용구, holder idiom, Initialization-on-demand holder, enum 싱글톤, 상태 깃발, 안전한 공개, volatile 배열, AtomicIntegerArray, 값싼 읽기-쓰기 락]
 tags: [java/concurrency, level/3, interview]

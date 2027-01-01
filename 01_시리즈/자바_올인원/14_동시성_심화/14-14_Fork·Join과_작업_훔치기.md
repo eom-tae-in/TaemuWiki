@@ -5,7 +5,7 @@ part: "[[14-00_동시성_심화_지도]]"
 level: 3
 since: "7"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[14-02_Executor와_ExecutorService]]", "[[03-16_재귀와_호출_스택]]", "[[11-15_병렬_스트림]]"]
 aliases: [Fork/Join, ForkJoinPool, 포크 조인, 작업 훔치기, work stealing, RecursiveTask, RecursiveAction, CountedCompleter, ForkJoinTask, fork, join, invokeAll, 분할 정복, divide and conquer, commonPool, 공용 풀, ManagedBlocker, managedBlock, 문턱값, threshold, WorkQueue, 덱]
 tags: [java/concurrency, level/3, interview]

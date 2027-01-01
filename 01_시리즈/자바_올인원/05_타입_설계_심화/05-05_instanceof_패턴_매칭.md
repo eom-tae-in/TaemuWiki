@@ -5,7 +5,7 @@ part: "[[05-00_타입_설계_심화_지도]]"
 level: 2
 since: "16"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[04-11_다형성]]", "[[05-04_sealed_클래스]]"]
 aliases: [instanceof, 패턴 매칭, pattern matching for instanceof, 타입 패턴, type pattern, 패턴 변수, pattern variable, binding variable, 흐름 범위, flow scoping, 다운캐스팅, JEP 394]
 tags: [java/types, java/pattern, java/16, level/2]

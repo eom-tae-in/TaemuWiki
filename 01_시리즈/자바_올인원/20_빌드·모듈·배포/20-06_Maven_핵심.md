@@ -5,7 +5,7 @@ part: "[[20-00_빌드·모듈·배포_지도]]"
 level: 3
 since: "Maven 2"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[20-02_클래스패스와_의존성_지옥]]", "[[20-01_JAR_해부]]"]
 aliases: [Maven, 메이븐, mvn, POM, pom.xml, 유효 POM, effective POM, 슈퍼 POM, super POM, 좌표, GAV, groupId, artifactId, 생명주기, lifecycle, phase, 단계, 플러그인, plugin, goal, 바인딩, 리액터, reactor, 멀티 모듈, parent POM, dependencyManagement, exclusions, scope, 의존성 범위, provided, optional, 가장 가까운 버전, nearest wins, dependency mediation, 의존성 조정, mvn dependency:tree, SNAPSHOT, 로컬 저장소, .m2, Maven Central, maven-resolver]
 tags: [java/build, level/3, interview]

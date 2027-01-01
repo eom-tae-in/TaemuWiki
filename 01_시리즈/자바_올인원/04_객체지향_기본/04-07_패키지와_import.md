@@ -5,7 +5,7 @@ part: "[[04-00_객체지향_기본_지도]]"
 level: 1
 since: ""
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[04-02_클래스와_객체]]", "[[02-07_javac와_java]]"]
 aliases: [패키지, package, import, FQCN, 정규화된 이름, fully qualified name, 와일드카드 import, static import, 정적 import, 모듈 import, import module, JEP 511, 기본 패키지, default package, package-info, 이름 충돌, reference is ambiguous]
 tags: [java/oop, java/25, level/1]

@@ -5,7 +5,7 @@ part: "[[11-00_람다와_스트림_지도]]"
 level: 3
 since: "24"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[11-10_중간_연산_총정리]]", "[[11-13_Collectors_완전_정복]]", "[[11-12_지연_평가와_파이프라인_내부]]"]
 aliases: [Stream Gatherers, Gatherer, Gatherers, gather, 개더러, 나만의 중간 연산, windowFixed, windowSliding, fold, scan, mapConcurrent, Integrator, Greedy, Downstream, push, ofSequential, Gatherer.of, andThen, 이동 평균, 슬라이딩 윈도, 누적 합, takeWhileInclusive, 연속 중복 제거, JEP 485, JEP 461, JEP 473]
 tags: [java/stream, level/3]

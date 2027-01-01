@@ -5,7 +5,7 @@ part: "[[10-00_컬렉션_프레임워크_지도]]"
 level: 3
 since: "1.4"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[10-09_HashMap_동작_원리]]", "[[10-06_LinkedList와_ArrayList_vs_LinkedList의_진실]]"]
 aliases: [LinkedHashMap, 링크드해시맵, 넣은 순서, insertion order, 접근 순서, access order, accessOrder, LRU, LRU 캐시, Least Recently Used, removeEldestEntry, afterNodeAccess, afterNodeInsertion, 캐시 제거 정책, eviction, LinkedHashSet, putFirst, putLast, newLinkedHashMap, Caffeine]
 tags: [java/collections, level/3, interview]

@@ -5,7 +5,7 @@ part: "[[10-00_컬렉션_프레임워크_지도]]"
 level: 3
 since: "1.2"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[10-05_ArrayList_내부_구조]]", "[[10-03_Iterable·Iterator]]", "[[01-02_CPU·메모리·저장장치]]"]
 aliases: [LinkedList, 링크드리스트, 연결 리스트, 이중 연결 리스트, doubly linked list, Node, ArrayList vs LinkedList, ArrayList LinkedList 차이, 캐시 지역성, cache locality, 캐시 줄, cache line, 캐시 미스, node(index), ListIterator.add O(1), descendingIterator, LinkedList null 허용]
 tags: [java/collections, level/3, interview]

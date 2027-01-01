@@ -189,6 +189,9 @@ def build_part(pid):
     next_l = f"[[{map_name(pids[i + 1])}]]" if i + 1 < len(pids) else "[[00-00_자바_올인원_홈]]"
     written = sum(status(n) != "todo" for n in ns)
     done = sum(status(n) == "done" for n in ns)
+    all_written = written == len(ns)
+    green = ("나머지는 초록 칸이에요." if all_written else
+             "초록 칸은 써진 노트예요. 아직 쓰지 않은 노트는 링크 없이 글자로만 보여요.")
 
     # Mermaid: 6개씩 줄 바꿈
     lines = ["```mermaid", "flowchart TB"]
@@ -207,7 +210,11 @@ def build_part(pid):
               "    classDef base fill:#FFFFFF,stroke:#D6D2C8,color:#1F2328",
               ] + [f"    style R{r} fill:none,stroke:none" for r in range(len(rows))]
     for n in ns:
-        cls = "done" if status(n) in ("done", "review") else ("star" if n["star"] else "base")
+        # 다 써진 파트는 노란 칸으로 ⭐ 핵심을, 쓰는 중인 파트는 초록 칸으로 써진 노트를 보여 줘요
+        if all_written:
+            cls = "star" if n["star"] else "done"
+        else:
+            cls = "done" if status(n) in ("done", "review") else ("star" if n["star"] else "base")
         lines.append(f'    class N{n["id"].replace("-", "_")} {cls}')
     lines.append("```")
 
@@ -241,7 +248,7 @@ tags: [java/map, moc]
 ## 노트 순서
 
 > [!info] 표시 읽는 법
-> ⭐ 핵심 · 🎬 애니메이션 · 🔬 로우레벨 · 🧪 Preview 기능 — 그림에서 노란 칸은 ⭐ 핵심 노트, 초록 칸은 써진 노트예요. 아직 쓰지 않은 노트는 링크 없이 글자로만 보여요.
+> ⭐ 핵심 · 🎬 애니메이션 · 🔬 로우레벨 · 🧪 Preview 기능 — 그림에서 노란 칸은 ⭐ 핵심 노트, {green}
 
 {chr(10).join(lines)}
 
@@ -271,8 +278,7 @@ def build_home():
     read_rows = ["| 순서 | 노트 | 무엇을 배우나 |", "|---|---|---|"]
     for i, n in enumerate(readable, start=1):
         tag = " · 🔍 검토 중" if st[n["id"]] == "review" else ""
-        pilot = " *(파일럿 — 앞 노트가 아직 없어요)*" if n["part"] not in ("00", "01") and i == len(readable) else ""
-        read_rows.append(f"| {i} | [[{n['file']}\\|{n['id']} {n['title']}]]{pilot} | {learn_desc(n).replace('|', '·')}{tag} |")
+        read_rows.append(f"| {i} | [[{n['file']}\\|{n['id']} {n['title']}]] | {learn_desc(n).replace('|', '·')}{tag} |")
     next_todo = next((n for n in NOTES if st[n["id"]] == "todo" and n["part"] != "00"), None)
     rows = ["> | 트랙 | 파트 | 무엇을 배우나 | 난이도 | 노트 | 진행 |", "> |---|---|---|---|---|---|"]
     for tname, pids in TRACKS:
@@ -289,7 +295,14 @@ def build_home():
                         f"{p['levels'] or '—'} | {len(ns)} | {w}/{len(ns)} |")
             tname = ""
     today = datetime.date.today().isoformat()
-    nxt = f"`{next_todo['id']}` {next_todo['title']}" if next_todo else "—"
+    # 아직 없는 노트가 있을 때만 "준비 중" 안내를 넣어요
+    if next_todo:
+        heading = "지금 읽을 수 있는 노트"
+        pending = "\n`[⏳ 번호 제목]`처럼 보이는 건 아직 준비 중인 노트예요. 써지면 자동으로 링크가 돼요.\n"
+        progress = f"다음으로 쓸 노트: `{next_todo['id']}` {next_todo['title']}"
+    else:
+        heading, pending = "읽는 순서", ""
+        progress = "✅ 모두 완료" if all(s in ("done", "map") for s in st.values()) else "모두 작성함"
     return f"""---
 id: "00-00"
 title: 자바 올인원 홈
@@ -304,15 +317,13 @@ tags: [java/map, moc]
 > **① [[00-01_이_노트_사용법|읽는 법]]** (3분) → **② [[00-03_자바_공장_세계관|자바 공장 세계관]]** (15분) → **③ 아래 표를 위에서부터 차례로**
 > 노트마다 **본편**(처음 읽을 때)과 **🔎 더 깊이**(두 번째 읽을 때)로 나뉘어 있어요. 본편 끝의 **➡️ 다음 노트**만 따라가면 돼요.
 
-## 📖 지금 읽을 수 있는 노트
+## 📖 {heading}
 
 {chr(10).join(read_rows)}
-
-`[⏳ 번호 제목]`처럼 보이는 건 아직 준비 중인 노트예요. 써지면 자동으로 링크가 돼요.
-
+{pending}
 ## 📈 진도
 
-{bar(written, total, 20)} **{written} / {total}** 편 · 다음으로 쓸 노트: {nxt}
+{bar(written, total, 20)} **{written} / {total}** 편 · {progress}
 
 ## 🗺️ 전체 지도
 

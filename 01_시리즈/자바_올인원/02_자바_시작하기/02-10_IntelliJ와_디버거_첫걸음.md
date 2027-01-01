@@ -5,7 +5,7 @@ part: "[[02-00_자바_시작하기_지도]]"
 level: 1
 since: ""
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[02-08_자바_프로그램의_일생]]", "[[02-09_JShell로_실험하기]]"]
 aliases: [IntelliJ, IntelliJ IDEA, IDE, 통합 개발 환경, 디버거, debugger, 브레이크포인트, breakpoint, 중단점, Step Over, Step Into, Step Out, Evaluate Expression, 조건부 브레이크포인트, jdb, JDWP, JPDA, JVM TI, 원격 디버깅, Alt+Enter]
 tags: [java/start, tool, level/1]

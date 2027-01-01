@@ -5,7 +5,7 @@ part: "[[19-00_리플렉션과_메타프로그래밍_지도]]"
 level: 3
 since: "1.0"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[15-08_클래스_로딩_과정]]", "[[15-09_클래스_로더_계층과_부모_위임]]", "[[09-06_타입_소거]]", "[[04-19_중첩_클래스_4종]]"]
 aliases: [Class 객체, java.lang.Class, 클래스 리터럴, getClass, Class.forName, RTTI, 런타임 타입 정보, getName, getSimpleName, getCanonicalName, getTypeName, descriptorString, isInstance, isAssignableFrom, getGenericSuperclass, ParameterizedType, 타입 토큰, 슈퍼 타입 토큰, TypeReference, isHidden, isSealed, getPermittedSubclasses, getNestHost, accessFlags]
 tags: [java/reflection, level/3]

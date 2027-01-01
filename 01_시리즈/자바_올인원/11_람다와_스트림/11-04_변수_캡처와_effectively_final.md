@@ -5,7 +5,7 @@ part: "[[11-00_람다와_스트림_지도]]"
 level: 3
 since: "8"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[11-02_람다_표현식]]", "[[03-14_자바는_항상_값으로_전달한다]]", "[[04-19_중첩_클래스_4종]]"]
 aliases: [변수 캡처, capture, 캡처, effectively final, 사실상 final, 클로저, closure, "local variables referenced from a lambda expression must be final or effectively final", 값 캡처, capture by value, this 캡처, 캡처하는 람다, 캡처하지 않는 람다, 람다 메모리 누수, 반복문 변수 캡처, AtomicInteger 우회, 배열 우회]
 tags: [java/lambda, level/3, interview]

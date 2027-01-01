@@ -5,7 +5,7 @@ part: "[[14-00_동시성_심화_지도]]"
 level: 3
 since: "5"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[14-02_Executor와_ExecutorService]]", "[[13-08_wait·notify]]"]
 aliases: [ThreadPoolExecutor, 스레드 풀 실행기, corePoolSize, maximumPoolSize, keepAliveTime, workQueue, RejectedExecutionHandler, 거절 정책, AbortPolicy, CallerRunsPolicy, DiscardPolicy, DiscardOldestPolicy, 스레드 풀 크기, pool sizing, newFixedThreadPool 함정, newCachedThreadPool 함정, 무한 큐, 역압, backpressure, allowCoreThreadTimeOut, prestartAllCoreThreads, ctl, runState, workerCount]
 tags: [java/concurrency, level/3, interview]

@@ -5,7 +5,7 @@ part: "[[26-00_자바_생태계_지도]]"
 level: 3
 since: ""
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[26-04_Spring_Boot와_최신_JVM_기능]]", "[[14-19_리액티브_스트림과_Flow_API]]", "[[14-06_CompletableFuture_완전_정복]]", "[[14-15_가상_스레드]]", "[[14-17_구조적_동시성]]"]
 aliases: [리액티브 프로그래밍, reactive programming, 리액티브 스트림, Reactive Streams, Project Reactor, 리액터, Flux, Mono, Spring WebFlux, 웹플럭스, Netty, 이벤트 루프, 배압, backpressure, request(n), SubmissionPublisher, Flow API, R2DBC, RxJava, 논블로킹, 콜백 지옥, 가상 스레드 vs 리액티브]
 tags: [java/ecosystem, java/concurrency, level/3, interview]

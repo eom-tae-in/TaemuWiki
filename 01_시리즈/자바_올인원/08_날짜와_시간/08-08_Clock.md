@@ -5,7 +5,7 @@ part: "[[08-00_날짜와_시간_지도]]"
 level: 3
 since: "8"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[08-05_Instant·ZonedDateTime·OffsetDateTime]]", "[[07-15_Objects·System·Runtime]]"]
 aliases: [Clock, InstantSource, 시계 주입, 시간 주입, 테스트 가능한 시간, testable time, now(clock), Clock.fixed, Clock.offset, Clock.tick, Clock.tickMillis, Clock.systemUTC, Clock.systemDefaultZone, Clock.system, 고정 시계, 조작 가능한 시계, MutableClock, 시간 의존성, 시간 경계 테스트, Instant.now 정밀도]
 tags: [java/time, java/design, level/3]

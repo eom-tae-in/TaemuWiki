@@ -5,7 +5,7 @@ part: "[[08-00_날짜와_시간_지도]]"
 level: 2
 since: "8"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[08-05_Instant·ZonedDateTime·OffsetDateTime]]", "[[07-16_Locale과_국제화]]"]
 aliases: [DateTimeFormatter, 날짜 포맷, 날짜 파싱, 날짜 문자열 변환, ofPattern, 패턴 문자, yyyy vs YYYY, YYYY 버그, week-based-year, 주 기반 연도, uuuu, mm vs MM, hh vs HH, ResolverStyle, STRICT, SMART, LENIENT, ofLocalizedDate, FormatStyle, ISO_LOCAL_DATE, ISO_INSTANT, DateTimeFormatterBuilder, parseCaseInsensitive, parseLenient, parseBest, parseDefaulting, DateTimeParseException, NNBSP, 좁은 줄바꿈 없는 공백, CLDR 42, withZone, localizedBy]
 tags: [java/time, level/2, interview]

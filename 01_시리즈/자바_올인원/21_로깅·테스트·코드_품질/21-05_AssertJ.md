@@ -5,7 +5,7 @@ part: "[[21-00_로깅·테스트·코드_품질_지도]]"
 level: 2
 since: "AssertJ 1.0 (2013, FEST-Assert에서 갈라짐)"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[21-04_JUnit_5·6]]", "[[09-09_고급_제네릭]]"]
 aliases: [AssertJ, 유창한 단언, fluent assertion, assertThat, isEqualTo, as, describedAs, containsExactly, extracting, usingRecursiveComparison, assertThatThrownBy, SoftAssertions, 소프트 단언, Hamcrest, Matcher, MatcherAssert, Google Truth, 실패 메시지, CheckReturnValue, 자기 타입 제네릭, self type]
 tags: [java/testing, level/2]

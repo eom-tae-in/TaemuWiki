@@ -5,7 +5,7 @@ part: "[[10-00_컬렉션_프레임워크_지도]]"
 level: 3
 since: "1.2"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[04-17_equals와_hashCode]]", "[[10-01_컬렉션_전체_지도]]", "[[03-06_비트_연산과_시프트]]"]
 aliases: [HashMap, 해시맵, 해시 테이블, hash table, 버킷, bucket, 해시 충돌, hash collision, 로드 팩터, load factor, 리사이즈, resize, 트리화, treeify, 해시 분산, TreeNode, 체이닝]
 tags: [java/collections, level/3, interview]

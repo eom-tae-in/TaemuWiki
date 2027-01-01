@@ -5,7 +5,7 @@ part: "[[06-00_예외_처리_지도]]"
 level: 2
 since: "1.4"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[06-10_NullPointerException_정복]]", "[[06-11_예외_처리_베스트_프랙티스와_안티패턴]]"]
 aliases: [assert, 단언, assertion, AssertionError, -ea, enableassertions, -da, -esa, $assertionsDisabled, desiredAssertionStatus, 방어적 프로그래밍, defensive programming, 방어적 복사, defensive copy, 계약에 의한 설계, design by contract, 사전 조건, precondition, 사후 조건, postcondition, 불변식, invariant, 도달 불가 코드]
 tags: [java/exception, java/design, level/2]

@@ -5,7 +5,7 @@ part: "[[07-00_핵심_클래스_지도]]"
 level: 2
 since: "1.0"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[07-01_String_기초와_불변성]]", "[[03-03_리터럴]]", "[[04-17_equals와_hashCode]]"]
 aliases: [String Pool, 문자열 풀, 문자열 상수 풀, string constant pool, StringTable, intern, String.intern, 리터럴 vs new, new String, 문자열 == 비교, 컴파일 타임 상수, constant expression, 상수 접기, constant folding, ldc, StringTableSize, VM.stringtable, 문자열 중복 제거, canonicalization]
 tags: [java/core-classes, java/string, java/jvm, level/2]

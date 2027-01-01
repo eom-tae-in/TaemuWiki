@@ -5,7 +5,7 @@ part: "[[23-00_데이터베이스_JDBC_지도]]"
 level: 3
 since: "Spring 1.0 (2004), JPA 1.0 (2006)"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[23-06_배치_처리와_대용량_데이터]]", "[[23-03_PreparedStatement와_SQL_Injection]]", "[[19-05_동적_프록시]]"]
 aliases: [ORM, JdbcTemplate, JdbcClient, RowMapper, DataAccessException, 예외 번역, MyBatis, 매퍼, "#{}와 ${}", JPA, Jakarta Persistence, Hibernate, 영속성 컨텍스트, Persistence Context, EntityManager, 1차 캐시, 식별자 지도, 변경 감지, Dirty Checking, 쓰기 지연, flush, 지연 로딩, Lazy Loading, N+1, fetch join, EntityGraph, BatchSize, default_batch_fetch_size, LazyInitializationException, OSIV, open-in-view, jOOQ]
 tags: [java/jdbc, level/3, interview]

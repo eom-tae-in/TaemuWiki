@@ -5,7 +5,7 @@ part: "[[19-00_리플렉션과_메타프로그래밍_지도]]"
 level: 4
 since: "6"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[19-03_어노테이션_심화]]", "[[02-08_자바_프로그램의_일생]]"]
 aliases: [어노테이션 프로세서, annotation processor, APT, JSR 269, AbstractProcessor, RoundEnvironment, Filer, Messager, 처리 라운드, processing round, -processor, -processorpath, -proc:full, -proc:none, 코드 생성, Lombok, 롬복, 구문 트리, AST, Compiler Tree API, com.sun.source, TreeMaker, JCTree, MapStruct, AutoValue, Dagger, delombok]
 tags: [java/annotation, java/tools, level/4, interview]

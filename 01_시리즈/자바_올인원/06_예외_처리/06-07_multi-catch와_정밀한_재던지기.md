@@ -5,7 +5,7 @@ part: "[[06-00_예외_처리_지도]]"
 level: 2
 since: "7"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[06-04_checked_vs_unchecked]]", "[[06-05_throw·throws와_예외_전파]]"]
 aliases: [multi-catch, 멀티 캐치, catch 여러 개, union catch, 유니온 타입, catch (A | B e), 정밀한 재던지기, precise rethrow, more precise rethrow, final rethrow, Alternatives in a multi-catch statement cannot be related by subclassing, multi-catch parameter may not be assigned, Project Coin]
 tags: [java/exception, java/7, level/2]

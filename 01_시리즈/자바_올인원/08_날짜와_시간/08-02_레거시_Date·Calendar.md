@@ -5,7 +5,7 @@ part: "[[08-00_날짜와_시간_지도]]"
 level: 2
 since: "1.0"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[08-01_시간이란_무엇인가]]", "[[04-20_불변_객체]]"]
 aliases: [java.util.Date, Date, Calendar, GregorianCalendar, SimpleDateFormat, DateFormat, TimeZone, 레거시 날짜 API, 옛 날짜 API, SimpleDateFormat 스레드 안전, SimpleDateFormat thread safety, lenient, 관대한 날짜 계산, java.sql.Date, java.sql.Timestamp, Timestamp equals, Date.from, Date.toInstant, toZonedDateTime, GregorianCalendar.from, BuddhistCalendar, 그레고리력 전환, Julian Gregorian cutover]
 tags: [java/time, level/2, interview]

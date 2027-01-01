@@ -5,7 +5,7 @@ part: "[[19-00_리플렉션과_메타프로그래밍_지도]]"
 level: 4
 since: "7"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[19-02_리플렉션_API]]", "[[15-07_invokedynamic과_MethodHandle]]", "[[14-10_원자적_연산과_CAS]]"]
 aliases: [MethodHandle, 메서드 핸들, VarHandle, 변수 핸들, MethodHandles.Lookup, Lookup, lookupModes, privateLookupIn, dropLookupMode, publicLookup, findVirtual, findStatic, findGetter, findVarHandle, unreflect, unreflectGetter, unreflectSetter, invokeExact, invoke, invokeWithArguments, WrongMethodTypeException, asType, withInvokeExactBehavior, toMethodHandle, AccessMode, byteArrayViewVarHandle, MethodHandleProxies, asInterfaceInstance, LambdaMetafactory, 권한 객체, capability]
 tags: [java/reflection, java/jvm, level/4, interview]

@@ -5,7 +5,7 @@ part: "[[10-00_컬렉션_프레임워크_지도]]"
 level: 3
 since: "1.2"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[10-03_Iterable·Iterator]]"]
 aliases: [fail-fast, 페일 패스트, ConcurrentModificationException, CME, modCount, expectedModCount, checkForComodification, 구조 변경, structural modification, 반복 중 삭제, for-each remove 예외, 뒤에서 두 번째 원소 삭제, weakly consistent, 약한 일관성, fail-safe, 스냅숏 반복자, computeIfAbsent 재귀, subList ConcurrentModificationException]
 tags: [java/collections, level/3, interview]

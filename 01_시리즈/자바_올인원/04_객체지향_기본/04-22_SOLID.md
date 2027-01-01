@@ -5,7 +5,7 @@ part: "[[04-00_객체지향_기본_지도]]"
 level: 3
 since: ""
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[04-11_다형성]]", "[[04-14_추상_클래스_vs_인터페이스]]", "[[04-21_상속보다_합성]]"]
 aliases: [SOLID, 단일 책임 원칙, SRP, 개방 폐쇄 원칙, OCP, 리스코프 치환 원칙, LSP, 인터페이스 분리 원칙, ISP, 의존성 역전 원칙, DIP, 의존성 주입, DI, 객체지향 설계 원칙, 로버트 마틴, 정사각형 직사각형 문제]
 tags: [java/oop, java/design, level/3]

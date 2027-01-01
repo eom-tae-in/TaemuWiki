@@ -5,7 +5,7 @@ part: "[[06-00_예외_처리_지도]]"
 level: 2
 since: "1.0"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[06-02_Throwable_계층]]", "[[03-16_재귀와_호출_스택]]"]
 aliases: [Error, OutOfMemoryError, OOM, Java heap space, Metaspace, GC overhead limit exceeded, Requested array size exceeds VM limit, direct buffer memory, unable to create native thread, StackOverflowError, -Xss, NoClassDefFoundError, ClassNotFoundException, Could not initialize class, ExceptionInInitializerError, NoSuchMethodError, UnsupportedClassVersionError, LinkageError, HeapDumpOnOutOfMemoryError, ExitOnOutOfMemoryError]
 tags: [java/exception, java/jvm, level/2]

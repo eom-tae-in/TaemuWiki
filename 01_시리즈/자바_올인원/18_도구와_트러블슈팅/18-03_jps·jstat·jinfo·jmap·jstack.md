@@ -5,7 +5,7 @@ part: "[[18-00_도구와_트러블슈팅_지도]]"
 level: 2
 since: "5"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[18-01_JDK_도구_지도]]", "[[18-02_jcmd_하나로_끝내기]]"]
 aliases: [jps, jstat, jinfo, jmap, jstack, jhsdb, hsperfdata, 성능 카운터, PerfData, UsePerfData, jstat -gcutil, YGC, FGC, CGC, jmap -histo, jmap -dump, jstack -l, jstack -e, Serviceability Agent, SA, ptrace, DisableAttachMechanism]
 tags: [java/tools, level/2, interview]

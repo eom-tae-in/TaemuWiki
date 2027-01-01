@@ -5,7 +5,7 @@ part: "[[10-00_컬렉션_프레임워크_지도]]"
 level: 2
 since: "1.2"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[10-05_ArrayList_내부_구조]]", "[[10-17_불변_컬렉션]]", "[[03-11_배열_기초]]"]
 aliases: [Collections, Arrays, Arrays.asList, 유틸리티 클래스, 고정 크기 리스트, Arrays$ArrayList, binarySearch, 이진 탐색, nCopies, frequency, disjoint, rotate, swap, shuffle, reverse, Collections.addAll, deepToString, deepEquals, mismatch, Arrays.compare, setAll, copyOfRange, 2차원 배열 fill 함정]
 tags: [java/collections, level/2, interview]

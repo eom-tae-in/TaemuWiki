@@ -15,7 +15,8 @@ for i, line in enumerate(lines):
         if pid == "00":
             notes = [n for n in NOTES if n["part"] == "00"]
         written = sum(1 for n in notes if status(n) != "todo")
-        icon = "⬜" if written == 0 else ("🔍" if written == len(notes) else "✍️")
+        finished = all(status(n) in ("done", "map") for n in notes)
+        icon = "⬜" if written == 0 else ("✅" if finished else ("🔍" if written == len(notes) else "✍️"))
         lines[i] = f"| {pid} {m.group(2)} | {len(notes)} | {written} | {icon} |"
         total_all += len(notes)
         written_all += written

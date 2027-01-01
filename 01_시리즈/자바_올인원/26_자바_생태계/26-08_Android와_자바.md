@@ -5,7 +5,7 @@ part: "[[26-00_자바_생태계_지도]]"
 level: 2
 since: ""
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[26-06_JVM_언어들]]", "[[15-03_클래스_파일_구조]]", "[[15-04_바이트코드_기초]]", "[[20-09_버전_호환성]]"]
 aliases: [안드로이드, Android, ART, Android Runtime, Dalvik, 달빅, DEX, dex 파일, D8, R8, 디슈가링, desugaring, 코어 라이브러리 디슈가링, API 레벨, minSdk, targetSdk, compileSdk, AGP, Android Gradle Plugin, 레지스터 기반, 스택 기반, Kotlin 우선, Jetpack Compose, 오라클 구글 소송]
 tags: [java/ecosystem, java/bytecode, level/2]

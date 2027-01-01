@@ -5,7 +5,7 @@ part: "[[19-00_리플렉션과_메타프로그래밍_지도]]"
 level: 4
 since: "5"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[19-07_바이트코드_조작]]", "[[15-08_클래스_로딩_과정]]", "[[18-02_jcmd_하나로_끝내기]]"]
 aliases: [자바 에이전트, Java agent, javaagent, -javaagent, java.lang.instrument, Instrumentation, ClassFileTransformer, premain, agentmain, Premain-Class, Agent-Class, Launcher-Agent-Class, Can-Retransform-Classes, retransformClasses, redefineClasses, Attach API, VirtualMachine.attach, loadAgent, 동적 에이전트 로딩, EnableDynamicAgentLoading, JEP 451, jdk.instrument.traceUsage, allowAttachSelf, getObjectSize, APM, 계측, instrumentation, JVMTI]
 tags: [java/reflection, java/jvm, java/bytecode, level/4, interview]

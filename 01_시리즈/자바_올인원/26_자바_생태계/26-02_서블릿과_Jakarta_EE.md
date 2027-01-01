@@ -5,7 +5,7 @@ part: "[[26-00_자바_생태계_지도]]"
 level: 3
 since: ""
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[26-01_생태계_지도]]", "[[14-03_ThreadPoolExecutor_해부]]", "[[13-14_ThreadLocal]]", "[[22-02_TCP_소켓_프로그래밍]]"]
 aliases: [서블릿, Servlet, HttpServlet, 서블릿 컨테이너, 서블릿 생명주기, init service destroy, 필터, Filter, FilterChain, 톰캣, Tomcat, maxThreads, acceptCount, maxConnections, 스레드 풀 고갈, Jakarta EE, 자카르타 EE, javax jakarta, 네임스페이스 변경, Servlet 6.1, Jakarta EE 11, CDI, JAX-RS, Jakarta REST, 애플리케이션 서버]
 tags: [java/ecosystem, java/concurrency, level/3, interview]

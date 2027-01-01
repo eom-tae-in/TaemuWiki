@@ -5,7 +5,7 @@ part: "[[11-00_람다와_스트림_지도]]"
 level: 2
 since: "8"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[06-10_NullPointerException_정복]]", "[[11-07_함수_합성과_고차_함수]]", "[[11-11_최종_연산_총정리]]"]
 aliases: [Optional, 옵셔널, Optional.of, Optional.ofNullable, Optional.empty, orElse, orElseGet, orElseThrow, get, isPresent, isEmpty, ifPresent, ifPresentOrElse, Optional.or, Optional.stream, Optional.map, Optional.flatMap, Optional.filter, OptionalInt, OptionalDouble, "No value present", 값 기반 클래스, value-based class, Optional 안티패턴, Optional 필드, Optional 매개변수, "NotSerializableException: java.util.Optional", "orElse vs orElseGet"]
 tags: [java/stream, java/null, level/2, interview]

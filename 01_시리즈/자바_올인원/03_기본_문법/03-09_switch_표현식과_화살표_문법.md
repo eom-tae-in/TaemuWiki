@@ -5,7 +5,7 @@ part: "[[03-00_기본_문법_지도]]"
 level: 2
 since: "14"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[03-08_조건문]]"]
 aliases: [switch 표현식, switch expression, 화살표 문법, case ->, arrow case, yield, 완전성 검사, exhaustiveness, does not cover all possible input values, MatchException, 여러 case 라벨, switch 규칙]
 tags: [java/basics, level/2]

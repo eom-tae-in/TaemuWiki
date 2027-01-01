@@ -5,7 +5,7 @@ part: "[[14-00_동시성_심화_지도]]"
 level: 3
 since: "5"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[14-01_java.util.concurrent_지도]]", "[[13-02_스레드_만들기]]", "[[13-04_스레드_제어]]"]
 aliases: [Executor, ExecutorService, 실행기, 스레드 풀, thread pool, Executors, shutdown, shutdownNow, awaitTermination, close, AutoCloseable, RejectedExecutionException, execute vs submit, ThreadFactory, newFixedThreadPool, newCachedThreadPool, newSingleThreadExecutor, newVirtualThreadPerTaskExecutor, 작업과 스레드 분리]
 tags: [java/concurrency, level/3, interview]

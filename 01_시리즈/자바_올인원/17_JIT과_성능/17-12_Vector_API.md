@@ -5,7 +5,7 @@ part: "[[17-00_JIT과_성능_지도]]"
 level: 4
 since: "16"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[17-03_JIT_최적화_기법]]", "[[01-05_실수의_표현]]"]
 aliases: [Vector API, 벡터 API, jdk.incubator.vector, SIMD, 단일 명령 다중 데이터, AVX, AVX-512, SSE, NEON, SVE, VectorSpecies, SPECIES_PREFERRED, FloatVector, IntVector, ByteVector, VectorMask, 마스크, reduceLanes, loopBound, fma, 레인, lane, 자동 벡터화, auto-vectorization, SuperWord, 인큐베이터, incubator module, JEP 338, JEP 508, JEP 537]
 tags: [java/jit, java/performance, level/4, incubator]

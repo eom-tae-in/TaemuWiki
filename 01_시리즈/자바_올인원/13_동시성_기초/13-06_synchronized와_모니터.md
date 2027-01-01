@@ -5,7 +5,7 @@ part: "[[13-00_동시성_기초_지도]]"
 level: 2
 since: "1.0"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[13-05_경쟁_조건과_임계_영역]]", "[[13-03_스레드_생명주기와_6가지_상태]]", "[[04-05_static_완전_정복]]"]
 aliases: [synchronized, 모니터, monitor, 내장 락, intrinsic lock, 모니터 락, 엔트리 셋, entry set, 웨이트 셋, wait set, 재진입, reentrancy, 재진입 락, synchronized 메서드, synchronized 블록, static synchronized, 클래스 락, this 락, monitorenter, monitorexit, ACC_SYNCHRONIZED, holdsLock, 공정 락, fairness, 락 객체 선택, String 리터럴 락, value-based class synchronize, private final Object lock]
 tags: [java/concurrency, level/2, interview]

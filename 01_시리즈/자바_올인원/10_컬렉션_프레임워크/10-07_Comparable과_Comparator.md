@@ -5,7 +5,7 @@ part: "[[10-00_컬렉션_프레임워크_지도]]"
 level: 3
 since: "1.2"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[10-03_Iterable·Iterator]]", "[[09-04_바운디드_타입]]", "[[09-03_타입_추론과_다이아몬드_연산자]]"]
 aliases: [Comparable, Comparator, compareTo, compare, 자연 순서, natural ordering, 비교자, 비교 체인, comparing, thenComparing, reversed, nullsFirst, nullsLast, naturalOrder, reverseOrder, comparingInt, 정렬 안정성, stable sort, "Comparison method violates its general contract", 뺄셈 비교 오버플로, equals와 일관된 순서, consistent with equals, Collator, CASE_INSENSITIVE_ORDER]
 tags: [java/collections, level/3, interview]

@@ -5,7 +5,7 @@ part: "[[05-00_타입_설계_심화_지도]]"
 level: 2
 since: "17"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[04-12_추상_클래스]]", "[[04-13_인터페이스]]", "[[04-15_final_총정리]]", "[[05-03_record]]"]
 aliases: [sealed, sealed class, sealed interface, 봉인 클래스, permits, non-sealed, 닫힌 계층, closed hierarchy, PermittedSubclasses, 완전성 검사, exhaustiveness, MatchException, JEP 409]
 tags: [java/types, java/sealed, java/17, level/2]

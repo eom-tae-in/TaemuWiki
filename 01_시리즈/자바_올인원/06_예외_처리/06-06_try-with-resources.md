@@ -5,7 +5,7 @@ part: "[[06-00_예외_처리_지도]]"
 level: 2
 since: "7"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[06-03_try-catch-finally]]", "[[06-05_throw·throws와_예외_전파]]"]
 aliases: [try-with-resources, try with resources, TWR, AutoCloseable, Closeable, close, 자원 닫기, 자원 누수, resource leak, 억제된 예외, suppressed exception, addSuppressed, getSuppressed, Suppressed, 닫는 순서, 파일 디스크립터 누수, Files.lines 닫기]
 tags: [java/exception, java/io, java/7, level/2]

@@ -5,7 +5,7 @@ part: "[[03-00_기본_문법_지도]]"
 level: 2
 since: ""
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[03-11_배열_기초]]"]
 aliases: [다차원 배열, 2차원 배열, 배열의 배열, 가변 배열, jagged array, 얕은 복사, 깊은 복사, Arrays, Arrays.toString, deepToString, Arrays.sort, binarySearch, Arrays.equals, deepEquals, Arrays.fill, setAll, Arrays.asList, System.arraycopy, copyOf, 듀얼 피벗 퀵소트, TimSort, Comparison method violates its general contract]
 tags: [java/basics, level/2]

@@ -5,7 +5,7 @@ part: "[[04-00_객체지향_기본_지도]]"
 level: 2
 since: ""
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[04-16_Object_클래스]]", "[[04-10_메서드_오버라이딩]]"]
 aliases: [equals, hashCode, 동일성, 동등성, identity, equality, ==와 equals, equals 계약, hashCode 계약, 반사성, 대칭성, 추이성, 일관성, Objects.hash, 해시 충돌, 가변 키, HashSet contains false, record equals, BigDecimal equals]
 tags: [java/oop, java/collections, level/2]

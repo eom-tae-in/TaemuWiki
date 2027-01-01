@@ -5,7 +5,7 @@ part: "[[11-00_람다와_스트림_지도]]"
 level: 2
 since: "8"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[11-01_함수형_프로그래밍이란]]", "[[11-03_함수형_인터페이스]]", "[[10-03_Iterable·Iterator]]"]
 aliases: [스트림, Stream, Stream API, java.util.stream, 스트림 파이프라인, stream pipeline, 중간 연산, intermediate operation, 최종 연산, terminal operation, 내부 반복, internal iteration, 지연 평가, lazy evaluation, 게으른 스트림, 한 번만 쓰는 스트림, "stream has already been operated upon or closed", 간섭 금지, non-interference, 늦은 바인딩, late-binding, Files.lines 닫기, onClose, 스트림 vs 컬렉션, 스트림 vs for문]
 tags: [java/stream, level/2, interview]

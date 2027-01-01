@@ -5,7 +5,7 @@ part: "[[21-00_로깅·테스트·코드_품질_지도]]"
 level: 3
 since: "Mockito 1.0 (2008)"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[21-04_JUnit_5·6]]", "[[19-05_동적_프록시]]", "[[19-08_Java_Agent와_Instrumentation]]"]
 aliases: [테스트 더블, test double, 더미, dummy, 스텁, stub, 스파이, spy, 목, mock, 페이크, fake, Mockito, mock(), when, thenReturn, verify, doReturn, ArgumentCaptor, 인자 매처, argument matcher, any(), eq(), InvalidUseOfMatchersException, "@Mock", "@InjectMocks", MockitoExtension, strict stubs, UnnecessaryStubbingException, inline mock maker, ByteBuddy, mockStatic, 상태 검증, 행위 검증, 고전파, 런던파]
 tags: [java/testing, level/3, interview]

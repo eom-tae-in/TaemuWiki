@@ -5,7 +5,7 @@ part: "[[10-00_컬렉션_프레임워크_지도]]"
 level: 3
 since: "1.2"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[10-02_시간복잡도로_고르는_자료구조]]", "[[03-11_배열_기초]]", "[[10-04_fail-fast와_ConcurrentModificationException]]"]
 aliases: [ArrayList, 어레이리스트, 동적 배열, dynamic array, elementData, 용량, capacity, size vs capacity, 1.5배 성장, grow, ArraysSupport.newLength, 분할 상환, amortized O(1), DEFAULT_CAPACITY, 지연 할당, ensureCapacity, trimToSize, System.arraycopy, new ArrayList(n), 초기 용량]
 tags: [java/collections, level/3, interview]

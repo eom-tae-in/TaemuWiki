@@ -5,7 +5,7 @@ part: "[[22-00_네트워크_지도]]"
 level: 3
 since: "JDK 1.0 (URL·InetAddress), 1.4 (URI)"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[22-01_네트워크_기초_한_장]]", "[[19-09_ServiceLoader와_SPI]]"]
 aliases: [URL, URI, InetAddress, InetSocketAddress, URI.resolve, normalize, relativize, URLEncoder, URLDecoder, 퍼센트 인코딩, percent-encoding, application/x-www-form-urlencoded, URL.equals, DNS 캐시, networkaddress.cache.ttl, networkaddress.cache.negative.ttl, networkaddress.cache.stale.ttl, sun.net.inetaddr.ttl, InetAddressResolverProvider, 이름 해석기 SPI, JEP 418, 역방향 조회, getHostName, getCanonicalHostName, ofLiteral, createUnresolved, RFC 3986, RFC 2396]
 tags: [java/network, level/3, interview]

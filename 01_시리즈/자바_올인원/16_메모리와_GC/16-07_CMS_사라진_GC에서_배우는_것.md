@@ -5,7 +5,7 @@ part: "[[16-00_메모리와_GC_지도]]"
 level: 3
 since: "1.4.1"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[16-05_GC_핵심_메커니즘]]", "[[16-06_Serial·Parallel_GC]]", "[[16-03_GC_기본_알고리즘]]"]
 aliases: [CMS, Concurrent Mark Sweep, CMS GC, UseConcMarkSweepGC, ParNew, concurrent mode failure, promotion failed, 승격 실패, 동시 모드 실패, CMSInitiatingOccupancyFraction, UseCMSInitiatingOccupancyOnly, JEP 291, JEP 363, 단편화, 옮기지 않는 GC]
 tags: [java/gc, level/3, interview, history]

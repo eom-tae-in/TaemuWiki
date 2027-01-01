@@ -5,7 +5,7 @@ part: "[[10-00_컬렉션_프레임워크_지도]]"
 level: 2
 since: "21"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[10-01_컬렉션_전체_지도]]", "[[10-14_Queue·Deque]]", "[[10-11_LinkedHashMap과_LRU_캐시]]"]
 aliases: [Sequenced Collections, SequencedCollection, SequencedSet, SequencedMap, JEP 431, getFirst, getLast, addFirst, addLast, removeFirst, removeLast, reversed, firstEntry, lastEntry, pollFirstEntry, putFirst, putLast, sequencedKeySet, 순서 있는 컬렉션, 만남 순서, encounter order]
 tags: [java/collections, level/2, java21]

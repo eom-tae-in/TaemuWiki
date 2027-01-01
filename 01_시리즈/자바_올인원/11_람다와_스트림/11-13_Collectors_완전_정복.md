@@ -5,7 +5,7 @@ part: "[[11-00_람다와_스트림_지도]]"
 level: 3
 since: "8"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[11-11_최종_연산_총정리]]", "[[11-12_지연_평가와_파이프라인_내부]]", "[[10-09_HashMap_동작_원리]]"]
 aliases: [Collectors, Collector, collect, 컬렉터, 가변 리덕션, mutable reduction, toMap, groupingBy, partitioningBy, teeing, joining, counting, summingInt, averagingInt, summarizingInt, mapping, filtering, flatMapping, reducing, collectingAndThen, toCollection, minBy, maxBy, Collector.of, 공급자, 누적자, 결합자, 마무리, supplier, accumulator, combiner, finisher, "Duplicate key", "element cannot be mapped to a null key", toMap null 값, 다운스트림 컬렉터]
 tags: [java/stream, level/3, interview]

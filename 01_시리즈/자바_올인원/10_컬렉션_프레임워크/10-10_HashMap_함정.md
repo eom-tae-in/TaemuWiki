@@ -5,7 +5,7 @@ part: "[[10-00_컬렉션_프레임워크_지도]]"
 level: 3
 since: "1.2"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[10-09_HashMap_동작_원리]]", "[[04-17_equals와_hashCode]]"]
 aliases: [HashMap 함정, 가변 키, mutable key, 유령 항목, hashCode equals 계약, equals만 재정의, 나쁜 hashCode, 상수 hashCode, 해시 충돌 공격, hash flooding, Aa BB 해시 충돌, Map Long Integer get null, 배열을 키로, BigDecimal 키, Double NaN 키, HashMap 동시성, HashMap 원소 손실, HashMap 스레드 안전, newHashMap]
 tags: [java/collections, level/3, interview]

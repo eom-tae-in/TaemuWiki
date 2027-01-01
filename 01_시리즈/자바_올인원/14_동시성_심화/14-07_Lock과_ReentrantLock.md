@@ -5,7 +5,7 @@ part: "[[14-00_동시성_심화_지도]]"
 level: 3
 since: "5"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[13-06_synchronized와_모니터]]", "[[13-08_wait·notify]]", "[[13-12_데드락·라이브락·기아]]"]
 aliases: [Lock, ReentrantLock, 재진입 락, 명시적 락, explicit lock, tryLock, lockInterruptibly, 공정 락, fair lock, 비공정 락, Condition, await, signal, signalAll, newCondition, 꼬리 지연, synchronized vs ReentrantLock, lock unlock finally, getHoldCount, getQueueLength]
 tags: [java/concurrency, level/3, interview]

@@ -5,7 +5,7 @@ part: "[[16-00_메모리와_GC_지도]]"
 level: 3
 since: "1.3"
 checked_jdk: 25
-status: review
+status: done
 prereq: ["[[16-05_GC_핵심_메커니즘]]", "[[16-04_세대별_GC]]"]
 aliases: [Serial GC, 시리얼 GC, Parallel GC, 패러렐 GC, 병렬 GC, Throughput GC, 처리량 GC, UseSerialGC, UseParallelGC, ParallelGCThreads, GCTimeRatio, UseAdaptiveSizePolicy, 서버급 기계, server class machine, 기본 GC 선택, GC ergonomics, PS Scavenge, PS MarkSweep, DefNew, Parallel Old]
 tags: [java/gc, level/3, interview]
